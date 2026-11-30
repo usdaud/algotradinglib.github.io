@@ -143,6 +143,15 @@
   supported_data_providers: [Zerodha]
   supported_brokers: [Zerodha]
 
+- name: StockSharp JS-Charts
+  description: 用于金融 K 线、指标叠加和同步子图的 JavaScript 图表库
+  logo: /assets/images/logos/stocksharp.png
+  website: https://stocksharp.github.io/JS-Charts/demo/
+  github: https://github.com/StockSharp/JS-Charts
+  filters: [图表绘制, JavaScript]
+  supported_data_providers: []
+  supported_brokers: []
+
 - name: Lightweight Charts
   description: 轻量级金融图表库
   logo: /assets/images/logos/tradingview.png
