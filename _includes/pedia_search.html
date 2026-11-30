@@ -1,5 +1,5 @@
-{% if page.section == 'pedia' %}
-<div class="pedia-search-container">
-  <input type="text" id="pedia-filter" placeholder="{{ locale.search }}..." autocomplete="off">
+<div class="search-control pedia-search" role="search">
+  <label class="sr-only" for="pedia-filter">{{ page.locale.home_page.search }}</label>
+  <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+  <input type="search" id="pedia-filter" placeholder="{{ page.locale.home_page.search }}" autocomplete="off">
 </div>
-{% endif %}

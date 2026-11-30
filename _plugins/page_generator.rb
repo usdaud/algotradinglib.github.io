@@ -19,6 +19,7 @@ module Jekyll
 
         process_root_page(site, lang, locale, base_url)
         process_subscribe_page(site, lang, locale, base_url)
+        process_submission_page(site, lang, locale, base_url)
         
         SECTIONS.each do |section|
           section_path = File.join(site.source, lang, section)
@@ -28,6 +29,13 @@ module Jekyll
             Jekyll.logger.warn "PageGenerator:", "Directory not found: #{section_path}"
           end
         end
+      end
+
+      landing = site.pages.find { |page| page.path == 'index.html' }
+      if landing
+        landing.data['locale'] = load_locale(site, 'en')
+        landing.data['canonical_url'] = "#{base_url}/"
+        landing.data['hreflang_urls'] = generate_hreflang_urls(base_url, '/', nil)
       end
     end
 
@@ -51,35 +59,39 @@ module Jekyll
     end
 
     def process_root_page(site, lang, locale, base_url)
-      root_file = File.join(site.source, lang, 'index.md')
-      if File.exist?(root_file)
-        content = File.read(root_file, encoding: 'utf-8')
-        page = Jekyll::Page.new(site, site.source, lang, 'index.md')
-        page.content = content
-        page.data['lang'] = lang
-        page.data['locale'] = locale
-        page.data['canonical_url'] = "#{base_url}/#{lang}/"
-        page.data['hreflang_urls'] = generate_hreflang_urls(base_url, "/", lang)
-        site.pages << page
-      else
-        Jekyll.logger.warn "PageGenerator:", "Root page not found for language: #{lang}"
-      end
+      page = site.pages.find { |entry| entry.path == File.join(lang, 'index.md') }
+      localize_page(page, lang, locale, base_url, '/') if page
     end
 
     def process_subscribe_page(site, lang, locale, base_url)
-      subscribe_file = File.join(site.source, lang, 'subscribe.md')
-      unless File.exist?(subscribe_file)
-        content = "---\nlayout: subscribe\ntitle: #{locale['subscribe']}\n---\n"
-        File.write(subscribe_file, content)
+      page = site.pages.find { |entry| entry.path == File.join(lang, 'subscribe.md') }
+      unless page
+        page = PageWithoutAFile.new(site, site.source, lang, 'subscribe.md')
+        page.data['layout'] = 'subscribe'
+        page.data['title'] = locale['subscribe']
+        site.pages << page
       end
+      localize_page(page, lang, locale, base_url, '/subscribe/')
+    end
 
-      page = Jekyll::Page.new(site, site.source, lang, 'subscribe.md')
+    def process_submission_page(site, lang, locale, base_url)
+      submission = locale['submission']
+      return unless submission
+
+      page = PageWithoutAFile.new(site, site.source, File.join(lang, 'submit-tool'), 'index.html')
+      page.data['layout'] = 'submit_tool'
+      page.data['title'] = submission['title']
+      page.data['description'] = submission['intro']
+      localize_page(page, lang, locale, base_url, '/submit-tool/')
+      site.pages << page
+    end
+
+    def localize_page(page, lang, locale, base_url, path)
       page.data['lang'] = lang
       page.data['locale'] = locale
-      page.data['permalink'] = "/#{lang}/subscribe/"
+      page.data['permalink'] = "/#{lang}#{path}"
       page.data['canonical_url'] = "#{base_url}#{page.data['permalink']}"
-      page.data['hreflang_urls'] = generate_hreflang_urls(base_url, "/subscribe/", lang)
-      site.pages << page
+      page.data['hreflang_urls'] = generate_hreflang_urls(base_url, path, lang)
     end
 
     def process_section(site, lang, section, section_path, locale, base_url)
@@ -171,6 +183,7 @@ module Jekyll
       page.data['lang'] = lang
       page.data['locale'] = locale
       page.data['permalink'] = "/#{file.sub(site.source + '/', '').sub('.md', '.html')}"
+      page.data['canonical_url'] = "#{base_url}#{page.data['permalink']}"
 
       site.pages << page
       @processed_pages.add(file)
@@ -251,7 +264,7 @@ module Jekyll
       self.data['section'] = section
       self.data['permalink'] = "/#{lang}/#{section}/"
       self.data['canonical_url'] = "#{base_url}#{self.data['permalink']}"
-      self.data['hreflang_urls'] = AlgoTradingPageGenerator.new.generate_hreflang_urls(base_url, self.data['permalink'], lang)
+      self.data['hreflang_urls'] = AlgoTradingPageGenerator.new.generate_hreflang_urls(base_url, "/#{section}/", lang)
     end
   end
 
@@ -289,39 +302,15 @@ module Jekyll
         self.data = {}
       end
       self.data['layout'] = 'catalog_index'
-      self.data['title'] = case section
-                       when 'soft'
-                         case lang
-                         when 'en' then "Software"
-                         when 'ru' then "Софт"
-                         when 'zh' then "软件"
-                         end
-                       when 'market-data'
-                         case lang
-                         when 'en' then "Market Data"
-                         when 'ru' then "Рыночные данные"
-                         when 'zh' then "市场数据"
-                         end
-                       when 'brokers'
-                         case lang
-                         when 'en' then "Brokers"
-                         when 'ru' then "Брокеры"
-                         when 'zh' then "经纪人"
-                         end
-                       when 'community'
-                         case lang
-                         when 'en' then "Community"
-                         when 'ru' then "Сообщества"
-                         when 'zh' then "社区"
-                         end
-                       end
+      category = site.data['catalog_sections'].find { |entry| entry['slug'] == section }
+      self.data['title'] = locale[category['label']]
       self.data['catalog'] = catalog_data
       self.data['lang'] = lang
       self.data['locale'] = locale
       self.data['section'] = section
       self.data['permalink'] = "/#{lang}/#{section}/"
       self.data['canonical_url'] = "#{base_url}#{self.data['permalink']}"
-      self.data['hreflang_urls'] = AlgoTradingPageGenerator.new.generate_hreflang_urls(base_url, self.data['permalink'], lang)
+      self.data['hreflang_urls'] = AlgoTradingPageGenerator.new.generate_hreflang_urls(base_url, "/#{section}/", lang)
 
       special_filters_file = File.join(base, lang, section, 'special_filters.yml')
       if File.exist?(special_filters_file)

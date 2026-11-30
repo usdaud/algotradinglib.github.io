@@ -1,15 +1,15 @@
-<nav aria-label="breadcrumb">
+{% assign breadcrumbs = page.url | remove: '/index.html' | split: '/' %}
+<nav class="breadcrumb-nav" aria-label="{{ locale.interface.breadcrumbs }}">
   <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="/{{ page.lang }}/">{{ locale.home }}</a></li>
-    {% assign crumbs = page.url | remove: '/index.html' | split: '/' %}
-    {% for crumb in crumbs offset: 2 %}
+    <li><a href="{{ lang_root | relative_url }}">{{ locale.home }}</a></li>
+    {% for crumb in breadcrumbs offset: 2 %}
       {% if forloop.last %}
-        <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+        <li aria-current="page">{{ page.title | escape }}</li>
       {% else %}
         {% assign crumb_limit = forloop.index | plus: 2 %}
-        {% capture crumb_url %}{% for c in crumbs limit: crumb_limit %}{{ c | append: '/' }}{% endfor %}{% endcapture %}
-        {% assign crumb_key = crumb %}
-        <li class="breadcrumb-item"><a href="{{ crumb_url }}">{{ locale[crumb_key] | default: crumb | capitalize }}</a></li>
+        {% capture crumb_url %}{% for part in breadcrumbs limit: crumb_limit %}{{ part | append: '/' }}{% endfor %}{% endcapture %}
+        {% assign letter_label = crumb | upcase %}
+        <li><a href="{{ crumb_url | relative_url }}">{{ locale[crumb] | default: letter_label }}</a></li>
       {% endif %}
     {% endfor %}
   </ol>

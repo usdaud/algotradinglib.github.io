@@ -1,6 +1,6 @@
 home: 首页
 software: 软件
-brokers: 经纪人
+brokers: 经纪商
 community: 社区
 marketdata: 市场数据
 pedia: 算法百科
@@ -17,3 +17,66 @@ subscribe_title: 加入我们的算法交易奇妙通讯！
 subscribe_intro: "欢迎来到算法交易宇宙中最令人兴奋的通讯！🚀 准备好让你的大脑被算法世界的最新最伟大的消息炸翻了吗？系好安全带，亲爱的，因为你将要开始一段疯狂的旅程！"
 subscribe_outro: "开个玩笑，关于超级刺激的新闻 - 我们还在开发模式中！但如果我们真的开始发送通讯，你会第一个知道...如果你订阅的话。"
 subscribe_nospam: "附：别担心垃圾邮件，那不是我们的风格。唯一需要担心的是可能什么都不会发生。但嘿，不冒险就没有收获，对吧？"
+
+interface:
+  navigation: 主导航
+  footer_navigation: 页脚导航
+  skip_content: 跳到正文
+  language: 语言
+  dark_mode: 深色模式
+  breadcrumbs: 面包屑导航
+  entries: 收录条目
+  results: 搜索结果
+  no_results: 未找到匹配项。
+  reset: 清除筛选
+  alphabet: 字母索引
+  search_unavailable: 搜索暂时不可用。请重试或按字母浏览。
+  first_name: 名字
+  email: 电子邮箱
+home_page:
+  title: 算法交易
+  accent: 工具与百科
+  description: 查找交易软件、经纪商和市场数据。在算法百科中了解系统化交易的概念和方法。
+  search: 搜索算法百科
+  catalog: 浏览目录
+  pedia: 为算法交易打造的开放百科全书，涵盖订单类型、指标、策略回测和风险管理。
+  open_pedia: 打开算法百科
+catalog_intro:
+  soft: 交易平台、回测框架和图表工具。
+  brokers: 提供市场接入和订单执行的经纪商与交易所。
+  market-data: 历史数据、实时报价和市场数据 API。
+  community: 面向系统化交易者的论坛、群组和资源。
+submission:
+  title: 提交产品
+  intro: 向算法交易目录推荐工具或资源。请提供公开链接，便于我们审核。
+  details: 产品信息
+  name: 产品名称
+  website: 产品网站
+  category: 目录分类
+  choose_category: 选择分类
+  publisher: 发布者或维护者
+  publisher_url: 发布者链接
+  publisher_help: 请提供能确认发布者身份的官方网站或代码仓库。
+  purpose: 产品解决什么问题？
+  purpose_help: 用一句话说明它能帮助算法交易者完成的主要任务。
+  review_url: 文档、演示或试用链接
+  review_url_help: 请提供公开文档、代码仓库、试用或演示链接。
+  relationship: 您和产品的关系
+  choose_relationship: 请选择
+  team: 我参与开发这款产品
+  recommend: 我在推荐这款产品
+  continue: 继续前往 GitHub
+  public_note: GitHub 将打开公开 Issue 的草稿。提交需要登录。
+  review_title: 审核流程
+  check_title: 确定分类
+  check: 我们会了解产品如何支持算法交易，并判断它适合哪个目录分类。
+  verify_title: 核实信息
+  verify: 我们会核实发布者、产品用途以及可用的文档或演示。
+  publish_title: 撰写条目
+  publish: 审核通过后，我们根据公开资料撰写目录条目。提交免费。
+  open_github: 打开 GitHub Issues
+  fallback: 您也可以直接在 GitHub 上填写提交模板。
+  draft_label: Issue 草稿
+  draft_hint: 将这份草稿复制到 GitHub 的新 Issue 中。
+  text_required: 请填写此字段。
+  url_required: 请输入以 https:// 或 http:// 开头的公开链接。

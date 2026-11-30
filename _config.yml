@@ -7,6 +7,7 @@ permalink: /:path/:basename:output_ext
 
 baseurl: ""
 url: "https://algotradinglib.com"
+repository: usdaud/algotradinglib.github.io
 
 safe: false
 

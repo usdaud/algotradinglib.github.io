@@ -17,3 +17,66 @@ subscribe_title: Join the Algo-rific Newsletter!
 subscribe_intro: "Welcome to the most electrifying newsletter in the algorithmic trading universe! 🚀 Are you ready to have your mind blown by the latest and greatest in the world of algorithms? Well, buckle up, buttercup, because you're in for a wild ride!"
 subscribe_outro: "Just kidding about the super-exciting news – we're still in development mode! But if we ever get around to sending out newsletters, you'll be the first to know... if you subscribe."
 subscribe_nospam: "P.S. Don't worry about spam; that's not our style. The only thing to fear is that nothing might happen at all. But hey, no risk, no reward, right?"
+
+interface:
+  navigation: Main navigation
+  footer_navigation: Footer navigation
+  skip_content: Skip to content
+  language: Language
+  dark_mode: Dark mode
+  breadcrumbs: Breadcrumbs
+  entries: Listings
+  results: Results
+  no_results: No matches found.
+  reset: Clear filters
+  alphabet: Alphabetical index
+  search_unavailable: Search is temporarily unavailable. Try again or browse by letter.
+  first_name: First name
+  email: Email address
+home_page:
+  title: Algorithmic
+  accent: trading library.
+  description: Explore trading software, brokers and market data. Look up the concepts behind systematic trading in Algopedia.
+  search: Search Algopedia
+  catalog: Explore the catalog
+  pedia: An open encyclopedia of algorithmic trading, from order types and indicators to backtesting and risk.
+  open_pedia: Open Algopedia
+catalog_intro:
+  soft: Trading platforms, backtesting frameworks and charting tools.
+  brokers: Brokers and exchanges for market access and execution.
+  market-data: Historical data, real-time feeds and market-data APIs.
+  community: Forums, groups and resources for systematic traders.
+submission:
+  title: Submit a product
+  intro: Suggest a tool or resource for the algorithmic trading catalog. Include public links so we can review it.
+  details: Product details
+  name: Product name
+  website: Product website
+  category: Catalog section
+  choose_category: Choose a section
+  publisher: Publisher or maintainer
+  publisher_url: Publisher reference
+  publisher_help: Link to an official team page or repository that identifies the publisher.
+  purpose: What does it do?
+  purpose_help: Describe the main task it helps an algorithmic trader accomplish.
+  review_url: Documentation, demo or access link
+  review_url_help: Link to public docs, a repository, a trial or a demo.
+  relationship: Your relationship to the product
+  choose_relationship: Choose one
+  team: I work on this product
+  recommend: I’m recommending it
+  continue: Continue to GitHub
+  public_note: You’ll review a draft and submit it as a public issue. GitHub sign-in is required.
+  review_title: How review works
+  check_title: Check the fit
+  check: We look at how the product supports algorithmic trading and where it belongs in the catalog.
+  verify_title: Verify the details
+  verify: We check the publisher, the product’s purpose and the available documentation or demo.
+  publish_title: Prepare the listing
+  publish: We write the catalog entry from public sources if the product passes review. Submitting is free.
+  open_github: Open GitHub Issues
+  fallback: You can fill out the catalog submission template directly on GitHub.
+  draft_label: Your issue draft
+  draft_hint: Copy this draft into the new GitHub issue.
+  text_required: Enter a value.
+  url_required: Enter a public URL starting with https:// or http://.

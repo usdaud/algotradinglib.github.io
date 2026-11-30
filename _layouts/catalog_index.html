@@ -1,256 +1,118 @@
-﻿---
+---
 layout: base
 ---
 {% assign locale = page.locale %}
-<h1>{{ page.title }}</h1>
-
-<div id="filters">
-  <div class="search-container desktop-only">
-    <input type="text" id="catalog-search" placeholder="{{ locale.search }}">
+{% assign lang_root = '/' | append: page.lang | append: '/' %}
+{% assign submit_path = lang_root | append: 'submit-tool/' %}
+<header class="page-heading heading-with-action">
+  <div>
+    <h1>{{ page.title }}</h1>
+    <p>{{ locale.catalog_intro[page.section] }}</p>
   </div>
-  <div class="filter-btn-container">
+  <a class="button button-secondary" href="{{ submit_path | relative_url }}?category={{ page.section }}">
+    <i class="fa-solid fa-plus" aria-hidden="true"></i> {{ locale.submission.title }}
+  </a>
+</header>
+
+<div class="catalog-controls">
+  <div class="catalog-toolbar">
+    <div class="search-control" role="search">
+      <label class="sr-only" for="catalog-search">{{ locale.search }}</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" id="catalog-search" placeholder="{{ locale.search }}" autocomplete="off">
+    </div>
+    <p class="result-count" role="status">{{ locale.interface.results }} <strong id="catalog-count">{{ page.catalog.size }}</strong></p>
+    <button class="text-button" type="button" id="catalog-reset" hidden>{{ locale.interface.reset }}</button>
+  </div>
+  <div class="filter-list">
     {% assign all_filters = '' | split: '' %}
+    {% assign seen_filters = '' | split: '' %}
+    {% for filter in page.special_filters %}
+      {% assign filter_key = filter | downcase %}
+      {% assign seen_filters = seen_filters | push: filter_key %}
+      <button class="filter-chip featured-filter" type="button" data-filter="{{ filter | escape }}" aria-pressed="false">{{ filter | escape }}</button>
+    {% endfor %}
     {% for item in page.catalog %}
       {% for filter in item.filters %}
-        {% unless all_filters contains filter %}
+        {% assign filter_key = filter | downcase %}
+        {% unless seen_filters contains filter_key %}
+          {% assign seen_filters = seen_filters | push: filter_key %}
           {% assign all_filters = all_filters | push: filter %}
         {% endunless %}
       {% endfor %}
     {% endfor %}
-    
-    {% for filter in all_filters %}
-      <button class="filter-btn {% if page.special_filters contains filter %}highlight{% endif %}" data-filter="{{ filter }}">{{ filter }}</button>
+    {% assign sorted_filters = all_filters | sort_natural %}
+    {% for filter in sorted_filters %}
+      <button class="filter-chip" type="button" data-filter="{{ filter | escape }}" aria-pressed="false">{{ filter | escape }}</button>
     {% endfor %}
   </div>
 </div>
 
-<div id="catalog-list">
-  {% assign sorted_catalog = page.catalog | sort: 'name' %}
+<div id="catalog-list" class="catalog-grid" data-section="{{ page.section }}">
+  {% assign sorted_catalog = page.catalog | sort_natural: 'name' %}
   {% for item in sorted_catalog %}
-    <div class="catalog-item" 
-         data-filters="{{ item.filters | join: ',' | downcase }}"
-         data-supported-data-providers="{{ item.supported_data_providers | join: ',' | downcase }}"
-         data-supported-brokers="{{ item.supported_brokers | join: ',' | downcase }}"
-         data-supported-software="{{ item.supported_software | join: ',' | downcase }}">
+    <article class="catalog-item"
+             data-filters="{{ item.filters | join: ',' | escape }}"
+             data-supported-data-providers="{{ item.supported_data_providers | join: ',' | escape }}"
+             data-supported-brokers="{{ item.supported_brokers | join: ',' | escape }}"
+             data-supported-software="{{ item.supported_software | join: ',' | escape }}">
       <div class="item-header">
-        <img src="{{ item.logo | relative_url }}" alt="{{ item.name }} logo">
+        <span class="item-logo" aria-hidden="true">
+          {% if item.logo and item.logo != '' %}
+          <img src="{{ item.logo | relative_url }}" alt="" width="44" height="44" loading="lazy">
+          {% else %}
+          <i class="fa-solid fa-cube"></i>
+          {% endif %}
+        </span>
         <div class="external-links">
-          <a href="{{ item.website }}" target="_blank" rel="noopener noreferrer" class="website-link" title="{{ locale.website }}">
-            <i class="fas fa-globe"></i>
+          {% if item.website and item.website != '' %}
+          <a class="icon-button" href="{{ item.website | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ locale.website }} · {{ item.name | escape }}" title="{{ locale.website }}">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
           </a>
-          {% if item.github %}
-            <a href="{{ item.github }}" target="_blank" rel="noopener noreferrer" class="github-link" title="{{ locale.github }}">
-              <i class="fab fa-github"></i>
-            </a>
+          {% endif %}
+          {% if item.github and item.github != '' %}
+          <a class="icon-button" href="{{ item.github | escape }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub · {{ item.name | escape }}" title="GitHub">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
           {% endif %}
         </div>
       </div>
-      <h2>{{ item.name }}</h2>
-      <p>{{ item.description }} <a href="{{ item.pedia_link | relative_url }}" class="more-link">{{ locale.more }}</a></p>
-      <div class="filters-and-links">
-        <div class="filters">
-          {% for filter in item.filters %}
-            <button class="filter-tag {% if page.special_filters contains filter %}highlight{% endif %}" data-filter="{{ filter }}">{{ filter }}</button>
-          {% endfor %}
-        </div>
-        <div class="additional-links">
-          {% if page.section == 'soft' %}
-            {% if item.supported_data_providers.size > 0 %}
-              <a href="/{{ page.lang }}/market-data/?software={{ item.name | url_encode }}" class="data-providers-link" title="{{ locale.marketdata }}">
-                <i class="fas fa-chart-line"></i>
-              </a>
-            {% endif %}
-            {% if item.supported_brokers.size > 0 %}
-              <a href="/{{ page.lang }}/brokers/?software={{ item.name | url_encode }}" class="brokers-link" title="{{ locale.brokers }}">
-                <i class="fas fa-exchange-alt"></i>
-              </a>
-            {% endif %}
-          {% elsif page.section == 'market-data' %}
-            {% if item.supported_software.size > 0 %}
-              <a href="/{{ page.lang }}/soft/?data-provider={{ item.name | url_encode }}" class="software-link" title="{{ locale.software }}">
-                <i class="fas fa-laptop-code"></i>
-              </a>
-            {% endif %}
-          {% elsif page.section == 'brokers' %}
-            {% if item.supported_software.size > 0 %}
-              <a href="/{{ page.lang }}/soft/?broker={{ item.name | url_encode }}" class="software-link" title="{{ locale.software }}">
-                <i class="fas fa-laptop-code"></i>
-              </a>
-            {% endif %}
-          {% endif %}
-        </div>
+      <h2>{% if item.pedia_link and item.pedia_link != '' %}<a href="{{ item.pedia_link | relative_url }}">{{ item.name | escape }}</a>{% else %}{{ item.name | escape }}{% endif %}</h2>
+      <p>{{ item.description | escape }}</p>
+      <div class="item-filters">
+        {% for filter in item.filters %}
+        <button class="filter-chip" type="button" data-filter="{{ filter | escape }}" aria-pressed="false">{{ filter | escape }}</button>
+        {% endfor %}
       </div>
-    </div>
+      {% assign item_query = item.name | url_encode %}
+      {% capture integrations %}
+        {% if page.section == 'soft' %}
+          {% if item.supported_data_providers.size > 0 %}
+          <a href="{{ lang_root | append: 'market-data/' | relative_url }}?software={{ item_query }}" class="text-link">
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i> {{ locale.marketdata }}
+          </a>
+          {% endif %}
+          {% if item.supported_brokers.size > 0 %}
+          <a href="{{ lang_root | append: 'brokers/' | relative_url }}?software={{ item_query }}" class="text-link">
+            <i class="fa-solid fa-building-columns" aria-hidden="true"></i> {{ locale.brokers }}
+          </a>
+          {% endif %}
+        {% elsif page.section == 'market-data' and item.supported_software.size > 0 %}
+          <a href="{{ lang_root | append: 'soft/' | relative_url }}?data-provider={{ item_query }}" class="text-link">
+            <i class="fa-solid fa-code" aria-hidden="true"></i> {{ locale.software }}
+          </a>
+        {% elsif page.section == 'brokers' and item.supported_software.size > 0 %}
+          <a href="{{ lang_root | append: 'soft/' | relative_url }}?broker={{ item_query }}" class="text-link">
+            <i class="fa-solid fa-code" aria-hidden="true"></i> {{ locale.software }}
+          </a>
+        {% endif %}
+      {% endcapture %}
+      {% assign links = integrations | strip %}
+      {% if links != '' %}
+      <div class="integration-links">{{ links }}</div>
+      {% endif %}
+    </article>
   {% endfor %}
 </div>
-
-<script>
-var section = '{{ page.section }}';
-
-document.addEventListener('DOMContentLoaded', function() {
-  const filterButtons = document.querySelectorAll('.filter-btn, .filter-tag');
-  const catalogItems = document.querySelectorAll('.catalog-item');
-  const searchInput = document.getElementById('catalog-search');
-
-  let activeFilters = new Set();
-  let activeItem = null;
-  let searchTerm = '';
-
-  function updateURL() {
-    const searchParams = new URLSearchParams();
-    if (activeFilters.size > 0) {
-      searchParams.append('filter', Array.from(activeFilters).join(','));
-    }
-    if (activeItem) {
-      if (section === 'soft') {
-        if (urlParams.has('data-provider')) {
-          searchParams.append('data-provider', activeItem);
-        } else if (urlParams.has('broker')) {
-          searchParams.append('broker', activeItem);
-        }
-      } else {
-        searchParams.append('software', activeItem);
-      }
-    }
-    if (searchTerm) {
-      searchParams.append('search', searchTerm);
-    }
-    const queryString = searchParams.toString();
-    const newURL = queryString 
-      ? `${window.location.pathname}?${queryString}`
-      : window.location.pathname;
-    history.pushState(null, '', newURL);
-  }
-
-  function applyFilters() {
-    catalogItems.forEach(item => {
-      const itemFilters = item.dataset.filters.toLowerCase().split(',');
-      const itemName = item.querySelector('h2').textContent.trim().toLowerCase();
-      const supportedDataProviders = item.dataset.supportedDataProviders ? item.dataset.supportedDataProviders.toLowerCase().split(',') : [];
-      const supportedBrokers = item.dataset.supportedBrokers ? item.dataset.supportedBrokers.toLowerCase().split(',') : [];
-      const supportedSoftware = item.dataset.supportedSoftware ? item.dataset.supportedSoftware.toLowerCase().split(',') : [];
-      
-      const filterCondition = activeFilters.size === 0 || Array.from(activeFilters).every(filter => 
-        itemFilters.includes(filter.toLowerCase())
-      );
-
-      let itemCondition = !activeItem;
-      if (activeItem) {
-        const activeItemLower = activeItem.toLowerCase();
-        if (section === 'soft') {
-          itemCondition = supportedDataProviders.includes(activeItemLower) || 
-                          supportedBrokers.includes(activeItemLower) ||
-                          itemName === activeItemLower;
-        } else {
-          itemCondition = supportedSoftware.includes(activeItemLower) ||
-                          itemName === activeItemLower;
-        }
-      }
-
-      const searchCondition = searchTerm === '' || itemName.includes(searchTerm);
-
-      if (filterCondition && itemCondition && searchCondition) {
-        item.style.display = 'block';
-      } else {
-        item.style.display = 'none';
-      }
-    });
-  }
-
-  filterButtons.forEach(button => {
-    button.addEventListener('click', function() {
-      const filter = this.dataset.filter;
-      
-      if (this.classList.contains('active')) {
-        this.classList.remove('active');
-        activeFilters.delete(filter);
-      } else {
-        this.classList.add('active');
-        activeFilters.add(filter);
-        
-        this.style.animation = 'none';
-        this.offsetHeight;
-        this.style.animation = null;
-      }
-
-      applyFilters();
-      updateURL();
-    });
-  });
-
-  if (searchInput) {
-    searchInput.addEventListener('input', function() {
-      searchTerm = this.value.toLowerCase();
-      applyFilters();
-      updateURL();
-    });
-  }
-
-  const urlParams = new URLSearchParams(window.location.search);
-  const urlFilters = urlParams.get('filter') ? urlParams.get('filter').split(',') : [];
-  const urlDataProvider = urlParams.get('data-provider');
-  const urlBroker = urlParams.get('broker');
-  const urlSoftware = urlParams.get('software');
-  const urlSearch = urlParams.get('search');
-
-  if (urlFilters.length > 0 || urlDataProvider || urlBroker || urlSoftware || urlSearch) {
-    urlFilters.forEach(filter => {
-      const lowercaseFilter = filter.toLowerCase();
-      const button = Array.from(filterButtons).find(btn => 
-        btn.dataset.filter.toLowerCase() === lowercaseFilter
-      );
-      if (button) {
-        button.classList.add('active');
-        activeFilters.add(button.dataset.filter);
-      }
-    });
-    
-    if (urlDataProvider || urlBroker || urlSoftware) {
-      activeItem = decodeURIComponent(urlDataProvider || urlBroker || urlSoftware);
-    }
-
-    if (urlSearch) {
-      searchTerm = decodeURIComponent(urlSearch).toLowerCase();
-      if (searchInput) {
-        searchInput.value = searchTerm;
-      }
-    }
-    
-    applyFilters();
-  }
-
-  window.addEventListener('popstate', function() {
-    activeFilters.clear();
-    activeItem = null;
-    searchTerm = '';
-    const urlParams = new URLSearchParams(window.location.search);
-    const urlFilters = urlParams.get('filter') ? urlParams.get('filter').split(',') : [];
-    const urlDataProvider = urlParams.get('data-provider');
-    const urlBroker = urlParams.get('broker');
-    const urlSoftware = urlParams.get('software');
-    const urlSearch = urlParams.get('search');
-    
-    filterButtons.forEach(button => {
-      if (urlFilters.some(filter => filter.toLowerCase() === button.dataset.filter.toLowerCase())) {
-        button.classList.add('active');
-        activeFilters.add(button.dataset.filter);
-      } else {
-        button.classList.remove('active');
-      }
-    });
-    
-    if (urlDataProvider || urlBroker || urlSoftware) {
-      activeItem = decodeURIComponent(urlDataProvider || urlBroker || urlSoftware);
-    }
-
-    if (urlSearch) {
-      searchTerm = decodeURIComponent(urlSearch).toLowerCase();
-      if (searchInput) {
-        searchInput.value = searchTerm;
-      }
-    }
-    
-    applyFilters();
-  });
-});
-</script>
+<p id="catalog-empty" class="empty-state" hidden>{{ locale.interface.no_results }}</p>
+<script src="{{ '/assets/js/catalog.js' | relative_url }}" defer></script>

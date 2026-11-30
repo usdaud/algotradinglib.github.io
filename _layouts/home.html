@@ -2,36 +2,58 @@
 layout: base
 ---
 {% assign locale = page.locale %}
+{% assign home = locale.home_page %}
+{% assign lang_root = '/' | append: page.lang | append: '/' %}
+{% assign pedia_url = lang_root | append: 'pedia/' %}
+{% assign localized_pages = site.pages | where: 'lang', page.lang %}
+{% assign catalogs = localized_pages | where: 'layout', 'catalog_index' %}
+{% assign pedia = localized_pages | where: 'layout', 'section_index' | first %}
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <h1 id="home-title">{{ home.title }} <span>{{ home.accent }}</span></h1>
+    <p>{{ home.description }}</p>
+    <form class="hero-search" action="{{ pedia_url | relative_url }}" method="get" role="search">
+      <label class="sr-only" for="home-search">{{ home.search }}</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="home-search" name="q" type="search" placeholder="{{ home.search }}" required>
+      <button class="button" type="submit">{{ locale.search }}</button>
+    </form>
+  </div>
+  <div class="hero-art">
+    <img src="{{ '/assets/images/market-candles.jpg' | relative_url }}" alt="" width="1536" height="1024" fetchpriority="high">
+  </div>
+</section>
 
-<div class="section-grid">
-  <div class="section-item" id="brokers">
-    <a href="/{{ page.lang }}/brokers/">
-      <i class="fas fa-exchange-alt"></i>
-      <h2>{{ locale.brokers }}</h2>
-    </a>
+<section class="home-section" id="catalog" aria-labelledby="catalog-title">
+  <div class="section-heading">
+    <h2 id="catalog-title">{{ home.catalog }}</h2>
+    <a class="text-link" href="{{ lang_root | append: 'submit-tool/' | relative_url }}">{{ locale.submission.title }}</a>
   </div>
-  <div class="section-item" id="soft">
-    <a href="/{{ page.lang }}/soft/">
-      <i class="fas fa-laptop-code"></i>
-      <h2>{{ locale.software }}</h2>
-    </a>
+  <div class="category-grid">
+    {% for category in site.data.catalog_sections %}
+      {% assign catalog = catalogs | where: 'section', category.slug | first %}
+      <a class="category-card" href="{{ lang_root | append: category.slug | append: '/' | relative_url }}">
+        <div class="category-top">
+          <span class="section-icon" aria-hidden="true"><i class="fa-solid {{ category.icon }}"></i></span>
+          <span class="category-count" aria-label="{{ locale.interface.entries }} {{ catalog.catalog.size }}">{{ catalog.catalog.size }}</span>
+        </div>
+        <h3>{{ locale[category.label] }}</h3>
+        <p>{{ locale.catalog_intro[category.slug] }}</p>
+      </a>
+    {% endfor %}
   </div>
-  <div class="section-item" id="market-data">
-    <a href="/{{ page.lang }}/market-data/">
-      <i class="fas fa-chart-line"></i>
-      <h2>{{ locale.marketdata }}</h2>
-    </a>
+</section>
+
+<section class="pedia-callout" aria-labelledby="pedia-title">
+  <div>
+    <h2 id="pedia-title">{{ locale.pedia }}</h2>
+    <p>{{ home.pedia }}</p>
+    <a class="button button-secondary" href="{{ pedia_url | relative_url }}">{{ home.open_pedia }}</a>
   </div>
-  <div class="section-item" id="community">
-    <a href="/{{ page.lang }}/community/">
-      <i class="fas fa-users"></i>
-      <h2>{{ locale.community }}</h2>
-    </a>
-  </div>
-  <div class="section-item" id="pedia">
-    <a href="/{{ page.lang }}/pedia/">
-      <i class="fas fa-book"></i>
-      <h2>{{ locale.pedia }}</h2>
-    </a>
-  </div>
-</div>
+  <ul class="alphabet-preview" aria-label="{{ locale.interface.alphabet }}">
+    {% for letter_data in pedia.letters %}
+      {% assign letter = letter_data[0] %}
+      <li><a href="{{ pedia_url | append: letter | append: '/' | relative_url }}">{{ letter | upcase }}</a></li>
+    {% endfor %}
+  </ul>
+</section>

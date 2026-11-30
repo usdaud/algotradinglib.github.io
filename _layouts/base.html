@@ -1,256 +1,144 @@
 {% assign locale = page.locale %}
+{% assign language = page.lang | default: 'en' %}
+{% assign lang_root = '/' | append: language | append: '/' %}
+{% assign path_parts = page.url | split: '/' %}
+{% assign current_section = path_parts[2] %}
+{% assign description = page.description | default: locale.home_page.description %}
+{% assign canonical = page.canonical_url | default: page.url | absolute_url %}
+{% assign repo_url = 'https://github.com/' | append: site.repository %}
 <!DOCTYPE html>
-<html lang="{{ page.lang }}">
+<html lang="{{ language }}">
 <head>
-    <script>
-        // Apply theme immediately to prevent flash
-        (function() {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                // Add inline styles for immediate effect
-                document.documentElement.style.setProperty('--bg-primary', '#0f172a');
-                document.documentElement.style.setProperty('--bg-secondary', '#1e293b');
-                document.documentElement.style.setProperty('--bg-card', '#334155');
-                document.documentElement.style.setProperty('--text-primary', '#f1f5f9');
-                document.documentElement.style.setProperty('--text-secondary', '#cbd5e1');
-                document.documentElement.style.setProperty('--text-muted', '#94a3b8');
-                document.documentElement.style.setProperty('--border-color', '#475569');
-                document.documentElement.style.setProperty('--accent-primary', '#60a5fa');
-                document.documentElement.style.setProperty('--accent-secondary', '#3b82f6');
-            }
-        })();
-    </script>
-    
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DD1JG52GX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-6DD1JG52GX');
-    </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
-    <link rel="alternate icon" type="image/x-icon" href="{{ '/assets/images/favicon.ico' | relative_url }}">
-    <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ locale.title }} - Open encyclopedia for algorithmic trading{% endif %}">
-    <meta name="keywords" content="algorithmic trading, algo trading, trading software, market data, brokers, quantitative finance">
-    <meta name="author" content="AlgoTradingLib">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{% if page.canonical_url %}{{ page.canonical_url }}{% else %}{{ site.url }}{{ page.url }}{% endif %}">
-    <meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ locale.title }}{% endif %}">
-    <meta property="og:description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ locale.title }} - Open encyclopedia for algorithmic trading{% endif %}">
-    <meta property="og:image" content="{{ site.url }}/assets/images/github_preview.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="{% if page.lang == 'en' %}en_US{% elsif page.lang == 'ru' %}ru_RU{% elsif page.lang == 'zh' %}zh_CN{% endif %}">
-    <meta property="og:site_name" content="{{ locale.title }}">
-    
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="{% if page.canonical_url %}{{ page.canonical_url }}{% else %}{{ site.url }}{{ page.url }}{% endif %}">
-    <meta name="twitter:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ locale.title }}{% endif %}">
-    <meta name="twitter:description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ locale.title }} - Open encyclopedia for algorithmic trading{% endif %}">
-    <meta name="twitter:image" content="{{ site.url }}/assets/images/github_preview.png">
-    
-    <!-- Additional SEO -->
-    <meta name="robots" content="index, follow">
-    <meta name="googlebot" content="index, follow">
-    {% if page.lang %}
-    <meta http-equiv="Content-Language" content="{{ page.lang }}">
-    {% endif %}
-    
-    <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    {% if page.canonical_url %}
-    <link rel="canonical" href="{{ page.canonical_url }}" />
-    {% endif %}
-    {% if page.hreflang_urls %}
-      {% for hreflang in page.hreflang_urls %}
-    <link rel="alternate" hreflang="{{ hreflang.lang }}" href="{{ hreflang.url }}" />
-      {% endfor %}
-      {% if page.canonical_url %}
-    <link rel="alternate" hreflang="x-default" href="{{ page.canonical_url }}" />
-      {% endif %}
-    {% endif %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: locale.title | escape }}{% unless page.layout == 'home' %} · AlgoTradingLib{% endunless %}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ canonical }}">
+  {% for alternate in page.hreflang_urls %}
+  <link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ alternate.url }}">
+  {% endfor %}
+  {% if page.layout == 'home' %}
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  {% endif %}
+  <meta property="og:type" content="{% if page.layout == 'base' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:title" content="{{ page.title | default: locale.title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:image" content="{{ '/assets/images/github_preview.png' | absolute_url }}">
+  <meta property="og:site_name" content="AlgoTradingLib">
+  <meta property="og:locale" content="{% case language %}{% when 'ru' %}ru_RU{% when 'zh' %}zh_CN{% else %}en_US{% endcase %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+  <link rel="alternate icon" type="image/x-icon" href="{{ '/assets/images/favicon.ico' | relative_url }}">
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  {% if page.url == '/' %}
+  <script>
+    const preferredLanguage = (navigator.languages || [navigator.language])
+      .map(language => language.split('-')[0])
+      .find(language => ['en', 'ru', 'zh'].includes(language));
+    if (preferredLanguage && preferredLanguage !== 'en') {
+      window.location.replace({{ '/' | relative_url | jsonify }} + preferredLanguage + '/');
+    }
+  </script>
+  {% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DD1JG52GX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-6DD1JG52GX');
+  </script>
 </head>
 <body>
-    <header id="sticky-header">
-        <div class="header-content">
-            <div class="logo-container">
-                <a href="{{ "/" | append: page.lang | relative_url }}" class="logo">
-                    <img src="{{ "/assets/images/favicon.svg" | relative_url }}" alt="AlgoTradingLib Logo">
+  <a class="skip-link" href="#content">{{ locale.interface.skip_content }}</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{ lang_root | relative_url }}">
+        <img src="{{ '/assets/images/favicon.svg' | relative_url }}" alt="" width="34" height="34">
+        <span>AlgoTradingLib</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="{{ locale.interface.navigation }}">
+        {% for category in site.data.catalog_sections %}
+        <a href="{{ lang_root | append: category.slug | append: '/' | relative_url }}"{% if current_section == category.slug %} aria-current="page"{% endif %}>{{ locale[category.label] }}</a>
+        {% endfor %}
+        <a href="{{ lang_root | append: 'pedia/' | relative_url }}"{% if current_section == 'pedia' %} aria-current="{% if page.layout == 'section_index' %}page{% else %}location{% endif %}"{% endif %}>{{ locale.pedia }}</a>
+      </nav>
+
+      <div class="header-actions">
+        <details class="language-menu">
+          <summary aria-label="{{ locale.interface.language }}">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            {{ language | upcase }}
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </summary>
+          <ul>
+            {% assign languages = 'en,ru,zh' | split: ',' %}
+            {% for code in languages %}
+              {% capture language_url %}/{{ code }}/{% if current_section %}{{ current_section }}/{% endif %}{% endcapture %}
+              <li>
+                <a href="{{ language_url | relative_url }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == language %} aria-current="true"{% endif %}>
+                  {% case code %}{% when 'en' %}English{% when 'ru' %}Русский{% when 'zh' %}中文{% endcase %}
                 </a>
-                <h1 class="site-title">{{ locale.title }}</h1>
-            </div>
-            
-            <button class="menu-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            
-            <nav class="main-nav">
-                <ul>
-                    {% assign site_addr = site.url | default: '' %}
-                    {% assign home_url = site_addr | append: '/' | append: page.lang %}
-                    {% assign current_url = page.url | remove_first: '/' | split: '/' %}
-                    {% assign current_section = current_url[1] | default: '' %}
-                    <li>
-                        <a href="{{ home_url }}" {% if current_url.size <= 1 %}class="active"{% endif %}>
-                            {{ locale.home }}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ home_url }}/soft/" {% if current_section == 'soft' %}class="active"{% endif %}>
-                            {{ locale.software }}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ home_url }}/brokers/" {% if current_section == 'brokers' %}class="active"{% endif %}>
-                            {{ locale.brokers }}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ home_url }}/market-data/" {% if current_section == 'market-data' %}class="active"{% endif %}>
-                            {{ locale.marketdata }}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ home_url }}/community/" {% if current_section == 'community' %}class="active"{% endif %}>
-                            {{ locale.community }}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ home_url }}/pedia/" {% if current_section == 'pedia' %}class="active"{% endif %}>
-                            {{ locale.pedia }}
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+        <button class="icon-button theme-toggle" type="button" aria-label="{{ locale.interface.dark_mode }}" aria-pressed="false" hidden>
+          <i class="fa-regular fa-moon" aria-hidden="true"></i>
+          <i class="fa-regular fa-sun" aria-hidden="true"></i>
+        </button>
+        <a class="button header-submit" href="{{ lang_root | append: 'submit-tool/' | relative_url }}" aria-label="{{ locale.submission.title }}"{% if page.layout == 'submit_tool' %} aria-current="page"{% endif %}>
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          <span>{{ locale.submission.title }}</span>
+        </a>
+        <button class="icon-button menu-toggle" type="button" aria-label="{{ locale.interface.navigation }}" aria-expanded="false" aria-controls="main-nav" hidden>
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        {% include breadcrumbs.html %}
-        {{ content }}
-    </main>
+  <main id="content" class="shell site-main{% if page.layout == 'home' %} home-main{% endif %}" tabindex="-1">
+    {% unless page.layout == 'home' %}
+      {% include breadcrumbs.html %}
+    {% endunless %}
+    {% if page.layout == 'base' %}
+    <article class="prose">
+      {{ content }}
+    </article>
+    {% else %}
+      {{ content }}
+    {% endif %}
+  </main>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-left">
-                <div class="footer-controls">
-                    <div class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
-                        <i class="fas fa-sun"></i>
-                        <i class="fas fa-moon"></i>
-                    </div>
-                    <div class="language-selector">
-                        <select id="lang-select">
-                            <option value="en" {% if page.lang == "en" %}selected{% endif %}>English</option>
-                            <option value="ru" {% if page.lang == "ru" %}selected{% endif %}>Русский</option>
-                            <option value="zh" {% if page.lang == "zh" %}selected{% endif %}>中文</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="footer-subscribe">
-                    <a href="{{ "/" | append: page.lang | append: "/subscribe/" | relative_url }}">
-                        <i class="fas fa-envelope"></i>
-                        {{ locale.subscribe }}
-                    </a>
-                </div>
-            </div>
-            <div class="footer-right">
-                <p>&copy; {{ site.time | date: '%Y' }} {{ locale.footer_copyright }}</p>
-                <p>{{ locale.footer_contact }}: <a href="https://t.me/usdaud" target="_blank" rel="noopener noreferrer">@usdaud</a> (Telegram)</p>
-                <p>
-                    <a href="https://github.com/usdaud/algotradinglib.github.io" target="_blank" rel="noopener noreferrer">
-                        {{ locale.contribute }}
-                        <img src="{{ '/assets/images/github-icon.svg' | relative_url }}" alt="GitHub" class="github-icon">
-                    </a>
-                </p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        function toggleTheme() {
-            const element = document.documentElement;
-            const currentTheme = element.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            if (newTheme === 'dark') {
-                element.setAttribute('data-theme', 'dark');
-                // Apply dark theme CSS variables immediately
-                element.style.setProperty('--bg-primary', '#0f172a');
-                element.style.setProperty('--bg-secondary', '#1e293b');
-                element.style.setProperty('--bg-card', '#334155');
-                element.style.setProperty('--text-primary', '#f1f5f9');
-                element.style.setProperty('--text-secondary', '#cbd5e1');
-                element.style.setProperty('--text-muted', '#94a3b8');
-                element.style.setProperty('--border-color', '#475569');
-                element.style.setProperty('--accent-primary', '#60a5fa');
-                element.style.setProperty('--accent-secondary', '#3b82f6');
-            } else {
-                element.setAttribute('data-theme', '');
-                // Reset to light theme (remove inline styles)
-                element.style.removeProperty('--bg-primary');
-                element.style.removeProperty('--bg-secondary');
-                element.style.removeProperty('--bg-card');
-                element.style.removeProperty('--text-primary');
-                element.style.removeProperty('--text-secondary');
-                element.style.removeProperty('--text-muted');
-                element.style.removeProperty('--border-color');
-                element.style.removeProperty('--accent-primary');
-                element.style.removeProperty('--accent-secondary');
-            }
-            
-            localStorage.setItem('theme', newTheme);
-        }
-
-        $(document).ready(function() {
-            var header = $("#sticky-header");
-            var sticky = header.offset().top;
-
-            $(window).scroll(function() {
-                if (window.pageYOffset > sticky) {
-                    header.addClass("sticky");
-                } else {
-                    header.removeClass("sticky");
-                }
-            });
-
-            $("#lang-select").change(function() {
-                var selectedLang = $(this).val();
-                var currentPath = window.location.pathname;
-                var parts = currentPath.split('/');
-                parts[1] = selectedLang;
-                var newPath = parts.join('/');
-                window.location.href = newPath;
-            });
-
-            $(".menu-toggle").click(function() {
-                $(".main-nav").toggleClass("active");
-                $(this).toggleClass("active");
-                $("body").toggleClass("menu-open");
-            });
-
-            $(".main-nav a").click(function() {
-                $(".main-nav").removeClass("active");
-                $(".menu-toggle").removeClass("active");
-                $("body").removeClass("menu-open");
-            });
-        });
-    </script>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="{{ lang_root | relative_url }}">
+          <img src="{{ '/assets/images/favicon.svg' | relative_url }}" alt="" width="30" height="30">
+          <span>AlgoTradingLib</span>
+        </a>
+        <p class="copyright">&copy; {{ site.time | date: '%Y' }} AlgoTradingLib. {{ locale.footer_copyright }}</p>
+      </div>
+      <nav aria-label="{{ locale.interface.footer_navigation }}">
+        <a href="{{ lang_root | append: 'submit-tool/' | relative_url }}">{{ locale.submission.title }}</a>
+        <a href="{{ lang_root | append: 'subscribe/' | relative_url }}">{{ locale.subscribe }}</a>
+        <a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        <a href="https://t.me/usdaud" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

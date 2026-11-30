@@ -1,0 +1,100 @@
+---
+layout: base
+---
+{% assign labels = page.locale.submission %}
+{% assign issue_url = 'https://github.com/' | append: site.repository | append: '/issues/new' %}
+<header class="page-heading">
+  <h1>{{ labels.title }}</h1>
+  <p>{{ labels.intro }}</p>
+</header>
+
+<div class="submission-layout">
+  <section class="panel submission-panel" aria-label="{{ labels.details }}">
+    <div data-submission-fallback>
+      <p>{{ labels.fallback }}</p>
+      <a class="button" href="{{ issue_url }}?template=catalog-product.md">{{ labels.open_github }}</a>
+    </div>
+    <form id="catalog-submission" action="{{ issue_url }}" method="get"
+          data-text-required="{{ labels.text_required | escape }}" data-url-required="{{ labels.url_required | escape }}" hidden>
+      <div class="form-grid">
+        <div class="field">
+          <label for="product-name">{{ labels.name }}</label>
+          <input id="product-name" name="product" type="text" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="product-category">{{ labels.category }}</label>
+          <select id="product-category" name="category" required>
+            <option value="" disabled selected>{{ labels.choose_category }}</option>
+            {% for category in site.data.catalog_sections %}
+              <option value="{{ category.slug }}">{{ page.locale[category.label] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="product-website">{{ labels.website }}</label>
+          <input id="product-website" name="website" type="url" placeholder="https://" maxlength="240" required>
+        </div>
+        <div class="field field-full">
+          <label for="product-publisher">{{ labels.publisher }}</label>
+          <input id="product-publisher" name="publisher" type="text" maxlength="100" required>
+        </div>
+        <div class="field field-full">
+          <label for="product-publisher-url">{{ labels.publisher_url }}</label>
+          <input id="product-publisher-url" name="publisher-url" type="url" placeholder="https://" maxlength="240" aria-describedby="publisher-help" required>
+          <small id="publisher-help">{{ labels.publisher_help }}</small>
+        </div>
+        <div class="field field-full">
+          <label for="product-purpose">{{ labels.purpose }}</label>
+          <textarea id="product-purpose" name="purpose" rows="3" maxlength="400" aria-describedby="purpose-help" required></textarea>
+          <small id="purpose-help">{{ labels.purpose_help }}</small>
+        </div>
+        <div class="field field-full">
+          <label for="product-access">{{ labels.review_url }}</label>
+          <input id="product-access" name="review-url" type="url" placeholder="https://" maxlength="240" aria-describedby="review-url-help" required>
+          <small id="review-url-help">{{ labels.review_url_help }}</small>
+        </div>
+        <div class="field field-full">
+          <label for="product-relationship">{{ labels.relationship }}</label>
+          <select id="product-relationship" name="relationship" required>
+            <option value="" disabled selected>{{ labels.choose_relationship }}</option>
+            <option value="team">{{ labels.team }}</option>
+            <option value="recommendation">{{ labels.recommend }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="submission-actions">
+        <button class="button" type="submit" aria-describedby="submission-public-note">
+          <i class="fa-brands fa-github" aria-hidden="true"></i> {{ labels.continue }}
+        </button>
+        <p id="submission-public-note">{{ labels.public_note }}</p>
+      </div>
+    </form>
+    <div class="manual-draft" id="manual-draft" hidden>
+      <div class="field">
+        <label for="issue-draft">{{ labels.draft_label }}</label>
+        <textarea id="issue-draft" rows="7" aria-describedby="draft-hint" readonly></textarea>
+        <small id="draft-hint">{{ labels.draft_hint }}</small>
+      </div>
+      <a data-open-issue class="button button-secondary" href="{{ issue_url }}" target="_blank" rel="noopener noreferrer">{{ labels.open_github }}</a>
+    </div>
+  </section>
+
+  <aside class="review-panel" aria-labelledby="review-title">
+    <h2 id="review-title">{{ labels.review_title }}</h2>
+    <ol class="review-steps">
+      <li>
+        <span class="step-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+        <div><h3>{{ labels.check_title }}</h3><p>{{ labels.check }}</p></div>
+      </li>
+      <li>
+        <span class="step-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+        <div><h3>{{ labels.verify_title }}</h3><p>{{ labels.verify }}</p></div>
+      </li>
+      <li>
+        <span class="step-icon" aria-hidden="true"><i class="fa-regular fa-file-lines"></i></span>
+        <div><h3>{{ labels.publish_title }}</h3><p>{{ labels.publish }}</p></div>
+      </li>
+    </ol>
+  </aside>
+</div>
+<script src="{{ '/assets/js/submission.js' | relative_url }}" defer></script>

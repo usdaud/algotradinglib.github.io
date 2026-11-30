@@ -1,0 +1,12 @@
+- slug: soft
+  label: software
+  icon: fa-code
+- slug: brokers
+  label: brokers
+  icon: fa-building-columns
+- slug: market-data
+  label: marketdata
+  icon: fa-chart-column
+- slug: community
+  label: community
+  icon: fa-users

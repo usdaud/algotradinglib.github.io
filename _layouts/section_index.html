@@ -2,102 +2,27 @@
 layout: base
 ---
 {% assign locale = page.locale %}
-<h1>{{ page.title }}</h1>
+<header class="page-heading">
+  <h1>{{ page.title }}</h1>
+  <p>{{ locale.home_page.pedia }}</p>
+</header>
 
 {% include pedia_search.html %}
-
-<div id="pedia-search-results" style="display:none;">
-  <ul id="pedia-search-list"></ul>
-  <p id="pedia-search-no-results" style="display:none;color:var(--text-muted);">{{ locale.search }} — 0</p>
+<div id="pedia-results" data-index="{{ page.url | append: 'search.json' | relative_url }}"
+     data-baseurl="{{ site.baseurl }}" data-search-error="{{ locale.interface.search_unavailable | escape }}" hidden>
+  <ul id="pedia-list" class="article-list"></ul>
+  <p id="pedia-empty" class="empty-state" role="status" data-empty="{{ locale.interface.no_results | escape }}" hidden>{{ locale.interface.no_results }}</p>
 </div>
 
-<div id="pedia-letter-grid" class="letter-grid">
+<ul id="pedia-letter-grid" class="letter-grid" aria-label="{{ locale.interface.alphabet }}">
   {% for letter_data in page.letters %}
     {% assign letter = letter_data[0] %}
-    {% assign count = letter_data[1] %}
-    <div class="letter-item">
-      <a href="{{ letter | append: '/' }}">
-        <span class="letter">{{ letter | upcase }}</span>
-        <span class="count">{{ count }}</span>
+    <li>
+      <a class="letter-item" href="{{ letter | append: '/' }}">
+        <span>{{ letter | upcase }}</span>
+        <small>{{ letter_data[1] }}</small>
       </a>
-    </div>
+    </li>
   {% endfor %}
-</div>
-
-<script>
-(function() {
-  var input = document.getElementById('pedia-filter');
-  if (!input) return;
-
-  var letterGrid = document.getElementById('pedia-letter-grid');
-  var searchResults = document.getElementById('pedia-search-results');
-  var searchList = document.getElementById('pedia-search-list');
-  var noResults = document.getElementById('pedia-search-no-results');
-  var articles = null;
-  var loading = false;
-  var timeout;
-  var MAX_RESULTS = 50;
-
-  function loadArticles(callback) {
-    if (articles) return callback();
-    if (loading) return;
-    loading = true;
-    fetch('search.json')
-      .then(function(r) { return r.json(); })
-      .then(function(data) {
-        articles = data;
-        loading = false;
-        callback();
-      })
-      .catch(function() { loading = false; });
-  }
-
-  function doFilter() {
-    var q = input.value.toLowerCase().trim();
-    if (!q) {
-      letterGrid.style.display = '';
-      searchResults.style.display = 'none';
-      searchList.innerHTML = '';
-      noResults.style.display = 'none';
-      return;
-    }
-
-    if (!articles) {
-      loadArticles(doFilter);
-      return;
-    }
-
-    letterGrid.style.display = 'none';
-    searchResults.style.display = '';
-
-    var matches = [];
-    for (var i = 0; i < articles.length; i++) {
-      if (articles[i].title.toLowerCase().indexOf(q) !== -1) {
-        matches.push(articles[i]);
-        if (matches.length >= MAX_RESULTS) break;
-      }
-    }
-
-    if (matches.length === 0) {
-      searchList.innerHTML = '';
-      noResults.style.display = '';
-    } else {
-      noResults.style.display = 'none';
-      var html = '';
-      for (var j = 0; j < matches.length; j++) {
-        html += '<li><a href="' + matches[j].url + '">' + matches[j].title + '</a></li>';
-      }
-      searchList.innerHTML = html;
-    }
-  }
-
-  input.addEventListener('input', function() {
-    clearTimeout(timeout);
-    timeout = setTimeout(doFilter, 200);
-  });
-
-  input.addEventListener('focus', function() {
-    loadArticles(function() {});
-  });
-})();
-</script>
+</ul>
+<script src="{{ '/assets/js/pedia.js' | relative_url }}" defer></script>
