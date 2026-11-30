@@ -86,7 +86,7 @@ For more information, visit Cayman Islands Government.
 
 Singapore's [real estate](../r/real_estate.md) [market](../m/market.md) has attracted numerous investors due to its stability, [transparency](../t/transparency.md), and growth potential. Foreign investors can purchase high-[value](../v/value.md) properties and enjoy the region's [economic growth](../e/economic_growth.md).
 
-For more information, visit Economic Development Board of Singapore.
+For more information, visit [Economic Development Board of Singapore](https://www.edb.gov.sg/).
 
 ### 3. Private Equity in Luxembourg
 
