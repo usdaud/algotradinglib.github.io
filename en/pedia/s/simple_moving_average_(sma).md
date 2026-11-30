@@ -8,15 +8,13 @@ SMA is a type of moving average that is calculated by taking the [arithmetic mea
 
 ### Definition and Calculation
 
-The Simple Moving Average is calculated using the following formula:
+Let `Cₜ` be the closing price of candle `t` and `n` the number of candles in the window. The SMA averages the current close and the previous `n − 1` closes.
 
-\[SMA = \frac{P_1 + P_2 + P_3 +... + P_n}{n}\]
+`SMAₜ = (Cₜ + Cₜ₋₁ + … + Cₜ₋ₙ₊₁) / n`
 
-Where:
-- \(P\) represents the price of the [asset](../a/asset.md) at different times (e.g., daily closing prices).
-- \(n\) is the number of time periods over which the SMA is calculated.
+The first value appears on candle `n`. For instance, a [5-day SMA](../1/5-day_sma.md) first appears on the fifth daily candle.
 
-For instance, a [5-day SMA](../1/5-day_sma.md) is computed by summing the closing prices of the past five days and dividing by five.
+{% include indicator_chart.html id="sma" %}
 
 ### Example Calculation
 
@@ -27,8 +25,7 @@ Assume we have the closing prices of a stock over the last five days as follows:
 - Day 4: $154
 - Day 5: $155
 
-The [5-day SMA](../1/5-day_sma.md) [will](../w/will.md) be:
-\[SMA = \frac{150 + 152 + 153 + 154 + 155}{5} = 152.8\]
+The [5-day SMA](../1/5-day_sma.md) on day 5 is `(150 + 152 + 153 + 154 + 155) / 5 = 152.8`.
 
 ## Significance of SMA
 

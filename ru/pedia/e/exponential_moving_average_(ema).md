@@ -8,25 +8,19 @@
 
 ### Формула
 
-Формула расчёта EMA включает несколько шагов. Базовая формула EMA для заданного дня:
+EMA на свече `t` объединяет её цену закрытия `Cₜ` и EMA предыдущей свечи.
 
-\[ \text{EMA}_n = ( \text{Цена}_t - \text{EMA}_{t-1} ) \times \left( \frac{2}{n+1} \right) + \text{EMA}_{t-1} \]
-
-где:
-- \(\text{EMA}_n\) — EMA текущего периода.
-- \(\text{Цена}_t\) — сегодняшняя цена.
-- \(\text{EMA}_{t-1}\) — EMA предыдущего периода.
-- \(n\) — количество дней в EMA.
+`EMAₜ = α × Cₜ + (1 − α) × EMAₜ₋₁`, где `α = 2 / (n + 1)`, а `n` — период в свечах.
 
 ### Инициализация
 
-Начальное значение EMA можно рассчитать, взяв простую скользящую среднюю первых 'n' цен:
-
-\[ \text{EMA}_0 = \frac{\sum_{i=1}^n \text{Цена}_i}{n} \]
+Первое значение EMA появляется на свече `n` и равно простому среднему первых `n` цен закрытия. Рекуррентный расчёт начинается со свечи `n + 1`.
 
 ### Коэффициент сглаживания
 
-Коэффициент сглаживания (также известный как весовой множитель), \( \frac{2}{n+1} \), определяет вес текущей цены относительно прошлых цен. Для 10-дневной EMA коэффициент сглаживания составит \( \frac{2}{10+1} = 0,1818 \).
+Коэффициент сглаживания определяет вес текущей цены. Для 10-дневной EMA `α = 2 / 11 ≈ 0,1818`.
+
+{% include indicator_chart.html id="ema" %}
 
 ## Применения
 
@@ -107,14 +101,20 @@ EMA часто комбинируют с другими техническими
 import pandas as pd
 
 def calculate_ema(data, period):
-    """
-    Расчёт экспоненциальной скользящей средней (EMA) для заданного периода.
+    """EMA с инициализацией по первым period ценам закрытия."""
+    if period < 1:
+        raise ValueError("period must be positive")
 
-    :param data: Pandas DataFrame с колонкой 'Close'.
-    :param period: Количество периодов для расчёта EMA.
-    :return: Pandas Series, представляющая EMA.
-    """
-    return data['Close'].ewm(span=period, adjust=False).mean()
+    closes = data["Close"]
+    ema = pd.Series(float("nan"), index=closes.index)
+    if len(closes) < period:
+        return ema
+
+    ema.iloc[period - 1] = closes.iloc[:period].mean()
+    alpha = 2 / (period + 1)
+    for i in range(period, len(closes)):
+        ema.iloc[i] = alpha * closes.iloc[i] + (1 - alpha) * ema.iloc[i - 1]
+    return ema
 
 # Пример использования
 data = pd.read_csv('historical_prices.csv')

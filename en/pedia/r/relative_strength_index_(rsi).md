@@ -4,29 +4,14 @@ The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument
 
 ## Calculation of RSI
 
-The RSI is calculated using the following formula:
+Wilder's RSI compares smoothed [gains](../g/gain.md) and losses in closing prices. Its usual period is `n = 14` candles.
 
-RSI = 100 - [100 / (1 + RS)]
+1. For each change `Δ = Cₜ − Cₜ₋₁`, take `gain = max(Δ, 0)` and `loss = max(−Δ, 0)`.
+2. Average the first `n` gains and losses separately to initialize `G` and `L`. The first RSI needs `n + 1` closing prices.
+3. For each later candle, apply Wilder's smoothing. Set `G = ((n − 1) × G_previous + gain) / n` and `L = ((n − 1) × L_previous + loss) / n`.
+4. Compute `RSI = 100 × G / (G + L)`. With only gains the value is 100. With only losses it is 0. The chart uses 50 when both averages are zero.
 
-Where RS ([Relative Strength](../r/relative_strength.md)) is the average of `n` periods' up closes divided by the average of `n` periods' down closes.
-
-Specifically, the RSI is calculated as follows:
-
-1. **Calculate the Up and Down Moves**:
- - Up Move = Today's Close - Yesterday's Close (if positive, otherwise it is zero)
- - Down Move = Yesterday's Close - Today's Close (if positive, otherwise it is zero)
-
-2. **Calculate the Average [Gain](../g/gain.md) and Loss**:
- - Average [Gain](../g/gain.md) = (Sum of Gains over `n` periods) / `n`
- - Average Loss = (Sum of Losses over `n` periods) / `n`
-
-3. **Calculate the [Relative Strength](../r/relative_strength.md) (RS)**:
- - RS = Average [Gain](../g/gain.md) / Average Loss
-
-4. **Calculate the RSI**:
- - RSI = 100 - [100 / (1 + RS)]
-
-Typically, the [value](../v/value.md) of `n` is set to 14 periods for a standard RSI calculation.
+{% include indicator_chart.html id="rsi" %}
 
 ## Interpretation of RSI Values
 

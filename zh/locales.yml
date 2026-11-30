@@ -33,6 +33,16 @@ interface:
   search_unavailable: 搜索暂时不可用。请重试或按字母浏览。
   first_name: 名字
   email: 电子邮箱
+indicator_chart:
+  daily: 日线
+  period: 周期（K 线根数）
+  deviation: 标准差倍数
+  close: 收盘
+  upper: 上轨
+  middle: 中轨
+  lower: 下轨
+  loading: 正在加载历史行情…
+  unavailable: 图表加载失败。请刷新页面重试。
 home_page:
   title: 算法交易
   accent: 工具与百科

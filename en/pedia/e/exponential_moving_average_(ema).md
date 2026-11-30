@@ -8,25 +8,19 @@ The Exponential Moving Average (EMA) is a type of moving average used in [techni
 
 ### Formula
 
-The formula for calculating the EMA involves [multiple](../m/multiple.md) steps. The basic formula for the EMA for a given day is:
+The EMA on candle `t` combines its closing price `Cₜ` with the EMA from the previous candle.
 
-\[ \text{EMA}_n = ( \text{Price}_t - \text{EMA}_{t-1} ) \times \left( \frac{2}{n+1} \right) + \text{EMA}_{t-1} \]
-
-where:
-- \(\text{EMA}_n\) is the EMA of the current period.
-- \(\text{Price}_t\) is today's price.
-- \(\text{EMA}_{t-1}\) is the EMA of the previous period.
-- \(n\) is the number of days in the EMA.
+`EMAₜ = α × Cₜ + (1 − α) × EMAₜ₋₁`, where `α = 2 / (n + 1)` and `n` is the period in candles.
 
 ### Initialization
 
-The initial EMA [value](../v/value.md) can be calculated by taking the Simple Moving Average of the first 'n' prices:
-
-\[ \text{EMA}_0 = \frac{\sum_{i=1}^n \text{Price}_i}{n} \]
+The first EMA appears on candle `n` and equals the simple average of the first `n` closes. The recurrence starts on candle `n + 1`.
 
 ### Smoothing Factor
 
-The smoothing [factor](../f/factor.md) (also known as the weighting [multiplier](../m/multiplier.md)), \( \frac{2}{n+1} \), determines the weight of the current price relative to past prices. For a [10-day EMA](../1/10-day_ema.md), the smoothing [factor](../f/factor.md) would be \( \frac{2}{10+1} = 0.1818 \).
+The smoothing [factor](../f/factor.md) determines the weight of the current close. For a [10-day EMA](../1/10-day_ema.md), `α = 2 / 11 ≈ 0.1818`.
+
+{% include indicator_chart.html id="ema" %}
 
 ## Applications
 
@@ -104,17 +98,23 @@ Adaptive EMAs adjust the smoothing [factor](../f/factor.md) based on [market](..
 For those who prefer [algorithmic trading](../a/algorithmic_trading.md), here's a simple Python implementation of the EMA using Pandas:
 
 ```python
-[import](../i/import.md) pandas as pd
+import pandas as pd
 
 def calculate_ema(data, period):
-    """
-    Calculate the Exponential Moving Average (EMA) for a given period.
-    
-    :param data: A Pandas DataFrame with a 'Close' column.
-    :param period: The number of periods to use for the EMA calculation.
-    :[return](../r/return.md): A Pandas Series representing the EMA.
-    """
-    [return](../r/return.md) data['Close'].ewm(span=period, adjust=False).mean()
+    """Compute an SMA-seeded EMA for an ordered series of closing prices."""
+    if period < 1:
+        raise ValueError("period must be positive")
+
+    closes = data["Close"]
+    ema = pd.Series(float("nan"), index=closes.index)
+    if len(closes) < period:
+        return ema
+
+    ema.iloc[period - 1] = closes.iloc[:period].mean()
+    alpha = 2 / (period + 1)
+    for i in range(period, len(closes)):
+        ema.iloc[i] = alpha * closes.iloc[i] + (1 - alpha) * ema.iloc[i - 1]
+    return ema
 
 # Example usage
 data = pd.read_csv('historical_prices.csv')

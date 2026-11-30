@@ -33,6 +33,16 @@ interface:
   search_unavailable: Search is temporarily unavailable. Try again or browse by letter.
   first_name: First name
   email: Email address
+indicator_chart:
+  daily: Daily candles
+  period: Period in candles
+  deviation: Band multiplier
+  close: Close
+  upper: Upper
+  middle: Middle
+  lower: Lower
+  loading: Loading candle history…
+  unavailable: The chart could not load. Try refreshing the page.
 home_page:
   title: Algorithmic
   accent: trading library.

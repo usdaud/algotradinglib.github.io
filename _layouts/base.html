@@ -52,6 +52,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  {% if content contains 'data-indicator-chart=' %}
+  <link rel="stylesheet" href="{{ '/assets/css/indicator-chart.css' | relative_url }}">
+  <script src="https://cdn.jsdelivr.net/npm/@stocksharp/indicators@4.0.0/dist/ssindicators.js" integrity="sha384-sUjW5bS+BdAT9qn98d0Ef4NPcl+JybI1IxQZBKLBPIP+xauQM7AG7cLqyJ4V05lA" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stocksharp/chart@2.6.3/dist/sschart.js" integrity="sha384-BBI3kOUTUXPZyB7Vk2uDN5b9qPAuEiqKZ+Uhic4w//OzdOd+ciqq0KNhb5motZMY" crossorigin="anonymous" defer></script>
+  <script src="{{ '/assets/js/indicator-chart.js' | relative_url }}" defer></script>
+  {% endif %}
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DD1JG52GX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];

@@ -1,0 +1,35 @@
+{% assign indicator = site.data.indicator_charts[include.id] %}
+{% assign chart_labels = page.locale.indicator_chart %}
+<figure class="indicator-chart" data-indicator-chart="{{ indicator.kind }}" data-history-url="{{ '/assets/data/market/kraken/btc-usd/1d.json' | relative_url }}">
+  <figcaption class="indicator-chart__caption">
+    <div class="indicator-chart__instrument">
+      <strong>BTC/USD</strong>
+      <span>{{ chart_labels.daily }}</span>
+      <a href="https://docs.kraken.com/api-reference/market-data/get-ohlc-data" rel="noopener noreferrer" target="_blank">Kraken</a>
+    </div>
+    <a href="https://github.com/StockSharp/JS-Charts" rel="noopener noreferrer" target="_blank">StockSharp JS-Charts</a>
+  </figcaption>
+  <div class="indicator-chart__controls" data-chart-controls hidden>
+    <label>
+      <span>{{ chart_labels.period }} <strong data-chart-param-value aria-hidden="true">{{ indicator.length }}</strong></span>
+      <input type="range" name="length" min="2" max="200" step="1" value="{{ indicator.length }}">
+    </label>
+    {% if indicator.width %}
+    <label>
+      <span>{{ chart_labels.deviation }} <strong data-chart-param-value aria-hidden="true">{{ indicator.width }}</strong></span>
+      <input type="range" name="width" min="0.5" max="5" step="0.1" value="{{ indicator.width }}">
+    </label>
+    {% endif %}
+  </div>
+  <div class="indicator-chart__values" data-chart-values hidden>
+    <time data-chart-time></time>
+    <span>{{ chart_labels.close }} <strong data-chart-close></strong></span>
+    {% for output in indicator.outputs %}
+    <span class="indicator-chart__line-value" data-chart-output="{{ output }}">
+      {{ chart_labels[output] | default: indicator.label }} <strong data-chart-value></strong>
+    </span>
+    {% endfor %}
+  </div>
+  <div class="indicator-chart__plot{% if include.id == 'rsi' %} indicator-chart__plot--with-pane{% endif %}" data-chart-plot role="img" aria-label="{{ indicator.label }} · BTC/USD · {{ chart_labels.daily }}" hidden></div>
+  <p class="indicator-chart__status" data-chart-status data-error="{{ chart_labels.unavailable | escape }}" role="status">{{ chart_labels.loading }}</p>
+</figure>

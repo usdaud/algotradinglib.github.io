@@ -9,16 +9,15 @@ The system includes three lines:
 2. **Upper Band (UB)**: This is calculated as the SMA plus a certain number of standard deviations (usually 2).
 3. **Lower Band (LB)**: This is calculated as the SMA minus the same number of standard deviations.
 
-The formulae are given below:
-- Middle Band (MB) = SMA(n-periods)
-- Upper Band (UB) = MB + ([standard deviation](../s/standard_deviation.md) of the n-period closing prices * 2)
-- Lower Band (LB) = MB - ([standard deviation](../s/standard_deviation.md) of the n-period closing prices * 2)
-
 ## Calculation Steps
 
-1. **Determine the Simple Moving Average (SMA)**: Compute the average of closing prices over a specific number of periods (commonly 20 days).
-2. **Calculate the [standard deviation](../s/standard_deviation.md) over the same periods**: This is used to measure the price [volatility](../v/volatility.md).
-3. **Upper and Lower Bands**: Add and subtract twice the [standard deviation](../s/standard_deviation.md) from the SMA to obtain the upper and lower bands.
+1. Set the middle band `MB` to the SMA of the last `n` closing prices.
+2. Calculate the population [standard deviation](../s/standard_deviation.md) `σ = √(Σ(Cᵢ − MB)² / n)` over those same closes.
+3. Place the upper band at `MB + k × σ` and the lower band at `MB − k × σ`.
+
+The first bands appear on candle `n`. The chart starts with `n = 20` and `k = 2`.
+
+{% include indicator_chart.html id="bollinger" %}
 
 ## Usage in Trading
 

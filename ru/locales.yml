@@ -33,6 +33,16 @@ interface:
   search_unavailable: Поиск временно недоступен. Повторите попытку или выберите букву.
   first_name: Имя
   email: Электронная почта
+indicator_chart:
+  daily: Дневные свечи
+  period: Период в свечах
+  deviation: Множитель ширины
+  close: Закрытие
+  upper: Верхняя
+  middle: Средняя
+  lower: Нижняя
+  loading: Загружаем историю свечей…
+  unavailable: График не загрузился. Попробуйте обновить страницу.
 home_page:
   title: Библиотека
   accent: алготрейдинга.
