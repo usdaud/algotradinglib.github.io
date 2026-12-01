@@ -1,0 +1,18 @@
+<section class="software-screenshots" id="software-screenshots" aria-labelledby="software-screenshots-title">
+  <h2 id="software-screenshots-title">{{ page.locale.interface.screenshots }}</h2>
+  <div class="screenshot-grid">
+    {% for screenshot in include.screenshots %}
+      {% assign caption = screenshot.caption[page.lang] | default: screenshot.caption.en %}
+      {% assign image_url = screenshot.image | relative_url %}
+      <figure>
+        <a class="screenshot-image" href="{{ image_url | escape }}" target="_blank" rel="noopener noreferrer">
+          <img src="{{ image_url | escape }}" alt="{{ caption | escape }}" width="{{ screenshot.width }}" height="{{ screenshot.height }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <figcaption>
+          <span>{{ caption | escape }}</span>
+          <a href="{{ screenshot.source | escape }}" target="_blank" rel="noopener noreferrer">{{ page.locale.interface.screenshot_source }}</a>
+        </figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>

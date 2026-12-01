@@ -475,6 +475,20 @@ i[aria-hidden="true"] { flex: none; }
 .catalog-item h2 a { color: inherit; text-decoration: none; }
 .catalog-item h2 a:hover { color: var(--accent); text-decoration: underline; }
 .catalog-item p { margin-block: .45rem 1rem; color: var(--text); overflow-wrap: anywhere; }
+.catalog-preview, .screenshot-grid figure {
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  overflow: hidden;
+}
+.catalog-preview { display: block; margin-bottom: .9rem; background: var(--canvas); }
+.catalog-preview:hover { border-color: var(--accent); }
+.catalog-preview img, .screenshot-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.catalog-preview img { aspect-ratio: 16 / 9; }
 .item-filters { margin-top: auto; }
 .integration-links {
   display: flex;
@@ -524,6 +538,22 @@ i[aria-hidden="true"] { flex: none; }
 .prose h2 { margin-block: 1.8rem .6rem; font-size: clamp(1.4rem, 3vw, 1.9rem); }
 .prose h3 { margin-block: 1.5rem .5rem; font-size: 1.3rem; }
 .prose p, .prose ul, .prose ol, .prose blockquote { margin: .85rem 0; }
+.software-screenshots { margin-top: 2.3rem; scroll-margin-top: 6rem; }
+.screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: .9rem;
+}
+.screenshot-grid figure { min-width: 0; margin: 0; background: var(--surface); }
+.screenshot-image { display: block; background: var(--canvas); }
+.screenshot-grid figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem .7rem;
+  padding: .6rem .75rem;
+  font-size: .875rem;
+}
 .prose ul, .prose ol { padding-inline-start: 1.45em; }
 .prose blockquote { padding: .25rem 1rem; border-inline-start: .2rem solid var(--accent); background: var(--surface-soft); }
 .prose pre, .prose code { font: .9em/1.6 ui-monospace, Consolas, monospace; background: var(--surface-soft); border-radius: .4rem; }
@@ -595,6 +625,31 @@ i[aria-hidden="true"] { flex: none; }
 .field textarea { resize: vertical; }
 .field input::placeholder, .field small { color: var(--muted); opacity: 1; }
 .field small, .submission-actions p { font-size: .875rem; line-height: 1.5; }
+
+.listing-options {
+  display: grid;
+  gap: .45rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.listing-options legend { margin-bottom: .35rem; padding: 0; font-size: .9375rem; font-weight: 800; }
+.listing-options label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .55rem .72rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--canvas);
+  cursor: pointer;
+}
+.listing-options label:hover, .listing-options label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--surface-soft);
+}
+.listing-options input { flex: none; margin: 0; accent-color: var(--accent); }
 
 .submission-actions {
   display: flex;

@@ -1,0 +1,611 @@
+amibroker:
+  - image: "/assets/images/software-screenshots/amibroker/workspace.gif"
+    source: "https://www.amibroker.com/guide/h_sheets.html"
+    width: 647
+    height: 516
+    caption:
+      en: "Workspace with several charts"
+      ru: "Рабочее пространство с несколькими графиками"
+      zh: "包含多个图表的工作区"
+  - image: "/assets/images/software-screenshots/amibroker/chart-tabs.gif"
+    source: "https://www.amibroker.com/guide/h_sheets.html"
+    width: 459
+    height: 161
+    caption:
+      en: "Chart sheet tabs"
+      ru: "Вкладки листов графиков"
+      zh: "图表工作表标签"
+
+atas:
+  - image: "/assets/images/software-screenshots/atas/chart-window.png"
+    source: "https://help.atas.net/en/support/solutions/articles/72000602255"
+    width: 1920
+    height: 1031
+    caption:
+      en: "Chart window with candlesticks"
+      ru: "Окно свечного графика"
+      zh: "K 线图窗口"
+  - image: "/assets/images/software-screenshots/atas/instrument-comparison.png"
+    source: "https://help.atas.net/en/support/solutions/articles/72000602255"
+    width: 1920
+    height: 1030
+    caption:
+      en: "Comparing instruments on one chart"
+      ru: "Сравнение инструментов на одном графике"
+      zh: "在同一张图表中比较交易品种"
+
+backtrader:
+  - image: "/assets/images/software-screenshots/backtrader/backtest.png"
+    source: "https://www.backtrader.com/docu/plotting/plotting/"
+    width: 1920
+    height: 993
+    caption:
+      en: "Backtest plot with price and trades"
+      ru: "График бэктеста с ценой и сделками"
+      zh: "包含价格和交易记录的回测图"
+
+blueshift:
+  - image: "/assets/images/software-screenshots/blueshift/strategy-editor.png"
+    source: "https://blueshift.quantinsti.com/docs/quickstart/"
+    width: 960
+    height: 419
+    caption:
+      en: "Strategy editor and backtest setup"
+      ru: "Редактор стратегии и настройки бэктеста"
+      zh: "策略编辑器与回测设置"
+
+chartiq:
+  - image: "/assets/images/software-screenshots/chartiq/candlestick-demo.png"
+    source: "https://demo.chartiq.com/"
+    width: 1350
+    height: 800
+    caption:
+      en: "Candlestick chart in the official demo"
+      ru: "Свечной график в официальном демо"
+      zh: "官方演示中的 K 线图"
+
+cqg:
+  - image: "/assets/images/software-screenshots/cqg/trading-workspace.jpg"
+    source: "https://news.cqg.com/workspaces/2017/08/building-your-first-page-cqg-integrated-client"
+    width: 678
+    height: 497
+    caption:
+      en: "Integrated Client workspace with charts and market depth"
+      ru: "Рабочее пространство Integrated Client с графиками и стаканом"
+      zh: "含图表和市场深度的 Integrated Client 工作区"
+
+ctrader:
+  - image: "/assets/images/software-screenshots/ctrader/web-workspace.png"
+    source: "https://help.ctrader.com/ctrader-web/interface/basics-and-layouts/"
+    width: 1265
+    height: 739
+    caption:
+      en: "Web trading workspace"
+      ru: "Рабочее пространство веб-терминала"
+      zh: "网页交易工作区"
+  - image: "/assets/images/software-screenshots/ctrader/trade-watch.png"
+    source: "https://help.ctrader.com/ctrader/interface/trade-watch/"
+    width: 1090
+    height: 254
+    caption:
+      en: "Trade Watch with open positions"
+      ru: "Панель Trade Watch с открытыми позициями"
+      zh: "显示持仓的 Trade Watch 面板"
+
+deltix:
+  - image: "/assets/images/software-screenshots/deltix/quantoffice-console.png"
+    source: "https://www.deltixlab.com/quantoffice/architecture/trading-console"
+    width: 1001
+    height: 440
+    caption:
+      en: "QuantOffice trading console"
+      ru: "Торговая консоль QuantOffice"
+      zh: "QuantOffice 交易控制台"
+
+dxtrade:
+  - image: "/assets/images/software-screenshots/dxtrade/web-terminal.png"
+    source: "https://dx.trade/dxtrade-xt/dxtrade-xt-web-trader/"
+    width: 1328
+    height: 674
+    caption:
+      en: "DXtrade XT web terminal with a chart and order book"
+      ru: "Веб-терминал DXtrade XT с графиком и стаканом"
+      zh: "含图表和订单簿的 DXtrade XT 网页终端"
+
+esignal:
+  - image: "/assets/images/software-screenshots/esignal/chart-trading.png"
+    source: "https://www.esignal.com/features/widgets"
+    width: 1199
+    height: 899
+    caption:
+      en: "Chart window with trading controls"
+      ru: "Окно графика с панелью торговли"
+      zh: "含交易控件的图表窗口"
+
+genesis:
+  - image: "/assets/images/software-screenshots/genesis/genesis-create-grid.png"
+    source: "https://learn.genesis.global/docs/develop/development-environment/launchpad/genesis-create/"
+    width: 1361
+    height: 558
+    caption:
+      en: "Configuring a real-time data grid in Genesis Create"
+      ru: "Настройка таблицы данных в Genesis Create"
+      zh: "在 Genesis Create 中配置实时数据表格"
+
+gocharting:
+  - image: "/assets/images/software-screenshots/gocharting/multi-chart-layout.webp"
+    source: "https://gocharting.com/blog/gocharting-news/gocharting-terminal-v2-now-available"
+    width: 2048
+    height: 1179
+    caption:
+      en: "Two synchronized charts in Terminal V2"
+      ru: "Два синхронизированных графика в Terminal V2"
+      zh: "Terminal V2 中的两张同步图表"
+  - image: "/assets/images/software-screenshots/gocharting/footprint-replay.webp"
+    source: "https://gocharting.com/blog/gocharting-news/gocharting-terminal-v2-now-available"
+    width: 1920
+    height: 1106
+    caption:
+      en: "Bar Replay on a footprint chart"
+      ru: "Повтор свечей на кластерном графике"
+      zh: "足迹图上的 K 线回放"
+
+ibridgepy:
+  - image: "/assets/images/software-screenshots/ibridgepy/python-backtest-example.jpg"
+    source: "https://www.interactivebrokers.com/campus/wp-content/uploads/sites/2/2024/01/2024-WB-0026-IBridgePy-February-12-2024-v2.pdf#page=9"
+    width: 1770
+    height: 1028
+    caption:
+      en: "Python backtest example from the IBridgePy webinar"
+      ru: "Пример бэктеста на Python из вебинара IBridgePy"
+      zh: "IBridgePy 网络研讨会中的 Python 回测示例"
+
+jforex:
+  - image: "/assets/images/software-screenshots/jforex/jforex4-workspace.png"
+    source: "https://www.dukascopy.com/land/JForex4/?lang=en"
+    width: 1226
+    height: 706
+    caption:
+      en: "JForex 4 workspace preview"
+      ru: "Рабочее пространство JForex 4 в официальном демо"
+      zh: "JForex 4 工作区预览"
+
+jigsaw_trading:
+  - image: "/assets/images/software-screenshots/jigsaw_trading/candlestick-chart.jpg"
+    source: "https://daytradr.jigsawtrading.com/charts.html"
+    width: 1797
+    height: 1197
+    caption:
+      en: "Daytradr candlestick chart"
+      ru: "Свечной график Daytradr"
+      zh: "Daytradr K 线图"
+  - image: "/assets/images/software-screenshots/jigsaw_trading/depth-and-sales.jpg"
+    source: "https://daytradr.jigsawtrading.com/dands.html"
+    width: 703
+    height: 689
+    caption:
+      en: "Depth & Sales order book"
+      ru: "Стакан Depth & Sales"
+      zh: "Depth & Sales 订单簿"
+
+kite_zerodha:
+  - image: "/assets/images/software-screenshots/kite_zerodha/order-entry.png"
+    source: "https://kite.trade/docs/kite/orders/"
+    width: 497
+    height: 392
+    caption:
+      en: "Order entry window"
+      ru: "Окно выставления заявки"
+      zh: "下单窗口"
+
+lightweight_charts:
+  - image: "/assets/images/software-screenshots/lightweight_charts/candlesticks-and-volume.png"
+    source: "https://tradingview.github.io/lightweight-charts/tutorials/demos/volume-overlay"
+    width: 1260
+    height: 700
+    caption:
+      en: "Candlestick and volume example rendered with Lightweight Charts"
+      ru: "Свечи и объём, отрисованные Lightweight Charts"
+      zh: "用 Lightweight Charts 渲染的 K 线与成交量"
+
+livevol:
+  - image: "/assets/images/software-screenshots/livevol/analytics-workspace.jpg"
+    source: "https://www.youtube.com/watch?v=QNfc2P2y4MQ"
+    width: 1280
+    height: 720
+    caption:
+      en: "Options analytics workspace in a Cboe tutorial"
+      ru: "Рабочее пространство опционной аналитики в обучающем видео Cboe"
+      zh: "Cboe 教程中的期权分析工作区"
+
+marketcetera:
+  - image: "/assets/images/software-screenshots/marketcetera/platform-architecture.jpg"
+    source: "https://www.itmedia.co.jp/enterprise/articles/0901/15/news080.html"
+    width: 427
+    height: 271
+    caption:
+      en: "Diagram of Marketcetera components and order routing"
+      ru: "Схема компонентов Marketcetera и маршрутизации заявок"
+      zh: "Marketcetera 组件和订单路由图"
+
+metastock:
+  - image: "/assets/images/software-screenshots/metastock/chart-and-indicators.jpg"
+    source: "https://cdn.metastock.com/i/ms-brochure-0520.pdf#page=6"
+    width: 599
+    height: 374
+    caption:
+      en: "MetaStock chart and indicator panels"
+      ru: "График и панели индикаторов MetaStock"
+      zh: "MetaStock 图表和指标面板"
+  - image: "/assets/images/software-screenshots/metastock/system-test-results.jpg"
+    source: "https://cdn.metastock.com/i/ms-brochure-0520.pdf#page=5"
+    width: 599
+    height: 374
+    caption:
+      en: "System Tester results"
+      ru: "Результаты в System Tester"
+      zh: "System Tester 测试结果"
+
+metatrader4:
+  - image: "/assets/images/software-screenshots/metatrader4/terminal.png"
+    source: "https://www.metatrader4.com/en/trading-platform/help/beginning/overview"
+    width: 792
+    height: 711
+    caption:
+      en: "Terminal workspace and chart"
+      ru: "Рабочее пространство терминала с графиком"
+      zh: "交易终端工作区和图表"
+  - image: "/assets/images/software-screenshots/metatrader4/one-click-trading.png"
+    source: "https://www.metatrader4.com/en/trading-platform/help/positions/trading_chart"
+    width: 544
+    height: 324
+    caption:
+      en: "One-click trading on a chart"
+      ru: "Торговля в один клик с графика"
+      zh: "图表上的一键交易"
+
+metatrader5:
+  - image: "/assets/images/software-screenshots/metatrader5/terminal.png"
+    source: "https://www.metatrader5.com/en/terminal/help/startworking/interface"
+    width: 1800
+    height: 1350
+    caption:
+      en: "Terminal workspace, chart and market watch"
+      ru: "Терминал с графиком и обзором рынка"
+      zh: "含图表和市场报价的交易终端"
+  - image: "/assets/images/software-screenshots/metatrader5/strategy-tester.png"
+    source: "https://www.metatrader5.com/en/trading-platform"
+    width: 2360
+    height: 1536
+    caption:
+      en: "Strategy Tester in visual mode"
+      ru: "Тестер стратегий в визуальном режиме"
+      zh: "可视化模式的策略测试器"
+
+motivewave:
+  - image: "/assets/images/software-screenshots/motivewave/footprint-chart.png"
+    source: "https://www.motivewave.com/"
+    width: 1900
+    height: 1208
+    caption:
+      en: "Footprint chart with bid and ask volumes"
+      ru: "Кластерный график с объёмами Bid и Ask"
+      zh: "显示买卖成交量的足迹图"
+  - image: "/assets/images/software-screenshots/motivewave/elliott-wave.png"
+    source: "https://www.motivewave.com/"
+    width: 2742
+    height: 1744
+    caption:
+      en: "Charts with Elliott Wave tools"
+      ru: "Графики с инструментами волн Эллиотта"
+      zh: "带艾略特波浪工具的图表"
+
+multicharts:
+  - image: "/assets/images/software-screenshots/multicharts/price-range.webp"
+    source: "https://www.multicharts.com/"
+    width: 860
+    height: 510
+    caption:
+      en: "Candlestick chart with a price range measurement"
+      ru: "Свечной график с измерением диапазона цен"
+      zh: "带有价格区间测量功能的 K 线图"
+  - image: "/assets/images/software-screenshots/multicharts/backtest-performance.webp"
+    source: "https://www.multicharts.com/"
+    width: 2216
+    height: 926
+    caption:
+      en: "Backtest performance chart"
+      ru: "График результатов бэктеста"
+      zh: "回测表现图"
+
+nautilustrader:
+  - image: "/assets/images/software-screenshots/nautilustrader/backtest-report.png"
+    source: "https://nautilustrader.io/docs/latest/concepts/visualization/"
+    width: 1260
+    height: 940
+    caption:
+      en: "Report from a simulated BTC/USD backtest in NautilusTrader"
+      ru: "Отчёт симуляции бэктеста BTC/USD в NautilusTrader"
+      zh: "NautilusTrader 的 BTC/USD 模拟回测报告"
+
+neuroshell:
+  - image: "/assets/images/software-screenshots/neuroshell/forecast-chart.png"
+    source: "https://www.nstsupport.wardsystemsgroup.com/support/files/NSTRDHLP.pdf#page=322"
+    width: 640
+    height: 456
+    caption:
+      en: "NeuroShell Trader chart with forecasts and indicators"
+      ru: "График NeuroShell Trader с прогнозами и индикаторами"
+      zh: "带预测和指标的 NeuroShell Trader 图表"
+
+ninjatrader:
+  - image: "/assets/images/software-screenshots/ninjatrader/desktop-chart.png"
+    source: "https://static.ninjatrader.com/support/helpGuides/nt8/creating_a_chart.htm"
+    width: 739
+    height: 422
+    caption:
+      en: "NinjaTrader Desktop chart window"
+      ru: "Окно графика NinjaTrader Desktop"
+      zh: "NinjaTrader 桌面版的图表窗口"
+
+optuma:
+  - image: "/assets/images/software-screenshots/optuma/etf-overview.png"
+    source: "https://www.optuma.com/"
+    width: 1200
+    height: 768
+    caption:
+      en: "ETF market overview"
+      ru: "Сводка рынка ETF"
+      zh: "ETF 市场概览"
+  - image: "/assets/images/software-screenshots/optuma/market-regime.png"
+    source: "https://www.optuma.com/"
+    width: 960
+    height: 615
+    caption:
+      en: "Market regime scorecard"
+      ru: "Панель оценки состояния рынка"
+      zh: "市场状态评分面板"
+
+quantconnect:
+  - image: "/assets/images/software-screenshots/quantconnect/strategy-editor.png"
+    source: "https://www.quantconnect.com/docs/v2/cloud-platform/projects/ide"
+    width: 1406
+    height: 952
+    caption:
+      en: "Cloud strategy editor"
+      ru: "Облачный редактор стратегий"
+      zh: "云端策略编辑器"
+  - image: "/assets/images/software-screenshots/quantconnect/backtest-results.png"
+    source: "https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/results"
+    width: 1063
+    height: 643
+    caption:
+      en: "Backtest results and equity curve"
+      ru: "Результаты бэктеста и кривая капитала"
+      zh: "回测结果和资金曲线"
+
+quanthouse:
+  - image: "/assets/images/software-screenshots/quanthouse/product-architecture.jpg"
+    source: "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Connectivity/Hosting-Services/Subscriber-Notices-and-Guidance-Note/Julien-Wilk-Current-global-move-to-Asia.pdf#page=4"
+    width: 710
+    height: 343
+    caption:
+      en: "QuantHouse diagram of QuantFEED, QuantFACTORY and QuantLINK"
+      ru: "Схема QuantFEED, QuantFACTORY и QuantLINK из презентации QuantHouse"
+      zh: "QuantHouse 演示中的 QuantFEED、QuantFACTORY 和 QuantLINK 架构图"
+
+quantlib:
+  - image: "/assets/images/software-screenshots/quantlib/bond-accrual-example.png"
+    source: "https://www.quantlibguide.com/Vanilla%20bonds.html"
+    width: 1439
+    height: 675
+    caption:
+      en: "Accrued interest plot from the QuantLib bond example"
+      ru: "График накопленного купонного дохода из примера QuantLib"
+      zh: "QuantLib 债券示例中的应计利息图"
+
+quantrocket:
+  - image: "/assets/images/software-screenshots/quantrocket/moonshot-backtest-output.png"
+    source: "https://github.com/quantrocket-codeload/moonshot-intro/blob/master/intro_moonshot/Part5-Moonshot-Backtest.ipynb"
+    width: 752
+    height: 494
+    caption:
+      en: "Moonshot backtest output from the QuantRocket notebook"
+      ru: "Результат бэктеста Moonshot из ноутбука QuantRocket"
+      zh: "QuantRocket 笔记本中的 Moonshot 回测输出"
+
+quantshare:
+  - image: "/assets/images/software-screenshots/quantshare/chart-and-indicators.gif"
+    source: "https://www.quantshare.com/"
+    width: 380
+    height: 205
+    caption:
+      en: "Charting window with indicators"
+      ru: "Окно графика с индикаторами"
+      zh: "带指标的图表窗口"
+  - image: "/assets/images/software-screenshots/quantshare/simulation-report.gif"
+    source: "https://www.quantshare.com/"
+    width: 380
+    height: 245
+    caption:
+      en: "Trading system simulation report"
+      ru: "Отчёт симуляции торговой системы"
+      zh: "交易系统模拟报告"
+
+rithmic:
+  - image: "/assets/images/software-screenshots/rithmic/chart-trading.jpg"
+    source: "https://deepdiscounttrading.com/files/R-Trader_Pro_User_Guide.pdf#page=16"
+    width: 1238
+    height: 525
+    caption:
+      en: "R Trader Pro chart with its trading panel"
+      ru: "График R Trader Pro с торговой панелью"
+      zh: "带交易面板的 R Trader Pro 图表"
+
+scichart:
+  - image: "/assets/images/software-screenshots/scichart/financial-chart.jpg"
+    source: "https://www.scichart.com/javascript-stock-charts/"
+    width: 1739
+    height: 968
+    caption:
+      en: "Financial chart with technical indicators"
+      ru: "Финансовый график с техническими индикаторами"
+      zh: "带技术指标的金融图表"
+  - image: "/assets/images/software-screenshots/scichart/stock-chart-workspace.png"
+    source: "https://www.scichart.com/javascript-stock-charts/"
+    width: 1607
+    height: 1041
+    caption:
+      en: "Financial chart example with a watchlist"
+      ru: "Пример финансового графика со списком наблюдения"
+      zh: "带自选列表的金融图表示例"
+
+sierra_chart:
+  - image: "/assets/images/software-screenshots/sierra_chart/chart-dom.png"
+    source: "https://www.sierrachart.com/index.php?page=doc%2FChartTrading.html"
+    width: 1484
+    height: 784
+    caption:
+      en: "Chart DOM and order menu"
+      ru: "Панель Chart DOM и меню заявки"
+      zh: "Chart DOM 面板和下单菜单"
+  - image: "/assets/images/software-screenshots/sierra_chart/attached-order-window.png"
+    source: "https://www.sierrachart.com/index.php?page=doc%2FChartTrading.html"
+    width: 500
+    height: 699
+    caption:
+      en: "Order window attached to a chart"
+      ru: "Окно заявок, прикреплённое к графику"
+      zh: "附加在图表上的下单窗口"
+
+simul8or:
+  - image: "/assets/images/software-screenshots/simul8or/trading-simulator.png"
+    source: "https://www.simul8or.com/TradingGameLanding.php"
+    width: 1280
+    height: 720
+    caption:
+      en: "Trading simulator with price chart and session statistics"
+      ru: "Торговый симулятор с графиком и статистикой сессии"
+      zh: "带价格图表和会话统计的交易模拟器"
+
+sterling_trader:
+  - image: "/assets/images/software-screenshots/sterling_trader/routing-settings.png"
+    source: "https://portal.sterlingtradingtech.com/product-tutorials/sterling-trader-pro/level-2-window-default-settings"
+    width: 1200
+    height: 899
+    caption:
+      en: "Order destinations in Sterling Trader Pro settings"
+      ru: "Настройки маршрутизации заявок в Sterling Trader Pro"
+      zh: "Sterling Trader Pro 的订单路由设置"
+
+stocksharp:
+  - image: "/assets/images/software-screenshots/stocksharp/designer-workspace.png"
+    source: "https://doc.stocksharp.com/en/topics/designer/quick_start"
+    width: 1440
+    height: 860
+    caption:
+      en: "Strategy diagram in StockSharp Designer"
+      ru: "Схема стратегии в StockSharp Designer"
+      zh: "StockSharp Designer 中的策略流程图"
+  - image: "/assets/images/software-screenshots/stocksharp/terminal-workspace.png"
+    source: "https://doc.stocksharp.com/en/topics/terminal/quick_start"
+    width: 1440
+    height: 860
+    caption:
+      en: "StockSharp Terminal workspace"
+      ru: "Рабочее пространство StockSharp Terminal"
+      zh: "StockSharp Terminal 工作区"
+
+stocksharp_js_charts:
+  - image: "/assets/images/software-screenshots/stocksharp_js_charts/candlesticks-and-indicators.png"
+    source: "https://github.com/StockSharp/JS-Charts"
+    width: 1051
+    height: 736
+    caption:
+      en: "Candlesticks with volume and indicators in the example terminal"
+      ru: "Свечи, объём и индикаторы в примере терминала"
+      zh: "示例终端中的 K 线、成交量和指标"
+  - image: "/assets/images/software-screenshots/stocksharp_js_charts/order-levels.png"
+    source: "https://github.com/StockSharp/JS-Charts"
+    width: 1051
+    height: 694
+    caption:
+      en: "Example chart with order levels"
+      ru: "Пример графика с уровнями заявок"
+      zh: "带订单价位的图表示例"
+
+thinkorswim:
+  - image: "/assets/images/software-screenshots/thinkorswim/order-gadget.png"
+    source: "https://toslc.thinkorswim.com/center/howToTos/thinkManual/Trade/Order-Entry-Tools/Order-Gadget"
+    width: 2032
+    height: 1318
+    caption:
+      en: "Order entry panel in thinkorswim"
+      ru: "Панель выставления заявок в thinkorswim"
+      zh: "thinkorswim 的下单面板"
+
+tradestation:
+  - image: "/assets/images/software-screenshots/tradestation/chart-analysis.png"
+    source: "https://help.tradestation.com/10_00/eng/tradestationhelp/chart_analysis/about_chart_analysis.htm"
+    width: 826
+    height: 345
+    caption:
+      en: "Chart Analysis window"
+      ru: "Окно Chart Analysis"
+      zh: "Chart Analysis 图表分析窗口"
+
+trading_technologies:
+  - image: "/assets/images/software-screenshots/trading_technologies/tt-chart.png"
+    source: "https://library-staging.tradingtechnologies.com/trade/analytics/charts/description-charts/chart-overview/"
+    width: 652
+    height: 485
+    caption:
+      en: "TT Chart with trading controls"
+      ru: "График TT с панелью торговли"
+      zh: "带交易控件的 TT 图表"
+  - image: "/assets/images/software-screenshots/trading_technologies/md-trader.png"
+    source: "https://library-staging.tradingtechnologies.com/trade/basic-order-entry/md-trader/task-md-trader/configuring-md-trader/"
+    width: 694
+    height: 557
+    caption:
+      en: "MD Trader price ladder"
+      ru: "Стакан заявок MD Trader"
+      zh: "MD Trader 价格阶梯"
+
+tradingview:
+  - image: "/assets/images/software-screenshots/tradingview/layout-selector.png"
+    source: "https://www.tradingview.com/support/solutions/43000629990-leveraging-multi-chart-layouts-in-your-analysis/"
+    width: 2560
+    height: 1600
+    caption:
+      en: "Chart layout selector"
+      ru: "Выбор раскладки графиков"
+      zh: "图表布局选择器"
+  - image: "/assets/images/software-screenshots/tradingview/multi-chart-layout.png"
+    source: "https://www.tradingview.com/support/solutions/43000629990-leveraging-multi-chart-layouts-in-your-analysis/"
+    width: 2560
+    height: 1600
+    caption:
+      en: "Four charts in one workspace"
+      ru: "Четыре графика в одном рабочем пространстве"
+      zh: "同一工作区内的四张图表"
+
+volfix:
+  - image: "/assets/images/software-screenshots/volfix/chart-settings.jpg"
+    source: "https://help.volfix.net/hc/en-us/articles/360011815177-Chart-settings-Activation-of-additional-elements-on-the-chart"
+    width: 2732
+    height: 2000
+    caption:
+      en: "Cluster chart and chart settings"
+      ru: "Кластерный график и его настройки"
+      zh: "集群图与图表设置"
+
+wyden:
+  - image: "/assets/images/software-screenshots/wyden/order-entry.png"
+    source: "https://www.wyden.io/news/wyden-6-5-is-released/"
+    width: 891
+    height: 135
+    caption:
+      en: "Order entry panel in Wyden 6.5"
+      ru: "Панель выставления заявок в Wyden 6.5"
+      zh: "Wyden 6.5 的下单面板"

@@ -33,6 +33,8 @@ interface:
   search_unavailable: Search is temporarily unavailable. Try again or browse by letter.
   first_name: First name
   email: Email address
+  screenshots: Screenshots and examples
+  screenshot_source: Source
 indicator_chart:
   rollingTailDependenceAssumptions: Each point uses matching BTC/USD and ETH/USD daily returns in the selected window. The curves show how often BTC is in the same empirical tail when ETH is in that tail.
   tailShare: Percentile band per tail (%)
@@ -2861,6 +2863,8 @@ submission:
   title: Submit a product
   intro: Suggest a tool or resource for the algorithmic trading catalog. Include public links so we can review it.
   details: Product details
+  listing_condition: Listing requirement
+  listing_banner: I will display an AlgoTradingLib banner on my website.
   name: Product name
   website: Product website
   category: Catalog section
@@ -2876,18 +2880,18 @@ submission:
   choose_relationship: Choose one
   team: I work on this product
   recommend: I’m recommending it
-  continue: Continue to GitHub
-  public_note: You’ll review a draft and submit it as a public issue. GitHub sign-in is required.
+  continue: Continue to Telegram
+  telegram_note: The draft opens in the chat with %contact%. Review it and tap Send.
   review_title: How review works
   check_title: Check the fit
   check: We look at how the product supports algorithmic trading and where it belongs in the catalog.
   verify_title: Verify the details
   verify: We check the publisher, the product’s purpose and the available documentation or demo.
   publish_title: Prepare the listing
-  publish: We write the catalog entry from public sources if the product passes review. Submitting is free.
-  open_github: Open GitHub Issues
-  fallback: You can fill out the catalog submission template directly on GitHub.
-  draft_label: Your issue draft
-  draft_hint: Copy this draft into the new GitHub issue.
+  publish: We write the catalog entry from public sources if the product passes review.
+  open_telegram: Open Telegram
+  fallback: Send us the product details and confirm the banner placement in Telegram.
+  draft_label: Your submission
+  draft_hint: Copy this draft and send it in the Telegram chat.
   text_required: Enter a value.
   url_required: Enter a public URL starting with https:// or http://.

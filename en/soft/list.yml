@@ -147,6 +147,7 @@
   description: JavaScript library for financial candlestick charts, indicator overlays and synchronized panes
   logo: /assets/images/logos/stocksharp.png
   website: https://stocksharp.github.io/JS-Charts/demo/
+  pedia_link: /en/pedia/s/stocksharp_js_charts.html
   github: https://github.com/StockSharp/JS-Charts
   filters: [Charting, JavaScript]
   supported_data_providers: []

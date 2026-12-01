@@ -7,7 +7,7 @@ if (preferredCategory && Array.from(category.options).some(option => option.valu
 }
 
 const manualDraft = document.getElementById('manual-draft');
-const draftText = document.getElementById('issue-draft');
+const draftText = document.getElementById('submission-draft');
 
 // Keep encoded draft URLs below the lengths that commonly fail in browsers and proxies.
 const maxDraftUrlLength = 6000;
@@ -20,7 +20,7 @@ submission.addEventListener('input', event => {
 submission.addEventListener('submit', event => {
   event.preventDefault();
 
-  for (const field of submission.querySelectorAll('input, textarea')) {
+  for (const field of submission.querySelectorAll('input[type="text"], input[type="url"], textarea')) {
     const value = field.value.trim();
     if (!value) {
       field.setCustomValidity(submission.dataset.textRequired);
@@ -36,33 +36,31 @@ submission.addEventListener('submit', event => {
 
   const values = new FormData(submission);
   const getValue = key => values.get(key).trim();
-  const issue = new URL(submission.action);
-  const title = 'Catalog submission: ' + getValue('product');
+  const telegram = new URL(submission.action);
   const relationship = getValue('relationship') === 'team' ? 'Product team' : 'Community recommendation';
   const body = [
-    '## Product',
-    '- Name: ' + getValue('product'),
-    '- Website: ' + getValue('website'),
-    '- Catalog section: ' + getValue('category'),
-    '- Publisher or maintainer: ' + getValue('publisher'),
-    '- Publisher reference: ' + getValue('publisher-url'),
-    '- Documentation, demo or trial: ' + getValue('review-url'),
-    '- Submitted by: ' + relationship,
+    'Catalog submission',
     '',
-    '## What the product does',
+    'Product — ' + getValue('product'),
+    'Website — ' + getValue('website'),
+    'Catalog section — ' + getValue('category'),
+    'Publisher or maintainer — ' + getValue('publisher'),
+    'Publisher reference — ' + getValue('publisher-url'),
+    'Documentation, demo or trial — ' + getValue('review-url'),
+    'Submitted by — ' + relationship,
+    'Listing condition — I will display an AlgoTradingLib banner on my website.',
+    '',
+    'What the product does',
     getValue('purpose')
   ].join('\n');
 
-  issue.searchParams.set('title', title);
-  issue.searchParams.set('body', body);
+  telegram.search = '?text=' + encodeURIComponent(body);
 
-  if (issue.href.length <= maxDraftUrlLength) {
-    window.location.assign(issue.href);
+  if (telegram.href.length <= maxDraftUrlLength) {
+    window.location.assign(telegram.href);
     return;
   }
 
-  issue.searchParams.delete('body');
-  manualDraft.querySelector('[data-open-issue]').href = issue.href;
   draftText.value = body;
   manualDraft.hidden = false;
   draftText.focus();

@@ -143,6 +143,11 @@
     {% if page.layout == 'base' %}
     <article class="prose">
       {{ content }}
+      {% if page.url contains '/pedia/' %}
+        {% assign screenshot_key = page.url | split: '/' | last | remove: '.html' %}
+        {% assign screenshots = site.data.software_screenshots[screenshot_key] %}
+        {% if screenshots %}{% include software_screenshots.html screenshots=screenshots %}{% endif %}
+      {% endif %}
     </article>
     {% else %}
       {{ content }}
@@ -189,7 +194,7 @@
         <a href="{{ lang_root | append: 'submit-tool/' | relative_url }}">{{ locale.submission.title }}</a>
         <a href="{{ lang_root | append: 'subscribe/' | relative_url }}">{{ locale.subscribe }}</a>
         <a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-        <a href="https://t.me/usdaud" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram</a>
+        <a href="{{ site.telegram_contact | escape }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram</a>
       </nav>
     </div>
   </footer>

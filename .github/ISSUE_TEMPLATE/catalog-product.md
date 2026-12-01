@@ -14,6 +14,10 @@ title: "Catalog submission: "
 - Documentation, demo or trial (public link)
 - Submitted by (product team or community recommendation)
 
+## Listing condition
+
+- [ ] I will display an AlgoTradingLib banner on my website.
+
 ## What the product does
 
 Describe the main task the product helps an algorithmic trader accomplish.

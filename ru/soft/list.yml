@@ -147,6 +147,7 @@
   description: JavaScript-библиотека для свечных графиков, наложения индикаторов и синхронизированных панелей
   logo: /assets/images/logos/stocksharp.png
   website: https://stocksharp.github.io/JS-Charts/demo/
+  pedia_link: /ru/pedia/s/stocksharp_js_charts.html
   github: https://github.com/StockSharp/JS-Charts
   filters: [Чартинг, JavaScript]
   supported_data_providers: []

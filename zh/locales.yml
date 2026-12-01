@@ -33,6 +33,8 @@ interface:
   search_unavailable: 搜索暂时不可用。请重试或按字母浏览。
   first_name: 名字
   email: 电子邮箱
+  screenshots: 截图和示例
+  screenshot_source: 来源
 indicator_chart:
   daily: 日线
   weekly: 周线
@@ -246,6 +248,8 @@ submission:
   title: 提交产品
   intro: 向算法交易目录推荐工具或资源。请提供公开链接，便于我们审核。
   details: 产品信息
+  listing_condition: 收录条件
+  listing_banner: 我会在自己的网站上展示 AlgoTradingLib 横幅。
   name: 产品名称
   website: 产品网站
   category: 目录分类
@@ -261,18 +265,18 @@ submission:
   choose_relationship: 请选择
   team: 我参与开发这款产品
   recommend: 我在推荐这款产品
-  continue: 继续前往 GitHub
-  public_note: GitHub 将打开公开 Issue 的草稿。提交需要登录。
+  continue: 继续前往 Telegram
+  telegram_note: 草稿将在与 %contact% 的 Telegram 聊天中打开。确认内容后点击发送。
   review_title: 审核流程
   check_title: 确定分类
   check: 我们会了解产品如何支持算法交易，并判断它适合哪个目录分类。
   verify_title: 核实信息
   verify: 我们会核实发布者、产品用途以及可用的文档或演示。
   publish_title: 撰写条目
-  publish: 审核通过后，我们根据公开资料撰写目录条目。提交免费。
-  open_github: 打开 GitHub Issues
-  fallback: 您也可以直接在 GitHub 上填写提交模板。
-  draft_label: Issue 草稿
-  draft_hint: 将这份草稿复制到 GitHub 的新 Issue 中。
+  publish: 审核通过后，我们根据公开资料撰写目录条目。
+  open_telegram: 打开 Telegram
+  fallback: 请通过 Telegram 发送产品信息，并确认会在您的网站上展示横幅。
+  draft_label: 申请草稿
+  draft_hint: 复制草稿并在 Telegram 聊天中发送。
   text_required: 请填写此字段。
   url_required: 请输入以 https:// 或 http:// 开头的公开链接。

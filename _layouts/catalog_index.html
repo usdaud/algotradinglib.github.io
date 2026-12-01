@@ -50,7 +50,19 @@ layout: base
 
 <div id="catalog-list" class="catalog-grid" data-section="{{ page.section }}">
   {% assign sorted_catalog = page.catalog | sort_natural: 'name' %}
+  {% if page.section == 'soft' %}{% assign article_urls = site.pages | map: 'url' %}{% endif %}
   {% for item in sorted_catalog %}
+    {% assign article_path = item.pedia_link %}
+    {% assign preview = nil %}
+    {% if page.section == 'soft' and article_path %}
+      {% assign screenshot_key = article_path | split: '/' | last | remove: '.html' %}
+      {% assign preview = site.data.software_screenshots[screenshot_key] | first %}
+      {% if preview %}
+        {% unless article_urls contains article_path %}
+          {% assign article_path = article_path | replace_first: lang_root, '/en/' %}
+        {% endunless %}
+      {% endif %}
+    {% endif %}
     <article class="catalog-item"
              data-filters="{{ item.filters | join: ',' | escape }}"
              data-supported-data-providers="{{ item.supported_data_providers | join: ',' | escape }}"
@@ -77,8 +89,13 @@ layout: base
           {% endif %}
         </div>
       </div>
-      <h2>{% if item.pedia_link and item.pedia_link != '' %}<a href="{{ item.pedia_link | relative_url }}">{{ item.name | escape }}</a>{% else %}{{ item.name | escape }}{% endif %}</h2>
+      <h2>{% if article_path and article_path != '' %}<a href="{{ article_path | relative_url }}">{{ item.name | escape }}</a>{% else %}{{ item.name | escape }}{% endif %}</h2>
       <p>{{ item.description | escape }}</p>
+      {% if preview %}
+      <a class="catalog-preview" href="{{ article_path | relative_url }}#software-screenshots" aria-label="{{ item.name | escape }} · {{ locale.interface.screenshots | escape }}">
+        <img src="{{ preview.image | relative_url | escape }}" alt="{{ preview.caption[page.lang] | default: preview.caption.en | escape }}" width="{{ preview.width }}" height="{{ preview.height }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      </a>
+      {% endif %}
       <div class="item-filters">
         {% for filter in item.filters %}
         <button class="filter-chip" type="button" data-filter="{{ filter | escape }}" aria-pressed="false">{{ filter | escape }}</button>

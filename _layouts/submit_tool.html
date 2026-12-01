@@ -2,7 +2,8 @@
 layout: base
 ---
 {% assign labels = page.locale.submission %}
-{% assign issue_url = 'https://github.com/' | append: site.repository | append: '/issues/new' %}
+{% assign telegram_url = site.telegram_contact %}
+{% assign telegram_handle = telegram_url | split: '/' | last | prepend: '@' %}
 <header class="page-heading">
   <h1>{{ labels.title }}</h1>
   <p>{{ labels.intro }}</p>
@@ -12,11 +13,15 @@ layout: base
   <section class="panel submission-panel" aria-label="{{ labels.details }}">
     <div data-submission-fallback>
       <p>{{ labels.fallback }}</p>
-      <a class="button" href="{{ issue_url }}?template=catalog-product.md">{{ labels.open_github }}</a>
+      <a class="button" href="{{ telegram_url | escape }}">{{ labels.open_telegram }}</a>
     </div>
-    <form id="catalog-submission" action="{{ issue_url }}" method="get"
+    <form id="catalog-submission" action="{{ telegram_url | escape }}" method="get"
           data-text-required="{{ labels.text_required | escape }}" data-url-required="{{ labels.url_required | escape }}" hidden>
       <div class="form-grid">
+        <fieldset class="listing-options field-full">
+          <legend>{{ labels.listing_condition }}</legend>
+          <label><input type="checkbox" name="listing-banner" required> {{ labels.listing_banner }}</label>
+        </fieldset>
         <div class="field">
           <label for="product-name">{{ labels.name }}</label>
           <input id="product-name" name="product" type="text" maxlength="80" required>
@@ -63,19 +68,19 @@ layout: base
         </div>
       </div>
       <div class="submission-actions">
-        <button class="button" type="submit" aria-describedby="submission-public-note">
-          <i class="fa-brands fa-github" aria-hidden="true"></i> {{ labels.continue }}
+        <button class="button" type="submit" aria-describedby="submission-telegram-note">
+          <i class="fa-brands fa-telegram" aria-hidden="true"></i> {{ labels.continue }}
         </button>
-        <p id="submission-public-note">{{ labels.public_note }}</p>
+        <p id="submission-telegram-note">{{ labels.telegram_note | replace: '%contact%', telegram_handle | escape }}</p>
       </div>
     </form>
     <div class="manual-draft" id="manual-draft" hidden>
       <div class="field">
-        <label for="issue-draft">{{ labels.draft_label }}</label>
-        <textarea id="issue-draft" rows="7" aria-describedby="draft-hint" readonly></textarea>
+        <label for="submission-draft">{{ labels.draft_label }}</label>
+        <textarea id="submission-draft" rows="7" aria-describedby="draft-hint" readonly></textarea>
         <small id="draft-hint">{{ labels.draft_hint }}</small>
       </div>
-      <a data-open-issue class="button button-secondary" href="{{ issue_url }}" target="_blank" rel="noopener noreferrer">{{ labels.open_github }}</a>
+      <a class="button button-secondary" href="{{ telegram_url | escape }}" target="_blank" rel="noopener noreferrer">{{ labels.open_telegram }}</a>
     </div>
   </section>
 
