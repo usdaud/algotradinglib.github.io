@@ -15,7 +15,8 @@ Accurate forecasts enable traders to make informed decisions, reducing the likel
 ### Mean Absolute Error (MAE)
 MAE measures the average magnitude of the errors in a set of predictions, without considering their direction. It is calculated as:
 
-\[ MAE = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y_i}| \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|y_i-\hat y_i\right| \]
 
 Where:
 - \( n \) is the number of observations
@@ -25,17 +26,26 @@ Where:
 ### Mean Squared Error (MSE)
 MSE measures the average of the squares of the errors. It is more sensitive to large errors than MAE:
 
-\[ MSE = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2 \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE}=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2 \]
 
 ### Root Mean Squared Error (RMSE)
 RMSE is the square root of MSE, providing an error metric in the same units as the original data:
 
-\[ RMSE = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2} \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2} \]
+
+{% include formula_chart.html id="forecast-errors" %}
 
 ### Mean Absolute Percentage Error (MAPE)
 MAPE expresses the average absolute error as a percentage of the actual values:
 
-\[ MAPE = \frac{1}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y_i}}{y_i} \right| \times 100 \]
+<!-- formula-chart: forecast-percent-error -->
+\[ \operatorname{MAPE}=\frac{100}{n}\sum_{i=1}^{n}\left|\frac{y_i-\hat y_i}{y_i}\right| \]
+
+MAPE is undefined if any actual value in the evaluation sample is zero.
+
+{% include formula_chart.html id="forecast-percent-error" %}
 
 ### R-squared (R²)
 R² represents the proportion of the variance in the dependent variable that is predictable from the independent variable(s):

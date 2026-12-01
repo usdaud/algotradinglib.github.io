@@ -1,5 +1,7 @@
 # 1-Period EMA
 
+{% include indicator_chart.html id="ema" length="1" %}
+
 ## Introduction
 
 In the realm of [algorithmic trading](../a/algorithmic_trading.md), the 1-period Exponential Moving Average (EMA) is a potent yet underappreciated tool that deserves a closer look. While moving averages of longer periods like 50-period or 200-period are commonly discussed, the 1-period EMA presents unique advantages, particularly in high-frequency trading (HFT) and [intraday trading](../i/intraday_trading.md) strategies.
@@ -12,6 +14,7 @@ The Exponential Moving Average (EMA) is a type of moving average that places a g
 
 The formula for the 1-period EMA can be simplified, although the general EMA formula is as follows:
 
+<!-- formula-chart: ema -->
 $$ \text{EMA}_{\text{today}} = ( \text{Price}_{\text{today}} \times K ) + ( \text{EMA}_{\text{yesterday}} \times (1 - K) ) $$
 
 Where:

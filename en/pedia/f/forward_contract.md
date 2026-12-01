@@ -40,7 +40,7 @@ These involve the forward-[forward rate](../f/forward_rate.md) or [forward rate]
 
 Valuing a forward contract involves determining the [forward price](../f/forward_price.md). The price of a forward contract can be derived using the cost of carry model, which takes into account the [spot price](../s/spot_price.md) of the [underlying asset](../u/underlying_asset.md), the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md), and any carrying costs associated. The formula is as follows:
 
-\[ F = S \times e^{(r \times t)} \]
+\[ F = S \times \exp((r \times t)) \]
 
 where:
 - \( F \) = [Forward price](../f/forward_price.md)

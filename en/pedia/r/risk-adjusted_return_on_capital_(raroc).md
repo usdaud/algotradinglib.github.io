@@ -28,7 +28,11 @@ Expected loss is the potential amount that could be lost due to adverse events s
 
 [Economic capital](../e/economic_capital.md) is the amount of [capital](../c/capital.md) a [firm](../f/firm.md) needs to set aside to cover potential losses arising from the risks it is exposed to. It is calculated based on [Value](../v/value.md)-at-[Risk](../r/risk.md) (VaR) or other [risk](../r/risk.md) measurement methodologies. [Economic capital](../e/economic_capital.md) is considered a more accurate measure than regulatory [capital](../c/capital.md) as it reflects the unique [risk](../r/risk.md) profile of the institution.
 
-\[ \text{[Economic Capital](../e/economic_capital.md)} = f(\text{VaR}, \text{[Stress Testing](../s/stress_testing.md)}, \text{Scenarios}) \]
+<!-- formula-inputs: {"inputs":{"V":1500000,"L":400000}} -->
+
+\[ \mathrm{EC}=\max(0,V-L) \]
+
+In this loss-quantile example, \(V\) is the loss quantile and \(L\) the expected loss, in the same currency and over the same horizon.
 
 ## Importance and Applications
 

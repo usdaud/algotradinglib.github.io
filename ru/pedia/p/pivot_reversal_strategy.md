@@ -6,24 +6,27 @@
 
 ### Определение и расчет
 
-Пивотные точки представляют собой цены, при которых ожидается изменение направления рыночного тренда. Они рассчитываются на основе максимума, минимума и цены закрытия предыдущего торгового периода. Наиболее распространенным методом является стандартная формула пивотной точки:
+Обозначим максимум, минимум, закрытие и открытие предыдущей свечи через \(H\), \(L\), \(C\) и \(O\). Уровни относятся к следующей свече. Чтобы изменить период расчёта, переключите дневные свечи на недельные или наоборот.
 
-```
-Пивотная точка (P) = (Максимум + Минимум + Закрытие) / 3
-```
+Центральный уровень — среднее максимума, минимума и закрытия. Первые три пары поддержки и сопротивления рассчитываются по центральному уровню и диапазону \(D=H-L\).
 
-В дополнение к основной пивотной точке другие уровни поддержки (S) и сопротивления (R) рассчитываются следующим образом:
+<!-- formula-chart: PivotPoints -->
 
-```
-Сопротивление 1 (R1) = (2 * P) - Минимум
-Поддержка 1 (S1) = (2 * P) - Максимум
-Сопротивление 2 (R2) = P + (Максимум - Минимум)
-Поддержка 2 (S2) = P - (Максимум - Минимум)
-Сопротивление 3 (R3) = Максимум + 2(P - Минимум)
-Поддержка 3 (S3) = Минимум - 2(Максимум - P)
-```
+\[
+P=\frac{H+L+C}{3}
+\]
 
-Эти расчеты являются основой стратегии разворота на пивотах, указывая на потенциальные точки разворота цены, где трейдеры могут входить в позиции или выходить из них.
+<!-- formula-chart: PivotPoints -->
+
+\[
+\begin{aligned}
+R_1 &= 2P-L & S_1 &= 2P-H \\
+R_2 &= P+D & S_2 &= P-D \\
+R_3 &= H+2(P-L) & S_3 &= L-2(H-P)
+\end{aligned}
+\]
+
+{% include indicator_chart.html id="PivotPoints" %}
 
 ### Типы пивотных точек
 
@@ -78,36 +81,31 @@
 ```python
 import pandas as pd
 
-def calculate_pivots(df):
-    df['Pivot'] = (df['High'] + df['Low'] + df['Close']) / 3
-    df['R1'] = 2 * df['Pivot'] - df['Low']
-    df['S1'] = 2 * df['Pivot'] - df['High']
-    df['R2'] = df['Pivot'] + (df['High'] - df['Low'])
-    df['S2'] = df['Pivot'] - (df['High'] - df['Low'])
-    df['R3'] = df['High'] + 2 * (df['Pivot'] - df['Low'])
-    df['S3'] = df['Low'] - 2 * (df['High'] - df['Pivot'])
+def calculate_pivots(data):
+    high = data["High"].shift()
+    low = data["Low"].shift()
+    close = data["Close"].shift()
+    pivot = (high + low + close) / 3
+    spread = high - low
+    return data.assign(
+        P=pivot,
+        R1=2 * pivot - low,
+        S1=2 * pivot - high,
+        R2=pivot + spread,
+        S2=pivot - spread,
+        R3=high + 2 * (pivot - low),
+        S3=low - 2 * (high - pivot),
+    )
 
-def generate_signals(df):
-    buy_signals = []
-    sell_signals = []
-
-    for i in range(len(df)):
-        if df['Low'][i] <= df['S1'][i]:
-            buy_signals.append(df['Close'][i])
-        else:
-            buy_signals.append(None)
-
-        if df['High'][i] >= df['R1'][i]:
-            sell_signals.append(df['Close'][i])
-        else:
-            sell_signals.append(None)
-
-    df['Buy_Signal'] = buy_signals
-    df['Sell_Signal'] = sell_signals
-
-df = pd.read_csv('historical_data.csv')
-calculate_pivots(df)
-generate_signals(df)
+data = pd.DataFrame({
+    "High": [150, 155, 160, 165, 170],
+    "Low": [140, 142, 145, 148, 150],
+    "Close": [147, 150, 155, 160, 165],
+})
+levels = calculate_pivots(data)
+levels["Support_touched"] = levels["Low"] <= levels["S1"]
+levels["Resistance_touched"] = levels["High"] >= levels["R1"]
+print(levels[["P", "Support_touched", "Resistance_touched"]])
 ```
 
 ### Платформы и инструменты

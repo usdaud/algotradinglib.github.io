@@ -6,7 +6,8 @@ Markov Chains are a powerful mathematical framework that can be applied to a var
 
 A Markov Chain is a stochastic process that satisfies the Markov property: the future state is conditionally independent of the past states, given the present state. This can be formally expressed as:
 
-P(X_{n+1} = x | X_1 = x_1, X_2 = x_2,..., X_n = x_n) = P(X_{n+1} = x | X_n = x_n)
+<!-- formula-chart: markov-state-probability -->
+\[ \Pr(X_{n+1}=x\mid X_1=x_1,\ldots,X_n=x_n)=\Pr(X_{n+1}=x\mid X_n=x_n) \]
 
 Here, X represents the state, and n denotes the step in the process. The key idea is that the probability of moving to the next state depends solely on the current state and not on the sequence of events that preceded it.
 
@@ -23,12 +24,13 @@ Markov Chains can be classified into several types based on their properties:
 
 1. **Discrete-Time vs. Continuous-Time**: Discrete-time Markov Chains (DTMC) operate at fixed time intervals, while continuous-time Markov Chains (CTMC) allow transitions to occur at any point in time.
 2. **Finite vs. Infinite State Space**: A Markov Chain can have a finite number of states or an infinite state space.
-3. **Ergodic vs. Non-Ergodic**: Ergodic chains are those where it is possible to reach any state from any other state. Non-ergodic chains have states that are not communicable.
+3. **Ergodic vs. Non-Ergodic**: A finite chain that is irreducible and aperiodic converges to its stationary distribution from any starting state.
 
 ### Transition Matrix
 
 The transition matrix is a key component of a Markov Chain, containing the transition probabilities between states. For a system with n states, the transition matrix P is an n x n matrix where the element P[i][j] represents the probability of transitioning from state i to state j.
 
+<!-- formula-chart: markov-state-probability -->
 \[
 P = \begin{pmatrix}
 P_{11} & P_{12} & \cdots & P_{1n} \\
@@ -51,6 +53,14 @@ In the context of trading, Markov Chains can be employed in several ways:
 3. **[Risk Management](../r/risk_management.md)**: Assessing the [risk](../r/risk.md) of different [market](../m/market.md) states can help in formulating [risk management](../r/risk_management.md) strategies. For example, transition probabilities can guide the adjustment of portfolio allocation depending on predicted [market](../m/market.md) conditions.
 4. **[Algorithmic Trading](../a/algorithmic_trading.md) Systems**: Integrate Markov Chains into [trading algorithms](../t/trading_algorithms.md) to make probabilistic decisions based on the current state of the [market](../m/market.md). This can enhance the robustness and adaptability of the [trading strategy](../t/trading_strategy.md).
 
+In the price history, \(N_{ij}\) counts recent observed transitions from state \(i\) to state \(j\). Add the selected count \(\alpha\) to each of the three possible destinations.
+
+<!-- formula-chart: RollingMarkovProbabilities -->
+
+\[ \widehat P_{ij}=\frac{N_{ij}+\alpha}{\sum_{k=1}^{3}N_{ik}+3\alpha} \]
+
+{% include indicator_chart.html id="RollingMarkovProbabilities" %}
+
 ### Case Study: Applying Markov Chains in Algorithmic Trading
 
 Consider an [algorithmic trading](../a/algorithmic_trading.md) system designed to operate in a [stock market](../s/stock_market.md). The system's objective is to decide whether to buy, sell, or [hold](../h/hold.md) a stock based on the current [market](../m/market.md) state modeled as a Markov Chain.
@@ -64,6 +74,7 @@ Let's define three states for the [market](../m/market.md):
 
 Using historical data, we can estimate the transition probabilities between these states. For simplicity, assume the following transition matrix:
 
+<!-- formula-chart: markov-state-probability -->
 \[
 P = \begin{pmatrix}
 0.7 & 0.2 & 0.1 \\
@@ -71,6 +82,14 @@ P = \begin{pmatrix}
 0.4 & 0.3 & 0.3
 \end{pmatrix}
 \]
+
+Starting from the probability row \(\pi_0\), multiply by \(P\) after each transition.
+
+<!-- formula-chart: markov-state-probability -->
+
+\[ \pi_{n+1}=\pi_n P \]
+
+{% include formula_chart.html id="markov-state-probability" %}
 
 #### Step 2: Define Trading Rules
 

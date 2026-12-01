@@ -18,8 +18,14 @@
 
 **Математическое основание:**
 Ожидаемая доходность портфеля, \( E(R_p) \), и его риск (волатильность), \( \sigma_p \), рассчитываются следующим образом:
+<!-- formula-chart: weighted-observations -->
 \[ E(R_p) = \sum_{i=1}^{n} w_i E(R_i) \]
+
+{% include formula_chart.html id="weighted-observations" inputs='{"weightedValues":[6,10,4],"weightedMasses":[50,30,20]}' %}
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j Cov(R_i, R_j) \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 где \( w_i \) — это вес актива \( i \), \( E(R_i) \) — ожидаемая доходность актива \( i \), и \( Cov(R_i, R_j) \) — ковариация между доходностями активов \( i \) и \( j \).
 
@@ -33,7 +39,14 @@
 - **Бета (β):** Мера чувствительности актива к движениям рынка.
 
 **Формула:**
-\[ E(R_i) = Rf + \beta_i (E(Rm) - Rf) \]
+Модель CAPM оценивает ожидаемую доходность по безрисковой ставке, бете и рыночной премии за риск.
+
+<!-- formula-chart: capm -->
+
+\[ E(R_i)=R_f+\beta_i\left(E(R_m)-R_f\right) \]
+
+
+{% include formula_chart.html id="capm" %}
 
 ### Оптимизация среднего-дисперсии
 
@@ -44,33 +57,39 @@
 2. **Оценить параметры:** Рассчитать ожидаемые доходности, дисперсии и ковариации активов.
 3. **Сформулировать проблему оптимизации:** Используя квадратичное программирование для решения весов активов, которые минимизируют риск портфеля для заданной ожидаемой доходности.
 
+<!-- formula-chart: long-only-efficient-frontier -->
+
+\[ \begin{aligned} \min_{\mathbf w}\quad &\mathbf w^\top\Sigma\mathbf w \\ \text{s.t.}\quad &\mathbf w^\top\boldsymbol\mu\ge\mu_p,\quad \mathbf 1^\top\mathbf w=1,\quad \mathbf w\ge0.\end{aligned} \]
+
+
+{% include formula_chart.html id="long-only-efficient-frontier" inputs='{"allocationMeanReturns":[10,12,15],"allocationTargetReturn":13,"covarianceMatrix":[[0.005,-0.01,0.004],[-0.01,0.04,-0.002],[0.004,-0.002,0.023]]}' %}
+
 ```python
 import numpy as np
-import cvxpy as cp
+from scipy.optimize import minimize
 
-# Примерные данные
-expected_returns = np.array([0.10, 0.12, 0.15])
-cov_matrix = np.array([[0.005, -0.010, 0.004],
+expected = np.array([0.10, 0.12, 0.15])
+covariance = np.array([[0.005, -0.010, 0.004],
                        [-0.010, 0.040, -0.002],
                        [0.004, -0.002, 0.023]])
+target = 0.13
+initial = np.array([0.3, 0.2, 0.5])
 
-# Переменные
-weights = cp.Variable(len(expected_returns))
-portfolio_return = cp.sum(weights * expected_returns)
-portfolio_risk = cp.quad_form(weights, cov_matrix)
-
-# Ограничения
-constraints = [cp.sum(weights) == 1, weights >= 0]
-
-# Цель
-objective = cp.Minimize(portfolio_risk)
-
-# Проблема
-problem = cp.Problem(objective, constraints)
-problem.solve()
-
-optimal_weights = weights.value
-print("Оптимальные веса:", optimal_weights)
+result = minimize(
+    lambda w: w @ covariance @ w,
+    initial,
+    jac=lambda w: 2 * covariance @ w,
+    bounds=[(0, 1)] * len(expected),
+    constraints=[
+        {"type": "eq", "fun": lambda w: w.sum() - 1},
+        {"type": "ineq", "fun": lambda w: w @ expected - target},
+    ],
+    method="SLSQP",
+    options={"ftol": 1e-12},
+)
+if not result.success:
+    raise RuntimeError(result.message)
+print(result.x)
 ```
 
 ### Модель Блэка-Литтермана
@@ -82,8 +101,12 @@ print("Оптимальные веса:", optimal_weights)
 - **Взгляды инвестора:** Субъективные прогнозы или инсайты о конкретных активах, которые могут быть объединены с рыночным равновесием.
 
 **Формула:**
-\[ \Pi = \delta \Sigma w \]
-\[ E(R) = (\tau \Sigma^{-1} + P' \Omega^{-1} P)^{-1} (\tau \Sigma^{-1} \Pi + P' \Omega^{-1} Q) \]
+<!-- formula-chart: black-litterman-returns -->
+\[ \boldsymbol\Pi=\delta\Sigma\mathbf w_{\mathrm{market}} \]
+<!-- formula-chart: black-litterman-returns -->
+\[ \boldsymbol\mu_{\mathrm{post}}=\boldsymbol\Pi+\tau\Sigma P^\top(P\tau\Sigma P^\top+\Omega)^{-1}(\mathbf Q-P\boldsymbol\Pi) \]
+
+{% include formula_chart.html id="black-litterman-returns" %}
 
 где \( \Pi \) — подразумеваемая доходность равновесия, \( \Sigma \) — матрица ковариации, \( \delta \) — фактор неприятия риска, \( P \) — матрица выбора, \( \Omega \) — неопределенность во взглядах, и \( Q \) — вектор взглядов.
 
@@ -95,27 +118,31 @@ print("Оптимальные веса:", optimal_weights)
 - **Равный вклад в риск:** Каждый актив в портфеле вносит равный вклад в общий риск портфеля.
 - **Кредитное плечо:** Часто используется в портфелях с паритетом рисков для масштабирования низкорисковых активов.
 
+<!-- formula-chart: risk-budget-portfolio -->
+
+\[ \frac{w_i(\Sigma\mathbf w)_i}{\mathbf w^\top\Sigma\mathbf w}=b_i,\qquad b_i=\frac{1}{N},\quad i=1,\ldots,N \]
+
+
+{% include formula_chart.html id="risk-budget-portfolio" inputs='{"covarianceMatrix":[[0.005,-0.01,0.004],[-0.01,0.04,-0.002],[0.004,-0.002,0.023]]}' %}
+
 ```python
+import numpy as np
 from scipy.optimize import minimize
 
-def risk_contribution(weights, cov_matrix):
-    portfolio_variance = np.dot(weights.T, np.dot(cov_matrix, weights))
-    marginal_contrib = np.dot(cov_matrix, weights)
-    risk_contrib = weights * marginal_contrib / np.sqrt(portfolio_variance)
-    return risk_contrib
+covariance = np.array([[0.005, -0.010, 0.004],
+                       [-0.010, 0.040, -0.002],
+                       [0.004, -0.002, 0.023]])
+budgets = np.full(len(covariance), 1 / len(covariance))
 
-# Целевая функция: разница в вкладах в риск должна быть нулевой
-def risk_parity_objective(weights, cov_matrix):
-    risk_contribs = risk_contribution(weights, cov_matrix)
-    return sum((risk_contribs - risk_contribs.mean())**2)
-
-initial_weights = np.array([1/3, 1/3, 1/3])
-bounds = [(0, 1) for _ in range(len(expected_returns))]
-constraints = {'type': 'eq', 'fun': lambda x: np.sum(x) - 1}
-
-optimal_risk_parity = minimize(risk_parity_objective, initial_weights, args=(cov_matrix,),
-                               method='SLSQP', bounds=bounds, constraints=constraints)
-print("Оптимальные веса паритета рисков:", optimal_risk_parity.x)
+objective = lambda x: 0.5 * x @ covariance @ x - budgets @ np.log(x)
+gradient = lambda x: covariance @ x - budgets / x
+result = minimize(objective, np.ones(len(budgets)), jac=gradient, method="L-BFGS-B",
+                  bounds=[(1e-10, None)] * len(budgets), options={"gtol": 1e-10, "ftol": 1e-14})
+if not result.success:
+    raise RuntimeError(result.message)
+weights = result.x / result.x.sum()
+shares = weights * (covariance @ weights) / (weights @ covariance @ weights)
+print(weights, shares)
 ```
 
 ## Применения оптимизации портфеля

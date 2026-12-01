@@ -7,7 +7,9 @@ Incremental cost, often referred to as marginal cost, is an essential concept in
 Incremental cost can be defined as the total change in cost when the quantity produced is incremented by one unit. This concept is crucial because it helps businesses determine the optimal level of production where profits can be maximized. Knowing the incremental cost enables a [firm](../f/firm.md) to make better-informed decisions regarding various aspects of its operations, such as pricing strategies, resource allocation, and production scale.
 
 ### Formula
-\[ \text{Incremental Cost} = \frac{\[Delta](../d/delta.md) \text{Total Cost}}{\[Delta](../d/delta.md) \text{Quantity Produced}} \]
+<!-- formula-inputs: {"inputs":{"C_0":250000,"C_1":252500,"Q_0":1000,"Q_1":1010}} -->
+
+\[ \mathrm{IC}=\frac{C_1-C_0}{Q_1-Q_0} \]
 
 Where:
 - \( \[Delta](../d/delta.md) \text{Total Cost} \) is the change in total cost.

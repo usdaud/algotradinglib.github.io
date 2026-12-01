@@ -40,9 +40,9 @@ While a quick ratio higher than 1 is generally seen as favorable, what constitut
 
 The Quick Ratio is often compared with the [Current Ratio](../c/current_ratio.md), another measure of [liquidity](../l/liquidity.md). The key difference is that the [Current Ratio](../c/current_ratio.md) includes [inventory](../i/inventory.md) and other [current assets](../c/current_assets.md) that may not be as [liquid](../l/liquid.md) as cash, [marketable securities](../m/marketable_securities.md), and receivables. Hence, the Quick Ratio provides a more conservative view of a company's short-term [liquidity](../l/liquidity.md).
 
-## Real-World Example
+## Worked example
 
-Consider Microsoft [Corporation](../c/corporation.md). As of a particular financial statement, Microsoft’s [quick assets](../q/quick_assets.md) and [current liabilities](../c/current_liabilities.md) might look something like this:
+Consider a company with the following [quick assets](../q/quick_assets.md) and [current liabilities](../c/current_liabilities.md).
 
 - Cash and [Cash Equivalents](../c/cash_equivalents.md): $125 billion
 - [Marketable Securities](../m/marketable_securities.md): $50 billion
@@ -51,9 +51,9 @@ Consider Microsoft [Corporation](../c/corporation.md). As of a particular financ
 
 Using the quick ratio formula:
 
-\[ \text{Quick Ratio} = \frac{\$125B + \$50B + \$30B}{\$80B} = \frac{\$205B}{\$80B} = 2.56 \]
+\[ \text{Quick Ratio} = \frac{\$125B + \$50B + \$30B}{\$80B} = \frac{\$205B}{\$80B} \approx 2.56 \]
 
-This means Microsoft has a quick ratio of 2.56, indicating strong [liquidity](../l/liquidity.md) as it has more than twice the [liquid](../l/liquid.md) assets needed to cover its [current liabilities](../c/current_liabilities.md).
+The company holds about 2.56 dollars of quick assets for each dollar of current liabilities.
 
 ## Limitations of the Quick Ratio
 

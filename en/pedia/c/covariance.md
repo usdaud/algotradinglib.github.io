@@ -6,7 +6,10 @@ Covariance is a statistical measure of the degree to which two variables move in
 
 Covariance is mathematically defined as:
 
+<!-- formula-chart: RollingReturnCovariance -->
 \[ \text{Cov}(X, Y) = \frac{\sum_{i=1}^{n} (X_i - \bar{X})(Y_i - \bar{Y})}{n-1} \]
+
+{% include indicator_chart.html id="RollingReturnCovariance" %}
 
 Where:
 
@@ -25,12 +28,17 @@ Where:
 ## Mathematical Properties
 
 1. **Symmetry:**
+ <!-- formula-chart: covariance-transformation -->
  \[ \text{Cov}(X, Y) = \text{Cov}(Y, X) \]
 
 2. **Linearity in Each Argument:**
  For any constant \(a\) and \(b\):
- \[ \text{Cov}(aX, bY) = ab \cdot \text{Cov}(X, Y) \]
- \[ \text{Cov}(X + a, Y + b) = \text{Cov}(X, Y) \]
+ <!-- formula-chart: covariance-transformation -->
+ \[ \operatorname{Cov}(aX,bY)=ab\,\operatorname{Cov}(X,Y) \]
+ <!-- formula-chart: covariance-transformation -->
+ \[ \operatorname{Cov}(X+c,Y+d)=\operatorname{Cov}(X,Y) \]
+
+{% include formula_chart.html id="covariance-transformation" %}
 
 3. **Units of Measure:** Covariance has units of \(X\) times \(Y\). Unlike the [correlation coefficient](../c/correlation_coefficient.md), it does not have a standardized scale of -1 to 1.
 
@@ -40,9 +48,20 @@ Where:
 
 In portfolio theory, especially in the Markowitz [Efficient Frontier](../e/efficient_frontier.md) framework, covariance is pivotal for constructing an optimal portfolio. By analyzing the covariances between different [asset](../a/asset.md) returns, traders can minimize portfolio [risk](../r/risk.md) for a given level of [expected return](../e/expected_return.md). The covariance matrix, which contains the covariances between every pair of assets in a portfolio, is used to calculate the [portfolio variance](../p/portfolio_variance.md):
 
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \text{Cov}(R_i, R_j) \]
 
+{% include formula_chart.html id="portfolio-covariance" %}
+
 Where \( w_i \) is the weight of the \( i \)-th [asset](../a/asset.md) in the portfolio, and \( R_i \) is the [return](../r/return.md) of the \( i \)-th [asset](../a/asset.md).
+
+For the two-asset example, enter both volatilities in percent and covariance in decimal return units squared. Use the same return interval for all three inputs. The covariance lies between \(-\sigma_A\sigma_B\) and \(+\sigma_A\sigma_B\).
+
+<!-- formula-chart: portfolio-variance -->
+
+\[ \sigma_p^2 = w_A^2 \sigma_A^2 + (1-w_A)^2 \sigma_B^2 + 2 w_A (1-w_A) \sigma_{AB} \]
+
+{% include formula_chart.html id="portfolio-variance" %}
 
 ### Risk Management
 

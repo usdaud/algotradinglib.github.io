@@ -12,9 +12,7 @@ The average age of [inventory](../i/inventory.md) measures the time it takes for
 
 The AAI can be calculated using the following formula:
 
-```
-Average Age of [Inventory](../i/inventory.md) (AAI) = ([Average Inventory](../a/average_inventory.md) / Cost of Goods Sold) * Number of Days in the Period
-```
+\[ \text{Average Age of Inventory (AAI)} = (\text{Average Inventory} / \text{Cost of Goods Sold}) \cdot \text{Number of Days in the Period} \]
 
 Where:
 - **[Average Inventory](../a/average_inventory.md)** is typically the average of the [inventory](../i/inventory.md) levels at the beginning and end of a period (monthly, quarterly, annually).

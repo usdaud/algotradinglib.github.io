@@ -21,7 +21,7 @@ This type of [interest](../i/interest.md) does not account for [compounding](../
 
 [Compound interest](../c/compound_interest_in_trading.md) calculates [interest](../i/interest.md) on the initial [principal](../p/principal.md), which also includes all the accumulated [interest](../i/interest.md) from previous periods on a [deposit](../d/deposit.md) or [loan](../l/loan.md). It can be thought of as "[interest](../i/interest.md) on [interest](../i/interest.md)," and [will](../w/will.md) make a sum grow at a faster rate than [simple interest](../s/simple_interest.md). Formula:
 
-\[ A = P \left(1 + \frac{r}{n}\right)^{nt} \]
+\[ A = P\cdot \left(1 + \frac{r}{n}\right)^{nt} \]
 
 Where:
 - \( A \) is the amount of [money](../m/money.md) accumulated after n years, including [interest](../i/interest.md)

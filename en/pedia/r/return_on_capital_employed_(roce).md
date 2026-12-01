@@ -47,7 +47,9 @@ Suppose Company A has:
 First, we calculate the [Capital Employed](../c/capital_employed.md):
 
 \[ [Capital](../c/capital.md) \ Employed = Total \ Assets - Current \ Liabilities \]
-\[ [Capital](../c/capital.md) \ Employed = \$1,000,000 - \$200,000 = \$800,000 \]
+<!-- formula-inputs: {"inputs":{"A":1000000,"L":200000}} -->
+
+\[ \mathrm{CE}=A-L \]
 
 Next, we calculate the ROCE:
 

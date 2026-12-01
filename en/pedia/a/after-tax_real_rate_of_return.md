@@ -22,7 +22,14 @@ The [real rate of return](../r/real_rate_of_return.md) adjusts the [nominal](../
 ### After-Tax Real Rate of Return
 Combining the concepts above, the after-tax [real rate of return](../r/real_rate_of_return.md) is the true [earnings](../e/earnings.md) from an investment after [accounting](../a/accounting.md) for both [taxes](../t/taxes.md) and [inflation](../i/inflation.md). This provides the most accurate measure of an investment's profitability.
 
-\[ \text{After-Tax [Real Rate of Return](../r/real_rate_of_return.md)} = \left( \frac{1 + \text{[Nominal](../n/nominal.md) Rate}}{1 + \text{[Inflation](../i/inflation.md) Rate}} - 1 \right) \times (1 - \text{[Tax Rate](../t/tax_rate.md)}) \]
+<!-- formula-chart: after-tax-real-return -->
+
+\[ r_{\mathrm{real,after}}=\frac{1+r(1-\tau)}{1+\pi}-1 \]
+
+{% include formula_chart.html id="after-tax-real-return" %}
+
+Apply the tax rate \(\tau\) to the nominal return \(r\), then adjust its accumulation factor for inflation \(\pi\). The example uses a single tax rate and the same period for all rates.
+
 
 ## Calculation Example
 
@@ -32,10 +39,14 @@ Let's consider an investment with the following parameters:
 - [Inflation](../i/inflation.md): 3%
 
 1. Calculate the after-tax [nominal rate of return](../n/nominal_rate_of_return.md):
-\[ \text{After-Tax [Nominal Rate of Return](../n/nominal_rate_of_return.md)} = 0.10 \times (1 - 0.25) = 0.075 \text{ or } 7.5\% \]
+<!-- formula-chart: after-tax-real-return -->
+
+\[ \text{After-Tax Nominal Rate of Return} = 0.10 \times (1 - 0.25) = 0.075 \text{ or } 7.5\% \]
 
 2. Adjust for [inflation](../i/inflation.md) to find the after-tax [real rate of return](../r/real_rate_of_return.md) using the formula:
-\[ \text{After-Tax [Real Rate of Return](../r/real_rate_of_return.md)} = \left( \frac{1 + 0.075}{1 + 0.03} - 1 \right) = \left( \frac{1.075}{1.03} - 1 \right) \approx 0.0437 \text{ or } 4.37\% \]
+<!-- formula-chart: after-tax-real-return -->
+
+\[ \text{After-Tax Real Rate of Return} = \left( \frac{1 + 0.075}{1 + 0.03} - 1 \right) = \left( \frac{1.075}{1.03} - 1 \right) \approx 0.0437 \text{ or } 4.37\% \]
 
 ## Importance
 

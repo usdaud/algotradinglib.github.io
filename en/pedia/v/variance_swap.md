@@ -12,22 +12,26 @@ A variance [swap](../s/swap.md) is a type of [derivative](../d/derivative.md) [f
 - Implied [volatility](../v/volatility.md) is an estimate of the future [volatility](../v/volatility.md) of an [asset](../a/asset.md)'s [return](../r/return.md) as implied by the price of its [options](../o/options.md). It represents the [market](../m/market.md)'s forecast of a likely movement in the [asset](../a/asset.md)'s price and is an essential input in the pricing of [options](../o/options.md).
 
 ### 3. **Variance Swap Structure**
-- **[Strike Price](../s/strike_price.md) (Kvar):** The fixed [volatility](../v/volatility.md) level agreed upon by both parties in the [swap](../s/swap.md) contract.
+- **Variance strike \(K_{\mathrm{var}}\)** is the agreed annualized variance.
 - **Variance Notional (Nvar):** The amount used to determine the payoff. It can be seen as a scaling [factor](../f/factor.md), which determines the financial size of the [swap](../s/swap.md).
 - **Settlement:** At [maturity](../m/maturity.md), the variance [swap](../s/swap.md) is settled in cash. The payoff to the long party (buyer) is calculated by comparing the realized variance to the [strike price](../s/strike_price.md) and scaling it by the variance notional.
 
 ### 4. **Payoff Structure**
 The payoff for a variance [swap](../s/swap.md) at [maturity](../m/maturity.md) can be expressed mathematically as:
 
-\[
-\text{Payoff} = N_{var} \times (\text{Realized Variance} - K_{var})
-\]
+<!-- formula-chart: variance-swap-settlement -->
+\[ \Pi=N_{\mathrm{var}}\bigl(V_{\mathrm{ann}}-K_{\mathrm{var}}\bigr),\qquad K_{\mathrm{var}}=(K_{\mathrm{vol}}/100)^2 \]
 
 or, more formally,
 
-\[
-\text{Payoff} = N_{var} \times \left( \frac{252}{n} \sum_{i=1}^{n} \left( \ln \frac{S_i}{S_{i-1}} \right)^2 - K_{var} \right)
-\]
+<!-- formula-chart: variance-swap-settlement -->
+\[ V_{\mathrm{ann}}=\frac{A}{N}\sum_{i=1}^{N}r_i^2,\qquad r_i=\log(S_i/S_{i-1}) \]
+
+Use the same annualization and variance units for the observed prices and the strike. For example, a 25% volatility strike has variance 0.0625.
+
+{% include formula_chart.html id="variance-swap-settlement" %}
+
+{% include indicator_chart.html id="RollingVarianceSwap" %}
 
 where:
 - \( S_i \) denotes the [asset](../a/asset.md) price at day \( i \),

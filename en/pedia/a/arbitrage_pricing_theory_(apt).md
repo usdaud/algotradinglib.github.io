@@ -16,7 +16,14 @@
 
 The formula for APT can be written as follows:
 
+<!-- formula-chart: apt-expected-return -->
+
 \[ E(R_i) = R_f + b_{i1}F_1 + b_{i2}F_2 +... + b_{in}F_n \]
+
+Enter the risk-free rate as the base and each factor’s expected premium on its own row. [Ross’s paper](https://jacobslevycenter.wharton.upenn.edu/wp-content/uploads/2016/10/The-Arbitrage-Theory-of-Capital-Asset-Pricing.pdf)
+
+{% include formula_chart.html id="apt-expected-return" model="factor-expected-return" inputs='{"factorBaseReturn":3,"factorPremia":[[1.2,4],[-0.5,2]],"factorIncluded":2}' %}
+
 
 Where:
 - \( E(R_i) \) = [Expected return](../e/expected_return.md) of [asset](../a/asset.md) i

@@ -62,13 +62,13 @@ Lenders might use both metrics to fully understand the [financing](../f/financin
 
 A developer plans to build a residential complex costing a total of $2,000,000. The breakdown includes $1,000,000 for land, $800,000 for construction, and $200,000 for soft costs. The developer secures a [loan](../l/loan.md) of $1,600,000. The LTC ratio would be:
 
-\[ \text{LTC} = \left( \frac{1,600,000}{2,000,000} \right) \times 100 = 80\% \]
+\[ \text{LTC} = \left( \frac{1,600,000}{2,000,000} \right) \times 100\% = 80\% \]
 
 ### Example 2: Commercial Property
 
 A company plans to develop a commercial property with total costs summing up to $5,000,000, including $2,500,000 for land, $2,000,000 for construction, and $500,000 for soft costs. They obtain a [loan](../l/loan.md) of $3,750,000. The LTC ratio is:
 
-\[ \text{LTC} = \left( \frac{3,750,000}{5,000,000} \right) \times 100 = 75\% \]
+\[ \text{LTC} = \left( \frac{3,750,000}{5,000,000} \right) \times 100\% = 75\% \]
 
 ## Calculating LTC in Financial Software
 

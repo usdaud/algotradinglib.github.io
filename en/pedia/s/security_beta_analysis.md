@@ -16,7 +16,10 @@ The concept of [Beta](../b/beta.md) was popularized by the [Capital Asset](../c/
 
 [Beta](../b/beta.md) (\(\[beta](../b/beta.md)\)) is calculated using the following formula:
 
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{Cov(R_i, R_m)}{Var(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Where:
 - \( Cov(R_i, R_m) \) is the [covariance](../c/covariance.md) of the returns of the [security](../s/security.md) and the returns of the [market](../m/market.md).

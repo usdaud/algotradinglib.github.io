@@ -28,13 +28,17 @@ In [derivatives](../d/derivatives.md) trading, the [notional value](../n/notiona
 
 To illustrate, suppose an [investor](../i/investor.md) holds a [futures contract](../f/futures_contract.md) for 100 barrels of oil at a [futures](../f/futures.md) price of $50 per barrel. The [notional value](../n/notional_value.md) of the [futures contract](../f/futures_contract.md) would be:
 
-\[ \text{[Notional Value](../n/notional_value.md)} = 100 \text{ barrels} \times \$50/\text{barrel} = \$5000 \]
+<!-- formula-inputs: {"inputs":{"N":100,"p":50}} -->
+
+\[ \mathrm{Notional}=N\cdot p \]
 
 ### Options Contract Example
 
 Consider an [options contract](../o/options_contract.md) that gives the right to buy 100 [shares](../s/shares.md) of a stock at a [strike price](../s/strike_price.md) of $30 per share. The [notional value](../n/notional_value.md) of the [options contract](../o/options_contract.md) is:
 
-\[ \text{[Notional Value](../n/notional_value.md)} = 100 \text{ [shares](../s/shares.md)} \times \$30/\text{share} = \$3000 \]
+<!-- formula-inputs: {"inputs":{"N":100,"p":30}} -->
+
+\[ \mathrm{Notional}=N\cdot p \]
 
 ### Swaps Example
 

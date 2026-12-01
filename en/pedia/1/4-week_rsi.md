@@ -11,14 +11,22 @@ The RSI calculation consists of two main components: RS, the [Relative Strength]
  - **Loss** is the closing price decrease compared to the previous day.
 
 2. Calculate the average gains and losses over the 4-week period.
- - **Average [Gain](../g/gain.md)** = Sum of all gains over the past 4 weeks / 20
- - **Average Loss** = Sum of all losses over the past 4 weeks / 20
+
+\[ \text{Average gain} = \frac{\sum_{i=1}^{n} g_i}{n} \]
+
+\[ \text{Average loss} = \frac{\sum_{i=1}^{n} l_i}{n} \]
+
+Here \(g_i\) is the positive part of each price change and \(l_i\) is the magnitude of its negative part. The starting calculation uses \(n = 20\).
 
 3. Calculate the [Relative Strength](../r/relative_strength.md) (RS):
- - RS = Average [Gain](../g/gain.md) / Average Loss
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
 
-4. Calculate the RSI using the following formula:
- - RSI = 100 - (100 / (1 + RS))
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
+
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0. Four five-session trading weeks correspond to 20 market sessions. The chart applies the 20-bar setting to daily candles from the continuously traded BTC/USD market.
+
+{% include indicator_chart.html id="rsi" length="20" %}
 
 The RSI [will](../w/will.md) move between 0 and 100, with high values (typically above 70) indicating that the [asset](../a/asset.md) may be [overbought](../o/overbought.md), and low values (typically below 30) indicating that the [asset](../a/asset.md) may be [oversold](../o/oversold.md).
 

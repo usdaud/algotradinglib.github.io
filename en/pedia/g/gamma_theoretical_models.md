@@ -9,7 +9,9 @@
 ### Mathematical Definition
 [Gamma](../g/gamma.md) (Γ) can be mathematically expressed as:
 
-\[ \Gamma = \frac{\partial \[Delta](../d/delta.md)}{\partial S} \]
+<!-- formula-chart: option-gamma -->
+
+\[ \Gamma = \frac{\partial \Delta}{\partial S} \]
 
 where:
 - \(\[Delta](../d/delta.md)\) is the [delta](../d/delta.md) of the option.
@@ -26,7 +28,9 @@ Several theoretical models help quantify and understand [gamma](../g/gamma.md), 
 ### Black-Scholes Model
 The [Black-Scholes model](../b/black-scholes_model.md) is one of the most widely used frameworks for pricing [European options](../e/european_options.md). It offers a closed-form solution for option pricing and includes a formula for [gamma](../g/gamma.md):
 
-\[ \[Gamma](../g/gamma.md) = \frac{e^{-r(T-t)}\phi(d_1)}{S\sigma\sqrt{T-t}} \]
+<!-- formula-chart: option-gamma -->
+
+\[ \Gamma = \frac{\phi(d_1)}{S \times \sigma \times \sqrt{T-t}} \]
 
 where:
 - \(d_1 = \frac{\ln\left(\frac{S}{K}\right) + \left(r + \frac{\sigma^2}{2}\right)(T-t)}{\sigma\sqrt{T-t}}\)
@@ -34,6 +38,10 @@ where:
 - \(r\) is the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md).
 - \(\sigma\) is the [volatility](../v/volatility.md) of the [underlying asset](../u/underlying_asset.md).
 - \(T-t\) is the time to expiration.
+
+The chart uses European exercise and an underlying asset without dividends.
+
+{% include formula_chart.html id="option-gamma" %}
 
 ### Heston Model
 The [Heston model](../h/heston_model.md) is a more advanced approach that incorporates stochastic [volatility](../v/volatility.md), addressing the shortcomings of the [Black-Scholes model](../b/black-scholes_model.md). In the [Heston model](../h/heston_model.md), [gamma](../g/gamma.md) is more complex to calculate, involving [numerical methods](../n/numerical_methods_in_trading.md) rather than closed-form solutions.

@@ -14,7 +14,10 @@ The Gordon Growth Model relies on a few crucial assumptions:
 
 The formula for the Gordon Growth Model is as follows:
 
-\[ P_0 = \frac{D_0(1+g)}{r - g} \]
+<!-- formula-chart: constant-dividend-growth -->
+\[ P_0=\frac{D_0(1+g)}{r-g}=\frac{D_1}{r-g},\quad r>g \]
+
+{% include formula_chart.html id="constant-dividend-growth" model="dividend-growth-value" inputs='{"dividendLastPaid":2,"dividendStableGrowth":3,"dividendHighGrowthYears":0,"dividendDiscountRate":7}' %}
 
 Where:
 - \( P_0 \) is the current stock price
@@ -24,6 +27,7 @@ Where:
 
 Alternatively, the formula can be written as:
 
+<!-- formula-chart: constant-dividend-growth -->
 \[ P_0 = \frac{D_1}{r - g} \]
 
 Where \( D_1 \) is the expected [dividend](../d/dividend.md) in the next period.
@@ -50,7 +54,10 @@ The growth rate in dividends is a crucial component, often estimated based on hi
 
 The required [rate of return](../r/rate_of_return.md) is often calculated using the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM), which considers the [risk](../r/risk.md)-free rate, the stock’s [beta](../b/beta.md), and the [equity market](../e/equity_market.md) [premium](../p/premium.md).
 
-\[ r = R_f + \[beta](../b/beta.md) ( R_m - R_f ) \]
+<!-- formula-chart: capm -->
+\[ r=R_f+\beta\big(E(R_m)-R_f\big) \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \( R_f \) is the [risk](../r/risk.md)-free rate
@@ -91,7 +98,10 @@ This model is more flexible and can be used for valuing companies expected to un
 
 The H-Model is a specific type of multi-stage model and is defined as:
 
-\[ P_0 = \frac{D_0(1 + g_L)}{r - g_L} + \frac{D_0H(g_S - g_L)}{r - g_L} \]
+<!-- formula-chart: h-model-value -->
+\[ P_0=\frac{D_0(1+g_L)}{r-g_L}+\frac{D_0H(g_S-g_L)}{r-g_L} \]
+
+{% include formula_chart.html id="h-model-value" model="dividend-growth-value" inputs='{"dividendValuationMethod":"dividendHModel","dividendLastPaid":1.5,"dividendInitialGrowth":10,"dividendStableGrowth":3,"dividendHighGrowthYears":6,"dividendDiscountRate":9}' %}
 
 Where:
 - \( g_L \) is the long-term growth rate
@@ -104,8 +114,10 @@ Where:
 
 Let's consider a [utility](../u/utility.md) company that paid a [dividend](../d/dividend.md) of $2 last year (\( D_0 \)). It is expected that the dividends [will](../w/will.md) grow at a constant rate of 3% (\( g \)) annually. If an [investor](../i/investor.md)'s required [rate of return](../r/rate_of_return.md) (\( r \)) is 7%, the current stock price (\( P_0 \)) can be calculated as:
 
+<!-- formula-chart: constant-dividend-growth -->
 \[ D_1 = D_0 \times ( 1 + g ) = 2 \times 1.03 = 2.06 \]
 
+<!-- formula-chart: constant-dividend-growth -->
 \[ P_0 = \frac{2.06}{0.07 - 0.03} = \frac{2.06}{0.04} = 51.50 \]
 
 Thus, according to the Gordon Growth Model, the [intrinsic value](../i/intrinsic_value.md) of the [utility](../u/utility.md) company's stock is $51.50.

@@ -13,7 +13,7 @@ The Low [Volatility](../v/volatility.md) [Anomaly](../a/anomaly.md) is a fascina
 
 In traditional [finance](../f/finance.md) theory rooted in the CAPM, [risk](../r/risk.md) and [return](../r/return.md) are linearly related. The model suggests that investors should expect higher returns as compensation for taking on higher [risk](../r/risk.md). According to the CAPM:
 
-\[ \text{[Expected Return](../e/expected_return.md)} = R_f + \[beta](../b/beta.md) ( R_m - R_f ) \]
+\[ \text{Expected Return} = R_f + \beta\cdot ( R_m - R_f ) \]
 
 Where:
 - \( R_f \) is the [risk](../r/risk.md)-free rate,

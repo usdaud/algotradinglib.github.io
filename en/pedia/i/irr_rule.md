@@ -4,21 +4,18 @@ The Internal [Rate of Return](../r/rate_of_return.md) (IRR) Rule is a fundamenta
 
 ## Definition and Calculation
 
-The IRR is defined as the [discount rate](../d/discount_rate.md) at which the [present value](../p/present_value.md) of future cash flows equals the initial investment. In other words, it is the rate at which an investment breaks even. Mathematically, it can be expressed as:
+At discount rate \(r\), \(\operatorname{NPV}(r)\) is the sum of the discounted cash flows, including any cash flow at time zero. The signed cash flow \(C_t\) includes payments and receipts in period \(t\). An IRR is a value of \(r\) that makes this sum zero.
 
-\[ NPV = \sum \frac{C_t}{(1 + IRR)^t} - C_0 = 0 \]
+<!-- formula-chart: periodic-irr -->
+\[ \operatorname{NPV}(r)=\sum_{t=0}^{n}\frac{C_t}{(1+r)^t} \]
 
-Where:
-- \( C_t \) = Cash inflow at time \( t \)
-- \( IRR \) = Internal [rate of return](../r/rate_of_return.md)
-- \( C_0 \) = Initial investment
-- \( t \) = Time period
+{% include formula_chart.html id="periodic-irr" %}
 
-To solve for the IRR, one can use financial calculators, spreadsheet software like Microsoft Excel, or [numerical methods](../n/numerical_methods_in_trading.md) like the Newton-Raphson method.
+[NPV and IRR calculation conventions](https://support.microsoft.com/en-gb/excel/go-with-the-cash-flow-calculate-npv-and-irr-in-excel)
 
 ## Decision Criteria
 
-The IRR Rule is used in [capital budgeting](../c/capital_budgeting.md) to accept or reject potential investment projects. The decision criterion is straightforward:
+The following comparison applies to a conventional project, with an initial outflow followed by nonnegative future cash flows.
 - **Accept the project if the IRR is greater than the required [rate of return](../r/rate_of_return.md) or [cost of capital](../c/cost_of_capital.md).**
 - **Reject the project if the IRR is less than the required [rate of return](../r/rate_of_return.md) or [cost of capital](../c/cost_of_capital.md).**
 

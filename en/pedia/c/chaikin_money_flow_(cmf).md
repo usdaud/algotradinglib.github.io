@@ -2,10 +2,25 @@
 
 Chaikin Money Flow is a volume-weighted indicator that measures accumulation and distribution over a specified period. It combines price location within the bar and volume to estimate buying or selling pressure.
 
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
+
 ## Formula
-Money Flow Multiplier = ((Close - Low) - (High - Close)) / (High - Low)
-Money Flow Volume = Money Flow Multiplier * Volume
-CMF = Sum(Money Flow Volume, N) / Sum(Volume, N)
+For each candle \(i\), use the close \(C_i\), high \(H_i\), low \(L_i\) and volume \(V_i\).
+
+<!-- formula-inputs: {"inputs":{"V_i":5000,"C_i":103,"H_i":105,"L_i":100}} -->
+
+\[
+\mathrm{MFV}_i = \begin{cases}
+V_i \times \frac{(C_i-L_i) - (H_i-C_i)}{H_i-L_i}, & H_i>L_i \\
+0, & H_i=L_i
+\end{cases}
+\]
+
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF} = \frac{\sum_{i=1}^{n} \mathrm{MFV}_i}{\sum_{i=1}^{n} V_i} \]
+
+The chart starts with 20 candles. CMF is defined for windows with positive total volume.
 
 ## Interpretation
 - Positive CMF suggests accumulation

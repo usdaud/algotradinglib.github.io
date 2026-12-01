@@ -32,9 +32,11 @@ In the world of [finance](../f/finance.md) and trading, particularly in the real
 
 ### Calculation and Interpretation
 - Zomma can be represented mathematically as:
- \[
- \text{Zomma} = \frac{\partial \[Gamma](../g/gamma.md)}{\partial \sigma}
- \]
+<!-- formula-chart: option-zomma -->
+
+\[ \operatorname{Zomma}=\frac{\partial\Gamma}{\partial\sigma}=\Gamma\frac{d_1d_2-1}{\sigma} \]
+
+{% include formula_chart.html id="option-zomma" %}
  where \(\[Gamma](../g/gamma.md)\) is [Gamma](../g/gamma.md) and \(\sigma\) is the [volatility](../v/volatility.md) of the [underlying asset](../u/underlying_asset.md).
 - Positive Zomma indicates that an increase in [volatility](../v/volatility.md) [will](../w/will.md) increase [Gamma](../g/gamma.md), while negative Zomma suggests that an increase in [volatility](../v/volatility.md) [will](../w/will.md) decrease [Gamma](../g/gamma.md).
 

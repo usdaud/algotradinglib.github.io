@@ -1,4 +1,6 @@
 ﻿module Jekyll
+  require_relative 'formula_source'
+
   class LinkConverter < Jekyll::Generator
     safe true
     priority :low
@@ -12,6 +14,8 @@
     end
 
     def convert_links(page)
+      chart_label = page.data.dig('locale', 'formula_chart', 'jump_to_chart')
+      page.content = FormulaSource.wrap(page.content, chart_label: chart_label, language: page.data['lang'])
       page.content.gsub!(/(\[.*?\])\((.*?)\)/) do |match|
         link_text = $1
         link_url = $2

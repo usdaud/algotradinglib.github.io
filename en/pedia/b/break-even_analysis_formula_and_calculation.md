@@ -20,17 +20,25 @@ To understand [break-even analysis](../b/break-even_analysis.md), it’s essenti
 
 The break-even point can be calculated using the following formula:
 
-\[ \text{Break-Even Point (BEP) in Units} = \frac{\text{Total Fixed Costs}}{\text{Sale Price per Unit} - \text{[Variable Cost](../v/variable_cost.md) per Unit}} \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Break-Even Point (BEP) in Units} = \frac{\text{Total Fixed Costs}}{\text{Sale Price per Unit} - \text{Variable Cost per Unit}} \]
+
+{% include formula_chart.html id="break-even-sales" %}
 
 Alternatively, the formula can be expressed in terms of sales [revenue](../r/revenue.md):
 
-\[ \text{Break-Even Point (BEP) in Sales Dollars} = \frac{\text{Total Fixed Costs}}{\text{[Contribution Margin](../c/contribution_margin.md) Ratio}} \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Break-Even Point (BEP) in Sales Dollars} = \frac{\text{Total Fixed Costs}}{\text{Contribution Margin Ratio}} \]
 
 Where:
 
 - **[Contribution Margin](../c/contribution_margin.md) Ratio** is calculated as:
 
-\[ \text{[Contribution Margin](../c/contribution_margin.md) Ratio} = \frac{\text{[Sale](../s/sale.md) Price per Unit} - \text{[Variable Cost](../v/variable_cost.md) per Unit}}{\text{[Sale](../s/sale.md) Price per Unit}} \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Contribution Margin Ratio} = \frac{\text{Sale Price per Unit} - \text{Variable Cost per Unit}}{\text{Sale Price per Unit}} \]
 
 ## Calculating Break-Even Point: Step-by-Step
 
@@ -55,23 +63,41 @@ Let's consider a practical example to illustrate the [break-even analysis](../b/
 
 1. **[Contribution Margin](../c/contribution_margin.md) per Unit:**
 
- \[ \text{[Contribution Margin](../c/contribution_margin.md) per Unit} = \text{[Sale](../s/sale.md) Price per Unit} - \text{[Variable Cost](../v/variable_cost.md) per Unit} \]
- \[ \text{[Contribution Margin](../c/contribution_margin.md) per Unit} = 50 - 30 \]
- \[ \text{[Contribution Margin](../c/contribution_margin.md) per Unit} = $20 \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Contribution Margin per Unit} = \text{Sale Price per Unit} - \text{Variable Cost per Unit} \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Contribution Margin per Unit} = 50 - 30 \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Contribution Margin per Unit} = \$20 \]
 
 2. **Break-Even Point in Units:**
 
- \[ \text{Break-Even Point (BEP) in Units} = \frac{\text{Total Fixed Costs}}{\text{[Contribution Margin](../c/contribution_margin.md) per Unit}} \]
- \[ \text{Break-Even Point} = \frac{10,000}{20} \]
- \[ \text{Break-Even Point} = 500 \text{ units} \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Break-Even Point (BEP) in Units} = \frac{\text{Total Fixed Costs}}{\text{Contribution Margin per Unit}} \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Break-Even Point} = \frac{10,000}{20} \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Break-Even Point} = 500 \text{ units} \]
 
 Therefore, the company needs to sell 500 units to cover its fixed and variable costs.
 
 3. **Break-Even Point in Sales Dollars:**
 
- \[ \text{Break-Even Point (BEP) in Sales Dollars} = \text{Break-Even Point in Units} \times \text{[Sale](../s/sale.md) Price per Unit} \]
- \[ \text{Break-Even Point in Sales Dollars} = 500 \times 50 \]
- \[ \text{Break-Even Point in Sales Dollars} = $25,000 \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Break-Even Point (BEP) in Sales Dollars} = \text{Break-Even Point in Units} \times \text{Sale Price per Unit} \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Break-Even Point in Sales Dollars} = 500 \times 50 \]
+<!-- formula-chart: break-even-sales -->
+
+\[ \text{Break-Even Point in Sales Dollars} = \$25,000 \]
 
 The company must achieve $25,000 in sales to reach its break-even point.
 

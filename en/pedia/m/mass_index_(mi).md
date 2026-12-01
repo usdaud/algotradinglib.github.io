@@ -2,6 +2,8 @@
 
 The Mass Index is a volatility based indicator designed to identify potential trend reversals. It focuses on the expansion and contraction of the high low range rather than direction.
 
+{% include indicator_chart.html id="MassIndex" %}
+
 ## Formula outline
 - Compute the high low range for each bar.
 - Smooth the range with a 9 period EMA.

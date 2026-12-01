@@ -10,7 +10,7 @@ An [acquisition](../a/acquisition.md) [premium](../p/premium.md) represents the 
 
 For example, if a company's stock is trading at $50 per share and an acquiring company offers $65 per share, the [acquisition](../a/acquisition.md) [premium](../p/premium.md) is:
 
-\[ \left( \frac{65 - 50}{50} \right) \times 100 = 30\% \]
+\[ \left( \frac{65 - 50}{50} \right) \times 100\% = 30\% \]
 
 This 30% represents the [acquisition](../a/acquisition.md) [premium](../p/premium.md).
 

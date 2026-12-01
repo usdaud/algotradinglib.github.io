@@ -37,7 +37,10 @@ Implied [volatility](../v/volatility.md) is critical in option pricing and can p
 
 ### GARCH(1,1) Model Explanation
 The GARCH(1,1) model is defined as:
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \alpha_0 + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 Where:
 - \( \sigma_t^2 \): Variance at time \( t \)
 - \( \epsilon_t \): Residual [return](../r/return.md) (observed [return](../r/return.md) - [expected return](../e/expected_return.md))
@@ -56,7 +59,12 @@ Widely used libraries such as Python's `arch` package provide tools for implemen
 
 ### Heston Model
 One of the popular models is the [Heston model](../h/heston_model.md), which describes the evolution of the variance \( v_t \) as:
-\[ dv_t = \[kappa](../k/kappa.md)(\[theta](../t/theta.md) - v_t)dt + \sigma_v \sqrt{v_t}dW_v \]
+
+<!-- formula-chart: heston-path -->
+\[ dv_t = \kappa(\theta - v_t)dt + \sigma_v \sqrt{v_t}dW_v \]
+
+{% include formula_chart.html id="heston-path" %}
+
 Where:
 - \( \[kappa](../k/kappa.md) \): [Mean reversion](../m/mean_reversion.md) rate
 - \( \[theta](../t/theta.md) \): Long-term variance mean
@@ -76,7 +84,14 @@ The EWMA model gives more weight to recent observations compared to older ones, 
 
 ### Calculation
 The EWMA variance is calculated as:
-\[ \sigma_t^2 = \[lambda](../l/lambda.md) \sigma_{t-1}^2 + (1 - \[lambda](../l/lambda.md)) R_t^2 \]
+<!-- formula-chart: EwmaVolatility -->
+\[ \sigma_{t+1}^2=\lambda\cdot\sigma_t^2+(1-\lambda)\cdot R_t^2 \]
+
+Here \(R_t\) is the return observed at the close of \(t\), with a zero assumed mean. The equation forecasts the variance for the next observation.
+
+{% include indicator_chart.html id="EwmaVolatility" %}
+
+[RiskMetrics Technical Document](https://zhiqiang.org/static/docs/riskmanage/RiskMetrics_-_Technical_Document.PDF#page=93)
 Where \( \[lambda](../l/lambda.md) \) is the decay [factor](../f/factor.md) (0 < \( \[lambda](../l/lambda.md) \) < 1).
 
 ### Advantages
@@ -93,7 +108,11 @@ EWMA is widely used in the RiskMetrics framework for VaR calculations and adapti
 
 ### Merton Model
 The Merton Jump Diffusion model combines both continuous [Gaussian processes](../g/gaussian_processes.md) and a jump process:
-\[ dS_t = \mu S_t dt + \sigma S_t dW_t + J_t dq_t \]
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ \frac{dS_t}{S_{t^-}}=(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+(Y_t-1)\,dN_t,\qquad\kappa=\mathbb E[Y_t-1] \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
 Where:
 - \( J_t \) represents the jump size, modeled as a random variable.
 - \( dq_t \) is a [Poisson process](../p/poisson_process_in_trading.md) indicating the occurrence of jumps.
@@ -131,7 +150,11 @@ Multivariate models extend univariate [volatility models](../v/volatility_models
 
 ### BEKK Model
 The BEKK (Baba, Engle, Kraft, and Kroner) model is a commonly used multivariate GARCH model:
-\[ H_t = C'C + A' \epsilon_{t-1} \epsilon_{t-1}' A + B'H_{t-1}B \]
+<!-- formula-chart: bekk-covariance-step -->
+
+\[ H_t=C^{\mathsf T}C+A^{\mathsf T}\epsilon_{t-1}\epsilon_{t-1}^{\mathsf T} A+B^{\mathsf T}H_{t-1}B \]
+
+{% include formula_chart.html id="bekk-covariance-step" %}
 Where:
 - \( H_t \): Conditional [covariance](../c/covariance.md) matrix at time \( t \)
 - \( A, B, C \): Parameter matrices

@@ -26,7 +26,9 @@ EBITDA означает прибыль до вычета процентов, н�
 
 Формула для мультипликатора предприятия:
 
-\[ EM = \frac{EV}{EBITDA} \]
+<!-- formula-inputs: {"inputs":{"EV":900,"EBITDA":150}} -->
+
+\[ \mathrm{EM}=\frac{\mathrm{EV}}{\mathrm{EBITDA}} \]
 
 ### Применение и значение
 

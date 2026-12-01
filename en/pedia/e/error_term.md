@@ -14,7 +14,11 @@ The error term serves as a catch-all for the factors that influence the dependen
 
 Statistically, a [linear regression](../l/linear_regression.md) model can be expressed as:
 
-\[ Y = β_0 + β_1X_1 + β_2X_2 +... + β_nX_n + ε \]
+<!-- formula-chart: factor-linear-prediction -->
+
+\[ Y=\beta_0+\sum_{j=1}^n\beta_j X_j+\epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
 
 Here:
 - \(Y\) is the dependent variable.

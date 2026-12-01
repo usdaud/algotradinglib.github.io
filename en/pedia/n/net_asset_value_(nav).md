@@ -45,11 +45,11 @@ While NAV represents the [intrinsic value](../i/intrinsic_value.md) of [fund](..
 
 For instance, if a [closed-end fund](../c/closed-end_fund.md) has an NAV of $30 but trades at $33, it is trading at a 10% [premium](../p/premium.md).
 \[ \text{Premium} = \frac{(\text{[Market Price](../m/market_price.md)} - \text{NAV})}{\text{NAV}} \times 100 \]
-\[ \text{[Premium](../p/premium.md)} = \frac{(33 - 30)}{30} \times 100 = 10\% \]
+\[ \text{[Premium](../p/premium.md)} = \frac{(33 - 30)}{30} \times 100\% = 10\% \]
 
 Conversely, if the [market price](../m/market_price.md) was $27, it would be trading at a 10% [discount](../d/discount.md).
 \[ \text{Discount} = \frac{(\text{NAV} - \text{[Market Price](../m/market_price.md)})}{\text{NAV}} \times 100 \]
-\[ \text{[Discount](../d/discount.md)} = \frac{(30 - 27)}{30} \times 100 = 10\% \]
+\[ \text{[Discount](../d/discount.md)} = \frac{(30 - 27)}{30} \times 100\% = 10\% \]
 
 ## Factors Influencing NAV
 Several factors can influence the NAV of a [fund](../f/fund.md):

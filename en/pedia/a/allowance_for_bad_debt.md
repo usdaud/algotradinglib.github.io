@@ -53,48 +53,35 @@ Consider a company with the following aging schedule for accounts [receivable](.
 
 The calculation would be:
 
+<!-- formula-chart: aged-receivable-reserve -->
 \[
 (50,000 \times 0.01) + (30,000 \times 0.05) + (20,000 \times 0.10) + (10,000 \times 0.25) = 500 + 1,500 + 2,000 + 2,500 = 6,500
 \]
+
+Multiply each age group’s receivables by its expected loss rate and add the results. The adjustment equals the target allowance less its credit balance before adjustment.
+
+<!-- formula-chart: aged-receivable-reserve -->
+
+\[ A_{\rm target}=\sum_{i=1}^n A_i p_i \]
+
+
+{% include formula_chart.html id="aged-receivable-reserve" %}
 
 Thus, the allowance for [bad debt](../b/bad_debt.md) would be $6,500.
 
 ## Accounting Entries
 
-To record the allowance for [bad debt](../b/bad_debt.md), companies must make the following [journal](../j/journal.md) entries:
+A write-off against the allowance reduces both the allowance and gross receivables. At period end, raise the allowance if the new expected loss exceeds its remaining credit balance. Reverse the entry if the adjustment is negative.
 
-### Setting up Allowance
+| Transaction | Debit | Credit | Amount |
+| --- | --- | --- | ---: |
+| Establish the allowance from zero | Bad debt expense | Allowance for doubtful accounts | 6,500 |
+| Write off a specific receivable | Allowance for doubtful accounts | Accounts receivable | 1,000 |
+| Increase the allowance | Bad debt expense | Allowance for doubtful accounts | Required adjustment |
 
-1. **Initial Setup**:
+<!-- formula-chart: aged-receivable-reserve -->
 
-\[
-\text{[Bad Debt Expense](../b/bad_debt_expense.md) ([Income Statement](../i/income_statement.md))} \quad \text{[Debit](../d/debit.md)} \quad 6,500
-\]
-\[
-\text{Allowance for [Bad Debt](../b/bad_debt.md) ([Balance Sheet](../b/balance_sheet.md))} \quad \text{[Credit](../c/credit.md)} \quad 6,500
-\]
-
-2. **Writing off a Specific [Receivable](../r/receivable.md)**:
-
-When a specific [receivable](../r/receivable.md) is determined to be uncollectible, it is written off against the allowance for [bad debt](../b/bad_debt.md).
-
-\[
-\text{Allowance for [Bad Debt](../b/bad_debt.md) ([Balance Sheet](../b/balance_sheet.md))} \quad \text{[Debit](../d/debit.md)} \quad 1,000
-\]
-\[
-\text{Accounts [Receivable](../r/receivable.md) ([Balance Sheet](../b/balance_sheet.md))} \quad \text{[Credit](../c/credit.md)} \quad 1,000
-\]
-
-3. **Adjusting Allowance**:
-
-At the end of each period, companies adjust the allowance for [bad debt](../b/bad_debt.md) based on updated estimates and [write-offs](../w/write-offs_in_trading.md) during the period.
-
-\[
-\text{[Bad Debt Expense](../b/bad_debt_expense.md) ([Income Statement](../i/income_statement.md))} \quad \text{[Debit](../d/debit.md)} \quad (Adjusted Amount)
-\]
-\[
-\text{Allowance for [Bad Debt](../b/bad_debt.md) ([Balance Sheet](../b/balance_sheet.md))} \quad \text{[Credit](../c/credit.md)} \quad (Adjusted Amount)
-\]
+\[ \operatorname{Adjustment}=A_{\rm target}-A_{\rm existing} \]
 
 ## Impact on Financial Ratios
 

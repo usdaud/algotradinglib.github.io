@@ -65,7 +65,11 @@
 ## Коэффициент Омега
 Коэффициент Омега оценивает отношение прибылей к убыткам выше порогового уровня доходности, обеспечивая более полное представление о риске и доходности.
 
-\[ \text{Omega Ratio} = \frac{\int_{\text{threshold}}^{\infty} [1 - F(x)]dx}{\int_{-\infty}^{\text{threshold}} F(x)dx} \]
+<!-- formula-chart: partial-performance-ratios -->
+
+\[ \Omega(\tau)=\frac{\int_\tau^\infty[1-F(x)]\,dx}{\int_{-\infty}^{\tau}F(x)\,dx}=\frac{\mathbb E[(R-\tau)_+]}{\mathbb E[(\tau-R)_+]} \]
+
+{% include formula_chart.html id="partial-performance-ratios" %}
 
 Где:
 - F(x) = Кумулятивная функция распределения доходности

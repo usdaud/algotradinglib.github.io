@@ -7,15 +7,24 @@ Negative [convexity](../c/convexity.md) is a critical concept in [fixed income s
 Before delving into negative [convexity](../c/convexity.md), it is essential to understand the broader concept of [convexity](../c/convexity.md). [Convexity](../c/convexity.md) measures the sensitivity of the [duration](../d/duration.md) of a [bond](../b/bond.md) to changes in [interest](../i/interest.md) rates, and it serves as a crucial second-[order](../o/order.md) measure in the [interest rate risk management](../i/interest_rate_risk_management.md). When graphed, the relationship between [bond](../b/bond.md) prices and yields tends to be a curve, rather than a straight line, reflecting that [bond](../b/bond.md) prices do not change linearly with [yield](../y/yield.md) changes. [Convexity](../c/convexity.md) helps capture this curvature.
 
 In mathematical terms, [convexity](../c/convexity.md) is calculated as the second [derivative](../d/derivative.md) of the [bond](../b/bond.md) price with respect to [yield](../y/yield.md), divided by the [bond](../b/bond.md) price:
-\[ \text{[Convexity](../c/convexity.md)} = \frac{1}{P_0} \sum_{i=1}^{n} \frac{C_i \cdot t_i (t_i + 1)}{(1 + Y)^2} \]
-where:
-- \( P_0 \) = Current [bond](../b/bond.md) price
-- \( C_i \) = [Cash flow](../c/cash_flow.md) at time \( t_i \)
-- \( Y \) = [Yield to maturity](../y/yield_to_maturity.md), or the [interest rate](../i/interest_rate.md)
+<!-- formula-chart: cash-flow-bond -->
 
-Positive [convexity](../c/convexity.md) implies that as yields decrease, the [bond](../b/bond.md) price increases at an increasing rate, and as yields increase, the [bond](../b/bond.md) price decreases at a decreasing rate. This property is typically beneficial for bondholders.
+\[ C=\frac{1}{m^2\cdot P(y)}\sum_{i=1}^{n}\frac{i\cdot(i+1)\cdot CF_i}{(1+y/m)^{i+2}} \]
+Here \(CF_i\) is the cash flow after \(i\) payment periods, including principal when due. There are \(m\) periods per year, and \(y\) is the annual nominal yield as a decimal.
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 ## Understanding Negative Convexity
+
+For cash flows that can change with yields, effective convexity uses prices recomputed with the shifted curves.
+
+<!-- formula-chart: effective-bond-risk -->
+
+\[ C_{\mathrm{eff}}=\frac{P_{-}+P_{+}-2P_0}{P_0\cdot(\Delta y)^2} \]
+
+Here \(P_0\) is the current price. The prices \(P_{-}\) and \(P_{+}\) follow equal downward and upward shifts of \(\Delta y\) in decimal yield.
+
+{% include formula_chart.html id="effective-bond-risk" %}
 
 Negative [convexity](../c/convexity.md), in contrast, indicates that the [bond](../b/bond.md) price-[yield](../y/yield.md) relationship behaves differently, usually detrimental to the [bondholder](../b/bondholder.md). Negative [convexity](../c/convexity.md) is commonly found in bonds with embedded [options](../o/options.md), such as callable bonds and [mortgage](../m/mortgage.md)-backed securities (MBS).
 

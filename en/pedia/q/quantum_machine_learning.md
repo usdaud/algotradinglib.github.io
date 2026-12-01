@@ -5,9 +5,20 @@ Quantum [Machine Learning](../m/machine_learning.md) (QML) is a cutting-edge fie
 ## Fundamentals of Quantum Computing
 
 ### Quantum Bits (Qubits)
-A qubit is the basic unit of quantum information—the quantum counterpart to the classical bit. Unlike a classical bit, which can be either 0 or 1, a qubit can be in a state that is a superposition of 0 and 1. Mathematically, this can be represented as:
-\[ \text{|𝜓⟩} = \[alpha](../a/alpha.md) |0⟩ + \[beta](../b/beta.md) |1⟩ \]
-where \( \[alpha](../a/alpha.md) \) and \( \[beta](../b/beta.md) \) are complex numbers that define the probability amplitudes of the corresponding states.
+
+A pure qubit has complex amplitudes on the computational basis states \(\lvert 0\rangle,\lvert 1\rangle\). Up to an overall phase, two angles \(\theta,\phi\) describe the state and its measurement probabilities. The third probability below refers to outcome \(\lvert+\rangle=(\lvert0\rangle+\lvert1\rangle)/\sqrt{2}\) in the X basis.
+
+<!-- formula-chart: qubit-measurement -->
+
+\[
+\begin{aligned}
+\lvert\psi\rangle&=\cos(\theta/2)\lvert0\rangle+e^{i\phi}\sin(\theta/2)\lvert1\rangle,\
+\Pr_Z(0)&=\cos^2(\theta/2),\qquad \Pr_Z(1)=\sin^2(\theta/2),\
+\Pr_X(+)&=\tfrac12(1+\sin\theta\cos\phi).
+\end{aligned}
+\]
+
+{% include formula_chart.html id="qubit-measurement" %}
 
 ### Superposition
 Superposition allows a qubit to be in a combination of states simultaneously, providing a parallelism that classical bits cannot achieve. This parallelism is the foundation for potential speed-up in [quantum algorithms](../q/quantum_algorithms_in_trading.md).

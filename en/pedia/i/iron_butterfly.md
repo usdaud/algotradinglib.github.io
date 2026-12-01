@@ -51,7 +51,7 @@ In our example:
 
 If the [Net Premium](../n/net_premium.md) Received was $2, the Max Loss is:
 
-- \( \text{Max Loss} = $5 - $2 = $3 \text{ (or $300 per [options contract](../o/options_contract.md))} \)
+- \( \text{Max Loss} = \$5 - \$2 = \$3 \text{ (or \$300 per [options contract](../o/options_contract.md))} \)
 
 ### Breakeven Points
 

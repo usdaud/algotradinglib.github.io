@@ -8,7 +8,11 @@ Omega, represented by the symbol Ω, is a lesser-known but important [risk](../r
 
 Omega is a ratio that compares the probability-[weighted](../w/weighted.md) gains versus the probability-[weighted](../w/weighted.md) losses for a given threshold [return](../r/return.md), typically set at zero or a specified minimum acceptable [return](../r/return.md) (MAR). Mathematically, it is expressed as:
 
+<!-- formula-chart: partial-performance-ratios -->
+
 \[ \Omega (r) = \frac{\int_{r}^{\infty} [1 - F(x)] dx}{\int_{-\infty}^{r} F(x) dx} \]
+
+{% include formula_chart.html id="partial-performance-ratios" %}
 
 Where:
 - \( r \) is the chosen threshold [return](../r/return.md).

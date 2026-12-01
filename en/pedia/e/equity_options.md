@@ -34,7 +34,10 @@ The pricing of [equity](../e/equity.md) [options](../o/options.md) involves soph
 
 #### Black-Scholes Model Formula
 
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - X e^{-rT} N(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 Where:
 - \( C \): [Call option](../c/call_option.md) price

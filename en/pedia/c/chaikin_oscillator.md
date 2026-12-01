@@ -12,27 +12,23 @@ Marc Chaikin, a seasoned [stock market](../s/stock_market.md) analyst, developed
 
 ## Calculation of the Chaikin Oscillator
 
-### Step-by-Step Calculation
-1. **[Money Flow](../m/money_flow.md) [Multiplier](../m/multiplier.md) (MFM):**
- \[
- MFM = \frac{(Close - Low) - (High - Close)}{High - Low}
- \]
+Use the close `C`, low `L`, high `H` and trading volume of each candle. Its money flow volume is zero when the high and low coincide.
 
-2. **[Money Flow](../m/money_flow.md) [Volume](../v/volume.md) (MFV):**
- \[
- MFV = MFM \times [Volume](../v/volume.md)
- \]
+<!-- formula-chart: ChaikinOscillator -->
 
-3. **Accumulation/[Distribution](../d/distribution.md) Line (ADL):**
- \[
- ADL_t = ADL_{t-1} + MFV
- \]
+\[ \mathrm{MFM} = \frac{(C-L) - (H-C)}{H-L} \quad (H > L) \]
 
-4. **Chaikin [Oscillator](../o/oscillator.md) (CHO):**
- \[
- CHO = EMA_3(ADL) - EMA_10(ADL)
- \]
- Where \( EMA_n \) represents the Exponential Moving Average over 'n' days.
+\[ \mathrm{MFV} = \mathrm{MFM} \times \mathrm{Volume} \]
+
+\[ \mathrm{ADL}_t = \mathrm{ADL}_{t-1} + \mathrm{MFV}_t \]
+
+<!-- formula-chart: ChaikinOscillator -->
+
+\[ \mathrm{CHO}_t = \mathrm{EMA}_{\text{fast}}(\mathrm{ADL})_t - \mathrm{EMA}_{\text{slow}}(\mathrm{ADL})_t \]
+
+The chart starts with 3- and 10-candle EMAs. Each EMA starts at the mean of its first full window of ADL values.
+
+{% include indicator_chart.html id="ChaikinOscillator" %}
 
 ### Interpretation
 The Chaikin [Oscillator](../o/oscillator.md)'s [value](../v/value.md) fluctuates around a zero line. Positive values indicate net accumulation, suggesting buying pressure, while negative values imply net [distribution](../d/distribution.md), indicating selling pressure. Therefore, by interpreting these oscillations, traders can infer potential buying or selling opportunities based on the [underlying asset](../u/underlying_asset.md)'s [volume](../v/volume.md) and price movement relationships.

@@ -35,7 +35,7 @@ Consider a company, XYZ Inc., that has the following financial data for the year
 
 Using the net [profit margin](../p/profit_margin.md) formula:
 
-\[ \text{Net [Profit Margin](../p/profit_margin.md)} = \left( \frac{50,000}{500,000} \right) \times 100 = 10\% \]
+\[ \text{Net [Profit Margin](../p/profit_margin.md)} = \left( \frac{50,000}{500,000} \right) \times 100\% = 10\% \]
 
 This means XYZ Inc. has a net [profit margin](../p/profit_margin.md) of 10%, indicating that it earns $0.10 in [profit](../p/profit.md) for every dollar of [revenue](../r/revenue.md).
 

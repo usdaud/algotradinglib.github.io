@@ -18,7 +18,10 @@
 ### Коэффициент корреляции Пирсона
 Наиболее распространенной мерой корреляции является коэффициент корреляции Пирсона, обозначаемый как "r". Он рассчитывается по формуле:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ r = \frac{\text{Cov}(X,Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 Где:
 - \(\text{Cov}(X,Y)\) — ковариация двух переменных.

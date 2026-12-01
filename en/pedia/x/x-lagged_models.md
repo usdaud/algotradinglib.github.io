@@ -30,7 +30,11 @@ X-Lagged Models are used extensively in [algorithmic trading](../a/algorithmic_t
 
 To understand the mathematical underpinnings of X-Lagged Models, consider the following general form of an autoregressive model:
 
-\[ Y_t = \[alpha](../a/alpha.md) + \beta_1 Y_{t-1} + \beta_2 Y_{t-2} +... + \beta_p Y_{t-p} + \epsilon_t \]
+<!-- formula-chart: AutoregressiveForecast -->
+
+\[ Y_t = \alpha + \beta_1 Y_{t-1} + \beta_2 Y_{t-2} +... + \beta_p Y_{t-p} + \epsilon_t \]
+
+{% include indicator_chart.html id="AutoregressiveForecast" %}
 
 Where:
 - \( Y_t \) is the [value](../v/value.md) at time `t`

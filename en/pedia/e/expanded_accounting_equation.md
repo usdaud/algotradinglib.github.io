@@ -12,9 +12,7 @@ Assets = Liabilities + Owner's [Equity](../e/equity.md)
 
 The owner's [equity](../e/equity.md) part of the equation can be further broken down into more specific elements, leading to the expanded [accounting equation](../a/accounting_equation.md):
 
-```
-Assets = Liabilities + [Contributed Capital](../c/contributed_capital.md) + [Retained Earnings](../r/retained_earnings.md) - Dividends + Revenues - Expenses
-```
+\[ \text{Assets} = \text{Liabilities} + \text{Contributed Capital} + \text{Beginning Retained Earnings} - \text{Dividends} + \text{Revenues} - \text{Expenses} \]
 
 Each component of the expanded [accounting equation](../a/accounting_equation.md) represents different aspects of a company's financial activities:
 

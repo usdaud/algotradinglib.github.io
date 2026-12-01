@@ -27,7 +27,12 @@ where \(X_i\) and \(Y_i\) are the individual sample points, and \(\bar{X}\) and 
 
 Spearman's rank [correlation coefficient](../c/correlation_coefficient.md) (ρ) assesses how well the relationship between two variables can be described by a monotonic function. It is calculated using the ranked values of the data:
 
-\[ \[rho](../r/rho.md) = 1 - \frac{6 \sum d_i^2}{n(n^2 - 1)} \]
+The rank-difference shortcut uses \(d_i\), the difference within each pair, and requires both samples to have distinct values. With ties, compute Pearson correlation on average ranks. [NIST rank correlation](https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/rankcorr.htm)
+
+<!-- formula-chart: RollingReturnSpearman -->
+\[ \rho_s=1-\frac{6\sum_{i=1}^{n} d_i^2}{n(n^2-1)} \]
+
+{% include indicator_chart.html id="RollingReturnSpearman" %}
 
 where \(d_i\) is the difference between the ranks of corresponding variables, and \(n\) is the number of observations.
 
@@ -39,7 +44,7 @@ where \(d_i\) is the difference between the ranks of corresponding variables, an
 
 Kendall's tau coefficient (τ) evaluates the ordinal association between two measured quantities. It compares the number of concordant and discordant pairs in the data:
 
-\[ \tau = \frac{(C - D)}{\frac{1}{2}n(n-1)} \]
+\[ \tau = \frac{(C - D)}{\frac{1}{2}n\cdot(n-1)} \]
 
 where \(C\) is the number of concordant pairs and \(D\) is the number of discordant pairs.
 

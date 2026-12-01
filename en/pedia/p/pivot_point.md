@@ -3,66 +3,102 @@
 [Pivot Points](../p/pivot_points.md) are a popular [technical analysis](../t/technical_analysis.md) [indicator](../i/indicator.md) used by traders in various [financial markets](../f/financial_market.md), including [stocks](../s/stock.md), commodities, and forex. The concept of [pivot points](../p/pivot_points.md) stems from the idea that the [market](../m/market.md) tends to have recurring patterns, and using these patterns can help traders identify critical [support and resistance](../s/support_and_resistance.md) levels. These levels can be pivotal in determining entry and exit points for trades, thus aiding in the decision-making process.
 
 ## Definition and Calculation
-[Pivot Points](../p/pivot_points.md) are calculated using the high, low, and closing prices from the previous period (day, week, etc.). The pivot point itself is considered a significant [price level](../p/price_level.md) that serves as a [basis](../b/basis.md) for the [indicator](../i/indicator.md). From this central pivot point, additional levels are calculated to establish potential [support and resistance](../s/support_and_resistance.md) levels.
 
-### Formula
-The primary pivot point (P) is calculated as follows:
-```plaintext
-Pivot Point (P) = (High + Low + Close) / 3
-```
+Let \(H\), \(L\), \(C\) and \(O\) be the previous candle’s high, low, close and open. The levels apply to the next candle. Switch between daily and weekly candles to change the period used by the calculation.
 
-Based on this pivot point, the following support (S) and resistance (R) levels can be calculated:
-```plaintext
-First Resistance (R1) = (2 * P) - Low
-First Support (S1) = (2 * P) - High
+The central pivot is the average of the high, low and close. The first three support and resistance pairs follow from the central pivot and the range \(D=H-L\).
 
-Second Resistance (R2) = P + (High - Low)
-Second Support (S2) = P - (High - Low)
+<!-- formula-chart: PivotPoints -->
 
-Third Resistance (R3) = High + 2 * (P - Low)
-Third Support (S3) = Low - 2 * (High - P)
-```
+\[
+P=\frac{H+L+C}{3}
+\]
+
+<!-- formula-chart: PivotPoints -->
+
+\[
+\begin{aligned}
+R_1 &= 2P-L & S_1 &= 2P-H \\
+R_2 &= P+D & S_2 &= P-D \\
+R_3 &= H+2(P-L) & S_3 &= L-2(H-P)
+\end{aligned}
+\]
+
+{% include indicator_chart.html id="PivotPoints" %}
 
 ## Types of Pivot Points
-### Standard Pivot Points
-The standard method of calculating [pivot points](../p/pivot_points.md) relies on the straightforward formulas mentioned above. This type of pivot point is widely used in various markets for its simplicity and effectiveness.
+
+### Traditional Pivot Points
+
+The first chart plots the traditional levels.
 
 ### Fibonacci Pivot Points
-Fibonacci numbers are applied to [pivot points](../p/pivot_points.md) to predict potential [support and resistance](../s/support_and_resistance.md) levels. In this context, traders often use [Fibonacci retracement](../f/fibonacci_retracement.md) levels (such as 38.2%, 50%, and 61.8%) to establish potential price targets.
 
-### Camarilla Pivot Points
-Developed by Nick Stott in the late 1980s, Camarilla [pivot points](../p/pivot_points.md) [offer](../o/offer.md) a unique perspective. The calculation involves [multiple](../m/multiple.md) intraday levels, creating eight potential levels (four resistance and four support). The formula for R3 and S3 is similar to the standard [pivot points](../p/pivot_points.md) method.
-```plaintext
-R1 = Close + ((High - Low) * 1.0833)
-S1 = Close - ((High - Low) * 1.0833)
-R2 = Close + ((High - Low) * 1.1666)
-S2 = Close - ((High - Low) * 1.1666)
-```
+Use the same central pivot and multiply the previous range \(D\) by the Fibonacci ratios shown below.
+
+<!-- formula-chart: FibonacciPivotPoints -->
+
+\[
+\begin{gathered}
+P=\frac{H+L+C}{3},\qquad (a_1,a_2,a_3)=(0.382,\,0.618,\,1) \\
+R_i=P+a_iD,\qquad S_i=P-a_iD
+\end{gathered}
+\]
+
+{% include indicator_chart.html id="FibonacciPivotPoints" %}
 
 ### Woodie's Pivot Points
-Woodie's [pivot points](../p/pivot_points.md) use more weight on the closing price and are calculated as follows:
-```plaintext
-Pivot Point (P) = (High + Low + 2 * Close) / 4
-```
 
-### Demark Pivot Points
-Demark's method is slightly more complex and adjusts the [pivot points](../p/pivot_points.md) based on the relationship between the [open](../o/open.md) and close prices.
-```plaintext
-If Close < [Open](../o/open.md):
-Pivot Point (X) = High + 2 * Low + Close
+Woodie gives twice the weight to the current candle’s open \(O_t\). The support and resistance levels still use the previous candle’s high and low.
 
-If Close > [Open](../o/open.md):
-Pivot Point (X) = 2 * High + Low + Close
+<!-- formula-chart: WoodiePivotPoints -->
 
-If Close == [Open](../o/open.md):
-Pivot Point (X) = High + Low + 2 * Close
+\[
+\begin{gathered}
+P=\frac{H+L+2O_t}{4} \\
+\begin{aligned}
+R_1 &= 2P-L & S_1 &= 2P-H \\
+R_2 &= P+D & S_2 &= P-D
+\end{aligned}
+\end{gathered}
+\]
 
-Pivot Point (P) = X / 4
+{% include indicator_chart.html id="WoodiePivotPoints" %}
 
-Resistance (R1) = X / 2 - Low
+### Camarilla Pivot Points
 
-Support (S1) = X / 2 - High
-```
+The four pairs of Camarilla levels extend from the previous close \(C\). The denominators \(d_i\) determine the distance of each pair from that close.
+
+<!-- formula-chart: CamarillaPivotPoints -->
+
+\[
+\begin{gathered}
+(d_1,d_2,d_3,d_4)=(12,\,6,\,4,\,2) \\
+R_i=C+\frac{1.1D}{d_i},\qquad S_i=C-\frac{1.1D}{d_i}
+\end{gathered}
+\]
+
+{% include indicator_chart.html id="CamarillaPivotPoints" %}
+
+### DeMark's Pivot Points
+
+DeMark changes the pivot weights based on the previous candle’s direction, determined by comparing its close with its open.
+
+<!-- formula-chart: DeMarkPivotPoints -->
+
+\[
+X=\begin{cases}
+H+2L+C & C<O \\
+2H+L+C & C>O \\
+H+L+2C & C=O
+\end{cases},
+\qquad
+P=\frac{X}{4},\quad R_1=\frac{X}{2}-L,\quad S_1=\frac{X}{2}-H
+\]
+
+{% include indicator_chart.html id="DeMarkPivotPoints" %}
+
+[TradingView pivot formulas](https://www.tradingview.com/support/solutions/43000521824-pivot-points-standard/)
 
 ## Application in Trading
 [Pivot points](../p/pivot_points.md) serve as a predictive [indicator](../i/indicator.md) and help traders in different ways:

@@ -6,11 +6,16 @@ The 1-Day [Relative Strength](../r/relative_strength.md) [Index](../i/index_inst
 
 The 1-Day RSI is calculated using the formula:
 
-\[ RSI = 100 - \left( \frac{100}{1 + RS} \right) \]
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
 
 Where RS ([Relative Strength](../r/relative_strength.md)) is the average of X days' up closes divided by the average of X days' down closes. For a 1-Day RSI, RS is calculated as:
 
-\[ RS = \frac{\text{Average [Gain](../g/gain.md) (1 period)}}{\text{Average Loss (1 period)}} \]
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
+
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
+
+{% include indicator_chart.html id="rsi" length="1" %}
 
 ## Interpretation of 1-Day RSI
 

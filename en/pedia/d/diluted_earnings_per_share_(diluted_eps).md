@@ -88,17 +88,11 @@ Let’s examine how diluted EPS is reported in practice. Microsoft [Corporation]
 
 ### Microsoft's Reporting on Diluted EPS
 
-For its fiscal year 2022, Microsoft reported:
+For fiscal year 2022, Microsoft reported net income available to common shareholders of $72,738 million, a weighted average of 7,496 million common shares and a dilutive effect from stock-based awards equivalent to 44 million shares. [Microsoft 2022 Annual Report, Note 2](https://www.microsoft.com/investor/reports/ar22/)
 
-- Net [Income](../i/income.md): $61.3 Billion
-- [Weighted Average](../w/weighted_average.md) [Shares](../s/shares.md) Outstanding: 7.51 Billion
-- Incremental [Shares](../s/shares.md) from Convertible Instruments: 0.11 Billion
+Using \(I\) for net income, \(S\) for weighted average shares and \(D\) for the dilutive effect, the calculation gives the reported diluted EPS of $9.65.
 
-Using these figures, Microsoft’s diluted EPS calculation would look like this:
-
-\[ \text{Diluted EPS} = \frac{61,300,000,000}{7,510,000,000 + 110,000,000} \approx 7.92 \]
-
-Therefore, Microsoft reported a diluted EPS of $7.92, reflecting a highly diluted perspective on its [earnings](../e/earnings.md) performance, crucial for investors and analysts alike.
+\[ \text{Diluted EPS} = \frac{I}{S + D} = \frac{72\,738}{7\,496 + 44} \approx \$9.65 \]
 
 ## Conclusion
 

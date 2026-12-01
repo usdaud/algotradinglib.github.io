@@ -6,7 +6,12 @@ In the realms of trading and [finance](../f/finance.md), the Z-Score stands as a
 
 The Z-Score is calculated using the formula:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{X - \mu}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 where:
 - \( Z \) is the Z-Score,

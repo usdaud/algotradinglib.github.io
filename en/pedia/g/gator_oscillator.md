@@ -2,6 +2,8 @@
 
 The Gator Oscillator is a momentum indicator developed by Bill Williams. It is derived from the Alligator indicator and is designed to show the degree of convergence or divergence between the Alligator lines.
 
+{% include indicator_chart.html id="GatorOscillator" %}
+
 ## Construction
 The Alligator uses three smoothed moving averages called the jaw, teeth, and lips. The Gator Oscillator plots two histograms:
 - The absolute difference between the jaw and teeth.

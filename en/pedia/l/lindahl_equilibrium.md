@@ -32,24 +32,39 @@ While theoretically sound, the practical implementation of a Lindahl [equilibriu
 
 ### Demand Functions
 
-The [demand](../d/demand.md) for a [public good](../p/public_good.md) can be modeled using individual [demand](../d/demand.md) functions. Let \( D_i(P) \) represent the [demand](../d/demand.md) function of individual \( i \), where \( P \) denotes the price:
-\[ D_i(P) = f_i(P) \]
+At a personalized price \(p_i\), participant \(i\) chooses the public-good quantity that maximizes their benefit less their payment.
+<!-- formula-chart: lindahl-public-good -->
 
-### Total Demand and Supply
+\[ D_i(p_i)=\max\left(0,\frac{a_i-p_i}{b_i}\right),\qquad b_i>0 \]
 
-The [aggregate demand](../a/aggregate_demand.md) is the sum of all individual demands:
-\[ D_{total}(P) = \sum_{i=1}^{n} D_i(P) \]
+{% include formula_chart.html id="lindahl-public-good" %}
 
-The [supply](../s/supply.md) of the [public good](../p/public_good.md), \( S(G) \), is typically provided by the government or a centralized authority. The [equilibrium](../e/equilibrium.md) condition requires:
-\[ D_{total}(P) = S(G) \]
+The example gives each participant a declining marginal valuation with intercept \(a_i\) and slope magnitude \(b_i\). Everyone receives the same public-good quantity. If the sum of marginal benefits at zero is at most the marginal cost, the efficient quantity is zero.
+
+
+### Aggregate marginal benefit and cost
+
+At the common quantity \(G\), add the participants’ marginal values of one more unit.
+<!-- formula-chart: lindahl-public-good -->
+
+\[ MB_{\mathrm{total}}(G)=\sum_{i=1}^n \max(0,a_i-b_iG) \]
+
+At a positive efficient quantity, total marginal benefit equals the marginal cost \(MC\) of providing one more unit.
+<!-- formula-chart: lindahl-public-good -->
+
+\[ MB_{\mathrm{total}}(G^\star)=MC,\qquad G^\star>0 \]
 
 ### Lindahl Prices
 
-The Lindahl price for individual \( i \), denoted as \( P_i \), reflects their marginal benefit \( MB_i(G) \) from the [public good](../p/public_good.md) \( G \):
-\[ P_i = MB_i(G) \]
+The Lindahl price \(p_i^\star\) equals participant \(i\)’s marginal benefit at the efficient quantity.
+<!-- formula-chart: lindahl-public-good -->
+
+\[ p_i^\star=MB_i(G^\star)=\max(0,a_i-b_iG^\star) \]
 
 The [equilibrium](../e/equilibrium.md) condition implies the sum of Lindahl prices equals the marginal cost of [provision](../p/provision.md) \( MC(G) \):
-\[ \sum_{i=1}^{n} P_i = MC(G) \]
+<!-- formula-chart: lindahl-public-good -->
+
+\[ \sum_{i=1}^n p_i^\star=MC,\qquad G^\star>0 \]
 
 By solving these conditions, one can determine the Lindahl [equilibrium](../e/equilibrium.md) quantities and prices.
 

@@ -21,7 +21,11 @@ A continuous-time stochastic process is indexed by a continuous variable, often 
 
 ### Random Walk
 The random walk is one of the simplest and most well-known stochastic processes. It serves as the foundation for other more complex models. In [finance](../f/finance.md), a random walk hypothesis suggests that stock prices evolve according to a random walk and thus are unpredictable. Mathematically, a random walk can be expressed as:
-\[ S(t) = S(t-1) + \epsilon_t \]
+<!-- formula-chart: ar1-sample-path -->
+
+\[ S_t=S_{t-1}+\varepsilon_t \]
+
+{% include formula_chart.html id="ar1-sample-path" inputs='{"arPathCoefficient":1,"arPathIntercept":0}' %}
 where \( \epsilon_t \) are independent, identically distributed (i.i.d.) [random variables](../r/random_variables.md) representing price changes at each step.
 
 ### Brownian Motion
@@ -29,7 +33,11 @@ Brownian motion, or Wiener process, is a continuous-time stochastic process that
 
 ### Geometric Brownian Motion (GBM)
 [Geometric Brownian Motion](../g/geometric_brownian_motion.md) is an extension of Brownian motion and is commonly used to model stock prices. Unlike simple Brownian motion, GBM incorporates a constant drift term (`μ`) and a constant [volatility](../v/volatility.md) (`σ`) which results in a [log-normal distribution](../l/log-normal_distribution.md) of stock prices. The stochastic differential equation representing GBM is:
-\[ dS(t) = \mu S(t) dt + \sigma S(t) dW(t) \]
+<!-- formula-chart: geometric-sde-path -->
+
+\[ dS_t=\mu S_t\,dt+\sigma S_t\,dW_t \]
+
+{% include formula_chart.html id="geometric-sde-path" %}
 where `S(t)` is the stock price, `μ` is the drift coefficient, `σ` is the [volatility](../v/volatility.md), and `W(t)` is a Wiener process.
 
 ## Applications in Algorithmic Trading
@@ -53,12 +61,18 @@ Stochastic integration is a method used to deal with integrals involving stochas
 
 ### Stochastic Differential Equations (SDEs)
 [Stochastic Differential Equations](../s/stochastic_differential_equations.md) are used to model systems affected by random [noise](../n/noise.md). They are a core component of advanced financial models. The general form of an SDE is:
-\[ dX_t = a(X_t, t) dt + b(X_t, t) dW_t \]
+<!-- formula-chart: geometric-sde-path -->
+
+\[ dX_t=a(X_t,t)\,dt+b(X_t,t)\,dW_t \]
 where `a(X_t, t)` is the drift term and `b(X_t, t)` is the diffusion term.
 
 ### Mean-Reverting Processes
 Mean-reverting processes are used to model financial metrics that tend to revert to a long-term mean over time. The Ornstein-Uhlenbeck process is a well-known mean-reverting stochastic process:
+<!-- formula-chart: ornstein-uhlenbeck -->
 \[ dX_t = \[theta](../t/theta.md) (\mu - X_t) dt + \sigma dW_t \]
+
+{% include formula_chart.html id="ornstein-uhlenbeck" %}
+
 where `θ` is the rate of reversion, `μ` is the long-term mean, `σ` is the [volatility](../v/volatility.md), and `W_t` is a Wiener process.
 
 ## Tools and Libraries

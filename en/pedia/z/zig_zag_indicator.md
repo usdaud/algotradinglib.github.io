@@ -2,6 +2,8 @@
 
 The Zig Zag [indicator](../i/indicator.md) is a popular [technical analysis](../t/technical_analysis.md) tool used by traders to identify changes in a [security](../s/security.md)’s [trend](../t/trend.md), filtering out minor price fluctuations and focusing on significant movements. This helps traders to visualize trends, measure retracements, and detect [reversal](../r/reversal.md) points for making informed trading decisions. Unlike other indicators that may provide continuous lines or histograms, the Zig Zag [indicator](../i/indicator.md) provides a series of straight lines that encompass only the most critical price changes.
 
+{% include indicator_chart.html id="ZigZag" %}
+
 ## How it Works
 
 The Zig Zag [indicator](../i/indicator.md) connects peaks and troughs on a price chart, filtering out smaller price movements by a specified percentage threshold. By doing so, it 'cleans' the [price action](../p/price_action.md) and highlights only the significant movements. This makes it particularly useful for:

@@ -48,7 +48,7 @@ Certain savings accounts, especially those designed for specific goals like educ
 ## Comparison with Compound Interest
 
 A key competitor to simple [interest](../i/interest.md) in financial calculations is [compound interest](../c/compound_interest_in_trading.md). Unlike simple [interest](../i/interest.md), [compound interest](../c/compound_interest_in_trading.md) calculates [interest](../i/interest.md) on the initial [principal](../p/principal.md) and also on the accumulated [interest](../i/interest.md) from previous periods. The formula for [compound interest](../c/compound_interest_in_trading.md) is:
-\[ A = P \left(1 + \frac{R}{n}\right)^{nT} \]
+\[ A = P\cdot \left(1 + \frac{R}{n}\right)^{nT} \]
 
 Where:
 - \( A \) = The future [value](../v/value.md) of the investment/[loan](../l/loan.md), including [interest](../i/interest.md)
@@ -60,7 +60,7 @@ Where:
 ### Example Calculation
 
 If you were to invest $1,000 at an annual [compound interest](../c/compound_interest_in_trading.md) rate of 5%, compounded annually, for 3 years, the future [value](../v/value.md) of your investment would be:
-\[ A = 1000 \left(1 + \frac{0.05}{1}\right)^{1 \times 3} = 1157.63 \]
+\[ A = 1000 \left(1 + \frac{0.05}{1}\right)^{1 \times 3} \approx 1157.63 \]
 
 Here, the [interest](../i/interest.md) accrued is $157.63 compared to $150 from the simple [interest](../i/interest.md) calculation for the same period.
 

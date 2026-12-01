@@ -6,7 +6,10 @@ Serial [correlation](../c/correlation.md), also known as [autocorrelation](../a/
 
 In formal terms, serial [correlation](../c/correlation.md) refers to the [correlation](../c/correlation.md) between observations of the same variable at different times. Mathematically, if \( X_t \) represents the [value](../v/value.md) of the variable at time \( t \), then the serial [correlation](../c/correlation.md) between \( X_t \) and \( X_{t-k} \) (where \( k \) is the lag) is given by the [correlation coefficient](../c/correlation_coefficient.md) \( \rho_k \):
 
-\[ \rho_k = \frac{\text{Cov}(X_t, X_{t-k})}{\sqrt{\text{Var}(X_t) \cdot \text{Var}(X_{t-k})}} \]
+<!-- formula-chart: RollingLagPearson -->
+\[ \rho_k=\frac{\operatorname{Cov}(X_t,X_{t-k})}{\sqrt{\operatorname{Var}(X_t)\cdot\operatorname{Var}(X_{t-k})}} \]
+
+{% include indicator_chart.html id="RollingLagPearson" %}
 
 where:
 

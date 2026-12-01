@@ -6,9 +6,7 @@ The Price-to-[Cash Flow](../c/cash_flow.md) (P/CF) ratio is a financial metric u
 
 The P/CF ratio is calculated as:
 
-```
-P/CF Ratio = Share Price / Operating [Cash Flow](../c/cash_flow.md) per Share
-```
+\[ \text{P/CF Ratio} = \text{Share Price} / \text{Operating Cash Flow per Share} \]
 
 Operating [cash flow](../c/cash_flow.md) per share is usually derived from the [cash flow statement](../c/cash_flow_statement.md) of a company and represents the cash generated from its regular [business](../b/business.md) operations, excluding [financing](../f/financing.md) and [investing](../i/investing.md) activities. This metric is seen as more transparent compared to net [income](../i/income.md) as it is less subject to [accounting](../a/accounting.md) manipulations such as [depreciation](../d/depreciation.md), amortization, or other non-cash charges.
 

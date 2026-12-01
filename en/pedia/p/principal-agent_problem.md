@@ -48,20 +48,22 @@ Governments and regulatory bodies can create and enforce rules that mitigate [pr
 
 ## Mathematical Representation
 
-The [principal](../p/principal.md)-agent problem can be boiled down to a mathematical [optimization](../o/optimization.md) [issue](../i/issue.md). Let’s denote:
+In a deterministic contract, the agent's effort \(e\ge 0\) generates revenue \(\theta e\) and costs the agent \(ce^2/2\), with \(c>0\). The principal offers fixed pay \(b\) and a fraction \(s\) of revenue. The agent chooses the effort that maximizes pay minus effort cost.
 
-- \( U_P \) as the [principal](../p/principal.md)'s [utility](../u/utility.md) function.
-- \( U_A \) as the agent's [utility](../u/utility.md) function.
-- \( C \) as the cost to the agent of performing the task.
-- \( \pi \) as the [payment](../p/payment.md) or reward structure.
+<!-- formula-chart: incentive-contract -->
 
-The [principal](../p/principal.md)’s objective is to maximize their [utility](../u/utility.md), taking into account the [utility](../u/utility.md) of the agent:
+\[
+\begin{aligned}
+e^*&=\arg\max_{e\ge 0}\{b+s\theta e-ce^2/2\}=\frac{s\theta}{c},\
+U_A&=b+s\theta e^*-c(e^*)^2/2,\qquad
+U_P=(1-s)\theta e^*-b,\
+U_A&\ge \bar U_A.
+\end{aligned}
+\]
 
-\[ \text{Maximize } U_P(\pi, e) - C(e) \]
+{% include formula_chart.html id="incentive-contract" %}
 
-where \( e \) represents the effort level of the agent.
-
-The agent’s objective is to choose the effort level \( e \) that maximizes their own [utility](../u/utility.md), considering the [payment](../p/payment.md) structure and their cost of effort.
+The principal chooses a contract to maximize \(U_P\) among contracts satisfying the agent's participation constraint. The outside option is \(\bar U_A\). In the graph, a negative participation margin means the agent would reject that contract.
 
 ## Real-World Applications
 

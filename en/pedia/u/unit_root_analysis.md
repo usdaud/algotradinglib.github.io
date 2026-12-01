@@ -91,6 +91,26 @@ Various statistical software and programming libraries [offer](../o/offer.md) to
 
 EViews offers comprehensive tools for unit root analysis, including graphical representations and extensive modeling capabilities.
 
+## Worked tests
+
+Choose the deterministic term \(d_t\). It can be zero, a constant or a constant plus a linear trend. A lag order of zero gives the Dickey–Fuller regression. The test has a unit root as its null hypothesis.
+
+<!-- formula-chart: adf-unit-root-test -->
+
+\[ \Delta y_t=d_t+\gamma y_{t-1}+\sum_{i=1}^{p}\delta_i\Delta y_{t-i}+\varepsilon_t \]
+
+
+{% include formula_chart.html id="adf-unit-root-test" %}
+
+The residuals \(\widehat e_t\) come from removing a level or trend. The estimated long-run variance \(\widehat s^2\) uses Bartlett weights. KPSS takes level or trend stationarity as its null, depending on the selected deterministic terms.
+
+<!-- formula-chart: kpss-stationarity-test -->
+
+\[ \operatorname{KPSS}=\frac{\sum_{t=1}^{n}S_t^2}{n^2\widehat s^2},\qquad S_t=\sum_{j=1}^{t}\widehat e_j \]
+
+
+{% include formula_chart.html id="kpss-stationarity-test" %}
+
 ## Conclusion
 
 Unit root analysis is indispensable for [time series analysis](../t/time_series_analysis.md) and modeling in [algorithmic trading](../a/algorithmic_trading.md). By accurately identifying and addressing non-stationarity in financial data, traders and analysts can enhance model reliability and [forecast accuracy](../f/forecast_accuracy.md), ultimately leading to more informed trading decisions and optimized strategies.

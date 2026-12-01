@@ -57,7 +57,9 @@ A TRIN [value](../v/value.md) below 1 indicates buying pressure, whereas a TRIN 
 
 By comparing the UV and DV, traders can gauge [market sentiment](../m/market_sentiment.md). For example:
 
-\[ \text{[Volume](../v/volume.md) Breadth Ratio} = \frac{UV}{DV} \]
+<!-- formula-inputs: {"inputs":{"UV":430000,"DV":350000}} -->
+
+\[ \mathrm{VBR}=\mathrm{UV}/\mathrm{DV} \]
 
 Just as with the A/D Ratio, a [Volume](../v/volume.md) Breadth Ratio above 1 suggests bullish sentiment, and below 1 indicates bearish sentiment.
 

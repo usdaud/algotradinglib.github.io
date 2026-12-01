@@ -6,7 +6,14 @@ Kurtosis is a statistical measure that describes the shape of a [distribution](.
 
 Kurtosis is mathematically defined as the standardized fourth central moment of a [distribution](../d/distribution.md). The formula for kurtosis \( K \) of a random variable \( X \) is given by:
 
+<!-- formula-chart: sample-shape -->
+
 \[ K = \frac{\mu_4}{\sigma^4} \]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 Where:
 - \( \mu_4 \) is the fourth central moment: \( \mu_4 = \mathbb{E}[(X - \mu)^4] \)
@@ -28,6 +35,8 @@ Kurtosis can be categorized into three types based on the tails of the [distribu
 ## Excess Kurtosis
 
 In practice, the measure of kurtosis is often described using "excess kurtosis," which adjusts the kurtosis [value](../v/value.md) relative to the [normal distribution](../n/normal_distribution_in_trading.md). Excess kurtosis is calculated as:
+
+<!-- formula-chart: sample-shape -->
 
 \[ K_{\text{excess}} = K - 3 \]
 

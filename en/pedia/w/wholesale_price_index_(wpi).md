@@ -24,7 +24,11 @@ Each category has a specific weight in the WPI calculation, reflecting its impor
 
 The calculation of the WPI involves assigning weights to various items within the three broad categories mentioned above. The typical formula used is:
 
-\[ WPI = \sum (P_n / P_o) \times W \]
+<!-- formula-chart: wholesale-price-relative -->
+
+\[ \mathrm{WPI}=100\,\frac{\sum_{i=1}^n w_i(P_i/P_{i,0})}{\sum_{i=1}^n w_i} \]
+
+{% include formula_chart.html id="wholesale-price-relative" model="weighted-observations" inputs='{"weightedValues":"108\n105\n103","weightedMasses":"35\n25\n40"}' %}
 
 Where:
 

@@ -24,7 +24,7 @@ Residual [volatility](../v/volatility.md) specifically refers to the portion of 
 
 The standard approach to calculating residual [volatility](../v/volatility.md) involves a [regression analysis](../r/regression_analysis.md) where the [asset](../a/asset.md) returns are regressed against the returns of a [market](../m/market.md) [benchmark](../b/benchmark.md) (e.g., the S&P 500).
 
-\[ r_i = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) r_m + \epsilon \]
+\[ r_i = \alpha + \beta\cdot r_m + \epsilon \]
 
 - \( r_i \): Returns of the individual [asset](../a/asset.md)
 - \( \[alpha](../a/alpha.md) \): [Alpha](../a/alpha.md), representing the [asset](../a/asset.md)'s [average return](../a/average_return.md) independent of the [market](../m/market.md)
@@ -34,7 +34,11 @@ The standard approach to calculating residual [volatility](../v/volatility.md) i
 
 The variance of the residuals \( \sigma(\epsilon) \) represents the residual [volatility](../v/volatility.md):
 
-\[ \text{Residual [Volatility](../v/volatility.md)} = \sigma(\epsilon) \]
+<!-- formula-chart: simple-linear-fit -->
+
+\[ s_\epsilon=\sqrt{\frac{\sum_{i=1}^n(y_i-\hat y_i)^2}{n-2}} \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
 
 ### Applications in Algorithmic Trading
 

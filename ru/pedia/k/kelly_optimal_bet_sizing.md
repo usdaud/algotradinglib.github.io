@@ -6,7 +6,10 @@
 ## Формула критерия Келли
 
 Базовую формулу критерия Келли можно выразить так:
+<!-- formula-chart: kelly-binary -->
 \[ f^* = \frac{bp - q}{b} \]
+
+{% include formula_chart.html id="kelly-binary" inputs='{"winMultiple":2}' %}
 
 Где:
 - \( f^* \) — доля текущего банкролла, которую можно поставить.
@@ -48,14 +51,13 @@
 Давайте рассмотрим простой гипотетический сценарий торговли:
 
 - **Вероятность победы (p)**: 0,6
-- **Коэффициент выигрыша (b)**: 2 (т. е. если сделана ставка в 1 доллар, выиграно 2 доллара)
+- **Коэффициент чистого выигрыша \(b\)** равен 2. При выигрыше ставка в один доллар приносит два доллара прибыли.
 - **Вероятность проигрыша (q)**: 0,4
 
 Используя формулу Келли:
-\[ f^* = \frac{(2)(0,6) - 0,4}{2} \]
-\[ f^* = \frac{1.2 - 0.4}{2} \]
-\[ f^* = \frac{0.8}{2} \]
-\[ f^* = 0,4 \]
+<!-- formula-chart: kelly-binary -->
+
+\[ f^*=\frac{2\cdot0.60-0.40}{2}=40\% \]
 
 Итак, оптимальный размер ставки будет составлять 40% от текущего банкролла.
 
@@ -66,7 +68,8 @@
 ```python
 def kelly_criterion(win_probability, payoff_ratio):
     loss_probability = 1 - win_probability
-    return (payoff_ratio * win_probability - loss_probability) / payoff_ratio
+    fraction = (payoff_ratio * win_probability - loss_probability) / payoff_ratio
+    return max(0.0, fraction)
 
 # Example parameters
 win_probability = 0.6

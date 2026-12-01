@@ -31,8 +31,10 @@ Assume an employee has worked for 10 years with a company, earning $50,000 annua
 The VBO for this employee, assuming immediate termination, can be calculated as:
 
 \[ \text{Annual Pension Benefit} = \text{Final Average Salary} \times \text{Years of Service} \times \text{Benefit Formula} \]
-\[ = $50,000 \times 10 \times 0.015 \]
-\[ = $7,500 \]
+<!-- formula-inputs: {"inputs":{"S":50000,"n":10,"a":1.5}} -->
+
+\[ \mathrm{VBO}=S\cdot n\cdot a/100 \]
+The annual vested benefit is $7,500 in this example.
 
 This $7,500 per year would then be present-valued using actuarial assumptions to reflect the company's current [liability](../l/liability.md).
 

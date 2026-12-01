@@ -11,7 +11,11 @@
 #### Формула:
 
 Скользящая волатильность \( \sigma_t \) в момент времени \( t \) может быть выражена как:
-\[ \sigma_t = \sqrt{\frac{1}{N-1} \sum_{i = t-N}^{t} (R_i - \bar{R})^2} \]
+<!-- formula-chart: DailySimpleVolatility -->
+
+\[ \sigma_t=\sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}(R_i-\bar R_t)^2} \]
+
+{% include indicator_chart.html id="DailySimpleVolatility" %}
 
 где:
 - \( N \) - длина скользящего окна.

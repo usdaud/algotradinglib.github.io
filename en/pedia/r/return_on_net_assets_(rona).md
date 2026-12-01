@@ -75,7 +75,7 @@ First, calculate the net assets:
 \[ \text{Net Assets} = \text{Total Assets} - \text{[Total Liabilities](../t/total_liabilities.md)} = \$50 \, \text{million} - \$20 \, \text{million} = \$30 \, \text{million} \]
 
 Next, calculate the RONA:
-\[ \text{RONA} = \frac{\$5 \, \text{million}}{\$30 \, \text{million}} \times 100 = 16.67\% \]
+\[ \text{RONA} = \frac{\$5 \, \text{million}}{\$30 \, \text{million}} \approx 16.67\% \]
 
 This RONA of 16.67% indicates that ABC Corp is generating $0.1667 of net [income](../i/income.md) for every dollar invested in net assets, reflecting the company’s [efficiency](../e/efficiency.md) in using its assets to generate profits.
 

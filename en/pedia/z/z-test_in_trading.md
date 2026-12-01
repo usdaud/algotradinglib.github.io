@@ -90,14 +90,12 @@ Assume the [trader](../t/trader.md) collected these weekly returns:
 
 ### Calculations
 
-The sample means and standard deviations are calculated as follows:
+Assume the two samples are independent. The eight observations give sample means of 1.7875% for the new algorithm and 1.5625% for the existing algorithm. Assume the population standard deviations are known independently to be 1.82% and 1.35%. The calculator uses percentage units for both means and both standard deviations.
 
-- \(\overline{X}_1\) = 1.78%, \(\sigma_1\) = 1.82% (New Algorithm)
-- \(\overline{X}_2\) = 1.32%, \(\sigma_2\) = 1.35% (Existing Algorithm)
+<!-- formula-inputs: {"inputs":{"m_1":1.7875,"m_2":1.5625,"σ_1":1.82,"n_1":8,"σ_2":1.35,"n_2":8}} -->
+\[ Z = \frac{m_1 - m_2}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}} \]
 
-Using the two-sample Z-Test formula:
-
-\[ Z = \frac{(1.78 - 1.32)}{\sqrt{\frac{1.82^2}{8} + \frac{1.35^2}{8}}} \approx 0.69 \]
+Substitution gives \(Z \approx 0.281\).
 
 ### Critical Value
 
@@ -105,7 +103,7 @@ For a significance level of 0.05, the critical [value](../v/value.md) from the Z
 
 ### Decision
 
-Since 0.69 < 1.96, we [fail](../f/fail.md) to reject the [null hypothesis](../n/null_hypothesis.md). There is no significant difference in the returns of the new and existing algorithms.
+The observed \(|Z|\) is below 1.96, so these data do not provide enough evidence to reject the null hypothesis.
 
 ## Practical Considerations
 

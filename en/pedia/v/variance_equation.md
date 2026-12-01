@@ -6,9 +6,14 @@ Variance is a critical concept in both the [finance](../f/finance.md) and tradin
 
 In mathematical terms, variance is defined as the average of the squared differences between each data point and the mean of the dataset. The formula for variance (\(\sigma^2\)) is given by:
 
+<!-- formula-chart: descriptive-statistics -->
+
 \[
 \sigma^2 = \frac{1}{N} \sum_{i=1}^{N} (X_i - \mu)^2
 \]
+
+{% include formula_chart.html id="descriptive-statistics" %}
+
 
 where:
 - \(N\) is the number of data points
@@ -16,6 +21,8 @@ where:
 - \(\mu\) represents the mean of the data points
 
 For sample variance, the formula is slightly adjusted to account for the sample size \(n\) versus the population size \(N\):
+
+<!-- formula-chart: descriptive-statistics -->
 
 \[
 s^2 = \frac{1}{n-1} \sum_{i=1}^{n} (X_i - \overline{X})^2
@@ -55,11 +62,15 @@ where:
 Consider a dataset of five stock returns: \(\{10\%, 12\%, 8\%, 16\%, 14\%\}\).
 
 1. Calculate the mean (\(\mu\)):
+<!-- formula-chart: descriptive-statistics -->
+
 \[
-\mu = \frac{10 + 12 + 8 + 16 + 14}{5} = 12\%
+\mu = \frac{10\% + 12\% + 8\% + 16\% + 14\%}{5} = 12\%
 \]
 
 2. Calculate the squared differences from the mean:
+<!-- formula-chart: descriptive-statistics -->
+
 \[
 \begin{aligned}
 (10 - 12)^2 &= 4, \\
@@ -71,11 +82,13 @@ Consider a dataset of five stock returns: \(\{10\%, 12\%, 8\%, 16\%, 14\%\}\).
 \]
 
 3. Take the average of the squared differences:
+<!-- formula-chart: descriptive-statistics -->
+
 \[
 \sigma^2 = \frac{4 + 0 + 16 + 16 + 4}{5} = 8
 \]
 
-So, the variance of this dataset is 8%.
+The squared deviations are measured in squared percentage points. The variance is 8 squared percentage points, or 0.0008 with returns expressed as decimals.
 
 ### Example 2: Portfolio Variance
 
@@ -87,19 +100,28 @@ To understand [portfolio variance](../p/portfolio_variance.md), consider a portf
 
 The [portfolio variance](../p/portfolio_variance.md) (\(\sigma_p^2\)) can be calculated using the formula:
 
+<!-- formula-chart: portfolio-variance -->
+
 \[
 \sigma_p^2 = w_A^2 \sigma_A^2 + w_B^2 \sigma_B^2 + 2 w_A w_B \text{Cov}(A, B)
 \]
+
+{% include formula_chart.html id="portfolio-variance" inputs='{"firstWeight":60,"firstVolatility":20,"secondVolatility":30,"returnCovariance":0.01}' %}
+
+
+<!-- formula-chart: portfolio-variance -->
 
 \[
 \sigma_p^2 = (0.6)^2 (0.04) + (0.4)^2 (0.09) + 2 (0.6) (0.4) (0.01)
 \]
 
+<!-- formula-chart: portfolio-variance -->
+
 \[
 \sigma_p^2 = 0.0144 + 0.0144 + 0.0048 = 0.0336
 \]
 
-Therefore, the [portfolio variance](../p/portfolio_variance.md) is 0.0336, or 3.36%.
+The portfolio variance is 0.0336 in squared decimal returns. Its square root gives a portfolio standard deviation of 18.33%.
 
 ## Advanced Topics
 

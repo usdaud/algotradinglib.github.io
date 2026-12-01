@@ -75,11 +75,13 @@ The [Information Ratio](../i/information_ratio.md) measures portfolio returns be
 
 ### Calculation
 
-\[ Information\ Ratio = \frac{E(R_p - R_b)}{\sigma} \]
+<!-- formula-chart: RollingInformationRatio -->
 
-- \( E(R_p) \) = [Expected return](../e/expected_return.md) of the portfolio
-- \( E(R_b) \) = [Expected return](../e/expected_return.md) of the [benchmark](../b/benchmark.md)
-- \( \sigma \) = [Standard deviation](../s/standard_deviation.md) of the difference in returns
+\[ a_i=R_{p,i}-R_{b,i},\qquad \mathrm{IR}=\frac{\bar a}{\sqrt{\frac{1}{n-1}\sum_{i=1}^n(a_i-\bar a)^2}} \]
+
+{% include indicator_chart.html id="RollingInformationRatio" %}
+
+The ratio divides the mean active return \(\bar a\) by the sample standard deviation of active returns over the same window.
 
 ### Interpretation
 

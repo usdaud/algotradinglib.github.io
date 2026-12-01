@@ -6,7 +6,11 @@ Variance [Inflation](../i/inflation.md) [Factor](../f/factor.md) (VIF) is a cruc
 
 [Multicollinearity](../m/multicollinearity.md) refers to a situation in a regression model where two or more predictor variables are highly correlated. This [correlation](../c/correlation.md) causes issues in estimating the coefficients precisely, leading to inflated variances and potentially erroneous inferences about the significance of the predictors. VIF quantifies how much the variance of a regression coefficient is inflated due to [multicollinearity](../m/multicollinearity.md) with the other predictors.
 
-\[ VIF_i = \frac{1}{1 - R_i^2} \]
+<!-- formula-chart: predictor-variance-inflation -->
+
+\[ \mathrm{VIF}_i = \frac{1}{1 - R_i^2} \]
+
+{% include formula_chart.html id="predictor-variance-inflation" %}
 
 Where \( R_i^2 \) is the [coefficient of determination](../c/coefficient_of_determination.md) for the regression of the \(i\)-th predictor on all the other predictors. A VIF [value](../v/value.md) of 1 indicates no [correlation](../c/correlation.md), while values greater than 1 indicate the degree of [multicollinearity](../m/multicollinearity.md). Generally, a VIF exceeding 10 is seen as indicative of significant [multicollinearity](../m/multicollinearity.md), though this threshold can vary based on the context.
 
@@ -40,15 +44,23 @@ Consider a simple example with three predictors \(X_1\), \(X_2\), and \(X_3\):
 
 Calculate the VIF for each predictor:
 
-\[ VIF_1 = \frac{1}{1 - R_1^2} \]
-\[ VIF_2 = \frac{1}{1 - R_2^2} \]
-\[ VIF_3 = \frac{1}{1 - R_3^2} \]
+<!-- formula-chart: predictor-variance-inflation -->
+
+\[ \mathrm{VIF}_1 = \frac{1}{1 - R_1^2} \]
+<!-- formula-chart: predictor-variance-inflation -->
+
+\[ \mathrm{VIF}_2 = \frac{1}{1 - R_2^2} \]
+<!-- formula-chart: predictor-variance-inflation -->
+
+\[ \mathrm{VIF}_3 = \frac{1}{1 - R_3^2} \]
 
 Suppose the \( R^2 \) values are 0.5, 0.8, and 0.6 for \(X_1\), \(X_2\), and \(X_3\) respectively:
 
-\[ VIF_1 = \frac{1}{1 - 0.5} = 2 \]
-\[ VIF_2 = \frac{1}{1 - 0.8} = 5 \]
-\[ VIF_3 = \frac{1}{1 - 0.6} = 2.5 \]
+Here \(q_i\) denotes the stated auxiliary \(R_i^2\).
+
+\[ \mathrm{VIF}_1=\frac{1}{1-q_1}=\frac{1}{1-0.5}=2 \]
+\[ \mathrm{VIF}_2=\frac{1}{1-q_2}=\frac{1}{1-0.8}=5 \]
+\[ \mathrm{VIF}_3=\frac{1}{1-q_3}=\frac{1}{1-0.6}=2.5 \]
 
 In this scenario, \(X_2\) with a VIF of 5 would [warrant](../w/warrant.md) further inspection for [multicollinearity](../m/multicollinearity.md) concerns.
 

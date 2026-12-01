@@ -7,13 +7,17 @@ The Equivalent Annual Cost (EAC) is a financial concept used to compare the cost
 EAC is the annualized cost of an investment, including initial [capital expenditure](../c/capital_expenditure.md), operating costs, maintenance costs, and other expenses over the investment’s lifespan, discounted at the company's [cost of capital](../c/cost_of_capital.md). The calculation transforms unevenly distributed cash flows into a constant annual figure, making comparison more intuitive.
 
 The formula to compute EAC is:
-\[ EAC = \frac{PV}{\text{Annuity [Factor](../f/factor.md) (AF)}} \]
+<!-- formula-chart: equivalent-annual-cost -->
+\[ \operatorname{EAC}=\frac{\operatorname{PV}}{AF(r,n)} \]
 
 Where:
 - \( PV \) = [Present Value](../p/present_value.md) of all cash flows associated with the project.
-- \( \text{Annuity [Factor](../f/factor.md) (AF)} \) is calculated using the formula:
- \[ AF = \frac{1 - (1 + r)^{-n}}{r} \]
+- \( AF \) is the [annuity factor](../f/factor.md) for end-of-year payments.
+ <!-- formula-chart: equivalent-annual-cost -->
+ \[ AF(r,n)=\sum_{t=1}^{n}(1+r)^{-t}=\begin{cases}\dfrac{1-(1+r)^{-n}}{r}&r\ne0 \\ n&r=0.\end{cases} \]
  where \( r \) is the [discount rate](../d/discount_rate.md) ([cost of capital](../c/cost_of_capital.md)) and \( n \) is the number of years.
+
+When \(r = 0\), the annuity factor equals \(n\).
 
 ## Calculation Details
 
@@ -31,27 +35,21 @@ To compute the EAC, certain steps must be followed:
 
 Consider a company evaluating two different machines for production, Machine A and Machine B. Machine A costs $100,000 with an expected life of 5 years and annual operating costs of $10,000. Machine B costs $150,000 with an expected life of 8 years and annual operating costs of $8,000. The company's [discount rate](../d/discount_rate.md) is 10%.
 
-1. **Machine A**:
- - Initial Cost = $100,000
- - [Operating Cost](../o/operating_cost.md) = $10,000 annually for 5 years.
- - Compute PV of operating costs:
- \[ PV = 10,000 \times \left[\frac{1 - (1 + 0.10)^{-5}}{0.10}\right] = 10,000 \times 3.791 = 37,910 \]
- - Total PV = Initial Cost + PV of Operating Costs = $100,000 + $37,910 = $137,910.
- - Calculate AF for 5 years at 10%:
- \[ AF = \frac{1 - (1 + 0.10)^{-5}}{0.10} = 3.791 \]
- - EAC = \( \frac{137,910}{3.791} = 36,372 \)
+With an initial cost \(I\), an operating cost \(C\) at the end of each year and zero salvage value, total present cost is \(I + C \cdot AF\). Dividing by the annuity factor gives \(I/AF + C\). At a zero discount rate the annual cost is \(I/n + C\).
 
-2. **Machine B**:
- - Initial Cost = $150,000
- - [Operating Cost](../o/operating_cost.md) = $8,000 annually for 8 years.
- - Compute PV of operating costs:
- \[ PV = 8,000 \times \left[\frac{1 - (1 + 0.10)^{-8}}{0.10}\right] = 8,000 \times 5.335 = 42,680 \]
- - Total PV = Initial Cost + PV of Operating Costs = $150,000 + $42,680 = $192,680.
- - Calculate AF for 8 years at 10%:
- \[ AF = \frac{1 - (1 + 0.10)^{-8}}{0.10} = 5.335 \]
- - EAC = \( \frac{192,680}{5.335} = 36,117 \)
+**Machine A.** The present value of operating costs is approximately $37,907.87, so the total present cost is approximately $137,907.87.
 
-From the calculations, Machine B has a lower EAC ($36,117) compared to Machine A ($36,372), making it the more cost-effective choice on an annual [basis](../b/basis.md).
+<!-- formula-chart: equivalent-annual-cost -->
+\[ EAC = \frac{I \cdot r}{1 - (1+r)^{-n}} + C = \frac{100\,000 \cdot 0.10}{1 - (1+0.10)^{-5}} + 10\,000 \approx \$36\,379.75 \]
+
+**Machine B.** The present value of operating costs is approximately $42,679.41, so the total present cost is approximately $192,679.41.
+
+<!-- formula-chart: equivalent-annual-cost -->
+\[ EAC = \frac{I \cdot r}{1 - (1+r)^{-n}} + C = \frac{150\,000 \cdot 0.10}{1 - (1+0.10)^{-8}} + 8\,000 \approx \$36\,116.60 \]
+
+{% include formula_chart.html id="equivalent-annual-cost" %}
+
+Machine B has the lower annual cost under these assumptions.
 
 ## Applications in Business
 

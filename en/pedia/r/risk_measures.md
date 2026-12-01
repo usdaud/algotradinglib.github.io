@@ -25,7 +25,11 @@ If the one-day VaR of a portfolio is $1 million at a 95% confidence level, the C
 [Beta](../b/beta.md) measures the sensitivity of a [security](../s/security.md) or portfolio to [market](../m/market.md) movements. It compares the [return](../r/return.md) of a [security](../s/security.md) or portfolio to the [return](../r/return.md) of the overall [market](../m/market.md), typically represented by a [market index](../m/market_index.md) such as the S&P 500. A [beta](../b/beta.md) greater than one indicates the [security](../s/security.md) or portfolio is more volatile than the [market](../m/market.md), while a [beta](../b/beta.md) less than one indicates it is less volatile.
 
 ### Formula
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
+
 Where:
 - \( R_i \) is the [return](../r/return.md) of the investment,
 - \( R_m \) is the [return](../r/return.md) of the [market](../m/market.md),
@@ -37,7 +41,12 @@ Where:
 [Alpha](../a/alpha.md) is a [risk](../r/risk.md)-adjusted measure of the [active return](../a/active_return.md) on an investment compared to a [market index](../m/market_index.md) or [benchmark](../b/benchmark.md) portfolio. A positive [alpha](../a/alpha.md) indicates that the investment has outperformed the [market](../m/market.md) on a [risk](../r/risk.md)-adjusted [basis](../b/basis.md), while a negative [alpha](../a/alpha.md) indicates underperformance.
 
 ### Formula
+<!-- formula-chart: capm-alpha -->
+
 \[ \[alpha](../a/alpha.md) = R_i - \left( R_f + \[beta](../b/beta.md) \left( R_m - R_f \right) \right) \]
+
+{% include formula_chart.html id="capm-alpha" %}
+
 Where:
 - \( R_i \) is the [return](../r/return.md) of the investment,
 - \( R_f \) is the [risk](../r/risk.md)-free rate,
@@ -111,6 +120,8 @@ Where:
 [Jensen's Alpha](../j/jensen's_alpha.md), also known as [Jensen's Measure](../j/jensen's_measure.md), is a [risk](../r/risk.md)-adjusted performance measure that represents the [average return](../a/average_return.md) on a portfolio or investment above or below that predicted by the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM).
 
 ### Formula
+<!-- formula-chart: capm-alpha -->
+
 \[ \alpha_j = R_p - \left[ R_f + \beta_p \left( R_m - R_f \right) \right] \]
 Where:
 - \( R_p \) is the [return](../r/return.md) of the portfolio,

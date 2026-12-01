@@ -94,9 +94,7 @@ A rising OBV indicates increasing buying pressure, while a falling OBV indicates
 VPT measures the strength of a price [trend](../t/trend.md) by multiplying [volume](../v/volume.md) by the [percentage change](../p/percentage_change.md) in price.
 
 Example Calculation:
-```
-VPT = Previous VPT + ([Volume](../v/volume.md) * [(Current Close - Previous Close) / Previous Close])
-```
+\[ VPT = \text{Previous VPT} + (\text{Volume} \cdot [(\text{Current Close} - \text{Previous Close}) / \text{Previous Close}]) \]
 
 A rising VPT line along with a price [uptrend](../u/uptrend.md) confirms the strength of the [trend](../t/trend.md), while a diverging VPT indicates potential weakness.
 

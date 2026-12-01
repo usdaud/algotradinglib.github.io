@@ -18,7 +18,10 @@ Portfolio variance is one of the key metrics used in [portfolio management](../p
 
 Portfolio variance is calculated based on the individual variances of the assets in the portfolio, their weights, and the covariances between the assets. The formula for portfolio variance is as follows:
 
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \sigma_{ij} \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 Where:
 - \( \sigma_p^2 \) = Portfolio variance
@@ -48,13 +51,23 @@ Let's assume a portfolio consisting of two assets, A and B.
 
 Using the formula, the portfolio variance can be calculated as:
 
-\[ \sigma_p^2 = (0.4)^2 \times 0.04 + (0.6)^2 \times 0.09 + 2 \times (0.4) \times (0.6) \times 0.02 \]
+<!-- formula-chart: portfolio-variance -->
+
+\[ \sigma_p^2=(0.4)^2(0.04)+(0.6)^2(0.09)+2(0.4)(0.6)(0.02)=0.0484 \]
 
 \[ \sigma_p^2 = 0.0064 + 0.0324 + 0.0096 \]
 
 \[ \sigma_p^2 = 0.0484 \]
 
 Therefore, the portfolio variance is 0.0484.
+
+For the two-asset example, enter both volatilities in percent and covariance in decimal return units squared. Use the same return interval for all three inputs. The covariance lies between \(-\sigma_A\sigma_B\) and \(+\sigma_A\sigma_B\).
+
+<!-- formula-chart: portfolio-variance -->
+
+\[ \sigma_p^2 = w_A^2 \sigma_A^2 + (1-w_A)^2 \sigma_B^2 + 2 w_A (1-w_A) \sigma_{AB} \]
+
+{% include formula_chart.html id="portfolio-variance" %}
 
 ## Practical Applications in Investment Strategies
 

@@ -2,11 +2,14 @@
 
 Vector Autoregressive (VAR) models are a cornerstone of multivariate [time series analysis](../t/time_series_analysis.md), pivotal in fields such as [econometrics](../e/econometrics_in_trading.md), [finance](../f/finance.md), and various branches of the [social sciences](../s/social_sciences.md). These models help capture the linear interdependencies among [multiple](../m/multiple.md) [time series](../t/time_series.md). Unlike univariate processes (like ARMA models), which depend only on their own past values, VAR models incorporate the past values of all variables in the system to predict future values.
 
+{% include indicator_chart.html id="RollingVectorAutoregression" %}
+
 ### Fundamentals of VAR Models
 
 #### General Structure
 A VAR model describes the evolution of a set of variables over time by considering the lags of each variable. Formally, a VAR model of [order](../o/order.md) \( p \) (VAR(p)) for \( k \) variables can be expressed as:
 
+<!-- formula-chart: RollingVectorAutoregression -->
 \[
 Y_t = c + A_1 Y_{t-1} + A_2 Y_{t-2} + \ldots + A_p Y_{t-p} + \epsilon_t
 \]
@@ -58,11 +61,14 @@ Several financial institutions and research entities utilize VAR models to infor
 #### Vector Autoregression of Order p (VAR(p))
 A VAR(p) model assumes:
 
+<!-- formula-chart: vector-autoregression-fit -->
 \[ Y_t = c + A_1 Y_{t-1} + A_2 Y_{t-2} + \ldots + A_p Y_{t-p} + \epsilon_t \]
 
 The structure ensures that each variable is regressed on its own lagged values and the lagged values of all other variables in the system. The [white noise](../w/white_noise_in_trading.md) errors \( \epsilon_t \) follow:
 
+<!-- formula-chart: vector-autoregression-fit -->
 \[ E(\epsilon_t) = 0 \]
+<!-- formula-chart: vector-autoregression-fit -->
 \[ E(\epsilon_t \epsilon_t') = \Sigma_\epsilon \]
 
 where \( \Sigma_\epsilon \) is a [covariance](../c/covariance.md) matrix.
@@ -73,25 +79,40 @@ The parameters \( c, A_1, \ldots, A_p \) can be estimated using Ordinary Least S
 #### Identification and Selection Criteria
 The identification process involves selecting the optimal lag length using the criteria mentioned earlier (AIC, BIC, HQ). Criteria calculations are as follows:
 
+<!-- formula-chart: vector-autoregression-fit -->
 \[ \text{AIC} = -2 \log(L) + 2k \]
+<!-- formula-chart: vector-autoregression-fit -->
 \[ \text{BIC} = -2 \log(L) + k\log(T) \]
+<!-- formula-chart: vector-autoregression-fit -->
 \[ \text{HQ} = -2 \log(L) + 2k\log(\log(T)) \]
 
 where \( L \) is the likelihood of the model, \( k \) is the number of parameters estimated, and \( T \) is the number of observations.
+
+In the example, \(L\) is the maximized Gaussian likelihood conditional on the initial lagged values. The parameter count includes the intercepts, lag coefficients, and three distinct covariance entries. Use the same response dates when comparing lag orders.
+
+{% include formula_chart.html id="vector-autoregression-fit" %}
 
 ### Impulse Response Functions (IRF)
 
 Impulse Response Functions (IRF) trace the effect of a one-time shock to one of the innovations on current and future values of the endogenous variables. They provide dynamic responses, which help in understanding the temporal impacts of shocks in a system.
 
-To compute IRFs, we represent the VAR model in its Moving Average (MA) form. For a VAR(1):
+Consider the one-lag VAR.
 
+<!-- formula-chart: vector-autoregression-fit -->
 \[ Y_t = c + A_1 Y_{t-1} + \epsilon_t \]
 
-can be rewritten as:
+When this model is stable, the following moving-average representation gives its impulse responses.
 
+<!-- formula-chart: vector-autoregression-fit -->
 \[ Y_t = \mu + \sum_{i=0}^{\infty} \Psi_i \epsilon_{t-i} \]
 
-where \( \Psi_i \) are matrices capturing the impulse response.
+The matrices \( \Psi_i \) describe the impulse responses.
+
+<!-- formula-chart: vector-autoregression-fit -->
+
+\[ \Psi_0 = I,\qquad \Psi_h = \sum_{j=1}^{\min(h,p)} A_j \Psi_{h-j} \quad (h \geq 1) \]
+
+An innovation in equation \(j\) of size \(s\) contributes \(s\Psi_h e_j\) to the response \(h\) steps later. The sample chart applies this reduced-form shock directly.
 
 ### Variance Decomposition
 

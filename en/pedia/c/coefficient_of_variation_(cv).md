@@ -6,7 +6,7 @@ The Coefficient of Variation (CV) is a statistical measure of the relative [vari
 
 The Coefficient of Variation is defined as:
 
-\[ \text{CV} = \left( \frac{\sigma}{\mu} \right) \times 100 \]
+\[ \text{CV} = \frac{\sigma}{\mu} \]
 
 Where:
 - \( \sigma \) is the [standard deviation](../s/standard_deviation.md) of the dataset
@@ -44,7 +44,7 @@ Suppose we have a trading algorithm that yields the following monthly returns:
 
 First, calculate the mean (\( \mu \)):
 
-\[ \mu = \frac{3 + 5 - 2 + 4 + 1}{5} = 2.2\% \]
+\[ \mu = \frac{3\% + 5\% - 2\% + 4\% + 1\%}{5} = 2.2\% \]
 
 Next, calculate the [standard deviation](../s/standard_deviation.md) (\( \sigma \)):
 
@@ -62,13 +62,13 @@ Next, calculate the [standard deviation](../s/standard_deviation.md) (\( \sigma 
  \[ \frac{30.8}{4} = 7.7 \]
 
 - Take the square root to get the [standard deviation](../s/standard_deviation.md):
- \[ \sigma = \sqrt{7.7} \approx 2.78\% \]
+ \[ \sigma = \sqrt{7.7} \times 1\% \approx 2.77\% \]
 
 Finally, calculate the CV:
 
-\[ \text{CV} = \left( \frac{2.78}{2.2} \right) \times 100 \approx 126.36\% \]
+\[ \text{CV} = \frac{\sqrt{7.7}}{2.2} \approx 126.13\% \]
 
-The CV of 126.36% indicates a high level of [variability](../v/variability.md) in the trading algorithm's monthly returns relative to the mean.
+The CV of 126.13% indicates a high level of [variability](../v/variability.md) in the trading algorithm's monthly returns relative to the mean.
 
 ## Advantages of Using CV
 

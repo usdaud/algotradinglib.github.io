@@ -12,7 +12,10 @@ At its core, the time-[weighted](../w/weighted.md) [return](../r/return.md) brea
 
 Mathematically, if there are `n` segments, and the [return](../r/return.md) for the `i-th` segment is `R_i`, the time-[weighted](../w/weighted.md) [return](../r/return.md) `TWR` is given by:
 
+<!-- formula-chart: linked-subperiod-returns -->
 \[ TWR = \prod_{i=1}^{n} (1 + R_i) - 1 \]
+
+{% include formula_chart.html id="linked-subperiod-returns" %}
 
 This method ensures that the focus remains on the investment performance, independent of the [investor](../i/investor.md)'s actions.
 

@@ -26,7 +26,11 @@ Sector [correlation](../c/correlation.md) is typically measured using statistica
  - **-1** indicates a perfect [negative correlation](../n/negative_correlation.md).
 
 Formally, the Pearson [correlation coefficient](../c/correlation_coefficient.md) between two sectors \(X\) and \(Y\) is given by:
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ \[rho](../r/rho.md)(X, Y) = \frac{\text{Cov}(X, Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
+
 where \(\text{Cov}(X, Y)\) is the [covariance](../c/covariance.md) between the sectors, and \(\sigma_X\) and \(\sigma_Y\) are the standard deviations of sectors \(X\) and \(Y\) respectively.
 
 ## Tools and Software for Analyzing Sector Correlation

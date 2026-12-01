@@ -19,7 +19,9 @@ Where:
 
 For example, if a company has a net [income](../i/income.md) of $100 million and pays $30 million in dividends, the retention ratio would be:
 
-\[ \text{Retention Ratio} = \frac{100 \text{ million} - 30 \text{ million}}{100 \text{ million}} = 0.70 \ \text{or} \ 70\% \]
+<!-- formula-inputs: {"inputs":{"Net Income":100000000,"Dividends Paid":30000000},"result_format":"percent"} -->
+
+\[ \text{Retention Ratio}=\frac{\text{Net Income}-\text{Dividends Paid}}{\text{Net Income}} \]
 
 This means the company retains 70% of its [earnings](../e/earnings.md) to reinvest in the [business](../b/business.md).
 

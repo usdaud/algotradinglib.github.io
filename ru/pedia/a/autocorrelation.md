@@ -4,11 +4,16 @@
 
 ### Понимание автокорреляции
 
-Автокорреляция измеряет сходство между наблюдениями как функцию временного лага. Если ряд положительно автокоррелирован, то прошлые значения, как правило, сопровождаются будущими значениями сходной величины. Если автокорреляция отрицательная, ряд склонен возвращаться к среднему. Математически автокорреляция выражается так:
+Автокорреляция с лагом \(k\) измеряет линейную связь между равноотстоящими наблюдениями через \(k\) шагов. В выборочной оценке ниже оба множителя используют общее среднее \(\bar Y\), а знаменатель — сумму квадратов отклонений всего ряда.
 
-\[ R(\tau) = \frac{\sum_{t=1}^{N-\tau} (Y_t - \overline{Y})(Y_{t+\tau} - \overline{Y})}{\sum_{t=1}^{N} (Y_t - \overline{Y})^2} \]
+<!-- formula-chart: RollingAutocorrelation -->
+\[ R(k)=\frac{\sum_{t=1}^{N-k}(Y_t-\bar{Y})\cdot(Y_{t+k}-\bar{Y})}{\sum_{t=1}^{N}(Y_t-\bar{Y})^2} \]
 
-где \( R(\tau) \) - функция автокорреляции при лаге \( \tau \), \( Y_t \) - значение ряда в момент времени \( t \), \( \overline{Y} \) - среднее значение ряда, \( N \) - количество наблюдений.
+[Выборочная оценка из справочника NIST](https://itl.nist.gov/div898/handbook/eda/section3/eda35c.htm)
+
+{% include indicator_chart.html id="RollingAutocorrelation" %}
+
+{% include formula_chart.html id="sample-autocorrelation" %}
 
 ### Применение в торговле
 
@@ -26,15 +31,21 @@
 
 Автокорреляцию можно вычислять с помощью статистических и программных инструментов, таких как Python, R и торговые платформы. Пример расчета в pandas:
 
-``` python
-import pandas as pd
+```python
+def sample_autocorrelation(values, lag):
+    if not 0 <= lag < len(values):
+        raise ValueError("Lag must be within the series")
+    centered = values - values.mean()
+    denominator = centered @ centered
+    if denominator == 0:
+        return float("nan")
+    return (centered[:len(centered) - lag] @ centered[lag:]) / denominator
 
-# Assuming 'data' is a pandas DataFrame with a time series in 'price' column
-autocorrelation = data['price'].autocorr(lag=1)
-print(f"Autocorrelation at lag 1: {autocorrelation}")
+values = data["price"].to_numpy(dtype=float)
+autocorrelation = sample_autocorrelation(values, lag=1)
 ```
 
-В этом примере метод `autocorr` используется для вычисления автокорреляции при заданном лаге.
+Функция использует среднее и знаменатель всего ряда, как в формуле выше.
 
 ### Проблемы и ограничения
 

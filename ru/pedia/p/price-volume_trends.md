@@ -2,6 +2,8 @@
 
 Ценово-объемный тренд (PVT) - это индикатор технического анализа, который объединяет данные о цене и объеме для формирования кумулятивной линии. Подобно индикатору балансового объема (OBV), PVT помогает трейдерам определять направление и силу тренда через взаимосвязь между движениями цены и торговым объемом. Считается, что индикатор PVT обеспечивает больше нюансов и деталей, поскольку он масштабирует объем на относительное изменение цены, а не просто добавляет или вычитает всю цифру объема на основе того, закрылась ли цена выше или ниже в течение дня.
 
+{% include indicator_chart.html id="PriceVolumeTrend" %}
+
 ## Формула PVT
 
 Расчет PVT можно разбить на несколько простых шагов:
@@ -12,14 +14,16 @@
 
 Математически это может быть представлено как:
 
-\[ PVT_t = PVT_{t-1} + \left( \frac{Close_t - Close_{t-1}}{Close_{t-1}} \times Volume_t \right) \]
+<!-- formula-chart: PriceVolumeTrend -->
+
+\[ \mathrm{PVT}_t=\mathrm{PVT}_{t-1}+V_t\cdot\frac{C_t-C_{t-1}}{C_{t-1}} \]
 
 Где:
 - \( PVT_t \) - значение ценово-объемного тренда для текущего периода.
 - \( PVT_{t-1} \) - значение ценово-объемного тренда для предыдущего периода.
-- \( Close_t \) - цена закрытия текущего периода.
-- \( Close_{t-1} \) - цена закрытия предыдущего периода.
-- \( Volume_t \) - объем текущего периода.
+- \( C_t \) - цена закрытия текущего периода.
+- \( C_{t-1} \) - цена закрытия предыдущего периода.
+- \( V_t \) - объем текущего периода.
 
 ## Интерпретация PVT
 
@@ -66,21 +70,19 @@ PVT может быть объединен с другими техническ�
 
 Вот простая реализация на Python с использованием pandas и numpy для расчета PVT:
 
-```python
+~~~python
 import pandas as pd
-import numpy as np
 
-def calculate_pvt(data):
-    data['Close_Change'] = data['Close'].pct_change()
-    data['PVT_Change'] = data['Close_Change'] * data['Volume']
-    data['PVT'] = data['PVT_Change'].cumsum()
-    data.drop(columns=['Close_Change', 'PVT_Change'], inplace=True)
-    return data
+def calculate_pvt(data, initial=0):
+    change = data['Close'].pct_change()
+    contribution = change * data['Volume']
+    if len(contribution):
+        contribution.iloc[0] = 0
+    return initial + contribution.cumsum()
 
-df = pd.read_csv("historical_data.csv")
-df = calculate_pvt(df)
-print(df[['Date', 'Close', 'Volume', 'PVT']])
-```
+prices = pd.DataFrame({'Close': [48, 50], 'Volume': [400000, 500000]})
+print(calculate_pvt(prices, initial=10000))
+~~~
 
 ## Реальные применения
 

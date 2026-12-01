@@ -6,33 +6,33 @@ Partial Least Squares (PLS) is a powerful statistical method that is extensively
 
 Partial Least Squares is fundamentally a [dimensionality reduction](../d/dimensionality_reduction_in_trading.md) technique, sharing some conceptual similarities with [Principal Component Analysis](../p/principal_component_analysis_(pca).md) (PCA) but with a unique approach. Unlike PCA, which focuses solely on capturing the variance in the predictors, PLS also takes the response variable into account, aiming to maximize the [covariance](../c/covariance.md) between the predictors and the response. This makes PLS especially valuable in [predictive modeling](../p/predictive_modeling.md) and [machine learning](../m/machine_learning.md) applications.
 
-### The Mathematical Foundation of PLS
+### Partial Least Squares with One Response
 
-PLS can be understood through its formulation, which involves decomposing both the predictors (X) and the response (Y) into latent structures:
+In PLS1, center each column of the predictor matrix \(X\) and the response \(y\). With \(T\) holding the predictor scores by column, \(P\) the predictor loadings, \(q\) the response loadings and \(E,f\) the remaining residuals, the centered data decompose as
 
-\[ X = T P' + E \]
-\[ Y = U Q' + F \]
+<!-- formula-chart: partial-least-squares -->
 
-Here:
-- \( X \) is the matrix of predictors.
-- \( Y \) is the response matrix.
-- \( T \) and \( U \) are matrices of latent scores.
-- \( P \) and \( Q \) are loading matrices.
-- \( E \) and \( F \) are residual matrices.
+\[ X=TP^{\mathsf T}+E,\qquad y=Tq+f. \]
 
-The decomposition aims to find latent variables \( T \) and \( U \) which capture the multidimensional relationships between \( X \) and \( Y \).
+Initialize \(E=X\) and \(f=y\). Each step projects the current predictor residuals onto a unit direction \(w\) that maximizes covariance with the current response residual. Calculate the score and loadings, then remove their contributions.
 
-### PLS Algorithm Steps
+<!-- formula-chart: partial-least-squares -->
 
-1. **Center and Standardize Data**: The predictors \( X \) and response \( Y \) are often centered (mean subtracted) and standardized (divided by [standard deviation](../s/standard_deviation.md)).
+\[
+\begin{aligned}
+  w&=\frac{E^{\mathsf T}f}{\lVert E^{\mathsf T}f\rVert_2},&
+  t&=Ew,\
+  p&=\frac{E^{\mathsf T}t}{t^{\mathsf T}t},&
+  q_j&=\frac{f^{\mathsf T}t}{t^{\mathsf T}t},\
+  E&\leftarrow E-tp^{\mathsf T},&
+  f&\leftarrow f-tq_j.
+\end{aligned}
+\]
 
-2. **Compute Weight Vectors**: The weight vectors \( w \) are computed to maximize the [covariance](../c/covariance.md) between the projections of \( X \) and \( Y \).
+{% include formula_chart.html id="partial-least-squares" %}
 
-3. **Calculate Scores and Loadings**: Using the weight vectors, scores \( t \) and loadings \( p \) for predictors and scores \( u \) and loadings \( q \) for the response are calculated. The residuals are updated accordingly.
+The example plots fitted values in the original response units. It stops when it reaches the requested component count or cannot extract another component. Predictor columns with different scales can be standardized before being entered. [scikit-learn cross-decomposition guide](https://scikit-learn.org/stable/modules/cross_decomposition.html)
 
-4. **[Deflation](../d/deflation.md) of \( X \) and \( Y \)**: The [deflation](../d/deflation.md) process removes the [variability](../v/variability.md) explained by the current latent component, preparing the data for calculation of the next component.
-
-These steps are iterated for a predefined number of components or until the residuals of \( X \) and \( Y \) are sufficiently small.
 
 ### Applications in Algorithmic Trading
 

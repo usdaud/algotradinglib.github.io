@@ -2,34 +2,25 @@
 
 The Detrended Price [Oscillator](../o/oscillator.md) (DPO) is a [technical analysis](../t/technical_analysis.md) tool designed to remove long-term trends from prices and thereby isolate short-term cycles. By comparing recent prices to a moving average (typically truncated), DPO helps traders and analysts identify [market](../m/market.md) rhythms and spot potential [reversal](../r/reversal.md) points. Unlike other oscillators, DPO does not extend to the most recent trading periods; this characteristic offers a unique perspective on price movement dynamics.
 
+{% include indicator_chart.html id="DetrendedPriceOscillator" %}
+
 ## Purpose and Functionality
 
 DPO aims to highlight price fluctuations relative to a moving average, stripping away the influence of longer-term trends. This focus enables traders to better identify cyclical [price patterns](../p/price_patterns.md) and [short-term trading](../s/short-term_trading.md) opportunities. As prices oscillate above and below the zero line, the DPO helps pinpoint periods of [market](../m/market.md) excess and potential reversals.
 
 ## Calculation
 
-To compute the DPO, the following steps are generally adhered to:
+For a window of \(N\) closing prices ending at candle \(t\), set \(\ell=\lfloor N/2\rfloor+1\). Compare the close \(C_{t-\ell}\) with the average of that window. The point is drawn at candle \(t-\ell\) and becomes available at candle \(t\). [TradingView DPO calculation](https://www.tradingview.com/support/solutions/43000502246-detrended-price-oscillator-dpo/)
 
-1. **Moving Average Calculation**: Begin by calculating a simple moving average (SMA) of the closing prices over a defined period \( N \).
-2. **[Offset](../o/offset.md) Adjustment**: Shift the SMA back by half of the defined period \( N \), typically minus one. Thus the [offset](../o/offset.md) is usually \( \frac{N}{2} + 1 \).
-3. **Detrended Prices**: Subtract the shifted SMA from the actual price for each respective period.
+<!-- formula-chart: DetrendedPriceOscillator -->
 
-The formula for DPO can be expressed mathematically as:
-
-\[ DPO = P(t - \frac{N}{2} + 1) - SMA(N) \]
-
-Where:
-- \( P(t) \) is the price at time \( t \).
-- \( N \) is the period over which the SMA is calculated.
-- \( \frac{N}{2} + 1 \) is the [offset](../o/offset.md) applied to the SMA.
+\[
+\operatorname{DPO}_{t-\ell}=C_{t-\ell}-\operatorname{SMA}_N(C)_t,\qquad \ell=\left\lfloor\frac{N}{2}\right\rfloor+1
+\]
 
 ## Interpretation
 
-DPO values oscillate around the zero line, with positive values indicating that prices are above their historical average (over the defined period) and negative values suggesting that prices are below this average. Key points to consider when interpreting the DPO include:
-
-- **Crossing the Zero Line**: When the DPO crosses from negative to positive territory, it could indicate that [price momentum](../p/price_momentum.md) is turning bullish. Conversely, crossing from positive to negative may signal bearish [momentum](../m/momentum.md).
-- **Magnitude of Oscillations**: Larger oscillations may point to [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions, suggesting the possibility of a [reversal](../r/reversal.md).
-- **Consistency of Patterns**: Analyzing the frequency and amplitude of oscillations can help detect repetitive short-term cycles within the [market](../m/market.md).
+Positive DPO values mark past closes above the average of the corresponding window. Negative values mark past closes below it. The spacing of peaks and troughs can help identify the length of a historical cycle.
 
 ## Applications in Trading
 
@@ -39,7 +30,7 @@ Since DPO removes long-term trends, it is particularly useful for identifying sh
 
 ### Overbought and Oversold Conditions
 
-DPO can act as a [momentum](../m/momentum.md) [indicator](../i/indicator.md) by highlighting periods when prices deviate significantly from their moving average, signaling potential [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions. Traders might use these signals to anticipate corrections or [trend](../t/trend.md) reversals.
+Large DPO deviations highlight past peaks and troughs relative to their surrounding prices. The centered value for each candle is confirmed only after the offset has elapsed.
 
 ### Complementary Use with Other Indicators
 
@@ -47,17 +38,11 @@ DPO is often used in conjunction with other [technical indicators](../t/technica
 
 ## Practical Example
 
-Consider a scenario where an [equity](../e/equity.md) [trader](../t/trader.md) is evaluating a stock with a 20-period DPO. Here's a step-by-step illustration of applying the DPO:
+A 20-candle average has an offset of 11 candles. If the close 11 candles back was $50 and the average through the current candle was $48, the centered DPO value is $2.
 
-1. Calculate the 20-period SMA for the last 20 days.
-2. [Offset](../o/offset.md) this SMA by 10 days ( \( \frac{20}{2} + 1 \) = 11 days).
-3. Subtract the 11-day [offset](../o/offset.md) SMA from the price 11 days ago for each data point within the period under analysis.
+<!-- formula-inputs: {"inputs":{"C":50,"M":48}} -->
 
-Suppose the price 20 days ago was $50, and the SMA over this period is calculated to be $48. With the [offset](../o/offset.md), the DPO [value](../v/value.md) would be:
-
-\[ DPO = 50 - 48 = 2 \]
-
-A DPO [value](../v/value.md) of +2 indicates that the price was $2 above its historical 20-day average, suggesting a positive short-term [momentum](../m/momentum.md) skew.
+\[ \mathrm{DPO}=C-M \]
 
 ## Limitations
 

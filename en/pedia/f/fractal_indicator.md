@@ -2,6 +2,8 @@
 
 The Fractal [Indicator](../i/indicator.md) is a [technical analysis](../t/technical_analysis.md) tool popularized by the renowned [trader](../t/trader.md) and author Bill Williams. It is used in [financial markets](../f/financial_market.md) to identify potential turning points in price trends, providing traders with crucial insights to make more informed decisions. Fractals are valuable because they help break down the [noise](../n/noise.md) in price data, highlighting significant points that might otherwise be overlooked. This article provides an in-depth exploration of the Fractal [Indicator](../i/indicator.md), its methodology, practical applications, and its significance in [algorithmic trading](../a/accountability.md).
 
+{% include indicator_chart.html id="Fractals" %}
+
 ## Understanding the Core Concept
 
 At its core, a fractal is a recurring pattern that appears at every scale of [market](../m/market.md) pricing. The Fractal [Indicator](../i/indicator.md) specifically identifies patterns consisting of five consecutive bars (or candlesticks). The formation of a fractal involves a central bar that is higher (or lower, for bearish fractals) than the two bars immediately preceding and succeeding it. Here is a simplified representation:

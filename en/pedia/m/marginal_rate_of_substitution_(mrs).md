@@ -4,11 +4,11 @@ The Marginal Rate of Substitution (MRS) is a concept in [microeconomics](../m/mi
 
 ## Concept and Definition
 
-The MRS is formally defined as the negative of the slope of the [indifference curve](../i/indifference_curve.md) at a particular point. The [indifference curve](../i/indifference_curve.md) represents combinations of two goods that provide the consumer with the same level of satisfaction or [utility](../u/utility.md). Mathematically, the MRS is given by the ratio of the marginal utilities of the two goods:
+The marginal rate of substitution is the amount of \(y\) a consumer would give up for a marginal increase in \(x\) at constant utility. It equals the negative slope of the indifference curve at the selected bundle.
 
-\[ \text{MRS} = -\frac{MU_x}{MU_y} \]
+<!-- formula-chart: cobb-douglas-consumer-choice -->
 
-where \(MU_x\) and \(MU_y\) are the marginal utilities of goods \(x\) and \(y\), respectively. The negative sign indicates that the MRS is typically a positive [value](../v/value.md), since giving up some of one good usually requires increasing the quantity of the other good to maintain the same level of [utility](../u/utility.md).
+\[ \operatorname{MRS}_{x,y}=-\left.\frac{dy}{dx}\right|_{U=U_0}=\frac{MU_x}{MU_y} \]
 
 ## Marginal Utility
 
@@ -22,19 +22,16 @@ Indifference curves are graphical representations of different combinations of t
 
 1. **[Convexity](../c/convexity.md)**: The MRS usually decreases as more of one good is substituted for another due to diminishing marginal returns. This leads to the convex shape of indifference curves.
 2. **Perfect Substitutes**: If two goods are perfect substitutes, their indifference curves are straight lines, and the MRS is constant.
-3. **Perfect Complements**: If two goods are perfect complements, their indifference curves are right angles, and the MRS is undefined along the vertical and horizontal segments.
+3. **Perfect complements.** Indifference curves have a right-angle kink. The MRS is zero on the horizontal segment and has no finite value on the vertical segment. At the kink there is no unique slope.
 4. **[Utility Maximization](../u/utility_maximization.md)**: Consumers aim to maximize their [utility](../u/utility.md) subject to their [budget](../b/budget.md) constraint. The point where the [budget](../b/budget.md) line is tangent to an [indifference curve](../i/indifference_curve.md) represents the optimal consumption bundle.
 
 ## The Role of MRS in Consumer Choice Theory
 
-The MRS plays a vital role in the theory of consumer choice, which is concerned with how consumers allocate their [income](../i/income.md) among different goods and services to maximize their [utility](../u/utility.md). The theory assumes that consumers are rational and make consumption choices based on their preferences and [budget](../b/budget.md) constraints.
+With positive prices \(p_x,p_y\) and income \(I\), the budget line is \(p_x x+p_y y=I\). At a smooth interior optimum, the marginal rate of substitution equals the price ratio.
 
-1. **[Budget](../b/budget.md) Constraint**: A consumer’s [budget](../b/budget.md) constraint represents the combination of goods they can afford given their [income](../i/income.md) and the prices of goods. It is represented by a straight line with a slope equal to the negative of the price ratio of the two goods.
-2. **[Optimization](../o/optimization.md) Condition**: [Utility maximization](../u/utility_maximization.md) occurs where the MRS equals the price ratio of the two goods. Mathematically, this condition is given by:
+<!-- formula-chart: cobb-douglas-consumer-choice -->
 
- \[ \frac{MU_x}{MU_y} = \frac{P_x}{P_y} \]
-
- where \(P_x\) and \(P_y\) are the prices of goods \(x\) and \(y\), respectively. At this point, the consumer has no incentive to reallocate their spending because they are achieving the maximum possible [utility](../u/utility.md) given their [budget](../b/budget.md).
+\[ \frac{MU_x}{MU_y}=\frac{p_x}{p_y} \]
 
 ## Applications of MRS
 
@@ -47,19 +44,17 @@ The concept of MRS is widely used in various areas of [economics](../e/economics
 
 ## Graphical Representation and Calculation
 
-To illustrate the MRS, consider a simple example with two goods, \(x\) and \(y\). The indifference curves for these goods can be plotted on a graph with \(x\) on the horizontal axis and \(y\) on the vertical axis. The slope of an [indifference curve](../i/indifference_curve.md) at any point is the MRS, which shows the rate at which the consumer is willing to [trade](../t/trade.md) good \(y\) for good \(x\) while maintaining the same level of [utility](../u/utility.md).
+For Cobb–Douglas utility \(U=x^\alpha y^\beta\) with positive exponents, the marginal utilities give \(\mathrm{MRS}=(\alpha/\beta)(y/x)\). The optimum spends fixed fractions of income on the two goods.
 
-**Example Calculation**:
-Suppose a consumer’s [utility](../u/utility.md) function is given by \(U(x, y) = x^\[alpha](../a/alpha.md) y^\[beta](../b/beta.md)\), where \(\[alpha](../a/alpha.md)\) and \(\[beta](../b/beta.md)\) are positive constants. The marginal utilities of goods \(x\) and \(y\) are:
+<!-- formula-chart: cobb-douglas-consumer-choice -->
 
-\[ MU_x = \frac{\partial U}{\partial x} = \[alpha](../a/alpha.md) x^{\[alpha](../a/alpha.md)-1} y^\[beta](../b/beta.md) \]
-\[ MU_y = \frac{\partial U}{\partial y} = \beta x^\[alpha](../a/alpha.md) y^{\[beta](../b/beta.md)-1} \]
+\[ MU_x=\frac{\alpha U}{x},\qquad MU_y=\frac{\beta U}{y},\qquad \operatorname{MRS}_{x,y}=\frac{\alpha y}{\beta x} \]
 
-The MRS can be calculated as:
+<!-- formula-chart: cobb-douglas-consumer-choice -->
 
-\[ \text{MRS} = -\frac{MU_x}{MU_y} = -\frac{\[alpha](../a/alpha.md) x^{\[alpha](../a/alpha.md)-1} y^\[beta](../b/beta.md)}{\[beta](../b/beta.md) x^\[alpha](../a/alpha.md) y^{\[beta](../b/beta.md)-1}} = -\frac{\[alpha](../a/alpha.md)}{\[beta](../b/beta.md)} \cdot \frac{y}{x} \]
+\[ x^*=\frac{\alpha I}{(\alpha+\beta)p_x},\qquad y^*=\frac{\beta I}{(\alpha+\beta)p_y} \]
 
-This shows that the MRS is a function of the quantities of \(x\) and \(y\), as well as the parameters \(\[alpha](../a/alpha.md)\) and \(\[beta](../b/beta.md)\).
+{% include formula_chart.html id="cobb-douglas-consumer-choice" %}
 
 ## Limitations of MRS
 

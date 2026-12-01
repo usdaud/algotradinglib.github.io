@@ -13,35 +13,47 @@ Normalization ensures that data from different sources and of varying types can 
 ### Min-Max Scaling
 Min-max scaling, also known as feature scaling, is one of the most commonly used normalization techniques. It transforms features by scaling them to a given [range](../r/range.md), typically between 0 and 1. The formula for min-max scaling is:
 
-\[X' = \frac{X - X_{\min}}{X_{\max} - X_{\min}}\]
+<!-- formula-chart: observation-normalization -->
+
+\[ X' = \frac{X - X_{\min}}{X_{\max} - X_{\min}} \]
+
+{% include formula_chart.html id="observation-normalization" %}
 
 Where \(X\) is the original [value](../v/value.md), \(X_{\min}\) and \(X_{\max}\) are the minimum and maximum values of the feature, respectively, and \(X'\) is the normalized [value](../v/value.md).
 
 ### Z-Score Normalization
 Also known as standardization, [z-score](../z/z-score.md) normalization transforms data to have a mean of zero and a [standard deviation](../s/standard_deviation.md) of one. The formula for [z-score](../z/z-score.md) normalization is:
 
-\[X' = \frac{X - \mu}{\sigma}\]
+<!-- formula-chart: observation-normalization -->
+
+\[ X' = \frac{X - \mu}{\sigma} \]
 
 Where \(X\) is the original [value](../v/value.md), \(\mu\) is the mean of the feature, \(\sigma\) is the [standard deviation](../s/standard_deviation.md) of the feature, and \(X'\) is the normalized [value](../v/value.md). This method is particularly useful when dealing with data that follows a [Gaussian distribution](../g/gaussian_distribution.md).
 
 ### Decimal Scaling
 Decimal scaling normalizes data by moving the decimal point of values. The number of decimal points moved depends on the maximum absolute [value](../v/value.md) of the feature. The formula is:
 
-\[X' = \frac{X}{10^j}\]
+<!-- formula-chart: observation-normalization -->
 
-Where \(X\) is the original [value](../v/value.md) and \(j\) is the smallest integer such that the maximum absolute [value](../v/value.md) of \(X'\) is less than 1.
+\[ X' = \frac{X}{10^j} \]
+
+Where \(X\) is the original [value](../v/value.md) and \(j\) is the smallest nonnegative integer such that the maximum absolute [value](../v/value.md) of \(X'\) is less than 1.
 
 ### Log Transformation
 Log transformation compresses the [range](../r/range.md) of data by applying the logarithm function to data points. This technique is effective for data that spans several orders of magnitude. The formula is:
 
-\[X' = \log(X + 1)\]
+<!-- formula-chart: observation-normalization -->
+
+\[ X' = \ln(1 + X) \]
 
 Adding 1 before applying the logarithm ensures that the transformation can [handle](../h/handle.md) zero values without resulting in negative infinity.
 
 ### Robust Scaler
 [Robust](../r/robust.md) Scaler is less sensitive to outliers. It scales features using [statistics](../s/statistics.md) that are [robust](../r/robust.md) to outliers, such as the [median](../m/median.md) and the interquartile [range](../r/range.md):
 
-\[X' = \frac{X - \text{[Median](../m/median.md)}(X)}{ \text{IQR}(X)}\]
+<!-- formula-chart: observation-normalization -->
+
+\[ X' = \frac{X - \text{Median}(X)}{ \text{IQR}(X)} \]
 
 ## Application of Data Normalization in Trading Strategies
 

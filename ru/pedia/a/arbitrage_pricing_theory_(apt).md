@@ -16,7 +16,14 @@
 
 Формула APT может быть записана так:
 
+<!-- formula-chart: apt-expected-return -->
+
 \[ E(R_i) = R_f + b_{i1}F_1 + b_{i2}F_2 +... + b_{in}F_n \]
+
+Введите безрисковую ставку как базу и ожидаемую премию каждого фактора отдельной строкой. [Статья Росса](https://jacobslevycenter.wharton.upenn.edu/wp-content/uploads/2016/10/The-Arbitrage-Theory-of-Capital-Asset-Pricing.pdf)
+
+{% include formula_chart.html id="apt-expected-return" model="factor-expected-return" inputs='{"factorBaseReturn":3,"factorPremia":[[1.2,4],[-0.5,2]],"factorIncluded":2}' %}
+
 
 Где:
 - \( E(R_i) \) = ожидаемая доходность актива i

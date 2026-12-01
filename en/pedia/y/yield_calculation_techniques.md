@@ -21,7 +21,7 @@ In [financial markets](../f/financial_market.md), [yield](../y/yield.md) is a cr
 
 **Example**:
 For a [bond](../b/bond.md) with an annual coupon [payment](../p/payment.md) of \$50 and a current [market price](../m/market_price.md) of \$950,
-\[ \text{[Current Yield](../c/current_yield.md)} = \frac{\$50}{\$950} = 0.0526 \text{ or } 5.26\% \]
+\[ \text{[Current Yield](../c/current_yield.md)} = \frac{\$50}{\$950} \approx 0.0526 \text{ or } 5.26\% \]
 
 **Applications**:
 - Quick assessment of [income](../i/income.md)-producing potential
@@ -50,7 +50,7 @@ Where:
 **Example**:
 For a [bond](../b/bond.md) with a [face value](../f/face_value.md) of \$1000, annual coupon [payment](../p/payment.md) of \$60, current price of \$960, and 10 years to [maturity](../m/maturity.md):
 
-\[ YTM \approx \frac{\$60 + \frac{\$1000 - \$960}{10}}{\frac{\$1000 + \$960}{2}} = \frac{\$60 + \\$4}{\$980} = \frac{\$64}{\$980} \approx 0.0653 \text{ or } 6.53\% \]
+\[ \mathrm{YTM} \approx \frac{\$60 + \frac{\$1000 - \$960}{10}}{\frac{\$1000 + \$960}{2}} = \frac{\$64}{\$980} \approx 6.53\% \]
 
 **Applications**:
 - Comprehensive measure of [bond](../b/bond.md) [return](../r/return.md)
@@ -68,8 +68,8 @@ Where:
 - \(C_{\text{Call}}\) = Call price of the [bond](../b/bond.md)
 
 **Example**:
-For a [bond](../b/bond.md) with a [face value](../f/face_value.md) of \$1000, an annual coupon of \$60, a callable price of \$1020, a current price of \$970, and 5 years to the call date:
-\[ YTC \approx \frac{\$60 + \frac{\$1020 - \$970}{5}}{\frac{\$1020 + \$970}{2}} \approx \frac{\$60 + \$10}{\$995} \approx 0.0703 \text{ or } 7.03\% \]
+For a [bond](../b/bond.md) with an annual coupon \(C\) of \$60, a call price \(C_{\text{Call}}\) of \$1020, a current price \(P\) of \$970 and 5 years to the call date \(T_C\), the annual yield can be approximated as follows:
+\[ YTC \approx \frac{C + \frac{C_{\text{Call}} - P}{T_C}}{\frac{C_{\text{Call}} + P}{2}} = \frac{\$60 + \frac{\$1020 - \$970}{5}}{\frac{\$1020 + \$970}{2}} = \frac{\$70}{\$995} \approx 7.04\% \]
 
 **Applications**:
 - Suitable for assessing callable bonds
@@ -83,7 +83,7 @@ For a [bond](../b/bond.md) with a [face value](../f/face_value.md) of \$1000, an
 YTW is the lesser of YTM, YTC, and [Yield](../y/yield.md) to Put.
 
 **Example**:
-If a [bond](../b/bond.md)'s YTM is 6.53%, YTC is 7.03%, and YTP is 5.60%, the [Yield to Worst](../y/yield_to_worst.md) is 5.60%.
+If a [bond](../b/bond.md)'s YTM is 6.53%, YTC is 7.04%, and YTP is 5.60%, the [Yield to Worst](../y/yield_to_worst.md) is 5.60%.
 
 **Applications**:
 - Critical for [risk management](../r/risk_management.md)

@@ -15,7 +15,10 @@ The [Beta](../b/beta.md) coefficient (β or sometimes denoted as [beta](../b/bet
 ## Calculating Beta Coefficient
 [Beta](../b/beta.md) is calculated using [regression analysis](../r/regression_analysis.md), specifically by comparing the returns of the [asset](../a/asset.md) to the returns of the [market](../m/market.md). The formula for [beta](../b/beta.md) is:
 
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Where:
 - \( \text{Cov}(R_i, R_m) \) = [Covariance](../c/covariance.md) of the [asset](../a/asset.md)’s returns with the [market](../m/market.md) returns.

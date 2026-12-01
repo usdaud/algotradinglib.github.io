@@ -25,7 +25,7 @@ Mathematically, [market](../m/market.md) share can be calculated using the follo
 ### Example Calculation
 Suppose Company A reported sales of $500 million in an [industry](../i/industry.md) that has total sales of $5 billion. The [market](../m/market.md) share of Company A would be:
 
-\[ \text{[Market](../m/market.md) Share of Company A} = \left( \frac{500 \text{ million}}{5000 \text{ million}} \right) \times 100 = 10\% \]
+\[ \text{Market Share of Company A} = \left( \frac{500 \text{ million}}{5000 \text{ million}} \right) = 10\% \]
 
 This means that Company A holds a 10% share of the [industry](../i/industry.md)’s total sales.
 

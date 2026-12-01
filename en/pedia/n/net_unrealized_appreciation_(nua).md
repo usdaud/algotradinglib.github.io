@@ -11,9 +11,7 @@ Net Unrealized Appreciation (NUA) specifically refers to the appreciation of the
 To calculate NUA, you need to determine the original [value](../v/value.md) of the employer stock at the time it was contributed to the retirement plan (the [cost basis](../c/cost_basis.md)) and its [value](../v/value.md) when it is distributed from the plan. The difference between these two values is the NUA.
 
 **Formula:**
-```
-NUA = [Value](../v/value.md) of Stock at [Distribution](../d/distribution.md) - [Original Cost](../o/original_cost.md) [Basis](../b/basis.md)
-```
+\[ NUA = \text{Value of Stock at Distribution} - \text{Original Cost Basis} \]
 
 #### Tax Implications
 One of the primary reasons NUA is important is due to its favorable tax treatment. When stock is distributed from a retirement plan, the [cost basis](../c/cost_basis.md) is taxed as [ordinary income](../o/ordinary_income.md). However, the NUA is taxed at long-term [capital](../c/capital.md) gains rates when the stock is sold, which are typically lower than [ordinary income](../o/ordinary_income.md) tax rates.
@@ -44,8 +42,8 @@ Consider an individual, Jim, who holds employer stock in his [401(k) plan](../1/
 2. **NUA**: $150,000 ($200,000 - $50,000) [will](../w/will.md) be eligible for long-term [capital gains tax](../c/capital_gains_tax.md) treatment when the stock is eventually sold.
 
 If Jim is in the 24% [federal income](../f/federal_income.md) tax bracket for [ordinary income](../o/ordinary_income.md) and the long-term [capital gains tax](../c/capital_gains_tax.md) rate is 15%, the tax implications would be:
-- **[Ordinary Income](../o/ordinary_income.md) Tax**: \( $50,000 \times 24\% = $12,000 \)
-- **Long-Term [Capital Gains Tax](../c/capital_gains_tax.md)**: \( $150,000 \times 15\% = $22,500 \)
+- **[Ordinary Income](../o/ordinary_income.md) Tax**: \( \$50,000 \times 24\% = \$12,000 \)
+- **Long-Term [Capital Gains Tax](../c/capital_gains_tax.md)**: \( \$150,000 \times 15\% = \$22,500 \)
 
 ### Practical Considerations
 

@@ -16,7 +16,14 @@ ECM основаны на теории коинтеграции, которая 
 
 Базовая ECM может быть представлена следующим образом для двух коинтегрированных переменных \(Y_t\) и \(X_t\):
 
-\[ \Delta Y_t = \alpha (Y_{t-1} - \beta X_{t-1}) + \sum_{i=1}^{p} \gamma_i \Delta Y_{t-i} + \sum_{j=1}^{q} \delta_j \Delta X_{t-j} + \epsilon_t \]
+<!-- formula-chart: ErrorCorrectionForecast -->
+
+\[ \Delta Y_t=a+\alpha(Y_{t-1}-c-\beta X_{t-1})+\sum_{i=1}^p\gamma_i\Delta Y_{t-i}+\sum_{j=1}^q\delta_j\Delta X_{t-j}+\epsilon_t \]
+
+{% include indicator_chart.html id="ErrorCorrectionForecast" %}
+
+Свободные члены \(a\) и \(c\) задают дрейф в уравнении изменения и сдвиг в долгосрочной связи соответственно. На графике показан условный прогноз со следующей ошибкой, равной нулю. Долгосрочную связь следует проверить на исследуемых рядах.
+
 
 Где:
 - \( \Delta \) обозначает оператор первой разности.

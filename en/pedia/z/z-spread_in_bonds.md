@@ -10,13 +10,17 @@ The Z-spread quantifies the amount by which the treasury spot rates must be shif
 
 The calculation of the Z-spread involves determining the [present value](../p/present_value.md) of the [bond](../b/bond.md)'s cash flows by [discounting](../d/discounting.md) them with the spot rates plus the Z-spread. Formally, it can be expressed as:
 
-\[ P = \sum_{t=1}^{n} \frac{CF_t}{(1 + r_t + ZS)^t} \]
+<!-- formula-chart: bond-z-spread -->
+
+\[ P_{\mathrm{market}}=\sum_{i=1}^n\frac{CF_i}{(1+r_i+z)^{t_i}} \]
+
+{% include formula_chart.html id="bond-z-spread" %}
 
 Where:
 - \( P \) is the current [market price](../m/market_price.md) of the [bond](../b/bond.md).
-- \( CF_t \) are the cash flows at time \( t \).
-- \( r_t \) is the [spot rate](../s/spot_rate.md) at time \( t \).
-- \( ZS \) is the Z-spread.
+- \( CF_t \) are the cash flows at time \( t_i \).
+- \( r_t \) is the [spot rate](../s/spot_rate.md) at time \( t_i \).
+- \( z \) is the Z-spread.
 - \( n \) is the number of periods.
 
 ### Components of Z-Spread

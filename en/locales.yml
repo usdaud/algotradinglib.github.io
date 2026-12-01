@@ -34,15 +34,2816 @@ interface:
   first_name: First name
   email: Email address
 indicator_chart:
+  rollingTailDependenceAssumptions: Each point uses matching BTC/USD and ETH/USD daily returns in the selected window. The curves show how often BTC is in the same empirical tail when ETH is in that tail.
+  tailShare: Percentile band per tail (%)
+  empiricalLowerTail: Conditional lower-tail frequency (%)
+  empiricalUpperTail: Conditional upper-tail frequency (%)
+  compensatedMovingAverageAssumptions: The compensated line adds a multiple of the latest one-candle change in the simple moving average.
+  averageLead: Slope multiplier in candles
+  uncompensatedAverage: Simple moving average
+  compensatedAverage: Slope-compensated average
+  rollingHurstAssumptions: Each point fits the log rescaled-range slope over a window of daily log returns. The block size doubles from the selected minimum. Each size needs room for two complete blocks, and the slope needs two sizes.
+  hurstBlockLength: Shortest block in returns
+  hurstRescaledSlope: Hurst slope from rescaled ranges
   daily: Daily candles
-  period: Period in candles
-  deviation: Band multiplier
+  weekly: Weekly candles
+  monthly: Monthly candles
+  four_hour: Four-hour candles
+  simpleReturn: Simple return (%)
+  logClosingPrice: Natural logarithm of the closing price
+  logReturn: Log return (%)
+  accelerationDeviation: Acceleration noise ($ per candle²)
+  measurementDeviation: Measurement noise ($)
+  predictedPrice: Predicted close
+  filteredPrice: Filtered close
+  kalmanAssumptions: The state contains price and its change per candle. With zero control input, each step predicts the close at constant velocity before observing the next candle. The controls set the standard deviations for acceleration and measurement noise.
+  smoothedPrice: Smoothed close
+  smoothedPriceLower: Lower 95% bound
+  smoothedPriceUpper: Upper 95% bound
+  kalmanSmoothingAssumptions: The Kalman filter first estimates price and its change per candle. The RTS backward pass uses all recorded candles, including observations after each date. The outer lines show the model's 95% interval for the latent price at that date.
+  vectorAutoregressionAssumptions: Each forecast fits a new VAR to consecutive matched BTC/USD and ETH/USD daily returns through its starting date. Forecasts are placed at the dates they predict. The training control counts regression responses, with the preceding lagged returns supplied separately.
+  varLagLength: Lag order
+  varFitLength: Training observations
+  varForecastHorizon: Forecast horizon (days)
+  varBtcObserved: Observed BTC/USD return (%)
+  varEthObserved: Observed ETH/USD return (%)
+  varBtcForecast: BTC/USD return forecast (%)
+  varEthForecast: ETH/USD return forecast (%)
+  historicalMarkovAssumptions: Each BTC/USD day is classified as rising, falling or stable using its closing return. The latest transitions through that day estimate the next day's state probabilities. The lines are placed on that next day. Added counts smooth each possible destination equally.
+  markovTransitionCount: Lookback in transitions
+  markovReturnThreshold: Move threshold (%)
+  markovPriorCount: Added count per destination
+  markovUpChance: Rising state probability (%)
+  markovDownChance: Falling state probability (%)
+  markovFlatChance: Stable state probability (%)
+  kaufmanAverageAssumptions: The chart starts at the first close with the selected number of price changes. A flat lookback has zero efficiency. The fast and slow periods set the two exponential smoothing weights.
+  fastSCPeriod: Fast smoothing period
+  slowSCPeriod: Slow smoothing period
+  rollingFibonacciAssumptions: The previous candles in the selected window supply the high and low. The earlier extreme starts the swing. A level is calculated when the two extremes occur on distinct candles.
+  fibLookback: Swing lookback (candles)
+  fibRetracementRatio: Retracement (%)
+  fibExtensionRatio: Extension (%)
+  fibSwingStart: Swing start
+  fibSwingEnd: Swing end
+  fibRetracementLevel: Retracement level
+  fibExtensionLevel: Extension level
+  benchmark: Benchmark
+  rollingBetaAssumptions: Each point is the regression slope of BTC/USD daily returns against ETH/USD daily returns over the selected number of matched days.
+  rollingUpsideBetaAssumptions: Each window uses matched daily returns from BTC/USD and ETH/USD. The slope is calculated on days with a positive ETH/USD return.
+  rollingGainLossAssumptions: Over each window, add the positive BTC/USD daily returns and divide by the absolute sum of the negative returns.
+  rollingCorrelationAssumptions: Each point is the Pearson correlation of BTC/USD and ETH/USD simple daily returns over the selected number of matched days.
+  rollingAdfAssumptions: Each window tests BTC/USD daily log prices with an intercept in the ADF regression. The unit-root null is rejected at 5% when the statistic falls below the critical line.
+  rollingKpssAssumptions: Each window tests BTC/USD daily log prices for level stationarity. The stationarity null is rejected at 5% when the KPSS statistic rises above the critical line.
+  rollingPpAssumptions: Each window tests BTC/USD daily log prices using an intercept and Bartlett weights. The unit-root null is rejected at 5% when the Phillips–Perron statistic falls below the critical line.
+  rootTestLags: Lags
+  rootTestStatistic: Test statistic
+  rootCritical5: 5% critical value
+  rollingCovarianceAssumptions: Each point is the sample covariance of BTC/USD and ETH/USD simple daily returns expressed in percentage points over the selected number of matched days.
+  rollingTrackingAssumptions: Each point is the sample standard deviation of BTC/USD daily returns minus the matching ETH/USD returns over the selected window.
+  rollingInformationAssumptions: Each point divides the mean daily return of BTC/USD relative to ETH/USD by the sample standard deviation of those daily differences over the selected window.
+  activeTrackingError: Tracking error (percentage points)
+  activeInformationRatio: Information ratio
+  rollingSpearmanAssumptions: Each point ranks matched BTC/USD and ETH/USD daily returns over the selected window. Tied returns get the average of their ranks.
+  rollingJointEntropyAssumptions: Each rolling window bins paired BTC/USD and ETH/USD daily returns below or at or above the two thresholds. The chart reports plug-in entropy and mutual information in bits.
+  entropyBtcThreshold: BTC return threshold (%)
+  entropyEthThreshold: ETH return threshold (%)
+  entropyJoint: Joint entropy (bits)
+  mutualInformation: Mutual information (bits)
+  returnBeta: Beta of BTC to ETH
+  returnUpsideBeta: Upside beta of BTC to ETH
+  returnGainLossRatio: Gain-loss ratio
+  returnCorrelation: Pearson correlation
+  returnCovariance: Sample covariance (pp²)
+  returnSpearman: Spearman rank correlation
+  autocorrelationAssumptions: Each point uses the common sample mean and sum of squared deviations for the selected window of daily BTC/USD log returns.
+  lagPearsonAssumptions: Each point is the Pearson correlation of matched pairs of daily BTC/USD log returns separated by the selected lag.
+  returnLag: Lag in daily returns
+  autocorrelationValue: Autocorrelation
+  autoregressiveForecastAssumptions: Each forecast uses earlier daily closes and the coefficients entered below. Enter up to eight stationary AR coefficients, one per line starting with lag 1.
+  arimaForecastAssumptions: Each forecast uses earlier daily closes and errors. Enter up to eight coefficients in each field, one per line. An empty field removes that lag component. AR coefficients must be stationary and MA coefficients invertible. Initial errors are zero at the start of each continuous segment.
+  priceDifferencesAssumptions: The three lines use daily closing prices. The seasonal difference compares closes separated by the selected number of days.
+  forecastIntercept: Intercept (c)
+  autoregressiveCoefficients: AR coefficients (one per line)
+  movingAverageCoefficients: MA coefficients (one per line)
+  differenceOrder: Ordinary differences (d)
+  seasonalPeriod: Seasonal period in days
+  seasonalDifferenceOrder: Seasonal differences (D)
+  seasonalArCoefficients: Seasonal AR coefficients (one per line)
+  seasonalMaCoefficients: Seasonal MA coefficients (one per line)
+  forecastClose: One-day-ahead close forecast
+  firstPriceDifference: First difference ($)
+  secondPriceDifference: Second difference ($)
+  seasonalPriceDifference: Seasonal difference ($)
+  differenceStep: Step in days
+  priceBackwardSlope: Backward difference ($ per day)
+  priceForwardSlope: Forward difference ($ per day)
+  priceCenteredSlope: Centered difference ($ per day)
+  priceFiniteDifferencesAssumptions: The forward and centered curves use later closes. A live signal at the plotted date can use the backward difference.
+  weeklyLogVolatilityAssumptions: Weekly volatility uses the sample standard deviation of weekly log returns. Set the annualization factor to 52 to view the annualized measure.
+  medianRadius: Candles on either side
+  trailingMedianPrice: Trailing median
+  centeredMedianPrice: Centered median
+  medianFilterAssumptions: The centered median uses later candles. The trailing median uses the same window length and is available at the last candle in the window.
+  ecmAdjustment: Error correction coefficient (α)
+  ecmHedgeRatio: Long-run coefficient (β)
+  ecmEquilibriumIntercept: Long-run intercept (c)
+  ecmDrift: Intercept of the change equation (a)
+  ecmLagY: Lagged BTC difference coefficients (γ)
+  ecmLagX: Lagged ETH difference coefficients (δ)
+  ecmPredictedClose: Forecast BTC close
+  ecmEquilibriumClose: Equilibrium from the previous ETH close
+  errorCorrectionAssumptions: The example applies the entered coefficients to matching daily BTC/USD and ETH/USD closes. The forecast for each candle uses only earlier closes.
+  macdAssumptions: Both price EMAs use closing prices. The signal EMA uses the resulting MACD line. Each EMA starts with a simple average over its period.
+  volumeSmaOscillatorAssumptions: The oscillator compares two simple moving averages of daily candle volumes and expresses their difference as a percentage of the slower average.
+  klingerRangeVolumeAssumptions: Volume force uses the daily high–low range and a cumulative range that resets to two candles’ ranges when the direction changes. Both volume-force EMAs start at the first calculated volume force.
+  volumeOscillatorValue: Volume oscillator (%)
+  klingerValue: Klinger oscillator
+  klingerSignal: Signal line
+  historicalTailRiskAssumptions: Each point uses a moving window of daily BTC/USD losses. VaR is the empirical loss quantile. Expected shortfall averages the worst outcomes with fractional weight at the tail boundary when needed.
+  confidence: Confidence level (%)
+  historicalVar: Historical VaR (%)
+  historicalShortfall: Historical expected shortfall (%)
+  holtWintersAssumptions: The first two cycles initialize the multiplicative model. Each forecast is shown on its target candle and uses only candles available at its forecast origin. The model requires positive levels.
+  holtWintersAdditiveAssumptions: The first two cycles initialize the level, slope and additive seasonal effects. Each forecast uses only the observations available at its origin and is shown on the target candle.
+  holtLinearTrendAssumptions: The first two closes initialize the level and slope. Each forecast extends the current level by the chosen number of candles at the current slope and is shown on the target candle.
+  simpleExponentialSmoothingAssumptions: The initial level is the first close. The forecast equals the level at the forecast origin and is drawn on the target candle.
+  seasonLength: Candles in a season
+  forecastHorizon: Forecast horizon in candles
+  levelSmoothing: Level smoothing (α)
+  trendSmoothing: Trend smoothing (β)
+  seasonalSmoothing: Seasonal smoothing (γ)
+  seasonalLevel: Deseasonalized level
+  smoothingLevel: Smoothed level
+  seasonalForecast: Forecast close
+  anchoredVwapAssumptions: The overlay weights each daily candle’s typical price by its volume, starting with the selected date. Typical price is the mean of the high, low and close.
+  sessionVwapAssumptions: The example uses the typical price and volume of each four-hour BTC/USD candle. The VWAP starts over at the selected UTC hour every day.
+  vwapSessionHour: Session start (UTC hour)
+  sessionAveragePrice: Session VWAP
+  anchorDate: Anchor date (UTC)
+  anchoredAveragePrice: Anchored VWAP
+  rollingSampleSkewnessAssumptions: Each point is the adjusted Fisher–Pearson coefficient of daily BTC/USD returns over the selected window.
+  rollingSampleKurtosisAssumptions: Each point is the adjusted sample excess kurtosis of consecutive BTC/USD daily returns in the selected window. Zero is the normal-distribution reference value.
+  sampleReturnKurtosis: Adjusted sample excess kurtosis
+  dailySimpleVolatilityAssumptions: Each point is the sample standard deviation of consecutive daily BTC/USD returns over the selected window, expressed as a percentage.
+  rollingReturnSigmaAssumptions: The bands for each day use the mean and sample standard deviation of the previous n consecutive daily returns. The observed return is shown in the same pane.
+  sigmaDistance: Number of standard deviations
+  sigmaReturn: Observed daily return (%)
+  sigmaMean: Historical mean (%)
+  sigmaLower: Lower band (%)
+  sigmaUpper: Upper band (%)
+  rollingPriceZScoreAssumptions: Each point standardizes the latest close in the selected window, which includes that close. A variance correction of 0 uses n as the denominator and 1 uses n − 1.
+  zDegrees: Variance correction (0 or 1)
+  detrendedPriceAssumptions: Each DPO point appears at the earlier candle whose close is used. It becomes known when the moving average window closes.
+  envelopeAssumptions: The center line is the simple moving average of closing prices. An envelope distance of 0.02 places the bands 2% away.
+  shift: Envelope distance (fraction)
+  rocLength: Rate-of-change period in candles
+  averageLength: SMA period in candles
+  firstLength: First EMA period
+  secondLength: Second EMA period
+  signalLength: Signal EMA period
+  volumeIndexInitial: Starting value
+  upCandleVolume: Up-candle volume
+  upCandleVolumeAssumptions: Each point sums volume from the selected number of candles whose close exceeds their open. Candles with an unchanged close and open contribute zero.
+  aroonAssumptions: The window includes the current candle and the preceding n candles. When prices tie, the most recent extreme determines the value.
+  triangularAverageAssumptions: The selected period applies to each of the two averaging passes. A period of n uses 2n − 1 closes in the final average.
+  sampleReturnSkewness: Adjusted sample skewness
+  conditionalVolatilityAssumptions: The first 30 daily log returns initialize the filter. Each subsequent forecast uses earlier returns. Enter up to ten coefficients, one per line, starting with lag 1. Where present, the asymmetry column needs one entry per shock coefficient.
+  returnMean: Baseline daily return (%)
+  varianceIntercept: Intercept (ω)
+  shockWeights: Shock coefficients (α)
+  volatilityWeights: Volatility coefficients (β)
+  asymmetryWeights: Asymmetry coefficients (γ)
+  variancePower: Power (δ)
+  varianceRiskPremium: Conditional variance coefficient (λ)
+  conditionalVolatility: Conditional daily volatility (%)
+  conditionalMean: Conditional daily mean (%)
+  ewmaVolatilityAssumptions: Forecasts use earlier daily log returns. The first 30 returns initialize the variance. Decay λ controls the weight carried over from the previous variance estimate.
+  pathPayoffAssumptions: Each point treats that day's close as expiry and uses the selected window of daily closes. Values are hypothetical cash payoffs per bitcoin before premiums and fees.
+  pathStrike: Fixed strike (USD)
+  arithmeticAsianCall: Arithmetic-average call payoff (USD)
+  geometricAsianCall: Geometric-average call payoff (USD)
+  fixedLookbackCall: Fixed-strike call payoff (USD)
+  floatingLookbackCall: Floating-strike call payoff (USD)
+  rollingMaximumDrawdownAssumptions: Each point reports the largest decline from an earlier peak within the selected window of daily closes.
+  moneyFlowTotalsAssumptions: Raw flow is typical price times volume. The two totals add flow separately for candles with rising or falling typical prices.
+  moneyFlowRatioAssumptions: The ratio divides the positive total by the negative total. Windows with zero negative flow have no finite ratio.
+  rawMoneyFlow: Raw money flow (USD)
+  positiveMoneyFlow: Positive money flow (USD)
+  negativeMoneyFlow: Negative money flow (USD)
+  moneyFlowRatioValue: Money flow ratio
+  maximumDrawdown: Maximum drawdown (%)
+  movingAverageDisparityValue: Disparity (%)
+  decay: Variance decay factor (λ)
+  autoregressiveRangeAssumptions: The first 30 candles initialize the expected range. Each following forecast uses the previous log high-to-low range and the previous forecast.
+  rangeIntercept: Range intercept (ω)
+  rangeResponse: Prior range weight (α)
+  rangePersistence: Prior forecast weight (β)
+  observedRange: Observed log range (%)
+  expectedRange: Expected log range (%)
+  timeframe: Candle interval
+  day: 1 day
+  week: 1 week
+  length: Period in candles
+  hpSmoothing: Smoothing penalty (λ)
+  hpFitted: HP trend
+  hpTrendAssumptions: The trend is fitted to the full daily BTC/USD history shown. Recalculating with a new candle can change earlier fitted values.
+  shortMaLength: Fast period
+  middlePeriod: Middle period
+  rollingQuantileAssumptions: For each target candle, fit a line at the selected quantile using only the closes of the preceding candles and their positions in the training window. The chart shows the one-candle-ahead prediction.
+  regressionQuantile: Conditional quantile (%)
+  priceQuantileForecast: Forecast price quantile
+  rollingSharpeAssumptions: The annual effective risk-free rate is converted to a daily rate on a 365-day basis. Each point shows the Sharpe ratio of observed daily returns over the chosen window.
+  rollingSortinoAssumptions: The annual effective target is converted to a daily rate on a 365-day basis. Each point uses all daily returns in the window and is omitted if there is no shortfall.
+  annualTargetReturn: Annual target return (%)
+  longMaLength: Slow period
+  signalMaLength: Signal period
+  rsiLength: RSI period
+  lookbackLength: Lookback period
+  annualRiskFree: Annual risk-free rate (%)
+  periodsPerYear: Periods per year
+  sampleVolatility: Sample volatility (%)
+  realizedVarianceWindowAssumptions: Each point uses consecutive four-hour BTC/USD log returns. All three estimates are in squared percentage points over the selected window. The two-scale estimate can be negative after the noise adjustment.
+  realizedPreaverageAssumptions: Tent weights smooth adjacent four-hour BTC/USD log returns. The estimate subtracts a noise term and uses squared percentage points. It can be negative in short windows.
+  rvPreaverageLength: Pre-averaging length
+  rvPreaverageVariance: Pre-averaging estimate (pp²)
+  dccCorrelationAssumptions: The training window sets the initial BTC/USD and ETH/USD return means, variances and correlation. Daily GARCH updates standardize the returns. Each correlation forecast uses data through the previous day, and the two DCC weights must sum to less than one.
+  dccTrainingLength: Training days
+  dccShockWeight: Correlation shock weight
+  dccPersistence: Correlation persistence
+  dccCorrelation: Conditional correlation
+  realizedGarchAssumptions: Daily variance uses six consecutive four-hour BTC/USD returns. Each forecast uses the previous day’s variance and previous forecast. The first observed day seeds the recursion.
+  realizedHarAssumptions: Daily variance uses six consecutive four-hour BTC/USD returns. The day, short-average and long-average inputs end before the day being forecast.
+  rollingVarianceSwapAssumptions: Each point shows the cash payoff from the selected window of BTC/USD returns, with the entered strike, annualization and variance notional.
+  rvIntegratedVariance: Realized variance (pp²)
+  rvTwoScaleVariance: Two-scale estimate (pp²)
+  rvKernelVariance: Parzen kernel estimate (pp²)
+  rvForecastVariance: One-day variance forecast (pp²)
+  rvStride: Coarse spacing (returns)
+  rvBandwidth: Parzen bandwidth (lags)
+  rvForecastIntercept: Variance intercept (pp²)
+  rvWeekLength: Short average (days)
+  rvMonthLength: Long average (days)
+  rvDailyWeight: Previous day weight
+  rvWeekWeight: Short average weight
+  rvMonthWeight: Long average weight
+  rvPersistence: Previous forecast weight
+  rvRealizedWeight: Previous variance weight
+  swapAnnualPeriods: Observations per year
+  swapVolatilityStrike: Strike volatility (%)
+  swapVarianceNotional: Currency per unit of decimal variance
+  swapSettlement: Long variance payoff
+  closeVolatility: Realized volatility (%)
+  rangeVolatility: Parkinson volatility (%)
+  bipowerVolatility: Bipower volatility (%)
+  kLength: "%K period"
+  dLength: "%D period"
+  width: Band multiplier
+  multiplier: Multiplier
+  deviation: Deviation
   close: Close
   upper: Upper
   middle: Middle
   lower: Lower
+  macd: MACD
+  signal: Signal
+  histogram: Histogram
   loading: Loading candle history…
   unavailable: The chart could not load. Try refreshing the page.
+  empty_output: The selected parameters produce no values on this history.
+formula_chart:
+  clayton-tail-probabilities: "Clayton copula tail probabilities"
+  gumbel-tail-probabilities: "Gumbel copula tail probabilities"
+  copulaTailParameter: "Copula parameter (θ)"
+  copulaTailPercentile: "Common marginal percentile (%)"
+  copulaLowerConditional: "Conditional lower-tail probability"
+  copulaUpperConditional: "Conditional upper-tail probability"
+  copulaLowerLimit: "Lower-tail limit"
+  copulaUpperLimit: "Upper-tail limit"
+  sample-spectral-risk: "Spectral risk for an editable loss sample"
+  sample-spectral-risk-note: "Enter one loss in percentage points per row. Negative losses are gains. Raising the exponent gives larger losses more weight."
+  spectralLosses: "Loss sample (%)"
+  spectralRiskAversion: "Weight exponent"
+  spectralPercentile: "Loss percentile (%)"
+  spectralLossQuantile: "Empirical loss quantile (%)"
+  spectralWeightDensity: "Quantile-weight density"
+  spectralRiskValue: "Spectral risk (%)"
+  spectralMeanLoss: "Mean loss (%)"
+  constant-hazard-bond: "Bond valuation with constant default intensity"
+  constant-hazard-bond-note: "Enter years to payment and the promised amount on each row. The recovery amount is paid once at default before the last scheduled payment."
+  creditHazardRate: "Annual default intensity (%)"
+  creditRiskFreeRate: "Continuous risk-free rate (%)"
+  creditRecovery: "Amount paid at default"
+  creditYears: "Default probability horizon (years)"
+  creditBondPrice: "Risky bond price"
+  creditDefaultProbability: "Conditional default probability (%)"
+  creditLocalApproximation: "Short-interval approximation (%)"
+  creditSurvivalPayments: "Present value of promised payments"
+  creditRecoveryValue: "Present value of recovery"
+  high-low-breadth: "High-Low Index"
+  high-low-breadth-note: "Enter the counts of new 52-week highs and lows, in that order, for each trading session. Both counts can be zero. An average requires a full window with a defined ratio on each day."
+  breadthExtremes: "New highs and new lows per session"
+  breadthWindow: "Moving average period (sessions)"
+  breadthSession: "Session number"
+  breadthHighRatio: "Record High Percent (%)"
+  breadthHighLowIndex: "High-Low Index (%)"
+  partial-least-squares: "Partial least squares with one response"
+  partial-least-squares-note: "Enter one observation per row, with the response in the last column. Predictors and the response are centered in their original units."
+  plsObservations: "Predictor columns followed by the response"
+  plsComponents: "Requested components"
+  plsRow: "Observation number"
+  plsObserved: "Observed response"
+  plsFitted: "Fitted response"
+  plsResidual: "Residual"
+  plsRmse: "Root mean squared error"
+  plsUsedComponents: "Components used"
+  qualified-mortgage-interest: "Mortgage interest worksheet"
+  qualified-mortgage-interest-note: "Enter the qualified loan limit for your example. The deductible share follows the rounding in IRS Publication 936."
+  mortgageInterestPaid: "Interest paid"
+  mortgageQualifiedLimit: "Qualified loan limit"
+  mortgageAverageBalance: "Average loan balance"
+  mortgageDeductibleInterest: "Deductible interest"
+  mortgageDeductibleShare: "Deductible share (%)"
+  long-position-margin: "Maintenance margin for a long position"
+  long-position-margin-note: "The deposit is applied to the margin loan and the market value of the securities stays fixed."
+  marginPositionValue: "Market value of securities"
+  marginDebit: "Outstanding margin loan"
+  marginMaintenance: "Maintenance requirement (%)"
+  marginEquity: "Account equity"
+  marginRequiredEquity: "Required equity"
+  marginRepayment: "Cash needed to repay part of the loan"
+  marginEquityPercent: "Equity as a share of securities value (%)"
+  incentive-contract: "Effort and pay under an incentive contract"
+  incentive-contract-note: "The agent chooses effort after observing the contract. A nonnegative participation margin means the contract meets the agent’s outside option."
+  incentiveProductivity: "Revenue per unit of effort"
+  incentiveCost: "Effort cost coefficient"
+  incentiveFixedPayment: "Fixed payment"
+  incentiveOutsideUtility: "Agent’s outside option"
+  incentiveShare: "Agent’s share of revenue (%)"
+  incentiveAgentUtility: "Agent’s utility"
+  incentivePrincipalProfit: "Principal’s net profit"
+  incentiveEffort: "Agent’s optimal effort"
+  incentivePay: "Total pay"
+  incentiveParticipationMargin: "Utility above outside option"
+  diminishing-marginal-product: "Marginal product as labor increases"
+  productionLaborCurvature: "Second derivative with respect to labor"
+  levy-characteristic-function: "Characteristic function of a Lévy process"
+  levy-characteristic-function-note: "Each row specifies a jump size and its annual intensity. Set all intensities to zero to see the Brownian case."
+  levyJumpMeasure: "Jump sizes and intensities"
+  levyDrift: "Drift (γ)"
+  levyDiffusion: "Brownian coefficient (σ)"
+  levyTime: "Elapsed time (years)"
+  levyFrequency: "Frequency (u)"
+  levyCharacteristicReal: "Real part"
+  levyCharacteristicImaginary: "Imaginary part"
+  levyCharacteristicModulus: "Magnitude"
+  variance-gamma-price: "Variance gamma stock price"
+  variance-gamma-price-note: "The generated path uses the risk-neutral drift correction. The mean line grows at the entered risk-free rate. The parameters must admit a finite expected stock price."
+  vgMartingaleCorrection: "Annual log drift correction (%)"
+  qubit-measurement: "Measurement probabilities for one qubit"
+  qubitPolarAngle: "Polar angle (degrees)"
+  qubitPhase: "Relative phase (degrees)"
+  qubitZero: "Probability of 0 in the Z basis (%)"
+  qubitOne: "Probability of 1 in the Z basis (%)"
+  qubitPlus: "Probability of + in the X basis (%)"
+  linear-shrinkage: "Linear shrinkage toward a target"
+  linear-shrinkage-note: "Enter a raw estimate and its corresponding target on each row. Use the row selector to plot the result as the target weight changes."
+  shrinkageEntries: "Paired estimates and targets"
+  shrinkageEntry: "Row number"
+  shrinkageWeight: "Weight on the target (%)"
+  shrinkageValue: "Shrunken estimate"
+  shrinkageOriginal: "Raw estimate"
+  shrinkageTarget: "Target value"
+  scenario-return-moments: "Return moments across scenarios"
+  scenario-return-moments-note: "Enter both returns in percent followed by each scenario’s nonnegative weight. The weights are normalized to sum to one."
+  scenarioReturns: "Return A, return B, and weight per scenario"
+  scenarioPortfolioMean: "Expected portfolio return (%)"
+  scenarioPortfolioVariance: "Portfolio variance (pp²)"
+  scenarioFirstVariance: "Variance of return A (pp²)"
+  scenarioSecondVariance: "Variance of return B (pp²)"
+  scenarioCovariance: "Return covariance (pp²)"
+  residual-income-valuation: "Equity value from residual income"
+  residual-income-valuation-note: "Enter one residual income amount per year. Terminal residual income value is measured at the end of the forecast. Set it to zero for a finite schedule."
+  residualBookValue: "Current book value of equity"
+  residualIncomeFlows: "Forecast residual income by year"
+  residualIncomeTerminal: "Terminal value of residual income"
+  residualEquityValue: "Estimated equity value"
+  nig-density: "Normal inverse Gaussian density"
+  nig-density-note: "Choose a shape larger than the absolute asymmetry and a positive scale."
+  nig-characteristic: "Normal inverse Gaussian characteristic function"
+  nig-characteristic-note: "Choose a shape larger than the absolute asymmetry and a positive scale."
+  nigShape: "Shape (α)"
+  nigAsymmetry: "Asymmetry (β)"
+  nigScale: "Scale (δ)"
+  nigMean: "Mean"
+  nigVariance: "Variance"
+  nigSkewness: "Skewness"
+  nigExcessKurtosis: "Excess kurtosis"
+  multiserver-queue: "M/M/c queue"
+  multiserver-queue-note: "A stationary queue requires arrival rate below the combined service rate of all servers."
+  general-service-queue: "M/G/1 queue"
+  general-service-queue-note: "Enter the variance of service times in squared time units. The arrival rate must be below the service rate."
+  limited-queue: "Finite M/M/1/K queue"
+  limited-queue-note: "Capacity counts both waiting customers and the customer in service. Arrivals are blocked when the system is full."
+  queueArrivalRate: "Arrival rate per time unit"
+  queueServiceRate: "Service rate per server per time unit"
+  queueServiceVariance: "Variance of service time"
+  queueServers: "Number of servers"
+  queueCapacity: "Maximum customers in the system"
+  queueMeanCount: "Expected number in the system"
+  queueSystemTime: "Mean time in the system"
+  queueWaitingTime: "Mean waiting time before service"
+  queueIdleProbability: "Probability the system is empty (%)"
+  queueWaitProbability: "Probability of waiting (%)"
+  queueBlocking: "Probability of a full system (%)"
+  arma-sample-path: "Autoregressive moving-average path"
+  arma-sample-path-note: "Enter one coefficient per lag and one innovation per time step. Earlier observations equal the initial value and earlier innovations are zero."
+  armaAutoregressive: "Autoregressive lag coefficients"
+  armaMovingAverage: "Moving-average lag coefficients"
+  armaInnovation: "Innovation at the selected time"
+  cumulative-abnormal-returns: "Cumulative abnormal returns around an event"
+  cumulative-abnormal-returns-note: "Enter actual and expected returns in percent on each row. The number of rows before the event sets which observation is day zero."
+  eventReturns: "Actual and expected returns per day (%)"
+  eventDayOffset: "Rows before the event day"
+  eventRelativeDay: "Day relative to the event"
+  eventAbnormalReturn: "Daily abnormal return (pp)"
+  eventCumulativeReturn: "Cumulative abnormal return (pp)"
+  goal-seeking-iterations: "Newton and gradient descent iterations"
+  goal-seeking-iterations-note: "Both methods seek a solution of x² = target. Gradient descent minimizes half the squared residual."
+  goalMethod: "Method"
+  goalNewton: "Newton’s method"
+  goalGradient: "Gradient descent"
+  goalTarget: "Target value of x²"
+  goalInitial: "Initial x"
+  goalLearningRate: "Gradient descent step size"
+  goalIteration: "Iteration number"
+  goalCurrentValue: "Current x"
+  goalResidual: "Residual x² − target"
+  prospect-value: "Value of gains and losses in prospect theory"
+  prospectOutcome: "Outcome"
+  prospectReference: "Reference point"
+  prospectGainCurvature: "Gain exponent (α)"
+  prospectLossCurvature: "Loss exponent (β)"
+  prospectLossSensitivity: "Loss multiplier (κ)"
+  prospectValue: "Subjective value"
+  bekk-covariance-step: "BEKK conditional covariance update"
+  bekk-covariance-step-note: "Enter four 2×2 matrices and the last two return innovations. The scale multiplies both innovations before the update."
+  bekkConstant: "Constant factor C"
+  bekkShock: "Shock matrix A"
+  bekkPersistence: "Persistence matrix B"
+  bekkPreviousCovariance: "Previous conditional covariance"
+  bekkInnovation: "Last innovations (%)"
+  bekkScale: "Innovation multiplier"
+  bekkFirstVariance: "Variance of asset 1 (pp²)"
+  bekkSecondVariance: "Variance of asset 2 (pp²)"
+  bekkCrossCovariance: "Asset covariance (pp²)"
+  bekkConditionalCovariance: "Updated covariance matrix"
+  linear-money-demand: "Money demand and equilibrium interest rate"
+  linear-money-demand-note: "The example takes nominal money supply as fixed and truncates real money demand at zero."
+  liquidityOutput: "Real output"
+  liquidityIncomeSensitivity: "Demand sensitivity to output"
+  liquidityRateSensitivity: "Demand change per percentage point of interest"
+  liquidityPrices: "Price level"
+  liquidityNominalMoney: "Nominal money supply"
+  liquidityInterest: "Interest rate (%)"
+  liquidityRealDemand: "Real money demand"
+  liquidityMoneyDemand: "Nominal money demand"
+  liquidityMoneySupply: "Nominal money supply"
+  liquidityClearingRate: "Equilibrium rate (%)"
+  merton-consumption-portfolio: "Portfolio allocation and consumption over time"
+  merton-consumption-portfolio-note: "The model assumes constant rates, volatility and investment opportunities. Its optimal allocation allows short positions and borrowing."
+  mertonInitialWealth: "Initial wealth"
+  mertonRiskFreeRate: "Risk-free rate (%)"
+  mertonRiskyReturn: "Expected risky return (%)"
+  mertonRiskAversion: "Relative risk aversion (γ)"
+  mertonPreferenceRate: "Preference discount rate (%)"
+  mertonBequestWeight: "Terminal wealth utility weight"
+  mertonHorizon: "Planning horizon (years)"
+  mertonElapsed: "Elapsed time (years)"
+  mertonMeanWealth: "Expected wealth"
+  mertonMeanConsumption: "Expected annual consumption"
+  mertonRiskyWeight: "Optimal risky allocation (%)"
+  mertonConsumptionRate: "Annual consumption as a share of wealth (%)"
+  reverse-iron-condor: "Reverse iron condor at expiration"
+  reverse-iron-condor-note: "All quantities are per share. The position buys the inner options and sells the outer options at the same expiration, paying a net debit."
+  condorPutOuter: "Outer put strike"
+  condorPutInner: "Inner put strike"
+  condorCallInner: "Inner call strike"
+  condorCallOuter: "Outer call strike"
+  condorPutPaid: "Premium paid for the inner put"
+  condorPutReceived: "Premium received for the outer put"
+  condorCallPaid: "Premium paid for the inner call"
+  condorCallReceived: "Premium received for the outer call"
+  condorProfit: "Profit at expiration"
+  condorDebit: "Net debit paid"
+  condorMaximumProfit: "Highest possible net profit"
+  condorMaximumLoss: "Maximum loss"
+  condorLowerBreakEven: "Lower breakeven"
+  condorUpperBreakEven: "Upper breakeven"
+  diluted-european-warrant: "European warrant with dilution"
+  diluted-european-warrant-note: "Divide total equity value, including outstanding warrants, by the existing share count to get the model input. Use the same count units for shares and warrants."
+  warrantEquityPerShare: "Total equity value per existing share"
+  warrantShareCount: "Existing shares"
+  warrantCount: "Outstanding identical warrants"
+  warrantSharesEach: "Shares issued per warrant"
+  warrantValue: "Estimated warrant value"
+  warrantCallBenchmark: "Undiluted call value per share"
+  warrantShareFactor: "Effective share factor after dilution"
+  weighted-median-sample: "Weighted median of an editable sample"
+  weighted-median-sample-note: "Enter matching values and weights. The chart shows the cumulative weight strictly below and above the selected sample value."
+  weightedMedianValues: "Sample values"
+  weightedMedianWeights: "Nonnegative weights"
+  weightedMedian: "Weighted median"
+  medianWeightBelow: "Weight below selected value (%)"
+  medianWeightAbove: "Weight above selected value (%)"
+  two-factor-short-rate: "Two-factor Gaussian short-rate model"
+  two-factor-short-rate-note: "Each row gives the initial rate, long-run rate, mean-reversion speed and annual volatility for one factor. The chart shows the mean and the 5th and 95th percentiles of their sum."
+  shortRateFactors: "Initial rate, target rate, speed and volatility"
+  shortRateCorrelation: "Correlation between factor shocks (%)"
+  shortRateTime: "Time (years)"
+  shortRateFirstMean: "Expected first factor (%)"
+  shortRateSecondMean: "Expected second factor (%)"
+  shortRateCovariance: "Factor covariance (pp²)"
+  lognormal-volatility-factor: "Lognormal volatility factor"
+  lognormal-volatility-factor-note: "The volatility factor has zero drift. The chart shows its mean and its 5th and 95th percentiles."
+  volatilityOfVolatility: "Volatility of volatility (%)"
+  optimal-fraction-sample: "Optimal f on a sample of trade outcomes"
+  optimal-fraction-sample-note: "Enter profit or loss per unit for each trade. Position size is scaled to risk the chosen fraction of wealth on a loss equal to the largest loss in the sample."
+  tradeUnitResults: "Profit or loss per unit on each trade"
+  tradeFraction: "Fraction of wealth at risk (%)"
+  tradeWealthMultiple: "Terminal multiple of initial wealth"
+  tradeWorstLoss: "Largest loss per unit"
+  tradeOptimalFraction: "Sample-optimal fraction (%)"
+  tradeAverageGrowth: "Geometric average growth per trade (%)"
+  bayesian-regression-slope: "Bayesian update for a regression slope"
+  bayesian-regression-slope-note: "Each row contains predictor x and response y. The intercept is zero, and the observation noise has a known standard deviation."
+  bayesRegressionRows: "Predictor and response per observation"
+  bayesSlopePrior: "Prior mean slope"
+  bayesSlopePriorDeviation: "Prior standard deviation"
+  bayesObservationDeviation: "Observation noise standard deviation"
+  bayesTestSlope: "Slope"
+  bayesPriorDensity: "Prior density"
+  bayesPosteriorDensity: "Posterior density"
+  bayesPosteriorSlope: "Posterior mean slope"
+  bayesPosteriorDeviation: "Posterior standard deviation"
+  regret-adjusted-utility: "Choices with an expected regret penalty"
+  regret-adjusted-utility-note: "Enter each scenario’s weight and utility under choices A and B. The calculator normalizes the weights and charges regret when the other choice would have paid more."
+  regretScenarios: "Weight, utility A, utility B"
+  regretPenalty: "Regret multiplier"
+  regretFirstScore: "Regret-adjusted score for A"
+  regretSecondScore: "Regret-adjusted score for B"
+  regretFirstExpected: "Expected regret for A"
+  regretSecondExpected: "Expected regret for B"
+  stochastic-rsi-sample: "Stochastic RSI on an editable RSI series"
+  stochastic-rsi-sample-note: "Enter RSI values between 0 and 100. Stochastic RSI is undefined when all values in the selected window are equal."
+  stochRsiObservations: "RSI series"
+  stochRsiLookback: "Lookback (sessions)"
+  stochRsiCurrent: "Selected RSI"
+  stochRsiMinimum: "Window minimum"
+  stochRsiMaximum: "Window maximum"
+  stochRsiValue: "Stochastic RSI (0–1)"
+  mcclellan-breadth-oscillator: "McClellan oscillator"
+  mcclellan-breadth-oscillator-note: "Enter counts of advancing and declining stocks for each session. Both moving averages start at the first net breadth value."
+  advanceDecline: "Advancing and declining stocks per session"
+  breadthFast: "Fast EMA period"
+  breadthSlow: "Slow EMA period"
+  breadthNet: "Advances minus declines"
+  mcclellanOscillator: "Fast EMA minus slow EMA"
+  single-layer-autoencoder: "Two-input autoencoder forward pass"
+  single-layer-autoencoder-note: "The hidden unit uses a logistic activation. Edit the weights and biases to see how they change both reconstructions."
+  encoderInputOne: "First input"
+  encoderInputTwo: "Second input"
+  encoderWeights: "Encoder weights"
+  encoderBias: "Encoder bias"
+  decoderWeights: "Decoder weights"
+  decoderBias: "Decoder biases"
+  encoderReconstructionOne: "First reconstructed value"
+  encoderReconstructionTwo: "Second reconstructed value"
+  encoderHidden: "Hidden activation"
+  encoderSquaredError: "Sum of squared reconstruction errors"
+  arithmetic-brownian-motion: "Arithmetic Brownian motion"
+  brownianStart: "Initial value"
+  brownianDrift: "Annual drift"
+  brownianDiffusion: "Diffusion coefficient"
+  ito-log-price: "Log price under Itô’s lemma"
+  ito-log-price-note: "The chart shows the expected log price and the 5th and 95th percentiles for geometric Brownian motion."
+  exponential-production-decline: "Exponential production decline"
+  exponential-production-decline-note: "The daily rate is integrated using 365 days per year. The ultimate-production readout is the total under indefinite exponential decline."
+  declineInitialProduction: "Initial rate (barrels per day)"
+  declineAnnualRate: "Continuous annual decline (%)"
+  declineYears: "Years of production"
+  declineProductionRate: "Production rate (barrels per day)"
+  declineCumulativeProduction: "Cumulative production (barrels)"
+  declineUltimateProduction: "Ultimate production (barrels)"
+  two-good-exchange: "Two-good exchange economy"
+  two-good-exchange-note: "Enter each participant’s starting quantity of both goods and the fraction of spending on good 1. The price of good 2 is one."
+  exchangeEndowments: "Endowments of goods 1 and 2, then spending share for good 1"
+  exchangeRelativePrice: "Price of good 1 in units of good 2"
+  exchangeAgent: "Participant number"
+  exchangeFirstExcess: "Excess demand for good 1"
+  exchangeSecondExcess: "Excess demand for good 2"
+  exchangeEquilibrium: "Market-clearing relative price"
+  exchangeMarketValue: "Value of total excess demand"
+  exchangeIncome: "Selected participant’s budget"
+  exchangeDemandFirst: "Selected demand for good 1"
+  exchangeDemandSecond: "Selected demand for good 2"
+  exchangeUtility: "Utility at the selected demand bundle"
+  linear-is-lm: "Linear IS–LM equilibrium"
+  isLmSpending: "Autonomous spending"
+  isLmPropensity: "Marginal propensity to consume (%)"
+  isLmMoney: "Real money supply"
+  isLmInvestmentSensitivity: "Investment sensitivity to the rate"
+  isLmMoneyIncome: "Money-demand sensitivity to output"
+  isLmMoneyInterest: "Money-demand sensitivity to the rate"
+  isLmOutput: "Output (Y)"
+  isLmGoodsRate: "Goods-market clearing rate (%)"
+  isLmMoneyRate: "Money-market clearing rate (%)"
+  isLmClearingOutput: "Equilibrium output"
+  isLmClearingRate: "Equilibrium interest rate (%)"
+  lindahl-public-good: "Lindahl prices and the public-good quantity"
+  lindahl-public-good-note: "Each row gives the intercept and positive slope magnitude of one participant’s marginal valuation. All participants consume the same quantity."
+  lindahlValuations: "Marginal valuation intercept and slope magnitude"
+  lindahlCost: "Marginal cost"
+  lindahlQuantity: "Public-good quantity"
+  lindahlTestPrice: "Test price for the selected participant"
+  lindahlTotalBenefit: "Sum of marginal benefits"
+  lindahlAgentBenefit: "Selected participant’s marginal benefit"
+  lindahlEquilibrium: "Efficient quantity"
+  lindahlAgentPrice: "Selected participant’s price at equilibrium"
+  lindahlAgentDemand: "Selected demand at the test price"
+  leontief-input-output: "Leontief input–output balance"
+  leontief-input-output-note: "Enter the direct-requirements matrix and final demand for each sector. Matrix entry i,j gives how much of sector i is used per unit of output in sector j."
+  leontiefCoefficients: "Direct requirements (matrix A)"
+  leontiefFinalDemand: "Final demand by sector"
+  leontiefSector: "Sector number"
+  leontiefGrossOutput: "Gross output"
+  leontiefDomesticInput: "Intermediate demand"
+  leontiefSelectedFinalDemand: "Final demand"
+  fisher-discriminant-sample: "Two-class Fisher discriminant"
+  fisher-discriminant-sample-note: "Enter two features and class 1 or 2 per row. A positive diagonal penalty adds to the within-class scatter before fitting the direction."
+  fisherObservations: "Two features and class per row"
+  fisherDiagonalPenalty: "Diagonal penalty"
+  fisherScore: "Observation projection"
+  fisherFirstScore: "Class 1 mean projection"
+  fisherSecondScore: "Class 2 mean projection"
+  fisherClassMeans: "Class mean vectors"
+  fisherWithinScatter: "Within-class scatter"
+  fisherBetweenScatter: "Between-class scatter"
+  fisherDirection: "Unit discriminant direction"
+  fisherCriterion: "Between-to-within scatter ratio"
+  partial-regression-fit: "Partial regression with matching controls"
+  partial-regression-fit-note: "Enter the response, predictor of interest and control values per row. Both residual series remove the same controls with an intercept."
+  partialRegressionRows: "Response, predictor and controls"
+  partialResponseResidual: "Response residual"
+  partialFittedResidual: "Fitted response residual"
+  partialPredictorResidual: "Predictor residual"
+  partialSlope: "Slope from residual regression"
+  partialFullSlope: "Matching slope from full regression"
+  predictor-variance-inflation: "Variance inflation by predictor"
+  predictor-variance-inflation-note: "Enter one row per observation with one column per predictor. Each column is regressed on the others with an intercept. Perfect prediction gives an infinite VIF."
+  vifPredictors: "Predictor observations"
+  vifVariable: "Predictor column number"
+  vifValue: "Variance inflation factor"
+  vifDetermination: "Auxiliary R²"
+  discounted-payback: "Cumulative discounted cash flow and payback"
+  discounted-payback-note: "Enter one end-of-period cash flow per line. The first nonnegative balance gives the full payback period. The fractional estimate interpolates between adjacent balances."
+  simple-payback-example: "Cumulative cash flow and simple payback"
+  paybackInitialCost: "Initial outlay"
+  paybackPeriod: "Elapsed periods"
+  paybackNetBalance: "Cumulative present value after initial outlay"
+  paybackFullPeriod: "First full period with payback"
+  paybackInterpolated: "Interpolated periods to payback"
+  currency-pip-value: "Pip value in the quote and account currencies"
+  pipBaseUnits: "Position size in base currency units"
+  pipIncrement: "Size of one pip in the exchange-rate quote"
+  pipCurrencyRate: "Quote currency units per account currency unit"
+  pipAccountValue: "Pip value in the account currency"
+  pipQuoteValue: "Pip value in the quote currency"
+  bernoulli-frequency-convergence: "Law of large numbers for Bernoulli trials"
+  bernoulli-frequency-convergence-note: "The upper panel shows one simulated path and the true success probability. The lower panel shows the exact probability of staying within the selected error and its Chebyshev lower bound."
+  frequencyTolerance: "Error band (percentage points)"
+  frequencyEstimate: "Observed success frequency (%)"
+  frequencyWithinBand: "Probability within the error band (%)"
+  frequencyLowerBound: "Chebyshev lower bound (%)"
+  student-t-density: "Student’s t density and cumulative probability"
+  studentDegrees: "Degrees of freedom"
+  gaussian-kernel-density: "Gaussian kernel density estimate"
+  gaussian-kernel-density-note: "Each observation contributes a normal density centered at its value. The bandwidth sets the standard deviation of each contribution."
+  kernelBandwidth: "Kernel bandwidth"
+  sample-trimmed-mean: "Trimmed and untrimmed means"
+  sample-trimmed-mean-note: "Enter one observation per line. The calculation sorts the sample and rounds down the number removed from each end."
+  trimShare: "Share removed from each end (%)"
+  trimmedMeanValue: "Trimmed mean"
+  trimmedPerEnd: "Observations removed per end"
+  trimmedRemaining: "Observations retained"
+  smoothing-spline-sample: "Cubic smoothing spline"
+  smoothing-spline-sample-note: "Enter an x and y value on each line. The x values must be distinct. A penalty of zero interpolates the observations."
+  smoothingSplineValue: "Fitted value"
+  smoothingSplineObserved: "Observed value"
+  smoothingSplinePenalty: "Roughness penalty"
+  smoothingSplineResidual: "Residual sum of squares"
+  smoothingSplineRoughness: "Integral of squared curvature"
+  smoothingSplineObjective: "Penalized objective"
+  basket-association: "Association between two items"
+  basketBoth: "Transactions with both"
+  basketOnlyA: "Transactions with only A"
+  basketOnlyB: "Transactions with only B"
+  basketNeither: "Transactions with neither"
+  basketSupport: "Support of both (%)"
+  basketConfidence: "Confidence of A → B (%)"
+  basketLift: "Lift of A → B"
+  basketSupportA: "Support of A (%)"
+  basketSupportB: "Support of B (%)"
+  basketTotal: "Total transactions"
+  add-on-loan-payment: "Add-on loan interest and payments"
+  loanAddonRate: "Annual add-on rate (%)"
+  loanAddonInterest: "Total interest"
+  loanAddonTotal: "Total repayment"
+  loanAddonMonthly: "Monthly payment"
+  life-cycle-consumption: "Constant consumption over a finite horizon"
+  lifeCycleWealth: "Initial net wealth"
+  lifeCycleIncome: "Net income at the end of each period"
+  lifeCycleConsumption: "Constant consumption per period"
+  lifeCycleIncomePv: "Present value of income"
+  lifeCycleResources: "Total present value of resources"
+  lifeCycleAnnuityFactor: "Present value factor of constant payments"
+  swap-quality-spread: "Quality spread differential for an interest-rate swap"
+  swapHigherFixed: "Higher-rated borrower fixed rate (%)"
+  swapLowerFixed: "Lower-rated borrower fixed rate (%)"
+  swapHigherFloating: "Higher-rated borrower floating margin (pp)"
+  swapLowerFloating: "Lower-rated borrower floating margin (pp)"
+  swapQualityDifferential: "Quality spread differential (pp)"
+  swapFixedCreditSpread: "Fixed-rate credit spread (pp)"
+  swapFloatingCreditSpread: "Floating-rate credit spread (pp)"
+  continuous-interval-probability: "Density and interval probability"
+  cauchy-density: "Cauchy density and cumulative probability"
+  intervalFamily: "Distribution"
+  intervalNormal: "Normal"
+  intervalExponential: "Exponential"
+  intervalCauchy: "Cauchy"
+  intervalLocation: "Location"
+  intervalScale: "Scale"
+  intervalLower: "Lower interval endpoint"
+  intervalUpper: "Upper interval endpoint"
+  intervalProbability: "Probability between endpoints"
+  vector-moving-average-sample: "Two-series moving average model"
+  vectorMaInputs: "Input vector (two components per row)"
+  vectorMaCoefficients: "Lag matrices (four entries per row)"
+  vectorMaIntercept: "Intercept vector"
+  vectorMaFirst: "First component of output"
+  vectorMaSecond: "Second component of output"
+  scalar-lstm-cell: "Step through an LSTM cell"
+  lstmWeights: "Gate weights (input weight, hidden weight and bias per row)"
+  lstmInitialCell: "Initial cell state"
+  lstmInitialHidden: "Initial hidden state"
+  lstmCell: "Cell state"
+  lstmHidden: "Hidden state"
+  lstmForgetGate: "Forget gate"
+  lstmInputGate: "Input gate"
+  lstmCandidate: "Candidate state"
+  lstmOutputGate: "Output gate"
+  scalar-lstm-cell-note: "The four rows are the forget gate, input gate, candidate and output gate. Edit the input sequence or weights and select a time step."
+  constrained-quadratic: "Constrained quadratic optimization"
+  divisor-weighted-index: Index calculation from prices and weights
+  indexConstituents: Price and adjustment factor or index shares per row
+  indexDivisor: Index divisor
+  indexLevel: Index level
+  indexContribution: Selected constituent contribution
+  indexValueSum: Sum of adjusted values
+  firm-concentration-ratio: Concentration of the largest firms
+  concentrationCount: Number of firms to include
+  concentrationRatio: Selected concentration (%)
+  concentrationCr4: Top four firms (%)
+  concentrationCr8: Top eight firms (%)
+  constraintX: "Test point (x)"
+  constraintCenter: "Unconstrained minimizer (a)"
+  constraintUpper: "Upper bound (b)"
+  constraintEquality: "Equality constraint"
+  constraintIgnoreEquality: "Use only the upper bound"
+  constraintUseEquality: "Also impose x = c"
+  constraintFixed: "Fixed value (c)"
+  constraintInequalityMultiplier: "Inequality multiplier (λ)"
+  constraintEqualityMultiplier: "Equality multiplier (μ)"
+  constraintObjective: "Objective function"
+  constraintLagrangian: "Lagrangian"
+  constraintInequality: "Inequality residual g(x)"
+  constraintEqualityResidual: "Equality residual h(x)"
+  constraintOptimalX: "Feasible minimizer"
+  constraintOptimalObjective: "Minimum feasible objective"
+  normal-sample-likelihood: "Normal likelihood for a sample"
+  fitNormalLogLikelihood: "Normal log likelihood"
+  fitNormalLikelihood: "Normal likelihood"
+  fitNormalMleMean: "Maximum-likelihood mean"
+  fitNormalMleDeviation: "Maximum-likelihood standard deviation"
+  bernoulli-central-limit: Standardized binomial distribution and normal limit
+  bernoulli-characteristic-limit: Characteristic function and normal limit
+  normal-sample-mean: Distribution of a normal sample mean
+  cltScore: Standardized value (z)
+  cltFrequency: Characteristic function argument (t)
+  cltBinomialCdf: Exact standardized binomial CDF
+  cltNormalCdf: Standard normal CDF
+  cltCharacteristicReal: Real part
+  cltCharacteristicImaginary: Imaginary part
+  cltNormalCharacteristic: Standard normal characteristic function
+  meanStandardError: Standard error of the mean
+  break-even-sales: "Break-even sales"
+  profit-margins: "Gross, operating and net margin"
+  after-tax-real-return: Real return after tax
+  afterTaxNominalRate: Nominal return before tax (%)
+  afterTaxTaxRate: Tax rate on nominal return (%)
+  afterTaxInflationRate: Inflation rate (%)
+  afterTaxNominal: Nominal return after tax (%)
+  afterTaxReal: Real return after tax (%)
+  periodicInterestRate: Nominal interest per period (%)
+  effectiveAnnualFactor: Annual accumulation factor
+  insurance-combined-ratio: "Insurance combined ratio"
+  simple-accrued-interest: "Accrued interest"
+  accrued-interest-360-days: "Accrued interest with a 360-day basis"
+  accrued-interest-365-days: "Accrued interest with a 365-day basis"
+  fixed-basket-price-index: "Fixed-basket price index"
+  book-imbalance-sample: "Order book imbalance"
+  portfolio-return-attribution: "Return attribution by group"
+  observation-normalization: "Data normalization"
+  sample-interpolation: "Interpolation methods"
+  equity-trend-ratio: "K-ratio for an equity curve"
+  discrete-spectrum: "Spectrum of a sample"
+  sample-fourier-series: "Fourier series reconstruction"
+  welch-coherence: "Welch cross spectrum and coherence"
+  welch-power-spectrum: "Welch power spectral density"
+  welch-power-spectrum-note: "Enter equally spaced observations with at least two complete segments. The estimate removes each segment mean and uses periodic Hann windows with half overlap."
+  maximum-entropy-mean: "Maximum entropy with a mean constraint"
+  continuous-wavelet: "Continuous wavelet transform"
+  haar-decomposition: "Haar wavelet decomposition"
+  geometric-distribution: "Geometric distribution"
+  negative-binomial-trials: "Trials to a fixed number of successes"
+  neural-network-backpropagation: "One step of backpropagation"
+  option-gamma-estimate: "Analytic and estimated gamma"
+  option-price-taylor-expansion: "Option price around a reference spot"
+  option-vomma: "Black–Scholes vomma"
+  option-zomma: Black–Scholes zomma
+  zomma: Zomma (gamma change per percentage point)
+  risk-neutral-measure-example: "Change to a risk-neutral measure"
+  risk-neutral-payoff: "Risk-neutral payoff valuation"
+  vix-option-strips: "Volatility from two option strips"
+  weighted-products: "Weighted sum"
+  weighted-daily-balance: "Average daily balance"
+  weighted-maturity: "Weighted average maturity"
+  weighted-loan-age: "Weighted average loan age"
+  weighted-remaining-term: "Weighted average remaining term"
+  weighted-rating-factors: "Weighted average rating factor"
+  weighted-contribution-margin: "Weighted contribution margin"
+  principal-weighted-life: "Principal-weighted average life"
+  cash-flow-weighted-life: "Cash-flow weighted average life"
+  blended-rate: "Blended interest rate"
+  arbitrage-pricing: "Arbitrage pricing theory"
+  hypergeometric-distribution: Sampling without replacement
+  hypergeometric-distribution-note: Choose the population size, the number of success items, the number of draws without replacement, and the number of successes observed.
+  populationSize: Population size (N)
+  populationSuccesses: Success items in the population (K)
+  sampleDraws: Draws without replacement (n)
+  discrete-uniform: Discrete uniform distribution
+  discrete-uniform-note: Enter up to 64 distinct outcomes, one per line. Every outcome gets the same probability. The chart follows the outcomes in increasing order.
+  continuous-uniform: Continuous uniform distribution
+  continuous-uniform-note: Set the two endpoints and the value at which to read the density and cumulative probability. The upper endpoint must exceed the lower endpoint.
+  uniformLower: Lower endpoint (a)
+  uniformUpper: Upper endpoint (b)
+  discrete-outcome-distribution: Discrete distribution of outcomes
+  discrete-outcome-distribution-note: Enter up to 64 outcomes and their weights in matching order, one value per line. Equal outcomes are combined. The weights are scaled to add to one.
+  outcomeValues: Outcome values
+  outcomeWeights: Outcome weights
+  outcomePosition: Position in ascending order
+  outcomeValue: Selected outcome
+  outcomeMean: Expected value
+  outcomeVariance: Variance
+  outcomeDeviation: Standard deviation
+  conditional-counts: Conditional probability from observed counts
+  conditional-counts-note: Enter the number of observations with B and the number with both A and B. The graph varies the joint count at the chosen number of observations with B.
+  givenEventCount: Observations with B
+  jointEventCount: Observations with A and B
+  conditionalEventProbability: P(A given B)
+  bivariate-normal-density: Bivariate normal densities
+  bivariate-normal-density-note: Adjust the two means, standard deviations and correlation. The plot varies X while the chosen Y is held fixed.
+  bivariate-normal-cdf: Bivariate normal probabilities
+  bivariate-normal-cdf-note: The joint cumulative probability uses the two upper boundaries. The rectangle probability also uses the two lower boundaries.
+  jointMeanX: Mean of X
+  jointMeanY: Mean of Y
+  jointScaleX: Standard deviation of X
+  jointScaleY: Standard deviation of Y
+  jointCorrelation: Correlation (ρ)
+  jointX: Value or upper boundary of X
+  jointY: Value or upper boundary of Y
+  jointLowerX: Lower boundary of X
+  jointLowerY: Lower boundary of Y
+  jointCumulative: Joint cumulative probability
+  jointConditionalCdf: Cumulative probability of X given Y
+  jointRectangleProbability: Rectangle probability
+  jointMarginalCdfX: Marginal cumulative probability of X
+  jointMarginalCdfY: Marginal cumulative probability of Y
+  jointMarginalDensityX: Marginal density of X
+  jointMarginalDensityY: Marginal density of Y
+  jointConditionalDensityX: Density of X given Y
+  jointConditionalDensityY: Density of Y given X
+  jointDensity: Joint density
+  jointCovariance: Covariance
+  jointExpectationProduct: Expected product E[XY]
+  gaussianCopulaDensity: Gaussian copula density
+  event-union: Probability of at least one event
+  event-union-note: Enter counts for the four possible outcomes. The curve varies the overlap count while the other counts stay fixed.
+  joint-entropy: Entropy from a contingency table
+  joint-entropy-note: Enter a table of nonnegative counts or weights. The multiplier changes the top-left cell, and the calculation renormalizes the whole table.
+  entropyJoint: Joint entropy (bits)
+  mutualInformation: Mutual information (bits)
+  eventsOnlyA: Only A
+  eventsOnlyB: Only B
+  eventsBoth: Both A and B
+  eventsNeither: Neither event
+  eventProbabilityA: P(A)
+  eventProbabilityB: P(B)
+  eventUnion: At least one event
+  eventIntersection: Both events
+  eventExclusive: Exactly one event
+  eventComplement: Neither event
+  entropyWeights: Joint outcome weights
+  entropyFirstMultiplier: First cell multiplier
+  entropyX: Entropy of X (bits)
+  entropyY: Entropy of Y (bits)
+  entropyXGivenY: Entropy of X given Y (bits)
+  entropyYGivenX: Entropy of Y given X (bits)
+  joint-probabilities: Joint, marginal and conditional probabilities
+  joint-probabilities-note: Enter counts or nonnegative weights in a rectangular table of up to 12 rows and 12 columns. Rows label values of X and columns label values of Y. The total weight must be positive.
+  probabilityTable: Counts or weights by (X, Y)
+  probabilityRow: Row for X
+  probabilityColumn: Column for Y
+  jointCellProbability: Joint probability
+  rowMarginalProbability: Marginal probability of X
+  columnMarginalProbability: Marginal probability of Y
+  productOfMarginals: Product of marginal probabilities
+  rowGivenColumn: Probability of X given Y
+  columnGivenRow: Probability of Y given X
+  spearman-rank: Rank correlation for paired observations
+  spearman-rank-note: Enter X and Y on each row, separated by a space. Ties receive their average ranks. Both columns must have variation.
+  rankPairs: Pairs of observations (X Y)
+  rankCount: Number of pairs used
+  returnSpearman: Spearman rank correlation
+  z-score-sample: Z-score by observation
+  z-score-sample-note: Enter up to 64 values. Each point uses the same mean and standard deviation of the entire input series. A variance correction of 0 uses n as the denominator and 1 uses n − 1.
+  zDegrees: Variance correction (0 or 1)
+  zObservation: Observation number
+  zStandardScore: Z-score
+  zObservedValue: Observed value
+  zDeviation: Standard deviation used
+  descriptive-statistics: Summary statistics
+  descriptive-statistics-note: Enter up to 64 observations, one per line. The chart updates as more observations are included. The sample calculation uses a denominator of n − 1.
+  quartile-halves: Quartiles from the two sample halves
+  quartile-halves-note: The first and third quartiles are the medians of the lower and upper halves. For an odd-sized sample, both halves exclude the overall median.
+  sample-quantiles: Sample quantiles
+  sample-quantiles-note: Enter up to 64 observations, one per line. The graph uses linear interpolation between sorted observations, the default in R.
+  sample-shape: Skewness and excess kurtosis
+  sample-shape-note: Enter up to 64 observations, one per line. The adjusted measures require at least three observations for skewness and four for excess kurtosis.
+  sampleObservations: Observations
+  sampleCount: Number of observations used
+  selectedPercentile: Percentile (%)
+  summaryMean: Mean
+  summaryMedian: Median
+  summaryDeviation: Sample standard deviation
+  summaryVariance: Sample variance
+  summaryPopulationVariance: Population variance
+  summaryPopulationDeviation: Population standard deviation
+  summaryRange: Range
+  summaryMeanAbsoluteDeviation: Mean absolute deviation
+  summaryModes: Modes
+  vwap-sample: VWAP from prices and volumes
+  vwap-sample-note: Enter up to 64 rows with a price and volume separated by a space. The chart uses the first row as its starting point.
+  vwapTrades: Price and volume pairs
+  vwapPeriod: Number of rows used
+  vwapAverage: VWAP
+  vwapTotalVolume: Cumulative volume
+  vwapTotalValue: Cumulative price × volume
+  hp-filter: Hodrick–Prescott trend and cycle
+  hp-filter-note: Enter consecutive observations in chronological order, one per line. The fit uses the full input series. A smoothing penalty of zero returns the original observations as the trend.
+  hp-output-gap: Output gap estimated with the HP filter
+  hp-output-gap-note: The sample uses illustrative quarterly output values. Enter a positive observation for each period. The percentage gap uses the fitted trend as the denominator.
+  hpObservations: Observed values
+  hpPeriod: Observation number
+  hpSmoothing: Smoothing penalty (λ)
+  hpObserved: Observed value
+  hpFitted: HP trend
+  hpCycle: Cyclical component
+  hpGap: Output gap (%)
+  summaryQuantile: Quantile
+  summaryLowerQuartile: First quartile (Q1)
+  summaryUpperQuartile: Third quartile (Q3)
+  summaryInterquartileRange: Interquartile range (IQR)
+  summaryMedianDeviation: Median absolute deviation
+  summarySkewness: Moment skewness
+  summaryAdjustedSkewness: Adjusted sample skewness
+  summaryPearsonKurtosis: Pearson kurtosis
+  summaryExcessKurtosis: Moment excess kurtosis
+  summaryAdjustedExcess: Adjusted sample excess kurtosis
+  daily-volatility-sample: Daily returns and volatility
+  daily-volatility-sample-note: Enter three to 65 closing prices in chronological order, one per line. The chart shows how the mean and sample standard deviation change as more returns are included.
+  dailyClosingPrices: Closing prices
+  dailyReturnCount: Number of daily returns
+  dailySampleMean: Mean daily return (%)
+  dailySampleVolatility: Daily volatility (%)
+  dailyLastReturn: Last daily return (%)
+  dailySampleVariance: Sample variance (decimal returns squared)
+  forecast-errors: Absolute and squared forecast errors
+  forecast-errors-note: Enter up to 64 actual values and forecasts in matching order, one value per line. The chart shows how each measure changes as more pairs are included.
+  forecast-percent-error: Mean absolute percentage error
+  forecast-percent-error-note: Enter actual values and forecasts in matching order. A zero actual value makes MAPE undefined for any prefix containing that pair.
+  forecastActuals: Actual values
+  forecastEstimates: Forecasts
+  forecastCount: Number of pairs used
+  forecastMae: MAE
+  forecastRmse: RMSE
+  forecastMse: MSE (squared units)
+  forecastMape: MAPE (%)
+  nelson-siegel: Nelson–Siegel yield curve
+  nelson-siegel-note: The starting coefficients come from the Federal Reserve’s nominal Treasury curve on October 5, 1979. Change the coefficients to recompute the spot and instantaneous forward rates at each maturity.
+  svensson: Svensson yield curve
+  svensson-note: The starting coefficients come from the Federal Reserve’s nominal Treasury curve on May 24, 2005. Change the coefficients to see how the two curvature terms affect the curve.
+  curveLevel: Level β₀ (%)
+  curveSlope: Slope β₁ (%)
+  curveCurvature: First curvature β₂ (%)
+  curveDecayTime: First decay time τ₁ (years)
+  curveSecondCurvature: Second curvature β₃ (%)
+  curveSecondDecayTime: Second decay time τ₂ (years)
+  curveMaturity: Maturity (years)
+  curveSpotRate: Zero-coupon rate (%)
+  curveForwardRate: Instantaneous forward rate (%)
+  periodic-irr: Net present value and internal rates of return
+  periodic-irr-note: Enter up to 64 cash flows at equal intervals, one per line starting at time zero. Outflows are negative. Every reported IRR is a rate per period at which the net present value reaches zero.
+  continuous-irr: Internal rates with continuous compounding
+  continuous-irr-note: Enter up to 64 equally spaced cash flows starting at time zero. The rate is expressed per period with continuous compounding.
+  modified-irr: Modified internal rate of return
+  modified-irr-note: Enter equally spaced cash flows, one per line starting at time zero. Negative cash flows are discounted at the finance rate. Positive cash flows are compounded to the final period at the reinvestment rate.
+  cashFlows: Cash flows from time zero
+  discountRate: Discount rate per period (%)
+  discountedTotal: Net present value
+  irrRates: Internal rates of return
+  irr_all_rates: Any rate gives zero NPV
+  irr_no_rate: No rate gives zero NPV
+  dated-money-weighted-return: Money-weighted return from dated cash flows
+  dated-money-weighted-return-note: Enter elapsed days and signed cash amounts from the investor’s perspective. Enter contributions as negative and withdrawals and final value as positive. The calculator uses actual days divided by 365 and looks for rates from −99.99% to 10,000%.
+  datedCashFlows: Elapsed days and cash flow
+  datedDiscountRate: Annual discount rate (%)
+  datedNoRate: No rate in the displayed search interval gives zero NPV
+  holding-period-return: Holding-period return and annualized equivalent
+  annual-compound-example: Annualized return on a three-year holding
+  holding-period-return-note: Enter income paid out during the holding period. Include reinvested income in the ending value when it is already reflected there. The annualized equivalent uses the entered number of years.
+  returnStartValue: Beginning value
+  returnEndValue: Ending value
+  returnIncome: Income received
+  returnYears: Elapsed years
+  holdingPriceReturn: Price return (%)
+  holdingTotalReturn: Total return (%)
+  holdingAnnualizedReturn: Annualized total return (%)
+  portfolio-time-weighted-return: Time-weighted return through cash flows
+  portfolio-time-weighted-return-note: Enter one row per subperiod with ending portfolio value after the flow and the signed flow. Use a positive amount for a contribution and a negative amount for a withdrawal. The calculation uses the valuation immediately before each flow to isolate that subperiod’s gain.
+  returnValuations: Ending value after flow and external flow
+  returnSubperiod: Subperiod
+  subperiodReturn: Subperiod return (%)
+  chainedReturn: Cumulative return through selected subperiod (%)
+  totalReturnFromStart: Return across all entered subperiods (%)
+  linked-subperiod-returns: Link returns across subperiods
+  linked-subperiod-returns-note: Enter one subperiod return in percent per line and the total elapsed years. The annualized return uses the geometric result across the complete list.
+  subperiodReturnList: Subperiod returns (%)
+  annualizedChainedReturn: Annualized compounded return (%)
+  modified-dietz-return: Modified Dietz return
+  modified-dietz-return-note: Enter the elapsed day and amount for each external flow. A positive flow is a contribution and a negative flow is a withdrawal. Day zero has weight one and the last day has weight zero. The return requires positive weighted capital.
+  dietzDays: Days in the measurement period
+  dietzFlows: Elapsed day and external flow
+  dietzWeights: Elapsed day, weight and weighted flow
+  netExternalFlow: Net external flow
+  weightedExternalFlow: Weighted external flow
+  dietzCapital: Weighted capital
+  dietzGain: Gain after external flows
+  dietzReturn: Modified Dietz return (%)
+  financeRate: Finance rate per period (%)
+  reinvestmentRate: Reinvestment rate per period (%)
+  modifiedRate: MIRR per period (%)
+  futureInflows: Terminal value of inflows
+  presentOutflows: Present value of outflows
+  loan-amortization: Fixed-rate monthly loan amortization
+  loan-amortization-note: The annual nominal interest rate is divided by twelve. Payments are made at the end of each month. The upper pane shows the remaining balance and the lower pane shows the interest and principal portions of each payment.
+  loanAnnualRate: Nominal annual interest rate (%)
+  loanTerm: Term in months
+  paymentNumber: Monthly payment number
+  loanBalance: Remaining balance
+  loanInterest: Interest payment
+  loanPrincipal: Principal payment
+  monthlyPayment: Fixed monthly payment
+  binomial-distribution: Binomial probabilities
+  binomial-distribution-note: The trials are independent and each has the same success probability. Select the number of successes to inspect its probability and the cumulative probability.
+  poisson-distribution: Poisson probabilities
+  poisson-distribution-note: The expected event count equals the rate per unit interval times the number of intervals.
+  book-equity-per-share: Book value and tangible book value per common share
+  book-equity-per-share-note: Enter parent-company equity, preferred equity, recognized intangible assets including goodwill, and common shares outstanding at the same date. Use the same scale for currency and shares, such as millions.
+  bookParentEquity: Equity attributable to parent shareholders
+  bookPreferredEquity: Preferred equity
+  bookRecognizedIntangibles: Recorded goodwill and other intangible assets
+  bookShareCount: Common shares outstanding
+  bookCommonEquity: Common equity
+  tangibleBookEquity: Tangible common equity
+  bookValuePerShare: Book value per common share
+  tangibleBookValuePerShare: Tangible book value per common share
+  quarter-change: Change in a quarterly series
+  quarter-change-note: Enter one value per consecutive fiscal quarter in time order. A lag of one gives quarter-over-quarter change and four compares the same quarter of the preceding year.
+  quarterObservations: Quarterly observations
+  quarterPosition: Fiscal quarter number in the series
+  quarterLag: Quarters between comparison points
+  quarterValue: Quarterly value
+  quarterBaseValue: Comparison quarter value
+  quarterChangeAmount: Absolute change
+  quarterChangeRate: Relative change (%)
+  accelerated-depreciation-schedule: Accelerated depreciation schedule
+  accelerated-depreciation-schedule-note: Enter acquisition cost, residual value and useful life in whole years. Choose declining balance, declining balance with a straight-line switch, or sum-of-years digits.
+  depreciationCost: Acquisition cost
+  depreciationResidual: Residual value
+  depreciationLife: Useful life in years
+  depreciationYear: Year of useful life
+  depreciationMethod: Depreciation method
+  depreciationDeclining: Double declining balance
+  depreciationDecliningSwitch: Declining balance with straight-line switch
+  depreciationDigits: Sum of years’ digits
+  depreciationExpense: Depreciation expense in selected year
+  depreciationOpeningValue: Book value at start of year
+  depreciationClosingValue: Book value at end of year
+  depreciationTotal: Accumulated depreciation
+  market-discount-threshold: US market discount and de minimis threshold
+  market-discount-threshold-note: Enter the stated redemption amount, acquisition basis and complete years from acquisition to maturity for a bond without original issue discount. The market discount is treated as zero if it is strictly below the threshold.
+  discountRedemption: Stated redemption amount
+  discountAcquisitionBasis: Acquisition basis
+  discountFullYears: Complete years to maturity
+  discountThreshold: De minimis threshold
+  discountActual: Market discount at acquisition
+  discountRuleAmount: Market discount after de minimis rule
+  moving-average-sample: Moving average on an editable price series
+  moving-average-sample-note: Enter prices in time order and change the method or period. The window-seeded methods start at the first full window. First-price EMA starts at the first price.
+  sampleAveragePrices: Prices in chronological order
+  sampleAverageKind: Moving-average method
+  sampleAverageLength: Period in observations
+  sampleSimpleAverage: Simple moving average
+  sampleExponentialAverage: Exponential moving average
+  sampleFirstValueEma: EMA seeded by the first price
+  sampleWeightedAverage: Linearly weighted moving average
+  sampleWilderAverage: Wilder smoothing
+  sampleAveragePrice: Observed price
+  sampleAverageValue: Moving average
+  sampleAverageInitial: First calculated average
+  sampleAveragePrior: Average at the previous observation
+  sampleSmoothingFactor: Smoothing factor
+  weibull-survival: Weibull survival and instantaneous hazard
+  weibull-survival-note: Change the shape, scale and elapsed time. The proportional-hazards score multiplies the baseline hazard by its exponential. A shape of one gives the exponential model.
+  survivalTime: Elapsed time in years
+  survivalScale: Baseline scale in years (η)
+  survivalShape: Weibull shape (p)
+  survivalLogHazard: Log hazard ratio (βᵀx)
+  survivalProbability: Probability of survival
+  survivalHazard: Instantaneous hazard per year
+  survivalCumulativeHazard: Cumulative hazard
+  survivalDensity: Event-time probability density
+  survivalConditionalYear: Probability of surviving one more year
+  survivalLifeRemaining: Expected remaining time in years
+  kaplan-meier-estimate: Kaplan–Meier survival estimate
+  kaplan-meier-estimate-note: Enter an observed duration followed by 1 for an event or 0 for right censoring. Each point gives the survival estimate at one distinct observed time using the risk set just before it.
+  survivalObservations: Observed duration and event indicator
+  survivalTimePosition: Ordered observation time
+  survivalAtRisk: At risk before this time
+  survivalEvents: Events at this time
+  survivalCensored: Censored at this time
+  shared-shock-survival: Marshall–Olkin joint survival
+  shared-shock-survival-note: Set the two individual event rates and the rate of a shared shock. The two horizons can differ. A shared rate of zero gives independent event times.
+  sharedFirstRate: Individual event rate A (% per year)
+  sharedSecondRate: Individual event rate B (% per year)
+  sharedCommonRate: Common shock rate (% per year)
+  sharedFirstTime: Horizon for A in years
+  sharedSecondTime: Horizon for B in years
+  sharedFirstSurvival: Survival of A
+  sharedSecondSurvival: Survival of B
+  sharedJointSurvival: Survival of both
+  sharedBothEvents: Probability both events occur by their horizons
+  sharedFirstEventRate: First-event rate (% per year)
+  incremental-profit: Marginal profit from two output levels
+  incremental-profit-note: Enter revenues and costs at two output levels. Each result divides the change by the additional units of output.
+  initialOutput: Initial output
+  nextOutput: New output
+  initialSales: Initial total revenue
+  nextSales: New total revenue
+  initialCost: Initial total cost
+  nextCost: New total cost
+  marginalRevenue: Marginal revenue
+  marginalCost: Marginal cost
+  marginalProfit: Marginal profit
+  incrementalProfitChange: Change in total profit
+  labor-marginal-revenue-product: Marginal revenue product of labor
+  labor-marginal-revenue-product-note: Change labor inputs and the slope of inverse demand. A zero slope gives a constant output price. The wage curve is the extra cost of a unit of labor for a wage-taking firm.
+  revenuePriceIntercept: Output price at zero quantity
+  revenuePriceSlope: Decrease in price per unit of output
+  revenueOutputPrice: Output price
+  laborMarginalRevenue: Marginal revenue product
+  solow-steady-state: Solow–Swan steady state
+  solow-steady-state-note: The two curves show investment and the amount needed to maintain capital per effective worker. Their positive intersection gives the steady state when saving and replacement are positive.
+  solowCapital: Capital per effective worker
+  solowCapitalElasticity: Capital elasticity α
+  solowSavings: Savings rate (%)
+  solowDepreciation: Annual depreciation rate (%)
+  solowPopulationGrowth: Annual labor growth (%)
+  solowTechnologyGrowth: Annual technology growth (%)
+  solowInvestmentRate: Investment per effective worker
+  solowReplacement: Required investment to maintain capital
+  solowOutput: Output per effective worker
+  solowNetInvestment: Net change in capital per effective worker
+  solowSteadyCapital: Steady-state capital per effective worker
+  solowSteadyOutput: Steady-state output per effective worker
+  romer-research-growth: Romer research and production
+  romer-research-growth-note: Hold research inputs and production factors fixed. The final output uses the same quantity of intermediate input for each design.
+  romerInitialDesigns: Initial stock of designs
+  romerResearchLabor: Human capital in research
+  romerResearchEfficiency: Annual research productivity per unit of human capital (%)
+  romerProductionHumanCapital: Human capital in final production
+  romerLabor: Labor in final production
+  romerInputPerDesign: Intermediate input per design
+  romerHumanElasticity: Human-capital elasticity α
+  romerLaborElasticity: Labor elasticity β
+  romerDesigns: Stock of designs
+  romerOutput: Final output
+  romerDesignsPerYear: New designs per year
+  romerDesignGrowth: Annual growth in designs (%)
+  linear-market-equilibrium: Linear supply and demand
+  linear-market-equilibrium-note: Change the intercepts and slopes to move the two curves. The intersection gives the price and quantity for a positive traded amount.
+  marketPrice: Price per unit
+  demandIntercept: Demand at zero price (a)
+  demandSlope: Decrease in demand per unit of price (b)
+  supplyIntercept: Linear supply intercept (c)
+  supplySlope: Increase in supply per unit of price (d)
+  marketDemandQuantity: Quantity demanded
+  marketSupplyQuantity: Quantity supplied
+  marketEquilibriumPrice: Equilibrium price
+  marketEquilibriumQuantity: Equilibrium quantity
+  marketExcessDemand: Demand minus supply
+  linear-market-surplus: Consumer and producer surplus
+  linear-market-surplus-note: Choose the demand or supply curve. Enter the price, intercept, slope magnitude and quantity. A positive quantity is feasible while each traded unit has a nonnegative margin.
+  surplusSide: Surplus calculation
+  surplusConsumer: Consumer surplus
+  surplusProducer: Producer surplus
+  surplusIntercept: Demand or supply price at zero quantity
+  surplusSlope: Slope magnitude of the price curve
+  surplusQuantity: Quantity traded
+  surplusBoundaryPrice: Willingness to pay or marginal cost
+  surplusAmount: Total surplus
+  cobb-douglas-production: Cobb–Douglas production function
+  cobb-douglas-production-note: Change labor, capital and the output elasticities. The technical substitution rate gives capital units saved by a small increase in labor at fixed output.
+  productionProductivity: Productivity (A)
+  productionLabor: Labor (L)
+  productionCapital: Capital (K)
+  productionCapitalShare: Output elasticity of capital (α)
+  productionLaborShare: Output elasticity of labor (β)
+  productionOutput: Output
+  productionLaborMarginal: Marginal product of labor
+  productionCapitalMarginal: Marginal product of capital
+  productionSubstitution: Marginal rate of technical substitution
+  productionReturnsToScale: Returns-to-scale exponent
+  cobb-douglas-isoquant: Output isoquant and minimum production cost
+  cobb-douglas-isoquant-note: Choose the output target and input prices. For each amount of labor, the graph shows capital required for that output and the total cost. The readout gives the least-cost combination.
+  productionTarget: Target output
+  productionWage: Price per unit of labor (w)
+  productionRent: Price per unit of capital (r)
+  isoquantCapital: Capital required at selected labor
+  isoquantCurrentCost: Cost at selected labor
+  isoquantMinimumCost: Minimum production cost
+  isoquantOptimalLabor: Labor at minimum cost
+  isoquantOptimalCapital: Capital at minimum cost
+  isoquantPriceRatio: Labor-to-capital price ratio
+  fixed-proportions-production: Leontief fixed-proportions production
+  fixedCapitalProductivity: Output per unit of capital (a)
+  fixedLaborProductivity: Output per unit of labor (b)
+  cobb-douglas-consumer-choice: Cobb–Douglas utility and budget
+  cobb-douglas-consumer-choice-note: Choose a bundle to set the indifference curve. Prices and income set the budget line. The calculator reports the utility-maximizing quantities for that budget.
+  preferenceX: Quantity of good x
+  preferenceY: Quantity of good y
+  preferenceAlpha: Utility exponent for x (α)
+  preferenceBeta: Utility exponent for y (β)
+  preferenceIncome: Available income
+  preferencePriceX: Unit price of x
+  preferencePriceY: Unit price of y
+  preferenceIndifferenceY: Quantity of y for the selected utility
+  preferenceBudgetY: Quantity of y on the budget line
+  preferenceUtility: Utility of the selected bundle
+  preferenceMarginalX: Marginal utility of x
+  preferenceMarginalY: Marginal utility of y
+  preferenceMRS: Marginal rate of substitution
+  preferencePriceRatio: Price ratio of x to y
+  preferenceOptimalX: Utility-maximizing quantity of x
+  preferenceOptimalY: Utility-maximizing quantity of y
+  normal-density: Normal density and cumulative probability
+  gaussian-mixture-density: Gaussian mixture density and cumulative probability
+  gaussian-mixture-density-note: Enter one component per row with its weight, mean and standard deviation. The calculation normalizes positive total weight to one.
+  gaussian-mixture-em: Gaussian mixture fitting by expectation and maximization
+  gaussian-mixture-em-note: Enter observations and initial components. Select an iteration and an observation to inspect the fit. The standard deviation floor keeps the component distributions defined.
+  mixtureComponents: Component weight, mean and standard deviation
+  mixtureMean: Mixture mean
+  mixtureVariance: Mixture variance
+  mixtureObservations: Observations
+  mixtureMinimumSpread: Minimum component standard deviation
+  mixtureIteration: Completed EM iterations
+  mixtureLogLikelihood: Sample log likelihood
+  mixtureFittedComponents: Fitted weights, means and standard deviations
+  mixtureResponsibilities: Component probabilities for selected observation
+  mixtureEffectiveCounts: Effective observation counts by component
+  johnson-su-distribution: Johnson SU distribution
+  johnson-su-distribution-note: Change the shape and scale to explore the density and cumulative probability. The transformed score uses an independent standard normal input.
+  johnsonShape: Shape γ
+  johnsonStretch: Shape δ
+  johnsonLocation: Location ξ
+  johnsonScale: Scale λ
+  johnsonNormalScore: Standard normal input
+  johnsonTransformed: Transformed normal value
+  johnsonMean: Distribution mean
+  johnsonVariance: Distribution variance
+  normal-fit-statistics: Kolmogorov–Smirnov and Anderson–Darling statistics
+  normal-fit-statistics-note: Enter observations and the specified reference mean and standard deviation. Compare the reference CDF at each ordered observation with the empirical CDF on its two sides.
+  fitObservations: Observations
+  empiricalBefore: Empirical probability before the ordered point
+  empiricalAfter: Empirical probability after the ordered point
+  fitKsStatistic: Kolmogorov–Smirnov statistic
+  fitAdStatistic: Anderson–Darling statistic
+  fitOrderedValue: Current ordered observation
+  fit-information-criteria: Akaike and Bayesian information criteria
+  fit-information-criteria-note: Enter the maximized log likelihood of the fitted model. Use the same observations when comparing criteria for different models.
+  fitLogLikelihood: Maximized natural log likelihood
+  fitParameterCount: Number of estimated parameters
+  fitSampleCount: Sample size
+  hansen-overidentification-test: Hansen overidentification statistic
+  hansen-overidentification-test-note: Enter fitted mean moments and their estimated long-run covariance matrix. The number of moments must exceed the number of estimated parameters.
+  hansenMoments: Mean moment conditions
+  hansenCovariance: Covariance matrix of the moments
+  hansenJ: Hansen J statistic
+  hansenDegrees: Degrees of freedom
+  normal-density-note: The upper pane shows the probability density. The lower pane shows the probability of a value at or below the selected observation.
+  normal-sigma-range: Normal probability within a standard deviation range
+  normal-sigma-range-note: Enter the mean and standard deviation of the normal distribution. The plot shows the probability within the selected number of standard deviations of the mean.
+  sample-sigma-range: Standard deviation range for a sample
+  sample-sigma-range-note: Enter one observation per line. The range uses the sample standard deviation with denominator n − 1.
+  sigmaDistance: Number of standard deviations
+  sigmaCoverage: Probability inside the range (%)
+  sigmaMean: Sample mean
+  sigmaDeviation: Sample standard deviation
+  sigmaLower: Lower bound
+  sigmaUpper: Upper bound
+  mean-z-interval: Confidence interval for a mean with known σ
+  mean-z-interval-note: Use the population standard deviation and a sample of independent observations. The mean has an exact normal sampling distribution for a normal population.
+  mean-z-interval-backtest: Large-sample normal interval for a mean
+  mean-z-interval-backtest-note: This example uses the sample standard deviation and a normal critical value as a large-sample approximation. Enter the mean and standard deviation in percentage points.
+  mean-t-interval: Student's t confidence interval for a mean
+  mean-t-interval-note: Use the sample standard deviation. The interval assumes independent observations from a normal population and uses n − 1 degrees of freedom.
+  meanEstimate: Sample mean
+  sampleDeviationInput: Sample standard deviation
+  populationDeviationInput: Population standard deviation
+  meanSampleCount: Sample size
+  meanConfidence: Confidence level (%)
+  confidenceLower: Lower confidence limit
+  confidenceUpper: Upper confidence limit
+  confidenceStandardError: Standard error of the mean
+  confidenceCriticalValue: Critical value
+  confidenceMargin: Margin of error
+  lognormal-density: Lognormal density and cumulative probability
+  lognormal-density-note: The logarithm of the observation is normally distributed with the selected parameters. The lower pane gives the probability of a value at or below the selected observation.
+  exponential-density: Exponential waiting-time distribution
+  exponential-density-note: The rate is per unit of time. The lower pane gives the probability of waiting no longer than the selected duration.
+  waitingRate: Event rate per unit time (λ)
+  trialCount: Number of trials (n)
+  trialProbability: Success probability per trial (%)
+  targetSuccesses: Number of successes (r)
+  eventCount: Observed count (k)
+  binomialChoices: Binomial coefficient
+  expectedEventCount: Expected count
+  eventCountVariance: Variance of the count
+  meanEvents: Event rate per unit interval
+  eventIntervals: Interval length
+  pointProbability: Probability of this count
+  cumulativeProbability: Cumulative probability
+  distributionCenter: Mean (μ)
+  distributionSpread: Standard deviation (σ)
+  logCenter: Mean of the logarithm (μ)
+  logSpread: Standard deviation of the logarithm (σ)
+  distributionValue: Observed value (x)
+  probabilityDensity: Probability density
+  simple-linear-fit: Simple linear least squares fit
+  fitMeanPredictor: Mean predictor
+  fitMeanResponse: Mean response
+  simple-linear-fit-note: Enter paired X and Y observations, one value per line in each field. The chart compares observed and fitted Y values in the order entered.
+  multiple-linear-fit: Multiple linear least squares fit
+  multiple-linear-fit-note: Enter one predictor row per observation, with space-separated columns, and one response per line. The fit includes an intercept.
+  weighted-linear-fit: Weighted linear least squares fit
+  weighted-linear-fit-note: Enter one predictor row, one response and one nonnegative weight per observation. The fit and residual sum of squares use these weights.
+  ridge-linear-fit: Ridge regression
+  ridge-linear-fit-note: Enter predictor rows and responses in the same order. The squared-coefficient penalty applies to the slopes in the units of the original predictor columns.
+  lasso-linear-fit: Lasso regression
+  lasso-linear-fit-note: Enter predictor rows and responses in the same order. The penalty applies to the absolute values of the slopes in the units of the original predictor columns.
+  elastic-net-fit: Elastic net regression
+  elastic-net-fit-note: The mix sets the weight of the absolute-coefficient penalty. The squared-coefficient penalty uses half of the remaining weight. The intercept is fitted freely.
+  penaltyStrength: Penalty strength (λ)
+  penaltyMix: L1 mixture weight (α, %)
+  penalizedResidualSum: Residual sum of squares with penalty
+  regressionPredictors: Predictor values
+  regressionObservations: Observed responses
+  regressionWeights: Observation weights
+  observationNumber: Observation number
+  observedResponse: Observed response
+  fittedResponse: Fitted response
+  fitIntercept: Intercept
+  fitSlopes: Slopes in column order
+  residualSum: Residual sum of squares
+  meanSquaredResidual: Mean squared residual
+  fitDetermination: R²
+  selectedResidual: Residual for selected observation
+  adjustedDetermination: Adjusted R²
+  sample-autocorrelation: Autocorrelation by lag
+  sample-autocorrelation-note: Enter up to 64 equally spaced observations, one per line in time order. Each lag uses the mean and squared deviations of the full series.
+  orderedObservations: Observations in time order
+  returnLag: Lag in observations
+  autocorrelationValue: Autocorrelation
+  durbin-watson: Durbin–Watson statistic
+  durbin-watson-note: Enter up to 64 residuals in time order. The chart uses the selected number of residuals from the beginning of the list.
+  orderedResiduals: Residuals in time order
+  residualCount: Number of residuals used
+  dwStatistic: Durbin–Watson statistic
+  black-scholes: European options without dividends
+  black-scholes-call: European call without dividends
+  black-scholes-put: European put without dividends
+  optionD1: d₁
+  optionD2: d₂
+  bachelier-forward-option: Normal prices of European options on a forward
+  bachelier-forward-option-note: Enter the forward and strike in the same units. Normal volatility is the change in those units per square root of a year. The discount factor applies to the payment date.
+  black-forward-option: Black prices of European options on a forward
+  black-forward-option-note: Enter the forward and strike in the same units. For a caplet or floorlet, use decimal rates such as 0.04 for 4% and multiply the payoff by notional times accrual. Use the time to fixing and the discount factor to payment.
+  forwardPrice: Forward price or rate
+  forwardStrike: Strike price or rate
+  forwardNormalVolatility: Annual normal volatility in forward units
+  forwardNormalMoneyness: Standardized forward minus strike
+  forwardDiscount: Payment discount factor
+  forwardPayoffScale: Payoff multiplier
+  quanto-option: European quanto option
+  quanto-option-note: FX is domestic currency per foreign currency unit. Enter the fixed conversion, equity and FX volatilities, and their correlation. The chart recomputes both prices as the correlation changes.
+  quantoForeignRate: Foreign annual rate (%)
+  quantoFxVolatility: Annual FX volatility (%)
+  quantoCorrelation: Equity and FX correlation
+  quantoConversion: Fixed domestic currency per foreign unit
+  quantoForward: Forward under the domestic measure
+  quantoAdjustment: Carry adjustment (percentage points)
+  dupire-local-volatility: Dupire equation on a constant-volatility surface
+  dupire-local-volatility-note: Prices come from Black–Scholes with deterministic rates and dividend yield. Vary strike to compare the surface derivatives and the local volatility recovered from them.
+  dupireRecoveredVolatility: Recovered local volatility (%)
+  dupireStrikeSlope: Strike derivative
+  dupireStrikeCurvature: Strike second derivative
+  dupireMaturitySlope: Maturity derivative
+  put-call-parity: European put–call parity
+  put-call-parity-note: Enter premiums per share for European options with the same strike and expiry. Enter the present value of any dividends paid before expiry. The gap is the entered call–put difference minus the theoretical spread.
+  parityDividendPv: Present value of dividends
+  parityCallQuote: Entered call premium
+  parityPutQuote: Entered put premium
+  paritySpread: Theoretical call–put spread
+  parityQuoteSpread: Entered call–put spread
+  parityStrikePv: Present value of the strike
+  parityCallFromPut: Call implied by the put
+  parityPutFromCall: Put implied by the call
+  parityGap: Parity gap
+  binomial-options: Binomial prices for options without dividends
+  lattice-options: Binomial and trinomial option prices
+  lattice-options-note: Choose a tree, enter a continuous dividend yield and set the number of steps. American exercise is evaluated at each tree date. Probabilities are defined when the risk-neutral growth factor sits between the down and up factors.
+  latticeScheme: Tree model
+  latticeBinomial: Binomial
+  latticeTrinomial: Trinomial
+  optionDividendYield: Continuous annual dividend yield (%)
+  latticeTimeStep: Time step in years
+  latticeUpFactor: Up factor
+  latticeDownFactor: Down factor
+  latticeMiddleFactor: Middle factor
+  latticeUpProbability: Risk-neutral up probability
+  latticeDownProbability: Risk-neutral down probability
+  latticeMiddleProbability: Risk-neutral middle probability
+  latticeSubstepProbability: Risk-neutral half-step up probability
+  jump-option-prices: European option prices with Merton jumps
+  jump-option-prices-note: The jump intensity and log jump distribution are specified under the risk-neutral measure. The calculation discounts the payoff after averaging over the possible numbers of jumps.
+  jumpCountMean: Expected number of jumps by expiry
+  jumpMeanRelativeMove: Mean proportional jump (%)
+  jumpCompensatedDrift: Annual diffusion drift after jump compensation (%)
+  bear-call-spread-payoff: Bear call spread at expiration
+  bear-call-spread-payoff-note: Enter two calls with the same expiration. The short strike is below the long strike. Premiums are quoted per share, and the net credit is between zero and the strike difference.
+  expirySpot: Underlying price at expiration
+  bearShortStrike: Short call strike
+  bearLongStrike: Long call strike
+  bearShortPremium: Short call premium per share
+  bearLongPremium: Long call premium per share
+  contractUnits: Shares per contract
+  bearCallPnl: Position profit or loss
+  bearCallGain: Maximum profit
+  bearCallLoss: Maximum loss
+  bearCallBreakEven: Break-even price
+  timeSteps: Time steps
+  europeanCall: European call
+  europeanPut: European put
+  americanCall: American call
+  americanPut: American put
+  capm: Expected return under CAPM
+  riskFreeReturn: Risk-free return for the period (%)
+  marketReturn: Expected market return for the period (%)
+  beta: Asset beta (β)
+  expectedAssetReturn: Expected asset return (%)
+  capm-alpha: CAPM benchmark and realized alpha
+  capm-alpha-note: Enter the asset, market and risk-free returns for the same period. Alpha is the asset return minus its CAPM benchmark.
+  actualAssetReturn: Actual asset return (%)
+  realizedCapmAlpha: Realized alpha (percentage points)
+  factor-expected-return: Expected return from factor exposures
+  factor-expected-return-note: Each row contains an exposure and its factor premium, separated by a space. Use percentage values for premia from the same period.
+  factor-realized-return: Factor model of a realized return
+  factor-realized-return-note: Each row contains an exposure and a realized factor value in percent. For a model centered on expected return, enter factor surprises and use the expected return as the base.
+  factor-linear-prediction: Linear prediction from factor values
+  logistic-regression: Logistic regression probability
+  logistic-regression-note: Enter a coefficient and predictor value on each row. The curve varies the first predictor and holds the other values fixed.
+  probit-regression: Probit regression probability
+  probit-regression-note: Enter a coefficient and predictor value on each row. The curve applies the standard normal cumulative distribution to the linear predictor.
+  poisson-regression: Conditional Poisson count probabilities
+  poisson-regression-note: Enter a coefficient and predictor value on each row. The exponential of the linear predictor is the expected count. The chart shows counts up to 250.
+  polynomial-regression: Polynomial prediction
+  polynomial-regression-note: Enter coefficients in ascending order of power, starting at the intercept. The residual changes the observed-value readout.
+  polynomialCoefficients: Polynomial coefficients
+  polynomialDegree: Polynomial degree
+  polynomialInput: Predictor
+  firstPredictor: First predictor
+  fittedProbability: Fitted probability
+  linearPredictor: Linear predictor
+  factor-linear-prediction-note: Enter a coefficient and predictor value on each row. Add the residual to get the observed value in the same units.
+  fama-french-three: Fama–French three-factor model
+  fama-french-three-note: The three rows use the market excess return, SMB and HML in that order.
+  carhart-four: Carhart four-factor model
+  carhart-four-note: The four rows use the market excess return, SMB, HML and momentum in that order.
+  apt-expected-return: Arbitrage pricing theory expected return
+  icapm-hedging-factor: Expected excess return with a hedging factor
+  icapm-hedging-factor-note: Use market excess return on the first row and the hedging premium Z on the second row.
+  fama-french-realized: Realized return in the Fama–French model
+  fama-french-realized-note: Enter the factor realizations for market excess return, SMB and HML. The base is the regression intercept. The chart gives excess return over the risk-free rate.
+  carhart-realized: Realized return in the Carhart model
+  carhart-realized-note: Enter the factor realizations for market excess return, SMB, HML and momentum. The base is the regression intercept. The chart gives excess return over the risk-free rate.
+  apt-expected-return-note: Each row is a factor exposure followed by its risk premium for the selected period, in percent.
+  factorBaseReturn: Base return or intercept (%)
+  factorPremia: Exposure and factor value (%)
+  factorIntercept: Intercept
+  factorPredictors: Coefficient and predictor value
+  factorIncluded: Number of factors included
+  factorResidualReturn: Residual return (percentage points)
+  factorResidualValue: Residual
+  factorFittedReturn: Fitted return (%)
+  factorObservedReturn: Return including residual (%)
+  factorFittedValue: Fitted value
+  factorObservedValue: Value including residual
+  factorContributionReturn: Total factor contribution (percentage points)
+  factorContributionValue: Total factor contribution
+  kelly-binary: Kelly fraction for a binary wager
+  winProbability: Probability of winning (%)
+  winMultiple: Net profit per unit staked on a win (b)
+  kellyFraction: Kelly fraction of bankroll (%)
+  kellyNonnegative: Fraction restricted to 0–100% of bankroll
+  kelly-growth: Logarithmic growth of a binary wager
+  kelly-growth-note: Set the win probability and the net profit per amount wagered. A loss forfeits the wager. The chart evaluates expected natural-log growth as the wager changes. With a positive chance of losing, wagering the entire bankroll gives minus infinity.
+  wagerFraction: Bankroll wagered (%)
+  kellyInitialWealth: Starting bankroll
+  kellyScale: Share of the constrained Kelly fraction (%)
+  kellyLogGrowth: Expected log growth per wager
+  kellyGrowthDerivative: Derivative with respect to bankroll fraction
+  kellyWinWealth: Wealth after a win
+  kellyLossWealth: Wealth after a loss
+  kellyExpectedLogWealth: Expected log wealth
+  kellyEdge: Expected net payoff per unit wagered
+  kellyScaledFraction: Scaled wager (% of bankroll)
+  hamada-beta: Hamada beta and financial leverage
+  hamada-beta-note: Enter debt divided by equity as a ratio and the corporate tax rate in percent. The calculator levers the asset beta and independently un-levers the observed equity beta. The equation assumes debt with zero market beta and a tax shield tied to constant debt.
+  hamadaAssetBeta: Unlevered asset beta
+  hamadaObservedBeta: Observed equity beta
+  hamadaTax: Corporate tax rate (%)
+  hamadaLeverage: Market debt-to-equity ratio
+  hamadaMultiplier: Leverage multiplier
+  hamadaLeveredBeta: Implied equity beta
+  hamadaUnleveredBeta: Implied asset beta
+  merton-credit: Asset value, debt and default in the Merton model
+  merton-credit-note: The firm has a single zero-coupon debt maturity and pays no dividends. The risk-free rate prices the securities and the risk-neutral probability. The entered physical drift is a separate assumption for the real-world probability.
+  mertonAssets: Current firm asset value
+  mertonFace: Debt face value at maturity
+  mertonRiskFree: Continuously compounded risk-free rate (%)
+  assetDrift: Annual physical asset drift (%)
+  mertonEquityValue: Equity value
+  mertonDebtValue: Debt value
+  mertonRiskNeutralDefault: Risk-neutral default probability (%)
+  mertonPhysicalDefault: Default probability at the entered physical drift (%)
+  mertonD1: Risk-neutral d₁
+  mertonD2: Risk-neutral d₂
+  mertonPhysicalDistance: Physical distance to default
+  mertonCreditSpread: Credit spread (percentage points)
+  quantile-regression-line: Linear quantile regression for one predictor
+  quantile-regression-line-note: Enter one predictor and observed response per row. The chart shows the observed and fitted responses in the entered order. Choose a quantile and enter a predictor value to read the fitted response there.
+  regressionQuantile: Quantile (%)
+  quantilePairs: Predictor and observed response
+  quantilePredictionX: Predictor value for the estimate
+  quantileIntercept: Fitted intercept
+  quantileSlope: Fitted slope
+  quantileTotalLoss: Sum of pinball losses
+  quantileAtX: Fitted conditional quantile at the chosen predictor
+  pinball-loss: Pinball loss at the selected quantile
+  pinball-loss-note: The residual is the observed response minus the fitted response. The quantile controls the slopes on either side of zero.
+  pinballResidual: Residual
+  selectedPinballLoss: Pinball loss
+  linear-svc: Support vector classifier with one predictor
+  linear-svc-note: Enter up to 64 pairs of predictor and class label. Include both −1 and +1. The hard-margin fit requires separable classes. The soft-margin fit minimizes squared slope divided by two plus the penalty C times total hinge loss.
+  svcRows: Predictor and class (−1 or +1)
+  svcMarginType: Margin type
+  svcSoftMargin: Soft margin
+  svcHardMargin: Hard margin
+  svmPenalty: Penalty coefficient (C)
+  svmPredictionX: Predictor value for the decision
+  svmSlope: Fitted slope
+  svmIntercept: Fitted intercept
+  svmObjective: Minimized objective
+  svcDecisionScore: Decision score
+  svcUpperMargin: Positive margin (+1)
+  svcLowerMargin: Negative margin (−1)
+  svcHingeTotal: Sum of hinge losses
+  svcMarginWidth: Distance between margins
+  svcDecisionBoundary: Decision boundary at score zero
+  svcPredictedLabel: Predicted class (0 on boundary)
+  linear-epsilon-svr: Linear support vector regression
+  linear-epsilon-svr-note: Enter up to 64 predictor and response pairs. The fitted line minimizes squared slope divided by two plus the penalty C times the sum of residual magnitudes outside the epsilon tube. The comparison response shows the two slacks at the chosen predictor.
+  svrRows: Predictor and observed response
+  svrEpsilon: Tube half-width (ε)
+  svrQueryY: Response for checking slacks
+  svrPrediction: Fitted response
+  svrUpperTube: Upper edge of epsilon tube
+  svrLowerTube: Lower edge of epsilon tube
+  svrLossTotal: Total epsilon-insensitive loss
+  svrPositiveSlack: Slack above tube
+  svrNegativeSlack: Slack below tube
+  svm-kernels: Compare support vector kernels
+  svm-kernels-note: Enter the two coordinates of each vector. The plot varies the first coordinate of the first vector. The sigmoid similarity gives a valid kernel only for suitable parameters and data.
+  kernelFirstX: First vector, coordinate 1
+  kernelFirstY: First vector, coordinate 2
+  kernelSecondX: Second vector, coordinate 1
+  kernelSecondY: Second vector, coordinate 2
+  kernelGamma: Scale (γ)
+  kernelOffset: Offset (c)
+  kernelDegree: Polynomial degree (d)
+  kernelLinearValue: Linear kernel
+  kernelPolynomialValue: Polynomial kernel
+  kernelRbfValue: Gaussian RBF kernel
+  kernelSigmoidValue: Sigmoid similarity
+  optimizationDirection: Objective direction
+  maximizeObjective: Maximize
+  minimizeObjective: Minimize
+  linear-program-two-variables: Linear program with two decision variables
+  linear-program-two-variables-note: Enter each constraint as three numbers a, b and limit for a × x₁ + b × x₂ ≤ limit. Up to 64 inequalities are supported, with both decision variables nonnegative. The plot shows the lower and upper feasible x₂ boundaries. An open upper bound has no finite line.
+  lpConstraints: Constraint coefficients and upper limit
+  lpObjectiveX: Objective coefficient for x₁
+  lpObjectiveY: Objective coefficient for x₂
+  lpSelectedX: First decision variable (x₁)
+  lpLowerBoundary: Lower feasible x₂
+  lpUpperBoundary: Upper feasible x₂
+  lpObjectiveContour: Line at optimal objective value
+  lpStatus: Optimization result
+  lpOptimal: Finite optimum
+  lpInfeasible: Infeasible constraints
+  lpUnbounded: Unbounded objective
+  lpBestX: Optimal x₁
+  lpBestY: Optimal x₂
+  lpBestValue: Optimal objective value
+  binary-resource-allocation: Binary selection with budget and exposure limits
+  binary-resource-allocation-note: Enter up to 16 rows with value, nonnegative cost and nonnegative exposure. Each row can be selected once. The chart samples exact optima at different budgets while keeping the exposure limit fixed.
+  binaryItems: Value, cost and exposure per item
+  binaryBudget: Budget limit
+  binaryExposureLimit: Exposure limit
+  binaryBestValue: Optimal total value
+  binaryChosenRows: Selected row numbers
+  binaryEmptySelection: No items
+  binaryUsedBudget: Total cost
+  binaryUsedExposure: Total exposure
+  interpolated-order-statistic: Quantiles from ordered observations
+  interpolated-order-statistic-note: Enter up to 64 observations. The calculator sorts them and interpolates at the chosen rank. Ranks outside the sample use the nearest endpoint. Types 6 and 7 use different rank formulas.
+  quantileMethod: Interpolation method
+  weibullQuantile: Type 6 (Weibull)
+  defaultLinearQuantile: Type 7 (R default)
+  quantileRawRank: Rank before endpoint adjustment
+  quantileLowerValue: Lower sample value
+  quantileUpperValue: Upper sample value
+  quantileFraction: Interpolation fraction
+  jensen-expectation: Jensen’s inequality for an editable distribution
+  jensen-expectation-note: Enter outcomes and one nonnegative weight per outcome. The weights are normalized to sum to one. The threshold applies to the call payoff and downside loss functions.
+  partial-moments: Lower and upper partial moments
+  partial-moments-note: Enter a threshold and returns in percentage points. Use a weighted list of outcomes or a normal distribution with the selected mean and standard deviation. Order zero gives the probabilities strictly below and above the threshold.
+  partialDistribution: Return distribution
+  partialOutcomes: Weighted outcomes
+  partialNormal: Normal distribution
+  partialReturns: Return outcomes (percentage points)
+  partialNormalMean: Normal mean (percentage points)
+  partialNormalSpread: Normal standard deviation (percentage points)
+  partialThreshold: Threshold (percentage points)
+  partialOrder: Moment order
+  lowerPartialMoment: Lower partial moment
+  upperPartialMoment: Upper partial moment
+  partial-performance-ratios: Omega and Kappa ratios
+  partial-performance-ratios-note: The same return threshold defines gains and shortfalls. Omega uses the first partial moments. The order sets the root of the lower partial moment used in Kappa.
+  partialOmega: Omega ratio
+  partialKappa: Kappa ratio
+  partialExpectedReturn: Expected return (percentage points)
+  jensenFunction: Function
+  jensenSquare: Square
+  jensenCallPayoff: Call payoff
+  jensenDownsideLoss: Squared shortfall
+  jensenX: Function argument
+  jensenThreshold: Strike or target
+  jensenFunctionValue: Function value
+  jensenFunctionOfMean: Function at the mean
+  jensenMeanOfFunction: Expected function value
+  jensenMean: Mean of the outcomes
+  jensenDifference: Expected function value minus function at the mean
+  sample-performance-ratios: Sharpe and Sortino ratios from returns
+  sample-performance-ratios-note: Enter returns, a constant risk-free rate, and a target for the same period, all in percent. Sharpe uses the sample standard deviation of excess returns. Sortino uses the count of all selected observations to average squared shortfalls.
+  paired-sample-statistics: Covariance and Pearson correlation
+  ar1-sample-path: AR(1) and random-walk paths
+  ar1-sample-path-note: Enter the starting value and innovations in time order. A coefficient of one gives a random walk with the chosen drift. The long-run mean is defined when the absolute coefficient is less than one.
+  arPathInitial: Initial value
+  arPathIntercept: Intercept or drift
+  arPathCoefficient: Lagged-level coefficient (ρ)
+  arPathShocks: Innovations
+  arPathTime: Time step
+  arPathValue: Series value
+  arPathChange: Change from the previous step
+  arPathLongRunMean: Long-run mean
+  adf-unit-root-test: Augmented Dickey–Fuller test
+  adf-unit-root-test-note: Enter equally spaced observations in time order. Choose the deterministic terms and lagged differences. Reject the unit-root null when the statistic is below the selected MacKinnon critical value.
+  kpss-stationarity-test: KPSS stationarity test
+  kpss-stationarity-test-note: The test removes a constant or a linear trend and uses Bartlett weights for the long-run variance. Reject stationarity when the statistic is above the critical value.
+  pp-unit-root-test: Phillips–Perron unit-root test
+  pp-unit-root-test-note: Enter equally spaced observations in time order. The lag setting controls the Bartlett long-run variance. Reject the unit-root null when the corrected statistic falls below the critical value.
+  zivot-andrews-test: Zivot–Andrews test for one structural break
+  zivot-andrews-test-note: Enter equally spaced observations in time order. The test holds the number of lagged differences fixed and trims 15% of the sample at each end. Compare the lowest statistic to the critical value for the selected break model.
+  engle-granger-cointegration: Engle–Granger residual test
+  engle-granger-cointegration-note: Enter matched values of Y and X in each row. The chart shows residuals from Y regressed on X with an intercept. The test uses critical values for two series.
+  rootSample: Ordered observations
+  rootSampleCount: Number of observations
+  rootTestLags: Lagged differences
+  rootKpssLags: Long-run variance lags
+  rootDeterministic: Deterministic terms
+  rootNoDeterministic: None
+  rootIntercept: Intercept
+  rootTrend: Intercept and linear trend
+  rootTestStatistic: Test statistic
+  rootCritical1: 1% critical value
+  rootCritical5: 5% critical value
+  rootCritical10: 10% critical value
+  rootAdfPValue: Approximate p-value
+  rootUncorrectedStatistic: Uncorrected Dickey–Fuller statistic
+  rootShortRunVariance: Residual variance with divisor n
+  rootBreakMode: Break model
+  rootLevelBreak: Level
+  rootTrendBreak: Trend slope
+  rootBothBreaks: Level and trend slope
+  rootBreakPosition: Candidate break position
+  rootBreakCandidateStatistic: Statistic at candidate
+  rootBestBreak: Break position at minimum statistic
+  rootLevelCoefficient: Coefficient on the lagged level
+  rootLevelError: Standard error of the lagged-level coefficient
+  rootRegressionObservations: Regression observations
+  rootLongRunVariance: Estimated long-run variance
+  rootHedgeRatio: Slope of the cointegrating regression
+  rootHedgeIntercept: Intercept of the cointegrating regression
+  rootCointegrationResidual: Cointegrating residual
+  paired-sample-statistics-note: Enter one pair of observations per row, with the two values separated by spaces. Sample covariance and variance divide by n − 1. Population covariance and variance divide by n. Pearson correlation uses the same convention in both terms.
+  covariance-transformation: Covariance after scaling and shifting the inputs
+  covariance-transformation-note: Enter paired observations. The chart shows the original covariance and the covariance after multiplying and shifting each column.
+  sample-covariance-matrix: Covariance and correlation matrices
+  sample-covariance-matrix-note: Enter one observation per row and one variable per column. The chart shows the selected row of each matrix. Correlation is undefined for a column with zero variance.
+  pairMatrixObservations: Observations by variable
+  pairedObservations: Paired observations
+  pairedSampleCount: Number of pairs
+  pairVarianceConvention: Variance and covariance convention
+  pairSampleVariance: Sample (n − 1)
+  pairPopulationVariance: Population (n)
+  pairPearson: Pearson correlation
+  pairCovariance: Covariance
+  pairCovarianceMatrix: Covariance matrix
+  pairCorrelationMatrix: Correlation matrix
+  pairFirstMean: Mean of the first column
+  pairSecondMean: Mean of the second column
+  pairFirstDeviation: Standard deviation of the first column
+  pairSecondDeviation: Standard deviation of the second column
+  pairFirstScale: First column multiplier
+  pairSecondScale: Second column multiplier
+  pairFirstShift: First column shift
+  pairSecondShift: Second column shift
+  pairTransformedCovariance: Transformed covariance
+  pairMatrixRow: Matrix row
+  pairMatrixColumn: Matrix column
+  partial-correlation: Partial correlation of X and Y given Z
+  partial-correlation-note: Enter three pairwise correlations for the same variables. A point is defined where the three values form a valid correlation matrix and both conditional variances are positive.
+  pairCorrelationXY: Correlation of X and Y
+  pairCorrelationXZ: Correlation of X and Z
+  pairCorrelationYZ: Correlation of Y and Z
+  pairPartialCorrelation: Partial correlation
+  paired-active-returns: Tracking error and information ratio
+  paired-active-returns-note: Enter portfolio and benchmark returns in percent, one matched pair per row. Tracking error is the sample standard deviation of their differences. The information ratio is for the period of the supplied returns.
+  pairReturnObservations: Portfolio and benchmark returns (%)
+  activeAverageReturn: Mean active return (percentage points)
+  activeTrackingError: Tracking error (percentage points)
+  activeInformationRatio: Information ratio
+  market-capture-ratios: Upside and downside capture
+  market-capture-ratios-note: Enter one pair of portfolio and benchmark returns in percent per row. Upside uses periods with a positive benchmark return. Downside uses periods with a negative benchmark return. Each ratio uses the same averaging method for both series.
+  captureMethod: Averaging method
+  captureGeometric: Geometric
+  captureArithmetic: Arithmetic
+  upsideCapture: Upside capture (%)
+  downsideCapture: Downside capture (%)
+  captureUpCount: Periods with positive benchmark returns
+  captureDownCount: Periods with negative benchmark returns
+  portfolio-active-share: Active share from holdings weights
+  portfolio-active-share-note: Enter portfolio and benchmark weights in percent, one asset per row. Each column must sum to 100. Use zero for an asset missing from either portfolio.
+  pairWeightObservations: Portfolio and benchmark weights (%)
+  portfolioActiveContribution: Selected contribution (percentage points)
+  portfolioActiveShare: Active share (%)
+  performanceSampleReturns: Periodic returns (%)
+  performanceRiskFree: Risk-free return per period (%)
+  performanceTarget: Sortino target per period (%)
+  performanceSharpeRatio: Sharpe ratio
+  performanceSortinoRatio: Sortino ratio
+  performanceMeanReturn: Mean return (%)
+  performanceMeanExcess: Mean excess return versus risk-free (%)
+  performanceLastExcess: Last excess return versus risk-free (%)
+  performanceStandardDeviation: Sample standard deviation of excess returns (%)
+  performanceDownsideDeviation: Downside deviation relative to target (%)
+  bayes: Bayesian update for two outcomes
+  priorProbability: Prior probability P(A) (%)
+  truePositiveProbability: Evidence given A, P(B | A) (%)
+  falsePositiveProbability: Evidence given not A, P(B | ¬A) (%)
+  posteriorProbability: Posterior probability P(A | B) (%)
+  geometric-brownian-motion: Geometric Brownian motion
+  geometric-brownian-motion-note: At each day, the curves show the mean and the 5th and 95th percentiles of the model price. Drift and volatility are annual rates.
+  geometric-sde-path: Exact, Euler and Milstein paths for geometric Brownian motion
+  geometric-sde-path-note: The three solutions use the same Brownian increments. With the seed and horizon fixed, changing the step count selects a coarser or finer grid on the same path.
+  sdeHorizon: Simulation horizon (years)
+  sdeGrid: Number of time steps
+  sde4: '4'
+  sde8: '8'
+  sde16: '16'
+  sde32: '32'
+  sde64: '64'
+  sde128: '128'
+  sde256: '256'
+  sdeStep: Step
+  sdeExact: Exact price
+  sdeEuler: Euler–Maruyama price
+  sdeMilstein: Milstein price
+  sdeBrownian: Brownian motion
+  sdeElapsedYears: Elapsed years
+  sdeIncrement: Brownian increment
+  sdeStepDeviation: Increment standard deviation
+  sdeLogDrift: Annual log-price drift (%)
+  merton-jump-diffusion: Merton jump-diffusion price distribution
+  merton-jump-diffusion-note: The curves show the mean and the 5th and 95th percentiles at each day. Log price changes at jump times are normally distributed. Drift is the annual expected growth rate including jumps.
+  compound-poisson-path: Compound Poisson log-return path
+  compound-poisson-path-note: Daily jump counts are Poisson and log jump sizes are normal. The chart shows one path for the chosen seed and the model mean.
+  variance-gamma-path: Variance gamma log-return path
+  variance-gamma-path-note: Each day's gamma increment gives the elapsed time for a normal increment with drift. The chart shows one path for the chosen seed and the model mean.
+  processLogValue: Simulated cumulative log return (%)
+  processLogMean: Expected cumulative log return (%)
+  processLogVariance: Variance of cumulative log return (% squared)
+  processJumpCount: Cumulative number of jumps
+  vgDrift: Annual Brownian drift θ (%)
+  vgTimeVariance: Gamma-clock variance rate ν
+  vgOperationalTime: Simulated elapsed gamma time (years)
+  jumpArrivalRate: Average jumps per year (λ)
+  jumpLogMean: Mean log return per jump (%)
+  jumpLogDeviation: Log-return standard deviation per jump (%)
+  heston-path: Simulated price and volatility under Heston
+  heston-path-note: The two panes show one simulated year in daily steps. The same seed keeps random shocks fixed when parameters change. The variance calculation uses the full-truncation Euler scheme.
+  cir-short-rate: Simulated short rate under Cox–Ingersoll–Ross
+  cir-short-rate-note: The chart shows one simulated path and the exact expected short rate. The simulation uses daily steps with full-truncation Euler and a fixed seed.
+  cir-zero-coupon: Zero-coupon bond price under Cox–Ingersoll–Ross
+  cir-zero-coupon-note: The parameters describe the risk-neutral short rate. The chart shows the price per 100 of face value across maturities.
+  initialVolatility: Initial annual volatility (%)
+  longRunVolatility: Square root of the long-run variance (%)
+  squareRootReversion: Reversion speed per year (κ)
+  varianceNoise: Variance diffusion coefficient (ξ)
+  squareRootRateNoise: Short-rate diffusion coefficient (σ)
+  squareRootLongRunRate: Long-run short rate (%)
+  priceVarianceCorrelation: Correlation of price and variance shocks (%)
+  pathSeed: Simulation seed
+  simulatedPrice: Simulated price
+  simulatedVolatility: Simulated annual volatility (%)
+  simulatedShortRate: Simulated short rate (%)
+  expectedShortRate: Expected short rate (%)
+  cirBondPrice: Price per 100 of face value
+  ornstein-uhlenbeck: Ornstein–Uhlenbeck process
+  ornstein-uhlenbeck-note: At each day, the curves show the mean and the 5th and 95th percentiles of the model state. At zero reversion speed the state follows Brownian motion with zero drift.
+  driftRate: Annual drift (%)
+  longRunLevel: Long-run level (μ)
+  meanReversion: Reversion speed per year (θ)
+  noiseScale: Noise scale per square root of a year (σ)
+  processDay: Days since start
+  processMean: Model mean
+  processLowerPercentile: 5th percentile
+  processUpperPercentile: 95th percentile
+  vasicek-bond: Zero-coupon bond price under Vasicek
+  vasicek-bond-note: Use risk-neutral model parameters. The chart prices a bond with a face value of 100 across maturities.
+  currentShortRate: Current short rate (%)
+  longRunShortRate: Risk-neutral long-run short rate (%)
+  shortRateNoise: Short-rate noise (percentage points per square root of a year)
+  bondMaturity: Years to maturity
+  vasicekPrice: Price per 100 of face value
+  black-scholes-pde: Terms of the Black–Scholes equation for a call
+  option-gamma: Gamma of European options without dividends
+  option-gamma-note: The chart shows gamma for one long option. A short position reverses its sign.
+  gamma: Gamma (Γ)
+  option-delta: Delta of European options without dividends
+  option-vega: Vega of European options without dividends
+  option-vega-note: Vega is quoted as the price change per one percentage point of annual volatility.
+  option-theta: Theta of European options without dividends
+  option-theta-note: Theta is the price derivative with respect to elapsed calendar time, expressed per year.
+  option-rho: Rho of European options without dividends
+  option-rho-note: Rho is quoted as the price change per one percentage point of the annual risk-free rate.
+  callDelta: Call delta
+  putDelta: Put delta
+  vega: Vega per percentage point
+  callTheta: Call theta per year
+  putTheta: Put theta per year
+  callRho: Call rho per percentage point
+  putRho: Put rho per percentage point
+  sharpe: Sharpe ratio for a single period
+  annual-growth: Annual growth, AAGR and CAGR
+  compound-growth: Compound annual growth rate
+  compound-interest: Periodic and continuous compounding
+  effective-annual-interest: Effective annual interest rate
+  effectiveAnnualRate: Effective annual rate (%)
+  annual-return-sequence: Arithmetic and compound annual returns
+  annual-return-sequence-note: Enter one return per year as a percentage. The chart shows the averages for the first n years, assuming reinvestment and no external cash flows.
+  period-return-summary: Arithmetic and compounded returns
+  period-return-summary-note: Enter the return in percent for each equal-length period. The chart calculates both averages over the first n periods. The ending value assumes reinvestment with no external flows.
+  periodReturnValues: Period returns (%)
+  periodReturnCount: Periods included
+  arithmeticPeriodReturn: Arithmetic return per period (%)
+  geometricPeriodReturn: Compounded return per period (%)
+  position-exposure: Gross and net exposure
+  position-exposure-note: Enter signed position values in a common currency and scale. Long positions are positive and short positions are negative. The chart includes the first n positions. Enter positive portfolio equity to express exposure as a percentage.
+  exposurePositions: Signed position values
+  exposurePositionCount: Positions included
+  exposureNav: Portfolio equity
+  exposureGross: Gross exposure
+  exposureNet: Net exposure
+  exposureLong: Long exposure
+  exposureShort: Short exposure (absolute)
+  exposureGrossShare: Gross exposure / equity (%)
+  exposureNetShare: Net exposure / equity (%)
+  portfolio-weighted-duration: Market-value-weighted portfolio duration
+  portfolio-weighted-duration-note: Each row contains the market value and duration of one holding. Use the same duration convention and rate shock for all holdings.
+  market-cap-weights: Market-capitalization weights
+  market-cap-weights-note: Enter capitalization in the same currency and scale for every asset. The chart shows each value as a percentage of the total.
+  durationHoldings: Market value and duration by holding
+  marketCapHoldings: Capitalization by asset
+  valuationHolding: Holding
+  valuationWeight: Market-value weight (%)
+  durationContribution: Contribution to duration (years)
+  totalMarketValue: Total market value
+  portfolioWeightedDuration: Portfolio duration (years)
+  state-discounted-payoffs: Asset price from a stochastic discount factor
+  state-discounted-payoffs-note: Each row contains a probability weight, discount factor and payoff for one state. The calculator normalizes the probability weights and sums the discounted contributions.
+  statePricingRows: Probability weight, discount factor and payoff
+  statePricingIndex: State
+  statePrice: Price of one unit paid in this state
+  statePayoffContribution: Contribution to asset value
+  stateAssetValue: Asset present value
+  stateRisklessDiscount: Value of one unit in every state
+  consumption-discounted-payoffs: Asset price with consumption-based discounting
+  consumption-discounted-payoffs-note: Each row contains a probability weight, a positive ratio of future to current consumption, and a payoff. Set the time preference factor and the coefficient of relative risk aversion.
+  stateConsumptionRows: Probability weight, consumption ratio and payoff
+  stateTimePreference: Time preference factor
+  stateRiskAversion: Coefficient of relative risk aversion
+  joint-output: Joint production with fixed yields
+  joint-output-note: Enter the common input quantity and the output of each product per unit of input. The example follows both outputs on the same scale.
+  jointInputQuantity: Common input quantity
+  jointYieldA: Units of A per unit of input
+  jointYieldB: Units of B per unit of input
+  jointOutputA: Product A
+  jointOutputB: Product B
+  principal-components-sample: Principal component scores
+  principal-components-sample-note: Enter up to 64 observations with 2–8 variables per row. The calculation centers each variable and can also divide it by its sample standard deviation. Each row of the displayed loadings is one principal axis.
+  pcaObservations: Observations by row
+  pcaObservation: Observation
+  pcaComponent: Principal component
+  pcaScore: Component score
+  pcaLoadings: Principal axes
+  pcaAnalysisMatrix: Matrix used for PCA
+  pcaScaling: Variable scaling
+  pcaCovarianceScaling: Centering only
+  pcaCorrelationScaling: Standardization
+  pcaEigenvalues: Eigenvalues
+  pcaVariance: Component variance
+  pcaVarianceShare: Variance explained (%)
+  gaussian-copula-cdf: Gaussian copula probabilities
+  gaussian-copula-cdf-note: Enter the two marginal cumulative probabilities and the Gaussian correlation. The independence curve shows the product of those probabilities.
+  copulaU: Marginal cumulative probability u
+  copulaV: Marginal cumulative probability v
+  copulaJointProbability: Joint cumulative probability
+  copulaIndependentProbability: Under independence
+  market-breadth-oscillator: McClellan oscillator on an editable sample
+  market-breadth-oscillator-note: Each row contains one session’s counts of advancing and declining stocks. Use the difference or the ratio-adjusted difference multiplied by 1,000. Each EMA starts with the mean of its first full window. The initial dataset is illustrative.
+  marketBreadthCounts: Advances and declines per session
+  breadthDay: Session
+  breadthFastLength: Fast EMA period
+  breadthSlowLength: Slow EMA period
+  breadthMode: Breadth measure
+  breadthDifference: Advances minus declines
+  breadthRatio: Ratio-adjusted breadth
+  breadthValue: Breadth
+  breadthFastAverage: Fast EMA
+  breadthSlowAverage: Slow EMA
+  breadthOscillator: McClellan oscillator
+  annualReturnsInput: Annual returns (%)
+  annualReturnsCount: Number of years
+  cumulativeReturn: Cumulative return (%)
+  lorenz-curve: Lorenz curve and Gini coefficient
+  lorenz-curve-note: Enter one nonnegative income or wealth amount for each person or household. The calculation gives every entry equal weight and requires a positive total.
+  lorenzObservations: Income or wealth amounts
+  lorenzPopulationShare: Cumulative population share (%)
+  lorenzShare: Cumulative income or wealth share (%)
+  equalityShare: Equality line (%)
+  giniCoefficient: Gini coefficient (0–1)
+  lorenzArea: Area under the Lorenz curve
+  lorenzGap: Area between the curve and the equality line
+  market-concentration: Herfindahl-Hirschman index
+  market-concentration-note: Enter the sizes or shares of all firms in the market. Shares are normalized to 100%. The first firm receives the selected fraction of the second firm's share.
+  marketWeights: Firm sizes or shares
+  marketTransfer: Second firm's share transferred (%)
+  marketHHI: Starting HHI
+  futureHHI: HHI after transfer
+  hhiChange: Change in HHI
+  portfolio-variance: Variance of a two-asset portfolio
+  portfolioDeviationPercent: Portfolio standard deviation (%)
+  portfolio-covariance: Portfolio variance from a covariance matrix
+  portfolio-covariance-note: Enter 2–12 decimal weights that sum to one, one per line. Enter the covariance matrix with one row per line and entries separated by spaces. It must be symmetric and positive semidefinite. The weight shift transfers weight from the last asset to the first.
+  long-only-efficient-frontier: Efficient frontier for a minimum return
+  long-only-efficient-frontier-note: Enter the expected returns in percent for 2–6 assets and their covariance matrix in decimal units. The calculation finds the lowest volatility that meets or exceeds the required return, with nonnegative weights that sum to one.
+  long-only-mean-variance: Mean–variance portfolio weights
+  long-only-mean-variance-note: Enter the expected returns in percent for 2–6 assets and their covariance matrix in decimal units. The return multiplier is zero at minimum variance. Higher values reward expected return.
+  allocationMeanReturns: Expected asset returns (%)
+  allocationTargetReturn: Required portfolio return (%)
+  allocationReturnReward: Return multiplier (λ)
+  allocationSelectedReturn: Expected portfolio return (%)
+  allocationWeights: Portfolio weights in input order (%)
+  allocationObjective: Minimum objective value
+  allocationAsset: Asset number
+  risk-budget-portfolio: Portfolio weights and risk contributions
+  risk-budget-portfolio-note: Enter a positive definite covariance matrix for 2–12 assets and a positive risk budget for each asset. Equal budgets give risk parity. The chart compares each asset’s share of capital with its share of portfolio risk.
+  allocationRiskBudgets: Target risk budgets
+  allocationAssetWeight: Capital weight (%)
+  allocationAssetRiskShare: Share of portfolio risk (%)
+  black-litterman-returns: Black–Litterman prior and posterior returns
+  black-litterman-returns-note: Enter benchmark weights that sum to one and a return covariance matrix in decimal units. Each view is a row of asset exposures with a target excess return in percent. View error covariances use decimal units squared. The prior scale represents uncertainty in the equilibrium returns.
+  allocationBenchmark: Benchmark weights (decimal)
+  allocationRiskAversion: Market risk aversion (δ)
+  allocationPriorScale: Prior covariance scale (τ)
+  allocationViews: View exposures (P)
+  allocationViewReturns: View excess returns (%)
+  allocationViewCovariance: View error covariance (Ω)
+  allocationPriorReturn: Equilibrium excess return (%)
+  allocationPosteriorReturn: Posterior excess return (%)
+  weighted-observations: Weighted mean and contributions
+  weighted-observations-note: Enter one value and one nonnegative weight per observation. The calculator divides each weight by the total before averaging.
+  weightedValues: Values to average
+  weightedMasses: Weights or amounts
+  weightedObservation: Observation number
+  weightedObservationMean: Weighted mean
+  weightedObservationContribution: Selected contribution
+  weightedObservationShare: Selected weight as a fraction
+  weightedTotalMass: Sum of weights
+  weightedTotalProduct: Sum of weighted values
+  weightedObservationProduct: Selected weighted value
+  weightedPairs: Amount and weight (%) per row
+  normalizedMinMax: "Min-max scaled value"
+  normalizedStandardScore: Population z-score
+  normalizedDecimal: Decimal-scaled value
+  normalizedRobust: "Value scaled by the median and IQR"
+  normalizedLogarithm: "Natural log of 1 + x"
+  normalizationValue: "Observation before scaling"
+  interpolationNodes: "Interpolation nodes (x and y per row)"
+  interpolationShape: "Gaussian basis shape (ε)"
+  interpolationX: "Interpolation point (x)"
+  interpolationLinear: "Piecewise linear"
+  interpolationPolynomial: "Lagrange polynomial"
+  interpolationCubic: "Natural cubic spline"
+  interpolationRadial: "Gaussian radial basis"
+  sample-interpolation-note: "Edit up to twelve nodes with distinct x coordinates. Interpolation covers the interval between the first and last node. The Gaussian result requires a well-conditioned system."
+  equityTrendValues: "Positive equity values (one per period)"
+  equityObservationsPerYear: "Observations per year"
+  equityLogObservation: "Log equity relative to the initial value"
+  equityLogFitted: "Fitted log equity"
+  equityTrendSlope: "Log equity trend slope"
+  equitySlopeError: "Standard error of the slope"
+  equityResidualScale: "Residual standard deviation"
+  equityRawRatio: "Raw K-ratio"
+  equityAdjustedRatio: "Adjusted K-ratio (2013)"
+  vomma: "Vomma (per percentage point squared)"
+  optionSpotBump: "Spot price bump (h)"
+  estimatedOptionGamma: "Gamma from centered delta differences"
+  optionReferenceSpot: "Reference spot price"
+  optionLinearApproximation: "First-order price approximation"
+  optionQuadraticApproximation: "Second-order price approximation"
+  brownianObservation: "Observed Brownian value under P"
+  physicalBrownianDensity: "Brownian density under P"
+  riskNeutralBrownianDensity: "Density of the same variable under Q"
+  equivalentBrownianValue: "Shifted Brownian value under Q"
+  riskNeutralLikelihood: "Likelihood ratio dQ/dP"
+  marketPriceOfRisk: "Market price of risk"
+  riskNeutralSpotExpectation: "Expected spot under Q"
+  riskNeutralPayoffRows: "Risk-neutral weight and payoff per state"
+  vixNearQuotes: "Near-term strike, call midpoint and put midpoint per row"
+  vixNextQuotes: "Next-term strike, call midpoint and put midpoint per row"
+  vixNearDays: "Days to near expiry"
+  vixNextDays: "Days to next expiry"
+  vixNearRate: "Near-term annual rate (%)"
+  vixNextRate: "Next-term annual rate (%)"
+  vixTargetDays: "Target horizon (days)"
+  vixInterpolated: "Interpolated annualized volatility (%)"
+  vixNearVolatility: "Near-term annualized volatility (%)"
+  vixNextVolatility: "Next-term annualized volatility (%)"
+  vixNearForward: "Near-term forward index"
+  vixNextForward: "Next-term forward index"
+  vixNearReference: "Near-term reference strike"
+  vixNextReference: "Next-term reference strike"
+  vix-option-strips-note: "The example starts with synthetic option midpoints. Enter the strikes selected for each expiry. The 30-day value uses the variance interpolation from the Cboe methodology."
+  breakEvenFixedCosts: "Fixed costs"
+  breakEvenUnitPrice: "Selling price per unit"
+  breakEvenVariableCost: "Variable cost per unit"
+  breakEvenQuantity: "Units sold"
+  breakEvenRevenue: "Sales revenue"
+  breakEvenTotalCost: "Total cost"
+  breakEvenProfit: "Profit"
+  breakEvenUnitContribution: "Contribution margin per unit"
+  breakEvenContributionRatio: "Contribution margin (%)"
+  breakEvenUnits: "Break-even quantity"
+  breakEvenRevenueTarget: "Break-even sales revenue"
+  marginRevenue: "Revenue"
+  marginDirectCosts: "Cost of goods sold"
+  marginOperatingCosts: "Operating expenses"
+  marginOtherCosts: "Net costs below operating profit"
+  marginGrossPercent: "Gross margin (%)"
+  marginOperatingPercent: "Operating margin (%)"
+  marginNetPercent: "Net margin (%)"
+  marginGrossProfit: "Gross profit"
+  marginOperatingProfit: "Operating profit"
+  marginNetProfit: "Net profit"
+  insurancePremium: "Earned premiums"
+  insuranceClaims: "Incurred claims"
+  insuranceClaimExpenses: "Loss adjustment expenses"
+  insuranceUnderwritingExpenses: "Underwriting expenses"
+  insuranceInvestmentIncome: "Net investment income"
+  insuranceLossRatio: "Loss ratio (%)"
+  insuranceExpenseRatio: "Expense ratio (%)"
+  insuranceInvestmentRatio: "Investment income ratio (%)"
+  insuranceCombinedRatio: "Combined ratio (%)"
+  insuranceOperatingRatio: "Operating ratio (%)"
+  accrualAnnualRate: "Annual interest rate (%)"
+  accrualDays: "Elapsed days by the chosen convention"
+  accrualBasis: "Year basis"
+  accrual360: "360 days"
+  accrual365: "365 days"
+  accrualInterest: "Accrued interest"
+  basketPrices: "Base price, current price and base quantity per row"
+  basketPriceIndex: "Fixed-basket price index"
+  basketItemIndex: "Selected item price index"
+  basketBaseCost: "Basket cost at base prices"
+  basketCurrentCost: "Basket cost at current prices"
+  orderBookRows: "Bid price, bid size, ask price and ask size per level"
+  bookDepth: "Number of order book levels"
+  bookRawImbalance: "Raw volume imbalance"
+  bookNormalizedImbalance: "Volume imbalance as a fraction"
+  bookDistanceWeightedImbalance: "Distance-weighted volume imbalance"
+  bookBidSize: "Total bid size"
+  bookAskSize: "Total ask size"
+  attributionGroups: "Portfolio weight, benchmark weight, portfolio return (%) and benchmark return (%) per row"
+  attributionAllocation: "Allocation contribution (%)"
+  attributionSelection: "Selection contribution (%)"
+  attributionInteraction: "Interaction contribution (%)"
+  attributionActiveReturn: "Total active return (%)"
+  spectrumBin: "Frequency bin (k)"
+  spectrumInterval: "Sampling interval"
+  spectrumDensity: "One-sided power spectral density"
+  spectrumFrequency: "Frequency (cycles per time unit)"
+  spectrumReal: "Real DFT component"
+  spectrumImaginary: "Imaginary DFT component"
+  spectrumMagnitude: "DFT magnitude"
+  fourierHarmonics: "Number of harmonics"
+  fourierAngle: "Phase angle (radians)"
+  fourierReconstruction: "Reconstructed signal"
+  fourierCosineCoefficient: "Cosine coefficient of the selected harmonic"
+  fourierSineCoefficient: "Sine coefficient of the selected harmonic"
+  spectrumPairs: "Paired signals (one each per row)"
+  spectrumSegment: "Samples per segment"
+  coherence: "Magnitude-squared coherence"
+  spectrumCrossPower: "Cross spectral density magnitude"
+  spectrumCrossReal: "Real cross spectral density"
+  spectrumCrossImaginary: "Imaginary cross spectral density"
+  spectrumPhase: "Cross spectrum phase (radians)"
+  welch-coherence-note: "Use equally spaced paired observations and at least two complete segments. The estimate removes each segment mean and applies a periodic Hann window with half overlap."
+  entropySupport: "Possible outcomes (distinct values)"
+  entropyTargetMean: "Target mean"
+  entropySelectedProbability: "Probability of the selected outcome"
+  entropySelectedOutcome: "Selected outcome"
+  entropyExpectedValue: "Calculated mean"
+  entropyNats: "Shannon entropy (nats)"
+  waveletScale: "Scale (a)"
+  waveletCenter: "Wavelet center (b)"
+  waveletSample: "Sample time for the basis value"
+  waveletContinuousCoefficient: "Continuous wavelet coefficient"
+  waveletBasisValue: "Wavelet basis value at selected sample"
+  continuous-wavelet-note: "The example uses a Mexican hat wavelet and unit-spaced samples. The signal is treated as zero outside the entered sample."
+  waveletLevel: "Decomposition level"
+  waveletApproximation: "Haar approximation coefficient"
+  waveletDetail: "Haar detail coefficient"
+  networkSamples: "Training rows (features, then target)"
+  networkHidden: "Hidden layer (weights, then bias per row)"
+  networkOutput: "Output weights, then output bias"
+  networkLoss: "Loss function"
+  networkMse: "Mean squared error"
+  networkCrossEntropy: "Binary cross-entropy"
+  networkObservation: "Training observation"
+  networkUnit: "Hidden neuron number"
+  networkLearningRate: "Learning rate (η)"
+  networkInitialLoss: "Loss before update"
+  networkUpdatedLoss: "Loss after one update"
+  networkHiddenLogit: "Selected hidden pre-activation"
+  networkHiddenActivation: "Selected hidden activation"
+  networkHiddenDelta: "Selected hidden error signal"
+  networkOutputDelta: "Output error signal"
+  networkWeightGradient: "Gradient of the first input weight"
+  networkBiasGradient: "Gradient of the hidden bias"
+  networkOriginalPrediction: "Prediction before update"
+  networkUpdatedPrediction: "Prediction after update"
+  neural-network-backpropagation-note: "The network has a sigmoid hidden layer and one sigmoid output. Enter target values between 0 and 1. The chart compares the initial loss with the loss after one batch update."
+  haar-decomposition-note: "The Haar transform pairs adjacent samples at each level. An unpaired last sample is repeated."
+  covariance-from-correlation: Covariance from correlation and volatility
+  allocationPairCorrelation: Correlation between the assets
+  long-only-tangency: Portfolio with the highest Sharpe ratio
+  long-only-tangency-note: Enter the returns and a positive definite covariance matrix for 2–6 assets, all for the same period. The weights are nonnegative and sum to one. The chart varies the risk-free rate across the range of entered returns.
+  allocationRiskFree: Periodic risk-free rate (%)
+  allocationSharpeRatio: Maximum Sharpe ratio
+  two-asset-centered-var: Portfolio VaR with zero-mean joint normal returns
+  two-asset-centered-var-note: Enter both assets’ loss VaR at the same horizon and confidence level, in percentage points. The weights sum to one. The calculation assumes jointly normal returns with zero means.
+  allocationFirstVar: Asset A VaR (percentage points)
+  allocationSecondVar: Asset B VaR (percentage points)
+  allocationPortfolioVar: Portfolio VaR (percentage points)
+  weighted-capital-cost: Weighted average cost of capital
+  weighted-capital-cost-note: The debt share is market debt value divided by the combined market value of debt and equity. Enter the costs and marginal tax rate in percent for the same period.
+  capitalDebtShare: Debt share of capital (%)
+  capitalEquityCost: Cost of equity (%)
+  capitalDebtCost: Before-tax cost of debt (%)
+  capitalWeightedCost: Weighted cost of capital (%)
+  capitalAfterTaxDebtCost: After-tax cost of debt (%)
+  capitalEquityContribution: Weighted equity cost (percentage points)
+  capitalDebtContribution: Weighted debt cost (percentage points)
+  weights: Initial portfolio weights
+  covarianceMatrix: Covariance matrix of returns in decimal units
+  weightShift: Weight transferred from last asset to first (percentage points)
+  normal-tail-risk: VaR and expected shortfall for normal returns
+  normal-tail-risk-note: The model sums independent normally distributed returns over the selected number of equal periods. Enter mean and standard deviation per period. Losses are expressed in percent of the position value.
+  riskHorizon: Number of periods
+  meanReturn: Mean return for the period (%)
+  returnDeviation: Return standard deviation for the period (%)
+  riskConfidence: Confidence level (%)
+  tailVar: VaR (%)
+  tailExpectedShortfall: Expected shortfall (%)
+  sample-tail-risk: VaR and expected shortfall of the example losses
+  sample-tail-risk-note: Enter up to 250 losses in percent, one per line. Negative losses represent gains.
+  lossObservations: Observed losses (%)
+  normal-test-p-value: P-values for a standard normal test statistic
+  normal-test-p-value-note: The direction of the alternative hypothesis determines which p-value to use. These curves assume a standard normal null distribution.
+  testStatistic: Observed z statistic
+  upperPValue: Upper-tail p-value
+  lowerPValue: Lower-tail p-value
+  twoSidedPValue: Two-sided p-value
+  firstWeight: Weight of asset A (%)
+  firstVolatility: Return volatility of asset A (%)
+  secondVolatility: Return volatility of asset B (%)
+  returnCovariance: Return covariance (decimal units squared)
+  portfolioVariance: Portfolio variance
+  principal: Initial principal
+  nominalRate: Nominal annual rate (%)
+  compoundsPerYear: Compounding periods per year
+  periodicAmount: Amount with periodic compounding
+  continuousAmount: Amount with continuous compounding
+  adjusted-present-value: Adjusted present value by year
+  cash-flow-bond: Bond price and yield sensitivity
+  cash-flow-bond-note: Enter one cash flow per payment period and include redemption in the final cash flow. The annual yield is compounded at the payment frequency.
+  effective-bond-risk: Effective duration and convexity
+  effective-bond-risk-note: Enter the model prices after equal downward and upward yield-curve shifts. Each price can reflect the effect of the shifted curve on the bond's cash flows.
+  bondCashFlows: Cash flows by payment period
+  bondPaymentsPerYear: Payments per year
+  bondYield: Annual yield (%)
+  bondPrice: Bond price
+  bondMacaulayDuration: Macaulay duration (years)
+  bondModifiedDuration: Modified duration (years)
+  bondAnalyticConvexity: Convexity (years squared)
+  bondDollarDuration: Approximate price drop per percentage point
+  bondDv01: Approximate price drop per basis point
+  bondPriceDropBp: Price drop for an upward one-basis-point move
+  bondBasePrice: Current bond price
+  bondLowerYieldPrice: Price after a downward yield shift
+  bondHigherYieldPrice: Price after an upward yield shift
+  bondYieldShock: Size of each curve shift (basis points)
+  bondEffectiveDuration: Effective duration (years)
+  bondEffectiveConvexity: Effective convexity (years squared)
+  fx-forward-prices: FX forward prices under covered interest parity
+  fx-forward-premium: Quoted FX forward premium
+  fx-forward-premium-note: Use the same quote convention for spot and forward. Annualization uses the selected number of days per year and simple scaling.
+  fxMaturityDays: Days until maturity
+  fxDaysPerYear: Day-count convention
+  fxDayCount360: Actual/360
+  fxDayCount365: Actual/365
+  fxTermPremium: Forward premium for the term (%)
+  fxAnnualizedPremium: Simple annualized forward premium (%)
+  futures-cash-and-carry: Fair futures price and carry payoff
+  futures-cash-and-carry-note: Enter all prices and cash amounts per unit. Net cash received at expiry is positive for dividends and negative for storage costs. Borrowing and lending use the same simple rate. The payoff excludes trading fees and margin costs.
+  carrySpot: Current spot price
+  carryMarketFutures: Observed futures price
+  carryFundingRate: Annual simple funding rate (%)
+  carryYears: Years to expiry
+  carryNetReceipts: Net cash received at expiry
+  carryFairFutures: Fair futures price
+  carryObservedBasis: Observed futures price minus spot
+  carryFinancingCost: Funding cost
+  carryProfit: Cash-and-carry payoff
+  carryReverseProfit: Reverse cash-and-carry payoff
+  fx-forward-prices-note: Enter quote currency units per unit of base currency. The curves apply simple interest, annual compounding and continuous compounding to the rates you enter.
+  covered-fx-arbitrage: Covered FX cash flows
+  covered-fx-arbitrage-note: Both directions use the same starting notional in quote currency, with the entered money-market rates and forward price. The calculation uses a single lending and borrowing rate per currency and omits fees.
+  implied-forward-rate: Forward interest rate from two spot rates
+  implied-forward-rate-note: Enter annually compounded spot rates and their maturities in years. The forward rate applies from the first maturity to the second.
+  fxSpotRate: Spot rate (quote per base)
+  fxQuoteRate: Quote currency annual rate (%)
+  fxBaseRate: Base currency annual rate (%)
+  fxYears: Time to settlement (years)
+  fxForwardSimple: Forward rate with simple interest
+  fxForwardAnnual: Forward rate with annual compounding
+  fxForwardContinuous: Forward rate with continuous compounding
+  fxForwardPoints: Forward minus spot with simple interest
+  fxObservedForward: Observed forward rate (quote per base)
+  fxQuoteNotional: Starting notional in quote currency
+  quoteBorrowingProfit: Profit from borrowing quote currency
+  baseBorrowingProfit: Profit from borrowing base currency
+  nearSpotRate: Earlier maturity spot rate (%)
+  farSpotRate: Later maturity spot rate (%)
+  nearMaturity: Earlier maturity (years)
+  farMaturity: Later maturity (years)
+  forwardRate: Implied annual forward rate (%)
+  fx-expected-spot: Expected spot rate implied by uncovered parity
+  fx-expected-spot-note: The calculation equates expected currency returns under uncovered interest parity with a zero risk premium. The rates use simple interest over the selected period.
+  fxExpectedSpot: Expected future spot (quote per base)
+  fxExpectedChange: Expected spot change (%)
+  fra-settlement: Forward rate agreement settlement
+  fra-settlement-note: The cash flow is shown for the party receiving floating and paying fixed. The start-of-period settlement discounts the end-of-period interest difference at the reset rate.
+  fraPrincipal: Notional principal
+  fraContractRate: Fixed rate (%)
+  fraResetRate: Reset rate (%)
+  fraDays: Days in the rate period
+  fraBasis: Days per year for accrual
+  fraStartPayment: Payment at the start of the period
+  fraEndPayment: Interest difference at the end of the period
+  hull-white-rate: Hull–White short-rate distribution
+  hull-white-rate-note: Enter one drift intercept and one volatility per year. Each series keeps its final value in later years. The curves show the model mean and the 5th and 95th percentiles in percent.
+  hull-white-bond: Hull–White zero-coupon price
+  hull-white-bond-note: The model discounts at the short rate under the stated risk-neutral parameters. Enter one drift intercept and one volatility per year. Each series keeps its final value in later years.
+  hwSpeed: Mean-reversion speed per year (a)
+  hwTheta: Annual drift intercepts (percentage points per year)
+  hwVolatility: Annual volatilities (percentage points)
+  hwYears: Horizon (years)
+  hwDeviation: Short-rate standard deviation (percentage points)
+  hwBondPrice: Zero-coupon price per 100
+  hwIntercept: Bond coefficient A
+  hwExposure: Bond coefficient B
+  hjm-forward-rate: Forward rate in a one-factor HJM model
+  hjm-forward-rate-note: The forward-rate volatility decays exponentially with remaining maturity. The drift follows the HJM restriction under the risk-neutral measure. The curves show rates in percent.
+  forward-market-model: Lognormal forward-rate model
+  forward-market-model-note: Enter one constant loading per independent Brownian factor. This example models a single positive forward rate. Its proportional drift is zero under its own forward measure.
+  initialForwardRate: Initial forward rate (%)
+  hjmVolatility: Volatility at zero remaining maturity (percentage points)
+  hjmMaturity: Forward rate maturity (years)
+  hjmYears: Elapsed time (years)
+  hjmDrift: Forward-rate drift (percentage points per year)
+  hjmInstantVolatility: Instantaneous forward-rate volatility (percentage points)
+  marketForwardDrift: Proportional drift (% per year)
+  marketForwardLoadings: Factor loadings (%)
+  marketForwardYears: Elapsed time (years)
+  marketForwardVolatility: Combined proportional volatility (%)
+  expected-utility-lottery: Expected utility and certainty equivalent
+  expected-utility-lottery-note: Enter one payoff and one probability weight per row. Weights are normalized to sum to one. The graph shows positive-probability outcomes ordered by payoff.
+  utility-square-root-example: Square-root utility of the lottery
+  utility-log-example: Logarithmic utility of the investments
+  utility-exponential-example: Exponential utility with a = 0.5
+  wealth-utility-curve: Utility and marginal utility of wealth
+  wealth-utility-curve-note: Choose a utility function. Coefficient a sets the slope for linear and quadratic utility, the absolute aversion for exponential utility, or the relative aversion for power utility. Coefficient b sets the linear intercept or the quadratic penalty.
+  utilityKind: Utility function
+  utilityLinear: Linear
+  utilityQuadratic: Quadratic
+  utilityExponential: Exponential
+  utilitySquareRoot: Square root
+  utilityLogarithm: Natural logarithm
+  utilityCrra: Power with constant relative risk aversion
+  utilityWealth: Wealth (w)
+  utilityA: Coefficient a
+  utilityB: Coefficient b
+  utilityLevel: Utility
+  utilityMarginal: Marginal utility
+  utilityAbsoluteAversion: Absolute risk aversion
+  utilityRelativeAversion: Relative risk aversion
+  utilityPayoffs: Payoffs
+  utilityOutcomeWeights: Probability weights
+  utilityGuaranteedWealth: Guaranteed payoff
+  utilityOutcomeIndex: Outcome number
+  utilityOfOutcome: Utility of the selected payoff
+  expectedUtility: Expected utility
+  utilityOfGuaranteedWealth: Utility of the guaranteed payoff
+  utilitySelectedWealth: Selected payoff
+  utilitySelectedProbability: Selected probability
+  utilityExpectedWealth: Expected payoff
+  utilityOfExpectedWealth: Utility of expected payoff
+  utilityCertaintyEquivalent: Certainty equivalent
+  utilityRiskPremium: Risk premium
+  normal-expected-value: Expected value of a normal variable
+  normal-expected-value-note: The upper curve is the outcome times its density. Its integral over the real line equals the displayed mean. The lower curve is the probability density.
+  normalExpectationIntegrand: Outcome × density
+  normalExpectedValue: Expected value
+  expectation-properties: Linearity of expectation and independent products
+  expectation-properties-note: Enter the means of X and Y. The product uses the assumption that X and Y are independent. The sum and linear combination apply to dependent variables as well.
+  expectationX: Mean of X
+  expectationY: Mean of Y
+  expectationXCoefficient: Coefficient a
+  expectationYCoefficient: Coefficient b
+  expectedLinearCombination: Expected linear combination
+  expectedSum: Expected sum
+  expectedIndependentProduct: Expected product under independence
+  expected-return-scenarios: Expected return across the three scenarios
+  mean-variance-utility: Mean–variance utility of a portfolio
+  mean-variance-utility-note: Enter expected return and volatility in percent. The calculation squares volatility in decimal units and reports utility and its risk penalty in percentage points.
+  utilityMeanReturn: Expected return (%)
+  utilityVolatility: Volatility (%)
+  utilityVarianceAversion: Risk aversion (λ)
+  meanVarianceUtility: Mean–variance utility (pp)
+  utilityPenalty: Risk penalty (pp)
+  discounted-benefit-cost: Discounted benefits, costs and their ratio
+  discounted-cash-flow-value: Present value of cash flows and terminal value
+  discounted-cash-flow-value-note: Enter one cash flow at the end of each period. The terminal value arrives at the end of the last period. Set it to zero for a finite stream of payments.
+  valuationCashFlows: Cash flows in time order
+  valuationTerminalValue: Terminal value at the end of the last period
+  valuationFlowPv: Present value of the entered cash flows
+  valuationTerminalPv: Present value of the terminal value
+  valuationTotal: Total present value
+  dividend-growth-value: Dividend discount valuation
+  dividend-growth-value-note: The stable growth rate must be below the discount rate. Set the early-growth years to zero for constant growth. The H-model assumes linear growth deceleration over the selected transition years.
+  dividendValuationMethod: Dividend model
+  dividendTwoStage: Two-stage or constant growth
+  dividendHModel: H-model
+  dividendLastPaid: Last annual dividend per share
+  dividendInitialGrowth: Initial dividend growth (%)
+  dividendStableGrowth: Stable dividend growth (%)
+  dividendHighGrowthYears: Early-growth or transition years
+  dividendDiscountRate: Annual cost of equity (%)
+  dividendValue: Estimated value per share
+  dividendNext: Dividend next year
+  dividendTerminalValue: Terminal value at the end of the explicit forecast
+  dividendStableComponent: Present value of the stable stage
+  dividendGrowthComponent: Present value from the initial stage
+  equivalent-annual-annuity: Equivalent annual annuity
+  equivalent-annual-annuity-note: Enter each project's present value and life in years. The calculation gives the constant end-of-year payment with the same present value at the chosen discount rate.
+  annualAnnuityFirstPv: Present value of project A
+  annualAnnuitySecondPv: Present value of project B
+  annualAnnuityFirstYears: Life of project A (years)
+  annualAnnuitySecondYears: Life of project B (years)
+  annualAnnuityFirst: Annual amount for project A
+  annualAnnuitySecond: Annual amount for project B
+  annualAnnuityFirstFactor: Annuity factor for project A
+  annualAnnuitySecondFactor: Annuity factor for project B
+  equivalent-annual-cost: Equivalent annual cost
+  variance-swap-settlement: Variance swap settlement from prices
+  variance-swap-settlement-note: Enter equally spaced prices in chronological order. The calculation averages squared log returns, annualizes them and compares the result with the squared strike volatility expressed as a decimal.
+  variance-swap-fair-strike: Fair variance strike under Black–Scholes
+  variance-swap-fair-strike-note: The model uses a constant diffusion volatility, interest rate and dividend yield. The discretely sampled strike also includes the squared expected log return between observations.
+  swapObservedPrices: Consecutive observed prices
+  swapAnnualPeriods: Observations per year
+  swapVolatilityStrike: Strike volatility (%)
+  swapVarianceNotional: Currency per unit of decimal variance
+  swapSettlement: Long variance payoff
+  swapLastLogReturn: Last log return (%)
+  swapRealizedVariance: Annualized realized variance
+  swapObservedVolatility: Annualized realized volatility (%)
+  swapVarianceStrike: Strike variance
+  swapDiffusionVolatility: Annual diffusion volatility (%)
+  swapRiskFreeRate: Annual continuous risk-free rate (%)
+  swapDividendYield: Annual continuous dividend yield (%)
+  swapContinuousVolatility: Continuous fair strike volatility (%)
+  swapDiscreteVolatility: Discrete fair strike volatility (%)
+  swapContinuousVariance: Continuous fair strike variance
+  swapDiscreteVariance: Discrete fair strike variance
+  equivalent-annual-cost-note: Enter each project's initial cost, life and recurring annual cost. The recurring cost is added to the annualized upfront cost.
+  annualAnnuityFirstRecurring: Annual operating cost for A
+  annualAnnuitySecondRecurring: Annual operating cost for B
+  aged-receivable-reserve: Allowance for doubtful accounts by aging
+  aged-receivable-reserve-note: Enter one outstanding balance and expected loss rate in percent per age group. A credit balance in the existing allowance is positive. The adjustment brings it to the selected target balance.
+  receivableAging: Receivable balance and loss rate by group
+  receivableExistingReserve: Existing allowance balance
+  receivableGroupCount: Number of groups included
+  receivableTargetReserve: Target allowance balance
+  receivableAdjustment: Required adjustment
+  discounted-benefit-cost-note: List one annual benefit or recurring cost per row in the same monetary units. Each item is paid at the end of every project year. The initial cost is paid today.
+  bcr-infrastructure-example: Infrastructure project
+  bcr-launch-example: Product launch
+  bcr-trading-system-example: Trading system investment
+  annualBenefitItems: Annual benefit items
+  annualCostItems: Recurring annual cost items
+  benefitInitialCost: Initial cost
+  benefitYears: Project length (years)
+  benefitDiscountRate: Annual discount rate (%)
+  discountedBenefits: Present value of benefits
+  discountedCosts: Present value of costs
+  benefitCostRatio: Benefit-cost ratio
+  benefitNetValue: Net present value
+  real-gdp-growth: Real GDP and GDP growth
+  real-gdp-growth-note: Enter both nominal GDP figures in the same units and both price deflators as indices on the same reference base. A deflator of 105 uses 100 as the reference level.
+  previousNominalGdp: Previous nominal GDP
+  currentNominalGdp: Current nominal GDP
+  previousGdpDeflator: Previous GDP deflator
+  currentGdpDeflator: Current GDP deflator
+  previousRealGdp: Previous real GDP
+  currentRealGdp: Current real GDP
+  realGdpChange: Real GDP growth (%)
+  nominalGdpChange: Nominal GDP growth (%)
+  median-income-outlier: Median and mean with one high income
+  markov-state-probability: State probabilities in a Markov chain
+  markov-state-probability-note: Each row gives the probabilities of moving from one state to the others and must sum to one. Enter the same number of initial probabilities. Step zero is the initial distribution.
+  hidden-markov-filter: Filtering states of a hidden Markov model
+  hidden-markov-filter-note: Rows of the transition and emission matrices sum to one. Enter observations as column numbers in the emission matrix. Observation 1 uses the initial distribution. Each posterior uses observations through the selected step.
+  markovTransitions: Transition probabilities
+  markovInitial: Initial state probabilities
+  markovSelectedState: State number
+  markovStep: Transition step
+  markovStateProbability: Selected state probability
+  markovDistribution: All state probabilities
+  hmmEmissions: Emission probabilities
+  hmmObservations: Observed symbol numbers
+  hmmStep: Observation number
+  hmmPriorProbability: Probability before the observation
+  hmmPosteriorProbability: Updated probability
+  hmmPosteriorStates: Updated probabilities of all states
+  hmmLogLikelihood: Log likelihood through this observation
+  markov-decision-values: State values and policy improvement
+  markov-decision-values-note: Use one row per state. The two transition matrices describe the two actions. Rewards and policy probabilities each have one column per action. The curves show finite-horizon values from zero terminal value. The table gives exact infinite-horizon values for the supplied policy and its greedy improvement.
+  mdpFirstTransitions: Transitions under action 1
+  mdpSecondTransitions: Transitions under action 2
+  mdpRewards: Expected rewards by state and action
+  mdpPolicy: Action probabilities in the policy
+  mdpDiscount: Discount factor (γ)
+  mdpIteration: Horizon (steps)
+  mdpFinitePolicyValue: Value under the supplied policy
+  mdpFiniteOptimalValue: Highest value over actions
+  mdpPolicyValues: Infinite-horizon state values
+  mdpActionValues: Infinite-horizon action values
+  mdpGreedyActions: Greedy action in each state
+  temporal-difference-updates: One-step TD, SARSA and Q-learning updates
+  temporal-difference-updates-note: Select the next action for SARSA. Q-learning uses the highest next action value. Set the next values to zero for a terminal state.
+  tdCurrentValue: Current state value
+  tdNextValue: Next state value
+  tdCurrentActionValue: Current action value
+  tdNextActionValues: Action values in the next state
+  tdNextAction: Next action selected
+  tdReward: Reward on the transition
+  tdLearningRate: Learning rate (α)
+  tdUpdatedValue: Updated state value
+  tdUpdatedSarsa: Updated action value (SARSA)
+  tdUpdatedQLearning: Updated action value (Q-learning)
+  tdValueTarget: TD target
+  tdSarsaTarget: SARSA target
+  tdQLearningTarget: Q-learning target
+  gradient-optimization: Gradient updates on a squared-error example
+  gradient-optimization-note: Each method fits one constant to the entered targets. Full gradient descent uses every target, SGD draws one and the other methods draw the selected batch size. Draws are reproducible and distinct within each batch. Adam uses both decay controls.
+  optimizerMethod: Update method
+  optimizerFullGradient: Full gradient descent
+  optimizerStochastic: Stochastic gradient descent
+  optimizerMiniBatch: Mini-batch gradient descent
+  optimizerMomentum: Momentum
+  optimizerNesterov: Nesterov momentum
+  optimizerAdaGrad: AdaGrad
+  optimizerRmsProp: RMSProp
+  optimizerAdam: Adam
+  optimizerObservations: Target values
+  optimizerInitial: Initial estimate
+  optimizerRate: Learning rate (η)
+  optimizerBatchSize: Batch size
+  optimizerDecay: First decay coefficient
+  optimizerSecondDecay: Second Adam decay coefficient
+  optimizerStep: Training step
+  optimizerEstimate: Estimate
+  optimizerLoss: Half the mean squared error
+  optimizerGradient: Gradient used in the last update
+  optimizerOptimum: Exact minimizer of the sample loss
+  penalized-position-loss: Scenario loss and expected penalized loss
+  penalized-position-loss-note: Each scenario supplies the payoff per unit of position. The calculation gives each scenario equal probability and adds the quadratic penalty to every loss.
+  positionScenarioReturns: Scenario payoffs per position unit
+  positionSize: Position size
+  positionPenalty: Penalty coefficient (λ)
+  lossScenario: Scenario number
+  positionScenarioLoss: Selected scenario loss
+  positionExpectedLoss: Expected loss
+  fibonacci-retracement-level: Retracement price
+  fibonacci-retracement-level-note: Measure the selected percentage from the swing end back toward its start. The same calculation works for rising and falling swings.
+  fibonacci-extension-level: Extension price
+  fibonacci-extension-level-note: Multiply the signed swing by the selected ratio and add it to the projection base. Set the base equal to the swing start to reproduce the two-point calculation.
+  fibonacci-apple-example: Apple extension from 120 to 180
+  fibonacci-eurusd-example: EUR/USD extension from 1.2000 to 1.3000
+  fibStartPrice: Swing start price
+  fibEndPrice: Swing end price
+  fibProjectionBase: Projection base
+  fibSelectedRatio: Ratio (%)
+  fibRetracementPrice: Retracement price
+  fibExtensionPrice: Extension price
+  fibonacci-sequence: Fibonacci terms and successive ratios
+  fibonacci-sequence-note: Each term adds the previous two. The seeds 0 and 1 give the Fibonacci sequence. A zero denominator leaves the successive ratio undefined.
+  fibonacciFirst: First seed F(0)
+  fibonacciSecond: Second seed F(1)
+  fibonacciIndex: Term index
+  fibonacciTerm: Term value
+  fibonacciTermRatio: Ratio to the previous term
+  kaufman-average-step: One update of Kaufman's adaptive average
+  kaufman-average-step-note: Enter closing prices in time order, one per line. The list gives the net move and the sum of absolute moves. Enter the previous average to calculate the new value.
+  kaufmanCloses: Closing prices in order
+  kaufmanPrevious: Previous adaptive average
+  fastSCPeriod: Fast smoothing period
+  slowSCPeriod: Slow smoothing period
+  kamaEfficiency: Efficiency ratio
+  kamaFastWeight: Fast exponential weight
+  kamaSlowWeight: Slow exponential weight
+  kamaSmoothing: Adaptive smoothing weight
+  kamaUpdatedAverage: Updated adaptive average
+  spot-curve-discounting: Discount payments on the spot curve
+  bond-z-spread: "Bond price and Z-spread"
+  bond-z-spread-note: "Enter spot yields in percent and future payments in the same currency as the observed full price. The calculation linearly interpolates annual spot yields and applies the same spread to each payment yield."
+  curveMarketPrice: "Observed full bond price"
+  curveZSpread: "Test spread (basis points)"
+  zSpreadModelPrice: "Present value at the test spread"
+  zSpreadEstimate: "Z-spread matching the price (basis points)"
+  option-book-greeks: "Delta and gamma of an options portfolio"
+  option-book-greeks-note: "Enter one European option per row with type (1 for call, −1 for put), strike, years to expiry, signed contract count, and units per contract. The options share the same underlying, volatility and interest rate."
+  optionBook: "Option positions"
+  optionStockShares: "Shares held"
+  optionTotalDelta: "Delta including shares"
+  optionBookDelta: "Delta from options"
+  optionBookGamma: "Portfolio gamma"
+  optionNeutralizingShares: "Share change for delta neutrality"
+  optionGammaDollars: "Change in dollar delta per 1% move from gamma"
+  spot-curve-discounting-note: Enter one maturity and annualized spot yield in percent per row, in increasing maturity order. Enter one time and payment amount per row. The calculator interpolates spot yields linearly and uses the nearest endpoint yield outside the entered maturities.
+  curveNodes: Maturity and yield (years, %)
+  curveCashFlows: Payment date and amount (years, amount)
+  curveCompounding: Compounding convention
+  curveAnnual: Annual
+  curveContinuous: Continuous
+  curveMaturity: Maturity (years)
+  curveSpotYield: Spot yield (%)
+  curveDiscountFactor: Discount factor
+  curvePaymentValues: Present value by payment date (years, amount)
+  curvePresentValue: Total present value
+  curve-rate-sensitivity: Key-rate duration and convexity
+  curve-rate-sensitivity-note: The chart shifts one spot yield at a time and reprices the cash flows. Each curve interpolates yields linearly. The parallel duration and convexity below use derivatives with respect to a common yield shift.
+  curveRiskKnot: Curve node
+  curveRiskMaturity: Node maturity (years)
+  curveRiskDuration: Key-rate duration (years)
+  curveRiskConvexity: Key-rate convexity (years²)
+  curveRiskLowerPrice: Price after a downward shift
+  curveRiskHigherPrice: Price after an upward shift
+  curveWeightedTime: Present-value-weighted payment time (years)
+  curveParallelDuration: Parallel-shift duration (years)
+  curveParallelConvexity: Parallel-shift convexity (years²)
+  bootstrapped-spot-rates: Bootstrap spot rates from bond prices
+  bootstrapped-spot-rates-note: Enter face value, annual coupon in percent of face value, and full price per row. Each row matures one payment period after the previous one. The first cash flow is one full period away. The calculation stops at the first price that implies a nonpositive discount factor.
+  bootstrapQuotes: Face value, annual coupon (%), full price
+  bootstrapFrequency: Coupon payments per year
+  bootstrapKnot: Payment periods to maturity
+  bootstrapYears: Maturity (years)
+  bootstrapDiscount: Discount factor
+  bootstrapAnnualRate: Effective annual spot yield (%)
+  bootstrapContinuousRate: Continuously compounded spot yield (%)
+  yield-curve-interpolation: Compare yield curve interpolations
+  yield-curve-interpolation-note: Enter between two and twelve maturities with yields in percent. All three curves pass through the entered points. The natural spline has zero second derivative at both ends. The chart spans the entered maturities.
+  curveLinearYield: Linear interpolation (%)
+  curveSplineYield: Natural cubic spline (%)
+  curvePolynomialYield: Lagrange polynomial (%)
+  vector-autoregression-fit: Two-series VAR fit and impulse response
+  vector-autoregression-fit-note: Enter two values per row in time order. The first four rows supply the lagged inputs so different lag orders use the same response dates. Each coefficient row starts with its intercept. The response curves show the effect of an innovation in the selected equation. At horizon zero the forecast curves show the last observation.
+  varObservations: Two series (rows in time order)
+  varSampleLag: Lag order
+  varShockSeries: Equation receiving the shock (1 or 2)
+  varShockSize: Innovation size
+  varSampleHorizon: Horizon (steps)
+  varFirstForecast: Series 1 forecast
+  varSecondForecast: Series 2 forecast
+  varFirstResponse: Series 1 response
+  varSecondResponse: Series 2 response
+  varCoefficientMatrix: Regression coefficients
+  varResidualMeans: Sample residual means
+  varInnovationCovariance: Fitted innovation covariance
+  varLogLikelihood: Gaussian log likelihood
+  varResponseCount: Fitted observations
+  varParameterCount: Parameter count
+  varAic: Akaike information criterion
+  varBic: Bayesian information criterion
+  varHq: Hannan–Quinn criterion
+  linear-state-space: Linear state and observation equations
+  linear-state-space-note: The calculator applies one transition and observation. Enter the process and observation noise values directly. The horizontal multiplier varies both noise vectors together.
+  linear-price-random-walk: Price random walk and observation
+  linear-volatility-random-walk: One step of an additive volatility model
+  linear-volatility-random-walk-note: Volatility is in decimal units. The example uses an identity observation with zero measurement noise. An additive model permits negative values for some shocks and is a local approximation.
+  stateSpaceProcessNoise: Process noise vector (w)
+  stateSpaceObservationNoise: Observation noise vector (v)
+  stateSpaceNoiseScale: Noise multiplier
+  stateSpaceFirstState: First state component
+  stateSpaceFirstObservation: First observation
+  stateSpaceState: Next state
+  stateSpaceObservations: Generated observations
+  kalman-measurement-step: Linear Kalman filter step
+  kalman-measurement-step-note: Enter up to four state components and four observations. Use spaces within matrix rows and line breaks between rows. The graph scales the measurement covariance by the horizontal factor and shows the first state component before and after the update.
+  kalmanState: Previous state (x)
+  kalmanTransition: Transition matrix (A)
+  kalmanControl: Control contribution (Bu)
+  kalmanStateCovariance: Previous state covariance (P)
+  kalmanProcessCovariance: Process covariance (Q)
+  kalmanObservation: Observation matrix (H)
+  kalmanMeasurements: Observation vector (z)
+  kalmanMeasurementCovariance: Measurement covariance (R)
+  kalmanNoiseScale: Measurement covariance multiplier
+  kalmanPrior: Predicted first component
+  kalmanPosterior: Updated first component
+  kalmanPriorState: Predicted state
+  kalmanPosteriorState: Updated state
+  kalmanPriorCovariance: Predicted state covariance
+  kalmanInnovation: Innovation
+  kalmanInnovationCovariance: Innovation covariance
+  kalmanGain: Kalman gain
+  kalmanPosteriorCovariance: Updated state covariance
+  spot: Underlying price (S)
+  strike: Strike price (K)
+  annualVolatility: Annual volatility (%)
+  years: Time to expiry (years)
+  interest: Continuously compounded annual risk-free rate (%)
+  return: Portfolio return for the period (%)
+  benchmark: Benchmark return for the period (%)
+  volatility: Standard deviation of excess returns (%)
+  call: Call price
+  put: Put price
+  timeTerm: Time derivative (Θ)
+  diffusionTerm: Diffusion term
+  driftTerm: Drift term
+  discountTerm: Discount term
+  pdeResidual: Sum of the terms
+  sharpeRatio: Sharpe ratio
+  period: Year
+  value0: Initial value
+  value1: Value at end of year 1
+  value2: Value at end of year 2
+  value3: Value at end of year 3
+  value4: Value at end of year 4
+  value5: Value at end of year 5
+  annualGrowth: Annual growth (%)
+  aagr: AAGR (%)
+  cagr: CAGR (%)
+  growthYears: Years
+  initialValue: Beginning value
+  endingValue: Ending value
+  cashFlow: Free cash flow in year 1 ($)
+  cashGrowth: Annual cash flow growth (%)
+  unleveredRate: Unlevered cost of equity (%)
+  debtPrincipal: Outstanding debt ($)
+  debtRate: Debt interest and tax-shield discount rate (%)
+  corporateTax: Corporate tax rate (%)
+  financingEffects: PV of other financing effects ($)
+  baseValue: Unlevered value ($)
+  taxShieldValue: PV of the tax shield ($)
+  presentOperatingCashFlow: PV of the selected year's cash flow ($)
+  annualShield: Annual tax saving ($)
+  presentTaxShield: PV of the selected year's tax saving ($)
+  adjustedPresentValue: APV ($)
+  explore: Explore the formula
+  jump_to_chart: Go to the interactive chart
+  horizontal_axis: Horizontal axis
+  sample_inputs: The starting numbers are examples. Use the units given in the formula.
+  series_inputs: Enter one observation per line in index order.
+  result: Result
+  loading: Loading calculator…
+  undefined: The result is undefined for these inputs.
+  condition_true: "True (1)"
+  condition_false: "False (0)"
+  unavailable: The calculator could not load. Try refreshing the page.
 home_page:
   title: Algorithmic
   accent: trading library.

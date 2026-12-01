@@ -31,14 +31,14 @@ Since commodities are frequently priced in U.S. dollars, fluctuations in [exchan
 ### Correlation Coefficient
 The [correlation coefficient](../c/correlation_coefficient.md) is a statistical measure that quantifies the degree to which two variables are related. It ranges from -1 to 1, with 1 indicating a perfect [positive correlation](../p/positive_correlation.md), -1 signifying a perfect [negative correlation](../n/negative_correlation.md), and 0 representing no [correlation](../c/correlation.md).
 
-```math
-ρ(X,Y) = \frac{cov(X,Y)}{σ_X * σ_Y}
-```
+
+\[ \rho = \frac{\operatorname{Cov}(X,Y)}{\sigma_X\cdot\sigma_Y} \]
+
 
 Where:
-- \(ρ(X,Y)\) is the [correlation coefficient](../c/correlation_coefficient.md)
-- \(cov(X,Y)\) is the [covariance](../c/covariance.md) of the two variables
-- \(σ_X\) and \(σ_Y\) are the standard deviations of the variables X and Y, respectively
+- \(\rho\) is the [correlation coefficient](../c/correlation_coefficient.md)
+- \(\operatorname{Cov}(X,Y)\) is the [covariance](../c/covariance.md) of the two variables
+- \(\sigma_X\) and \(\sigma_Y\) are the standard deviations of the variables X and Y, respectively
 
 ### Historical Analysis
 Traders and analysts often use historical data to calculate [commodity](../c/commodity.md) correlations. By examining past price movements, one can assess the stability and strength of correlations over different periods. However, historical correlations may not always predict future relationships due to changing [market](../m/market.md) conditions.

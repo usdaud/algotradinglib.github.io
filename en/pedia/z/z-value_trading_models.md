@@ -5,9 +5,7 @@ In the realm of [algorithmic trading](../a/algorithmic_trading.md), one of the c
 ## Understanding Z-Value
 The [Z-value](../z/z-value_in_trading.md), or [Z-score](../z/z-score.md), is a measure of how many standard deviations an element is from the mean of a data set. It is used in [statistics](../s/statistics.md) to describe the position of a raw score in terms of its distance from the mean, considering the [standard deviation](../s/standard_deviation.md) of the data set. The formula for calculating the [Z-value](../z/z-value_in_trading.md) is:
 
-```
-Z = (X - μ) / σ
-```
+\[ Z = (X - μ) / σ \]
 
 Where:
 - **X** is the [value](../v/value.md) of the data point in question.

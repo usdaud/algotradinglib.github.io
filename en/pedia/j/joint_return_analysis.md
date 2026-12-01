@@ -9,10 +9,16 @@
 At the core of [Joint Return](../j/joint_return.md) Analysis are the statistical concepts of [covariance](../c/covariance.md) and [correlation](../c/correlation.md). [Covariance](../c/covariance.md) measures how two [asset](../a/asset.md) returns move together. A positive [covariance](../c/covariance.md) means they tend to increase or decrease simultaneously, while a negative [covariance](../c/covariance.md) indicates they move inversely. [Correlation](../c/correlation.md), on the other hand, standardizes [covariance](../c/covariance.md) by dividing it by the product of the standard deviations of the two assets, providing a dimensionless measure bound between -1 and 1.
 
 #### Covariance Formula
+<!-- formula-chart: RollingReturnCovariance -->
 \[ \text{Cov}(X,Y) = \frac{1}{n-1} \sum_{i=1}^{n} (X_i - \bar{X})(Y_i - \bar{Y}) \]
 
+{% include indicator_chart.html id="RollingReturnCovariance" %}
+
 #### Correlation Formula
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ \text{Corr}(X,Y) = \frac{\text{Cov}(X,Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 ### Applications in Portfolio Theory
 
@@ -38,8 +44,12 @@ PCA is a technique used to reduce the dimensionality of a dataset while retainin
 Copulas are functions that couple multivariate [distribution](../d/distribution.md) functions to their one-dimensional margins. They allow for the modeling of dependencies between assets beyond the linear [correlation](../c/correlation.md), capturing tail dependencies that are crucial during [market](../m/market.md) stress conditions.
 
 #### Gaussian Copula
-\[ C(u, v) = \phi_{\[rho](../r/rho.md)}(\phi^{-1}(u), \phi^{-1}(v)) \]
-where \( \phi \) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) (CDF) of the standard [normal distribution](../n/normal_distribution_in_trading.md) and \( \phi_{\[rho](../r/rho.md)} \) is the bivariate normal CDF with [correlation](../c/correlation.md) \( \[rho](../r/rho.md) \).
+<!-- formula-chart: gaussian-copula-cdf -->
+
+\[ C_\rho(u,v)=\Phi_\rho!\left(\Phi^{-1}(u),\Phi^{-1}(v)\right) \]
+
+{% include formula_chart.html id="gaussian-copula-cdf" %}
+Here \(u\) and \(v\) are marginal cumulative probabilities. \(\Phi\) is the standard normal CDF and \(\Phi_\rho\) is the bivariate normal CDF with correlation \(\rho\). At \(\rho=0\) the formula gives \(uv\).
 
 ### Machine Learning and Neural Networks
 

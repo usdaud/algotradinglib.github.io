@@ -22,7 +22,9 @@ If a company sells 500 units of Product A at $20 each over a month, the unit sal
 
 \[ \text{Total [Revenue](../r/revenue.md)} = \text{Unit Sales} \times \text{Price per Unit} \]
 
-\[ \text{Total [Revenue](../r/revenue.md)} = 500 \, \text{units} \times \$20/\text{unit} = \$10,000 \]
+<!-- formula-inputs: {"inputs":{"Q":500,"P":20}} -->
+
+\[ R=Q\cdot P \]
 
 ## Segmentation of Unit Sales
 

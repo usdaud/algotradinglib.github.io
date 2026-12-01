@@ -37,7 +37,11 @@
 
 Формула, используемая для расчета ИПЦ, обычно включает формулу индекса Ласпейреса:
 
+<!-- formula-chart: fixed-basket-price-index -->
+
 \[ CPI = \left( \frac{\sum (P_{current} \times Q_{base})}{\sum (P_{base} \times Q_{base})} \right) \times 100 \]
+
+{% include formula_chart.html id="fixed-basket-price-index" %}
 
 Где \( P_{current} \) и \( P_{base} \) — цены товаров на текущий и базовый год, а \( Q_{base} \) представляет количества за базовый год.
 

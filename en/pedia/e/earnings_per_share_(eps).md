@@ -8,9 +8,7 @@
 
 EPS can be calculated using the following formula:
 
-```
-EPS = (Net [Income](../i/income.md) - Preferred Dividends) / Average Outstanding [Shares](../s/shares.md)
-```
+\[ EPS = (\text{Net Income} - \text{Preferred Dividends}) / \text{Average Outstanding Shares} \]
 
 1. **Net [Income](../i/income.md)**: This is the total [profit](../p/profit.md) of a company after all expenses, [taxes](../t/taxes.md), and costs have been deducted from total [revenue](../r/revenue.md).
 2. **Preferred Dividends**: These are the dividends that are paid to preferred shareholders before any dividends are paid to common shareholders. If a company does not have preferred [shares](../s/shares.md), this figure is zero.

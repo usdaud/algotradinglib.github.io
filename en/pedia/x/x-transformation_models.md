@@ -41,9 +41,11 @@ X-Transformation models often rely heavily on the following mathematical and sta
  This transformation is used to make a non-stationary [time series](../t/time_series.md) stationary by removing trends and [seasonality](../s/seasonality.md).
 
 - **Logarithmic Transformation:**
- \[
- Y_t' = \log(Y_t)
- \]
+<!-- formula-chart: LogClose -->
+
+\[ Y_t'=\ln(Y_t),\qquad Y_t>0 \]
+
+{% include indicator_chart.html id="LogClose" %}
  This is particularly useful for stabilizing the variance and making the data more normally distributed.
 
 ### Fourier Transform
@@ -51,44 +53,52 @@ X-Transformation models often rely heavily on the following mathematical and sta
 Fourier Transform is used to decompose a [time series](../t/time_series.md) into frequencies. The Fast Fourier Transform (FFT) is an efficient algorithm to compute the discrete Fourier Transform (DFT):
 
 - **Fourier Series:**
- \[
- f(x) = a_0 + \sum_{n=1}^{\infty} \left(a_n \cos(nx) + b_n \sin(nx)\right)
- \]
+<!-- formula-chart: sample-fourier-series -->
+
+\[ f(x) = a_0 + \sum_{n=1}^{\infty} \left(a_n \cos(nx) + b_n \sin(nx)\right) \]
+
+{% include formula_chart.html id="sample-fourier-series" %}
 
  Where \( a_0 \) is the average of the function, and \( a_n \) and \( b_n \) are the Fourier coefficients.
 
 ### Principal Component Analysis (PCA)
 
-PCA is widely used for [dimensionality reduction](../d/dimensionality_reduction_in_trading.md):
+With observations in rows, center each feature to form \(X_c\). Let \(W\) contain the leading covariance eigenvectors as columns. The projected observations are the rows of \(Z\).
 
-- **PCA Transformation:**
- \[
- Z = W^TX
- \]
- Where \( Z \) is the vector of [principal components](../p/principal_components_in_trading.md), \( W \) is the matrix of eigenvectors of the [covariance](../c/covariance.md) matrix of \( X \), and \( X \) is the original data matrix.
+<!-- formula-chart: principal-components-sample -->
+
+\[ Z=X_cW \]
+
+{% include formula_chart.html id="principal-components-sample" %}
 
 ### Regularization Techniques
 
 Regularization helps prevent [overfitting](../o/overfitting.md) in [predictive models](../p/predictive_models_in_trading.md). Two common techniques are:
 
 - **L1 Regularization (Lasso):**
- \[
- \min_{w} \left( ||Xw - y||_2^2 + \[lambda](../l/lambda.md) ||w||_1 \right)
- \]
+<!-- formula-chart: lasso-linear-fit -->
+
+\[ \min_{w} \left( ||Xw - y||_2^2 + \lambda ||w||_1 \right) \]
+
+{% include formula_chart.html id="lasso-linear-fit" %}
 
 - **L2 Regularization (Ridge):**
- \[
- \min_{w} \left( ||Xw - y||_2^2 + \[lambda](../l/lambda.md) ||w||_2^2 \right)
- \]
+<!-- formula-chart: ridge-linear-fit -->
+
+\[ \min_w \left(\|Xw-y\|_2^2+\lambda\|w\|_2^2\right) \]
+
+{% include formula_chart.html id="ridge-linear-fit" %}
 
 ### Neural Networks and Autoencoders
 
 Autoencoders are a type of neural network used for [unsupervised learning](../u/unsupervised_learning.md) of efficient codings:
 
 - **Autoencoder Structure:**
- \[
- x \rightarrow h = f(Wx + b) \rightarrow \hat{x} = g(W'h + b')
- \]
+<!-- formula-chart: single-layer-autoencoder -->
+
+\[ h=\frac{1}{1+\exp[-(w^\mathsf T x+b)]},\qquad \widehat x=v h+c \]
+
+{% include formula_chart.html id="single-layer-autoencoder" %}
  Where \( x \) is the input, \( \hat{x} \) is the reconstructed input, \( h \) is the latent representation, and \( W, W' \) are weight matrices.
 
 ## Popular Uses in Algorithmic Trading

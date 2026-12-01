@@ -11,7 +11,12 @@ Technical indicators are mathematical calculations based on the price, [volume](
 **Description:** The Simple Moving Average (SMA) is calculated by averaging a set number of past closing prices. It smooths out price data to identify the direction of the [trend](../t/trend.md).
 
 **Formula:**
+<!-- formula-chart: sma -->
+
 \[ \text{SMA}(n) = \frac{P_1 + P_2 +... + P_n}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 Where:
 - \( n \) = number of periods
 - \( P_i \) = price at each period
@@ -23,7 +28,12 @@ Where:
 **Description:** The Exponential Moving Average (EMA), unlike the SMA, gives more weight to recent prices, making it more responsive to new information.
 
 **Formula:**
+<!-- formula-chart: ema -->
+
 \[ \text{EMA}_t = P_t \cdot k + \text{EMA}_{t-1} \cdot (1 - k) \]
+
+{% include indicator_chart.html id="ema" %}
+
 Where:
 - \( P_t \) = current price
 - \( k = \frac{2}{n+1} \) (smoothing [factor](../f/factor.md))
@@ -38,7 +48,12 @@ Where:
 **Description:** The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md) (RSI) measures the speed and change of price movements. It oscillates between 0 and 100.
 
 **Formula:**
+<!-- formula-chart: rsi -->
+
 \[ \text{RSI} = 100 - \frac{100}{1 + RS} \]
+
+{% include indicator_chart.html id="rsi" %}
+
 \[ \text{RS} = \frac{\text{Average [Gain](../g/gain.md)}}{\text{Average Loss}} \]
 
 **Application:** RSI values above 70 may indicate [overbought](../o/overbought.md) conditions, while values below 30 may indicate [oversold](../o/oversold.md) conditions.
@@ -48,8 +63,12 @@ Where:
 **Description:** The MACD is a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) that follows trends. It shows the relationship between two moving averages of a [security](../s/security.md)’s price.
 
 **Formula:**
-\[ \text{MACD} = \text{EMA}_{12} - \text{EMA}_{26} \]
-\[ \text{Signal Line} = \text{EMA}_9 \text{ of MACD} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 **Application:** When the MACD line crosses above the signal line, it generates a buy signal. Conversely, when it crosses below, it generates a sell signal.
 
@@ -60,8 +79,15 @@ Where:
 **Description:** [Bollinger Bands](../b/bollinger_band.md) consist of a middle band (SMA), an upper band (SMA + 2 standard deviations), and a lower band (SMA - 2 standard deviations).
 
 **Formula:**
-\[ \text{Upper Band} = \text{SMA}(n) + 2 \cdot \text{SD}(n) \]
-\[ \text{Lower Band} = \text{SMA}(n) - 2 \cdot \text{SD}(n) \]
+<!-- formula-chart: bollinger -->
+
+\[ U_t=\operatorname{SMA}_n(C)_t+k\sigma_{n,t} \]
+
+{% include indicator_chart.html id="bollinger" %}
+
+<!-- formula-chart: bollinger -->
+
+\[ L_t=\operatorname{SMA}_n(C)_t-k\sigma_{n,t} \]
 
 **Application:** Prices tend to bounce within the bands. When prices exceed the bands, it implies [overbought](../o/overbought.md)/[oversold](../o/oversold.md) conditions.
 
@@ -72,12 +98,17 @@ Where:
 **Description:** OBV uses [volume](../v/volume.md) flow to predict stock price movements. It adds [volume](../v/volume.md) on up days and subtracts [volume](../v/volume.md) on down days.
 
 **Formula:**
+<!-- formula-chart: OnBalanceVolume -->
+
 \[ \text{OBV}_t = \begin{cases}
  \text{OBV}_{t-1} + V_t & \text{if } P_t > P_{t-1} \\
  \text{OBV}_{t-1} - V_t & \text{if } P_t < P_{t-1} \\
  \text{OBV}_{t-1} & \text{if } P_t = P_{t-1}
 \end{cases}
 \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 Where:
 - \( P_t \) = current price
 - \( V_t \) = [volume](../v/volume.md)
@@ -91,7 +122,21 @@ Where:
 **Description:** ADX quantifies the strength of a [trend](../t/trend.md). It combines positive directional movement (+DI) and negative directional movement (-DI).
 
 **Formula:**
-\[ \text{ADX} = 100 \cdot \text{EMA}_{n} \left( \frac{|\text{+DI} - \text{-DI}|}{\text{+DI} + \text{-DI}} \right) \]
+ADX is the Wilder-smoothed average of the directional index \(\mathrm{DX}_t\). The first value is the mean of the first \(n\) DX values. [TA-Lib ADX formula](https://ta-lib.org/functions/adx.html)
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{DX}_t=100\cdot\frac{\lvert\mathrm{DI}^+_t-\mathrm{DI}^-_t\rvert}{\mathrm{DI}^+_t+\mathrm{DI}^-_t}
+\]
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{ADX}_t=\frac{(n-1)\cdot\mathrm{ADX}_{t-1}+\mathrm{DX}_t}{n}
+\]
+
+{% include indicator_chart.html id="AverageDirectionalIndex" %}
 
 **Application:** ADX values above 25 indicate a strong [trend](../t/trend.md), while below 20 indicate a weak [trend](../t/trend.md).
 

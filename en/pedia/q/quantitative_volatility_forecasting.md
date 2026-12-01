@@ -52,9 +52,10 @@ The Generalized Autoregressive Conditional [Heteroskedasticity](../h/heteroskeda
 
 The GARCH(1,1) model, proposed by Bollerslev, is expressed as:
 
-\[
-\sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2
-\]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \alpha_0 + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 Where:
 - \(\sigma_t^2\) = forecasted variance at time \( t \)
@@ -71,13 +72,13 @@ The model parameters can be estimated using [Maximum Likelihood Estimation](../m
 
 The [Heston model](../h/heston_model.md) is defined by the following [stochastic differential equations](../s/stochastic_differential_equations.md):
 
-\[
-dS_t = \mu S_t dt + \sqrt{V_t} S_t dW_t^S
-\]
+<!-- formula-chart: heston-path -->
+\[ dS_t = \mu S_t dt + \sqrt{V_t} S_t dW_t^S \]
 
-\[
-dV_t = \[kappa](../k/kappa.md) (\[theta](../t/theta.md) - V_t) dt + \sigma \sqrt{V_t} dW_t^V
-\]
+<!-- formula-chart: heston-path -->
+\[ dV_t = \kappa (\theta - V_t) dt + \sigma \sqrt{V_t} dW_t^V \]
+
+{% include formula_chart.html id="heston-path" %}
 
 Where:
 - \(S_t\) = [asset](../a/asset.md) price at time \( t \)

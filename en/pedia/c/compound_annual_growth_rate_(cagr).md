@@ -6,6 +6,8 @@ The Compound Annual Growth Rate (CAGR) is a metric that is used to measure the m
 ### Formula and Calculation
 The formula for CAGR is:
 
+<!-- formula-chart: compound-growth -->
+
 \[ \text{CAGR} = \left( \frac{EV}{BV} \right)^{\frac{1}{n}} - 1 \]
 
 Where:
@@ -18,9 +20,12 @@ Let's break it down with an example:
 1. Suppose you have an investment that was worth $1,000 at the beginning and $2,000 after 5 years.
 2. The formula would be applied as follows:
 
-\[ \text{CAGR} = \left( \frac{2000}{1000} \right)^{\frac{1}{5}} - 1 \]
-\[ \text{CAGR} = (2)^{0.2} - 1 \]
-\[ \text{CAGR} \approx 0.1487 \text{ or } 14.87\% \]
+<!-- formula-chart: compound-growth -->
+
+\[ \mathrm{CAGR}=\left(\frac{2000}{1000}\right)^{1/5}-1\approx14.87\% \]
+
+
+{% include formula_chart.html id="compound-growth" %}
 
 Thus, the investment has grown at an annual compound growth rate of approximately 14.87%.
 
@@ -41,30 +46,38 @@ Consider two portfolios over a 3-year period:
 - Portfolio "A" grows from $10,000 to $13,000.
 - Portfolio "B" fluctuates wildly but grows from $10,000 to $12,500.
 
-To decide which portfolio performed better in terms of steady growth, we calculate the respective CAGRs:
+To compare the portfolios' compounded growth, calculate their CAGRs.
 
 **Portfolio "A":**
 
-\[ \text{CAGR} = \left( \frac{13000}{10000} \right)^{\frac{1}{3}} - 1 \]
-\[ \text{CAGR} = (1.3)^{0.3333} - 1 \]
-\[ \text{CAGR} \approx 0.0914 \text{ or } 9.14\% \]
+<!-- formula-chart: compound-growth-portfolio-a -->
+
+\[ \mathrm{CAGR}=\left(\frac{13000}{10000}\right)^{1/3}-1\approx9.14\% \]
+
+{% include formula_chart.html id="compound-growth-portfolio-a" model="compound-growth" inputs='{"initialValue":10000,"endingValue":13000,"growthYears":3}' %}
+
 
 **Portfolio "B":**
 
-\[ \text{CAGR} = \left( \frac{12500}{10000} \right)^{\frac{1}{3}} - 1 \]
-\[ \text{CAGR} = (1.25)^{0.3333} - 1 \]
-\[ \text{CAGR} \approx 0.0764 \text{ or } 7.64\% \]
+<!-- formula-chart: compound-growth-portfolio-b -->
 
-Even though Portfolio "B" had significant upticks and downticks, Portfolio "A" demonstrated more consistent growth as indicated by a higher CAGR.
+\[ \mathrm{CAGR}=\left(\frac{12500}{10000}\right)^{1/3}-1\approx7.72\% \]
+
+{% include formula_chart.html id="compound-growth-portfolio-b" model="compound-growth" inputs='{"initialValue":10000,"endingValue":12500,"growthYears":3}' %}
+
+
+Portfolio A had the higher compounded return. Both calculations use only the beginning and ending values.
 
 ### Comparison to Other Metrics
 
 #### Average Annual Return
-Unlike the average [annual return](../a/annual_return.md), CAGR smoothes out the effects of [volatility](../v/volatility.md). For instance, an [asset](../a/asset.md) that gains 100% in one year and loses 50% the next year has an average [annual return](../a/annual_return.md) of 25% over those two years. However, its CAGR illustrates a different reality:
+An [asset](../a/asset.md) that gains 100% in one year and loses 50% the next has an arithmetic average [annual return](../a/annual_return.md) of 25%. Its value doubles and then halves, returning to its starting value.
 
-\[ \text{CAGR} = \left( \frac{1.50}{1.00} \right)^{\frac{1}{2}} - 1 \]
-\[ \text{CAGR} = (1.50)^{0.5} - 1 \]
-\[ \text{CAGR} \approx 0.225 \text{ or } 22.5\% \]
+<!-- formula-chart: annual-return-sequence -->
+
+\[ \mathrm{CAGR}=\left(\prod_{i=1}^{n}(1+R_i)\right)^{1/n}-1 \]
+
+{% include formula_chart.html id="annual-return-sequence" inputs='{"sampleObservations":[100,-50],"annualReturnsCount":2}' %}
 
 #### Total Return
 [Total return](../t/total_return.md) refers to the total [gain](../g/gain.md) or loss on an investment, including dividends, [interest](../i/interest.md), and [capital](../c/capital.md) gains. Unlike CAGR, it does not [annualize](../a/annualize.md) the returns, making CAGR a preferable metric for comparing investments of different lengths.

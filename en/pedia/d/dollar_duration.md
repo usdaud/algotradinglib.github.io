@@ -20,17 +20,21 @@ Dollar [duration](../d/duration.md) is a fundamental [risk management](../r/risk
 ### Mathematical Formulation
 For a [bond](../b/bond.md) with [market price](../m/market_price.md) P and [yield](../y/yield.md) y, the [modified duration](../m/modified_duration.md) (MD) is defined as:
 
-\[ \text{MD} = \frac{\text{[Macaulay Duration](../m/macaulay_duration.md)}}{1 + \frac{y}{n}} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ D_{\mathrm{mod}}=\frac{D_{\mathrm M}}{1+y/m} \]
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 Where:
 - \( y \) is the [yield to maturity](../y/yield_to_maturity.md)
-- \( n \) is the number of [compounding](../c/compounding.md) periods per year
+- \(m\) is the number of payments per year.
 
 ## Definition of Dollar Duration
 
-Dollar [duration](../d/duration.md), also known as DV01 (Dollar [Value](../v/value.md) of 01) or [delta](../d/delta.md), is a measure of the dollar change in the price of a [bond](../b/bond.md) or a portfolio for a 1 [basis](../b/basis.md) point (0.01%) change in [interest](../i/interest.md) rates.
+Dollar duration here measures the approximate amount by which the bond price falls when its yield rises one percentage point. DV01 expresses the same sensitivity for a one-basis-point increase.
 
-\[ \text{Dollar Duration} = \text{[Modified Duration](../m/modified_duration.md)} \times \frac{P}{100} \]
+\[ \mathrm{DD}=\frac{D_{\mathrm{mod}}\cdot P}{100} \]
 
 Where:
 - \( P \) is the price of the [bond](../b/bond.md)
@@ -44,9 +48,15 @@ Suppose you have a [bond](../b/bond.md) with the following characteristics:
 
 To calculate the dollar [duration](../d/duration.md):
 
-\[ \text{Dollar [Duration](../d/duration.md)} = 7 \times \frac{1000}{100} = \$70 \]
+<!-- formula-inputs: {"inputs":{"D_mod":7,"P":1000}} -->
 
-This means if the [interest](../i/interest.md) rates change by 1 [basis](../b/basis.md) point (0.01%), the price of the [bond](../b/bond.md) [will](../w/will.md) change by \$70.
+\[ \mathrm{DD}=\frac{D_{\mathrm{mod}}\cdot P}{100} \]
+
+For this example, the price decline is approximately $70 per percentage point and $0.70 per basis point.
+
+<!-- formula-inputs: {"inputs":{"D_mod":7,"P":1000}} -->
+
+\[ \mathrm{DV01}=\frac{D_{\mathrm{mod}}\cdot P}{10^4} \]
 
 ## Importance in Portfolio Management
 

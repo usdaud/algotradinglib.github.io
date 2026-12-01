@@ -13,7 +13,10 @@ Before diving into [Vega Neutral strategies](../v/vega_neutral_strategies.md), i
 
 Mathematically, [Vega](../v/vega.md) is expressed as the change in the option’s price for a 1% change in the [volatility](../v/volatility.md) of the [underlying asset](../u/underlying_asset.md).
 
+<!-- formula-chart: option-vega -->
 \[ \text{[Vega](../v/vega.md)} = \frac{\partial C}{\partial \sigma} \]
+
+{% include formula_chart.html id="option-vega" %}
 
 Where:
 - \( \frac{\partial}{\partial \sigma} \) represents the partial [derivative](../d/derivative.md) with respect to [volatility](../v/volatility.md).

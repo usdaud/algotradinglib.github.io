@@ -52,7 +52,7 @@ The formula to calculate the QoQ growth rate for a specific metric is:
 
 For instance, if a company's [revenue](../r/revenue.md) in Q1 was $10 million and in Q2 it was $12 million, the QoQ [revenue](../r/revenue.md) growth rate would be:
 
-\[ \left( \frac{12,000,000 - 10,000,000}{10,000,000} \right) \times 100 = 20\% \]
+\[ \left( \frac{12,000,000 - 10,000,000}{10,000,000} \right) \times 100\% = 20\% \]
 
 ## Limitations of QoQ Analysis
 
@@ -114,15 +114,15 @@ Consider a hypothetical tech company, Tech Innovators Inc. Here’s an illustrat
 
 ### Analysis
 
-- **[Revenue](../r/revenue.md) Growth**: \[\left( \frac{60 - 50}{50} \right) \times 100 = 20\%\]
+- **[Revenue](../r/revenue.md) Growth**: \[\left( \frac{60 - 50}{50} \right) \times 100\% = 20\%\]
 
-- **Net [Income](../i/income.md) Growth**: \[\left( \frac{6 - 5}{5} \right) \times 100 = 20\%\]
+- **Net [Income](../i/income.md) Growth**: \[\left( \frac{6 - 5}{5} \right) \times 100\% = 20\%\]
 
-- **EPS Growth**: \[\left( \frac{0.60 - 0.50}{0.50} \right) \times 100 = 20\%\]
+- **EPS Growth**: \[\left( \frac{0.60 - 0.50}{0.50} \right) \times 100\% = 20\%\]
 
 - **[Operating Margin](../o/operating_margin.md) Improvement**: \[16\% - 15\% = 1\%\]
 
-- **Free [Cash Flow](../c/cash_flow.md) Growth**: \[\left( \frac{12 - 10}{10} \right) \times 100 = 20\%\]
+- **Free [Cash Flow](../c/cash_flow.md) Growth**: \[\left( \frac{12 - 10}{10} \right) \times 100\% = 20\%\]
 
 Each of these metrics shows positive QoQ growth, indicating that the company is performing well in the short term, potentially making it an attractive investment.
 

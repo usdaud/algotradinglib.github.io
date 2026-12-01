@@ -6,7 +6,14 @@
 ## Understanding Kurtosis
 ### Definition and Calculation
 [Kurtosis](../k/kurtosis.md) measures the heaviness of the tails of the [distribution](../d/distribution.md) of returns of an [asset](../a/asset.md). Mathematically, it is described as:
+<!-- formula-chart: sample-shape -->
+
 \[ K = \frac{E[(X - \mu)^4]}{\sigma^4} \]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 where \(X\) is the [value](../v/value.md), \(\mu\) is the mean, \(\sigma\) is the [standard deviation](../s/standard_deviation.md), and \(E\) denotes the [expected value](../e/expected_value.md). There are two commonly used types of [kurtosis](../k/kurtosis.md):
 - **Excess [Kurtosis](../k/kurtosis.md)**: \( K - 3 \)
 - **Sample [Kurtosis](../k/kurtosis.md)**: \( \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum \left( \frac{(X_i - \bar{X})^4}{S^4} \right) - \frac{3(n-1)^2}{(n-2)(n-3)} \)

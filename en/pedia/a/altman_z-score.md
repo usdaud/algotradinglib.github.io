@@ -1,6 +1,6 @@
 # Altman Z-Score
 
-The Altman [Z-Score](../z/z-score.md) is a financial formula that calculates the likelihood of a company facing [bankruptcy](../b/bankruptcy.md) within two years. Developed by Edward I. Altman in 1968, this formula integrates various [financial ratios](../f/financial_ratios.md) to quantify a [firm](../f/firm.md)'s [financial health](../f/financial_health.md). It's typically used by investors, financial analysts, and portfolio managers to assess the [credit risk](../c/credit_risk.md) of different companies. The Altman [Z-Score](../z/z-score.md) has evolved over the years and now includes different versions for public companies, private companies, and non-[manufacturing](../m/manufacturing.md) companies.
+The Altman [Z-Score](../z/z-score.md) combines financial ratios into an index for identifying corporate distress. Developed by Edward I. Altman in 1968, this formula integrates various [financial ratios](../f/financial_ratios.md) to quantify a [firm](../f/firm.md)'s [financial health](../f/financial_health.md). It's typically used by investors, financial analysts, and portfolio managers to assess the [credit risk](../c/credit_risk.md) of different companies. The Altman [Z-Score](../z/z-score.md) has evolved over the years and now includes different versions for public companies, private companies, and non-[manufacturing](../m/manufacturing.md) companies.
 
 ## Components of the Altman Z-Score
 
@@ -20,15 +20,14 @@ The Altman [Z-Score](../z/z-score.md) employs five key [financial ratios](../f/f
 
 The original [Z-Score](../z/z-score.md) formula for public [manufacturing](../m/manufacturing.md) companies is as follows:
 
-```
-Z = 1.2(WC/TA) + 1.4(RE/TA) + 3.3(EBIT/TA) + 0.6(MVE/TL) + 0.99(S/TA)
-```
+<!-- formula-inputs: {"inputs":{"WC":20,"TA":100,"RE":10,"EBIT":8,"TL":55,"MVE":60,"S":120}} -->
+\[ Z=1.2\cdot\frac{\mathrm{WC}}{\mathrm{TA}}+1.4\cdot\frac{\mathrm{RE}}{\mathrm{TA}}+3.3\cdot\frac{\mathrm{EBIT}}{\mathrm{TA}}+0.6\cdot\frac{\mathrm{MVE}}{\mathrm{TL}}+1\cdot\frac{\mathrm{S}}{\mathrm{TA}} \]
 
-Each ratio is multiplied by a standard coefficient, which was statistically determined by Altman to have predictive power for assessing [financial distress](../f/financial_distress.md). After computing the [weighted](../w/weighted.md) sum of these ratios, the resulting [Z-Score](../z/z-score.md) can be interpreted as follows:
+Use a single currency and scale for all amounts. Total assets and total liabilities must be positive. The original public-manufacturer model used these score bands. [Altman’s model review](https://w4.stern.nyu.edu/finance/docs/WP/2002/pdf/wpa02041.pdf#page=14)
 
-- **Z > 2.99**: The company is considered to be healthy and not likely to enter [bankruptcy](../b/bankruptcy.md).
-- **1.81 < Z < 2.99**: The company is in a grey zone; the financial status is uncertain and should be monitored.
-- **Z < 1.81**: The company is likely to go bankrupt.
+- **\(Z>2.99\)** indicates the lower-distress band.
+- **\(1.81\le Z\le 2.99\)** indicates the intermediate band.
+- **\(Z<1.81\)** indicates the higher-distress band.
 
 ## Modified Z-Score for Non-Manufacturing and Private Companies
 
@@ -36,19 +35,17 @@ Because the original model was devised primarily for publicly traded [manufactur
 
 ### Non-Manufacturing Companies
 
-The modified formula for non-[manufacturing](../m/manufacturing.md) firms removes the Sales/Total Assets component:
+The non-manufacturing version \(Z''\) omits sales over total assets and uses book equity \(\mathrm{BVE}\) in the fourth ratio. [Non-manufacturing specification](https://w4.stern.nyu.edu/finance/docs/WP/2002/pdf/wpa02041.pdf#page=22)
 
-```
-Z = 6.56(WC/TA) + 3.26(RE/TA) + 6.72(EBIT/TA) + 1.05(MVE/TL)
-```
+<!-- formula-inputs: {"inputs":{"WC":20,"TA":100,"RE":10,"EBIT":8,"TL":55,"BVE":45}} -->
+\[ Z''=6.56\cdot\frac{\mathrm{WC}}{\mathrm{TA}}+3.26\cdot\frac{\mathrm{RE}}{\mathrm{TA}}+6.72\cdot\frac{\mathrm{EBIT}}{\mathrm{TA}}+1.05\cdot\frac{\mathrm{BVE}}{\mathrm{TL}} \]
 
 ### Private Firms
 
-For privately held companies, the [Market Value of Equity](../m/market_value_of_equity.md) is not readily available, so the [book value](../b/book_value.md) of [equity](../e/equity.md) is used instead:
+For private manufacturers, Altman re-estimated the coefficients using book equity. [Private-manufacturer specification](https://w4.stern.nyu.edu/finance/docs/WP/2002/pdf/wpa02041.pdf#page=19)
 
-```
-Z = 0.717(WC/TA) + 0.847(RE/TA) + 3.107(EBIT/TA) + 0.42(BVE/TL) + 0.998(S/TA)
-```
+<!-- formula-inputs: {"inputs":{"WC":20,"TA":100,"RE":10,"EBIT":8,"TL":55,"BVE":45,"S":120}} -->
+\[ Z'=0.717\cdot\frac{\mathrm{WC}}{\mathrm{TA}}+0.847\cdot\frac{\mathrm{RE}}{\mathrm{TA}}+3.107\cdot\frac{\mathrm{EBIT}}{\mathrm{TA}}+0.42\cdot\frac{\mathrm{BVE}}{\mathrm{TL}}+0.998\cdot\frac{\mathrm{S}}{\mathrm{TA}} \]
 
 Where `BVE` stands for the [Book Value](../b/book_value.md) of [Equity](../e/equity.md).
 

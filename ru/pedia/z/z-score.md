@@ -6,7 +6,12 @@
 
 Z-Score вычисляется по формуле:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{X - \mu}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 где:
 - \( Z \) - это Z-Score,

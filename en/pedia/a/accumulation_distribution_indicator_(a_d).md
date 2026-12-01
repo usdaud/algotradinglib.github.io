@@ -2,6 +2,8 @@
 
 The Accumulation/[Distribution](../d/distribution.md) [Indicator](../i/indicator.md) (A/D) is a [volume](../v/volume.md)-based [technical analysis](../t/technical_analysis.md) tool that uses both price and [volume](../v/volume.md) data to assess the cumulative flow of [money](../m/money.md) into or out of a [security](../s/security.md). It was created by Marc Chaikin, a well-known [stock market](../s/stock_market.md) analyst. The [indicator](../i/indicator.md) aims to assist traders in understanding the relationship between price and [volume](../v/volume.md) and to identify potential trends and reversals in the [market](../m/market.md).
 
+{% include indicator_chart.html id="AccumulationDistributionLine" %}
+
 ## Key Components
 
 The A/D [indicator](../i/indicator.md) is fundamentally built on two key metrics: the closing price and the [volume](../v/volume.md). Here’s a breakdown of its critical components:
@@ -12,31 +14,21 @@ The A/D [indicator](../i/indicator.md) is fundamentally built on two key metrics
 
 ## Calculation of A/D
 
-The Accumulation/[Distribution](../d/distribution.md) Line (ADL) is calculated by first determining the [Money Flow](../m/money_flow.md) [Multiplier](../m/multiplier.md) (MFM) and multiplying it by the session's [volume](../v/volume.md). The [Money Flow](../m/money_flow.md) [Volume](../v/volume.md) (MFV) is then summed to create the cumulative accumulation/[distribution](../d/distribution.md) line. The formulas are as follows:
+For candle \(t\), \(C_t\), \(H_t\), \(L_t\) and \(V_t\) denote its close, high, low and volume. The money flow multiplier is the close’s position within the range, scaled from −1 to +1.
 
-### Money Flow Multiplier (MFM)
+<!-- formula-inputs: {"inputs":{"C_t":103,"H_t":105,"L_t":100}} -->
 
-The [Money Flow](../m/money_flow.md) [Multiplier](../m/multiplier.md) is calculated using:
+\[ \mathrm{MFM}_t=\begin{cases}\frac{(C_t-L_t)-(H_t-C_t)}{H_t-L_t},&H_t>L_t\\0,&H_t=L_t\end{cases} \]
 
-```
-MFM = [(P_Close - P_Low) - (P_High - P_Close)] / (P_High - P_Low)
-```
+Multiplying by candle volume gives money flow volume. The line starts at zero before the first candle and accumulates those contributions.
 
-### Money Flow Volume (MFV)
+<!-- formula-inputs: {"inputs":{"MFM_t":0.2,"V_t":5000}} -->
 
-The [Money Flow](../m/money_flow.md) [Volume](../v/volume.md) is:
+\[ \mathrm{MFV}_t=\mathrm{MFM}_t\cdot V_t \]
 
-```
-MFV = MFM * Vol
-```
+<!-- formula-chart: AccumulationDistributionLine -->
 
-### Accumulation/Distribution Line (ADL)
-
-Finally, the ADL is obtained by continuously summing the [Money Flow](../m/money_flow.md) [Volume](../v/volume.md):
-
-```
-ADL = Σ(MFV)
-```
+\[ \mathrm{ADL}_t=\mathrm{ADL}_{t-1}+\mathrm{MFV}_t \]
 
 ## Interpretation of A/D
 

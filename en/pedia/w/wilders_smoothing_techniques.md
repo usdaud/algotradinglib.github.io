@@ -11,6 +11,10 @@ The RSI is a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) that 
 #### Calculation
 The RSI is calculated using the following formula:
 
+
+{% include indicator_chart.html id="rsi" %}
+
+<!-- formula-chart: rsi -->
 \[ RSI = 100 - \frac{100}{1 + RS} \]
 
 
@@ -59,11 +63,17 @@ The [Parabolic SAR](../p/parabolic_sar.md) is computed as:
 
 1. For an [uptrend](../u/uptrend.md):
 
-\[ \text{SAR} = \text{Previous SAR} + \[alpha](../a/alpha.md) (\text{EP} - \text{Previous SAR}) \]
+<!-- formula-chart: ParabolicSar -->
+
+\[ \mathrm{SAR}_{t+1}=\mathrm{SAR}_t+\alpha(EP_t-\mathrm{SAR}_t) \]
+
+{% include indicator_chart.html id="ParabolicSar" %}
 
 2. For a [downtrend](../d/downtrend.md):
 
-\[ \text{SAR} = \text{Previous SAR} - \[alpha](../a/alpha.md) (\text{Previous SAR} - \text{EP}) \]
+<!-- formula-chart: ParabolicSar -->
+
+\[ \mathrm{SAR}_{t+1}=\mathrm{SAR}_t-\alpha(\mathrm{SAR}_t-EP_t) \]
 
 where EP (Extreme Point) is the highest high or lowest low of the current [trend](../t/trend.md), and \(\[alpha](../a/alpha.md)\) (acceleration [factor](../f/factor.md)) starts at 0.02 and increases by 0.02 up to a maximum of 0.20 every time a new EP is reached.
 
@@ -78,30 +88,66 @@ The DMI is used to identify the presence and strength of a [trend](../t/trend.md
 3. **ADX ([Average Directional Index](../a/average_directional_index_(adx).md))** - measures the overall strength of the [trend](../t/trend.md) without regard to direction
 
 #### Calculation
-1. **Calculate Directional Movement (+DM and -DM)**:
 
- - +DM = Current High - Previous High (if positive and greater than -DM, else 0)
- - -DM = Previous Low - Current Low (if positive and greater than +DM, else 0)
+Let \(H_t\), \(L_t\), and \(C_t\) denote each candle’s high, low, and close. Calculate true range and the upward and downward changes for candles with a previous close.
 
-2. **Calculate Smoothed +DM and -DM** using a 14-period smoothing:
+<!-- formula-chart: DirectionalIndex -->
 
-\[ +DM_{\text{S}} = (+DM_{\text{Prior}} - \frac{+DM_{\text{Prior}}}{14}) + +DM_{\text{Current}} \]
+\[
+\begin{aligned}
+\mathrm{TR}_t &= \max(H_t-L_t,\lvert H_t-C_{t-1}\rvert,\lvert L_t-C_{t-1}\rvert) \\
+u_t &= H_t-H_{t-1} \\
+d_t &= L_{t-1}-L_t
+\end{aligned}
+\]
 
-\[ -DM_{\text{S}} = (-DM_{\text{Prior}} - \frac{-DM_{\text{Prior}}}{14}) + -DM_{\text{Current}} \]
+Only the larger positive change contributes to directional movement. If the changes are equal, both components are zero.
 
-3. **Calculate the Directional [Indicator](../i/indicator.md) values**:
+<!-- formula-chart: DirectionalIndex -->
 
-\[ +DI = 100 \times \frac{+DM_{\text{S}}}{ATR} \]
+\[
+\mathrm{DM}^+_t=\begin{cases}u_t&u_t>\max(0,d_t)\\0&\text{otherwise}\end{cases},
+\qquad
+\mathrm{DM}^-_t=\begin{cases}d_t&d_t>\max(0,u_t)\\0&\text{otherwise}\end{cases}
+\]
 
-\[ -DI = 100 \times \frac{-DM_{\text{S}}}{ATR} \]
+Apply Wilder’s smoothing to each of \(X=\mathrm{TR},\mathrm{DM}^+,\mathrm{DM}^-\). Start with the sum of the first \(n-1\) values and apply the recurrence from the \(n\)-th value. The usual period is 14 candles.
 
-4. **Calculate the ADX** to measure the [trend](../t/trend.md) strength:
+<!-- formula-chart: DirectionalIndex -->
 
-\[ DX = 100 \times \frac{| +DI - -DI |}{ +DI + -DI } \]
+\[
+S_t(X)=S_{t-1}(X)-\frac{S_{t-1}(X)}{n}+X_t
+\]
 
-\[ ADX = \left( \text{Prior ADX} \times 13 + \text{Current DX} \right) / 14 \]
+Divide each smoothed directional movement by the smoothed true range to obtain \(\mathrm{DI}^+\) and \(\mathrm{DI}^-\). If the smoothed range is zero, both indices are set to zero.
 
-The ADX line helps distinguish trending from non-trending conditions, while the +DI and -DI lines indicate the [trend](../t/trend.md)'s direction and strength.
+<!-- formula-chart: DirectionalIndex -->
+
+\[
+\mathrm{DI}^+_t=100\cdot\frac{S_t(\mathrm{DM}^+)}{S_t(\mathrm{TR})},
+\qquad
+\mathrm{DI}^-_t=100\cdot\frac{S_t(\mathrm{DM}^-)}{S_t(\mathrm{TR})}
+\]
+
+Compute DX from the two dimensionless indices. When their sum is zero, carry forward the previous DX, starting at zero.
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{DX}_t=100\cdot\frac{\lvert\mathrm{DI}^+_t-\mathrm{DI}^-_t\rvert}{\mathrm{DI}^+_t+\mathrm{DI}^-_t}
+\]
+
+The first ADX is the average of the first \(n\) DX values. Update it using Wilder’s smoothing for each subsequent value. [TA-Lib ADX formula](https://ta-lib.org/functions/adx.html)
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{ADX}_t=\frac{(n-1)\cdot\mathrm{ADX}_{t-1}+\mathrm{DX}_t}{n}
+\]
+
+{% include indicator_chart.html id="DirectionalIndex" %}
+
+{% include indicator_chart.html id="AverageDirectionalIndex" %}
 
 ### Applications in Algorithmic Trading
 

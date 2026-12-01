@@ -37,10 +37,14 @@ The Nelson-Siegel Model is a parametric approach that fits the [yield curve](../
 
 **Formulation**:
 The Nelson-Siegel model expresses the [yield](../y/yield.md) at a particular [maturity](../m/maturity.md) (\( y(t) \)) as:
-\[ y(t) = \beta_0 + \beta_1 \left( \frac{1 - e^{-t/\tau}}{t/\tau} \right) + \beta_2 \left( \frac{1 - e^{-t/\tau} - t/\tau \cdot e^{-t/\tau}}{(t/\tau)^2} \right) \]
+<!-- formula-chart: nelson-siegel -->
+\[ y(t) = \beta_0 + \beta_1 \frac{1-e^{-t/\tau_1}}{t/\tau_1} + \beta_2\left(\frac{1-e^{-t/\tau_1}}{t/\tau_1}-e^{-t/\tau_1}\right) \]
+
+Here \(t\) is maturity in years and \(\tau_1\) is a positive decay time in years. [Federal Reserve methodology](https://www.federalreserve.gov/pubs/feds/2006/200628/index.html) · [Historical data](https://www.federalreserve.gov/data/nominal-yield-curve.htm)
+
+{% include formula_chart.html id="nelson-siegel" %}
 
 - \( \beta_0, \beta_1, \beta_2 \) are the parameters.
-- \( \tau \) controls the exponential decay rate.
 
 This model captures the level, slope, and curvature of the [yield curve](../y/yield_curve.md), making it an ideal candidate for fitting a wide [range](../r/range.md) of [yield curve](../y/yield_curve.md) shapes.
 
@@ -49,7 +53,12 @@ This model captures the level, slope, and curvature of the [yield curve](../y/yi
 An extension of the Nelson-Siegel model, the Svensson model introduces additional parameters to better capture the [yield curve](../y/yield_curve.md)'s shape. It builds upon the Nelson-Siegel by adding a second term, allowing for more flexibility in modeling the term structure.
 
 **Formulation**:
-\[ y(t) = \beta_0 + \beta_1 \left( \frac{1 - e^{-t/\tau_1}}{t/\tau_1} \right) + \beta_2 \left( \frac{1 - e^{-t/\tau_1} - t/\tau_1 \cdot e^{-t/\tau_1}}{(t/\tau_1)^2} \right) + \beta_3 \left( \frac{1 - e^{-t/\tau_2} - t/\tau_2 \cdot e^{-t/\tau_2}}{(t/\tau_2)^2} \right) \]
+<!-- formula-chart: svensson -->
+\[ y(t) = \beta_0 + \beta_1 \frac{1-e^{-t/\tau_1}}{t/\tau_1} + \beta_2\left(\frac{1-e^{-t/\tau_1}}{t/\tau_1}-e^{-t/\tau_1}\right) + \beta_3\left(\frac{1-e^{-t/\tau_2}}{t/\tau_2}-e^{-t/\tau_2}\right) \]
+
+The second curvature term uses a positive decay time \(\tau_2\).
+
+{% include formula_chart.html id="svensson" %}
 
 The additional term (\( \beta_3 \)) and decay parameter (\( \tau_2 \)) [offer](../o/offer.md) extra flexibility to capture the nuances of the [yield curve](../y/yield_curve.md) more accurately.
 

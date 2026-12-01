@@ -6,9 +6,9 @@
 
 [Utility functions](../u/utility_functions_in_trading.md) serve as a means to quantify the subjective [value](../v/value.md) or satisfaction an [investor](../i/investor.md) derives from different investment outcomes. These functions are grounded in the theory of [expected utility](../e/expected_utility.md), developed by Daniel Bernoulli and later generalized by John von Neumann and Oskar Morgenstern. The basic form of a [utility](../u/utility.md) function is as follows:
 
-```
-U(W) = f(W)
-```
+<!-- formula-chart: wealth-utility-curve -->
+
+\[ U(W) = f(W) \]
 
 Where:
 - `U(W)` is the [utility](../u/utility.md) derived from [wealth](../w/wealth.md) `W`.
@@ -22,53 +22,53 @@ There are various types of [utility functions](../u/utility_functions_in_trading
 
 A linear [utility](../u/utility.md) function takes the form:
 
-```
-U(W) = a + bW
-```
+<!-- formula-chart: wealth-utility-curve -->
 
-Where `a` and `b` are constants. This function implies constant [marginal utility](../m/marginal_utility.md) of [wealth](../w/wealth.md), meaning the [investor](../i/investor.md)'s satisfaction increases linearly with [wealth](../w/wealth.md). Linear [utility functions](../u/utility_functions_in_trading.md) typically represent [risk](../r/risk.md)-[neutral](../n/neutral.md) investors who are indifferent to [risk](../r/risk.md) and only care about expected returns.
+\[ U(W) = aW + b \]
+
+Here \(a>0\) is the slope and \(b\) is the intercept. This function implies constant [marginal utility](../m/marginal_utility.md) of [wealth](../w/wealth.md), meaning the [investor](../i/investor.md)'s satisfaction increases linearly with [wealth](../w/wealth.md). Linear [utility functions](../u/utility_functions_in_trading.md) typically represent [risk](../r/risk.md)-[neutral](../n/neutral.md) investors who are indifferent to [risk](../r/risk.md) and only care about expected returns.
 
 ### Quadratic Utility Function
 
 A quadratic [utility](../u/utility.md) function is expressed as:
 
-```
-U(W) = a + bW + cW^2
-```
+<!-- formula-chart: wealth-utility-curve -->
 
-Where `a`, `b`, and `c` are constants. Investors with quadratic [utility functions](../u/utility_functions_in_trading.md) exhibit increasing or decreasing [marginal utility](../m/marginal_utility.md). However, this form is less commonly used due to its theoretical impracticality, as it can imply unrealistic behaviors (such as negative [utility](../u/utility.md) for very high levels of [wealth](../w/wealth.md)).
+\[ U(W) = aW - bW^2 \]
+
+The quadratic is concave when \(b>0\). Its marginal utility is positive only for \(W<a/(2b)\). Adding a constant leaves the ranking of outcomes unchanged.
 
 ### Exponential Utility Function
 
 An exponential [utility](../u/utility.md) function is given by:
 
-```
-U(W) = -e^(-aW)
-```
+<!-- formula-chart: wealth-utility-curve -->
 
-Where `a` is a constant, known as the coefficient of [risk](../r/risk.md) aversion. This function is widely used due to its desirable properties, particularly in modeling [risk-averse](../r/risk-averse.md) behavior. It represents investors who experience diminishing [marginal utility](../m/marginal_utility.md) of [wealth](../w/wealth.md) and are averse to downside risks.
+\[ U(W) = 1 - e^{-aW} \]
+
+The parameter \(a>0\) is the constant absolute risk aversion. This function is widely used due to its desirable properties, particularly in modeling [risk-averse](../r/risk-averse.md) behavior. It represents investors who experience diminishing [marginal utility](../m/marginal_utility.md) of [wealth](../w/wealth.md) and are averse to downside risks.
 
 ### Logarithmic Utility Function
 
 A logarithmic [utility](../u/utility.md) function is expressed as:
 
-```
-U(W) = log(W)
-```
+<!-- formula-chart: wealth-utility-curve -->
+
+\[ U(W) = \ln(W),\quad W>0 \]
 
 This function is appropriate for investors who have a constant relative [risk](../r/risk.md) aversion (CRRA). It implies that the [investor](../i/investor.md)'s satisfaction increases with [wealth](../w/wealth.md) but at a diminishing rate.
 
 ## Risk Aversion in Utility Functions
 
-[Risk](../r/risk.md) aversion is a key concept in defining [utility functions](../u/utility_functions_in_trading.md). It describes an [investor](../i/investor.md)'s tendency to prefer a certain outcome over a gamble with higher or equal [expected value](../e/expected_value.md). [Utility functions](../u/utility_functions_in_trading.md) help quantify the degree of [risk](../r/risk.md) aversion.
+[Risk](../r/risk.md) aversion is a key concept in defining [utility functions](../u/utility_functions_in_trading.md). It describes an [investor](../i/investor.md)'s tendency to prefer a certain outcome with the same expected value as a gamble. [Utility functions](../u/utility_functions_in_trading.md) help quantify the degree of [risk](../r/risk.md) aversion.
 
 ### Absolute Risk Aversion
 
-Absolute [risk](../r/risk.md) aversion (ARA) measures how an [investor](../i/investor.md)'s aversion to [risk](../r/risk.md) changes with levels of [wealth](../w/wealth.md). It is defined as:
+Absolute risk aversion (ARA) measures local aversion to a small additive risk at wealth \(W\).
 
-```
-ARA(W) = -U''(W) / U'(W)
-```
+<!-- formula-chart: wealth-utility-curve -->
+
+\[ ARA(W) = -\frac{U''(W)}{U'(W)} \]
 
 Where `U''(W)` and `U'(W)` are the second and first [derivatives](../d/derivatives.md) of the [utility](../u/utility.md) function, respectively. Investors with decreasing absolute [risk](../r/risk.md) aversion (DARA) [will](../w/will.md) become less [risk-averse](../r/risk-averse.md) as their [wealth](../w/wealth.md) increases.
 
@@ -76,11 +76,13 @@ Where `U''(W)` and `U'(W)` are the second and first [derivatives](../d/derivativ
 
 Relative [risk](../r/risk.md) aversion (RRA) measures the [risk](../r/risk.md) aversion relative to the [investor](../i/investor.md)'s level of [wealth](../w/wealth.md). It is defined as:
 
-```
-RRA(W) = -W * U''(W) / U'(W)
-```
+<!-- formula-chart: wealth-utility-curve -->
+
+\[ RRA(W) = -W\frac{U''(W)}{U'(W)} \]
 
 Investors with constant relative [risk](../r/risk.md) aversion (CRRA) maintain the same level of [risk](../r/risk.md) aversion regardless of their [wealth](../w/wealth.md), which is a common assumption in many economic models.
+
+{% include formula_chart.html id="wealth-utility-curve" %}
 
 ## Utility Functions in Portfolio Optimization
 
@@ -90,9 +92,9 @@ Investors with constant relative [risk](../r/risk.md) aversion (CRRA) maintain t
 
 The goal of [portfolio optimization](../p/portfolio_optimization.md) is to maximize the [expected utility](../e/expected_utility.md) of the portfolio [return](../r/return.md). Formally, this can be represented as:
 
-```
-Maximize E[U(W)]
-```
+<!-- formula-chart: expected-utility-lottery -->
+
+\[ \max E[U(W)] \]
 
 Subject to constraints such as:
 - Investment [budget](../b/budget.md) (sum of portfolio weights equals 1).
@@ -100,19 +102,25 @@ Subject to constraints such as:
 
 Where `E[U(W)]` is the [expected utility](../e/expected_utility.md) derived from the portfolio’s end-of-period [wealth](../w/wealth.md) `W`.
 
+Evaluate the objective for a candidate portfolio by entering its terminal wealth in each scenario and the corresponding probability weights.
+
+{% include formula_chart.html id="expected-utility-lottery" %}
+
 ### Mean-Variance Optimization and the Utility Function
 
 The [utility](../u/utility.md) function in [mean-variance optimization](../m/mean-variance_optimization.md) is often quadratic, simplifying the [optimization](../o/optimization.md) problem to balancing expected returns and variance:
 
-```
-U(R_p) = E(R_p) - 0.5 * λ * Var(R_p)
-```
+<!-- formula-chart: mean-variance-utility -->
+
+\[ U(R_p) = E[R_p] - \frac{\lambda}{2}\operatorname{Var}(R_p) \]
 
 Where:
 - `R_p` is the [return](../r/return.md) of the portfolio.
 - `E(R_p)` is the [expected return](../e/expected_return.md) of the portfolio.
 - `λ` is the [risk](../r/risk.md) aversion coefficient.
 - `Var(R_p)` is the variance of the portfolio [return](../r/return.md).
+
+{% include formula_chart.html id="mean-variance-utility" %}
 
 ### Constraints and Utility Maximization
 

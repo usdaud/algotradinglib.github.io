@@ -2,6 +2,8 @@
 
 The Ichimoku Kinko Hyo, also known simply as the [Ichimoku Cloud](../i/ichimoku_cloud.md) or Ichimoku [Indicator](../i/indicator.md), is a comprehensive and versatile [technical analysis](../t/technical_analysis.md) tool used in trading. Developed by Japanese journalist Goichi Hosoda in the late 1930s, it was not introduced to the public until 1968. The term "Ichimoku Kinko Hyo" translates roughly to "one glance [equilibrium](../e/equilibrium.md) chart," emphasizing its design to enable traders to quickly assess [market](../m/market.md) conditions at a glance. The [Ichimoku Cloud](../i/ichimoku_cloud.md) is particularly popular among forex traders but can be applied to any [market](../m/market.md), including equities, commodities, and cryptocurrencies.
 
+{% include indicator_chart.html id="Ichimoku" %}
+
 The Ichimoku [Indicator](../i/indicator.md) consists of five main components, each providing unique insights into [market](../m/market.md) trends, [momentum](../m/momentum.md), and potential [support and resistance](../s/support_and_resistance.md) levels. These components are:
 
 1. Tenkan-sen (Conversion Line)

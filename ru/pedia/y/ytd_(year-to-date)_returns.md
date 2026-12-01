@@ -14,7 +14,11 @@
 
 Предположим, у вас есть паевой фонд, который в начале года стоил $100 за пай. Если текущая стоимость — $120, то доходность YTD рассчитывается так:
 
-\[ \text{YTD Returns} = \left( \frac{120 - 100}{100} \right) \times 100 = 20\% \]
+<!-- formula-chart: ytd-holding-return -->
+
+\[ \text{YTD Returns} = \left( \frac{120 - 100}{100} \right) \times 100\% = 20\% \]
+
+{% include formula_chart.html id="ytd-holding-return" model="holding-period-return" inputs='{"returnStartValue":100,"returnEndValue":120,"returnIncome":0,"returnYears":0.5}' %}
 
 В этом примере фонд показал доходность 20% с начала года.
 

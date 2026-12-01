@@ -12,9 +12,13 @@ A trimmed mean is computed by:
 
 Mathematically, if you have a data set \( X = \{x_1, x_2, x_3,..., x_n\} \) sorted in ascending [order](../o/order.md), the trimmed mean \( T_\[alpha](../a/alpha.md) \) at a trimming level \( \[alpha](../a/alpha.md) \) is given by:
 
-\[ T_\[alpha](../a/alpha.md) = \frac{1}{n - 2k} \sum_{i=k+1}^{n-k} x_i \]
+<!-- formula-chart: sample-trimmed-mean -->
 
-Where \( k \) is the number of observations trimmed from each end, calculated as \( k = \[alpha](../a/alpha.md) n \). For a data set with \( n \) data points, the trimmed mean works effectively for [robust](../r/robust.md) central tendency by ignoring \( 2k \) extreme values.
+\[ T_\alpha=\frac{1}{n-2k}\sum_{i=k+1}^{n-k}x_{(i)},\qquad k=\lfloor n\alpha\rfloor,\quad 0\le\alpha<\tfrac12 \]
+
+{% include formula_chart.html id="sample-trimmed-mean" %}
+
+Where \( k \) is the number of observations trimmed from each end, calculated as \( k=\lfloor\alpha n\rfloor \). For a data set with \( n \) data points, the trimmed mean works effectively for [robust](../r/robust.md) central tendency by ignoring \( 2k \) extreme values.
 
 ## Applications in Finance
 
@@ -38,7 +42,13 @@ To calculate the 20% trimmed mean:
 
 1. **Sort the data**: \{ -0.20, -0.03, -0.02, -0.01, 0.00, 0.01, 0.05, 0.15, 0.25, 0.30 \}
 2. **Trim 20%** from both ends (n=10, k=2): Removing the two smallest (-0.20, -0.03) and the two largest values (0.25, 0.30).
-3. **Calculate the mean** of the remaining data: \[ \{ -0.02, -0.01, 0.00, 0.01, 0.05, 0.15 \} \]
+3. **Calculate the mean** of the remaining data:
+
+<!-- formula-chart: sample-trimmed-mean -->
+
+\[ \{ -0.02, -0.01, 0.00, 0.01, 0.05, 0.15 \} \]
+
+<!-- formula-chart: sample-trimmed-mean -->
 
 \[ \text{Trimmed Mean} = \frac{-0.02 - 0.01 + 0.00 + 0.01 + 0.05 + 0.15}{6} = \frac{0.18}{6} = 0.03 \]
 

@@ -12,7 +12,10 @@ Weighted Portfolio Optimization — это критически важный п�
 
 Expected return портфеля рассчитывается как weighted average ожидаемых доходностей отдельных активов в портфеле. Это критически важная метрика, поскольку она дает оценку будущей прибыли от инвестиционного портфеля.
 
+<!-- formula-chart: weighted-observations -->
 \[ E(R_p) = \sum_{i=1}^n w_i E(R_i) \]
+
+{% include formula_chart.html id="weighted-observations" inputs='{"weightedValues":[6,10,4],"weightedMasses":[50,30,20]}' %}
 
 Где:
 - \( E(R_p) \) — expected return портфеля,
@@ -23,7 +26,10 @@ Expected return портфеля рассчитывается как weighted av
 
 Risk или standard deviation измеряет volatility или variability доходности инвестиций. В контексте портфеля risk не является просто weighted average индивидуальных рисков из-за эффекта diversification.
 
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p = \sqrt{ \sum_{i=1}^n \sum_{j=1}^n w_i w_j \sigma_{ij} } \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 Где:
 - \( \sigma_p \) — standard deviation портфеля,
@@ -34,7 +40,10 @@ Risk или standard deviation измеряет volatility или variability д
 
 Covariance — это мера того, как два актива движутся по отношению друг к другу, что влияет на общий risk портфеля. Correlation, с другой стороны, является стандартизированной формой covariance и находится в диапазоне от -1 до 1.
 
+<!-- formula-chart: covariance-from-correlation -->
 \[ \sigma_{ij} = \rho_{ij} \sigma_i \sigma_j \]
+
+{% include formula_chart.html id="covariance-from-correlation" %}
 
 Где:
 - \( \sigma_{ij} \) — covariance между активом asset \( i \) и активом asset \( j \),
@@ -67,19 +76,24 @@ Covariance — это мера того, как два актива движут
 
 Mean-Variance Optimization, краеугольный камень MPT, включает решение следующей задачи квадратичного программирования:
 
-\ \text{Минимизировать } \frac{1}{2} w^T \Sigma w - \[lambda w^T \mu \]
+<!-- formula-chart: long-only-mean-variance -->
+\[ \min_{\mathbf w}\ \left(\frac12\mathbf w^\top\Sigma\mathbf w-\lambda\,\mathbf w^\top\boldsymbol\mu\right) \]
 
 При условии:
 
+<!-- formula-chart: long-only-mean-variance -->
 \[ \sum_{i=1}^n w_i = 1 \]
 
+<!-- formula-chart: long-only-mean-variance -->
 \[ 0 \leq w_i \leq 1, \quad \forall i \]
+
+{% include formula_chart.html id="long-only-mean-variance" %}
 
 Где:
 - \( w \) — вектор весов активов asset,
 - \( \Sigma \) — матрица covariance,
 - \( \mu \) — вектор ожидаемых доходностей,
-- \( \lambda \) — параметр неприятия risk.
+Неотрицательный множитель \(\lambda\) определяет вклад ожидаемой доходности. При нулевом множителе получается портфель минимальной дисперсии.
 
 #### Модель Блэка-Литтермана
 

@@ -28,15 +28,26 @@
 Взвешенная скользящая средняя (WMA) назначает разный вес каждой ценовой точке в пределах периода. Самая последняя цена получает наибольший вес, и веса уменьшаются линейно.
 
 **Формула:**
+<!-- formula-chart: WeightedMovingAverage -->
+
 \[ \text{WMA} = \frac{n \cdot P_1 + (n-1) \cdot P_2 +... + 1 \cdot P_n}{\sum_{i=1}^n i} \]
+
+На графике вес самой ранней цены закрытия равен 1, а самой поздней — n.
+
+{% include indicator_chart.html id="WeightedMovingAverage" %}
+
 
 ### Конвергентно-дивергентная скользящая средняя (MACD)
 
 Хотя MACD не является скользящей средней как таковой, она получена из разницы между 26-периодной EMA и 12-периодной EMA. Линия MACD затем контрастирует с 9-периодной EMA самой себя для генерирования сигналов покупки и продажи.
 
 **Формула:**
-\[ \text{MACD} = \text{EMA}_{12} - \text{EMA}_{26} \]
-\[ \text{Сигнальная линия} = \text{EMA}_{9}(\text{MACD}) \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 ## Применение в торговых стратегиях
 

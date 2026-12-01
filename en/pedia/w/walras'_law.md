@@ -6,7 +6,11 @@ Walras' Law, named after the French [economist](../e/economist.md) Léon Walras,
 
 In a simplified [economy](../e/economy.md) with \( n \) markets, Walras' Law can be mathematically stated as:
 
+<!-- formula-chart: two-good-exchange -->
+
 \[ \sum_{i=1}^{n} p_i (D_i - S_i) = 0 \]
+
+{% include formula_chart.html id="two-good-exchange" %}
 
 where:
 - \( p_i \) is the price of good \( i \),

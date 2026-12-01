@@ -43,9 +43,11 @@ One of the conventional approaches is to use probabilistic models that consider 
 
 - **[Expected Value](../e/expected_value.md) (EV)**: Calculating the [expected value](../e/expected_value.md) of the [merger](../m/merger.md) [arbitrage](../a/arbitrage.md) [trade](../t/trade.md) by multiplying the potential [profit](../p/profit.md) or loss by the respective probability.
 
- \[
- EV = P(success) \times ([Offer](../o/offer.md) Price - Current Price) - P(failure) \times (Current Price - Failure Price)
- \]
+ <!-- formula-inputs: {"inputs":{"P(S)":0.85,"P_o":40,"P":36,"P_f":24}} -->
+
+\[ \mathrm{EV}=\Pr(S)\cdot(P_o-P)+(1-\Pr(S))\cdot(P_f-P) \]
+
+With current price \(P\), the price after a successful deal is \(P_o\) and the fallback price is \(P_f\). The probability \(\Pr(S)\) is the chance of a successful close. The example is before transaction costs and financing.
 
 - **Bayesian Models**: Using [Bayesian inference](../b/bayesian_inference.md) to update the probabilities of deal success or failure as new information becomes available.
 

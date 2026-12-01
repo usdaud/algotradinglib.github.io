@@ -5,37 +5,36 @@
 ## Components and Calculation
 
 ### Price Change
-At the core of any financial [index](../i/index_instrument.md) is the measurement of price movements of the included assets. This component reflects the appreciation or [depreciation](../d/depreciation.md) in the [value](../v/value.md) of each [asset](../a/asset.md) over time.
 
-#### Calculation Formula
-For an individual [asset](../a/asset.md):
-```math
-Price Change = (Price at End of Period - Price at Start of Period) / Price at Start of Period
-```
+Over one period, \(P_0\) is a constituent’s starting price, \(P_1\) is its ending price, and \(D\) is the cash income per unit over that period.
 
-For an [index](../i/index_instrument.md) with [multiple](../m/multiple.md) assets:
-```math
-[Index](../i/index_instrument.md) Price Change = Σ (Weight of [Asset](../a/asset.md) * Price Change of [Asset](../a/asset.md))
-```
+<!-- formula-inputs: {"inputs":{"P_0":100,"P_1":105},"result_format":"percent"} -->
+\[ R=\frac{P_1-P_0}{P_0} \]
+
+For an index of \(n\) constituents, \(w_i\) is the beginning-of-period weight of constituent \(i\). The weights sum to one.
+
+<!-- formula-inputs: {"inputs":{"n":2},"series":{"w":[0.6,0.4],"R":[0.05,-0.02]},"result_format":"percent"} -->
+\[ R_{\mathrm{price}}=\sum_{i=1}^{n}w_i\cdot R_i \]
 
 ### Income (Dividends/Interest)
-TRIs include [income](../i/income.md) generated from the assets in the form of dividends (for [stocks](../s/stock.md)) or [interest](../i/interest.md) (for bonds and other [debt](../d/debt.md) instruments).
 
-#### Calculation
-For stock indices, dividends per share are included.
-For [bond](../b/bond.md) indices, it is often calculated as:
-```math
-[Income](../i/income.md) = Σ ([Interest](../i/interest.md) Payments or Coupon Payments received)
-```
-This [income](../i/income.md) in TRI is assumed to be reinvested into the [index](../i/index_instrument.md).
+Each constituent’s income return is \(Y_i=D_i/P_{0,i}\). Weight these income returns by the same starting weights used for the price component.
+
+<!-- formula-inputs: {"inputs":{"D":2,"P_0":100},"result_format":"percent"} -->
+\[ Y=D/P_0 \]
+
+<!-- formula-inputs: {"inputs":{"n":2},"series":{"w":[0.6,0.4],"Y":[0.02,0.01]},"result_format":"percent"} -->
+\[ R_{\mathrm{income}}=\sum_{i=1}^{n}w_i\cdot Y_i \]
 
 ### Total Return Calculation
-The combination of price changes and [income](../i/income.md) yields the [total return](../t/total_return.md).
-```math
-[Total Return](../t/total_return.md) = Price Change + [Income](../i/income.md)
-```
 
-To track the performance continuously, daily [total return](../t/total_return.md) values can be used.
+The total return is the sum of the price and income returns. Updating the index level by \(1+R_{\mathrm{total}}\) each period compounds the returns with income reinvested.
+
+<!-- formula-inputs: {"inputs":{"R_price":0.022,"R_income":0.016},"result_format":"percent"} -->
+\[ R_{\mathrm{total}}=R_{\mathrm{price}}+R_{\mathrm{income}} \]
+
+<!-- formula-inputs: {"inputs":{"I_0":100,"R_total":0.038}} -->
+\[ I_1=I_0\cdot(1+R_{\mathrm{total}}) \]
 
 ### Example: S&P 500 Total Return Index (SPXTR)
 One of the most cited TRIs is the S&P 500 [Total Return Index](../t/total_return_index.md). It incorporates dividends paid by the constituents of the S&P 500, assuming they are reinvested into the [index](../i/index_instrument.md).

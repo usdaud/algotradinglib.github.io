@@ -14,11 +14,13 @@ Revealed Preference theory posits that one can infer preferences by observing co
 
 ### Formulation
 
-Formally, if a consumer chooses \( x_1 \) when both \( x_1 \) and \( x_2 \) are available, then \( x_1 \) is revealed preferred to \( x_2 \). Mathematically:
+A consumer chooses bundle \(x_A\) at prices \(p_1,p_2>0\) and spends the full budget. Let \(a_1,a_2\) and \(b_1,b_2\) be the respective quantities in the chosen and alternative bundles. The budget margin for choosing the alternative is
 
-\[ x_1 \succ x_2 \]
+<!-- formula-inputs: {"inputs":{"p_1":3,"p_2":2,"a_1":2,"a_2":4,"b_1":3,"b_2":2}} -->
 
-This notation means that bundle \( x_1 \) is chosen over \( x_2 \), revealing a preference.
+\[ B_m=p_1\cdot(a_1-b_1)+p_2\cdot(a_2-b_2) \]
+
+If \(B_m\ge0\), the alternative was affordable and \(x_A\) is directly revealed weakly preferred to \(x_B\). With a strictly positive margin and locally nonsatiated preferences the revealed preference is strict.
 
 ## Applications in Market Research
 

@@ -7,7 +7,11 @@ The Maximum Entropy Principle is a fundamental concept in [probability theory](.
 ### Entropy in Information Theory
 Entropy, in information theory, is a measure of [uncertainty](../u/uncertainty_in_trading.md) or unpredictability in a system. Given a set of possible outcomes, the entropy quantifies the expected amount of information needed to describe the outcome of a random variable. Mathematically, for a discrete random variable \( X \) with probability mass function \( P(x) \), the entropy \( H \) is defined as:
 
-\[ H(X) = - \sum_{x \in X} P(x) \log P(x) \]
+<!-- formula-chart: maximum-entropy-mean -->
+
+\[ H(X) = - \sum_{x \in X} P(x) \ln P(x) \]
+
+{% include formula_chart.html id="maximum-entropy-mean" %}
 
 For continuous [random variables](../r/random_variables.md), the concept extends to differential entropy.
 
@@ -17,17 +21,27 @@ The Maximum Entropy Principle asserts that, when faced with incomplete informati
 ### Mathematical Formulation
 Consider a set of constraints in the form of expected values:
 
+<!-- formula-chart: maximum-entropy-mean -->
+
 \[ E[f_i(X)] = \sum_{x \in X} P(x) f_i(x) = \mu_i, \quad \text{for } i = 1, \ldots, n \]
+
+In this example the constraint is the specified mean of the entered outcomes. The calculator solves for the probability of each outcome and reports entropy in nats. Choosing the minimum or maximum as the mean puts all mass on that endpoint.
 
 where \( f_i \) are known functions and \( \mu_i \) are the specified expected values. The maximum entropy [distribution](../d/distribution.md) \( P \) is obtained by maximizing:
 
-\[ H(P) = - \sum_{x \in X} P(x) \log P(x) \]
+<!-- formula-chart: maximum-entropy-mean -->
+
+\[ H(P) = - \sum_{x \in X} P(x) \ln P(x) \]
 
 subject to the constraints and the normalization condition:
+
+<!-- formula-chart: maximum-entropy-mean -->
 
 \[ \sum_{x \in X} P(x) = 1 \]
 
 Using the method of Lagrange multipliers, the solution is often a member of the exponential family of distributions:
+
+<!-- formula-chart: maximum-entropy-mean -->
 
 \[ P(x) = \frac{1}{Z} \exp \left( - \sum_{i=1}^{n} \lambda_i f_i(x) \right) \]
 

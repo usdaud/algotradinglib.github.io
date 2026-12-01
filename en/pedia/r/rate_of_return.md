@@ -16,7 +16,9 @@ The general formula for calculating the rate of [return](../r/return.md) is:
 
 For instance, if you invest $1,000 in [stocks](../s/stock.md) and after one year, the [value](../v/value.md) of the [stocks](../s/stock.md) has increased to $1,200 and you received $50 in dividends, the RoR would be:
 
-\[ \text{RoR} = \left( \frac{1200 - 1000 + 50}{1000} \right) \times 100 \% = 25 \% \]
+<!-- formula-inputs: {"inputs":{"P_0":1000,"P_1":1200,"D":50},"result_format":"percent"} -->
+
+\[ r=(P_1-P_0+D)/P_0 \]
 
 ## Types of Returns
 
@@ -34,7 +36,7 @@ The [real rate of return](../r/real_rate_of_return.md) adjusts the [nominal](../
 
 Investments often span different periods, and the [annualized rate of return](../a/annualized_rate_of_return.md) standardizes the returns to a yearly [basis](../b/basis.md), allowing for more straightforward comparisons. It can be expressed using the following equation:
 
-\[ \text{Annualized RoR} = \left( \frac{\text{Ending [Value](../v/value.md)} + D}{\text{Beginning [Value](../v/value.md)}} \right)^\frac{1}{n} - 1 \]
+\[ \text{Annualized RoR} = \left( \frac{\text{Ending Value} + D}{\text{Beginning Value}} \right)^{\frac{1}{n}} - 1 \]
 
 Where \( n \) is the number of years.
 
@@ -42,7 +44,7 @@ Where \( n \) is the number of years.
 
 CAGR is a specific type of [annualized rate of return](../a/annualized_rate_of_return.md) that assumes the investment grows at a steady annual rate. It is calculated as:
 
-\[ \text{CAGR} = \left( \frac{\text{Ending [Value](../v/value.md)}}{\text{Beginning [Value](../v/value.md)}} \right)^\frac{1}{n} - 1 \]
+\[ \text{CAGR} = \left( \frac{\text{Ending Value}}{\text{Beginning Value}} \right)^{\frac{1}{n}} - 1 \]
 
 ## Uses in Finance
 

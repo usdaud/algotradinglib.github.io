@@ -43,7 +43,7 @@ The [bid](../b/bid.md)-ask spread can be calculated as follows:
 
 In this case:
 
-\[ \text{[Bid](../b/bid.md)-Ask Spread} = $101 - $100 = $1 \]
+\[ \text{[Bid](../b/bid.md)-Ask Spread} = \$101 - \$100 = \$1 \]
 
 ### Interpretation
 

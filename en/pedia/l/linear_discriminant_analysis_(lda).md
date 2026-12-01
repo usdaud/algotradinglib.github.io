@@ -14,24 +14,29 @@ LDA aims to achieve three main objectives:
 LDA assumes that the input data follows a [Gaussian distribution](../g/gaussian_distribution.md) and that the classes have similar [covariance](../c/covariance.md) matrices. Given a dataset with [multiple](../m/multiple.md) features, \(\mathbf{X}\), and corresponding class labels, \(\mathbf{y}\), the steps for LDA are as follows:
 
 1. **Compute the Mean Vectors**: Compute the mean vector for each class.
- \[
- \mathbf{m}_k = \frac{1}{N_k} \sum_{i=1}^{N_k} \mathbf{x}_i \quad \text{for each class} \ k
- \]
+<!-- formula-chart: fisher-discriminant-sample -->
+
+\[ \boldsymbol m_k=\frac{1}{N_k}\sum_{i\in\mathcal C_k}\boldsymbol x_i \]
+
+{% include formula_chart.html id="fisher-discriminant-sample" %}
+
+The demo uses two classes and two features. With zero diagonal penalty the denominator is the original within-class scatter. Class means are computed from the rows carrying each label. [Fisher's original paper](https://digital.library.adelaide.edu.au/items/d26c5e1c-2751-472f-9738-9db69dc216f7/full)
+
 
 2. **Compute the Scatter Matrices**:
  - Within-class scatter matrix, \(S_W\):
- \[
- S_W = \sum_{k=1}^{c} \sum_{\mathbf{x}_i \in \mathcal{C}_k} (\mathbf{x}_i - \mathbf{m}_k)(\mathbf{x}_i - \mathbf{m}_k)^T
- \]
+<!-- formula-chart: fisher-discriminant-sample -->
+
+\[ S_W=\sum_{k=1}^c\sum_{i\in\mathcal C_k}(\boldsymbol x_i-\boldsymbol m_k)(\boldsymbol x_i-\boldsymbol m_k)^\top \]
  - Between-class scatter matrix, \(S_B\):
- \[
- S_B = \sum_{k=1}^{c} N_k (\mathbf{m}_k - \mathbf{m})(\mathbf{m}_k - \mathbf{m})^T
- \]
+<!-- formula-chart: fisher-discriminant-sample -->
+
+\[ S_B=\sum_{k=1}^c N_k(\boldsymbol m_k-\boldsymbol m)(\boldsymbol m_k-\boldsymbol m)^\top \]
 
 3. **Compute the Linear Discriminants**: Solve the generalized eigenvalue problem to find the transformation vector, \(\mathbf{w}\):
- \[
- \mathbf{w} = \arg \max_{\mathbf{w}} \frac{\mathbf{w}^T S_B \mathbf{w}}{\mathbf{w}^T S_W \mathbf{w}}
- \]
+<!-- formula-chart: fisher-discriminant-sample -->
+
+\[ \hat{\boldsymbol w}=\arg\max_{\boldsymbol w\ne0}\frac{\boldsymbol w^\top S_B\boldsymbol w}{\boldsymbol w^\top (S_W+\lambda I)\boldsymbol w},\qquad \lambda\ge0 \]
 
 4. **Transform the Dataset**: Project the dataset onto the new space to create the discriminant component(s).
 

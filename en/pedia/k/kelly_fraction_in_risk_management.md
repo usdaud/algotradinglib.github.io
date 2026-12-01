@@ -10,7 +10,10 @@ The [Kelly criterion](../k/kelly_criterion.md) was developed by John L. Kelly, J
 
 The basic formula for the [Kelly criterion](../k/kelly_criterion.md) is given as:
 
+<!-- formula-chart: kelly-binary -->
 \[ f^* = \frac{bp - q}{b} \]
+
+{% include formula_chart.html id="kelly-binary" inputs='{"winMultiple":1}' %}
 
 where:
 - \( f^* \) is the fraction of the [wealth](../w/wealth.md) to wager or invest.
@@ -22,7 +25,8 @@ where:
 
 Suppose an [investor](../i/investor.md) is considering an investment where the probability of success \( p \) is 0.6 (or 60%), while the probability of failure \( q \) is 0.4 (or 40%). The net [gain](../g/gain.md) from a successful investment relative to the amount invested \( b \) is 1 (i.e., a 100% [return](../r/return.md)). The Kelly fraction can be calculated as follows:
 
-\[ f^* = \frac{(1 \cdot 0.6) - 0.4}{1} = 0.2 \]
+<!-- formula-chart: kelly-binary -->
+\[ f^*=\frac{1\cdot0.60-0.40}{1}=20\% \]
 
 Thus, the [investor](../i/investor.md) should allocate 20% of their [capital](../c/capital.md) to this investment to optimize long-term growth according to the [Kelly criterion](../k/kelly_criterion.md).
 

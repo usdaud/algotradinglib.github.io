@@ -8,19 +8,14 @@ VWAP, or [Volume](../v/volume.md) [Weighted Average](../w/weighted_average.md) P
 
 ### Calculation of Anchored VWAP
 
-To understand Anchored VWAP, let's break down its calculation step by step:
+Choose a starting observation \(a\), such as the first trade after an [earnings announcement](../e/earnings_announcement.md). The average at observation \(t\) weights each price \(P_i\) by its volume \(V_i\) from \(a\) through \(t\).
 
-1. **Select an Anchor Point:** This could be a date, time, or an event. Common anchor points include the beginning of a significant economic report, [earnings announcement](../e/earnings_announcement.md), or a pivotal [trend reversal](../t/trend_reversal.md).
+<!-- formula-chart: AnchoredVwap -->
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=a}^{t}P_i\cdot V_i}{\sum_{i=a}^{t}V_i} \]
 
-2. **Calculate Cumulative VWAP from the Anchor Point:**
- \[
- VWAP = \frac{\sum_{i=t_{anchor}}^{t} P_i \times V_i}{\sum_{i=t_{anchor}}^{t} V_i}
- \]
- Where:
- - \( P_i \) is the price of the [trade](../t/trade.md) at time \( i \)
- - \( V_i \) is the [volume](../v/volume.md) of the [trade](../t/trade.md) at time \( i \)
- - \( t_{anchor} \) is the selected anchor time
- - \( t \) is the current time
+For daily candles, the chart approximates the price within each candle with \((H_i+L_i+C_i)/3\). Choose a UTC date to start the sum at the first candle on or after that date.
+
+{% include indicator_chart.html id="AnchoredVwap" %}
 
 ### Applications in Trading
 

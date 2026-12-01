@@ -8,13 +8,17 @@
 
 Математически временной ряд \( y_t \) считается имеющим единичный корень, если его можно выразить как:
 
+<!-- formula-chart: ar1-sample-path -->
 \[ y_t = y_{t-1} + \epsilon_t \]
 
 где \( \epsilon_t \) является белошумным членом ошибки с нулевым средним и постоянной дисперсией.
 
 В более общей форме авторегрессионный процесс первого порядка, AR(1), задается как:
 
-\[ y_t = \rho y_{t-1} + \epsilon_t \]
+<!-- formula-chart: ar1-sample-path -->
+\[ y_t=c+\rho y_{t-1}+\varepsilon_t \]
+
+{% include formula_chart.html id="ar1-sample-path" %}
 
 Если \( \rho = 1 \), ряд имеет единичный корень и является нестационарным.
 
@@ -37,7 +41,19 @@
 
 Тест ADF включает оценку следующей регрессии:
 
-\[ \Delta y_t = \alpha + \beta t + \gamma y_{t-1} + \sum_{i=1}^{p} \delta_i \Delta y_{t-i} + \epsilon_t \]
+<!-- formula-chart: adf-unit-root-test -->
+\[ \Delta y_t=d_t+\gamma y_{t-1}+\sum_{i=1}^{p}\delta_i\Delta y_{t-i}+\varepsilon_t \]
+
+Выберите детерминированный член \(d_t\). Это может быть ноль, константа или константа с линейным трендом. При нулевом числе лагов получается регрессия Дики — Фуллера. Нулевая гипотеза теста — единичный корень.
+
+{% include formula_chart.html id="adf-unit-root-test" %}
+
+<!-- formula-chart: RollingAdfTest -->
+
+\[ \tau_{\mathrm{ADF}}=\frac{\widehat\gamma}{\operatorname{SE}(\widehat\gamma)},\qquad H_0:\gamma=0 \]
+
+
+{% include indicator_chart.html id="RollingAdfTest" %}
 
 где \( \Delta y_t \) — первая разность \( y_t \), \( t \) — временной тренд, а \( p \) — количество запаздывающих разностных членов.
 
@@ -45,30 +61,57 @@
 
 ### 2. Тест Филлипса-Перрона (PP)
 
-Тест Филлипса-Перрона — это еще один инструмент для тестирования гипотезы единичного корня. В отличие от теста ADF, тест PP учитывает последовательную корреляцию и гетероскедастичность в членах ошибок без добавления запаздывающих разностных членов. Он модифицирует статистику Дики-Фуллера для учета этих проблем.
+Тест Филлипса — Перрона использует регрессию Дики — Фуллера разности ряда на его предыдущий уровень. Член \(d_t\) может быть нулём, свободным членом или свободным членом с линейным трендом. Нулевая гипотеза предполагает единичный корень.
 
-Тест по существу корректирует t-статистику коэффициента \(\gamma\) в регрессии Дики-Фуллера.
+<!-- formula-chart: pp-unit-root-test -->
+
+\[ \Delta y_t=d_t+\gamma y_{t-1}+e_t,\qquad H_0:\gamma=0 \]
+
+<!-- formula-chart: pp-unit-root-test -->
+
+\[ Z_\tau=\sqrt{\frac{\widehat c_0}{\widehat\lambda^2}}\,\tau-\frac{\widehat\lambda^2-\widehat c_0}{2\sqrt{\widehat\lambda^2}}\frac{n\,\operatorname{SE}(\widehat\gamma)}{s},\qquad \tau=\frac{\widehat\gamma}{\operatorname{SE}(\widehat\gamma)} \]
+
+<!-- formula-chart: pp-unit-root-test -->
+
+\[ \widehat c_j=\frac{1}{n}\sum_{t=j+1}^{n}\widehat e_t\widehat e_{t-j},\qquad \widehat\lambda^2=\widehat c_0+2\sum_{j=1}^{L}\left(1-\frac{j}{L+1}\right)\widehat c_j \]
+
+Поправка использует остатки регрессии \(\widehat e_t\). Здесь \(n\) — число наблюдений в регрессии, \(s\) — стандартная ошибка регрессии, \(L\) — число лагов в оценке Бартлетта. Единичный корень отвергается, когда статистика ниже критического значения Маккиннона. [Реализация теста Филлипса — Перрона](https://bashtage.github.io/arch/_modules/arch/unitroot/unitroot.html#PhillipsPerron)
+
+{% include formula_chart.html id="pp-unit-root-test" %}
+
+{% include indicator_chart.html id="RollingPpTest" %}
 
 ### 3. Тест KPSS
 
-В отличие от тестов ADF и PP, тест Квятковского-Филлипса-Шмидта-Шина (KPSS) имеет стационарность в качестве нулевой гипотезы (\( H_0 \)) и единичный корень в качестве альтернативной гипотезы (\( H_1 \)).
+После вычитания постоянного уровня или линейного тренда вычисляются накопленные суммы \(S_t\) остатков \(\widehat e_t\). Долгосрочная дисперсия \(\widehat s^2\) оценивается с весами Бартлетта. Выбранная гипотеза стационарности отвергается, когда статистика выше критического значения.
 
-Тест KPSS включает оценку следующей регрессии:
+<!-- formula-chart: kpss-stationarity-test -->
 
-\[ y_t = \beta_0 + \beta_1 t + u_t + \epsilon_t \]
+\[ \operatorname{KPSS}=\frac{\sum_{t=1}^{n}S_t^2}{n^2\widehat s^2},\qquad S_t=\sum_{j=1}^{t}\widehat e_j \]
 
-где \( u_t \) — случайное блуждание: \( u_t = u_{t-1} + v_t \) с \( v_t \sim iid(0, \sigma^2) \). Тестовая статистика основана на остатках из этой регрессии.
+{% include formula_chart.html id="kpss-stationarity-test" %}
+
+{% include indicator_chart.html id="RollingKpssTest" %}
 
 ### 4. Тест Зивота-Эндрюса
 
-Тест Зивота-Эндрюса используется для обнаружения единичного корня в присутствии структурных сдвигов. Структурные сдвиги могут быть в точке пересечения, наклоне или в обоих, и неучет этих сдвигов может привести к неправильным выводам о наличии единичного корня.
+Тест Зивота — Эндрюса ищет один структурный сдвиг в неизвестной точке при альтернативной гипотезе стационарности относительно тренда. Во вспомогательных регрессиях есть свободный член и линейный тренд.
 
-Тест оценивает следующие модели:
+<!-- formula-chart: zivot-andrews-test -->
 
-- Сдвиг в точке пересечения: \[ \Delta y_t = \alpha + \beta t + \gamma y_{t-1} + \theta D_t + \delta d_{t-1} + \sum_{i=1}^{k} c_i \Delta y_{t-i} + \epsilon_t \]
-- Сдвиг в тренде: \[ \Delta y_t = \alpha + \beta t + \gamma y_{t-1} + \eta D_t + \theta DT_t + \sum_{i=1}^{k} c_i \Delta y_{t-i} + \epsilon_t \]
+\[ \Delta y_t=\alpha+\beta t+\theta D_t(b)+\psi H_t(b)+\gamma y_{t-1}+\sum_{i=1}^{p}\delta_i\Delta y_{t-i}+e_t \]
 
-где \( D_t \) — фиктивная переменная сдвига, а \( DT_t \) представляет сдвиг в тренде.
+<!-- formula-chart: zivot-andrews-test -->
+
+\[ D_t(b)=\mathbf{1}\{t>b\},\qquad H_t(b)=\max(0,t-b) \]
+
+<!-- formula-chart: zivot-andrews-test -->
+
+\[ Z_{\mathrm{ZA}}=\min_{b\in\mathcal B}\frac{\widehat\gamma_b}{\operatorname{SE}(\widehat\gamma_b)} \]
+
+Позиция \(b\) нумеруется с единицы и обозначает последнее наблюдение до сдвига. Для сдвига уровня используется \(D_t\), для изменения наклона — \(H_t\), для двух сдвигов — оба члена. Модели сдвига уровня и обоих сдвигов проверяют позиции от нижней границы усечения плюс одно наблюдение до верхней границы. Для модели сдвига наклона обе границы сдвинуты на одно наблюдение раньше согласно эталонной реализации. При фиксированном числе лагов \(p\) график показывает минимум t-статистики и рассчитанные для этой модели критические значения. [Реализация теста Зивота — Эндрюса](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.zivot_andrews.html)
+
+{% include formula_chart.html id="zivot-andrews-test" %}
 
 ### 5. Тест Нг-Перрона
 

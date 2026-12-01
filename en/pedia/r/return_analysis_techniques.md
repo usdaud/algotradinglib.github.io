@@ -23,7 +23,10 @@ How to Calculate MWRR:
 1. **Identify Cash Flows**: List all cash inflows and outflows, including the initial investment.
 2. **Solve for IRR**: Use a financial calculator or spreadsheet software to find the [discount rate](../d/discount_rate.md) that sets the net [present value](../p/present_value.md) (NPV) of these cash flows to zero.
 
-\[ \text{NPV} = \sum_{t=0}^{T} \frac{C_t}{(1 + IRR)^t} = 0 \]
+<!-- formula-chart: periodic-irr -->
+\[ \operatorname{NPV}(r)=\sum_{t=0}^{n}\frac{C_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="periodic-irr" %}
 
 Where \( C_t \) is the [cash flow](../c/cash_flow.md) at time t, and T is the total number of periods.
 
@@ -55,7 +58,10 @@ Where σ_D is the [standard deviation](../s/standard_deviation.md) of the negati
 How to Calculate [Jensen's Alpha](../j/jensen's_alpha.md):
 1. **Calculate [Expected Return](../e/expected_return.md)**: Using the CAPM, calculate the [expected return](../e/expected_return.md) on the [asset](../a/asset.md):
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (R_m - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
  Where \( E(R_i) \) is the [expected return](../e/expected_return.md) of the [asset](../a/asset.md), \( \beta_i \) is the [beta](../b/beta.md) of the [asset](../a/asset.md), \( R_m \) is the [market](../m/market.md) [return](../r/return.md), and \( R_f \) is the [risk](../r/risk.md)-free rate.
 2. **Compute Actual [Return](../r/return.md)**: Determine the actual [return](../r/return.md) of the [asset](../a/asset.md) (R_a).
@@ -126,7 +132,11 @@ How to Calculate [Omega](../o/omega.md) Ratio:
 2. **Calculate Gains and Losses**: Integrate the returns above and below the MAR.
 3. **Compute [Omega](../o/omega.md) Ratio**: Find the ratio of [weighted](../w/weighted.md) gains to [weighted](../w/weighted.md) losses.
 
-\[ \text{[Omega](../o/omega.md) Ratio} = \frac{\int_{MAR}^{\infty} (1 - F(R)) dR}{\int_{-\infty}^{MAR} F(R) dR} \]
+<!-- formula-chart: partial-performance-ratios -->
+
+\[ \Omega(\tau)=\frac{\int_\tau^\infty[1-F(x)]\,dx}{\int_{-\infty}^{\tau}F(x)\,dx}=\frac{\mathbb E[(R-\tau)_+]}{\mathbb E[(\tau-R)_+]} \]
+
+{% include formula_chart.html id="partial-performance-ratios" %}
 
 Where F(R) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the returns R.
 

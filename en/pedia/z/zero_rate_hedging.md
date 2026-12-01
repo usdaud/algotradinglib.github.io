@@ -14,7 +14,11 @@ Zero-coupon bonds are a type of [bond](../b/bond.md) that does not pay periodic 
 
 A [zero rate curve](../z/zero_rate_curve.md) can also be used to derive [discount](../d/discount.md) factors, which are used to determine the [present value](../p/present_value.md) of future cash flows. The relationship between zero rates and [discount](../d/discount.md) factors can be understood with the following formula:
 
+<!-- formula-chart: spot-curve-discounting -->
+
 \[ P(t) = \frac{1}{(1+Z(t))^t} \]
+
+{% include formula_chart.html id="spot-curve-discounting" %}
 
 Where \( P(t) \) is the [discount](../d/discount.md) [factor](../f/factor.md) at time \( t \), and \( Z(t) \) is the zero rate for [maturity](../m/maturity.md) \( t \).
 

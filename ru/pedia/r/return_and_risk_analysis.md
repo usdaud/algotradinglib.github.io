@@ -42,7 +42,11 @@
 3. **Коэффициент бета (β)**
  - Измеряет волатильность портфеля в отношении к общему рынку.
  - Расчет:
+<!-- formula-chart: RollingBeta -->
  $$ \beta = \frac{\text{Cov}(R_p, R_m)}{\sigma_m^2} $$
+
+{% include indicator_chart.html id="RollingBeta" %}
+
  - $\beta$ = коэффициент бета
  - $R_p$ = возврат портфеля
  - $R_m$ = возврат рынка

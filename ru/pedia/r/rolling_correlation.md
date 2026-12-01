@@ -34,7 +34,10 @@
 
 Пусть \( x_t \) и \( y_t \) - доходы двух активов в момент времени \( t \), а \( n \) - размер скользящего окна. Скользящая корреляция в момент времени \( t \), обозначенная как \( \rho(t) \), вычисляется как:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ \rho(t) = \frac{\sum_{i=t-n+1}^{t} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=t-n+1}^{t} (x_i - \bar{x})^2 \sum_{i=t-n+1}^{t} (y_i - \bar{y})^2}} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 где \( \bar{x} \) и \( \bar{y} \) - средние доходы двух активов в пределах скользящего окна.
 

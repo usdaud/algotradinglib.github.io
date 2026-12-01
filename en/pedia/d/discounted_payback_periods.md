@@ -10,7 +10,14 @@ The Discounted [Payback Period](../p/payback_period.md) is the time it takes for
 
 The general formula for the DPP is given as:
 
-\[ \text{DPP} = \min \left\{ t \mid \sum_{i=1}^{t} \frac{CF_i}{(1 + r)^i} \geq I \right\} \]
+<!-- formula-chart: discounted-payback -->
+
+\[ \mathrm{DPP}=\min\left\{t\in\{0,\ldots,n\}:\sum_{i=1}^t\frac{CF_i}{(1+r)^i}\ge I\right\} \]
+
+{% include formula_chart.html id="discounted-payback" %}
+
+If the balance stays negative, payback lies beyond the entered cash flows.
+
 
 Where:
 
@@ -31,19 +38,19 @@ Where:
 
 Assume a project requires an initial investment of $10,000 and expects to generate cash flows of $4,000, $3,000, $2,000, and $2,000 over four years. The [discount rate](../d/discount_rate.md) is 10%.
 
-1. **Year 1**: PV of $4,000 = \( \frac{4000}{(1+0.1)^1} = \$3,636 \)
-2. **Year 2**: PV of $3,000 = \( \frac{3000}{(1+0.1)^2} = \$2,479 \)
-3. **Year 3**: PV of $2,000 = \( \frac{2000}{(1+0.1)^3} = \$1,502 \)
-4. **Year 4**: PV of $2,000 = \( \frac{2000}{(1+0.1)^4} = \$1,366 \)
+1. **Year 1**: PV of $4,000 = \(\frac{4000}{(1+0.1)^1} \approx \$3{,}636.36\)
+2. **Year 2**: PV of $3,000 = \(\frac{3000}{(1+0.1)^2} \approx \$2{,}479.34\)
+3. **Year 3**: PV of $2,000 = \(\frac{2000}{(1+0.1)^3} \approx \$1{,}502.63\)
+4. **Year 4**: PV of $2,000 = \(\frac{2000}{(1+0.1)^4} \approx \$1{,}366.03\)
 
 Cumulatively:
 
-- After Year 1: \$3,636
-- After Year 2: \$6,115
-- After Year 3: \$7,617
-- After Year 4: \$8,983
+- After Year 1: \$3,636.36
+- After Year 2: \$6,115.70
+- After Year 3: \$7,618.33
+- After Year 4: \$8,984.36
 
-Since the cumulative discounted [cash flow](../c/cash_flow.md) of $8,983 by the end of Year 4 does not recover the initial investment of $10,000, the project's DPP exceeds 4 years — it means that the project does not pay back within 4 years when considering the [time value](../t/time_value.md) of [money](../m/money.md).
+By the end of Year 4, the discounted [cash flows](../c/cash_flow.md) cover $8,984.36 of the initial $10,000. The project needs another $1,015.64 in present value to reach payback.
 
 ## Advantages of DPP
 
@@ -71,19 +78,21 @@ Imaginatively applying a DPP calculation to a [trading strategy](../t/trading_st
 
 The discounted cash flows over four years would be:
 
-1. **Year 1**: \( PV = \frac{150,000}{(1+0.05)^1} = \$142,857 \)
-2. **Year 2**: \( PV = \frac{180,000}{(1+0.05)^2} = \$163,265 \)
-3. **Year 3**: \( PV = \frac{210,000}{(1+0.05)^3} = \$181,405 \)
-4. **Year 4**: \( PV = \frac{250,000}{(1+0.05)^4} = \$205,386 \)
+1. **Year 1**: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{150\,000}{(1+0.05)^1} \approx \$142\,857 \)
+2. **Year 2**: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{180\,000}{(1+0.05)^2} \approx \$163\,265 \)
+3. **Year 3**: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{210\,000}{(1+0.05)^3} \approx \$181\,406 \)
+4. **Year 4**: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{250\,000}{(1+0.05)^4} \approx \$205\,676 \)
 
 Cumulatively:
 
 - After Year 1: \$142,857
 - After Year 2: \$306,122
-- After Year 3: \$487,527
-- After Year 4: \$692,913
+- After Year 3: \$487,528
+- After Year 4: \$693,204
 
-Since the cumulative discounted [cash flow](../c/cash_flow.md) of $692,913 by the end of Year 4 recovers the initial $500,000 investment, the DPP is less than four years. The exact DPP falls somewhere in the third year.
+With cash flows paid at each year-end, the investment is recovered at the end of Year 4. If the discounted cash flow for Year 4 is spread evenly through the year, linear interpolation gives the following estimate. Here \(y\) is the number of completed years, \(I\) is the initial investment, \(C\) is the cumulative discounted cash flow through Year 3, and \(F\) is the discounted cash flow for Year 4.
+
+\[ \text{DPP} \approx y + \frac{I-C}{F} = 3 + \frac{500\,000-487\,528.34}{205\,675.62} \approx 3.06 \text{ years} \]
 
 ## Conclusion
 

@@ -10,7 +10,12 @@ The [stochastic oscillator](../s/stochastic_oscillator.md), the main stochastic 
 
 The [stochastic oscillator](../s/stochastic_oscillator.md) is calculated using the following formula:
 
+<!-- formula-chart: StochasticOscillator -->
+
 \[ \%K = \frac{(C - L_{n})}{(H_{n} - L_{n})} \times 100 \]
+
+{% include indicator_chart.html id="StochasticOscillator" %}
+
 
 where:
 - \( C \) is the most recent closing price.

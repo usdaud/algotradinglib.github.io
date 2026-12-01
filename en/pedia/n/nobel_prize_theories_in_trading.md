@@ -68,7 +68,10 @@ The [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM), developed by Wi
 
 CAPM describes the relationship between [systematic risk](../s/systematic_risk.md) and [expected return](../e/expected_return.md) for assets, particularly [stocks](../s/stock.md). The formula for CAPM is expressed as:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \(E(R_i)\) is the [expected return](../e/expected_return.md) of the investment.
@@ -89,7 +92,10 @@ The [Black-Scholes model](../b/black-scholes_model.md), developed by Fischer Bla
 
 The formula for the [Black-Scholes model](../b/black-scholes_model.md) is:
 
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - X e^{-rT} N(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 Where:
 - \(C\) is the [call option](../c/call_option.md) price.

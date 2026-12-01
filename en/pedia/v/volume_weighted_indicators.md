@@ -18,7 +18,13 @@ VWAP stands for [Volume](../v/volume.md) [Weighted Average](../w/weighted_averag
 
 The calculation of VWAP involves summing the products of [volume](../v/volume.md) and price for every [transaction](../t/transaction.md) and then dividing by the total [volume](../v/volume.md):
 
-\[ \text{VWAP} = \frac{\sum (Price \times [Volume](../v/volume.md))}{\sum [Volume](../v/volume.md)} \]
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Here \(s\) is the start of the session. For exact trade VWAP, each price is a trade price and each volume is the corresponding trade size. The candle example uses the typical price (high + low + close) / 3. [VWAP calculation](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
 
 ## Types of Volume Weighted Indicators
 
@@ -30,7 +36,11 @@ The VWMA accounts for [volume](../v/volume.md) by weighting the moving average c
 
 The VWMA is calculated similarly to a Simple Moving Average (SMA) but uses the [volume](../v/volume.md) to weight each period’s price:
 
-\[ \text{VWMA} = \frac{\sum (Price \times [Volume](../v/volume.md))}{\sum [Volume](../v/volume.md)} \]
+<!-- formula-chart: VolumeWeightedMovingAverage -->
+
+\[ \mathrm{VWMA}_t=\frac{\sum_{i=t-n+1}^{t}C_i V_i}{\sum_{i=t-n+1}^{t} V_i} \]
+
+{% include indicator_chart.html id="VolumeWeightedMovingAverage" %}
 
 ### 2. Volume Weighted RSI (VW-RSI)
 
@@ -46,7 +56,11 @@ The A/D line uses both price and [volume](../v/volume.md) to measure the accumul
 
 #### Calculation
 
-\[ \text{A/D Line} = \text{Previous A/D Line} + \left( \frac{(Close - Low) - (High - Close)}{High - Low} \times [Volume](../v/volume.md) \right) \]
+<!-- formula-chart: AccumulationDistributionLine -->
+
+\[ \mathrm{ADL}_t=\mathrm{ADL}_{t-1}+m_tV_t,\qquad m_t=\frac{2C_t-H_t-L_t}{H_t-L_t} \]
+
+{% include indicator_chart.html id="AccumulationDistributionLine" %}
 
 ### 4. Chaikin Money Flow (CMF)
 
@@ -56,7 +70,11 @@ CMF is another [volume](../v/volume.md)-based [indicator](../i/indicator.md) tha
 
 CMF is calculated over a given period as follows:
 
-\[ \text{CMF} = \frac{\sum ([Money Flow](../m/money_flow.md) [Volume](../v/volume.md))}{\sum [Volume](../v/volume.md)} \]
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF}_t=\frac{\sum_{i=t-n+1}^{t}m_i V_i}{\sum_{i=t-n+1}^{t}V_i} \]
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 \[ \text{where [Money Flow](../m/money_flow.md) [Volume](../v/volume.md)} = \left( \frac{(Close - Low) - (High - Close)}{High - Low} \right) \times [Volume](../v/volume.md) \]
 
 ## Application in Algo-Trading

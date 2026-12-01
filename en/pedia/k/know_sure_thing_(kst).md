@@ -2,6 +2,8 @@
 
 The **Know Sure Thing (KST)** is a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) developed by Martin Pring. It's specifically designed for identifying price cycles and potential turning points in a [market](../m/market.md). This [technical analysis](../t/technical_analysis.md) tool aims to help traders and investors determine the strength and direction of a [security](../s/security.md)'s [momentum](../m/momentum.md).
 
+{% include indicator_chart.html id="KnowSureThing" %}
+
 ## Overview of KST
 
 KST is based on the smoothed rate-of-change for four different time periods. It is calculated by combining the [weighted averages](../w/weighted_averages_in_trading.md) of these different time periods. The formula essentially gives more significance to longer-term [momentum](../m/momentum.md), which helps in identifying the major [trend](../t/trend.md).

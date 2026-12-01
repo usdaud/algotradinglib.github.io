@@ -29,7 +29,11 @@ RPI рассчитывается следующим образом:
 5. **Агрегация**: Ценовые индексы агрегируются с учетом присвоенных весов для получения общего RPI.
 
 Формула для расчета RPI выглядит следующим образом:
-\[ RPI = \sum \left( W_i \times \frac{P_i}{P_{i_0}} \right) \]
+<!-- formula-chart: retail-price-relative -->
+
+\[ \mathrm{RPI}=100\,\frac{\sum_{i=1}^n w_i(P_i/P_{i,0})}{\sum_{i=1}^n w_i} \]
+
+{% include formula_chart.html id="retail-price-relative" model="weighted-observations" inputs='{"weightedValues":"108\n105\n103","weightedMasses":"35\n25\n40"}' %}
 Где:
 - \( W_i \) - вес i-го товара.
 - \( P_i \) - текущая цена i-го товара.

@@ -16,9 +16,13 @@ One of the most famous and widely used option pricing models is the [Black-Schol
 
 **Black-Scholes Formula:**
 For a European [call option](../c/call_option.md), the formula is:
+<!-- formula-chart: black-scholes -->
 \[ C = S_0 N(d_1) - X e^{-rT} N(d_2) \]
 
+{% include formula_chart.html id="black-scholes" %}
+
 For a European [put option](../p/put.md), the formula is:
+<!-- formula-chart: black-scholes -->
 \[ P = X e^{-rT} N(-d_2) - S_0 N(-d_1) \]
 
 where:
@@ -127,22 +131,17 @@ where:
 
 ### 7. Bachelier Model
 
-The Bachelier Model, also known as the Normal Model, is one of the earliest option pricing models, introduced by Louis Bachelier in 1900. Unlike the [Black-Scholes Model](../b/black-scholes_model.md), which assumes [log-normal distribution](../l/log-normal_distribution.md) of [asset](../a/asset.md) prices, the Bachelier Model assumes a [normal distribution](../n/normal_distribution_in_trading.md) of [asset](../a/asset.md) prices.
+Under the payment-date forward measure, let the forward \(F\) have constant normal volatility \(\sigma_N\). \(D\) discounts the payoff and \(\tau\) is time to expiry. The normal model permits negative forwards and strikes. \(\Phi\) and \(\phi\) are the standard normal CDF and density. [Choi et al.](https://doi.org/10.1002/fut.22315)
 
-**Fundamental Assumptions:**
-- The [asset](../a/asset.md) price follows an arithmetic Brownian motion with constant [volatility](../v/volatility.md).
-- The [distribution](../d/distribution.md) of [asset](../a/asset.md) prices is normal, not log-normal.
+<!-- formula-chart: bachelier-forward-option -->
 
-**Bachelier Formula:**
-For a European [call option](../c/call_option.md), the formula is:
-\[ C = e^{-rT} \left[ (S_0 - X) N(d) + \sigma \sqrt{T} n(d) \right] \]
+\[ C=D\,\bigl[(F-K)\Phi(d)+\sigma_N\sqrt\tau\,\phi(d)\bigr] \]
 
-For a European [put option](../p/put.md), the formula is:
-\[ P = e^{-rT} \left[ (X - S_0) N(-d) + \sigma \sqrt{T} n(d) \right] \]
+<!-- formula-chart: bachelier-forward-option -->
 
-where:
-- \( d = \frac{S_0 - X}{\sigma \sqrt{T}} \)
-- \( n(\cdot) \) = [Probability density function](../p/probability_density_function.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md)
+\[ P=D\,\bigl[(K-F)\Phi(-d)+\sigma_N\sqrt\tau\,\phi(d)\bigr],\qquad d=\frac{F-K}{\sigma_N\sqrt\tau} \]
+
+{% include formula_chart.html id="bachelier-forward-option" %}
 
 ### Real-World Applications and Companies
 

@@ -20,9 +20,8 @@ Several methods exist for calculating [weighted](../w/weighted.md) returns, each
 
 The formula for calculating the simple [weighted](../w/weighted.md) [return](../r/return.md) is:
 
-\[
-R_w = \sum (w_i \times r_i)
-\]
+<!-- formula-chart: portfolio-weighted-mean -->
+\[ R_w=\sum_{i=1}^n w_i r_i,\qquad \sum_{i=1}^n w_i=1 \]
 
 Where:
 - \(R_w\) is the [weighted](../w/weighted.md) [return](../r/return.md).
@@ -38,9 +37,12 @@ Suppose a portfolio has three assets with the following returns and weights:
 
 The [weighted](../w/weighted.md) [return](../r/return.md) would be:
 
+<!-- formula-chart: portfolio-weighted-mean -->
 \[
 R_w = (0.40 \times 0.05) + (0.30 \times 0.10) + (0.30 \times 0.07) = 0.02 + 0.03 + 0.021 = 0.071 \text{ or } 7.1\%
 \]
+
+{% include formula_chart.html id="portfolio-weighted-mean" model="weighted-observations" inputs='{"weightedValues":[5,10,7],"weightedMasses":[40,30,30]}' %}
 
 ### Value-Weighted Return
 
@@ -48,9 +50,8 @@ In a [value](../v/value.md)-[weighted](../w/weighted.md) [return](../r/return.md
 
 ### Formula
 
-\[
-R_{vw} = \frac{\sum (MV_i \times r_i)}{\sum MV_i}
-\]
+<!-- formula-chart: market-value-weighted-return -->
+\[ R_{vw}=\frac{\sum_{i=1}^n \mathrm{MV}_i r_i}{\sum_{i=1}^n \mathrm{MV}_i} \]
 
 Where:
 - \(MV_i\) is the [market value](../m/market_value.md) of the i-th [asset](../a/asset.md).
@@ -65,6 +66,7 @@ Assuming a portfolio with the following [market](../m/market.md) values and retu
 
 The [value](../v/value.md)-[weighted](../w/weighted.md) [return](../r/return.md) is calculated as:
 
+<!-- formula-chart: market-value-weighted-return -->
 \[
 R_{vw} = \frac{(150,000 \times 0.05) + (250,000 \times 0.10) + (100,000 \times 0.07)}{150,000 + 250,000 + 100,000}
 = \frac{7,500 + 25,000 + 7,000}{500,000}
@@ -72,12 +74,15 @@ R_{vw} = \frac{(150,000 \times 0.05) + (250,000 \times 0.10) + (100,000 \times 0
 = 0.079 \text{ or } 7.9\%
 \]
 
+{% include formula_chart.html id="market-value-weighted-return" model="weighted-observations" inputs='{"weightedValues":[5,10,7],"weightedMasses":[150000,250000,100000]}' %}
+
 ### Time-Weighted Return
 
 [Time-weighted returns](../t/time-weighted_returns.md) adjust for the effect of cash flows into and out of the portfolio. This method is especially useful for evaluating the performance of a [portfolio manager](../p/portfolio_manager.md).
 
 ### Formula
 
+<!-- formula-chart: linked-subperiod-returns -->
 \[
 R_{tw} = \prod_{i=1}^{n} (1 + r_i) - 1
 \]
@@ -94,12 +99,15 @@ Assume a portfolio with returns over three periods:
 
 The time-[weighted](../w/weighted.md) [return](../r/return.md) is calculated as:
 
+<!-- formula-chart: linked-subperiod-returns -->
 \[
 R_{tw} = (1 + 0.02) \times (1 + 0.03) \times (1 - 0.01) - 1
 = 1.02 \times 1.03 \times 0.99 - 1
-= 1.0431 - 1
-= 0.0431 \text{ or } 4.31\%
+= 1.040094 - 1
+= 0.040094 \approx 4.01\%
 \]
+
+{% include formula_chart.html id="linked-subperiod-returns" inputs='{"subperiodReturnList":[2,3,-1]}' %}
 
 ## Tools and Software for Calculating Weighted Returns
 
@@ -134,9 +142,8 @@ Many websites [offer](../o/offer.md) online financial calculators that allow for
 
 One of the most commonly used metrics, the [Sharpe Ratio](../s/sharpe_ratio.md), adjusts returns by subtracting the [risk](../r/risk.md)-free rate and dividing by the [standard deviation](../s/standard_deviation.md) of returns.
 
-\[
-Sharpe \, Ratio = \frac{R_p - R_f}{\sigma_p}
-\]
+<!-- formula-chart: sample-performance-ratios -->
+\[ \operatorname{Sharpe}=\frac{\overline R_p-R_f}{s(R_p-R_f)} \]
 
 Where:
 - \(R_p\) is the portfolio [return](../r/return.md).
@@ -147,12 +154,13 @@ Where:
 
 The [Sortino Ratio](../s/sortino_ratio.md) is a variation that focuses on [downside risk](../d/downside_risk.md) rather than total [volatility](../v/volatility.md).
 
-\[
-Sortino \, Ratio = \frac{R_p - R_f}{\sigma_{p,down}}
-\]
+<!-- formula-chart: sample-performance-ratios -->
+\[ \operatorname{Sortino}=\frac{\overline R_p-T}{\sqrt{\frac1n\sum_{t=1}^n \min(0,R_{p,t}-T)^2}} \]
+
+{% include formula_chart.html id="sample-performance-ratios" %}
 
 Where:
-- \(\sigma_{p,down}\) is the [standard deviation](../s/standard_deviation.md) of negative returns.
+Here \(T\) is the target return and the denominator uses all \(n\) returns.
 
 ### Optimization Techniques
 
@@ -162,17 +170,17 @@ Developed by [Harry Markowitz](../h/harry_markowitz.md), [mean-variance optimiza
 
 ### Formula
 
-The objective is to maximize the portfolio's [return](../r/return.md) for a given amount of portfolio [risk](../r/risk.md), \( \sigma_p \):
+The calculation minimizes portfolio variance subject to a minimum expected return and nonnegative weights.
 
-\[
-\text{Minimize } \sigma_p^2 = \sum_{i}\sum_{j} w_i w_j \sigma_{i,j}
-\]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \min_{\mathbf w}\ \sigma_p^2=\min_{\mathbf w}\ \sum_{i=1}^n\sum_{j=1}^n w_i w_j \sigma_{ij} \]
 
 Subject to:
 
-\[
-R_p = \sum_i w_i R_i \quad \text{and} \quad \sum_i w_i = 1
-\]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \sum_{i=1}^n w_i R_i\ge R_p^{\mathrm{target}},\qquad \sum_{i=1}^n w_i=1,\qquad w_i\ge0 \]
+
+{% include formula_chart.html id="long-only-efficient-frontier" %}
 
 Where:
 - \(w_i\) is the weight of the i-th [asset](../a/asset.md).

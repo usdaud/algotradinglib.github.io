@@ -13,7 +13,9 @@ LTM is a vital metric in [financial analysis](../f/financial_analysis.md) for se
 ## Calculation of LTM
 To compute LTM figures, financial analysts typically sum up quarterly data for [revenue](../r/revenue.md), [earnings](../e/earnings.md), or other key financial metrics over the last four quarters. For example, to find the LTM [revenue](../r/revenue.md) as of Q1 2023, an analyst would sum the revenues from Q2 2022, Q3 2022, Q4 2022, and Q1 2023. Here is a simple formula to calculate LTM:
 
-\[ \text{LTM Figure} = Q_{t_0} + Q_{t-1} + Q_{t-2} + Q_{t-3} \]
+<!-- formula-inputs: {"inputs":{"Q_t":40,"Q_t-1":38,"Q_t-2":35,"Q_t-3":32}} -->
+
+\[ \mathrm{LTM}=Q_t+Q_{t-1}+Q_{t-2}+Q_{t-3} \]
 
 Where \( Q_{t} \) denotes the financial figure from the most recent quarter and \( Q_{t-3} \) indicates the figure from the fourth quarter back.
 

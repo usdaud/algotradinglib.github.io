@@ -1,5 +1,7 @@
 # Joint Distribution Analysis
 
+{% include formula_chart.html id="bivariate-normal-density" %}
+
 [Joint](../j/joint.md) [distribution](../d/distribution.md) analysis is a fundamental concept in [statistics](../s/statistics.md), particularly relevant for [algorithmic trading](../a/algorithmic_trading.md). It involves studying the [probability distribution](../p/probability_distribution.md) of two or more [random variables](../r/random_variables.md) simultaneously. In the context of [financial markets](../f/financial_market.md), this analysis can help traders understand the relationships and dependencies between different assets, thereby informing [trading strategies](../t/trading_strategies.md) and [risk management](../r/risk_management.md).
 
 Understanding [joint](../j/joint.md) [distribution](../d/distribution.md) is crucial for identifying patterns and developing models that can predict future price movements. Here, we [will](../w/will.md) delve deep into the various aspects of [joint](../j/joint.md) [distribution](../d/distribution.md) analysis, exploring its mathematical foundations, applications in [algorithmic trading](../a/algorithmic_trading.md), and more.
@@ -42,8 +44,11 @@ Understanding [joint](../j/joint.md) distributions also involves marginal and co
 
 The marginal [distribution](../d/distribution.md) of a random variable is obtained by summing (or integrating) the [joint](../j/joint.md) [distribution](../d/distribution.md) over the other variable(s). For example, the marginal [distribution](../d/distribution.md) of \(X\) is:
 
-\[ P(X = x) = \sum_y P(X = x, Y = y) \]
+<!-- formula-chart: joint-probabilities -->
+\[ P(X=x)=\sum_y P(X=x,Y=y) \]
 for discrete variables, or
+
+<!-- formula-chart: bivariate-normal-density -->
 
 \[ f_X(x) = \int_{-\infty}^{\infty} f_{X,Y}(x,y) \, dy \]
 for continuous variables.
@@ -52,9 +57,16 @@ for continuous variables.
 
 The conditional [distribution](../d/distribution.md) of \(Y\) given \(X = x\) describes the [distribution](../d/distribution.md) of \(Y\) when \(X\) is known to be \(x\). For discrete variables, this is given by:
 
-\[ P(Y = y \mid X = x) = \frac{P(X = x, Y = y)}{P(X = x)} \]
+<!-- formula-chart: joint-probabilities -->
+\[ P(Y=y\mid X=x)=\frac{P(X=x,Y=y)}{P(X=x)} \]
+
+The conditional probability is defined when \(P(X=x)>0\).
+
+{% include formula_chart.html id="joint-probabilities" %}
 
 For continuous variables, the conditional density is:
+
+<!-- formula-chart: bivariate-normal-density -->
 
 \[ f_{Y \mid X}(y \mid x) = \frac{f_{X,Y}(x,y)}{f_X(x)} \]
 
@@ -64,6 +76,8 @@ For continuous variables, the conditional density is:
 
 [Covariance](../c/covariance.md) is a measure of how much two [random variables](../r/random_variables.md) change together. For two variables \(X\) and \(Y\), it is defined as:
 
+<!-- formula-chart: bivariate-normal-density -->
+
 \[ \text{Cov}(X,Y) = \mathbb{E}[(X - \mu_X)(Y - \mu_Y)] \]
 
 where \(\mathbb{E}\) is the expectation operator and \(\mu_X\) and \(\mu_Y\) are the means of \(X\) and \(Y\), respectively.
@@ -72,7 +86,10 @@ where \(\mathbb{E}\) is the expectation operator and \(\mu_X\) and \(\mu_Y\) are
 
 The Pearson [correlation coefficient](../c/correlation_coefficient.md) is a normalized measure of the [linear relationship](../l/linear_relationship.md) between two variables:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ \rho_{X,Y} = \frac{\text{Cov}(X,Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 where \(\sigma_X\) and \(\sigma_Y\) are the standard deviations of \(X\) and \(Y\).
 

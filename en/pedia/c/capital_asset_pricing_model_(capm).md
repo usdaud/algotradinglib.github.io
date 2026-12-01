@@ -12,7 +12,10 @@ CAPM starts with the premise that investors need to be compensated in two ways: 
 
 The basic formula of CAPM is:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) on the investment
@@ -23,7 +26,7 @@ Where:
 
 ### Beta (β)
 
-[Beta](../b/beta.md) measures the sensitivity of an investment's returns to the returns of the [market](../m/market.md). A [beta](../b/beta.md) of 1 implies that the investment's price [will](../w/will.md) move with the [market](../m/market.md). A [beta](../b/beta.md) less than 1 means that the investment is less volatile than the [market](../m/market.md), and a [beta](../b/beta.md) greater than 1 indicates higher [volatility](../v/volatility.md) than the [market](../m/market.md).
+[Beta](../b/beta.md) measures how sensitive an investment's excess returns are to the market's excess returns. A beta of 1 means a one-percentage-point change in market excess return corresponds to a one-percentage-point change in the investment's fitted excess return. A beta between 0 and 1 indicates weaker sensitivity, and a negative beta indicates movement in the opposite direction.
 
 ### Market Risk Premium
 

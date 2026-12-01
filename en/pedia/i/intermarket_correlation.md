@@ -30,12 +30,21 @@ The Pearson [correlation coefficient](../c/correlation_coefficient.md) (r) measu
 - 0 indicates no [correlation](../c/correlation.md).
 
 The formula for the Pearson [correlation](../c/correlation.md) is:
+<!-- formula-chart: RollingReturnCorrelation -->
 $$r = \frac{\sum (X_i - \mu_X)(Y_i - \mu_Y)}{\sqrt{\sum (X_i - \mu_X)^2 \sum (Y_i - \mu_Y)^2}}$$
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
+
 where $X_i$ and $Y_i$ are the data points, and $\mu_X$ and $\mu_Y$ are the means of the X and Y datasets, respectively.
 
 ### Spearman Rank Correlation
 Spearman's rank [correlation coefficient](../c/correlation_coefficient.md) (ρ) assesses the monotonic relationship between two variables. It is useful when the data is not normally distributed or contains outliers. The formula is:
-$$\rho = 1 - \frac{6 \sum d_i^2}{n(n^2 - 1)}$$
+The rank-difference shortcut uses \(d_i\), the difference within each pair, and requires both samples to have distinct values. With ties, compute Pearson correlation on average ranks. [NIST rank correlation](https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/rankcorr.htm)
+
+<!-- formula-chart: RollingReturnSpearman -->
+\[ \rho_s=1-\frac{6\sum_{i=1}^{n} d_i^2}{n(n^2-1)} \]
+
+{% include indicator_chart.html id="RollingReturnSpearman" %}
 where $d_i$ is the difference between the ranks of corresponding values, and $n$ is the number of observations.
 
 ### Kendall Tau Correlation

@@ -5,7 +5,11 @@
 1. **Discounted [Cash Flow](../c/cash_flow.md) (DCF) Model**
 The DCF model is one of the most fundamental approaches to [bond](../b/bond.md) pricing. This model involves calculating the [present value](../p/present_value.md) of all expected future cash flows from the [bond](../b/bond.md), which includes periodic coupon payments and the [principal](../p/principal.md) [repayment](../r/repayment.md) at [maturity](../m/maturity.md). The formula for the DCF model is:
 
-\[ P = \sum \frac{C}{(1+r)^t} + \frac{F}{(1+r)^T} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ P=\sum_{i=1}^n\frac{CF_i}{(1+y/m)^i} \]
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 Where:
 - \( P \) = Price of the [bond](../b/bond.md)
@@ -23,7 +27,11 @@ The YTM is the internal [rate of return](../r/rate_of_return.md) (IRR) of a [bon
 3. **[Spot Rate](../s/spot_rate.md) Curve**
 The [spot rate](../s/spot_rate.md) curve, also known as the zero-coupon [yield curve](../y/yield_curve.md), represents yields on zero-coupon bonds (bonds that pay no coupons and only [return](../r/return.md) the [face value](../f/face_value.md) at [maturity](../m/maturity.md)) for various maturities. It is used to price bonds by [discounting](../d/discounting.md) each [cash flow](../c/cash_flow.md) at the particular [spot rate](../s/spot_rate.md) corresponding to its time to [maturity](../m/maturity.md). This method provides more precision since it accounts for the varying term structures of [interest](../i/interest.md) rates. The formula using the spot rates is:
 
-\[ P = \sum \frac{C}{(1+s_t)^t} + \frac{F}{(1+s_T)^T} \]
+<!-- formula-chart: spot-curve-discounting -->
+
+\[ P=\sum_{i=1}^n CF_i D(t_i),\qquad D(t_i)=(1+y(t_i))^{-t_i} \]
+
+{% include formula_chart.html id="spot-curve-discounting" %}
 
 Where:
 - \( s_t \) = [Spot rate](../s/spot_rate.md) for period \( t \)
@@ -35,7 +43,11 @@ Forward rates are [interest](../i/interest.md) rates inferred from the [spot rat
 
 The [forward rate](../f/forward_rate.md) for periods \( t \) and \( t+n \) can be determined using the formula:
 
-\[ (1 + s_{t+n})^{t+n} = (1 + s_t)^t \times (1 + f_{t,t+n})^n \]
+<!-- formula-chart: implied-forward-rate -->
+
+\[ (1+s_{t+n})^{t+n}=(1+s_t)^t(1+f_{t,t+n})^n \]
+
+{% include formula_chart.html id="implied-forward-rate" %}
 
 Where:
 - \( f_{t,t+n} \) = [Forward rate](../f/forward_rate.md) from period \( t \) to \( t+n \)

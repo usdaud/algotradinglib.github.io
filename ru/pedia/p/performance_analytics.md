@@ -42,7 +42,11 @@
 
 Максимальная просадка (MDD) - это наибольшая наблюдаемая потеря от пика до минимума торгового портфеля, прежде чем будет достигнут новый пик.
 
-\[ \text{MDD} = \max_{(t \in [0,T])} (1 - \min_{(u \in [0,t])} \frac{V(u)}{V(t)}) \]
+<!-- formula-chart: RollingMaximumDrawdown -->
+
+\[ \mathrm{MDD}=\max_{0\le i\le j\le T}\left(1-\frac{V_j}{V_i}\right) \]
+
+{% include indicator_chart.html id="RollingMaximumDrawdown" %}
 
 ### 7. Коэффициент выигрыша
 

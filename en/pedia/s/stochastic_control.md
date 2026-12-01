@@ -22,28 +22,27 @@ Control strategies in a stochastic setting involve finding a policy that optimal
 
 ## Mathematical Framework
 
-### State-Space Representation
+Let \(S_t\) be the state, \(A_t\) the chosen action and \(W_{t+1}\) the new randomness at the next step. The conditional transition probabilities \(P_a(s,s^\prime)\) are induced by the state update.
 
-A typical stochastic control problem is represented in state-space form:
-\[ X(t+1) = f(X(t), U(t), W(t)) \]
-Where:
-- \( X(t) \) is the state at time \( t \).
-- \( U(t) \) is the control action at time \( t \).
-- \( W(t) \) is the randomness incorporated into the system.
+<!-- formula-chart: markov-decision-values -->
 
-### Cost Function
+\[ S_{t+1}=f(S_t,A_t,W_{t+1}),\qquad P_a(s,s^\prime)=\Pr(S_{t+1}=s^\prime\mid S_t=s,A_t=a) \]
 
-The objective is to minimize (or maximize) an expected cost (or reward) over a specified [time horizon](../t/time_horizon.md). This cost function is often denoted as:
-\[ J(X(0), U) = E \left[ \sum_{t=0}^T g(X(t), U(t), t) \right] \]
-Where:
-- \( E \) denotes the expectation.
-- \( g(\cdot) \) is the stage cost function.
+A policy \(\pi\) selects actions using the current state and time. With per-step reward \(r\), discount factor \(\gamma\), and \(N\) decisions, its value is
 
-### Bellman Equation
+<!-- formula-chart: markov-decision-values -->
 
-[Dynamic programming](../d/dynamic_programming_in_trading.md) principles form the core of many stochastic control frameworks. The Bellman equation provides a recursive method to solve for the optimal policy:
-\[ V(X(t)) = \min_{U(t)} E \left[ g(X(t), U(t), t) + V(X(t+1)) \mid X(t) \right] \]
-Where \( V(\cdot) \) is the [value](../v/value.md) function representing the minimal cost from any given state.
+\[ J_N^\pi(s)=\mathbb E_\pi\left[\sum_{t=0}^{N-1}\gamma^t r(S_t,A_t)\mid S_0=s\right] \]
+
+To find the maximizing policy, set the terminal value to zero and apply the Bellman equation backward.
+
+<!-- formula-chart: markov-decision-values -->
+
+\[ V_0(s)=0,\qquad V_{n+1}(s)=\max_a\left[r(s,a)+\gamma\sum_{s^\prime}P_a(s,s^\prime)V_n(s^\prime)\right] \]
+
+{% include formula_chart.html id="markov-decision-values" %}
+
+The editable example takes a finite state space and two actions. It compares a supplied policy with the optimal value as the number of decisions increases. A cost-minimization problem can be written with \(r\) equal to minus cost.
 
 ## Applications in Finance
 

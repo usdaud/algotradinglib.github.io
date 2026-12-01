@@ -9,10 +9,12 @@ The [nominal yield](../n/nominal_yield.md) is straightforward: if a [bond](../b/
 ## Calculating Nominal Yield
 
 The formula for calculating the [nominal yield](../n/nominal_yield.md) is simple:
-\[ \text{[Nominal Yield](../n/nominal_yield.md)} (NY) = \frac{\text{Annual Coupon [Payment](../p/payment.md)}}{\text{[Face Value](../f/face_value.md)}} \times 100 \]
+<!-- formula-inputs: {"inputs":{"C":50,"F":1000},"result_format":"percent"} -->
+
+\[ y_c=C/F \]
 
 For example, a [bond](../b/bond.md) with a $1,000 [face value](../f/face_value.md) and an annual coupon [payment](../p/payment.md) of $70 has a [nominal yield](../n/nominal_yield.md):
-\[ NY = \frac{70}{1000} \times 100 = 7\% \]
+\[ NY = \frac{70}{1000} \times 100\% = 7\% \]
 
 ## Importance in Algotrading
 
@@ -44,7 +46,7 @@ The [current yield](../c/current_yield.md) measures the annual coupon [payment](
 \[ \text{[Current Yield](../c/current_yield.md)} = \frac{\text{Annual Coupon [Payment](../p/payment.md)}}{\text{Current [Market Price](../m/market_price.md)}} \times 100 \]
 
 For example, if a [bond](../b/bond.md) with a $1,000 [face value](../f/face_value.md) and a $50 annual coupon [payment](../p/payment.md) is currently priced at $900:
-\[ \text{[Current Yield](../c/current_yield.md)} = \frac{50}{900} \times 100 = 5.56\% \]
+\[ \text{[Current Yield](../c/current_yield.md)} = \frac{50}{900} \times 100\% \approx 5.56\% \]
 
 ### Yield to Maturity (YTM)
 

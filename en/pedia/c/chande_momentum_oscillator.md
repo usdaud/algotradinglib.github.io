@@ -2,9 +2,11 @@
 
 The Chande [Momentum](../m/momentum.md) [Oscillator](../o/oscillator.md) (CMO) is a [technical analysis](../t/technical_analysis.md) tool developed by Tushar Chande. This [indicator](../i/indicator.md) is derived from the [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md) (RSI) and is used to identify the [momentum](../m/momentum.md) of a [financial asset](../f/financial_asset.md) by comparing the sum of all recent gains to the sum of all recent losses over a specified period. It oscillates between -100 and +100 and provides valuable insights into whether an [asset](../a/asset.md) is [overbought](../o/overbought.md) or [oversold](../o/oversold.md), thus enabling traders to make informed decisions.
 
+{% include indicator_chart.html id="ChandeMomentumOscillator" %}
+
 ## Origins and Development
 
-The Chande [Momentum](../m/momentum.md) [Oscillator](../o/oscillator.md) was introduced by Tushar Chande in his 1997 book "The New Technical [Trader](../t/trader.md)," co-authored with Stanley Kroll. Chande developed this [indicator](../i/indicator.md) to address some limitations in existing [momentum indicators](../m/momentum_indicators.md). Dr. Chande is known for his contributions to [technical analysis](../t/technical_analysis.md) and [quantitative trading](../q/quantitative_trading.md) strategies. His work is prominently featured in professional trading communities,
+The Chande [Momentum](../m/momentum.md) [Oscillator](../o/oscillator.md) was introduced by Tushar Chande in his 1994 book "The New Technical [Trader](../t/trader.md)," co-authored with Stanley Kroll. Chande developed this [indicator](../i/indicator.md) to address some limitations in existing [momentum indicators](../m/momentum_indicators.md). Dr. Chande is known for his contributions to [technical analysis](../t/technical_analysis.md) and [quantitative trading](../q/quantitative_trading.md) strategies. His work is prominently featured in professional trading communities,
 
 ## Calculation
 
@@ -14,9 +16,12 @@ The calculation of the CMO involves several steps, which can be broken down into
  - **Up Days:** Sum of all gains over the selected period.
  - **Down Days:** Sum of all losses over the selected period.
 3. **CMO Formula:**
- \[
- CMO = 100 \times \frac{(Sum\ of\ Gains\ -\ Sum\ of\ Losses)}{(Sum\ of\ Gains + Sum\ of\ Losses)}
- \]
+
+<!-- formula-chart: ChandeMomentumOscillator -->
+
+\[ \mathrm{CMO}=100\cdot\frac{G-L}{G+L} \]
+
+Here \(G\) sums positive close-to-close changes and \(L\) sums the magnitudes of negative changes over the same \(n\) observations. A flat window produces zero.
 
 The resulting [value](../v/value.md) oscillates between -100 and +100. Values above +50 indicate an [overbought](../o/overbought.md) condition, while values below -50 indicate an [oversold](../o/oversold.md) condition.
 
@@ -67,13 +72,11 @@ Consider a stock with the following price changes over a 14-day period:
 - Up days: 0.5, 1.2, 0.7, 1.8, 0.3
 - Down days: -0.6, -1.0, -0.9, -1.1, -0.4
 
-Sum of gains = 0.5 + 1.2 + 0.7 + 1.8 + 0.3 = 4.5
-Sum of losses = 0.6 + 1.0 + 0.9 + 1.1 + 0.4 = 4.0
+The gains sum to 4.5 and the absolute losses sum to 4.0. The other four changes are zero.
 
-CMO = 100 * ((4.5 - 4.0) / (4.5 + 4.0))
- = 100 * (0.5 / 8.5)
- = 100 * 0.0588
- = 5.88
+<!-- formula-inputs: {"inputs":{"G":4.5,"L":4}} -->
+
+\[ \mathrm{CMO}=100\cdot\frac{G-L}{G+L} \]
 
 In this example, the CMO is 5.88, which implies a [neutral](../n/neutral.md) zone where neither [overbought](../o/overbought.md) nor [oversold](../o/oversold.md) conditions prevail.
 

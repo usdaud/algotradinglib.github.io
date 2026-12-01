@@ -1,35 +1,41 @@
 {% assign indicator = site.data.indicator_charts[include.id] %}
+{% assign benchmark = site.data.indicator_charts.benchmarks[indicator.benchmark] %}
 {% assign chart_labels = page.locale.indicator_chart %}
-<figure class="indicator-chart" data-indicator-chart="{{ indicator.kind }}" data-history-url="{{ '/assets/data/market/kraken/btc-usd/1d.json' | relative_url }}">
+{% assign interval = include.interval | default: 'day' %}
+{% assign history_url = '/assets/data/market/kraken/btc-usd/1d.json' %}
+{% assign interval_label = chart_labels.daily %}
+{% if interval == 'week' %}{% assign interval_label = chart_labels.weekly %}{% endif %}
+{% if interval == 'month' %}{% assign interval_label = chart_labels.monthly %}{% endif %}
+{% if interval == '4h' %}
+  {% assign interval_label = chart_labels.four_hour %}
+  {% assign history_url = '/assets/data/market/kraken/btc-usd/4h.json' %}
+{% endif %}
+<figure class="indicator-chart"
+        id="formula-example-{{ include.id | escape }}"
+        data-indicator-chart="{{ indicator.kind | default: include.id | escape }}"
+        data-chart-parameters="{{ indicator.parameters | jsonify | escape }}"
+        data-chart-fields="{{ indicator.controls | jsonify | escape }}"
+        data-history-interval="{{ interval | escape }}"
+        {% if include.length %}data-chart-length="{{ include.length | escape }}"{% endif %}
+        data-history-url="{{ history_url | relative_url }}"
+        {% if benchmark %}data-benchmark-url="{{ benchmark.history | relative_url }}"{% endif %}>
   <figcaption class="indicator-chart__caption">
     <div class="indicator-chart__instrument">
       <strong>BTC/USD</strong>
-      <span>{{ chart_labels.daily }}</span>
+      {% if benchmark %}<span>{{ chart_labels.benchmark | escape }} {{ benchmark.symbol | escape }}</span>{% endif %}
+      <span data-chart-interval>{{ interval_label }}</span>
       <a href="https://docs.kraken.com/api-reference/market-data/get-ohlc-data" rel="noopener noreferrer" target="_blank">Kraken</a>
     </div>
     <a href="https://github.com/StockSharp/JS-Charts" rel="noopener noreferrer" target="_blank">StockSharp JS-Charts</a>
   </figcaption>
-  <div class="indicator-chart__controls" data-chart-controls hidden>
-    <label>
-      <span>{{ chart_labels.period }} <strong data-chart-param-value aria-hidden="true">{{ indicator.length }}</strong></span>
-      <input type="range" name="length" min="2" max="200" step="1" value="{{ indicator.length }}">
-    </label>
-    {% if indicator.width %}
-    <label>
-      <span>{{ chart_labels.deviation }} <strong data-chart-param-value aria-hidden="true">{{ indicator.width }}</strong></span>
-      <input type="range" name="width" min="0.5" max="5" step="0.1" value="{{ indicator.width }}">
-    </label>
-    {% endif %}
-  </div>
+  {% if indicator.note %}
+  <p class="formula-chart__note">{{ chart_labels[indicator.note] | escape }}</p>
+  {% endif %}
+  <div class="indicator-chart__controls" data-chart-controls hidden></div>
   <div class="indicator-chart__values" data-chart-values hidden>
     <time data-chart-time></time>
     <span>{{ chart_labels.close }} <strong data-chart-close></strong></span>
-    {% for output in indicator.outputs %}
-    <span class="indicator-chart__line-value" data-chart-output="{{ output }}">
-      {{ chart_labels[output] | default: indicator.label }} <strong data-chart-value></strong>
-    </span>
-    {% endfor %}
   </div>
-  <div class="indicator-chart__plot{% if include.id == 'rsi' %} indicator-chart__plot--with-pane{% endif %}" data-chart-plot role="img" aria-label="{{ indicator.label }} · BTC/USD · {{ chart_labels.daily }}" hidden></div>
+  <div class="indicator-chart__plot" data-chart-plot role="img" aria-label="{{ page.title | escape }} · BTC/USD" hidden></div>
   <p class="indicator-chart__status" data-chart-status data-error="{{ chart_labels.unavailable | escape }}" role="status">{{ chart_labels.loading }}</p>
 </figure>

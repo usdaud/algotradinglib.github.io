@@ -24,7 +24,10 @@ For example, if an option has a [delta](../d/delta.md) of 0.5 and a [gamma](../g
 ### Calculating Gamma Exposure
 [Gamma exposure](../g/gamma_exposure.md) can be calculated by considering the [underlying](../u/underlying.md) positions and their respective [gamma](../g/gamma.md) values. The calculation involves aggregating the [gamma](../g/gamma.md) values of individual [options](../o/options.md) positions within a portfolio to determine the overall [gamma exposure](../g/gamma_exposure.md). The formula for [gamma](../g/gamma.md) is as follows:
 
+<!-- formula-chart: option-gamma -->
 \[ \[Gamma](../g/gamma.md) = \frac{\partial^2 P}{\partial S^2} \]
+
+{% include formula_chart.html id="option-gamma" %}
 
 Where:
 - \( P \) represents the price of the option.
@@ -40,7 +43,14 @@ To illustrate how [gamma exposure](../g/gamma_exposure.md) works in practice, le
 
 To assess the portfolio’s [gamma exposure](../g/gamma_exposure.md), the [trader](../t/trader.md) would sum up the individual [gamma](../g/gamma.md) values:
 
-\[ \Gamma_{Total} = \Gamma_{Long Call 1} + \Gamma_{Long Call 2} + \Gamma_{[Short Put](../s/short_put.md) 1} + \cdots \]
+<!-- formula-chart: option-book-greeks -->
+
+\[ \Gamma_{\mathrm{portfolio}}=\sum_{i=1}^n q_i m_i \Gamma_i \]
+
+{% include formula_chart.html id="option-book-greeks" %}
+
+Here \(q_i\) is the signed contract count, \(m_i\) is the contract multiplier and \(\Gamma_i\) is gamma per option unit. The example uses Black–Scholes with zero dividends.
+
 
 If the total [gamma exposure](../g/gamma_exposure.md) is significant, the [trader](../t/trader.md) knows that even small changes in the [underlying asset](../u/underlying_asset.md)'s price could lead to substantial changes in the overall [delta](../d/delta.md). This knowledge allows the [trader](../t/trader.md) to make informed decisions about hedging or adjusting their positions.
 

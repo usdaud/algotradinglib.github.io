@@ -23,7 +23,11 @@ Under Regret Theory, decision weights are adjusted to account for potential regr
 
 The [utility](../u/utility.md), `U`, experienced by a decision-maker, can be depicted as:
 
-\[ U(a,x) = \sum_{s \in S} p(s) u(a, s) - R(a, x) \]
+<!-- formula-chart: regret-adjusted-utility -->
+
+\[ U(a)=\sum_s p_s\{u(a,s)-\lambda[\max(u(A,s),u(B,s))-u(a,s)]\},\qquad a\in\{A,B\} \]
+
+{% include formula_chart.html id="regret-adjusted-utility" %}
 
 where:
 - \( a \) is the action taken,

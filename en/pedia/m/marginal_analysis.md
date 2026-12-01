@@ -12,9 +12,9 @@ Marginal analysis involves comparing the marginal (or incremental) benefits and 
 
 The marginal cost is the additional cost incurred from the production of one more unit of a good or service. It can be calculated as the change in total cost divided by the change in the quantity produced.
 
-\[
-MC = \frac{\[Delta](../d/delta.md) TC}{\[Delta](../d/delta.md) Q}
-\]
+<!-- formula-inputs: {"inputs":{"C_0":1200,"C_1":1320,"Q_0":50,"Q_1":55}} -->
+
+\[ \mathrm{MC}=\frac{C_1-C_0}{Q_1-Q_0} \]
 
 Where:
 - \( \[Delta](../d/delta.md) TC \) = Change in Total Cost
@@ -28,9 +28,9 @@ The marginal benefit is the additional benefit received from the consumption or 
 
 Marginal [revenue](../r/revenue.md) represents the additional [income](../i/income.md) received from the [sale](../s/sale.md) of one more unit of a product or service. It's a crucial metric for companies to understand the profitability of increasing production.
 
-\[
-MR = \frac{\[Delta](../d/delta.md) TR}{\[Delta](../d/delta.md) Q}
-\]
+<!-- formula-inputs: {"inputs":{"R_0":1600,"R_1":1790,"Q_0":50,"Q_1":55}} -->
+
+\[ \mathrm{MR}=\frac{R_1-R_0}{Q_1-Q_0} \]
 
 Where:
 - \( \[Delta](../d/delta.md) TR \) = Change in Total [Revenue](../r/revenue.md)

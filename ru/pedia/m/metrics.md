@@ -106,7 +106,12 @@ MDD измеряет наибольшее единичное падение ин
 
 RSI измеряет величину недавних изменений цен для оценки условий перекупленности или перепроданности.
 
+<!-- formula-chart: rsi -->
+
 \[ \text{RSI} = 100 - \left( \frac{100}{1 + RS} \right) \]
+
+{% include indicator_chart.html id="rsi" %}
+
 
 где RS — это среднее число закрытий вверх в «n» дней, деленное на среднее количество закрытий вниз в «n» дней.
 
@@ -118,7 +123,10 @@ RSI измеряет величину недавних изменений цен
 
 MACD — это индикатор импульса, следующий за трендом, который показывает взаимосвязь между двумя скользящими средними (обычно 12-дневными и 26-дневными EMA).
 
-\[ \text{линия MACD} = 12\text{дневная EMA} - 26\text{дневная EMA} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 Сигнальная линия обычно представляет собой 9-дневную EMA линии MACD.
 

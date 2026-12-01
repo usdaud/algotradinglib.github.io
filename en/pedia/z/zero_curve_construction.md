@@ -69,10 +69,16 @@ Suppose we have the following [market](../m/market.md) instruments:
 - A 2-year coupon [bond](../b/bond.md) with a 6% annual coupon and [market price](../m/market_price.md) of $102.
 
 For the 2-year [bond](../b/bond.md), the price equation is:
-\[ 102 = \frac{6}{(1 + z(1))} + \frac{106}{(1 + z(2))^2} \]
+<!-- formula-chart: bootstrapped-spot-rates -->
+
+\[ D(1)=(1+0.02)^{-1} \]
 
 Substituting `z(1) = 2%`:
-\[ 102 = \frac{6}{1.02} + \frac{106}{(1 + z(2))^2} \]
+<!-- formula-chart: bootstrapped-spot-rates -->
+
+\[ D(2)=\frac{102-6D(1)}{106},\qquad y(2)=D(2)^{-1/2}-1 \]
+
+{% include formula_chart.html id="bootstrapped-spot-rates" inputs='{"bootstrapQuotes":[[100,0,98.0392156862745],[100,6,102]],"bootstrapFrequency":1,"bootstrapKnot":2}' %}
 
 Solving for `z(2)` gives the 2-year [spot rate](../s/spot_rate.md).
 
@@ -92,8 +98,8 @@ Cubic spline [interpolation](../i/interpolation.md) provides a smooth zero curve
 
 Suppose we have yields for maturities 1, 2, and 3 years. The task is to fit cubic splines between these maturities. Represent the zero curve by:
 
-- Spline segment between years 1 and 2: \(S_1(t) = a_1 + b_1(t - 1) + c_1(t - 1)^2 + d_1(t - 1)^3\)
-- Spline segment between years 2 and 3: \(S_2(t) = a_2 + b_2(t - 2) + c_2(t - 2)^2 + d_2(t - 2)^3\)
+- Spline segment between years 1 and 2: \(S_1(t) = a_1 + b_1\cdot(t - 1) + c_1\cdot(t - 1)^2 + d_1\cdot(t - 1)^3\)
+- Spline segment between years 2 and 3: \(S_2(t) = a_2 + b_2\cdot(t - 2) + c_2\cdot(t - 2)^2 + d_2\cdot(t - 2)^3\)
 
 Apply the conditions to ensure continuity and smoothness at \(t = 2\). Solve for \(a_1, b_1, c_1, d_1, a_2, b_2, c_2, d_2\).
 
@@ -103,15 +109,24 @@ Apply the conditions to ensure continuity and smoothness at \(t = 2\). Solve for
 
 The Nelson-Siegel model represents the zero curve using three parameters: level (`β0`), slope (`β1`), and curvature (`β2`):
 
-\[ z(t) = β_0 + β_1 \frac{1 - e^{-λt}}{λt} + β_2 \left( \frac{1 - e^{-λt}}{λt} - e^{-λt} \right) \]
+<!-- formula-chart: nelson-siegel -->
+\[ z(t) = \beta_0 + \beta_1 \frac{1-e^{-t/\tau_1}}{t/\tau_1} + \beta_2\left(\frac{1-e^{-t/\tau_1}}{t/\tau_1}-e^{-t/\tau_1}\right) \]
 
-Where `λ` controls the decay rate of the exponential terms.
+Here \(t\) is maturity in years and \(\tau_1\) is a positive decay time in years. [Federal Reserve methodology](https://www.federalreserve.gov/pubs/feds/2006/200628/index.html) · [Historical data](https://www.federalreserve.gov/data/nominal-yield-curve.htm)
+
+{% include formula_chart.html id="nelson-siegel" %}
+
 
 ### Svensson Model
 
 The Svensson model extends the Nelson-Siegel model by adding another curvature term:
 
-\[ z(t) = β_0 + β_1 \frac{1 - e^{-λ1 t}}{λ1 t} + β_2 \left( \frac{1 - e^{-λ1 t}}{λ1 t} - e^{-λ1 t} \right) + β_3 \left( \frac{1 - e^{-λ2 t}}{λ2 t} - e^{-λ2 t} \right) \]
+<!-- formula-chart: svensson -->
+\[ z(t) = \beta_0 + \beta_1 \frac{1-e^{-t/\tau_1}}{t/\tau_1} + \beta_2\left(\frac{1-e^{-t/\tau_1}}{t/\tau_1}-e^{-t/\tau_1}\right) + \beta_3\left(\frac{1-e^{-t/\tau_2}}{t/\tau_2}-e^{-t/\tau_2}\right) \]
+
+The second curvature term uses a positive decay time \(\tau_2\).
+
+{% include formula_chart.html id="svensson" %}
 
 This extension allows for more flexible shapes.
 

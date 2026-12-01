@@ -18,9 +18,13 @@ The curvature observed in most standard, [non-callable bonds](../n/non-callable_
 
 Mathematically, convexity can be computed using the formula:
 
-\[ \text{Convexity} = \frac{1}{P} \cdot \sum_{t=1}^{T} \frac{C_t \cdot (t + t^2)}{(1 + r)^{t+2}} \]
+<!-- formula-chart: cash-flow-bond -->
 
-Here, \( P \) is the [bond](../b/bond.md) price, \( C_t \) is the [cash flow](../c/cash_flow.md) at time \( t \), and \( r \) is the [yield to maturity](../y/yield_to_maturity.md). This formula represents the [weighted average](../w/weighted_average.md) of the times when cash flows are received, adjusted for the [compound interest](../c/compound_interest_in_trading.md) effect.
+\[ C=\frac{1}{m^2\cdot P(y)}\sum_{i=1}^{n}\frac{i\cdot(i+1)\cdot CF_i}{(1+y/m)^{i+2}} \]
+
+Here \(CF_i\) is the cash flow after \(i\) payment periods, including principal when due. There are \(m\) periods per year, and \(y\) is the annual nominal yield as a decimal.
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 ## Importance in Bond Pricing
 

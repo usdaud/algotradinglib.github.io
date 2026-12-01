@@ -15,9 +15,21 @@ Mathematically, the Lorenz curve is expressed as a function L(F), where L is the
 3. Calculate the cumulative share of [income](../i/income.md) or [wealth](../w/wealth.md).
 4. Plot these cumulative [shares](../s/shares.md) on a graph to form the Lorenz curve.
 
+Write \(z_{(j)}\) for the \(j\)-th smallest nonnegative amount among \(n\) equally weighted observations. The curve connects these points with straight segments.
+
+<!-- formula-chart: lorenz-curve -->
+
+\[ X_i=\frac{i}{n},\qquad Y_i=\frac{\sum_{j=1}^{i}z_{(j)}}{\sum_{j=1}^{n}z_{(j)}},\qquad (X_0,Y_0)=(0,0) \]
+
+{% include formula_chart.html id="lorenz-curve" inputs='{"sampleObservations":[10,20,30,40,50,60,70,80,90,100]}' %}
+
 ## Gini Coefficient
 
-The Gini coefficient is derived from the Lorenz curve and serves as a measure of inequality. It is calculated as the ratio of the area between the line of equality and the Lorenz curve to the total area under the line of equality. The Gini coefficient ranges from 0 to 1, where 0 corresponds to perfect equality (everyone has the same [income](../i/income.md) or [wealth](../w/wealth.md)) and 1 corresponds to perfect inequality (one person has all the [income](../i/income.md) or [wealth](../w/wealth.md), and everyone else has none).
+The coefficient is twice the area between the equality line and the Lorenz curve. For \(n\) equally weighted observations, the maximum of \(1-1/n\) occurs when a single observation has all of the total.
+
+<!-- formula-chart: lorenz-curve -->
+
+\[ G=1-\sum_{i=1}^{n}(X_i-X_{i-1})(Y_i+Y_{i-1}) \]
 
 ## Applications
 
@@ -39,35 +51,23 @@ In [social sciences](../s/social_sciences.md), the Lorenz curve helps to study t
 
 ## Practical Steps to Create a Lorenz Curve Using Software
 
-Here’s a basic outline using Python and libraries like NumPy and Matplotlib:
+The code uses the same ten amounts as the chart and includes the origin.
 
-1. **Data Preparation**: Collect and sort data on [income](../i/income.md) or [wealth](../w/wealth.md).
- ```python
- [import](../i/import.md) numpy as np
+~~~python
+import matplotlib.pyplot as plt
+import numpy as np
 
- # Example data: [Income](../i/income.md) in thousands
- [income](../i/income.md) = np.array([10, 20, 30, 40, 50, 60, 70, 80, 90, 100])
- [income](../i/income.md).sort()
- ```
+income = np.sort(np.arange(10, 101, 10, dtype=float))
+population_share = np.arange(income.size + 1) / income.size
+income_share = np.r_[0, np.cumsum(income)] / income.sum()
 
-2. **Cumulative [Shares](../s/shares.md) Calculation**: Compute the cumulative [shares](../s/shares.md) of the population and [income](../i/income.md).
- ```python
- cum_population = np.arange(1, len([income](../i/income.md)) + 1) / len([income](../i/income.md))
- cum_income = np.cumsum([income](../i/income.md)) / sum([income](../i/income.md))
- ```
-
-3. **Plotting the Lorenz Curve**: Use Matplotlib to plot the data.
- ```python
- [import](../i/import.md) matplotlib.pyplot as plt
-
- fig, ax = plt.subplots()
- ax.plot(cum_population, cum_income, label='Lorenz Curve')
- ax.plot([0, 1], [0, 1], label='Equality Line', linestyle='--')
- ax.set_xlabel('Cumulative Share of Population')
- ax.set_ylabel('Cumulative Share of [Income](../i/income.md)')
- ax.legend()
- plt.show()
- ```
+fig, ax = plt.subplots()
+ax.plot(population_share, income_share, label='Lorenz curve')
+ax.plot([0, 1], [0, 1], '--', label='Equality')
+ax.set(xlabel='Cumulative population share', ylabel='Cumulative income share')
+ax.legend()
+plt.show()
+~~~
 
 ## Limitations and Advantages
 

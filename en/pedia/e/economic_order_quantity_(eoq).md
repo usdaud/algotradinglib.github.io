@@ -15,7 +15,9 @@ At its core, EOQ is the [order](../o/order.md) quantity that minimizes the total
 
 The classical EOQ formula is derived from these components and is calculated as:
 
-\[ EOQ = \sqrt{\frac{2DS}{H}} \]
+<!-- formula-inputs: {"inputs":{"D":12000,"S":40,"H":6}} -->
+
+\[ EOQ=\sqrt{\frac{2\cdot D\cdot S}{H}} \]
 
 Where:
 - \( D \) is the annual [demand](../d/demand.md) (units per year).

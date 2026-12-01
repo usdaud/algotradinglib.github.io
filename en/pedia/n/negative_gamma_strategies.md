@@ -12,7 +12,10 @@ Negative [gamma](../g/gamma.md) refers to a situation where the [gamma](../g/gam
 
 [Gamma](../g/gamma.md) (Γ) is the second [derivative](../d/derivative.md) of an option's price with respect to the price of the [underlying asset](../u/underlying_asset.md). Mathematically:
 
+<!-- formula-chart: option-gamma -->
 \[ \[Gamma](../g/gamma.md) = \frac{\partial^2 V}{\partial S^2} \]
+
+{% include formula_chart.html id="option-gamma" %}
 
 where \( V \) is the price of the option, and \( S \) is the price of the [underlying asset](../u/underlying_asset.md).
 

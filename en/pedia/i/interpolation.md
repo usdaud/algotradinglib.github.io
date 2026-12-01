@@ -6,7 +6,13 @@ Interpolation is a method of estimating unknown values that fall between known v
 
 Linear interpolation is the simplest form of interpolation. It assumes that the change between two values is linear, or straight-line, and can be represented by the formula:
 
+<!-- formula-chart: sample-interpolation -->
+
 \[ f(x) = f(a) + \frac{(x - a) \cdot (f(b) - f(a))}{b - a} \]
+
+{% include formula_chart.html id="sample-interpolation" %}
+
+The example compares piecewise linear interpolation, the Lagrange polynomial, a cubic spline with zero second derivatives at the two endpoints, and the Gaussian basis \(\phi(r)=e^{-(\varepsilon r)^2}\). The Gaussian coefficients are chosen to match the entered values at the knots.
 
 where \( a \) and \( b \) are the known data points, and \( x \) is the point at which we want to estimate the [value](../v/value.md).
 
@@ -19,6 +25,8 @@ where \( a \) and \( b \) are the known data points, and \( x \) is the point at
 ## Polynomial Interpolation
 
 Polynomial interpolation uses polynomials to estimate values between known data points. The most common form is the Lagrange polynomial, which is represented as:
+
+<!-- formula-chart: sample-interpolation -->
 
 \[ P(x) = \sum_{i=0}^{n} y_i \prod_{\substack{0 \leq j \leq n \\ j \neq i}} \frac{x - x_j}{x_i - x_j} \]
 
@@ -36,6 +44,8 @@ Spline interpolation involves using piecewise polynomial functions to estimate v
 
 ### Mathematical Representation
 
+<!-- formula-chart: sample-interpolation -->
+
 \[ S(x) = S_j(x) = a_j + b_j(x - x_j) + c_j(x - x_j)^2 + d_j(x - x_j)^3 \]
 
 where \( S_j \) is the j-th piece of the spline.
@@ -49,6 +59,8 @@ where \( S_j \) is the j-th piece of the spline.
 ## Radial Basis Function (RBF) Interpolation
 
 RBF interpolation uses radial [basis](../b/basis.md) functions to interpolate data; these functions depend only on the distance from a center point:
+
+<!-- formula-chart: sample-interpolation -->
 
 \[ f(x) = \sum_{i=1}^{N} \lambda_i \phi(\|x - x_i\|) \]
 

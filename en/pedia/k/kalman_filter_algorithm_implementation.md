@@ -2,6 +2,10 @@
 
 The [Kalman filter](../k/kalman_filter_in_trading.md), named after Rudolf E. Kálmán, is an algorithm that uses a series of measurements observed over time, containing statistical [noise](../n/noise.md) and other inaccuracies, and produces estimates of unknown variables that tend to be more precise than those based on a single measurement alone. It is widely used in various fields such as navigation, control systems, and [signal processing](../s/signal_processing_in_trading.md). This document [will](../w/will.md) delve into the implementation details of the [Kalman filter](../k/kalman_filter_in_trading.md) within the context of [algorithmic trading](../a/algorithmic_trading.md).
 
+{% include indicator_chart.html id="KalmanPrice" %}
+
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 ## Introduction
 
 In [algorithmic trading](../a/algorithmic_trading.md), the goal is to develop various models to predict price movements or other [market](../m/market.md) variables. These models can benefit significantly from using the [Kalman filter](../k/kalman_filter_in_trading.md) due to its ability to estimate the state of a process in a way that minimizes the mean of the squared error. This section covers the basics of the [Kalman filter](../k/kalman_filter_in_trading.md), including its mathematical underpinnings, before proceeding to its specific application in [trading algorithms](../t/trading_algorithms.md).
@@ -13,20 +17,25 @@ In [algorithmic trading](../a/algorithmic_trading.md), the goal is to develop va
 The [Kalman filter](../k/kalman_filter_in_trading.md) algorithm works in a two-phase process: the **predict** and **update** phases. The two key equations in these phases are:
 
 1. **Predict:**
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \hat{x}_{k|k-1} = F_k \hat{x}_{k-1|k-1} + B_k u_k
  \]
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  P_{k|k-1} = F_k P_{k-1|k-1} F_k^T + Q_k
  \]
 
 2. **Update:**
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  K_k = P_{k|k-1} H_k^T (H_k P_{k|k-1} H_k^T + R_k)^{-1}
  \]
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k (z_k - H_k \hat{x}_{k|k-1})
  \]
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  P_{k|k} = (I - K_k H_k) P_{k|k-1}
  \]
@@ -61,10 +70,12 @@ Before applying the [Kalman filter](../k/kalman_filter_in_trading.md), certain a
 First, define the state variables for the filter, which in this case can be the price itself and a "velocity" term representing the rate of change in price.
 
 ```python
-[import](../i/import.md) numpy as np
+import numpy as np
 
 # Initial state (e.g., starting price and velocity)
-x_initial = np.array([price, velocity])
+price_series = np.array([100.0, 101.0, 100.5, 102.0, 103.0])
+x_initial = np.array([price_series[0], 0.0])
+dt = 1.0
 ```
 
 #### Step 2: Define the State Transition Matrix
@@ -72,17 +83,10 @@ x_initial = np.array([price, velocity])
 The next step is to define the state transition matrix (\( F_k \)), control matrix (\( B_k \)), and process [covariance](../c/covariance.md) matrix (\( Q_k \)).
 
 ```python
-# Define the state transition matrix for a simple Brownian motion with drift
-F_k = np.array[[1, dt],
-                [0, 1]])  # Adjust dt ([delta](../d/delta.md) time) for your granularity
-
-# Control-input model is often omitted if there's no control applied
-B_k = np.array[[0],
-                [0]])
-
-# Process covariance matrix
-Q_k = np.array[[1e-5, 0],
-                [0, 1e-5]])
+# Constant-velocity transition and process covariance
+F_k = np.array([[1.0, dt], [0.0, 1.0]])
+B_k = np.zeros((2, 1))
+Q_k = 1e-5 * np.eye(2)
 ```
 
 #### Step 3: Define the Observation Model
@@ -120,24 +124,30 @@ Now implement the predict and update phases iteratively across the price series.
 num_steps = len(price_series)
 x_estimates = np.zeros((num_steps, 2))
 P_estimates = np.zeros((num_steps, 2, 2))
+predicted_prices = np.full(num_steps, np.nan)
+x_estimates[0] = x_initial
+P_estimates[0] = P_initial
 
 # Initialize state and covariance
 x_current = x_initial
 P_current = P_initial
 
-for k in [range](../r/range.md)(num_steps):
+for k in range(1, num_steps):
     # Prediction
     x_pred = F_k @ x_current + B_k @ np.zeros((1,))
     P_pred = F_k @ P_current @ F_k.T + Q_k
-    
+
     # Observation
     z = price_series[k]
-    
+    predicted_prices[k] = x_pred[0]
+
     # Update
-    K_k = P_pred @ H_k.T @ np.linalg.inv(H_k @ P_pred @ H_k.T + R_k)
+    S_k = H_k @ P_pred @ H_k.T + R_k
+    K_k = np.linalg.solve(S_k, H_k @ P_pred).T
     x_current = x_pred + K_k @ (z - H_k @ x_pred)
-    P_current = (np.eye(2) - K_k @ H_k) @ P_pred
-    
+    M_k = np.eye(2) - K_k @ H_k
+    P_current = M_k @ P_pred @ M_k.T + K_k @ R_k @ K_k.T
+
     x_estimates[k, :] = x_current
     P_estimates[k, :, :] = P_current
 ```
@@ -149,19 +159,20 @@ This code snippet [will](../w/will.md) iteratively apply the [Kalman filter](../
 To evaluate the performance of the [Kalman filter](../k/kalman_filter_in_trading.md) in predicting stock prices, several metrics such as Mean Absolute Error (MAE), Root Mean Square Error (RMSE), and [R-Squared](../r/r-squared_in_trading.md) [value](../v/value.md) can be used. Here’s how you might compute these in Python.
 
 ```python
-from sklearn.metrics [import](../i/import.md) mean_absolute_error, mean_squared_error, r2_score
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-# Extract predicted prices from the state estimates
-predicted_prices = x_estimates[:, 0]
+# Compare the forecasts made before observing each price.
+actual = price_series[1:]
+forecast = predicted_prices[1:]
 
 # Calculate performance metrics
-mae = mean_absolute_error(price_series, predicted_prices)
-rmse = np.sqrt(mean_squared_error(price_series, predicted_prices))
-r_squared = r2_score(price_series, predicted_prices)
+mae = mean_absolute_error(actual, forecast)
+rmse = np.sqrt(mean_squared_error(actual, forecast))
+r_squared = r2_score(actual, forecast)
 
 print(f'MAE: {mae}')
 print(f'RMSE: {rmse}')
-print(f'[R-Squared](../r/r-squared_in_trading.md): {r_squared}')
+print(f'R-Squared: {r_squared}')
 ```
 
 These metrics [will](../w/will.md) provide a quantitative measure of how well the [Kalman filter](../k/kalman_filter_in_trading.md) is predicting the stock prices, allowing for [optimization](../o/optimization.md) and tuning of the filter parameters.

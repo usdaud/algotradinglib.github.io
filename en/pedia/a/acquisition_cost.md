@@ -22,9 +22,7 @@ One specific type of [Acquisition](../a/acquisition.md) Cost that is widely disc
 
 ### CAC Formula
 
-\[
-CAC = \frac{\sum \text{([Marketing](../m/marketing.md) Expenses + Sales Expenses)}}{\text{Number of New Customers in a Period}}
-\]
+\[ \text{CAC}=\frac{\text{Marketing Expenses}+\text{Sales Expenses}}{\text{New Customers}} \]
 
 Understanding CAC is crucial for businesses as it directly impacts profitability and growth potential. A high CAC relative to the [Customer](../c/customer.md) Lifetime [Value](../v/value.md) (CLV) can indicate inefficiencies in [marketing](../m/marketing.md) strategies or sales processes.
 

@@ -25,7 +25,9 @@ where \( c_i \) is the consumption of variant \( i \), and \( \[rho](../r/rho.md
 
 The cost structure consists of fixed costs \( F \) and variable costs \( c \). Let \( t \) represent the transport cost [factor](../f/factor.md). The total cost for a [firm](../f/firm.md) \( j \) to produce \( Q_j \) units is:
 
-\[ TC_j = F + c(Q_j + t Q_j^T) \]
+<!-- formula-inputs: {"inputs":{"F":140,"c":10,"Q_d":25,"τ":1.2,"Q_x":14}} -->
+
+\[ C=F+c\cdot(Q_d+\tau\cdot Q_x) \]
 
 where \( Q_j^T \) is the quantity exported.
 

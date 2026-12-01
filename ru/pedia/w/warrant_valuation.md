@@ -32,7 +32,10 @@
 
 Формула Блэка-Шоулза:
 
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0N(d_1) - Ke^{-rt}N(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 где:
 - \( C \) = Цена колл-опциона

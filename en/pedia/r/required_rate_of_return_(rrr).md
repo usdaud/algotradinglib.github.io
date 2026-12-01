@@ -26,7 +26,7 @@ Several models and formulas are used to calculate the RRR:
 
 The CAPM is one of the most widely used models to determine the RRR for an investment. The formula is:
 
-\[ \text{RRR} = R_f + \[beta](../b/beta.md) (R_m - R_f) \]
+\[ \text{RRR} = R_f + \beta\cdot (R_m - R_f) \]
 
 Where:
 - \( R_f \) = [Risk](../r/risk.md)-free rate
@@ -39,7 +39,11 @@ The CAPM assumes that investors need to be compensated for both the [time value]
 
 In DCF analysis, the RRR is used as the [discount rate](../d/discount_rate.md) to calculate the [present value](../p/present_value.md) of expected future cash flows. The formula for the net [present value](../p/present_value.md) (NPV) is:
 
-\[ \text{NPV} = \sum \frac{C_t}{(1 + RRR)^t} \]
+<!-- formula-chart: periodic-irr -->
+
+\[ \mathrm{NPV}(r)=C_0+\sum_{t=1}^n\frac{C_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="periodic-irr" %}
 
 Where:
 - \( C_t \) = [Cash flow](../c/cash_flow.md) at time \( t \)

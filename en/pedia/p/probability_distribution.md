@@ -12,7 +12,11 @@ There are several types of [probability distributions](../p/probability_distribu
 The [binomial distribution](../b/binomial_distribution.md) models the number of successes in a fixed number of Bernoulli trials, which are yes/no experiments. Each trial is independent, and the probability of success remains constant.
 
 Formula:
+
+<!-- formula-chart: binomial-distribution -->
 \[ P(X = k) = \binom{n}{k} p^k (1-p)^{n-k} \]
+
+{% include formula_chart.html id="binomial-distribution" %}
 
 Where:
 - \( n \) = number of trials
@@ -25,7 +29,11 @@ Example: Predicting the number of heads in 10 coin flips.
 The [Poisson distribution](../p/poisson_distribution_in_trading.md) describes the number of events occurring within a fixed interval of time or space, given the average number of times the event occurs over that time.
 
 Formula:
-\[ P(X = k) = \frac{\[lambda](../l/lambda.md)^k e^{-\[lambda](../l/lambda.md)}}{k!} \]
+
+<!-- formula-chart: poisson-distribution -->
+\[ P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!} \]
+
+{% include formula_chart.html id="poisson-distribution" %}
 
 Where:
 - \( \[lambda](../l/lambda.md) \) = average number of events in an interval
@@ -39,7 +47,11 @@ Example: Number of emails a person receives in an hour.
 The [normal distribution](../n/normal_distribution_in_trading.md), also known as [Gaussian distribution](../g/gaussian_distribution.md), is central to [statistics](../s/statistics.md) because of the [central limit theorem](../c/central_limit_theorem_in_trading.md). It has a symmetric, bell-shaped curve defined by its mean (\( \mu \)) and [standard deviation](../s/standard_deviation.md) (\( \sigma \)).
 
 Formula:
+
+<!-- formula-chart: normal-density -->
 \[ f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}} \]
+
+{% include formula_chart.html id="normal-density" %}
 
 Example: Heights of people in a population.
 
@@ -47,7 +59,11 @@ Example: Heights of people in a population.
 The exponential [distribution](../d/distribution.md) models the time between events in a [Poisson process](../p/poisson_process_in_trading.md). It is characterized by a constant [hazard rate](../h/hazard_rate.md) and has a memoryless property.
 
 Formula:
-\[ f(x; \[lambda](../l/lambda.md)) = \[lambda](../l/lambda.md) e^{-\[lambda](../l/lambda.md) x} \]
+
+<!-- formula-chart: exponential-density -->
+\[ f(x;\lambda)=\lambda\cdot e^{-\lambda\cdot x},\quad x\ge0 \]
+
+{% include formula_chart.html id="exponential-density" %}
 
 Where:
 - \( \[lambda](../l/lambda.md) \) = rate parameter (inverse of mean)
@@ -60,7 +76,11 @@ Example: Time until a radioactive particle decays.
 The [log-normal distribution](../l/log-normal_distribution.md) is useful in [finance](../f/finance.md) for modeling how stock prices evolve over time. If we take the natural logarithm of a log-normally distributed variable, it becomes normally distributed.
 
 Formula:
+
+<!-- formula-chart: lognormal-density -->
 \[ f(x; \mu, \sigma) = \frac{1}{x\sigma\sqrt{2\pi}} e^{-\frac{(\ln x - \mu)^2}{2\sigma^2}} \]
+
+{% include formula_chart.html id="lognormal-density" %}
 
 Example: Modeling stock prices for option pricing.
 
@@ -68,7 +88,11 @@ Example: Modeling stock prices for option pricing.
 The Student's t-[distribution](../d/distribution.md) is particularly useful when dealing with small sample sizes and unknown population variances. It is used extensively in [hypothesis testing](../h/hypothesis_testing.md).
 
 Formula:
-\[ f(x) = \frac{\[Gamma](../g/gamma.md) \left( \frac{\nu + 1}{2} \right )}{\sqrt{\nu \pi} \, \[Gamma](../g/gamma.md) \left( \frac{\nu}{2} \right )} \left ( 1 + \frac{x^2}{\nu} \right )^{-\frac{\nu + 1}{2}} \]
+<!-- formula-chart: student-t-density -->
+
+\[ f(x) = \frac{\Gamma \left( \frac{\nu + 1}{2} \right )}{\sqrt{\nu \pi} \, \Gamma \left( \frac{\nu}{2} \right )} \left ( 1 + \frac{x^2}{\nu} \right )^{-\frac{\nu + 1}{2}} \]
+
+{% include formula_chart.html id="student-t-density" %}
 
 Where:
 - \( \nu \) = [degrees of freedom](../d/degrees_of_freedom.md)

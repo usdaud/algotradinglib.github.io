@@ -6,7 +6,7 @@ In the realm of [algorithmic trading](../a/algorithmic_trading.md), evaluating t
 [Alpha](../a/alpha.md) measures the excess returns of a strategy relative to the returns of a [benchmark](../b/benchmark.md) [index](../i/index_instrument.md). It shows how much better or worse a [trading strategy](../t/trading_strategy.md) has performed compared to a standard [index](../i/index_instrument.md).
 
 **Formula:**
-\[ \[alpha](../a/alpha.md) = R_a - (R_f + \[beta](../b/beta.md) (R_m - R_f)) \]
+\[ \alpha = R_a - (R_f + \beta\cdot (R_m - R_f)) \]
 Where:
 - \(R_a\) = [Return](../r/return.md) of the [asset](../a/asset.md),
 - \(R_f\) = [Risk](../r/risk.md)-free rate,
@@ -20,7 +20,11 @@ A positive [alpha](../a/alpha.md) indicates the [trading strategy](../t/trading_
 [Beta](../b/beta.md) measures the [volatility](../v/volatility.md) or [systematic risk](../s/systematic_risk.md) of an [asset](../a/asset.md) or strategy relative to the overall [market](../m/market.md).
 
 **Formula:**
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{Cov(R_a, R_m)}{Var(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
+
 Where:
 - \(R_a\) = [Return](../r/return.md) of the [asset](../a/asset.md),
 - \(R_m\) = [Return](../r/return.md) of the [market](../m/market.md).
@@ -32,7 +36,8 @@ A [beta](../b/beta.md) greater than 1 indicates that the [asset](../a/asset.md) 
 The [Sharpe Ratio](../s/sharpe_ratio.md) measures the [risk-adjusted return](../r/risk-adjusted_return.md) of a [trading strategy](../t/trading_strategy.md) by comparing its [excess return](../e/excess_return.md) per unit of [risk](../r/risk.md).
 
 **Formula:**
-\[ \text{[Sharpe Ratio](../s/sharpe_ratio.md)} = \frac{R_a - R_f}{\sigma_a} \]
+<!-- formula-chart: sample-performance-ratios -->
+\[ \operatorname{Sharpe}=\frac{\overline R_p-R_f}{s(R_p-R_f)} \]
 Where:
 - \(R_a\) = [Return](../r/return.md) of the [asset](../a/asset.md),
 - \(R_f\) = [Risk](../r/risk.md)-free rate,
@@ -45,7 +50,10 @@ A higher [Sharpe Ratio](../s/sharpe_ratio.md) indicates better [risk](../r/risk.
 The [Sortino Ratio](../s/sortino_ratio.md) is a variation of the [Sharpe Ratio](../s/sharpe_ratio.md) that only considers [downside risk](../d/downside_risk.md) (i.e., returns falling below a certain threshold, typically a [risk](../r/risk.md)-free rate).
 
 **Formula:**
-\[ \text{[Sortino Ratio](../s/sortino_ratio.md)} = \frac{R_a - R_f}{\sigma_d} \]
+<!-- formula-chart: sample-performance-ratios -->
+\[ \operatorname{Sortino}=\frac{\overline R_p-T}{\sqrt{\frac1n\sum_{t=1}^n\min(0,R_{p,t}-T)^2}} \]
+
+{% include formula_chart.html id="sample-performance-ratios" %}
 Where:
 - \(R_a\) = [Return](../r/return.md) of the [asset](../a/asset.md),
 - \(R_f\) = [Risk](../r/risk.md)-free rate,
@@ -71,7 +79,12 @@ A higher [Treynor Ratio](../t/treynor_ratio.md) indicates a more favorable [risk
 The [Information Ratio](../i/information_ratio.md) compares the returns of a strategy to its [benchmark](../b/benchmark.md) [index](../i/index_instrument.md) by considering the relative performance per unit of [tracking error](../t/tracking_error.md).
 
 **Formula:**
-\[ \text{[Information Ratio](../i/information_ratio.md)} = \frac{R_a - R_b}{\sigma_{a-b}} \]
+<!-- formula-chart: paired-active-returns -->
+\[ \mathrm{IR}=\frac{\overline a}{s_a},\qquad a_t=R_{p,t}-R_{b,t} \]
+
+The active return is the difference between portfolio and benchmark returns in the same period. Tracking error is the sample standard deviation of those differences.
+
+{% include formula_chart.html id="paired-active-returns" %}
 Where:
 - \(R_a\) = [Return](../r/return.md) of the [asset](../a/asset.md),
 - \(R_b\) = [Return](../r/return.md) of the [benchmark](../b/benchmark.md),
@@ -84,7 +97,7 @@ A higher [Information Ratio](../i/information_ratio.md) suggests that the strate
 Jensen’s [Alpha](../a/alpha.md) measures the [risk](../r/risk.md)-adjusted performance of a portfolio relative to the expected [market](../m/market.md) [return](../r/return.md) based on the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM).
 
 **Formula:**
-\[ \text{[Jensen's Alpha](../j/jensen's_alpha.md)} = R_a - [R_f + \[beta](../b/beta.md) (R_m - R_f)] \]
+\[ \text{Jensen's Alpha} = R_a - [R_f + \beta\cdot (R_m - R_f)] \]
 Where:
 - \(R_a\) = [Return](../r/return.md) of the [asset](../a/asset.md),
 - \(R_f\) = [Risk](../r/risk.md)-free rate,
@@ -98,7 +111,10 @@ Positive Jensen’s [Alpha](../a/alpha.md) indicates outperformance above the mo
 [Tracking Error](../t/tracking_error.md) quantifies the deviation between the returns of a portfolio and its [benchmark](../b/benchmark.md).
 
 **Formula:**
-\[ \text{[Tracking Error](../t/tracking_error.md)} = \sqrt{\frac{1}{N-1} \sum_{i=1}^{N} (R_{a,i} - R_{b,i})^2} \]
+<!-- formula-chart: RollingTrackingError -->
+\[ s_a=\sqrt{\frac{1}{n-1}\sum_{t=1}^n(a_t-\overline a)^2},\qquad a_t=R_{p,t}-R_{b,t} \]
+
+{% include indicator_chart.html id="RollingTrackingError" %}
 Where:
 - \(R_{a,i}\) = [Return](../r/return.md) of the [asset](../a/asset.md) at time \(i\),
 - \(R_{b,i}\) = [Return](../r/return.md) of the [benchmark](../b/benchmark.md) at time \(i\),
@@ -131,13 +147,19 @@ Higher Calmar Ratio indicates higher returns relative to the [risk](../r/risk.md
 These ratios measure how well a strategy performs in up and down markets compared to a [benchmark](../b/benchmark.md).
 
 **Formula (Up Capture Ratio):**
-\[ \text{Up Capture Ratio} = \frac{\sum_{i=1}^{N} R_{a,i} | R_{m,i} > 0}{\sum_{i=1}^{N} R_{m,i} | R_{m,i} > 0} \]
+<!-- formula-chart: market-capture-ratios -->
+\[ C_\uparrow=\frac{\overline{R}_{p,B_+}}{\overline{R}_{b,B_+}},\qquad B_+=\{t:R_{b,t}>0\} \]
 Where:
 - \(R_{a,i}\) = [Return](../r/return.md) of the [asset](../a/asset.md) at time \(i\),
 - \(R_{m,i}\) = [Return](../r/return.md) of the [market](../m/market.md) at time \(i\),
 
 **Formula (Down Capture Ratio):**
-\[ \text{Down Capture Ratio} = \frac{\sum_{i=1}^{N} R_{a,i} | R_{m,i} < 0}{\sum_{i=1}^{N} R_{m,i} | R_{m,i} < 0} \]
+<!-- formula-chart: market-capture-ratios -->
+\[ C_\downarrow=\frac{\overline{R}_{p,B_-}}{\overline{R}_{b,B_-}},\qquad B_-=\{t:R_{b,t}<0\} \]
+
+Use the same averaging convention for both return series. The example can switch between arithmetic and geometric means. Multiply the ratio by 100 to express it as a percentage.
+
+{% include formula_chart.html id="market-capture-ratios" inputs='{"captureMethod":"captureArithmetic"}' %}
 
 **Implications:**
 Up Capture Ratio greater than 100% indicates the strategy outperformed during [market](../m/market.md) upswings, while a Down Capture Ratio less than 100% indicates better performance during [market](../m/market.md) downturns.

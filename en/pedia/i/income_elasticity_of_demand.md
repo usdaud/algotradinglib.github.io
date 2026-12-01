@@ -2,7 +2,9 @@
 
 [Income](../i/income.md) [Elasticity](../e/elasticity.md) of [Demand](../d/demand.md) (YED) is an economic measure that assesses the responsiveness or sensitivity of the [quantity demanded](../q/quantity_demanded.md) of a good or service to changes in consumer [income](../i/income.md). It's a critical concept in both [microeconomics](../m/microeconomics.md) and [marketing](../m/marketing.md) strategies as it helps businesses and policymakers understand how changes in [income](../i/income.md) levels can affect the [demand](../d/demand.md) for different types of goods. The [income](../i/income.md) [elasticity](../e/elasticity.md) of [demand](../d/demand.md) is calculated as the [percentage change](../p/percentage_change.md) in [quantity demanded](../q/quantity_demanded.md) divided by the [percentage change](../p/percentage_change.md) in [income](../i/income.md). Mathematically, it can be represented as:
 
-\[ YED = \frac{\% \[Delta](../d/delta.md) Q}{\% \[Delta](../d/delta.md) I} \]
+<!-- formula-inputs: {"inputs":{"Q_0":100,"Q_1":106,"I_0":50000,"I_1":55000}} -->
+
+\[ \mathrm{YED}=\frac{(Q_1-Q_0)/Q_0}{(I_1-I_0)/I_0} \]
 
 Where:
 - \( \% \[Delta](../d/delta.md) Q \) is the [percentage change](../p/percentage_change.md) in [quantity demanded](../q/quantity_demanded.md).

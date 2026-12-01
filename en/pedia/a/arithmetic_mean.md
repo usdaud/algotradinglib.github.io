@@ -28,7 +28,12 @@ In [algorithmic trading](../a/accountability.md) (algo trading), the arithmetic 
 ### Signal Generation
 
 1. **Moving Averages**: The arithmetic mean is used to calculate moving averages (simple, [weighted](../w/weighted.md), exponential) which are pivotal in [technical analysis](../t/technical_analysis.md) to identify trends. For instance, a Simple Moving Average (SMA) over a period of 10 days is:
+<!-- formula-chart: sma -->
+
  \[ \text{SMA}(t) = \frac{1}{10} \sum_{i=0}^{9} P(t-i) \]
+
+{% include indicator_chart.html id="sma" length="10" %}
+
  where \(P(t)\) is the price at time t.
 
 2. **[Mean Reversion](../m/mean_reversion.md) Strategies**: These strategies are based on the concept that [asset](../a/asset.md) prices [will](../w/will.md) revert to their historical mean. By computing the arithmetic mean of [asset](../a/asset.md) prices over a specific period, one can determine [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions and generate [trading signals](../t/trading_signals.md).
@@ -46,7 +51,11 @@ Understanding the characteristics of the arithmetic mean helps in its effective 
 1. **Sensitivity to Extreme Values**: The arithmetic mean is highly sensitive to outliers, which can skew the result. For this reason, it’s often complemented with measures of [dispersion](../d/dispersion.md) like [standard deviation](../s/standard_deviation.md).
 
 2. **Linear Transformation**: The arithmetic mean of a linear transformation \( aX + b \) of a random variable \( X \) is given by:
- \[ M(aX + b) = aM(X) + b \]
+ <!-- formula-inputs: {"inputs":{"n":5,"a":2,"b":1},"series":{"x":[3,7,8,11,16]}} -->
+
+\[ M_y=a\cdot\frac{\sum_{i=1}^n x_i}{n}+b \]
+
+Each observation is transformed as \(y_i=a x_i+b\), so taking the mean commutes with this transformation.
 
 3. **Sample Mean vs. Population Mean**: In trading, the arithmetic mean calculated from historical data is a sample mean. One needs to distinguish it from the population mean, which represents the [expected value](../e/expected_value.md) in a probabilistic sense.
 

@@ -6,7 +6,11 @@ Heteroskedasticity is a statistical phenomenon that refers to the circumstance i
 
 In a [linear regression](../l/linear_regression.md) model, it is often assumed that the residuals (or errors) of the model are homoscedastic, meaning that they have a constant variance across observations. Mathematically, this can be expressed as:
 
-\[ \text{Var}(\epsilon_i) = \sigma^2 \quad \text{for all } i \]
+<!-- formula-inputs: {"inputs":{"s":1,"a":0.3,"x":3}} -->
+
+\[ v=(s+a\cdot\lvert x\rvert)^2 \]
+
+This example gives conditional error variance as a function of \(x\). Set \(a=0\) to get the constant variance \(s^2\) for all observations.
 
 Where \( \epsilon_i \) is the [error term](../e/error_term.md) for the \( i \)-th observation, and \( \sigma^2 \) is a constant.
 
@@ -86,7 +90,11 @@ One common approach to mitigate heteroskedasticity is to transform the dependent
 
 [Weighted](../w/weighted.md) Least Squares (WLS) is a method that assigns weights to each observation based on the variance of the errors. Observations with higher variance receive lower weights, and those with lower variance receive higher weights. This approach can lead to more efficient estimates by [accounting](../a/accounting.md) for heteroskedasticity.
 
-\[ \text{WLS Estimator} = \left( X^T W X \right)^{-1} X^T W y \]
+<!-- formula-chart: weighted-linear-fit -->
+
+\[ \hat\beta=(X^\top W X)^{-1}X^\top W y \]
+
+{% include formula_chart.html id="weighted-linear-fit" %}
 
 Where \( W \) is a diagonal matrix with weights inversely proportional to the variance of the errors.
 

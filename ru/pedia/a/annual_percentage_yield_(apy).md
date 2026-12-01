@@ -8,7 +8,11 @@
 
 Формула для расчёта ГПД выглядит следующим образом:
 
+<!-- formula-chart: effective-annual-interest -->
+
 \[ \text{ГПД} = \left(1 + \frac{r}{n}\right)^n - 1 \]
+
+{% include formula_chart.html id="effective-annual-interest" inputs='{"nominalRate":5,"compoundsPerYear":12}' %}
 
 Где:
 - \( r \) — номинальная процентная ставка (выраженная в десятичной форме)
@@ -18,13 +22,21 @@
 
 Предположим, у вас есть сберегательный счёт с номинальной процентной ставкой 5% (или 0,05 в десятичной форме), которая начисляет проценты ежемесячно. Чтобы определить ГПД, вы подставите эти значения в формулу:
 
+<!-- formula-chart: effective-annual-interest -->
+
 \[ \text{ГПД} = \left(1 + \frac{0.05}{12}\right)^{12} - 1 \]
 
-\[ \text{ГПД} = \left(1 + 0.004167\right)^{12} - 1 \]
+<!-- formula-chart: effective-annual-interest -->
 
-\[ \text{ГПД} \approx 1.05116 - 1 \]
+\[ r_{\mathrm{period}}=\frac{0.05}{12}=\frac{1}{240}\approx0.00416667 \]
 
-\[ \text{ГПД} \approx 0.05116 \text{ или } 5.12\% \]
+<!-- formula-chart: effective-annual-interest -->
+
+\[ (1+1/240)^{12}\approx1.05116190 \]
+
+<!-- formula-chart: effective-annual-interest -->
+
+\[ \text{ГПД} \approx 0.05116190\approx 5.12\% \]
 
 Таким образом, счёт с номинальной процентной ставкой 5%, начисляемой ежемесячно, даст ГПД приблизительно 5,12%.
 

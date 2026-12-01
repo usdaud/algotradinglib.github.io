@@ -9,16 +9,14 @@ Discrete uniform [distribution](../d/distribution.md) refers to a situation wher
 ### Mathematical Definition
 
 For a discrete uniform [distribution](../d/distribution.md), where the random variable \(X\) can take on \(k\) different values \(x_1, x_2,..., x_k\), the probability mass function (PMF) is given by:
-\[
-P(X = x_i) = \frac{1}{k}, \quad i = 1, 2, \ldots, k
-\]
+<!-- formula-chart: discrete-uniform -->
+\[ P(X = x_i) = \frac{1}{k}, \quad i = 1, 2, \ldots, k \]
 
 ### Example
 
 If we consider a fair six-sided die, the uniform [probability distribution](../p/probability_distribution.md) would look like this:
-\[
-P(X = x) = \frac{1}{6}, \quad x \in \{1, 2, 3, 4, 5, 6\}
-\]
+<!-- formula-chart: discrete-uniform -->
+\[ P(X = x) = \frac{1}{6}, \quad x \in \{1, 2, 3, 4, 5, 6\} \]
 
 ### Properties
 
@@ -26,9 +24,10 @@ P(X = x) = \frac{1}{6}, \quad x \in \{1, 2, 3, 4, 5, 6\}
 - **Variance:** \( \sigma^2 = \frac{1}{k} \sum_{i=1}^{k} (x_i - \mu)^2 \)
 
 For a fair die:
-\[
-\mu = 3.5, \quad \sigma^2 = 35 / 12
-\]
+<!-- formula-chart: discrete-uniform -->
+\[ \mu = 3.5, \quad \sigma^2 = 35 / 12 \]
+
+{% include formula_chart.html id="discrete-uniform" %}
 
 ## Continuous Uniform Distribution
 
@@ -36,17 +35,20 @@ Continuous uniform [distribution](../d/distribution.md), on the other hand, is u
 
 ### Mathematical Definition
 
-The continuous uniform [distribution](../d/distribution.md) over an interval \([a, b]\) is defined by its probability density function:
-\[
-f(x) = \frac{1}{b - a}, \quad a \leq x \leq b
-\]
+The continuous uniform [distribution](../d/distribution.md) has endpoints \(a<b\) and the following probability density.
+<!-- formula-chart: continuous-uniform -->
+\[ f(x) =
+\begin{cases}
+\frac{1}{b-a} & a \leq x \leq b \\
+0 & x < a < b \\
+0 & a < b < x
+\end{cases} \]
 
 ### Example
 
 If we have a uniform [distribution](../d/distribution.md) ranging from 0 to 10:
-\[
-f(x) = \frac{1}{10}, \quad 0 \leq x \leq 10
-\]
+<!-- formula-chart: continuous-uniform -->
+\[ f(x) = \frac{1}{10}, \quad 0 \leq x \leq 10 \]
 
 ### Properties
 
@@ -54,21 +56,21 @@ f(x) = \frac{1}{10}, \quad 0 \leq x \leq 10
 - **Variance:** \( \sigma^2 = \frac{(b - a)^2}{12} \)
 
 For the interval \([0, 10]\):
-\[
-\mu = 5, \quad \sigma^2 = 8.33
-\]
+<!-- formula-chart: continuous-uniform -->
+\[ \mu = 5, \quad \sigma^2 = \frac{25}{3} \approx 8.33 \]
 
 ### Cumulative Distribution Function (CDF)
 
 For a random variable \(X\) uniformly distributed over \([a, b]\), the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) (CDF) is given by:
-\[
-F(x) =
+<!-- formula-chart: continuous-uniform -->
+\[ F(x) =
 \begin{cases}
-0 & \text{for } x < a \\
+0 & \text{for } x < a < b \\
 \frac{x - a}{b - a} & \text{for } a \leq x \leq b \\
-1 & \text{for } x > b
-\end{cases}
-\]
+1 & \text{for } a < b < x
+\end{cases} \]
+
+{% include formula_chart.html id="continuous-uniform" %}
 
 ## Applications in Trading and Finance
 

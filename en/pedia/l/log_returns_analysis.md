@@ -6,11 +6,15 @@ In the realm of [quantitative finance](../q/quantitative_finance.md) and [algori
 
 [Logarithmic returns](../l/logarithmic_returns.md), or log returns, are the logarithms of the ratio of consecutive prices of a [financial asset](../f/financial_asset.md). Mathematically, if \( P_t \) is the price of an [asset](../a/asset.md) at time \( t \), the log [return](../r/return.md) \( r_t \) between \( t \) and \( t-1 \) is defined as:
 
-\[ r_t = \log\left(\frac{P_t}{P_{t-1}}\right) \]
+<!-- formula-chart: CloseReturns -->
+\[ r_t = \ln\left(\frac{P_t}{P_{t-1}}\right) \]
 
 This can be equivalently expressed using natural logarithms as:
 
-\[ r_t = \log(P_t) - \log(P_{t-1}) \]
+<!-- formula-chart: CloseReturns -->
+\[ r_t = \ln(P_t) - \ln(P_{t-1}) \]
+
+{% include indicator_chart.html id="CloseReturns" %}
 
 ### Why Use Log Returns?
 
@@ -48,7 +52,8 @@ print(log_returns)
 ### Additivity
 
 One of the key properties of log returns is their additivity over time:
-\[ r_{t+2} = \log\left(\frac{P_{t+2}}{P_t}\right) = \log\left(\frac{P_{t+2}}{P_{t+1}}\frac{P_{t+1}}{P_t}\right) = \log\left(\frac{P_{t+2}}{P_{t+1}}\right) + \log\left(\frac{P_{t+1}}{P_t}\right) = r_{t+2,t+1} + r_{t+1,t} \]
+<!-- formula-chart: CloseReturns -->
+\[ r_{t+2,t} = \ln\left(\frac{P_{t+2}}{P_t}\right) = \ln\left(\frac{P_{t+2}}{P_{t+1}}\right) + \ln\left(\frac{P_{t+1}}{P_t}\right) = r_{t+2,t+1} + r_{t+1,t} \]
 
 This property allows for straightforward computation of cumulative returns.
 

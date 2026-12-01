@@ -26,7 +26,9 @@ The weighted moving average is a type of moving average that gives more weight t
 
 The [Weighted Average](../w/weighted_average.md) [Cost of Capital](../c/cost_of_capital.md) (WACC) is a critical financial metric used to evaluate the average [rate of return](../r/rate_of_return.md) required by all of a company’s [security](../s/security.md) holders, including [equity](../e/equity.md) investors and [debt](../d/debt.md) holders. The WACC represents the minimum [return](../r/return.md) necessary for a company to satisfy its investors, creditors, and other providers of [capital](../c/capital.md).
 
-\[ WACC = \left( \frac{E}{V} \times Re \right) + \left( \frac{D}{V} \times Rd \times (1 - T) \right) \]
+<!-- formula-inputs: {"inputs":{"E":600,"D":400,"r_e":10,"r_d":5,"t":25}} -->
+
+\[ \mathrm{WACC}=\frac{E\cdot r_e+D\cdot r_d\cdot(1-t/100)}{E+D} \]
 
 where:
 - \( E \) is the [market value of equity](../m/market_value_of_equity.md)

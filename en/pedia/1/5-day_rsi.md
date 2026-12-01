@@ -8,39 +8,33 @@ The calculation of the 5-Day RSI involves several steps:
 
 1. **Determine the average gains and losses**:
  - Calculate the average [gain](../g/gain.md) and average loss over the 5-day period.
- - Average [Gain](../g/gain.md) = (Sum of Gains over last 5 days) / 5
- - Average Loss = (Sum of Losses over last 5 days) / 5
+
+\[ \text{Average gain} = \frac{\sum_{i=1}^{n} g_i}{n} \]
+
+\[ \text{Average loss} = \frac{\sum_{i=1}^{n} l_i}{n} \]
+
+Here \(g_i\) is the positive part of each price change and \(l_i\) is the magnitude of its negative part. The starting calculation uses \(n = 5\).
 
 2. **Calculate the [Relative Strength](../r/relative_strength.md) (RS)**:
- - RS = Average [Gain](../g/gain.md) / Average Loss
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
 
-3. **Calculate the RSI**:
- - RSI = 100 - (100 / (1 + RS))
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
 
-For example, consider the following closing prices over a 5-day period:
-- Day 1: 110
-- Day 2: 112
-- Day 3: 115
-- Day 4: 113
-- Day 5: 117
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
 
-First, calculate the daily gains and losses:
-- Day 2: [Gain](../g/gain.md) of 2 (112 - 110)
-- Day 3: [Gain](../g/gain.md) of 3 (115 - 112)
-- Day 4: Loss of 2 (113 - 115)
-- Day 5: [Gain](../g/gain.md) of 4 (117 - 113)
+{% include indicator_chart.html id="rsi" length="5" %}
 
-Next, calculate the average [gain](../g/gain.md) and average loss:
-- Average [Gain](../g/gain.md) = (2 + 3 + 4) / 5 = 1.8
-- Average Loss = 2 / 5 = 0.4
+##### Calculation example
 
-Then, calculate the RS:
-- RS = 1.8 / 0.4 = 4.5
+The initial RSI uses 5 price changes \(d_i\) from 6 closing prices. Closing prices in the example are 110, 110, 112, 115, 113, 117. The starting close equals the first close in the period, so the first price change is zero.
 
-Finally, calculate the RSI:
-- RSI = 100 - (100 / (1 + 4.5)) = 81.82
+<!-- formula-inputs: {"inputs":{"n":5},"series":{"d":[0,2,3,-2,4]}} -->
+\[ RSI_{0} = 100 \cdot \frac{\sum_{i=1}^{n} \max(d_i, 0)}{\sum_{i=1}^{n} |d_i|} \]
 
-In this example, the 5-Day RSI is 81.82, indicating that the [security](../s/security.md) might be [overbought](../o/overbought.md).
+The price changes are \(0, 2, 3, -2, 4\). Gains total 9 and the magnitudes of losses total 2. The mean gain is \(9/5\) and the mean loss is \(2/5\).
+
+Substitution gives \(RSI_{0} = 100 \cdot \frac{9}{9 + 2} \approx 81.82\).
 
 #### Interpretation of the 5-Day RSI
 

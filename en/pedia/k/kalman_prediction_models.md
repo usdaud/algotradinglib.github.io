@@ -2,6 +2,12 @@
 
 Kalman Prediction Models, deriving from the [Kalman Filter](../k/kalman_filter_in_trading.md), play a crucial role in the domain of [algorithmic trading](../a/algorithmic_trading.md). These models are employed for predicting and estimating the internal states of systems over time—crucial capabilities in [financial markets](../f/financial_market.md) characterized by [noise](../n/noise.md) and [uncertainty](../u/uncertainty_in_trading.md).
 
+{% include indicator_chart.html id="KalmanPrice" %}
+
+{% include formula_chart.html id="linear-state-space" %}
+
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 ## Introduction
 
 The [Kalman Filter](../k/kalman_filter_in_trading.md), named after Rudolf E. Kálmán, is an algorithm that uses a series of measurements observed over time, containing statistical [noise](../n/noise.md) and other inaccuracies, and produces estimates of unknown variables that tend to be more accurate than those based on a single measurement alone. This is achieved through the estimates’ fusion, [weighted](../w/weighted.md) by their respective uncertainties.
@@ -14,9 +20,10 @@ Kalman Filters are typically applied to linear dynamic systems. A common represe
 
 1. **State Equation:**
 
- ```
+ <!-- formula-chart: linear-state-space -->
+ \[
  x_{k} = F_{k-1}x_{k-1} + B_{k-1}u_{k-1} + w_{k-1}
- ```
+ \]
 
  - \( x_k \): State vector at time k
  - \( F_{k-1} \): State transition matrix
@@ -26,9 +33,10 @@ Kalman Filters are typically applied to linear dynamic systems. A common represe
 
 2. **Measurement Equation:**
 
- ```
+ <!-- formula-chart: linear-state-space -->
+ \[
  z_k = H_k x_k + v_k
- ```
+ \]
 
  - \( z_k \): Measurement vector at time k
  - \( H_k \): Measurement matrix
@@ -42,15 +50,17 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md) involves two main stages:
 
  - **State Prediction:**
 
- ```
+ <!-- formula-chart: kalman-measurement-step -->
+ \[
  \hat{x}_{k|k-1} = F_{k-1}\hat{x}_{k-1|k-1} + B_{k-1}u_{k-1}
- ```
+ \]
 
  - **[Covariance](../c/covariance.md) Prediction:**
 
- ```
+ <!-- formula-chart: kalman-measurement-step -->
+ \[
  P_{k|k-1} = F_{k-1}P_{k-1|k-1}F_{k-1}^T + Q_{k-1}
- ```
+ \]
 
  - \( P_{k|k-1} \): Predicted error [covariance](../c/covariance.md)
  - \( Q_{k-1} \): Process [noise](../n/noise.md) [covariance](../c/covariance.md)
@@ -59,23 +69,26 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md) involves two main stages:
 
  - **[Kalman Gain](../k/kalman_gain_in_trading.md) Calculation:**
 
- ```
+ <!-- formula-chart: kalman-measurement-step -->
+ \[
  K_k = P_{k|k-1}H_k^T(H_kP_{k|k-1}H_k^T + R_k)^{-1}
- ```
+ \]
 
  - \( R_k \): Measurement [noise](../n/noise.md) [covariance](../c/covariance.md)
 
  - **State Update:**
 
- ```
+ <!-- formula-chart: kalman-measurement-step -->
+ \[
  \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k(z_k - H_k\hat{x}_{k|k-1})
- ```
+ \]
 
  - **[Covariance](../c/covariance.md) Update:**
 
- ```
+ <!-- formula-chart: kalman-measurement-step -->
+ \[
  P_{k|k} = (I - K_k H_k)P_{k|k-1}
- ```
+ \]
 
 ## Application in Algorithmic Trading
 

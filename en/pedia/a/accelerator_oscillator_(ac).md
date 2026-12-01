@@ -2,6 +2,8 @@
 
 The Accelerator Oscillator (AC) is a momentum indicator developed by Bill Williams. It measures the acceleration or deceleration of market momentum by comparing the Awesome Oscillator to its own short-term average. The indicator is displayed as a histogram that oscillates around zero.
 
+{% include indicator_chart.html id="Acceleration" %}
+
 ## Calculation
 AC is derived from the Awesome Oscillator (AO):
 - Median Price = (High + Low) / 2

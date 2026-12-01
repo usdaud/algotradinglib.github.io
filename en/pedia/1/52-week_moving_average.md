@@ -2,6 +2,8 @@
 
 A 52-week moving average is a [technical analysis](../t/technical_analysis.md) tool that smooths out price data by creating a constantly updated average price over the past 52 weeks. This average helps traders and analysts identify long-term trends and potential reversals. In this detailed exploration, we [will](../w/will.md) delve into the principles of the 52-week moving average, its calculation, its applications in algorithimc trading, and its advantages and disadvantages.
 
+{% include indicator_chart.html id="sma" length="52" interval="week" %}
+
 ## Table of Contents
 
 1. **Introduction to Moving Averages**
@@ -29,6 +31,7 @@ The 52-week moving average refers to the average closing price of a [security](.
 
 The 52-week moving average can be computed using a simple moving average (SMA) formula:
 
+<!-- formula-chart: sma -->
 \[ \text{SMA} = \frac{P_1 + P_2 + \ldots + P_{52}}{52} \]
 
 Where \( P_1, P_2, \ldots, P_{52} \) are the closing prices of the [security](../s/security.md) for the previous 52 weeks. Each new week, the latest week's closing price is added, and the oldest week's closing price is subtracted from the sum, maintaining a "moving" average.

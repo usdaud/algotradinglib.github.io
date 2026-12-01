@@ -6,7 +6,10 @@
 
 Апостериорная вероятность может быть формально определена как:
 
-P(A|B) = (P(B|A) × P(A)) / P(B)
+<!-- formula-chart: bayes -->
+\[ P(A\mid B)=\frac{P(B\mid A)\cdot P(A)}{P(B)} \]
+
+{% include formula_chart.html id="bayes" %}
 
 Где:
 - P(A|B) - апостериорная вероятность события A при условии события B
@@ -66,7 +69,12 @@ P(A|B) = (P(B|A) × P(A)) / P(B)
 
 Используя теорему Байеса, мы можем вычислить апостериорную вероятность P(A|B):
 
-P(A|B) = (0,7 × 0,6) / 0,5 = 0,84
+<!-- formula-chart: bayes-stock-probability -->
+\[ P(A\mid B)=\frac{0{,}7\cdot0{,}6}{0{,}5}=0{,}84 \]
+
+Из указанных вероятностей следует \(P(B\mid A^c)=0{,}2\).
+
+{% include formula_chart.html id="bayes-stock-probability" model="bayes" inputs='{"priorProbability":60,"truePositiveProbability":70,"falsePositiveProbability":20}' %}
 
 Это указывает на то, что после рассмотрения новых рыночных данных вероятность роста цены акции увеличилась до 0,84 с априорной вероятности 0,6.
 

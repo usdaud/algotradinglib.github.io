@@ -26,7 +26,11 @@ Where:
 ### Regression Analysis
 In more [quantitative approaches](../q/quantitative_approaches.md), [Alpha](../a/alpha.md) can be determined using [regression analysis](../r/regression_analysis.md) of the portfolio returns against the returns of the [benchmark](../b/benchmark.md) [index](../i/index_instrument.md). The regression model is:
 
-\[ R_i - R_f = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) (R_m - R_f) + \epsilon \]
+<!-- formula-chart: simple-linear-fit -->
+
+\[ R_{i,t}-R_{f,t}=\alpha+\beta(R_{m,t}-R_{f,t})+\epsilon_t \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
 
 Where:
 - \( \[alpha](../a/alpha.md) \) ([Alpha](../a/alpha.md)) is the intercept term

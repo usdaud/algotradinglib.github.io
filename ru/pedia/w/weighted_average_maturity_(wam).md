@@ -6,7 +6,11 @@
 
 Средневзвешенный срок погашения определяется как среднее время до погашения всех ценных бумаг в портфеле, взвешенное по стоимости каждой ценной бумаги. Формула для расчета WAM проста и может быть выражена следующим образом:
 
+<!-- formula-chart: weighted-maturity -->
+
 \[ \text{WAM} = \sum_{i=1}^{n} \left( \frac{V_i}{V} \times M_i \right) \]
+
+{% include formula_chart.html id="weighted-maturity" model="weighted-observations" inputs='{"weightedValues":[2,1,3],"weightedMasses":[1000000,500000,1500000],"weightedObservation":3}' %}
 
 Где:
 - \( n \) - общее количество ценных бумаг в портфеле.
@@ -56,13 +60,21 @@ WAM портфеля может дать инвесторам представл
 
 Используя формулу WAM:
 
+<!-- formula-chart: weighted-maturity -->
+
 \[ \text{WAM} = \left( \frac{1,000,000}{3,000,000} \times 2 \right) + \left( \frac{500,000}{3,000,000} \times 1 \right) + \left( \frac{1,500,000}{3,000,000} \times 3 \right) \]
 
-\[ \text{WAM} = \left( 0.333 \times 2 \right) + \left( 0.167 \times 1 \right) + \left( 0.5 \times 3 \right) \]
+<!-- formula-chart: weighted-maturity -->
 
-\[ \text{WAM} = 0.666 + 0.167 + 1.5 \]
+\[ \text{WAM}\approx \left( 0.333 \times 2 \right) + \left( 0.167 \times 1 \right) + \left( 0.5 \times 3 \right) \]
 
-\[ \text{WAM} = 2.333 \text{ года} \]
+<!-- formula-chart: weighted-maturity -->
+
+\[ \text{WAM}\approx 0.666 + 0.167 + 1.5 \]
+
+<!-- formula-chart: weighted-maturity -->
+
+\[ \text{WAM}\approx 2.333 \text{ года} \]
 
 Таким образом, средневзвешенный срок погашения этого портфеля составляет приблизительно 2,33 года.
 

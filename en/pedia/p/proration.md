@@ -116,7 +116,7 @@ Imagine a property owner sells their [home](../h/home.md) on June 30th. The annu
 
 An [investor](../i/investor.md) buys a [bond](../b/bond.md) with a semi-annual [interest](../i/interest.md) [payment](../p/payment.md) of $500, but they purchase it 120 days into the [interest](../i/interest.md) period. The [interest](../i/interest.md) for the remaining period is:
 
-\[ \text{Prorated [Interest](../i/interest.md)} = \left(\frac{60}{180}\right) \times 500 = \$166.67 \]
+\[ \text{Prorated [Interest](../i/interest.md)} = \left(\frac{60}{180}\right) \times 500 \approx \$166.67 \]
 
 ### Example 3: Prorated Salary
 

@@ -28,7 +28,7 @@ The neutrality of [money](../m/money.md) is closely related to the classical dic
 
 One of the foundational models supporting the neutrality of [money](../m/money.md) is the [Quantity Theory of Money](../q/quantity_theory_of_money.md), famously encapsulated in the equation:
 
-\[ MV = PY \]
+\[ P=\frac{M\cdot V}{Y} \]
 
 where:
 - \( M \) = [Money supply](../m/money_supply.md)

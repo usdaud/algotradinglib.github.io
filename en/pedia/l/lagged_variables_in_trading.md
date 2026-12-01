@@ -21,9 +21,16 @@ Mathematically, for a [time series](../t/time_series.md) \(Y_t\), the lagged [va
 #### Examples of Lagged Variables
 
 1. **Simple Moving Average (SMA)**:
+<!-- formula-chart: LaggedSimpleMovingAverage -->
+
  \[
  SMA_t = \frac{1}{n} \sum_{i=1}^{n}Y_{t-i}
  \]
+
+At candle t, the overlay averages the preceding n closes.
+
+{% include indicator_chart.html id="LaggedSimpleMovingAverage" %}
+
  Here, \(SMA_t\) is the simple moving average at time t, calculated as the average of the last n lagged prices.
 
 2. **Lagged Returns**:

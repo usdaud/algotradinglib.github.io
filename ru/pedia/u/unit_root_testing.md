@@ -14,7 +14,10 @@
 
 Рассмотрим временной ряд \( y_t \). Наличие единичного корня часто проверяется с использованием следующей авторегрессионной модели:
 
-\[ y_t = \rho y_{t-1} + \epsilon_t \]
+<!-- formula-chart: ar1-sample-path -->
+\[ y_t=c+\rho y_{t-1}+\varepsilon_t \]
+
+{% include formula_chart.html id="ar1-sample-path" %}
 
 Где:
 - \( \rho \) — это параметр.
@@ -31,7 +34,19 @@
 
 Тест использует модель:
 
-\[ \Delta y_t = \alpha + \beta t + \gamma y_{t-1} + \delta_1 \Delta y_{t-1} +... + \delta_p \Delta y_{t-p} + \epsilon_t \]
+<!-- formula-chart: adf-unit-root-test -->
+\[ \Delta y_t=d_t+\gamma y_{t-1}+\sum_{i=1}^{p}\delta_i\Delta y_{t-i}+\varepsilon_t \]
+
+Выберите детерминированный член \(d_t\). Это может быть ноль, константа или константа с линейным трендом. При нулевом числе лагов получается регрессия Дики — Фуллера. Нулевая гипотеза теста — единичный корень.
+
+{% include formula_chart.html id="adf-unit-root-test" %}
+
+<!-- formula-chart: RollingAdfTest -->
+
+\[ \tau_{\mathrm{ADF}}=\frac{\widehat\gamma}{\operatorname{SE}(\widehat\gamma)},\qquad H_0:\gamma=0 \]
+
+
+{% include indicator_chart.html id="RollingAdfTest" %}
 
 - \(\alpha\) — константа
 - \(\beta t\) — временной тренд
@@ -41,28 +56,58 @@
 Нулевая гипотеза \( H_0: \gamma = 0 \) подразумевает единичный корень, то есть нестационарность.
 
 ### 2. Тест Филлипса-Перрона (PP)
-Тест Филлипса-Перрона является еще одним методом для обнаружения единичных корней. В отличие от теста ADF, тест PP не расширяет тестовую регрессию, но использует непараметрические поправки к статистикам t-теста, учитывая последовательную корреляцию и гетероскедастичность в членах ошибки.
 
-Модель регрессии:
+Тест Филлипса — Перрона использует регрессию Дики — Фуллера разности ряда на его предыдущий уровень. Член \(d_t\) может быть нулём, свободным членом или свободным членом с линейным трендом. Нулевая гипотеза предполагает единичный корень.
 
-\[ y_t = \mu + \rho y_{t-1} + \epsilon_t \]
+<!-- formula-chart: pp-unit-root-test -->
 
-С нулевой гипотезой \( H_0: \rho = 1 \).
+\[ \Delta y_t=d_t+\gamma y_{t-1}+e_t,\qquad H_0:\gamma=0 \]
+
+<!-- formula-chart: pp-unit-root-test -->
+
+\[ Z_\tau=\sqrt{\frac{\widehat c_0}{\widehat\lambda^2}}\,\tau-\frac{\widehat\lambda^2-\widehat c_0}{2\sqrt{\widehat\lambda^2}}\frac{n\,\operatorname{SE}(\widehat\gamma)}{s},\qquad \tau=\frac{\widehat\gamma}{\operatorname{SE}(\widehat\gamma)} \]
+
+<!-- formula-chart: pp-unit-root-test -->
+
+\[ \widehat c_j=\frac{1}{n}\sum_{t=j+1}^{n}\widehat e_t\widehat e_{t-j},\qquad \widehat\lambda^2=\widehat c_0+2\sum_{j=1}^{L}\left(1-\frac{j}{L+1}\right)\widehat c_j \]
+
+Поправка использует остатки регрессии \(\widehat e_t\). Здесь \(n\) — число наблюдений в регрессии, \(s\) — стандартная ошибка регрессии, \(L\) — число лагов в оценке Бартлетта. Единичный корень отвергается, когда статистика ниже критического значения Маккиннона. [Реализация теста Филлипса — Перрона](https://bashtage.github.io/arch/_modules/arch/unitroot/unitroot.html#PhillipsPerron)
+
+{% include formula_chart.html id="pp-unit-root-test" %}
+
+{% include indicator_chart.html id="RollingPpTest" %}
 
 ### 3. Тест KPSS
-Тест Квятковского-Филлипса-Шмидта-Шина (KPSS) отличается от ADF и PP тем, что нулевая гипотеза предполагает стационарность. Тест KPSS основан на модели:
 
-\[ y_t = \alpha + \beta t + u_t \]
-\[ u_t = \rho u_{t-1} + \epsilon_t \]
+После вычитания постоянного уровня или линейного тренда вычисляются накопленные суммы \(S_t\) остатков \(\widehat e_t\). Долгосрочная дисперсия \(\widehat s^2\) оценивается с весами Бартлетта. Выбранная гипотеза стационарности отвергается, когда статистика выше критического значения.
 
-Здесь \( \alpha \) и \(\beta t\) обозначают константу и тренд соответственно. Если тестовая статистика превышает критическое значение, нулевая гипотеза стационарности отвергается.
+<!-- formula-chart: kpss-stationarity-test -->
+
+\[ \operatorname{KPSS}=\frac{\sum_{t=1}^{n}S_t^2}{n^2\widehat s^2},\qquad S_t=\sum_{j=1}^{t}\widehat e_j \]
+
+{% include formula_chart.html id="kpss-stationarity-test" %}
+
+{% include indicator_chart.html id="RollingKpssTest" %}
 
 ### 4. Тест Зивота-Эндрюса
-Тест Зивота-Эндрюса учитывает структурные разрывы в данных временных рядов. Регрессия ADF модифицируется для учета единственного разрыва в константе или тренде в неизвестной точке.
 
-\[ y_t = \mu + \theta DU_t + \rho y_{t-1} + \sum_{i=1}^{k} \Delta y_{t-i} + \epsilon_t \]
+Тест Зивота — Эндрюса ищет один структурный сдвиг в неизвестной точке при альтернативной гипотезе стационарности относительно тренда. Во вспомогательных регрессиях есть свободный член и линейный тренд.
 
-Где \( DU_t \) является индикаторной функцией разрыва.
+<!-- formula-chart: zivot-andrews-test -->
+
+\[ \Delta y_t=\alpha+\beta t+\theta D_t(b)+\psi H_t(b)+\gamma y_{t-1}+\sum_{i=1}^{p}\delta_i\Delta y_{t-i}+e_t \]
+
+<!-- formula-chart: zivot-andrews-test -->
+
+\[ D_t(b)=\mathbf{1}\{t>b\},\qquad H_t(b)=\max(0,t-b) \]
+
+<!-- formula-chart: zivot-andrews-test -->
+
+\[ Z_{\mathrm{ZA}}=\min_{b\in\mathcal B}\frac{\widehat\gamma_b}{\operatorname{SE}(\widehat\gamma_b)} \]
+
+Позиция \(b\) нумеруется с единицы и обозначает последнее наблюдение до сдвига. Для сдвига уровня используется \(D_t\), для изменения наклона — \(H_t\), для двух сдвигов — оба члена. Модели сдвига уровня и обоих сдвигов проверяют позиции от нижней границы усечения плюс одно наблюдение до верхней границы. Для модели сдвига наклона обе границы сдвинуты на одно наблюдение раньше согласно эталонной реализации. При фиксированном числе лагов \(p\) график показывает минимум t-статистики и рассчитанные для этой модели критические значения. [Реализация теста Зивота — Эндрюса](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.zivot_andrews.html)
+
+{% include formula_chart.html id="zivot-andrews-test" %}
 
 ## Алгоритмическая торговля и тестирование на единичный корень
 
@@ -83,7 +128,7 @@
 - Пакет `tseries`: Предоставляет функции для теста ADF.
 
 #### Python
-- Библиотека `statsmodels`: Содержит тесты ADF, PP и KPSS.
+- Библиотека `statsmodels`: Содержит тесты ADF, KPSS и Зивота — Эндрюса. Тест Филлипса — Перрона входит в пакет [arch](https://bashtage.github.io/arch/unitroot/unitroot.html).
 - Библиотека `arch`: Предлагает дополнительные эконометрические модели и тесты.
 
 #### MATLAB

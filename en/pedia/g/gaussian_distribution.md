@@ -13,7 +13,10 @@ The [standard deviation](../s/standard_deviation.md) measures the amount of vari
 ### Probability Density Function (PDF)
 The PDF of a Gaussian [distribution](../d/distribution.md) is given by:
 
+<!-- formula-chart: normal-density -->
 \[ f(x|\mu, \sigma) = \frac{1}{\sigma \sqrt{2\pi}} e^{-\frac{1}{2} \left( \frac{x-\mu}{\sigma} \right)^2} \]
+
+{% include formula_chart.html id="normal-density" %}
 
 This function describes the likelihood of different outcomes.
 

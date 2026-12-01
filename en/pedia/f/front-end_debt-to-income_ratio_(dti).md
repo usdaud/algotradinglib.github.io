@@ -33,7 +33,7 @@ The front-end DTI calculation would be:
 
 \[ \text{Front-End DTI} = \left( \frac{1,200 + 300 + 100 + 50}{6,000} \right) \times 100 \]
 \[ \text{Front-End DTI} = \left( \frac{1,650}{6,000} \right) \times 100 \]
-\[ \text{Front-End DTI} = 27.5\% \]
+\(\text{Front-End DTI} = 27.5\%\)
 
 ## Front-End DTI Thresholds
 

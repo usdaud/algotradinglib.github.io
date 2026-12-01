@@ -35,14 +35,200 @@ interface:
   email: 电子邮箱
 indicator_chart:
   daily: 日线
-  period: 周期（K 线根数）
-  deviation: 标准差倍数
+  weekly: 周线
+  monthly: 月线
+  four_hour: 四小时 K 线
+  simpleReturn: 简单收益率（%）
+  logReturn: 对数收益率（%）
+  accelerationDeviation: 加速度噪声（美元/K 线²）
+  measurementDeviation: 测量噪声（美元）
+  predictedPrice: 预测收盘价
+  filteredPrice: 滤波收盘价
+  kalmanAssumptions: 状态包含价格和每根 K 线的价格变化。滤波器先按恒定速度预测收盘价，再使用下一根 K 线进行更新。滑块分别设置加速度噪声与测量噪声的标准差。
+  benchmark: 基准
+  rollingBetaAssumptions: 每个点表示在选定的共同交易日窗口内，BTC/USD 日收益率对 ETH/USD 日收益率的回归斜率。
+  rollingCorrelationAssumptions: 每个点表示 BTC/USD 和 ETH/USD 在选定的共同交易日窗口内的简单日收益率皮尔逊相关系数。
+  rollingCovarianceAssumptions: 每个点表示 BTC/USD 和 ETH/USD 在选定的共同交易日窗口内以百分点计的简单日收益率的样本协方差。
+  returnBeta: BTC 对 ETH 的贝塔系数
+  returnCorrelation: 皮尔逊相关系数
+  returnCovariance: 样本协方差（百分点平方）
+  historicalTailRiskAssumptions: 每个点使用 BTC/USD 日损失的滚动窗口。VaR 是损失的经验分位数。预期损失取最差结果的平均值，需要时按比例计入尾部边界。
+  confidence: 置信水平（%）
+  historicalVar: 历史 VaR（%）
+  historicalShortfall: 历史预期损失（%）
+  timeframe: K 线间隔
+  day: 1 天
+  week: 1 周
+  length: 周期（K 线根数）
+  shortMaLength: 快线周期
+  longMaLength: 慢线周期
+  signalMaLength: 信号线周期
+  rsiLength: RSI 周期
+  lookbackLength: 回看周期
+  annualRiskFree: 年化无风险利率（%）
+  periodsPerYear: 每年期数
+  sampleVolatility: 样本波动率（%）
+  closeVolatility: 已实现波动率（%）
+  rangeVolatility: 帕金森波动率（%）
+  bipowerVolatility: 双幂变差波动率（%）
+  kLength: "%K 周期"
+  dLength: "%D 周期"
+  width: 标准差倍数
+  multiplier: 倍数
+  deviation: 偏差
   close: 收盘
   upper: 上轨
   middle: 中轨
   lower: 下轨
+  macd: MACD
+  signal: 信号线
+  histogram: 柱状图
   loading: 正在加载历史行情…
   unavailable: 图表加载失败。请刷新页面重试。
+  empty_output: 所选参数在这段历史数据上没有计算结果。
+formula_chart:
+  black-scholes: 无股息欧式期权
+  black-scholes-call: 无股息欧式看涨期权
+  black-scholes-put: 无股息欧式看跌期权
+  binomial-options: 无股息期权的二叉树定价
+  timeSteps: 时间步数
+  europeanCall: 欧式看涨期权
+  europeanPut: 欧式看跌期权
+  americanCall: 美式看涨期权
+  americanPut: 美式看跌期权
+  capm: CAPM 预期收益率
+  riskFreeReturn: 当期无风险收益率（%）
+  marketReturn: 当期预期市场收益率（%）
+  beta: 资产贝塔系数（β）
+  expectedAssetReturn: 资产预期收益率（%）
+  kelly-binary: 二元结果的凯利资金比例
+  winProbability: 获胜概率（%）
+  winMultiple: 获胜时每单位投注的净收益（b）
+  kellyFraction: 凯利资金比例（%）
+  kellyNonnegative: 限制在 0–100% 的资金比例
+  bayes: 二元结果的贝叶斯更新
+  priorProbability: 先验概率 P(A)（%）
+  truePositiveProbability: A 发生时的证据概率 P(B | A)（%）
+  falsePositiveProbability: A 未发生时的证据概率 P(B | ¬A)（%）
+  posteriorProbability: 后验概率 P(A | B)（%）
+  geometric-brownian-motion: 几何布朗运动
+  geometric-brownian-motion-note: 曲线显示每日的模型价格均值、第 5 百分位数和第 95 百分位数。漂移率和波动率均按年表示。
+  ornstein-uhlenbeck: 奥恩斯坦–乌伦贝克过程
+  ornstein-uhlenbeck-note: 曲线显示每日的状态均值、第 5 百分位数和第 95 百分位数。回复速度为零时，状态为无漂移的布朗运动。
+  driftRate: 年化漂移率（%）
+  longRunLevel: 长期水平（μ）
+  meanReversion: 年均值回复速度（θ）
+  noiseScale: 每平方根年的噪声尺度（σ）
+  processDay: 起始后的天数
+  processMean: 模型均值
+  processLowerPercentile: 第 5 百分位数
+  processUpperPercentile: 第 95 百分位数
+  vasicek-bond: Vasicek 模型下的零息债券价格
+  vasicek-bond-note: 使用风险中性模型参数。曲线显示面值为 100 的债券在不同期限下的价格。
+  currentShortRate: 当前短期利率（%）
+  longRunShortRate: 风险中性长期短期利率（%）
+  shortRateNoise: 短期利率噪声（每平方根年，百分点）
+  bondMaturity: 距到期年数
+  vasicekPrice: 每 100 面值的价格
+  sharpe: 单期夏普比率
+  spot: 标的资产价格 (S)
+  strike: 行权价 (K)
+  annualVolatility: 年化波动率（%）
+  years: 剩余期限（年）
+  interest: 连续复利年化无风险利率（%）
+  return: 期间组合收益率（%）
+  benchmark: 期间基准收益率（%）
+  volatility: 超额收益标准差（%）
+  call: 看涨期权价格
+  put: 看跌期权价格
+  sharpeRatio: 夏普比率
+  loading: 正在加载计算器…
+  annual-growth: 年度增长率、AAGR 和 CAGR
+  compound-growth: 年化复合增长率
+  compound-interest: 定期复利与连续复利
+  portfolio-variance: 双资产投资组合方差
+  portfolio-covariance: 基于协方差矩阵的投资组合方差
+  portfolio-covariance-note: 输入总和为 1 的 2–12 个小数权重，每行一个。逐行输入对称半正定的协方差矩阵，行内以空格分隔。滑块将权重从最后一个资产转移到第一个资产。
+  weights: 投资组合初始权重
+  covarianceMatrix: 小数收益率的协方差矩阵
+  weightShift: 从最后一个资产转给第一个资产的权重（百分点）
+  normal-tail-risk: 正态收益率下的 VaR 与预期损失
+  normal-tail-risk-note: 假设单期收益率服从正态分布。两个结果均以持仓价值的损失百分比表示。
+  meanReturn: 当期平均收益率（%）
+  returnDeviation: 当期收益率标准差（%）
+  riskConfidence: 置信水平（%）
+  tailVar: VaR（%）
+  tailExpectedShortfall: 预期损失（%）
+  sample-tail-risk: 示例损失的 VaR 与预期损失
+  sample-tail-risk-note: 每行输入一个百分比损失，最多 250 个。负损失表示收益。
+  lossObservations: 观察到的损失（%）
+  firstWeight: 资产 A 的权重 (%)
+  firstVolatility: 资产 A 的收益率波动率 (%)
+  secondVolatility: 资产 B 的收益率波动率 (%)
+  returnCovariance: 收益率协方差（小数单位的平方）
+  portfolioVariance: 投资组合方差
+  principal: 初始本金
+  nominalRate: 名义年利率 (%)
+  compoundsPerYear: 每年的复利期数
+  periodicAmount: 定期复利金额
+  continuousAmount: 连续复利金额
+  black-scholes-pde: 看涨期权的布莱克–斯科尔斯方程各项
+  option-gamma: 无股息欧式期权的伽马
+  option-gamma-note: 曲线显示一份期权多头的伽马。空头的符号相反。
+  gamma: 伽马（Γ）
+  option-delta: 无股息欧式期权的德尔塔
+  option-vega: 无股息欧式期权的维伽
+  option-vega-note: 维伽按年化波动率每变化一个百分点的价格变动报价。
+  option-theta: 无股息欧式期权的西塔
+  option-theta-note: 西塔是价格对已过去日历时间的导数，以年为单位。
+  option-rho: 无股息欧式期权的罗
+  option-rho-note: 罗按年化无风险利率每变化一个百分点的价格变动报价。
+  callDelta: 看涨德尔塔
+  putDelta: 看跌德尔塔
+  vega: 每百分点的维伽
+  callTheta: 看涨西塔（每年）
+  putTheta: 看跌西塔（每年）
+  callRho: 看涨罗（每百分点）
+  putRho: 看跌罗（每百分点）
+  adjusted-present-value: 各年度的调整现值
+  period: 年度
+  value0: 初始价值
+  value1: 第 1 年年末价值
+  value2: 第 2 年年末价值
+  value3: 第 3 年年末价值
+  value4: 第 4 年年末价值
+  value5: 第 5 年年末价值
+  annualGrowth: 年度增长率 (%)
+  aagr: AAGR (%)
+  cagr: CAGR (%)
+  growthYears: 年数
+  initialValue: 期初价值
+  endingValue: 期末价值
+  cashFlow: 第 1 年自由现金流 ($)
+  cashGrowth: 年度现金流增长率 (%)
+  unleveredRate: 无杠杆权益资本成本 (%)
+  debtPrincipal: 未偿债务本金 ($)
+  debtRate: 债务利率与税盾折现率 (%)
+  corporateTax: 企业所得税税率 (%)
+  financingEffects: 其他融资影响的现值 ($)
+  baseValue: 无杠杆价值 ($)
+  taxShieldValue: 税盾现值 ($)
+  adjustedPresentValue: APV ($)
+  explore: 探索公式
+  jump_to_chart: 查看交互图表
+  timeTerm: 时间偏导数（Θ）
+  diffusionTerm: 扩散项
+  driftTerm: 漂移项
+  discountTerm: 折现项
+  pdeResidual: 各项之和
+  horizontal_axis: 横轴
+  sample_inputs: 初始数字仅供示例。请使用公式中给出的单位。
+  series_inputs: 请按索引顺序每行输入一个观测值。
+  result: 结果
+  undefined: 这些参数下的结果未定义。
+  condition_true: "成立 (1)"
+  condition_false: "不成立 (0)"
+  unavailable: 计算器加载失败。请刷新页面重试。
 home_page:
   title: 算法交易
   accent: 工具与百科

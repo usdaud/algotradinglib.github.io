@@ -14,7 +14,10 @@ Delta (\( \Delta \)) represents the rate of change in the price of an option wit
 
 The calculation of delta involves partial [derivatives](../d/derivatives.md) with respect to the price of the [underlying asset](../u/underlying_asset.md). In simplest terms, delta (\( \Delta \)) can be derived using the following formula:
 
+<!-- formula-chart: option-delta -->
 \[ \Delta = \frac{\partial V}{\partial S} \]
+
+{% include formula_chart.html id="option-delta" %}
 
 Where:
 - \( V \) = [Value](../v/value.md) of the option
@@ -22,15 +25,17 @@ Where:
 
 One of the most widely used models for calculating delta is the [Black-Scholes model](../b/black-scholes_model.md). The delta for a [call option](../c/call_option.md) in the Black-Scholes framework is given by:
 
-\[ \Delta_{\text{call}} = N(d1) \]
+<!-- formula-chart: option-delta -->
+\[ \Delta_{\text{call}} = N(d_1) \]
 
 For a [put option](../p/put.md):
 
-\[ \Delta_{\text{put}} = N(d1) - 1 \]
+<!-- formula-chart: option-delta -->
+\[ \Delta_{\text{put}} = N(d_1) - 1 \]
 
-Where \( N(d1) \) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md) evaluated at \( d1 \), and \( d1 \) is given by:
+\(N\) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md).
 
-\[ d1 = \frac{\ln(\frac{S}{K}) + (r + \frac{\sigma^2}{2})T}{\sigma\sqrt{T}} \]
+\[ d_1 = \frac{\ln(S/K) + (r + \sigma^2/2) \cdot T}{\sigma \cdot \sqrt{T}} \]
 
 - \( S \) = Current stock price
 - \( K \) = [Strike price](../s/strike_price.md) of the option

@@ -2,10 +2,13 @@
 
 The 1-year moving average (1Y MA) is a statistical metric used primarily in [financial markets](../f/financial_market.md) to analyze and smooth price data over a one-year period. This tool helps traders and investors to eliminate short-term [volatility](../v/volatility.md) and get a clearer picture of the overall [trend](../t/trend.md) of a [security](../s/security.md), [index](../i/index_instrument.md), or other [financial instrument](../f/financial_instrument.md). By averaging the data points of the past year, the 1Y MA can provide critical insights for making informed trading decisions.
 
+{% include indicator_chart.html id="sma" length="365" %}
+
 ## Definition and Calculation
 
 The 1-year moving average is the average price of a [security](../s/security.md) over the past 365 days. The calculation is straightforward: sum the closing prices of each day in the one-year period and then divide by the number of days.
 
+<!-- formula-chart: sma -->
 \[
 \text{1-Year Moving Average (1Y MA)} = \frac{\sum_{i=1}^{365} \text{Closing Price}_i}{365}
 \]

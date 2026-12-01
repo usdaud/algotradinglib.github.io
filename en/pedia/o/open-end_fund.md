@@ -13,7 +13,7 @@ The NAV of an [open](../o/open.md)-end [fund](../f/fund.md) is calculated at the
 
 ### Calculation of NAV
 NAV is calculated using the formula:
-\[ \text{NAV per share} = \frac{\text{(Total Assets - [Total Liabilities](../t/total_liabilities.md))}}{\text{Number of Outstanding [Shares](../s/shares.md)}} \]
+\[ \text{NAV per share} = \frac{(\text{Total Assets}-\text{Total Liabilities})}{\text{Number of Outstanding Shares}} \]
 
 The total assets of an [open](../o/open.md)-end [fund](../f/fund.md) include all investments across various [asset](../a/asset.md) classes like [stocks](../s/stock.md), bonds, and other securities. Liabilities, on the other hand, consist of any [fund](../f/fund.md) expenses or debts.
 

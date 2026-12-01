@@ -4,59 +4,55 @@
 
 ### Mathematical Formulation
 
-[Realized volatility](../r/realized_volatility.md) is typically calculated using high-frequency intraday data. Its basic form can be expressed as the sum of squared returns over a fixed interval. The mathematical representation is given by:
+#### Realized variance
 
-\[ RV_t = \sum_{i=1}^{n} r_{t,i}^2 \]
+Add the squared log returns from consecutive intervals. This gives realized variance. Its square root is realized volatility. The chart can use six four-hour returns for a one-day window.
 
-where:
-- \( RV_t \) is the [realized volatility](../r/realized_volatility.md) for day \( t \),
-- \( r_{t,i} \) is the [return](../r/return.md) of the \( i \)th interval within day \( t \),
-- \( n \) is the total number of intervals within the day.
+<!-- formula-chart: RealizedVarianceWindows -->
 
-#### Realized Variance
+\[ RV_t=\sum_{i=1}^{n}r_{t,i}^2,\qquad r_{t,i}=\log(P_{t,i}/P_{t,i-1}) \]
 
-One of the most fundamental measures related to [realized volatility](../r/realized_volatility.md) is realized variance, which is essentially the squared version of [volatility](../v/volatility.md). It can be calculated as follows:
+#### Two-scale variance
 
-\[ RV_{t} = \sum_{i=1}^{n} \left( P_{t,i} - P_{t,i-1} \right)^2 \]
+The coarse term averages the variance across staggered grids spaced \(K\) observations apart. Subtracting the fine-grid term adjusts for additive noise. The denominator rescales the finite-sample estimate.
 
-where:
-- \( P_{t,i} \) is the price at time interval \( i \) on day \( t \).
+<!-- formula-chart: RealizedVarianceWindows -->
 
-#### Realized Kernel
+\[ \widehat V_{\mathrm{TS}}=\frac{RV_{\mathrm{coarse}}-c\,RV_t}{1-c},\qquad RV_{\mathrm{coarse}}=\frac1K\sum_{i=K}^n\left(\sum_{j=i-K+1}^i r_{t,j}\right)^2,\quad c=\frac{n-K+1}{nK} \]
 
-The realized kernel is a non-parametric estimator that helps in dealing with [market microstructure](../m/market_microstructure.md) [noise](../n/noise.md). The formulation for the multi-scale realized kernel is more intricate, often involving smoothing techniques that adjust for [noise](../n/noise.md):
+#### Realized kernel
 
-\[ RKV_t = \sum_{k=-q}^{q} K\left(\frac{k}{H}\right) \sum_{i=k+1}^{n} r_{t,i}r_{t,i-k} \]
+The kernel weights symmetric lagged return products. The example uses Parzen weights and exposes the lag bandwidth \(H\).
 
-where:
-- \( K \) is the kernel function,
-- \( H \) is the bandwidth parameter,
-- \( q \) is the lag parameter.
+<!-- formula-chart: RealizedVarianceWindows -->
 
-### Advanced Realized Volatility Models
+\[ RK_t=\gamma_0+2\sum_{h=1}^{H}k(h/H)\,\gamma_h,\qquad \gamma_h=\sum_{i=h+1}^{n}r_{t,i}r_{t,i-h} \]
 
-#### Realized GARCH
+{% include indicator_chart.html id="RealizedVarianceWindows" interval="4h" %}
 
-The Realized GARCH (Generalized Autoregressive Conditional [Heteroskedasticity](../h/heteroskedasticity.md)) model incorporates realized measures into the classic GARCH framework, enhancing its predictive power. The Realized GARCH(1,1) model can be given as:
+### Variance forecasts
 
-\[ h_t = \omega + \beta h_{t-1} + \[alpha](../a/alpha.md) RV_{t-1} \]
+Both charts use daily variance from six consecutive four-hour returns. Forecasts are plotted on the day they predict.
 
-where:
-- \( h_t \) represents the conditional variance,
-- \( \[omega](../o/omega.md), \[beta](../b/beta.md), \[alpha](../a/alpha.md) \) are parameters to be estimated.
+#### Variance recursion with realized input
 
-This model allows for a richer understanding of [volatility](../v/volatility.md) dynamics by including intraday data as an input, rather than relying solely on daily data.
+The update uses yesterday’s realized measurement and forecast. A complete Realized GARCH specification additionally relates the observed realized measure to the latent variance through a measurement equation.
 
-#### Heterogeneous Autoregressive Model (HAR)
+<!-- formula-chart: RealizedGarchForecast -->
 
-The HAR model captures different time horizons that traders consider when making decisions, thereby providing a more comprehensive [volatility](../v/volatility.md) forecast. The HAR-RV model can be formulated as:
+\[ h_{t+1}=\omega+\beta h_t+\alpha RV_t \]
 
-\[ RV_{t+1} = \[alpha](../a/alpha.md) + \beta_{1} RV_{t} + \beta_{2} RV^{(w)}_{t} + \beta_{3} RV^{(m)}_{t} + \epsilon_{t+1} \]
+{% include indicator_chart.html id="RealizedGarchForecast" interval="4h" %}
 
-where:
-- \( RV^{(w)}_{t} \) is the [realized volatility](../r/realized_volatility.md) over a week,
-- \( RV^{(m)}_{t} \) is the [realized volatility](../r/realized_volatility.md) over a month,
-- \( \epsilon_{t+1} \) is the [error term](../e/error_term.md).
+#### Heterogeneous autoregression
+
+Use the last daily variance and two trailing averages. The adjustable coefficients specify a forecast on the variance scale.
+
+<!-- formula-chart: RealizedHarForecast -->
+
+\[ \widehat{RV}_{t+1}=\alpha+\beta_d RV_t+\beta_w\overline{RV}_{t,w}+\beta_m\overline{RV}_{t,m},\qquad \overline{RV}_{t,k}=\tfrac1k\sum_{j=0}^{k-1}RV_{t-j} \]
+
+{% include indicator_chart.html id="RealizedHarForecast" interval="4h" %}
 
 ### Application in Algorithmic Trading
 

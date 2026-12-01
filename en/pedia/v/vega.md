@@ -8,7 +8,11 @@ Vega is a financial metric that measures the sensitivity of an option’s price 
 In [options](../o/options.md) trading, Vega represents the rate of change of an option's price (also known as the option’s [premium](../p/premium.md)) with respect to a 1% change in the implied [volatility](../v/volatility.md) of the [underlying asset](../u/underlying_asset.md). It is important to [note](../n/note.md) that Vega itself is not expressed as a percentage, but rather as the dollar amount that the option's price is expected to change for each one-percentage point change in [volatility](../v/volatility.md).
 
 #### Formula for Vega
+<!-- formula-chart: option-vega -->
 \[ \text{Vega} = V = \frac{\partial C}{\partial \sigma} \]
+
+{% include formula_chart.html id="option-vega" %}
+
 Where:
 - \( C \) represents the price of the option
 - \( \sigma \) is the [volatility](../v/volatility.md) of the [underlying asset](../u/underlying_asset.md)

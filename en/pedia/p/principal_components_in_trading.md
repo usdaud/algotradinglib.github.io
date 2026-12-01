@@ -49,16 +49,24 @@ PCA works by identifying the direction ([principal](../p/principal.md) component
 
 #### Practical Implementation of PCA in Trading
 
+The example uses the four return observations from the code below. Each row is a period and each column is an asset.
+
+<!-- formula-chart: principal-components-sample -->
+
+\[ Z_{ti}=\frac{X_{ti}-\bar X_i}{s_i},\qquad Y=ZP \]
+
+{% include formula_chart.html id="principal-components-sample" inputs='{"pairedObservations":[[0.02,0.01,-0.01,0.03],[0.03,0.06,0.04,0.05],[-0.01,-0.02,0.01,-0.03],[0.04,0.03,0.02,0.01]],"pcaScaling":"pcaCorrelationScaling"}' %}
+
 To illustrate the implementation of PCA in trading, consider the following Python example using the `sklearn` library.
 
 ```python
-[import](../i/import.md) numpy as np
-[import](../i/import.md) pandas as pd
-from sklearn.decomposition [import](../i/import.md) PCA
-[import](../i/import.md) matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.decomposition import PCA
+import matplotlib.pyplot as plt
 
-# Sample financial dataset: rows represent assets, columns represent returns at different times
-data = pd.DataFrame{
+# Rows are periods and columns are assets.
+data = pd.DataFrame({
     'Asset1': [0.02, 0.03, -0.01, 0.04],
     'Asset2': [0.01, 0.06, -0.02, 0.03],
     'Asset3': [-0.01, 0.04, 0.01, 0.02],

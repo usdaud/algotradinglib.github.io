@@ -6,9 +6,7 @@
 
 The basic formula to calculate DPS is:
 
-```
-DPS = Total Dividends Paid / [Shares](../s/shares.md) Outstanding
-```
+\[ DPS = \text{Total Dividends Paid} / \text{Shares Outstanding} \]
 
 Here, "Total Dividends Paid" refers to the total amount of dividends declared by the company during a specified period, and "[Shares](../s/shares.md) Outstanding" represents the total number of [shares](../s/shares.md) that the company has issued and are currently held by shareholders.
 
@@ -16,9 +14,7 @@ Here, "Total Dividends Paid" refers to the total amount of dividends declared by
 
 Suppose a company pays $10 million in total dividends and has 5 million [shares](../s/shares.md) outstanding. The DPS would be calculated as follows:
 
-```
-DPS = $10,000,000 / 5,000,000 = $2
-```
+\[ DPS = \$10,000,000 / 5,000,000 = \$2 \]
 
 This means that each [shareholder](../s/shareholder.md) would receive $2 for every share they own.
 

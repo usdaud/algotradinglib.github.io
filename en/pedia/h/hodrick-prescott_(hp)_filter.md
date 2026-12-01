@@ -4,30 +4,39 @@ The Hodrick-Prescott (HP) filter is a mathematical tool commonly used in the ana
 
 ## Mathematical Formulation
 
-At its core, the HP filter minimizes a function that balances two competing objectives: smoothness of the [trend](../t/trend.md) component and closeness of the [trend](../t/trend.md) to the actual data. The function, \(L(T)\), for a [time series](../t/time_series.md) \(\{y_t\}\), can be presented as:
+For a series of \(T\) equally spaced observations \(y_t\), choose the trend \(\tau_t\) that minimizes the sum of squared fitting errors and the penalty for changes in the trend’s slope. The penalty begins at \(t=2\) because a second difference needs three observations.
 
-\[ L(T) = \sum_{t=1}^T (y_t - \tau_t)^2 + \[lambda](../l/lambda.md) \sum_{t=1}^{T-1} ((\tau_{t+1} - \tau_t) - (\tau_t - \tau_{t-1}))^2 \]
+<!-- formula-chart: HodrickPrescottTrend -->
 
-Here:
+\[
+\widehat{\tau}=\arg\min_{\tau\in\mathbb{R}^{T}}\left[
+\sum_{t=1}^{T}(y_t-\tau_t)^2+
+\lambda \sum_{t=2}^{T-1}(\tau_{t+1}-2\tau_t+\tau_{t-1})^2\right]
+\]
 
-- \(\{y_t\}\) represents the observed [time series](../t/time_series.md) data,
-- \(\{\tau_t\}\) represents the [trend](../t/trend.md) component,
-- \(\[lambda](../l/lambda.md)\) is the smoothing parameter,
-- \(T\) is the number of observations.
+With \(D\) denoting the second-difference operator, the fitted trend solves the linear system below. Each row of \(D\) has the coefficients \(1,-2,1\) in three successive columns.
 
-### Components of L(T)
+<!-- formula-chart: HodrickPrescottTrend -->
 
-1. **The first term** \(\sum_{t=1}^T (y_t - \tau_t)^2\) measures the "goodness of fit," i.e., how closely the [trend](../t/trend.md) component approximates the original [time series](../t/time_series.md) data.
-2. **The second term** \(\[lambda](../l/lambda.md) \sum_{t=1}^{T-1} ((\tau_{t+1} - \tau_t) - (\tau_t - \tau_{t-1}))^2\) penalizes the deviation of the [trend](../t/trend.md) component from linearity, effectively making it smoother. The parameter \(\[lambda](../l/lambda.md)\) controls the [trade](../t/trade.md)-off between the "goodness of fit" and the smoothness of the [trend](../t/trend.md) component.
+\[
+(I+\lambda D^\top D)\widehat{\tau}=y
+\]
 
-### Smoothing Parameter (\(\lambda\))
+Hodrick and Prescott used \(\lambda=1600\) for quarterly macroeconomic data. Increase \(\lambda\) for a smoother trend. The plot applies the same calculation to daily BTC/USD closes. [Original paper](https://business.columbia.edu/sites/default/files-efs/pubfiles/205/post-war.pdf#page=4)
 
-The choice of \(\[lambda](../l/lambda.md)\) is crucial as it significantly affects the behavior of the filter:
+{% include indicator_chart.html id="HodrickPrescottTrend" %}
 
-- A small \(\[lambda](../l/lambda.md)\) results in a [trend](../t/trend.md) component that closely follows the actual data but is less smooth.
-- A large \(\[lambda](../l/lambda.md)\) generates a very smooth [trend](../t/trend.md) that may not follow the data as closely.
+### Editable example
 
-Common values for \(\[lambda](../l/lambda.md)\) are 1600 for quarterly data and 100 for annual data, though the parameter is often adjusted based on specific applications or empirical evidence.
+The example uses the same illustrative output series as the code samples below. Its cyclical component is \(y_t-\tau_t\).
+
+<!-- formula-chart: hp-filter -->
+
+\[
+c_t=y_t-\widehat{\tau}_t
+\]
+
+{% include formula_chart.html id="hp-filter" inputs='{"hpObservations":[100,102,105,108,112,115,119,123,127,130,134],"hpPeriod":11}' %}
 
 ## Applications in Economics and Finance
 
@@ -47,7 +56,7 @@ In [finance](../f/finance.md), analysts use the HP filter to smooth out price se
 
 ### Forecasting
 
-[Trend](../t/trend.md) and cyclical components derived from the HP filter can be utilized for improving the accuracy of [forecasting models](../f/forecasting_models.md). By focusing on the [trend](../t/trend.md), forecasters can make more [robust](../r/robust.md) long-term predictions, while cycles provide insights for short-term adjustments.
+The filter can be used to describe a historical series before fitting a separate forecasting model. For an evaluation at a past date, fit the filter using observations available at that date.
 
 ## Criticism and Limitations
 
@@ -74,16 +83,9 @@ The HP filter can be implemented in various statistical and computational softwa
 In R, the `stats` package provides a built-in function `filter()` that can be used to apply the HP filter. The `mFilter` package also offers specialized functions for implementing the HP filter.
 
 ```r
-library(mFilter)
-
-# Sample data: GDP
 gdp <- c(100, 102, 105, 108, 112, 115, 119, 123, 127, 130, 134)
-
-# Apply HP filter
-hp_result <- hpfilter(gdp, freq = 1600)
-
-# Trend component
-[trend](../t/trend.md) <- hp_result$[trend](../t/trend.md)
+result <- mFilter::hpfilter(gdp, freq = 1600, type = "lambda")
+print(result$trend)
 ```
 
 ### Python
@@ -91,17 +93,13 @@ hp_result <- hpfilter(gdp, freq = 1600)
 In Python, the `statsmodels` library includes functions for the HP filter under the `filters` module.
 
 ```python
-[import](../i/import.md) numpy as np
-[import](../i/import.md) statsmodels.api as sm
+import numpy as np
 
-# Sample data: GDP
-gdp = np.array([100, 102, 105, 108, 112, 115, 119, 123, 127, 130, 134])
-
-# Apply HP filter
-cycle, [trend](../t/trend.md) = sm.tsa.filters.hpfilter(gdp, lamb=1600)
-
-# Trend component
-print([trend](../t/trend.md))
+gdp = np.array([100, 102, 105, 108, 112, 115, 119, 123, 127, 130, 134], dtype=float)
+difference = np.diff(np.eye(gdp.size), n=2, axis=0)
+trend = np.linalg.solve(np.eye(gdp.size) + 1600 * difference.T @ difference, gdp)
+cycle = gdp - trend
+print(trend)
 ```
 
 ### MATLAB
@@ -109,14 +107,9 @@ print([trend](../t/trend.md))
 MATLAB also offers straightforward implementations for applying the HP filter.
 
 ```matlab
-% Sample data: GDP
-gdp = [100, 102, 105, 108, 112, 115, 119, 123, 127, 130, 134];
-
-% Apply HP filter
-[[trend](../t/trend.md), cycle] = hpfilter(gdp, 1600);
-
-% [Trend](../t/trend.md) component
-disp([trend](../t/trend.md))
+gdp = [100; 102; 105; 108; 112; 115; 119; 123; 127; 130; 134];
+[trend, cycle] = hpfilter(gdp, Smoothing=1600);
+disp(trend)
 ```
 
 ## Advanced Variants

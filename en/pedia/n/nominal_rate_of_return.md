@@ -29,7 +29,7 @@ Imagine you purchase a stock for $500 and sell it after one year for $600, while
 \[ r = \frac{( 600 + 20 ) - 500}{500} \times 100 \]
 \[ r = \frac{620 - 500}{500} \times 100 \]
 \[ r = \frac{120}{500} \times 100 \]
-\[ r = 24\% \]
+\(r = 24\%\)
 
 Thus, the [nominal](../n/nominal.md) [rate of return](../r/rate_of_return.md) on your investment is 24%.
 

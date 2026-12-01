@@ -10,7 +10,12 @@
 
 Простое скользящее среднее сглаживает ценовые данные, создавая постоянно обновляемую среднюю цену за определённый период:
 
+<!-- formula-chart: sma -->
+
 \[ \text{SMA} = \frac{P_1 + P_2 + \cdots + P_n}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 
 Где \( P \) — это цена, а \( n \) — количество периодов.
 
@@ -18,7 +23,12 @@
 
 Экспоненциальное скользящее среднее придаёт больший вес последним ценам, делая его более отзывчивым на новую информацию:
 
+<!-- formula-chart: ema -->
+
 \[ \text{EMA}_t = P_t \cdot \left(\frac{2}{n + 1}\right) + \text{EMA}_{t-1} \cdot \left(1 - \frac{2}{n + 1}\right) \]
+
+{% include indicator_chart.html id="ema" %}
+
 
 Где \( P_t \) — это цена в момент времени \( t \), а \( n \) — количество периодов.
 
@@ -32,7 +42,12 @@
 
 Индекс относительной силы (RSI) измеряет скорость и изменение ценовых движений. Он колеблется между 0 и 100 и обычно используется для определения перекупленных или перепроданных условий:
 
+<!-- formula-chart: rsi -->
+
 \[ \text{RSI} = 100 - \left(\frac{100}{1 + RS}\right) \]
+
+{% include indicator_chart.html id="rsi" %}
+
 
 Где \( RS \) — это среднее значение закрытий \( n \) дней вверх, разделённое на среднее значение закрытий \( n \) дней вниз. Значения выше 70 обычно указывают на перекупленные условия, в то время как значения ниже 30 указывают на перепроданные условия.
 
@@ -40,8 +55,12 @@
 
 MACD показывает взаимосвязь между двумя скользящими средними цены ценной бумаги. Он рассчитывается путём вычитания 26-периодного EMA из 12-периодного EMA. Результатом этого расчёта является линия MACD. Затем на линии MACD наносится 9-дневная EMA MACD, называемая «сигнальной линией»:
 
-\[ \text{MACD} = \text{EMA}_{12} - \text{EMA}_{26} \]
-\[ \text{Сигнальная линия} = \text{EMA}_9(\text{MACD}) \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 Бычий сигнал возникает, когда линия MACD пересекает сигнальную линию сверху.
 
@@ -49,9 +68,21 @@ MACD показывает взаимосвязь между двумя скол�
 
 ADX количественно оценивает силу тренда. Он колеблется между 0 и 100, причём более высокие значения указывают на более сильный тренд. ADX выше 20 часто указывает на сильный тренд, будь то вверх или вниз:
 
-\ \text{ADX} = 100 \times \left(\frac{n \text{-дневная сглаженная скользящая средняя } |DI_{14}^+ - DI_{14}^-|}{\text{Истинный [диапазон}(TR)}\right) \]
+ADX — среднее индекса направленного движения \(\mathrm{DX}_t\) со сглаживанием Уайлдера. Первое значение равно среднему первых \(n\) значений DX. [Формула ADX в TA-Lib](https://ta-lib.org/functions/adx.html)
 
-Где \( DI_{14}^+ \) и \( DI_{14}^- \) — это направленные индикаторы.
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{DX}_t=100\cdot\frac{\lvert\mathrm{DI}^+_t-\mathrm{DI}^-_t\rvert}{\mathrm{DI}^+_t+\mathrm{DI}^-_t}
+\]
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{ADX}_t=\frac{(n-1)\cdot\mathrm{ADX}_{t-1}+\mathrm{DX}_t}{n}
+\]
+
+{% include indicator_chart.html id="AverageDirectionalIndex" %}
 
 ## Балансовый объём (OBV)
 

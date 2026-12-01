@@ -19,17 +19,19 @@ Lattice models, particularly binomial and trinomial trees, are discrete-time met
 
 - **Step 1**: Define the parameters including the [underlying asset](../u/underlying_asset.md)'s initial price (S), [strike price](../s/strike_price.md) (K), [risk](../r/risk.md)-free rate (r), [volatility](../v/volatility.md) (σ), time to [maturity](../m/maturity.md) (T), and the number of steps (N) in the binomial tree.
 - **Step 2**: Calculate the up (u) and down (d) factors using the formulas:
- \[
- u = e^{\sigma \sqrt{\[Delta](../d/delta.md) t}}
- \]
- \[
- d = \frac{1}{u} = e^{-\sigma \sqrt{\[Delta](../d/delta.md) t}}
- \]
+<!-- formula-chart: binomial-options -->
+
+\[ u = e^{\sigma \sqrt{\Delta t}} \]
+
+{% include formula_chart.html id="binomial-options" %}
+<!-- formula-chart: binomial-options -->
+
+\[ d = \frac{1}{u} = e^{-\sigma \sqrt{\Delta t}} \]
  where \(\[Delta](../d/delta.md) t = \frac{T}{N}\) is the length of one step.
 - **Step 3**: Calculate the [risk-neutral probabilities](../r/risk-neutral_probabilities.md) of an upward (\(p\)) and downward (\(1-p\)) movement using the formula:
- \[
- p = \frac{e^{r \[Delta](../d/delta.md) t} - d}{u - d}
- \]
+<!-- formula-chart: binomial-options -->
+
+\[ p = \frac{e^{r \Delta t} - d}{u - d} \]
 
 #### Valuation Process
 
@@ -46,15 +48,17 @@ The trinomial tree model subdivides the price movements further to provide more 
 
 - **Step 1**: Define the same initial parameters as in the binomial model.
 - **Step 2**: Calculate the up (\(u\)), down (\(d\)), and middle (m) factors:
- \[
- u = e^{\sigma \sqrt{2 \[Delta](../d/delta.md) t}}
- \]
- \[
- d = e^{-\sigma \sqrt{2 \[Delta](../d/delta.md) t}}
- \]
- \[
- m = 1
- \]
+<!-- formula-chart: lattice-options -->
+
+\[ u = e^{\sigma \sqrt{2 \Delta t}} \]
+
+{% include formula_chart.html id="lattice-options" %}
+<!-- formula-chart: lattice-options -->
+
+\[ d = e^{-\sigma \sqrt{2 \Delta t}} \]
+<!-- formula-chart: lattice-options -->
+
+\[ m = 1 \]
 
 #### Valuation Process
 

@@ -49,7 +49,11 @@ When [market](../m/market.md) data is not available for every [maturity](../m/ma
 
 The zero rate curve is integral for [discounting](../d/discounting.md) future cash flows to [present value](../p/present_value.md). Each [cash flow](../c/cash_flow.md) is discounted using the corresponding zero rate for its [maturity](../m/maturity.md), ensuring precise [valuation](../v/valuation.md).
 
-\[ PV = \sum \frac{CF_i}{(1 + Z(t_i))^{t_i}} \]
+<!-- formula-chart: spot-curve-discounting -->
+
+\[ P=\sum_{i=1}^n CF_i D(t_i),\qquad D(t_i)=(1+y(t_i))^{-t_i} \]
+
+{% include formula_chart.html id="spot-curve-discounting" %}
 
 Where:
 - \( PV \) is the [present value](../p/present_value.md),

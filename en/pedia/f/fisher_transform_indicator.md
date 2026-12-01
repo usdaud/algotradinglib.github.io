@@ -2,6 +2,8 @@
 
 The Fisher Transform is a [technical analysis](../t/technical_analysis.md) tool created by John F. Ehlers, who introduced it in his book "Cybernetic Analysis for [Stocks](../s/stock.md) and [Futures](../f/futures.md)" in 2004. This [indicator](../i/indicator.md) aims to convert [asset](../a/asset.md) prices into a Gaussian [normal distribution](../n/normal_distribution_in_trading.md), which results in a [bell curve](../b/bell_curve.md) with most values clustered around the mean and fewer values appearing as you move away from the center. By doing so, the Fisher Transform creates extreme values that make it easier to identify turning points in [market](../m/market.md) prices. In essence, it emphasizes price reversals by accentuating peaks and troughs.
 
+{% include indicator_chart.html id="EhlersFisherTransform" %}
+
 ## Concept and Mathematical Background
 
 The Fisher Transform is designed on the [basis](../b/basis.md) of mathematical probability and statistical theory. The core principle involves applying an inverse hyperbolic tangent function (arctanh) to the normalized [asset](../a/asset.md) price or any other input signal. The transformation highlights the [value](../v/value.md)'s extreme points, making it easier to identify turning points that are statistically significant.
@@ -10,6 +12,7 @@ The Fisher Transform is designed on the [basis](../b/basis.md) of mathematical p
 
 The general formula for the Fisher Transform is as follows:
 
+<!-- formula-inputs: {"inputs":{"x":0.5}} -->
 \[ FT = 0.5 \ln \left( \frac{1 + x}{1 - x} \right) \]
 
 Where:

@@ -2,7 +2,7 @@
 
 The Equation of [Exchange](../e/exchange.md) is a key economic formula that reflects the relationship between [money supply](../m/money_supply.md), [velocity of money](../v/velocity_of_money.md), price levels, and an [economy](../e/economy.md)’s output. This core concept has substantial implications for understanding [monetary policy](../m/monetary_policy.md), [inflation](../i/inflation.md), and overall economic activity. Formally, the equation is expressed as:
 
-\[ MV = PQ \]
+\[ P=\frac{M\cdot V}{Q} \]
 
 where:
 - \( M \) is the [money supply](../m/money_supply.md),

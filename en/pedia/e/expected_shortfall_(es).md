@@ -6,16 +6,31 @@ At its core, Expected [Shortfall](../s/shortfall.md) answers the question: "What
 
 ## Definition and Formula
 
-Mathematically, Expected [Shortfall](../s/shortfall.md) for a given confidence level \(\[alpha](../a/alpha.md)\) is defined as:
+Let \(L\) denote losses over the chosen period, with positive values indicating a loss. At confidence level \(c\), \(Q_c(L)\) is the quantile of the loss distribution.
 
-\[ ES_\[alpha](../a/alpha.md) = \mathbb{E}[X | X \leq -VaR_\[alpha](../a/alpha.md)] \]
+<!-- formula-chart: HistoricalTailRisk -->
+\[ \operatorname{ES}_c(L) = \frac{1}{1-c} \int_c^1 Q_u(L)\,du \]
 
-where:
-- \(\mathbb{E}\) denotes the [expected value](../e/expected_value.md),
-- \(X\) is the loss random variable,
-- \(VaR_\[alpha](../a/alpha.md)\) is the [Value](../v/value.md) at [Risk](../r/risk.md) at the confidence level \(\[alpha](../a/alpha.md)\).
 
-In essence, ES captures the expected loss given that the loss is beyond the VaR threshold.
+Expected shortfall averages the worst fraction \(1-c\) of outcomes. For an empirical distribution, a boundary observation contributes only the weight needed to fill that fraction. [Acerbi and Tasche on expected shortfall](https://arxiv.org/abs/cond-mat/0104295)
+
+For a continuous loss distribution with tail probability \(1-c\), the formula equals this conditional mean.
+
+<!-- formula-chart: HistoricalTailRisk -->
+\[ \operatorname{ES}_c(L) = \mathbb{E}[L\mid L\ge \operatorname{VaR}_c(L)] \]
+
+
+{% include indicator_chart.html id="HistoricalTailRisk" %}
+
+### Normal return model
+
+With normally distributed returns for one period, use the mean return \(\mu\) and its standard deviation \(\sigma\). Loss is the negative of return. Here \(z_c=\Phi^{-1}(c)\), and \(\phi\) is the standard normal density.
+
+<!-- formula-chart: normal-tail-risk -->
+\[ \operatorname{ES}_c = \frac{\sigma \cdot \phi(z_c)}{1-c} - \mu \]
+
+
+{% include formula_chart.html id="normal-tail-risk" %}
 
 ## Key Differences from Value at Risk (VaR)
 

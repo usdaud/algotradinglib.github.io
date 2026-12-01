@@ -20,7 +20,11 @@
 ### Скользящая средняя с фильтром нулевой задержки
 
 Чтобы понять, как фильтр нулевой задержки корректирует задержку, рассмотрим фильтр скользящей средней. Простая скользящая средняя берет среднее значение подмножества прошлых цен:
-\[ MA_t = \frac{1}{n} \sum_{i=0}^{n-1} P_{t-i} \]
+<!-- formula-chart: CompensatedMovingAverage -->
+
+\[ M_t=\frac{1}{n}\sum_{i=0}^{n-1}P_{t-i} \]
+
+{% include indicator_chart.html id="CompensatedMovingAverage" %}
 
 Версия с нулевой задержкой, однако, включает компенсационный фактор для этой задержки. Это может быть достигнуто путем динамической корректировки весов среднего.
 
@@ -36,19 +40,23 @@
  1. Добавьте последнюю цену в буфер.
  2. Вычислите обычную скользящую среднюю (MA).
  3. Примените корректирующую дельту для учета задержки:
- \[ ZeroLag_{t} = MA_{t} + (MA_{t} - MA_{t-1}) \]
+<!-- formula-chart: CompensatedMovingAverage -->
+
+\[ Z_t=M_t+\ell(M_t-M_{t-1}) \]
+
+Множитель \(\ell\) измеряется в свечах. При \(\ell=(n-1)/2\) компенсация устраняет отставание этого среднего на линейном тренде. Начальное значение равно \(1\).
+
 
 ### Пример кода на Python
 
 Вот базовая реализация на Python:
 
 ```python
-def zero_lag_filter(prices, length):
-    zlf = []
-    ma = [sum(prices[i-length:i])/length for i in range(length, len(prices)+1)]
-    for i in range(1, len(ma)):
-        zlf.append(ma[i] + (ma[i] - ma[i-1]))
-    return zlf
+def zero_lag_filter(prices, length, lead=1):
+    if length < 1:
+        raise ValueError('length must be positive')
+    averages = [sum(prices[i-length:i]) / length for i in range(length, len(prices) + 1)]
+    return [current + lead * (current - previous) for previous, current in zip(averages, averages[1:])]
 ```
 Примечание: Этот пример предполагает, что `prices` - это список точек данных цен, а `length` - это период исторических цен, используемых для скользящей средней.
 

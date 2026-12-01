@@ -12,17 +12,21 @@ Given that [options](../o/options.md) are wasting assets, they eventually expire
 
 [Theta](../t/theta.md) is generally derived using complex mathematical formulas underpinned by the [Black-Scholes model](../b/black-scholes_model.md), the Binomial model, or other sophisticated pricing models. These models take into account several factors including the current stock price, [strike price](../s/strike_price.md), [volatility](../v/volatility.md), time to expiration, and [interest](../i/interest.md) rates. The typical expression for [Theta](../t/theta.md) in the [Black-Scholes model](../b/black-scholes_model.md) for a European [call option](../c/call_option.md) is:
 
+<!-- formula-chart: option-theta -->
 \[ \[Theta](../t/theta.md) = - \frac{S \sigma N'(d_1)}{2 \sqrt{T}} - r K e^{-rT} N(d_2) \]
+
+{% include formula_chart.html id="option-theta" %}
 
 Likewise, the [Theta](../t/theta.md) of a European [put option](../p/put.md) is given by:
 
+<!-- formula-chart: option-theta -->
 \[ \[Theta](../t/theta.md) = - \frac{S \sigma N'(d_1)}{2 \sqrt{T}} + r K e^{-rT} N(-d_2) \]
 
 Where:
 - \( S \) = Current stock price
 - \( \sigma \) = [Volatility](../v/volatility.md)
 - \( N \) = [Cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md)
-- \( N' \) = Differential of the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md)
+- \( N' \) is the standard normal probability density.
 - \( T \) = Time to expiration
 - \( r \) = [Risk](../r/risk.md)-free [interest rate](../i/interest_rate.md)
 - \( K \) = [Strike price](../s/strike_price.md)

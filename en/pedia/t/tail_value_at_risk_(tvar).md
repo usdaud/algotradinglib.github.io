@@ -2,19 +2,17 @@
 
 Tail [Value](../v/value.md) at [Risk](../r/risk.md) (TVaR), also known as Conditional [Value](../v/value.md) at [Risk](../r/risk.md) (CVaR), is a [risk](../r/risk.md) assessment metric often used in the field of [finance](../f/finance.md) to measure the [risk](../r/risk.md) of loss in a portfolio. It represents the average loss that could occur in the worst-case scenario, beyond a certain confidence level. In [algorithmic trading](../a/algorithmic_trading.md), TVaR is especially useful because it provides a more comprehensive view of [risk](../r/risk.md) by considering not just the threshold of losses but also the tail-end of the [loss distribution](../l/loss_distribution.md).
 
-### Definition and Calculation of TVaR
-TVaR is defined as the expected loss, given that a loss is beyond a certain percentile threshold. This threshold is often denoted as the [Value](../v/value.md) at [Risk](../r/risk.md) (VaR) at a certain confidence level, such as 95% or 99%. The calculation of TVaR involves two main steps:
+### Definition and calculation of TVaR
 
-1. **Calculation of VaR:** VaR quantifies the worst expected loss over a specified time period at a given confidence level. For instance, a 95% VaR of $1,000 means that there is a 95% chance that the portfolio [will](../w/will.md) not lose more than $1,000 in a given period.
-2. **Conditional Expectation:** TVaR takes into account the severity of losses that exceed the VaR threshold. It is essentially the [expected value](../e/expected_value.md) of the tail losses beyond the VaR.
+Let \(L\) denote losses over the chosen period, with positive values indicating a loss. At confidence level \(c\), \(Q_c(L)\) is the quantile of the loss distribution.
 
-Mathematically, TVaR is calculated as:
+<!-- formula-chart: HistoricalTailRisk -->
+\[ \operatorname{TVaR}_c(L) = \frac{1}{1-c} \int_c^1 Q_u(L)\,du \]
 
-```math
-TVaR = E(X | X ≥ VaR)
-```
 
-where `X` is the [loss distribution](../l/loss_distribution.md) and `E` denotes the [expected value](../e/expected_value.md).
+Expected shortfall averages the worst fraction \(1-c\) of outcomes. For an empirical distribution, a boundary observation contributes only the weight needed to fill that fraction. [Acerbi and Tasche on expected shortfall](https://arxiv.org/abs/cond-mat/0104295)
+
+{% include indicator_chart.html id="HistoricalTailRisk" %}
 
 ### Importance of TVaR in Algorithmic Trading
 [Algorithmic trading](../a/algorithmic_trading.md) relies heavily on [quantitative models](../q/quantitative_models.md) to make trading decisions. These models often involve complex algorithms that can quickly respond to [market](../m/market.md) conditions. TVaR is a crucial metric in this context for several reasons:

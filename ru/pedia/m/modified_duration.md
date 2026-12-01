@@ -14,7 +14,9 @@
 
 Модифицированная дюрация уточняет дюрацию Маколея, чтобы предоставить прямую меру чувствительности цены облигации к изменениям процентных ставок. Она рассчитывается по следующей формуле:
 
-\[ \text{Модифицированная дюрация} = \frac{\text{Дюрация Маколея}}{1 + \frac{y}{m}} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ D_{\mathrm{mod}}=\frac{D_{\mathrm M}}{1+y/m} \]
 
 где:
 - \( y \) — доходность облигации к погашению,
@@ -40,31 +42,23 @@
 
 ## Пример расчета
 
-Рассмотрим облигацию со следующими атрибутами:
-- Номинальная стоимость: $1,000
-- Купонная ставка: 5%
-- Доходность к погашению: 6%
-- Время до погашения: 10 лет
+Десятилетняя облигация платит 50 долларов купона в год, при погашении выплачивает 1 000 долларов. При годовой доходности 6% цена составляет около 926,40 доллара.
 
-Сначала рассчитайте дюрацию Маколея:
+<!-- formula-chart: cash-flow-bond -->
 
-\[ D_{\text{Mac}} = \frac{\sum_{i=1}^{n} \left( \frac{t_i C}{(1 + y)^t} \right) + \frac{nP}{(1 + y)^n}} {P} \]
+\[ P(y)=\sum_{i=1}^{n}\frac{CF_i}{(1+y/m)^i} \]
 
-где:
-- \( t_i \) — период времени,
-- \( C \) — годовой купонный платеж ($50 в данном случае),
-- \( P \) — цена облигации,
-- \( y \) — годовая доходность (0.06).
+<!-- formula-chart: cash-flow-bond -->
 
-Предполагая, что цена облигации составляет $950,
+\[ D_{\mathrm M}=\frac{1}{P(y)}\sum_{i=1}^{n}\frac{(i/m)\cdot CF_i}{(1+y/m)^i} \]
 
-\[ D_{\text{Mac}} ≈ 8.5 \text{ лет} \]
+<!-- formula-chart: cash-flow-bond -->
 
-Затем рассчитайте модифицированную дюрацию:
+\[ D_{\mathrm{mod}}\approx\frac{8.02253}{1.06}\approx7.56843 \]
 
-\[ \text{Модифицированная дюрация} = \frac{8.5}{1 + \frac{0.06}{1}} = \frac{8.5}{1.06} ≈ 8.02 \]
+Дюрация Маколея составляет около 8,02253 года. После деления на 1,06 модифицированная дюрация равна примерно 7,56843 года. При росте доходности на один процентный пункт линейное приближение даёт снижение цены примерно на 7,57%.
 
-Следовательно, увеличение процентных ставок на 1% приведет к приблизительному снижению цены облигации на 8.02%.
+{% include formula_chart.html id="cash-flow-bond" inputs='{"bondCashFlows":[50,50,50,50,50,50,50,50,50,1050],"bondYield":6}' %}
 
 ## Реализация в программном обеспечении
 
@@ -72,34 +66,19 @@
 
 В контексте алгоритмической торговли или финансового анализа реализация модифицированной дюрации в Python может быть полезной. Ниже приведен фрагмент кода для расчета модифицированной дюрации:
 
-```python
-# Необходимые библиотеки
+~~~python
 import numpy as np
 
-def calculate_mod_duration(coupons, face_value, yield_to_maturity, years):
-    mac_duration = macaulay_duration(coupons, face_value, yield_to_maturity, years)
-    mod_duration = mac_duration / (1 + yield_to_maturity)
-    return mod_duration
+def duration(cash_flows, annual_yield, payments_per_year=1):
+    periods = np.arange(1, len(cash_flows) + 1)
+    base = 1 + annual_yield / payments_per_year
+    present_values = np.asarray(cash_flows) / base ** periods
+    price = present_values.sum()
+    macaulay = np.dot(periods / payments_per_year, present_values) / price
+    return price, macaulay, macaulay / base
 
-def macaulay_duration(coupons, face_value, yield_to_maturity, years):
-    times = np.arange(1, len(coupons) + 1)
-    coupon_pv = coupons / ((1 + yield_to_maturity) ** times)
-    face_value_pv = face_value / ((1 + yield_to_maturity) ** years)
-    total_pv = np.sum(coupon_pv) + face_value_pv
-    weights = coupon_pv / total_pv
-    weights[-1] += face_value_pv / total_pv
-    mac_duration = np.sum(weights * times)
-    return mac_duration
-
-# Пример
-coupons = np.array([50]*10)  # 10 лет годовых купонных платежей 5% на номинальную стоимость $1,000
-face_value = 1000
-yield_to_maturity = 0.06  # 6% годовая доходность к погашению
-years = 10
-
-mod_duration = calculate_mod_duration(coupons, face_value, yield_to_maturity, years)
-print(f"Модифицированная дюрация: {mod_duration:.2f} лет")
-```
+print(duration([50] * 9 + [1050], 0.06))
+~~~
 
 Этот скрипт рассчитывает как дюрацию Маколея, так и модифицированную дюрацию, используя numpy для операций с массивами, что делает его эффективным и простым для больших наборов данных.
 

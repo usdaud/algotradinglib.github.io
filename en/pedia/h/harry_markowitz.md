@@ -30,7 +30,10 @@ At the heart of MPT lies the [mean-variance analysis](../m/mean-variance_analysi
 
 \[ E(R_p) = \sum_{i=1}^{n} w_i E(R_i) \]
 
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \sigma_{ij} \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 where \( w_i \) is the weight of the ith [asset](../a/asset.md) in the portfolio, \( E(R_i) \) is the [expected return](../e/expected_return.md) of the ith [asset](../a/asset.md), and \( \sigma_{ij} \) is the [covariance](../c/covariance.md) between the returns of assets \( i \) and \( j \).
 
@@ -44,7 +47,10 @@ Harry Markowitz’s contributions laid the foundation for many important develop
 
 Building on Markowitz’s work, the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM) was developed by William Sharpe, John Lintner, and Jan Mossin. CAPM provides a method to determine the [expected return](../e/expected_return.md) of an [asset](../a/asset.md) based on its [systematic risk](../s/systematic_risk.md) ([beta](../b/beta.md)) relative to the [market](../m/market.md). The formula for CAPM is:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 where \( R_f \) is the [risk](../r/risk.md)-free rate, \( \beta_i \) is the [beta](../b/beta.md) of the ith [asset](../a/asset.md), and \( E(R_m) \) is the [expected return](../e/expected_return.md) of the [market portfolio](../m/market_portfolio.md).
 

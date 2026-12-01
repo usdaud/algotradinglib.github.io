@@ -90,7 +90,11 @@ The Modigliani-Miller theorem is a foundational principle in corporate [finance]
 
 ### 2. **Capital Asset Pricing Model (CAPM)**
 CAPM is used to determine the [expected return](../e/expected_return.md) on an [asset](../a/asset.md) by considering its [systematic risk](../s/systematic_risk.md), represented by the [beta coefficient](../b/beta_coefficient.md) (β). The model calculates the [expected return](../e/expected_return.md) as:
-\[ \text{[Expected Return](../e/expected_return.md)} = \text{[Risk](../r/risk.md)-Free Rate} + \[beta](../b/beta.md) (\text{[Market](../m/market.md) [Return](../r/return.md)} - \text{[Risk](../r/risk.md)-Free Rate}) \]
+<!-- formula-chart: capm -->
+
+\[ \text{Expected Return} = \text{Risk-Free Rate} + \beta (\text{Market Return} - \text{Risk-Free Rate}) \]
+
+{% include formula_chart.html id="capm" %}
 CAPM is widely used for pricing risky securities and generating estimates of the [cost of equity](../c/cost_of_equity.md).
 
 ### 3. **Efficient Market Hypothesis (EMH)**

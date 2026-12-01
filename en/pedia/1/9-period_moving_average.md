@@ -1,5 +1,11 @@
 # 9-Period Moving Average
 
+{% include indicator_chart.html id="sma" length="9" %}
+
+{% include indicator_chart.html id="ema" length="9" %}
+
+{% include indicator_chart.html id="WeightedMovingAverage" length="9" %}
+
 ## Introduction
 A 9-period moving average (MA) is one form of moving averages used in [technical analysis](../t/technical_analysis.md) to smooth out price data by creating a constantly updated average price over a specific period. The 9-period moving average is particularly short-term, focusing on a small window of time, which makes it highly responsive to recent price changes. This characteristic allows traders to identify trends, make trading decisions, and set up [trading strategies](../t/trading_strategies.md) based on short-term data.
 
@@ -16,6 +22,7 @@ A [Weighted](../w/weighted.md) Moving Average (WMA) is similar to an EMA but app
 ## Calculation of 9-Period Moving Average
 ### Simple Moving Average (SMA)
 To calculate a 9-period SMA, gather the closing prices of the last 9 periods, sum them up, and divide the total by 9.
+<!-- formula-chart: sma -->
 \[ \text{SMA} = \frac{P_1 + P_2 + P_3 + \cdots + P_9}{9} \]
 Where \(P_i\) is the price at period \(i\).
 
@@ -24,11 +31,13 @@ The calculation for a 9-period EMA requires the following steps:
 1. Calculate the Simple Moving Average (SMA) for the initial EMA [value](../v/value.md).
 2. Apply the smoothing [factor](../f/factor.md) (α), which for 9 periods is \( \frac{2}{10} \) or 0.2.
 3. Use the formula:
+<!-- formula-chart: ema -->
 \[ \text{EMA}_t = P_t \cdot \[alpha](../a/alpha.md) + \text{EMA}_{t-1} \cdot (1 - \[alpha](../a/alpha.md)) \]
 Where \(P_t\) is the price at the current period.
 
 ### Weighted Moving Average (WMA)
 To calculate a 9-period WMA, assign weights to each closing price with more recent prices getting higher weights.
+<!-- formula-chart: WeightedMovingAverage -->
 \[ \text{WMA} = \frac{P_1 \cdot w_1 + P_2 \cdot w_2 + \cdots + P_9 \cdot w_9}{w_1 + w_2 + \cdots + w_9} \]
 Where \( w_i \) is the weight assigned to the price at period \( i \).
 

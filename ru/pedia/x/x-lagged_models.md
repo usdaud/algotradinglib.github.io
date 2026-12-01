@@ -30,7 +30,11 @@ X-Модели с запаздыванием широко используютс
 
 Чтобы понять математические основы X-Моделей с запаздыванием, рассмотрим следующую общую форму авторегрессионной модели:
 
+<!-- formula-chart: AutoregressiveForecast -->
+
 \[ Y_t = \alpha + \beta_1 Y_{t-1} + \beta_2 Y_{t-2} +... + \beta_p Y_{t-p} + \epsilon_t \]
+
+{% include indicator_chart.html id="AutoregressiveForecast" %}
 
 Где:
 - \( Y_t \) - значение во время `t`

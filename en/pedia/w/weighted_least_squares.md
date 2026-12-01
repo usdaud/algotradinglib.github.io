@@ -9,7 +9,11 @@
 ### Ordinary Least Squares (OLS)
 
 In OLS regression, the goal is to estimate the parameters of a linear equation:
+
+<!-- formula-chart: multiple-linear-fit -->
 \[ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \ldots + \beta_p X_p + \epsilon \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Where:
 - \(Y\) is the dependent variable,
@@ -18,7 +22,11 @@ Where:
 - and \(\epsilon\) represents the [error term](../e/error_term.md).
 
 The OLS method minimizes the sum of the squared differences between the observed and predicted values:
-\[ \min \sum_{i=1}^{n} (Y_i - \hat{Y_i})^2 \]
+
+<!-- formula-chart: multiple-linear-fit -->
+\[ \min \sum_{i=1}^{n} (Y_i - \hat{Y}_i)^2 \]
+
+
 
 ### Assumptions of OLS
 
@@ -40,23 +48,36 @@ Heteroscedasticity can be identified through:
 
 ## Concept of Weighted Least Squares
 
-Unlike OLS, which treats all data points equally, WLS assigns weights to each data point according to the inverse of their variance:
+When errors are uncorrelated with known unequal variances, inverse variance weights give the standard weighted fit.
+
+<!-- formula-chart: weighted-linear-fit -->
 \[ \mathbf{W} = \text{diag}\left(\frac{1}{\sigma_1^2}, \frac{1}{\sigma_2^2}, \ldots, \frac{1}{\sigma_n^2}\right) \]
 
+{% include formula_chart.html id="weighted-linear-fit" %}
+
 The WLS estimation minimizes the [weighted](../w/weighted.md) sum of squared residuals:
-\[ \min \sum_{i=1}^{n} w_i (Y_i - \hat{Y_i})^2 \]
+
+<!-- formula-chart: weighted-linear-fit -->
+\[ \min \sum_{i=1}^{n} w_i (Y_i - \hat{Y}_i)^2 \]
+
+
 
 Where each weight \( w_i \) is typically \( \frac{1}{\sigma_i^2} \), with \( \sigma_i^2 \) being the variance of the \( i \)-th observation's [error term](../e/error_term.md).
 
 ## Mathematical Formulation of WLS
 
 Consider the [linear regression](../l/linear_regression.md) model:
+<!-- formula-chart: weighted-linear-fit -->
 \[ \mathbf{Y} = \mathbf{X} \boldsymbol{\[beta](../b/beta.md)} + \boldsymbol{\epsilon} \]
 
 With \( \mathbf{Y} \) being the vector of observed values, \( \mathbf{X} \) the matrix of independent variables, \( \boldsymbol{\[beta](../b/beta.md)} \) the vector of regression coefficients, and \( \boldsymbol{\epsilon} \) the error terms.
 
 The WLS estimates \( \boldsymbol{\[beta](../b/beta.md)} \) by solving:
-\[ \left( \mathbf{X}^\top \mathbf{W} \mathbf{X} \right) \boldsymbol{\[beta](../b/beta.md)} = \mathbf{X}^\top \mathbf{W} \mathbf{Y} \]
+
+<!-- formula-chart: weighted-linear-fit -->
+\[ \left( \mathbf{X}^\top \mathbf{W} \mathbf{X} \right) \boldsymbol{\beta} = \mathbf{X}^\top \mathbf{W} \mathbf{Y} \]
+
+
 
 Where \( \mathbf{W} \) is the diagonal weight matrix.
 

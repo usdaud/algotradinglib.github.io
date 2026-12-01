@@ -6,7 +6,13 @@ The Hamada equation, named after [economist](../e/economist.md) Robert Hamada, i
 
 The Hamada equation is an application of the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM) and the Modigliani-Miller Theorem. It allows companies and investors to see how the [beta](../b/beta.md) of a [firm](../f/firm.md) (a measure of its [risk](../r/risk.md) relative to the [market](../m/market.md)) changes with varying levels of [debt](../d/debt.md). The basic formula can be expressed as:
 
-\[ \beta_L = \beta_U [1 + (1 - T)(D/E)] \]
+<!-- formula-chart: hamada-beta -->
+
+\[ \beta_L=\beta_U\left[1+(1-T)\frac{D}{E}\right] \]
+
+<!-- formula-chart: hamada-beta -->
+
+\[ \beta_U=\frac{\beta_L}{1+(1-T)D/E} \]
 
 Where:
 - \(\beta_L\) is the levered [beta](../b/beta.md), reflecting the [risk](../r/risk.md) of the [equity](../e/equity.md) considering the company's [debt](../d/debt.md).
@@ -52,24 +58,17 @@ For investors and portfolio managers, understanding the levered and unlevered be
 
 ### Scenario
 
-Consider a company, XYZ Corp., with an [unlevered beta](../u/unlevered_beta.md) (\(\beta_U\)) of 1.2, which means its [risk](../r/risk.md) is 20% higher than the [market](../m/market.md) if it had no [debt](../d/debt.md). The [corporate tax](../c/corporate_tax.md) rate (\(T\)) is 30%, and the company has a [debt](../d/debt.md)-to-[equity](../e/equity.md) ratio (\(D/E\)) of 0.5. Using the Hamada equation, we can calculate the levered [beta](../b/beta.md) (\(\beta_L\)).
+Consider a company, XYZ Corp., with an [unlevered beta](../u/unlevered_beta.md) (\(\beta_U\)) of 1.2. The asset beta measures sensitivity to market returns. The [corporate tax](../c/corporate_tax.md) rate (\(T\)) is 30%, and the company has a [debt](../d/debt.md)-to-[equity](../e/equity.md) ratio (\(D/E\)) of 0.5. Using the Hamada equation, we can calculate the levered [beta](../b/beta.md) (\(\beta_L\)).
 
 ### Calculation
 
-Given:
-\[ \beta_U = 1.2 \]
-\[ T = 0.30 \]
-\[ D/E = 0.5 \]
+<!-- formula-chart: hamada-beta -->
 
-[Substitute](../s/substitute.md) these values into the Hamada equation:
+\[ \beta_L=1.2\left[1+(1-0.30)\cdot0.5\right]=1.62 \]
 
-\[ \beta_L = 1.2 [1 + (1 - 0.30) \times 0.5] \]
-\[ \beta_L = 1.2 [1 + 0.7 \times 0.5] \]
-\[ \beta_L = 1.2 [1 + 0.35] \]
-\[ \beta_L = 1.2 [1.35] \]
-\[ \beta_L = 1.62 \]
+The leverage multiplier is 1.35. A company with asset beta 1.2 therefore has implied equity beta 1.62. Enter observed equity beta 1.62 to recover the asset beta.
 
-Therefore, the levered [beta](../b/beta.md) for XYZ Corp. is 1.62, meaning the stock is now 62% more volatile than the [market](../m/market.md) due to its [debt](../d/debt.md).
+{% include formula_chart.html id="hamada-beta" %}
 
 ## Limitations
 

@@ -18,7 +18,9 @@ Measuring total [utility](../u/utility.md) involves summing up the marginal util
 
 The formula for total [utility](../u/utility.md) (TU) is given by:
 
-\[ TU = \sum MU \]
+<!-- formula-inputs: {"inputs":{"n":5},"series":{"u":[10,8,6,4,2]}} -->
+
+\[ \mathrm{TU}=\sum_{i=1}^n u_i \]
 
 Where:
 - \( TU \) is Total [Utility](../u/utility.md)
@@ -45,7 +47,11 @@ Total [utility](../u/utility.md) is crucial for understanding consumer choice an
 
 Mathematically, a consumer maximizes their [utility](../u/utility.md) when:
 
-\[ \frac{MU_x}{P_x} = \frac{MU_y}{P_y} = \frac{MU_z}{P_z} \]
+<!-- formula-chart: cobb-douglas-consumer-choice -->
+
+\[ \frac{MU_x}{P_x}=\frac{MU_y}{P_y}\quad\text{(two goods, interior optimum)} \]
+
+{% include formula_chart.html id="cobb-douglas-consumer-choice" %}
 
 Where:
 - \( MU_x, MU_y, MU_z \) are the marginal utilities of goods X, Y, and Z, respectively

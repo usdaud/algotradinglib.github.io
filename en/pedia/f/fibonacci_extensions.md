@@ -22,11 +22,19 @@ The formulae for the primary Fibonacci extension levels are simple:
 
 These extensions predict future price zones where the [asset](../a/asset.md) might find resistance or support, giving traders potential exit or entry points.
 
+The signed swing runs from \(A\) to \(B\). The projection starts from \(C\). For the two-point examples below, use \(C=A\). A three-point extension sets \(C\) to the price where the pullback ends.
+
+<!-- formula-chart: RollingFibonacciLevels -->
+
+\[ L_{\mathrm{ext}}=C+e(B-A) \]
+
+{% include indicator_chart.html id="RollingFibonacciLevels" %}
+
 ## Application in Trading
 
 ### Identifying Targets
 
-Fibonacci extensions are frequently employed to estimate potential target levels beyond the previous peak or [trough](../t/trough.md). Traders use these targets to set stop-loss or take-[profit](../p/profit.md) orders. For example, if a stock has moved from $50 to $100, a 161.8% extension level would indicate a potential target around $161.8 above the low, i.e., at $161.8 + $50 = $211.8.
+Fibonacci extensions are frequently employed to estimate potential target levels beyond the previous peak or [trough](../t/trough.md). Traders use these targets to set stop-loss or take-[profit](../p/profit.md) orders. For example, if a stock has moved from $50 to $100, a 161.8% extension level would indicate a potential target of $130.90, which is $50 + 1.618 × ($100 − $50).
 
 ### Confirming Trends
 
@@ -37,12 +45,24 @@ When a price breaks above its prior high in an [uptrend](../u/uptrend.md) or bel
 ### Example 1: Apple Inc. (AAPL)
 
 Suppose Apple’s stock moved from $120 (Low) to $180 (High). Traders would then plot the Fibonacci grid, applying extension levels. The 161.8% extension would be calculated as follows:
-\[ \text{161.8\% Extension} = (180 - 120) \times 1.618 + 120 = 60 \times 1.618 + 120 = 97.08 + 120 = 217.08 \]
+<!-- formula-chart: fibonacci-apple-example -->
+
+\[ L_{161.8\%}=120+1.618(180-120)=217.08 \]
+
+{% include formula_chart.html id="fibonacci-apple-example" model="fibonacci-extension-level" inputs='{"fibStartPrice":120,"fibEndPrice":180,"fibProjectionBase":120}' %}
+
+
 
 ### Example 2: EUR/USD Currency Pair
 
 In the Forex [market](../m/market.md), assume the EUR/USD moved from 1.2000 (Low) to 1.3000 (High). Here’s how the extensions would be calculated:
-\[ \text{161.8\% Extension} = (1.3000 - 1.2000) \times 1.618 + 1.2000 = 0.1000 \times 1.618 + 1.2000 = 0.1618 + 1.2000 = 1.3618 \]
+<!-- formula-chart: fibonacci-eurusd-example -->
+
+\[ L_{161.8\%}=1.2000+1.618(1.3000-1.2000)=1.3618 \]
+
+{% include formula_chart.html id="fibonacci-eurusd-example" model="fibonacci-extension-level" inputs='{"fibStartPrice":1.2,"fibEndPrice":1.3,"fibProjectionBase":1.2}' %}
+
+
 
 ## Limitations and Combining with Other Indicators
 

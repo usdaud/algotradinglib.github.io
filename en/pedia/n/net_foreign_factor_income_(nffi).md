@@ -18,9 +18,7 @@ Net Foreign [Factor](../f/factor.md) [Income](../i/income.md) consists of the fo
 
 The formula to calculate NFFI is straightforward:
 
-```
-NFFI = [Income](../i/income.md) from Residents Abroad - [Income](../i/income.md) by Foreigners Domestically
-```
+\[ NFFI = \text{Income from Residents Abroad} - \text{Income by Foreigners Domestically} \]
 
 The positive or negative [value](../v/value.md) of NFFI has implications for the GNI:
 

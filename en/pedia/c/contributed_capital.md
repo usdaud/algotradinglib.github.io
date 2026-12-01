@@ -125,14 +125,14 @@ A technology [startup](../s/startup.md) decides to raise additional [capital](..
 A well-established [corporation](../c/corporation.md) decides to pay $2 per share in dividends and buy back 1,000,000 [shares](../s/shares.md) of stock at $20 per share. The financial impact on contributed [capital](../c/capital.md) and total shareholders' [equity](../e/equity.md) can be significant.
 
 * **Dividends**: If the company has 10,000,000 [shares](../s/shares.md) outstanding before the [dividend](../d/dividend.md), the total [dividend](../d/dividend.md) [payout](../p/payout.md) is:
- \[
-10,000,000 \text{ [shares](../s/shares.md)} \times \$2/\text{share} = \$20,000,000
-\]
+ <!-- formula-inputs: {"inputs":{"N":10000000,"p":2}} -->
+
+\[ \mathrm{Capital}=N\cdot p \]
 
 * **Buybacks**: The cost of buying back 1,000,000 [shares](../s/shares.md) at $20 per share is:
- \[
-1,000,000 \text{ [shares](../s/shares.md)} \times \$20/\text{share} = \$20,000,000
-\]
+ <!-- formula-inputs: {"inputs":{"N":1000000,"p":20}} -->
+
+\[ \mathrm{Capital}=N\cdot p \]
 
 Combined, these actions decrease the company's cash [holdings](../h/holdings.md) by $40,000,000, which can affect [liquidity](../l/liquidity.md) but reduce outstanding share count, thus impacting the [market dynamics](../m/market_dynamics.md) of share prices.
 

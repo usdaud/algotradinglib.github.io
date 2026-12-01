@@ -10,7 +10,8 @@ The Modified Dietz method calculates the [return](../r/return.md) on an investme
 
 The Modified Dietz [return](../r/return.md) is computed using the following formula:
 
-\[ R = \frac{EV - BV - CF}{BV + \sum (W_i \times CF_i) } \]
+<!-- formula-chart: modified-dietz-return -->
+\[ R_{\mathrm{MD}}=\frac{EV-BV-\sum_{i=1}^n CF_i}{BV+\sum_{i=1}^n w_i CF_i} \]
 
 Where:
 - \( R \) is the Modified Dietz [rate of return](../r/rate_of_return.md).
@@ -24,7 +25,8 @@ Where:
 
 The weight [factor](../f/factor.md) \( W_i \) for each [cash flow](../c/cash_flow.md) \( CF_i \) is given by:
 
-\[ W_i = \frac{D - d_i}{D} \]
+<!-- formula-chart: modified-dietz-return -->
+\[ w_i=\frac{D-d_i}{D} \]
 
 Where:
 - \( D \) is the total number of days in the analysis period.
@@ -43,16 +45,23 @@ To illustrate the Modified Dietz method, consider the following example:
 
 First, calculate the weights for each [cash flow](../c/cash_flow.md):
 - Weight for $10,000 added on day 30:
- \[ W_{30} = \frac{90 - 30}{90} = \frac{60}{90} = 0.6667 \]
+ <!-- formula-chart: modified-dietz-return -->
+ \[ w_{30}=\frac{90-30}{90}=\frac23\approx 0.6667 \]
 - Weight for $5,000 withdrawn on day 60:
- \[ W_{60} = \frac{90 - 60}{90} = \frac{30}{90} = 0.3333 \]
+ <!-- formula-chart: modified-dietz-return -->
+ \[ w_{60}=\frac{90-60}{90}=\frac13\approx 0.3333 \]
 
 Next, apply the Modified Dietz formula:
-\[ CF = 10,000 - 5,000 = 5,000 \]
-\[ \sum (W_i \times CF_i) = (0.6667 \times 10,000) + (0.3333 \times (-5,000)) = 6,667 - 1,667 = 5,000 \]
-\[ R = \frac{120,000 - 100,000 - 5,000}{100,000 + 5,000} = \frac{15,000}{105,000} = 0.1429 \]
+<!-- formula-chart: modified-dietz-return -->
+\[ \sum_{i=1}^n CF_i=10\,000-5\,000=5\,000 \]
+<!-- formula-chart: modified-dietz-return -->
+\[ \sum_{i=1}^n w_i CF_i=\frac23(10\,000)+\frac13(-5\,000)=5\,000 \]
+<!-- formula-chart: modified-dietz-return -->
+\[ R_{\mathrm{MD}}=\frac{120\,000-100\,000-5\,000}{100\,000+5\,000}=\frac{15\,000}{105\,000}\approx14.29\% \]
 
 Therefore, the Modified Dietz [return](../r/return.md) over the period is 14.29%.
+
+{% include formula_chart.html id="modified-dietz-return" %}
 
 ## Advantages
 

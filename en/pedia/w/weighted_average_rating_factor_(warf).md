@@ -25,7 +25,11 @@ The calculation of WARF involves several steps:
 3. **Sum and Divide**: The [weighted](../w/weighted.md) [rating](../r/rating.md) factors are summed and then divided by the total [principal](../p/principal.md) amount of the portfolio to [yield](../y/yield.md) the WARF.
 
 Mathematically, this can be expressed as:
-\[ \text{WARF} = \frac{\sum (\text{Rating Factor}_i \times \text{[Principal](../p/principal.md) Amount}_i)}{\sum (\text{[Principal](../p/principal.md) Amount}_i)} \]
+<!-- formula-chart: weighted-rating-factors -->
+
+\[ \text{WARF} = \frac{\sum (\text{Rating Factor}_i \times \text{Principal Amount}_i)}{\sum (\text{Principal Amount}_i)} \]
+
+{% include formula_chart.html id="weighted-rating-factors" model="weighted-observations" inputs='{"weightedValues":[1,7,10],"weightedMasses":[1000000,500000,2000000],"weightedObservation":3}' %}
 where \( i \) represents each [asset](../a/asset.md) in the portfolio.
 
 ## Practical Example
@@ -51,7 +55,9 @@ Consider a simplified portfolio with the following assets:
  - [Asset](../a/asset.md) C: \( 10 \times 2,000,000 = 20,000,000 \)
 
 3. **Sum and Divide**:
- \[ \text{WARF} = \frac{1,000,000 + 3,500,000 + 20,000,000}{1,000,000 + 500,000 + 2,000,000} = \frac{24,500,000}{3,500,000} = 7 \]
+<!-- formula-chart: weighted-rating-factors -->
+
+\[ \text{WARF} = \frac{1,000,000 + 3,500,000 + 20,000,000}{1,000,000 + 500,000 + 2,000,000} = \frac{24,500,000}{3,500,000} = 7 \]
 
 Thus, the WARF for this portfolio is 7, indicating a [credit](../c/credit.md) quality skewed towards the riskier end of the spectrum.
 

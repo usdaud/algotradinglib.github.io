@@ -9,7 +9,12 @@ Moving Average (MA) is a widely used [technical analysis](../t/technical_analysi
 The Simple Moving Average is the most basic type of moving average. It is calculated by summing the prices over a specific period and then dividing by the number of periods. For instance, a [10-day SMA](../1/10-day_sma.md) is calculated by summing the closing prices over the past 10 days and dividing the result by 10.
 
 Formula:
+<!-- formula-chart: sma -->
+
 \[ SMA = \frac{P_1 + P_2 + P_3 +... + P_N}{N} \]
+
+{% include indicator_chart.html id="sma" %}
+
 
 Where:
 - \( P \) is the price
@@ -20,7 +25,12 @@ Where:
 The Exponential Moving Average gives more weight to recent prices, making it more responsive to new information. This is achieved by applying a [multiplier](../m/multiplier.md) to the previous periods, making the EMA quicker to react to price changes than the SMA.
 
 Formula:
+<!-- formula-chart: ema -->
+
 \[ EMA_t = (P_t - EMA_{t-1}) \times \left( \frac{2}{N + 1} \right) + EMA_{t-1} \]
+
+{% include indicator_chart.html id="ema" %}
+
 
 Where:
 - \( EMA_t \) is the current EMA
@@ -33,7 +43,14 @@ Where:
 The [Weighted](../w/weighted.md) Moving Average assigns a specific weight to each data point within the period, with more recent data points usually given more weight. The weights can be configured based on the analyst's preference, resulting in a highly customizable and responsive MA.
 
 Formula:
+<!-- formula-chart: WeightedMovingAverage -->
+
 \[ WMA = \frac{n \cdot P_1 + (n-1) \cdot P_2 +... + 1 \cdot P_n}{n + (n-1) +... + 1} \]
+
+The chart assigns weight 1 to the oldest close and weight n to the newest close.
+
+{% include indicator_chart.html id="WeightedMovingAverage" %}
+
 
 Where:
 - \( n \) is the weighting [factor](../f/factor.md)
@@ -70,9 +87,15 @@ Assume a stock has the following closing prices over 10 days: [22, 23, 24, 25, 2
 **Exponential Moving Average:**
 
 Let's assume the initial EMA for Day 1 (first day's closing price) is 22:
+<!-- formula-chart: moving-average-sample -->
+
 \[ EMA_1 = 22 \]
 
+<!-- formula-chart: moving-average-sample -->
+
 \[ EMA_2 = (23 - 22) \cdot \left( \frac{2}{10 + 1} \right) + 22 \approx 22.18 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[22,23,24,25,26,27,28,29,30,31],"sampleAverageLength":10,"sampleAverageKind":"sampleFirstValueEma","observationNumber":2}' %}
 
 Proceed similarly for the subsequent days.
 

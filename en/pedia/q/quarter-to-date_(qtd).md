@@ -41,9 +41,11 @@ Suppose a company's Q2 [revenue](../r/revenue.md) data is as follows:
 
 To calculate QTD [revenue](../r/revenue.md) for data available up to June 30:
 
-\[
-QTD \ [Revenue](../r/revenue.md) = 10,000 + 12,000 + 8,000 +... + 15,000 + 20,000
-\]
+<!-- formula-inputs: {"inputs":{"n":5},"series":{"R":[10000,12000,8000,15000,20000]}} -->
+
+\[ \mathrm{QTD}=\sum_{i=1}^n R_i \]
+
+The calculator starts with the five entries shown in the table. Add the intervening days to calculate the full quarter-to-date value.
 
 Summing up all [revenue](../r/revenue.md) entries from April 1 to June 30 gives the QTD [revenue](../r/revenue.md).
 

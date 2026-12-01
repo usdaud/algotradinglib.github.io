@@ -14,7 +14,8 @@ To calculate the [total return](../t/total_return.md), both components must be a
 
 The formula for calculating the [total return](../t/total_return.md) on an investment is as follows:
 
-\[ \text{[Total Return](../t/total_return.md)} = \frac{\text{(Ending [Value](../v/value.md) - Beginning [Value](../v/value.md)) + [Income](../i/income.md)}}{\text{Beginning [Value](../v/value.md)}} \times 100 \]
+<!-- formula-chart: holding-period-return -->
+\[ R_{\mathrm{total}}=\frac{V_{\mathrm{end}}-V_{\mathrm{start}}+D}{V_{\mathrm{start}}} \]
 
 where:
 - **Ending [Value](../v/value.md)**: The [value](../v/value.md) of the investment at the end of the period.
@@ -23,7 +24,10 @@ where:
 
 For example, if an [investor](../i/investor.md) buys a stock for $100, the stock price increases to $120 after a year, and the [investor](../i/investor.md) receives $5 in dividends, the [total return](../t/total_return.md) would be calculated as follows:
 
-\[ \text{[Total Return](../t/total_return.md)} = \frac{(120 - 100) + 5}{100} \times 100 = 25\% \]
+<!-- formula-chart: holding-period-return -->
+\[ R_{\mathrm{total}}=\frac{120-100+5}{100}=25\% \]
+
+{% include formula_chart.html id="holding-period-return" %}
 
 ## Importance of Total Return
 
@@ -55,23 +59,23 @@ In diversified portfolios managed by [multiple](../m/multiple.md) algorithms, [t
 Here is an example of calculating [total return](../t/total_return.md) for a stock portfolio using Python, a common tool in [algorithmic trading](../a/algorithmic_trading.md).
 
 ```python
-[import](../i/import.md) pandas as pd
+import pandas as pd
 
 # Sample data: Stock prices and dividends
 data = {'Date': ['2023-01-01', '2023-02-01', '2023-03-01'],
         'Price': [100, 105, 110],
-        '[Dividend](../d/dividend.md)': [0, 0.5, 1]}
+        'Dividend': [0, 0.5, 1]}
 
 df = pd.DataFrame(data)
 
 # Calculate total return
 initial_price = df['Price'][0]
 final_price = df['Price'].iloc[-1]
-total_dividends = df['[Dividend](../d/dividend.md)'].sum()
+total_dividends = df['Dividend'].sum()
 
 total_return = ((final_price - initial_price) + total_dividends) / initial_price * 100
 
-print(f'[Total Return](../t/total_return.md): {total_return:.2f}%')
+print(f'Total Return: {total_return:.2f}%')
 ```
 
 This code calculates the [total return](../t/total_return.md) for a stock that starts at $100, rises to $110, and pays a total of $1.5 in dividends over the period.
@@ -86,14 +90,17 @@ Many algo trading platforms [offer](../o/offer.md) built-in functionality for [t
 ## Advanced Considerations in Total Return Calculation
 
 ### Adjusted Close Prices
-[Stocks](../s/stock.md) often undergo modifications such as splits and dividends that affect their prices. To ensure accurate [total return](../t/total_return.md) calculations, adjusted close prices, which account for these adjustments, should be used.
+Use a consistent share basis across splits. For a series that already adjusts for reinvested dividends, calculate total return from the ratio of ending to beginning adjusted prices. Use the separate dividend term when calculating the return from split-adjusted prices and cash dividends received.
 
 ### Compounding Returns
 When analyzing returns over [multiple](../m/multiple.md) periods, the concept of [compounding](../c/compounding.md) becomes important. The [total return](../t/total_return.md) over [multiple](../m/multiple.md) periods should be calculated using the compound growth formula:
 
-\[ \text{Compounded [Total Return](../t/total_return.md)} = \left( \prod_{i=1}^n (1 + r_i) \right) - 1 \]
+<!-- formula-chart: linked-subperiod-returns -->
+\[ R_{\mathrm{compound}}=\prod_{i=1}^n(1+r_i)-1 \]
 
 where \( r_i \) is the [return](../r/return.md) for each period.
+
+{% include formula_chart.html id="linked-subperiod-returns" %}
 
 ### Risk-Adjusted Return
 In addition to calculating the raw [total return](../t/total_return.md), [risk](../r/risk.md)-adjusted metrics such as the [Sharpe ratio](../s/sharpe_ratio.md) can be computed to understand the [return](../r/return.md) received per unit of [risk](../r/risk.md) taken. This is crucial for comparing algorithms with different [risk profiles](../r/risk_profiles.md).

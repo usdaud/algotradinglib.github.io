@@ -6,12 +6,14 @@ The [Sortino ratio](../s/sortino_ratio.md) is an essential measure in the world 
 
 The equation for the [Sortino ratio](../s/sortino_ratio.md) is as follows:
 
-\[ \text{[Sortino Ratio](../s/sortino_ratio.md)} = \frac{R_p - R_f}{\sigma_d} \]
+<!-- formula-chart: sample-performance-ratios -->
+
+\[ S_T=\frac{\bar R-T}{D_T} \]
 
 Where:
-- \( R_p \) is the portfolio [return](../r/return.md)
-- \( R_f \) is the [risk](../r/risk.md)-free [return](../r/return.md)
-- \( \sigma_d \) is the [downside deviation](../d/downside_deviation.md)
+- \( \bar R \) is the mean portfolio [return](../r/return.md)
+- \( T \) is the target, taken here as the risk-free return
+- \( D_T \) is the [downside deviation](../d/downside_deviation.md)
 
 The key benefit of using the [Sortino ratio](../s/sortino_ratio.md) over other measures is its ability to differentiate between [upside](../u/upside.md) and downside [volatility](../v/volatility.md). Investors and portfolio managers are primarily concerned with [downside risk](../d/downside_risk.md), making the [Sortino ratio](../s/sortino_ratio.md) a vital tool in their toolbox.
 
@@ -26,27 +28,17 @@ In the context of optimizing [trading algorithms](../t/trading_algorithms.md), t
 
 ## Measurement and Calculation
 
-The [Sortino ratio](../s/sortino_ratio.md) requires three primary inputs:
-1. **Average Portfolio [Return](../r/return.md) (R_p)**: This is the mean [return](../r/return.md) of the portfolio or [trading strategy](../t/trading_strategy.md) under consideration.
-2. **[Risk](../r/risk.md)-Free Rate (R_f)**: This is the [return](../r/return.md) rate of a theoretically [risk-free asset](../r/risk-free_asset.md), often taken as government bonds.
-3. **[Downside Deviation](../d/downside_deviation.md) (σ_d)**: This measures the [volatility](../v/volatility.md) of negative [asset](../a/asset.md) returns.
+Use the same return target for the excess return and the downside deviation. This page uses the risk-free rate as the target \(T=r_f\). In the calculator the two inputs are initialized to the same rate.
 
-### Average Portfolio Return
-The average portfolio [return](../r/return.md) is calculated as the [arithmetic mean](../a/arithmetic_mean.md) of the portfolio's returns over a specified period. It is given by:
+<!-- formula-chart: sample-performance-ratios -->
 
-\[ R_p = \frac{1}{N} \sum_{i=1}^{N} R_i \]
+\[ \bar R=\frac1n\sum_{i=1}^n R_i \]
 
-where \( R_i \) represents the individual returns during each period, and \( N \) is the total number of periods.
+<!-- formula-chart: sample-performance-ratios -->
 
-### Risk-Free Rate
-The [risk](../r/risk.md)-free rate is generally the [return](../r/return.md) on a short-term [government bond](../g/government_bond.md). For instance, the [return](../r/return.md) on a 3-month [U.S. Treasury](../u/u.s._treasury.md) bill is often used in the United States. This can be found on the U.S. Department of the Treasury online platform: U.S. Department of the Treasury.
+\[ D_T=\sqrt{\frac{1}{n}\sum_{i=1}^n\min(0,R_i-T)^2} \]
 
-### Downside Deviation
-The [downside deviation](../d/downside_deviation.md) focuses exclusively on periods where returns fall below a certain threshold, usually the [risk](../r/risk.md)-free rate. It is calculated as:
-
-\[ \sigma_d = \sqrt{\frac{1}{N} \sum_{i=1}^{N} \min(0, R_i - R_f)^2} \]
-
-In essence, only the negative deviations from the [risk](../r/risk.md)-free rate contribute to the [downside deviation](../d/downside_deviation.md), effectively isolating [downside risk](../d/downside_risk.md).
+{% include formula_chart.html id="sample-performance-ratios" inputs='{"performanceTarget":0.1651581301920224}' %}
 
 ## Optimization Framework
 

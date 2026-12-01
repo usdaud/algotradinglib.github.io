@@ -7,17 +7,14 @@ The [Bitcoin](../b/bitcoin.md) [Misery Index](../m/misery_index.md) (BMI) is a m
 Tom Lee, co-founder of Fundstrat Global Advisors, introduced the BMI as part of his broader analysis of the cryptocurrency [market](../m/market.md). Fundstrat is a [Wall Street](../w/wall_street.md) research [firm](../f/firm.md) that provides [market](../m/market.md) strategy and sector research. With increasing [interest](../i/interest.md) and [volatility](../v/volatility.md) in the cryptocurrency [market](../m/market.md), there was a need for a more tailored [sentiment analysis](../s/sentiment_analysis.md) tool, which led to the creation of the [Bitcoin](../b/bitcoin.md) [Misery Index](../m/misery_index.md).
 
 ## Calculation Methodology
-The BMI is calculated using the following formula:
 
-\[ BMI = (Winning Trades / Total Trades) \times 100 + [Volatility](../v/volatility.md) \]
+Fundstrat’s published affine score combines the standardized win ratio \(z_w\) and the standardized ratio of upside to downside volatility \(z_v\).
 
-Here's a breakdown of the components:
+<!-- formula-inputs: {"inputs":{"z_w":0.8,"z_v":-0.3}} -->
 
-1. **Winning Trades:** The number of days [Bitcoin](../b/bitcoin.md)'s closing price was higher than the [opening price](../o/opening_price.md) over a specific period.
-2. **Total Trades:** The total number of trading days in the same period.
-3. **[Volatility](../v/volatility.md):** A measure of price fluctuations, typically using [standard deviation](../s/standard_deviation.md) or other statistical methods to gauge how much the price of [Bitcoin](../b/bitcoin.md) deviates from its average over the calculation period.
+\[ BMI=50+7\cdot(z_w+z_v) \]
 
-The [index](../i/index_instrument.md) combines these elements to provide a single score, reflecting both the frequency of positive trading days and the level of price [volatility](../v/volatility.md).
+Use component scores obtained with the same lookback and standardization conventions. Two zero scores yield an index of 50. [Fundstrat methodology](https://fundstrat.com/wp-content/uploads/2019/04/040219_Greater_sense_worst_behind.pdf#page=8)
 
 ## Significance of BMI Scores
 - **0-27 (Misery):** Extremely bearish sentiment, indicative of panic-selling or extremely negative [investor](../i/investor.md) sentiment. Historically, these levels have signaled potential buying opportunities, as prices may be [oversold](../o/oversold.md).

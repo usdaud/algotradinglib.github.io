@@ -4,19 +4,14 @@
 
 ## Definition and Calculation
 
-Positive [skewness](../s/skewness.md) (or right [skewness](../s/skewness.md)) occurs when the right tail of the [distribution](../d/distribution.md) is longer or fatter than the left. This indicates that the majority of data points, including [asset](../a/asset.md) returns, are concentrated on the left with a few exceptionally high returns. [Skewness](../s/skewness.md) can be calculated using the following formula:
+The adjusted Fisher–Pearson coefficient \(G_1\) is positive when the standardized third central moment is positive. In the formula, \(x_i\) is the \(i\)th observation, \(\bar x\) is the sample mean, and \(s\) is the sample standard deviation computed with divisor \(n-1\). This estimator requires \(n\geq3\) and \(s>0\).
 
-```math
-\text{[Skewness](../s/skewness.md)} = \frac{n \sum (X_i - \bar{X})^3}{(n-1)(n-2)s^3}
-```
+<!-- formula-chart: RollingSampleSkewness -->
+\[ G_1=\frac{n\cdot\sum_{i=1}^{n}(x_i-\bar{x})^3}{(n-1)\cdot(n-2)\cdot s^3} \]
 
-Where:
-- \(n\) is the number of observations
-- \(X_i\) is the ith observation
-- \(\bar{X}\) is the mean of the observations
-- \(s\) is the [standard deviation](../s/standard_deviation.md) of the observations
+{% include indicator_chart.html id="RollingSampleSkewness" %}
 
-Positive [skewness](../s/skewness.md) is characterized by a [skewness](../s/skewness.md) [value](../v/value.md) greater than zero.
+[NIST on skewness estimators](https://itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
 
 ## Implications for Algotrading
 

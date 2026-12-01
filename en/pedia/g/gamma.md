@@ -10,7 +10,9 @@ Gamma, often denoted by the Greek letter Γ, is the second [derivative](../d/der
 
 Gamma can be mathematically expressed as:
 
-\[ \Gamma = \frac{\partial \[Delta](../d/delta.md)}{\partial S} \]
+<!-- formula-chart: option-gamma -->
+
+\[ \Gamma = \frac{\partial \Delta}{\partial S} \]
 
 where:
 - \( \Gamma \) (Gamma) is the rate of change of [Delta](../d/delta.md).
@@ -18,6 +20,8 @@ where:
 - \( S \) represents the price of the [underlying asset](../u/underlying_asset.md).
 
 In more detailed form, considering the [Black-Scholes model](../b/black-scholes_model.md) for [options](../o/options.md) pricing, Gamma can be calculated using the following formula:
+
+<!-- formula-chart: option-gamma -->
 
 \[ \Gamma = \frac{N'(d_1)}{S \cdot \sigma \cdot \sqrt{T}} \]
 
@@ -28,7 +32,11 @@ where:
 - \( T \) is the time to expiration of the option.
 - \( d_1 \) is a variable used in the [Black-Scholes model](../b/black-scholes_model.md), given by:
 
-\[ d_1 = \frac{\ln(S/K) + (r + \sigma^2 / 2)T}{\sigma \sqrt{T}} \]
+\[ d_1 = \frac{\ln(S/K) + (r + \sigma^2 / 2) \times T}{\sigma \times \sqrt{T}} \]
+
+The chart uses European exercise and an underlying asset without dividends.
+
+{% include formula_chart.html id="option-gamma" %}
 
 ### Importance of Gamma
 

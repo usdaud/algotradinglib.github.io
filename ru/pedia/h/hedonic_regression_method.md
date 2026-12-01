@@ -10,7 +10,11 @@
 
 Модель гедонического ценообразования может быть представлена математически следующим образом:
 
-\[ P_i = \alpha + \beta_1X_{1i} + \beta_2X_{2i} +... + \beta_kX_{ki} + \epsilon_i \]
+<!-- formula-chart: factor-linear-prediction -->
+
+\[ P_i=\alpha+\sum_{j=1}^k\beta_j X_{ji}+\epsilon_i \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
 
 Где:
 
@@ -83,7 +87,9 @@
 
 Для решения проблемы нелинейных отношений могут использоваться полиномиальные регрессии или логарифмически преобразованные переменные. Например, логлинейная модель может быть представлена как:
 
-\[ \ln(P_i) = \alpha + \beta_1X_{1i} + \beta_2X_{2i} +... + \beta_kX_{ki} + \epsilon_i \]
+<!-- formula-chart: factor-linear-prediction -->
+
+\[ \ln(P_i)=\alpha+\sum_{j=1}^k\beta_j X_{ji}+\epsilon_i \]
 
 Это преобразование может стабилизировать дисперсию и сделать взаимосвязь между переменными более линейной.
 

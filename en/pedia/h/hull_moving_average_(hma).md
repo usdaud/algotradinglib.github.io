@@ -2,6 +2,8 @@
 
 The hull moving average is a fast and smooth moving average designed to reduce lag. It uses weighted moving averages and a square root period to respond quickly while keeping the line smooth.
 
+{% include indicator_chart.html id="HullMovingAverage" %}
+
 ## Formula
 HMA = WMA(2 * WMA(n/2) - WMA(n), sqrt(n))
 

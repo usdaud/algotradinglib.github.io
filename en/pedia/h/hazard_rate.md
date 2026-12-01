@@ -4,29 +4,31 @@ Hazard rate, also known as the failure rate or the force of mortality, is a crit
 
 ## Definition
 
-The hazard rate \(h(t)\) at time \(t\) is defined as:
+Let \(T\) be a continuous event time with survival probability \(S(t)=\Pr(T>t)\) and density \(f(t)\). The hazard is an instantaneous rate conditional on survival to \(t\). Its units are inverse time.
 
-\[ h(t) = \lim_{\[Delta](../d/delta.md) t \to 0} \frac{P(t \leq T < t + \[Delta](../d/delta.md) t | T \geq t)}{\[Delta](../d/delta.md) t} \]
+<!-- formula-chart: weibull-survival -->
 
-where:
-- \( T \) is the random variable representing the time until the event occurs.
-- \( P(t \leq T < t + \[Delta](../d/delta.md) t | T \geq t) \) is the [conditional probability](../c/conditional_probability.md) that the event occurs in the interval \([t, t + \[Delta](../d/delta.md) t)\), given that it has not occurred before time \(t\).
+\[ h(t)=\lim_{\varepsilon\downarrow0}\frac{\Pr(t\le T<t+\varepsilon\mid T\ge t)}{\varepsilon}=\frac{f(t)}{S(t)} \]
 
 ## Mathematical Properties
 
-### Relationship with Survival Function
+Integrating the hazard yields cumulative hazard \(H(t)\), which gives the survival probability. Multiplying survival by the instantaneous hazard recovers the density.
 
-The survival function \(S(t)\), which represents the probability that the entity survives beyond time \(t\), is related to the hazard rate through:
+<!-- formula-chart: weibull-survival -->
 
-\[ S(t) = e^{-\int_0^t h(u) \, du} \]
+\[ H(t)=\int_0^t h(u)\,du,\qquad S(t)=e^{-H(t)} \]
 
-### Relationship with Probability Density Function
+<!-- formula-chart: weibull-survival -->
 
-The probability density function (PDF) \(f(t)\) of the time to event is related to the hazard rate by:
+\[ f(t)=h(t)S(t) \]
 
-\[ f(t) = h(t) \cdot S(t) \]
+A Weibull baseline with scale \(\eta>0\) and shape \(p>0\) illustrates all three quantities. Setting \(p=1\) makes the hazard constant. [NIST Weibull formulas](https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm)
 
-where \( S(t) \) is the survival function.
+<!-- formula-chart: weibull-survival -->
+
+\[ H_0(t)=(t/\eta)^p,\qquad h_0(t)=\frac{p}{\eta}(t/\eta)^{p-1},\qquad S_0(t)=e^{-(t/\eta)^p} \]
+
+{% include formula_chart.html id="weibull-survival" %}
 
 ## Applications in Finance
 

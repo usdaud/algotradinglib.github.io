@@ -2,6 +2,8 @@
 
 The Aroon [Indicator](../i/indicator.md), developed by Tushar Chande in 1995, is a [technical analysis](../t/technical_analysis.md) tool used to identify the beginning of a new [trend](../t/trend.md), its strength, and the likelihood of its continuation in the [financial markets](../f/financial_market.md). The [indicator](../i/indicator.md) is part of the broader category of [momentum oscillators](../m/momentum_oscillators.md) and falls under the subset of [trend](../t/trend.md)-following indicators. The term "Aroon" is derived from the Sanskrit word for "dawn's early light," symbolizing the hope of identifying new trends early.
 
+{% include indicator_chart.html id="Aroon" %}
+
 The Aroon [Indicator](../i/indicator.md) consists of two lines:
 - **Aroon Up**: Measures the number of periods since the highest high during a specific period.
 - **Aroon Down**: Measures the number of periods since the lowest low during a specific period.
@@ -10,15 +12,23 @@ The Aroon [Indicator](../i/indicator.md) consists of two lines:
 
 The Aroon [Indicator](../i/indicator.md) typically uses a 25-period [default](../d/default.md) setting, but this can be adjusted based on the [trader](../t/trader.md)'s preferences and the specific [asset](../a/asset.md) being analyzed. Here's how each line is calculated:
 
+Here the period \(n\) is the maximum age of an extreme. The search includes the latest candle and the \(n\) preceding candles.
+
 ### Aroon Up
 
-\[ Aroon_{Up} = \frac{25 - \text{Periods since 25-period-high}}{25} \times 100 \]
+Let \(h\) be the bars since the most recent highest high.
+
+<!-- formula-chart: Aroon -->
+
+\[ \mathrm{Aroon}_{\mathrm{up}}=100\cdot\frac{n-h}{n} \]
 
 ### Aroon Down
 
-\[ Aroon_{Down} = \frac{25 - \text{Periods since 25-period-low}}{25} \times 100 \]
+Let \(l\) be the bars since the most recent lowest low.
 
-Both the Aroon Up and Aroon Down are expressed as percentages and can [range](../r/range.md) from 0 to 100.
+<!-- formula-chart: Aroon -->
+
+\[ \mathrm{Aroon}_{\mathrm{down}}=100\cdot\frac{n-l}{n} \]
 
 ## Interpretation
 
@@ -37,11 +47,17 @@ The Aroon [Indicator](../i/indicator.md) is often used in conjunction with other
 
 ## Example
 
-Imagine you are trading a stock and applying a 25-period Aroon [Indicator](../i/indicator.md). Suppose the stock reaches its highest point in 20 periods and its lowest point in 5 periods during the analysis window:
-- Aroon Up = \[ \frac{25 - 5}{25} \] x 100 = 80
-- Aroon Down = \[ \frac{25 - 20}{25} \] x 100 = 20
+With \(n=25\), the highest high occurred five candles ago and the lowest low occurred twenty candles ago.
 
-These values indicate a strong [uptrend](../u/uptrend.md) as the Aroon Up is significantly higher than the Aroon Down.
+<!-- formula-inputs: {"inputs":{"n":25,"h":5}} -->
+
+\[ \mathrm{Aroon}_{\mathrm{up}}=100\cdot\frac{n-h}{n} \]
+
+<!-- formula-inputs: {"inputs":{"n":25,"l":20}} -->
+
+\[ \mathrm{Aroon}_{\mathrm{down}}=100\cdot\frac{n-l}{n} \]
+
+Aroon Up is 80 and Aroon Down is 20.
 
 ## Advantages
 

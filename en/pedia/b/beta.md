@@ -17,7 +17,10 @@ Beta is calculated using [regression analysis](../r/regression_analysis.md). The
 
 The formula is:
 
+<!-- formula-chart: RollingBeta -->
 \[ \beta = \frac{COV(R_a, R_m)}{VAR(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Where:
 - \( COV(R_a, R_m) \) is the [covariance](../c/covariance.md) between the [asset](../a/asset.md) returns \( R_a \) and the [market](../m/market.md) returns \( R_m \).
@@ -37,7 +40,12 @@ Beta helps in [portfolio diversification](../p/portfolio_diversification.md) by 
 
 Beta is a critical input in determining the [cost of equity](../c/cost_of_equity.md) using the CAPM formula:
 
+<!-- formula-chart: capm -->
+
 \[ R_e = R_f + \beta (R_m - R_f) \]
+
+{% include formula_chart.html id="capm" %}
+
 
 Where:
 - \( R_e \) is the [expected return](../e/expected_return.md) on [equity](../e/equity.md).

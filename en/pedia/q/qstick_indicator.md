@@ -2,6 +2,8 @@
 
 The Qstick [Indicator](../i/indicator.md) is a [technical analysis](../t/technical_analysis.md) tool used primarily in trading and [finance](../f/finance.md) to gauge the [market sentiment](../m/market_sentiment.md) over a particular period. Developed by Tushar Chande, the Qstick [indicator](../i/indicator.md) measures the average difference between the [open](../o/open.md) and close prices in a specified period, allowing traders to determine the [underlying](../u/underlying.md) [trend](../t/trend.md) and potential reversals. This detail-rich measurement is beneficial for both manual traders and [algorithmic trading](../a/algorithmic_trading.md) systems.
 
+{% include indicator_chart.html id="QStick" %}
+
 ## What is Qstick Indicator?
 
 The Qstick [Indicator](../i/indicator.md) computes the [arithmetic mean](../a/arithmetic_mean.md) of the difference between the close and [open](../o/open.md) prices over a specified period. This approach categorizes the Qstick as a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md), helping traders identify [market](../m/market.md) trends and potential reversals without the [noise](../n/noise.md) of short-term fluctuations. Essentially, it provides insights into price trends: positive values suggest an [uptrend](../u/uptrend.md) while negative values indicate a [downtrend](../d/downtrend.md).
@@ -18,15 +20,14 @@ To calculate the Qstick [Indicator](../i/indicator.md), follow these steps:
 
 2. Sum up these daily net price movements over a specified number of days (n).
 
- \[
- \text{Sum} = \sum_{i=1}^{n} NP_i
- \]
+<!-- formula-chart: QStick -->
+
+\[ S_t=\sum_{i=t-n+1}^{t}(C_i-O_i) \]
 
 3. Compute the average daily net price movement over these n days.
 
- \[
- \text{Qstick} = \frac{\text{Sum}}{n}
- \]
+<!-- formula-chart: QStick -->
+\[ \mathrm{QStick}_{n,t}=\frac1n\sum_{j=0}^{n-1}(C_{t-j}-O_{t-j}) \]
 
 The parameter n can be adjusted based on the desired sensitivity of the [indicator](../i/indicator.md). Shorter periods make the Qstick more sensitive to price changes, while longer periods smooth out the [indicator](../i/indicator.md), making it more resilient to short-term fluctuations.
 
@@ -61,11 +62,11 @@ Here's a simple example of how one might implement the Qstick [Indicator](../i/i
 def calculate_qstick(data, period=14):
     """
     Calculate Qstick [Indicator](../i/indicator.md).
-    
+
     Parameters:
     data (pd.DataFrame): DataFrame containing '[Open](../o/open.md)' and 'Close' price data
     period (int): The period over which to calculate the Qstick [indicator](../i/indicator.md)
-    
+
     Returns:
     pd.Series: The Qstick values for the specified period
     """

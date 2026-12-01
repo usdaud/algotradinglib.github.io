@@ -67,7 +67,7 @@ Consider a hypothetical company with the following annual financial data:
 #### Calculation:
 
 \[ \text{Debt} = \text{[Short-Term Debt](../s/short-term_debt.md)} + \text{[Long-Term Debt](../l/long-term_debt.md)} \]
-\[ \text{[Debt](../d/debt.md)} = 2 + 8 = 10 \text{ million USD} \]
+\[ \text{Debt} = 2 \text{ million USD} + 8 \text{ million USD} = 10 \text{ million USD} \]
 
 \[ \text{[Debt](../d/debt.md)/EBITDA Ratio} = \frac{\text{Total [Debt](../d/debt.md)}}{\text{EBITDA}} \]
 \[ \text{[Debt](../d/debt.md)/EBITDA Ratio} = \frac{10}{5} = 2.0 \]

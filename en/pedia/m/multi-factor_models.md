@@ -12,7 +12,12 @@ At their foundation, multi-[factor models](../f/factor_models.md) extend beyond 
 
 A basic [multi-factor model](../m/multi-factor_model.md) can be represented as:
 
+<!-- formula-chart: factor-realized-return -->
+
 \[ R_i = \[alpha](../a/alpha.md) + \beta_1 F_1 + \beta_2 F_2 + \beta_3 F_3 +... + \beta_n F_n + \epsilon_i \]
+
+{% include formula_chart.html id="factor-realized-return" %}
+
 
 Where:
 - \(R_i\) represents the [return](../r/return.md) of [asset](../a/asset.md) \(i\)

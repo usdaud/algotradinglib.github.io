@@ -7,12 +7,17 @@
 On-Balance Volume (OBV) - это простой, но мощный индикатор, который измеряет кумулятивный объем, добавляя объем дня, когда цена закрывается выше, и вычитая его, когда цена закрывается ниже. OBV помогает трейдерам оценить, увеличивается или уменьшается объем относительно движения цены.
 
 ### Расчет:
+<!-- formula-chart: OnBalanceVolume -->
+
 \[ OBV = OBV_{\text{предыдущий}} + \begin{cases}
  \text{Объем,} & \text{если } \text{Закрытие}_{\text{сегодня}} > \text{Закрытие}_{\text{вчера}} \\
  -\text{Объем,} & \text{если } \text{Закрытие}_{\text{сегодня}} < \text{Закрытие}_{\text{вчера}} \\
  0, & \text{если } \text{Закрытие}_{\text{сегодня}} = \text{Закрытие}_{\text{вчера}}
  \end{cases}
 \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 
 ### Интерпретация:
 - **Бычий сигнал:** OBV растет, когда цена растет, указывая на то, что объем подтверждает восходящий тренд.
@@ -49,7 +54,17 @@ On-Balance Volume (OBV) - это простой, но мощный индика�
 Разработанный Марком Чайкиным, Chaikin Money Flow (CMF) измеряет объем денежного потока за определенный период, обычно 21 день. Это индикатор импульса, который оценивает давление покупки и продажи.
 
 ### Расчет:
-\[ \text{CMF} = \frac{\text{Сумма } \left[ \left( \left( \text{Закрытие} - \text{Минимум} \right) - (\text{Максимум} - \text{Закрытие}) \right) / (\text{Максимум} - \text{Минимум}) \times \text{Объем} \right]}{\text{Сумма объема за период}} \]
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF}_t=\frac{\sum_{i=t-n+1}^{t}m_i V_i}{\sum_{i=t-n+1}^{t}V_i} \]
+
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ m_i=\begin{cases}(2C_i-H_i-L_i)/(H_i-L_i)& H_i>L_i \\ 0&H_i=L_i\end{cases} \]
+
+Здесь \(H_i,L_i,C_i,V_i\) — максимум, минимум, закрытие и объём свечи.
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 ### Интерпретация:
 - **Положительный CMF:** Указывает на сильное давление покупки.
@@ -77,11 +92,14 @@ Negative Volume Index (NVI) фокусируется на днях, когда �
 
 ### Расчет:
 NVI рассчитывается с корректировками только в дни, когда объем падает по сравнению с предыдущим днем:
+<!-- formula-chart: NegativeVolumeIndex -->
+
 \[ \text{NVI}_{\text{сегодня}} = \begin{cases}
  \text{NVI}_{\text{предыдущий}} + \left( \frac{\text{Закрытие}_{\text{сегодня}} - \text{Закрытие}_{\text{предыдущий}}}{\text{Закрытие}_{\text{предыдущий}}} \times \text{NVI}_{\text{предыдущий}} \right) & \text{если объем уменьшается} \\
  \text{NVI}_{\text{предыдущий}} & \text{если объем не уменьшается}
- \end{cases}
-\]
+ \end{cases} \]
+
+{% include indicator_chart.html id="NegativeVolumeIndex" %}
 
 ### Интерпретация:
 - **Растущий NVI:** Указывает на то, что увеличение цены происходит в дни с низким объемом, предполагая участие умных денег.
@@ -93,11 +111,14 @@ Positive Volume Index (PVI) - это аналог Negative Volume Index, фок�
 
 ### Расчет:
 PVI корректируется только в дни, когда объем увеличивается:
+<!-- formula-chart: PositiveVolumeIndex -->
+
 \[ \text{PVI}_{\text{сегодня}} = \begin{cases}
  \text{PVI}_{\text{предыдущий}} + \left( \frac{\text{Закрытие}_{\text{сегодня}} - \text{Закрытие}_{\text{предыдущий}}}{\text{Закрытие}_{\text{предыдущий}}} \times \text{PVI}_{\text{предыдущий}} \right) & \text{если объем увеличивается} \\
  \text{PVI}_{\text{предыдущий}} & \text{если объем не увеличивается}
- \end{cases}
-\]
+ \end{cases} \]
+
+{% include indicator_chart.html id="PositiveVolumeIndex" %}
 
 ### Интерпретация:
 - **Растущий PVI:** Предполагает, что движение цен сильное и поддерживается высокими объемами.
@@ -120,10 +141,15 @@ PVI корректируется только в дни, когда объем �
 Разработанный Стивеном Клингером, осциллятор Клингера направлен на отображение долгосрочных трендов денежного потока, оставаясь при этом достаточно чувствительным для обнаружения краткосрочных колебаний.
 
 ### Расчет:
-\[ KO = EMA_{34}(\text{Объем} \times \text{T}) - EMA_{55}(\text{Объем} \times \text{T}) \]
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{KVO}_t=\operatorname{EMA}_{34}(\mathrm{VF})_t-\operatorname{EMA}_{55}(\mathrm{VF})_t \]
 
-Где:
-\[ \text{T} = \left( 2 \times (\text{Закрытие} - \text{Минимум} - \text{Максимум})) / (\text{Максимум} - \text{Минимум}) \right) \]
+\(V_t\) — объём свечи, \(\mathrm{DM}_t=H_t-L_t\) — её диапазон, \(\mathrm{CM}_t\) — накопленный диапазон. Направление \(T_t\) определяется изменением \(H_t+L_t+C_t\) и сохраняется при равенстве. [Расчёт силы объёма](../k/klinger_volume_oscillator.md)
+
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{VF}_t=100\cdot V_t\cdot\left|2\cdot\frac{\mathrm{DM}_t}{\mathrm{CM}_t}-1\right|\cdot T_t \]
+
+{% include indicator_chart.html id="KlingerRangeVolume" %}
 
 ### Интерпретация:
 - **Бычий Клингер:** Когда осциллятор Клингера положительный и растет, это указывает на то, что денежный поток входит на рынок.

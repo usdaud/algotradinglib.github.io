@@ -40,25 +40,31 @@
 
 Для большей детализации используют месячные данные:
 
-\[
-\text{Среднемесячные запасы} = \frac{\sum (\text{Начальные запасы}_{\text{месяц}} + \text{Конечные запасы}_{\text{месяц}})}{\text{Число месяцев}}
-\]
+<!-- formula-inputs: {"inputs":{"n":3},"series":{"B":[100,120,130],"E":[120,130,110]}} -->
+
+\[ \mathrm{AI}=\frac{1}{2n}\sum_{i=1}^{n}(B_i+E_i) \]
+
+Для каждого месяца \(B_i\) означает начальный остаток, а \(E_i\) — конечный. Сначала усредните два остатка внутри месяца, затем усредните результаты по месяцам.
 
 ### Периодическая средняя
 
 Иногда используют средние значения на регулярных интервалах (например, еженедельно или ежедневно):
 
-\[
-\text{Периодическая средняя} = \frac{\sum \text{Запасы на регулярных интервалах}}{\text{Число интервалов}}
-\]
+<!-- formula-chart: periodic-inventory -->
+
+\[ \mathrm{AI}=\frac{1}{n}\sum_{i=1}^{n}I_i \]
+
+{% include formula_chart.html id="periodic-inventory" model="descriptive-statistics" inputs='{"sampleObservations":"100\n110\n130\n120","sampleCount":4}' %}
 
 ### Средневзвешенные запасы
 
 Метод учитывает уровни запасов в разные периоды с присвоением весов:
 
-\[
-\text{Средневзвешенные запасы} = \sum \left( \text{Уровень запасов} \times \text{Весовой коэффициент} \right)
-\]
+<!-- formula-chart: weighted-inventory -->
+
+\[ \mathrm{AI}=\frac{\sum_{i=1}^{n}w_i I_i}{\sum_{i=1}^{n}w_i},\quad w_i\ge 0,\quad \sum_iw_i>0 \]
+
+{% include formula_chart.html id="weighted-inventory" model="weighted-observations" inputs='{"weightedValues":"100\n110\n130\n120","weightedMasses":"1\n2\n3\n4"}' %}
 
 ## Значение для алгоритмической торговли
 

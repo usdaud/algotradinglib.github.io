@@ -18,9 +18,11 @@
 
 Асимметрия математически определяется как третий стандартизированный момент распределения:
 
-\[
-\text{Асимметрия} = \frac{E[(X - \mu)^3]}{\sigma^3}
-\]
+<!-- formula-chart: sample-shape -->
+
+\[ \gamma_1=\frac{\mathbb E[(X-\mu)^3]}{\sigma^3} \]
+
+{% include formula_chart.html id="sample-shape" %}
 
 Где:
 - \(E\) — оператор математического ожидания.

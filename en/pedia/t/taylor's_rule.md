@@ -10,7 +10,11 @@ Taylor's Rule is a widely recognized [monetary policy](../m/monetary_policy.md) 
 
 The basic formula for Taylor's Rule is:
 
-\[ i_t = r^* + \pi_t + 0.5 (\pi_t - \pi^*) + 0.5 (y_t - y^*) \]
+<!-- formula-inputs: {"inputs":{"r_n":2,"π_t":3,"π_0":2,"a":0.5,"b":0.5,"g_Y":5}} -->
+
+\[ i_t=r_n+\pi_t+a\cdot(\pi_t-\pi_0)+b\cdot g_Y \]
+
+In the calculator \(r_n\) is the neutral real rate, \(\pi_0\) is the inflation target, and \(g_Y\) is the output gap. The five rates and gaps are measured in percent or percentage points as applicable.
 
 where:
 - \( i_t \): [Nominal interest rate](../n/nominal_interest_rate.md)
@@ -54,7 +58,7 @@ Suppose the following conditions:
 
 Plugging these values into Taylor's Rule:
 
-\[ i_t = 2\% + 3\% + 0.5(3\% - 2\%) + 0.5(5\%-0\%) \]
+At the stated rates and an output gap of five percent, the rule gives eight percent.
 \[ i_t = 2\% + 3\% + 0.5\% + 2.5\% \]
 \[ i_t = 8\% \]
 

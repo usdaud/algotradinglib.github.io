@@ -34,7 +34,10 @@ Assume we have daily returns for two [stocks](../s/stock.md), `Stock A` and `Sto
 
 Let \( x_t \) and \( y_t \) be the returns of two assets at time \( t \), and \( n \) be the rolling window size. The rolling [correlation](../c/correlation.md) at time \( t \), denoted as \( \[rho](../r/rho.md)(t) \), is calculated as:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ \[rho](../r/rho.md)(t) = \frac{\sum_{i=t-n+1}^{t} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=t-n+1}^{t} (x_i - \bar{x})^2 \sum_{i=t-n+1}^{t} (y_i - \bar{y})^2}} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 where \( \bar{x} \) and \( \bar{y} \) are the mean returns of the two assets within the rolling window.
 

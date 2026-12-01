@@ -15,6 +15,10 @@ Several key indicators are commonly used in [algorithmic trading](../a/algorithm
 The RSI is a popular [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) that measures the speed and change of price movements. Its [value](../v/value.md) ranges from 0 to 100, with readings above 70 typically interpreted as [overbought](../o/overbought.md). A [value](../v/value.md) indicating [overbought](../o/overbought.md) suggests that the [asset](../a/asset.md) may be due for a price [correction](../c/correction.md).
 
 Example of calculation:
+
+{% include indicator_chart.html id="rsi" %}
+
+<!-- formula-chart: rsi -->
 \[
 RSI = 100 - \frac{100}{1 + RS}
 \]
@@ -25,12 +29,17 @@ where \( RS \) is the average of "up" closes divided by the average of "down" cl
 Developed by George Lane, the [stochastic oscillator](../s/stochastic_oscillator.md) compares a particular closing price of a [security](../s/security.md) to a [range](../r/range.md) of its prices over a certain period. The scale ranges from 0 to 100, with readings above 80 typically considered [overbought](../o/overbought.md).
 
 Example of [Stochastic Oscillator](../s/stochastic_oscillator.md) calculation:
+<!-- formula-chart: StochasticOscillator -->
+
 \[
 \%K = \frac{(Current\ Close - Lowest\ Low)}{(Highest\ High - Lowest\ Low)} \times 100
 \]
-\[
-\%D = 3\text{-day SMA of }\%K
-\]
+
+{% include indicator_chart.html id="StochasticOscillator" %}
+
+<!-- formula-chart: StochasticOscillator -->
+
+\[ \%D_t=\operatorname{SMA}_m(\%K)_t,\qquad m=3 \]
 
 ### Moving Average Convergence Divergence (MACD)
 

@@ -69,7 +69,7 @@ Assume the company offers $10,000/year in allowances for maintenance.
 ### Step 3: Evaluate Gross Margin
 Assume the cost of maintaining and operating the property (COGS) is $300,000/year.
 
-[Gross Margin](../g/gross_margin.md) = \( \frac{\$790,000 - \$300,000}{\$790,000} \times 100 = 62.03\% \)
+[Gross Margin](../g/gross_margin.md) = \( \frac{\$790,000 - \$300,000}{\$790,000} \times 100\% \approx 62.03\% \)
 
 ### Analysis
 A [gross margin](../g/gross_margin.md) of 62.03% indicates a healthy potential for profitability, suggesting the investment could be a sound financial decision.

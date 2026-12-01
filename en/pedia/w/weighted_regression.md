@@ -13,12 +13,17 @@
 ### Mathematical Representation
 Let \( x_i \) be the independent variable, \( y_i \) the dependent variable, and \( w_i \) the weights for \( i = 1, 2, \ldots, n \) data points. The [weighted](../w/weighted.md) regression aims to find the coefficients \( \beta_0 \) and \( \beta_1 \) such that:
 
-\[ \sum_{i=1}^{n} w_i (y_i - (\beta_0 + \beta_1 x_i))^2 \]
+<!-- formula-chart: weighted-linear-fit -->
+\[ \min_{\beta_0,\beta_1}\sum_{i=1}^n w_i (y_i-\beta_0-\beta_1 x_i)^2 \]
 
 is minimized. The normal equations for this minimization are:
 
+<!-- formula-chart: weighted-linear-fit -->
 \[ \beta_0 \sum_{i=1}^{n} w_i + \beta_1 \sum_{i=1}^{n} w_i x_i = \sum_{i=1}^{n} w_i y_i \]
+<!-- formula-chart: weighted-linear-fit -->
 \[ \beta_0 \sum_{i=1}^{n} w_i x_i + \beta_1 \sum_{i=1}^{n} w_i x_i^2 = \sum_{i=1}^{n} w_i x_i y_i \]
+
+{% include formula_chart.html id="weighted-linear-fit" inputs='{"regressionPredictors":[[1],[2],[3],[4],[5]],"regressionObservations":[2,4.5,5,8.5,10],"regressionWeights":[1,1,2,2,1]}' %}
 
 ### Choosing Weights
 Choosing the correct weights is critical and can be done based on different criteria such as:
@@ -54,9 +59,9 @@ Incorporating [weighted](../w/weighted.md) regression into [machine learning](..
 ## Practical Example in Python
 
 ```python
-[import](../i/import.md) numpy as np
-[import](../i/import.md) pandas as pd
-[import](../i/import.md) statsmodels.api as sm
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
 
 # Generate synthetic data
 np.random.seed(42)

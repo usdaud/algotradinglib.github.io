@@ -4,22 +4,25 @@
 
 Poisson regression is a type of regression model that is specifically designed to [handle](../h/handle.md) count data. Unlike [linear regression](../l/linear_regression.md) that deals with continuous outcomes, Poisson regression is used when the dependent variable is an integer count. The model is based on the [Poisson distribution](../p/poisson_distribution_in_trading.md) which assumes that the event occurs independently over a fixed period of time or space. Poisson regression is used in various domains like epidemiology, [finance](../f/finance.md), and trading.
 
-**Mathematical Foundation**
+## Mathematical foundation
 
-In Poisson regression, the probability of a given number of events happening in a fixed interval is modeled using the [Poisson distribution](../p/poisson_distribution_in_trading.md). The Poisson probability function is given by:
+For a fixed interval, the predictors determine the conditional mean \(\lambda\) of the count \(Y\). The same value is the conditional variance in a Poisson model.
 
-\[ P(Y = y) = \dfrac{\[lambda](../l/lambda.md)^y e^{-\[lambda](../l/lambda.md)}}{y!} \]
+<!-- formula-chart: poisson-regression -->
 
-where \(\[lambda](../l/lambda.md)\) is the rate (mean number of events in the interval), \(e\) is the base of natural logarithm, \(y\) is the actual number of events.
+\[ P(Y=y\mid x)=\frac{\lambda^y e^{-\lambda}}{y!},\qquad y=0,1,2,\ldots \]
 
-The mean \(\[lambda](../l/lambda.md)\) is typically modeled as an exponential function of the independent variables to ensure that \(\[lambda](../l/lambda.md)\) is always positive. Therefore, in Poisson regression,
+<!-- formula-chart: poisson-regression -->
 
-\[ \[lambda](../l/lambda.md) = e^{\beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_k X_k} \]
+\[ \eta=\beta_0+\sum_{j=1}^{p}\beta_j\cdot x_j,\qquad \log(\lambda)=\eta \]
 
+<!-- formula-chart: poisson-regression -->
 
-\[ \log(\[lambda](../l/lambda.md)) = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_k X_k \]
+\[ \lambda=\exp(\eta),\qquad \operatorname{Var}(Y\mid x)=\lambda \]
 
-where \(\beta_0, \beta_1,...,\beta_k\) are the coefficients to be estimated.
+For example, the default coefficients and predictors give a linear predictor of 0.94 and an expected count of about 2.56.
+
+{% include formula_chart.html id="poisson-regression" inputs='{"factorIntercept":0.4,"factorPredictors":[[0.7,0.6],[-0.3,-0.4]],"factorIncluded":2,"eventCount":3}' %}
 
 **Application in Trading**
 
@@ -61,35 +64,22 @@ Poisson regression can be applied in trading to model the number of events, such
 
 Here's a simplified illustration of implementing Poisson regression in Python using a library like `statsmodels`:
 
-```python
-[import](../i/import.md) statsmodels.api as sm
-[import](../i/import.md) pandas as pd
-[import](../i/import.md) numpy as np
+~~~python
+import pandas as pd
+import statsmodels.api as sm
 
-# Example data: Suppose df contains trading data with features and number of trades (count)
-# df = pd.DataFrame({'feature_1': [...], 'feature_2': [...], ..., 'count': [...]})
+trades = pd.DataFrame({
+    'spread': [1, 1, 2, 2, 3, 3, 4, 4],
+    'activity': [0, 1, 0, 1, 0, 1, 0, 1],
+    'count': [4, 7, 3, 5, 2, 4, 1, 3],
+})
+predictors = sm.add_constant(trades[['spread', 'activity']], has_constant='add')
+fitted = sm.GLM(trades['count'], predictors, family=sm.families.Poisson()).fit()
 
-# Prepare the data
-X = df[['feature_1', 'feature_2', ...]]
-y = df['count']
-
-# Add a constant to the model (intercept)
-X = sm.add_constant(X)
-
-# Fit the Poisson model
-poisson_model = sm.GLM(y, X, family=sm.families.Poisson()).fit()
-
-# Print the model summary
-print(poisson_model.summary())
-
-# Predicting on new data
-# new_data = pd.DataFrame({'feature_1': [...], 'feature_2': [...], ...})
-# new_data = sm.add_constant(new_data)
-# predictions = poisson_model.predict(new_data)
-
-# Print predictions
-# print(predictions)
-```
+new_data = pd.DataFrame({'spread': [2, 4], 'activity': [1, 0]})
+design = sm.add_constant(new_data, has_constant='add')
+print(fitted.predict(design))
+~~~
 
 **Advantages and Disadvantages**
 

@@ -21,9 +21,7 @@ Analyzing RPU across various segments allows businesses to identify the most and
 ## Calculation of RPU
 
 The basic formula for calculating RPU is:
-```
-RPU = Total [Revenue](../r/revenue.md) / Number of Users
-```
+\[ RPU = \text{Total Revenue} / \text{Number of Users} \]
 For example, if a company generates $5,000,000 in [revenue](../r/revenue.md) from 50,000 users, the RPU would be $100.
 
 Some businesses may refine this calculation to assess the RPU over different periods, such as monthly or yearly, and for different segments to [gain](../g/gain.md) more detailed insights.

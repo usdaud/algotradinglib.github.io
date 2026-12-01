@@ -6,7 +6,14 @@
 
 In [probability theory](../p/probability_theory_in_trading.md) and [statistics](../s/statistics.md), [kurtosis](../k/kurtosis.md) is used to quantify whether the data are heavy-tailed or light-tailed relative to a [normal distribution](../n/normal_distribution_in_trading.md). The [kurtosis](../k/kurtosis.md) of a [normal distribution](../n/normal_distribution_in_trading.md) is 3, which often serves as a [benchmark](../b/benchmark.md). This form of [kurtosis](../k/kurtosis.md) is sometimes referred to as excess [kurtosis](../k/kurtosis.md), which is calculated by subtracting 3 from the regular [kurtosis](../k/kurtosis.md) [value](../v/value.md):
 
+<!-- formula-chart: sample-shape -->
+
 \[ \text{Excess [Kurtosis](../k/kurtosis.md)} = \text{[Kurtosis](../k/kurtosis.md)} - 3 \]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 Essentially, [kurtosis](../k/kurtosis.md) provides insight into the shape of the [return](../r/return.md) [distribution](../d/distribution.md), which is crucial for understanding [risk](../r/risk.md), especially in the context of [financial markets](../f/financial_market.md) where extreme events can lead to significant losses or gains.
 
@@ -34,7 +41,11 @@ Understanding [kurtosis](../k/kurtosis.md) is vital for effective [risk manageme
 
 [Kurtosis](../k/kurtosis.md) can be calculated using the formula:
 
-\[ [Kurtosis](../k/kurtosis.md) = \frac{n \cdot (n+1)}{(n-1) \cdot (n-2) \cdot (n-3)} \sum_{i=1}^n \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3 \cdot (n-1)^2}{(n-2) \cdot (n-3)} \]
+<!-- formula-chart: sample-shape -->
+
+\[
+G_2 = \frac{n \cdot (n+1)}{(n-1) \cdot (n-2) \cdot (n-3)} \sum_{i=1}^n \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3 \cdot (n-1)^2}{(n-2) \cdot (n-3)}
+\]
 
 where:
 - \( n \) = number of data points

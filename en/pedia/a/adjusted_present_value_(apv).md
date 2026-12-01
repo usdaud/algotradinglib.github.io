@@ -9,22 +9,26 @@ APV is broken down into the following components:
 ### 1. Base Value of the Investment (All-Equity Value)
 The base [value](../v/value.md) of the investment is calculated as though the company is entirely [equity](../e/equity.md)-financed. This can be thought of as the net [present value](../p/present_value.md) (NPV) of the [firm](../f/firm.md) if it had no [debt](../d/debt.md). It can be calculated using the following formula:
 
-\[ \text{Base [Value](../v/value.md)} = \sum \frac{C_t}{(1 + r_e)^t} \]
+<!-- formula-chart: adjusted-present-value -->
+
+\[ \text{Base Value} = \sum_{t=1}^{N} \frac{C_t}{(1 + r_e)^t} \]
 
 Where:
 - \( C_t \): [Cash flow](../c/cash_flow.md) at time \( t \)
-- \( r_e \): [Cost of equity](../c/cost_of_equity.md)
-- \( t \): Time period
+- \( r_e \): Unlevered [cost of equity](../c/cost_of_equity.md)
+- \( t \): Year, from 1 to \( N \)
 
 ### 2. Tax Shield
 The [tax shield](../t/tax_shield.md) reflects the [present value](../p/present_value.md) of the tax savings due to deductible [interest](../i/interest.md) expenses. This is an additional [value](../v/value.md) that occurs when a [firm](../f/firm.md) has [debt](../d/debt.md) in its [capital structure](../c/capital_structure.md). The [tax shield](../t/tax_shield.md) can be calculated as:
 
-\[ \text{[Tax Shield](../t/tax_shield.md)} = \sum \frac{T_c \times r_d \times D_t}{(1 + r_d)^t} \]
+<!-- formula-chart: adjusted-present-value -->
+
+\[ \text{PV of Tax Shield} = \sum_{t=1}^{N} \frac{T_c \times r_d \times D_t}{(1 + r_d)^t} \]
 
 Where:
 - \( T_c \): [Corporate tax](../c/corporate_tax.md) rate
 - \( r_d \): [Cost of debt](../c/cost_of_debt.md)
-- \( D_t \): [Debt](../d/debt.md) at time \( t \)
+- \( D_t \): [Debt](../d/debt.md) principal at the start of year \( t \)
 
 ### 3. Adjustment for Financing Effects
 APV makes adjustments for any [financing](../f/financing.md) effects that would otherwise be ignored in traditional NPV calculations. For example, costs related to issuing new [debt](../d/debt.md) or [equity](../e/equity.md), or expected [financial distress](../f/financial_distress.md) costs can be included.
@@ -33,63 +37,67 @@ APV makes adjustments for any [financing](../f/financing.md) effects that would 
 
 The formula for APV is:
 
+<!-- formula-chart: adjusted-present-value -->
+
 \[ \text{APV} = \text{Base Value (all-equity value)} + \text{PV of [Tax Shield](../t/tax_shield.md)} + \text{Other [Financing](../f/financing.md) Effects} \]
 
 Let's go through an example to illustrate how this works:
 
-Assume a company has the following cash flows over 5 years, a [cost of equity](../c/cost_of_equity.md) (\(r_e\)) of 10%, a [cost of debt](../c/cost_of_debt.md) (\(r_d\)) of 5%, annual [debt service](../d/debt_service.md) (\(D_t\)) of $1,000,000, and a [tax rate](../t/tax_rate.md) (\(T_c\)) of 30%.
+Assume five years of free cash flow, an unlevered [cost of equity](../c/cost_of_equity.md) of 10%, a [cost of debt](../c/cost_of_debt.md) of 5%, outstanding principal fixed at $1,000,000, and a [tax rate](../t/tax_rate.md) of 30%. The company can use each interest deduction, and the cost of debt discounts the tax shield.
 
 ### Step-by-Step Calculation
 
-#### Step 1: Calculate Base Value (All-Equity Value)
+#### Step 1. Discount the operating cash flows
 
-\[
-\begin{align*}
-\text{Year} & \quad \text{[Cash Flow](../c/cash_flow.md) (\$)} & \quad \text{[Present Value](../p/present_value.md)}\\
-1 & \quad 2,000,000 & \quad \frac{2,000,000}{(1 + 0.10)^1} = 1,818,182\\
-2 & \quad 2,200,000 & \quad \frac{2,200,000}{(1 + 0.10)^2} = 1,818,182\\
-3 & \quad 2,420,000 & \quad \frac{2,420,000}{(1 + 0.10)^3} = 1,817,355\\
-4 & \quad 2,662,000 & \quad \frac{2,662,000}{(1 + 0.10)^4} = 1,816,686\\
-5 & \quad 2,928,200 & \quad \frac{2,928,200}{(1 + 0.10)^5} = 1,816,078\\
-\end{align*}
-\]
+<!-- formula-chart: adjusted-present-value -->
 
-\[
-\text{Base [Value](../v/value.md)} = 1,818,182 + 1,818,182 + 1,817,355 + 1,816,686 + 1,816,078 = 9,086,483
-\]
+\[ \mathrm{PV}(C_t)=\frac{C_t}{(1+r_e)^t} \]
 
-#### Step 2: Calculate PV of Tax Shield
+| Year | Cash flow ($) | Present value ($) |
+| ---: | ---: | ---: |
+| 1 | 2,000,000 | 1,818,182 |
+| 2 | 2,200,000 | 1,818,182 |
+| 3 | 2,420,000 | 1,818,182 |
+| 4 | 2,662,000 | 1,818,182 |
+| 5 | 2,928,200 | 1,818,182 |
 
-Using the given data, the [present value](../p/present_value.md) of the [tax shield](../t/tax_shield.md) would be calculated as follows:
+<!-- formula-chart: adjusted-present-value -->
 
-\[
-\begin{align*}
-\text{Year} & \quad \text{[Tax Shield](../t/tax_shield.md) (\$)} & \text{PV of [Tax Shield](../t/tax_shield.md)}\\
-1 & \quad 0.30 \times 0.05 \times 1,000,000 & \quad = 15,000\\
-2 & \quad 0.30 \times 0.05 \times 1,000,000 & \quad = 15,000\\
-3 & \quad 0.30 \times 0.05 \times 1,000,000 & \quad = 15,000\\
-4 & \quad 0.30 \times 0.05 \times 1,000,000 & \quad = 15,000\\
-5 & \quad 0.30 \times 0.05 \times 1,000,000 & \quad = 15,000\\
-\end{align*}
-\]
+\[ \mathrm{Base\ value}=5\cdot\frac{2\,000\,000}{1.10}\approx9\,090\,909 \]
 
-\[
-\text{PV of [Tax Shield](../t/tax_shield.md)} = \frac{15,000}{(1 + 0.05)^1} + \frac{15,000}{(1 + 0.05)^2} + \frac{15,000}{(1 + 0.05)^3} + \frac{15,000}{(1 + 0.05)^4} + \frac{15,000}{(1 + 0.05)^5}
-\]
+#### Step 2. Discount the tax savings
 
-\[
-= 14,286 + 13,605 + 12,957 + 12,340 + 11,752 = 64,940
-\]
+<!-- formula-chart: adjusted-present-value -->
 
-#### Step 3: Adjustment for Other Financing Effects
+\[ \mathrm{Tax\ saving}_t=T_c\cdot r_d\cdot D_t=15\,000 \]
 
-In this example, let's assume no additional [financing](../f/financing.md) effects for simplicity.
+<!-- formula-chart: adjusted-present-value -->
 
-\[
-\text{APV} = 9,086,483 + 64,940 = 9,151,423
-\]
+\[ \mathrm{PV}(\mathrm{Tax\ saving}_t)=\frac{15\,000}{1.05^t} \]
 
-Therefore, the Adjusted [Present Value](../p/present_value.md) of the investment is $9,151,423.
+| Year | Tax saving ($) | Present value ($) |
+| ---: | ---: | ---: |
+| 1 | 15,000 | 14,286 |
+| 2 | 15,000 | 13,605 |
+| 3 | 15,000 | 12,958 |
+| 4 | 15,000 | 12,341 |
+| 5 | 15,000 | 11,753 |
+
+<!-- formula-chart: adjusted-present-value -->
+
+\[ \mathrm{PV\ of\ tax\ shield}=\sum_{t=1}^{5}\frac{15\,000}{1.05^t}\approx64\,942 \]
+
+#### Step 3. Add the components
+
+This example assumes zero other financing effects.
+
+<!-- formula-chart: adjusted-present-value -->
+
+\[ \mathrm{APV}\approx9\,090\,909+64\,942=9\,155\,851 \]
+
+Values in the tables are rounded to the nearest dollar. The calculator adds the discounted amounts before rounding.
+
+{% include formula_chart.html id="adjusted-present-value" %}
 
 ## Applications of APV
 

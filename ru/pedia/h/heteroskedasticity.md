@@ -8,7 +8,12 @@
 
 Формально для регрессионной модели:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ Y_i = \beta_0 + \beta_1 X_i + \epsilon_i \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 где:
 - \( Y_i \) = Зависимая переменная

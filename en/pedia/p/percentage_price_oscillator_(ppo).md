@@ -2,6 +2,8 @@
 
 The percentage price oscillator is a momentum indicator similar to the MACD, but expressed as a percentage. It measures the difference between two exponential moving averages as a percent of the longer average.
 
+{% include indicator_chart.html id="PercentagePriceOscillatorHistogram" %}
+
 ## Formula
 PPO = ((EMA fast - EMA slow) / EMA slow) * 100
 

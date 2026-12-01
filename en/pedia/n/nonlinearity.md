@@ -10,7 +10,9 @@ Nonlinearity in [financial markets](../f/financial_market.md) refers to relation
 
 For instance, consider the nonlinear equation:
 
-\[ y = ax^2 + bx + c \]
+<!-- formula-inputs: {"inputs":{"a":0.4,"b":-2,"c":4,"x":3}} -->
+
+\[ y=a\cdot x^2+b\cdot x+c \]
 
 where \( y \) is the dependent variable, \( x \) is the independent variable, and \( a \), \( b \), and \( c \) are constants. The quadratic term \( ax^2 \) introduces a curve, resulting in a parabolic relationship between \( y \) and \( x \).
 

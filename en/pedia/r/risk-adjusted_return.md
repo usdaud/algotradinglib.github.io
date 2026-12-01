@@ -42,7 +42,12 @@ For algorithmic traders, the [Treynor ratio](../t/treynor_ratio.md) helps in con
 
 ### Calculation
 [Jensen's alpha](../j/jensen's_alpha.md) is calculated as:
+<!-- formula-chart: capm-alpha -->
+
 \[ \[alpha](../a/alpha.md) = R_p - [R_f + \beta_p (R_m - R_f)] \]
+
+{% include formula_chart.html id="capm-alpha" %}
+
 
 where:
 - \( R_p \) is the portfolio [return](../r/return.md)

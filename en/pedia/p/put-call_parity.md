@@ -6,7 +6,17 @@ Put-call [parity](../p/parity.md) is a foundational principle in [options](../o/
 
 Put-call [parity](../p/parity.md) is expressed through a straightforward equation:
 
-\[ C - P = S - K e^{-r(T-t)} \]
+With a continuously compounded rate, \(\tau=T-t\) is time to expiry in years. For a stock without dividends, the relation is as follows.
+
+<!-- formula-chart: put-call-parity -->
+\[ C-P=S-K\cdot e^{-r\tau} \]
+
+For known dividends paid before expiry, \(D_0\) is the present value of those dividends per share. [Stoll’s put–call parity paper](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1969.tb01694.x)
+
+<!-- formula-chart: put-call-parity -->
+\[ C-P=S-D_0-K\cdot e^{-r\tau} \]
+
+{% include formula_chart.html id="put-call-parity" %}
 
 Where:
 - \( C \) is the price of the European [call option](../c/call_option.md).
@@ -33,19 +43,21 @@ Put-call [parity](../p/parity.md) helps traders identify [arbitrage](../a/arbitr
 - Buy the [call option](../c/call_option.md).
 - Sell the [put option](../p/put.md).
 - Short the [underlying asset](../u/underlying_asset.md).
-- Invest the proceeds at the [risk](../r/risk.md)-free rate.
+- Buy a zero-coupon bond that pays \(K\) at expiry.
 
-This [trade](../t/trade.md) would be executed to lock in a [risk](../r/risk.md)-free [profit](../p/profit.md) as the relationship corrects itself over time.
+In this model, the positions offset at expiry and the initial credit remains.
 
 ### Hedging Strategies
 
 Understanding put-call [parity](../p/parity.md) helps in constructing synthetic positions, which are crucial for [hedging strategies](../h/hedging_strategies.md). For instance, a synthetic [long put](../l/long_put.md) can be created by:
 - Shorting the [underlying asset](../u/underlying_asset.md).
 - Buying a [call option](../c/call_option.md).
+- Buy a zero-coupon bond that pays \(K\) at expiry.
 
 Similarly, a synthetic long call can be constructed by:
 - Buying the [underlying asset](../u/underlying_asset.md).
 - Buying a [put option](../p/put.md).
+- Borrow the present value of \(K\) and repay \(K\) at expiry.
 
 Algorithmic traders can use these synthetic combinations to replicate and [hedge](../h/hedge.md) positions accurately.
 
@@ -62,7 +74,10 @@ The put-call [parity](../p/parity.md) relationship is a fundamental part of [opt
 ### Delta Neutral Strategies
 
 [Delta](../d/delta.md)-[neutral](../n/neutral.md) strategies aim to insulate the [value](../v/value.md) of a portfolio from small movements in the price of the [underlying asset](../u/underlying_asset.md), thus achieving [market](../m/market.md) neutrality. By leveraging put-call [parity](../p/parity.md), [algorithmic trading](../a/algorithmic_trading.md) systems can dynamically [hedge](../h/hedge.md) positions ensuring the [delta](../d/delta.md) of a portfolio remains [neutral](../n/neutral.md):
-\[ \Delta_{\text{portfolio}} = \Delta_{\text{call}} - \Delta_{\text{[hedge](../h/hedge.md)}} = 0 \]
+Subtract the hedge delta \(\Delta_H\) from the call delta \(\Delta_C\). A delta-neutral position has a difference of zero.
+
+<!-- formula-inputs: {"inputs":{"Δ_C":0.5,"Δ_H":0.5}} -->
+\[ \Delta=\Delta_C-\Delta_H \]
 
 ### Portfolio Optimization
 

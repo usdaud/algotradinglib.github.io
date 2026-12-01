@@ -2,6 +2,8 @@
 
 The Disparity [Index](../i/index_instrument.md) is a [technical analysis](../t/technical_analysis.md) tool that helps traders measure the current price's deviation from a selected moving average, indicating whether an [asset](../a/asset.md) is [overbought](../o/overbought.md) or [oversold](../o/oversold.md). It can be applied to any [financial instrument](../f/financial_instrument.md) such as [stocks](../s/stock.md), commodities, Forex, etc. This [index](../i/index_instrument.md) is beneficial for everyone from day traders to long-term investors in making informed decisions.
 
+{% include indicator_chart.html id="DisparityIndex" %}
+
 ## Definition
 
 The Disparity [Index](../i/index_instrument.md) is the difference between the current price (or the closing price) of an [asset](../a/asset.md) and its moving average, expressed as a percentage. This percentage can either be positive or negative, indicating how far the current price is from the moving average and in which direction.
@@ -10,9 +12,11 @@ The Disparity [Index](../i/index_instrument.md) is the difference between the cu
 
 The formula for calculating the Disparity [Index](../i/index_instrument.md) is:
 
-\[
-Disparity [Index](../i/index_instrument.md) (\%) = \left( \frac{Current Price - Moving Average}{Moving Average} \right) \times 100
-\]
+<!-- formula-chart: MovingAverageDisparity -->
+
+\[ \mathrm{DI}_t=100\%\cdot\frac{C_t-\operatorname{SMA}_{n,t}}{\operatorname{SMA}_{n,t}} \]
+
+{% include indicator_chart.html id="MovingAverageDisparity" %}
 
 Where:
 - **Current Price** can be either the closing price or the current [market price](../m/market_price.md) of the [asset](../a/asset.md).
@@ -33,9 +37,9 @@ Where:
 
 Imagine the current price of a stock is $150, and its 50-day Simple Moving Average (SMA) is $140. The Disparity [Index](../i/index_instrument.md) would be calculated as follows:
 
-\[
-Disparity [Index](../i/index_instrument.md) (\%) = \left( \frac{150 - 140}{140} \right) \times 100 = 7.14\%
-\]
+<!-- formula-chart: MovingAverageDisparity -->
+
+\[ \mathrm{DI}=\frac{150-140}{140}\cdot100\%\approx7.14\% \]
 
 In this case, a Disparity [Index](../i/index_instrument.md) of 7.14% indicates that the current price is 7.14% above its [50-day moving average](../1/50-day_moving_average.md).
 

@@ -2,6 +2,12 @@
 
 The [Kalman filter](../k/kalman_filter_in_trading.md) is a mathematical tool commonly used in control systems and [signal processing](../s/signal_processing_in_trading.md). It is named after Rudolf E. Kalman who is one of the primary developers of its theory. Within the realm of [algorithmic trading](../a/algorithmic_trading.md), the [Kalman filter](../k/kalman_filter_in_trading.md) serves as a powerful tool to predict [market](../m/market.md) movements and adjust [trading strategies](../t/trading_strategies.md) effectively. This article [will](../w/will.md) delve into the various applications of the [Kalman filter](../k/kalman_filter_in_trading.md) in the financial domain and explore its [utility](../u/utility.md) in enhancing [trading algorithms](../t/trading_algorithms.md).
 
+{% include indicator_chart.html id="KalmanPrice" %}
+
+{% include formula_chart.html id="linear-state-space" %}
+
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 ## Introduction to the Kalman Filter
 
 The [Kalman filter](../k/kalman_filter_in_trading.md) is an algorithm that provides estimates of some unknown variables given the measurements observed over time. It operates by estimating a process's current state, including its uncertainties, by combining noisy observations with prior knowledge. The algorithm cycles through two stages: prediction and update. The prediction stage uses the prior state to make a forecast, while the update stage adjusts the prediction based on new measurements.
@@ -13,8 +19,16 @@ The [Kalman filter](../k/kalman_filter_in_trading.md) uses a series of measureme
 ### State Equations
 
 The [Kalman filter](../k/kalman_filter_in_trading.md) begins with modeling the real system through linear state equations:
-- State Equation: `x_k = F_k-1 * x_k-1 + B_k-1 * u_k-1 + w_k-1`
-- Measurement Equation: `z_k = H_k * x_k + v_k`
+- State Equation
+
+<!-- formula-chart: linear-state-space -->
+
+\[ x_k = F_{k-1} x_{k-1} + B_{k-1} u_{k-1} + w_{k-1} \]
+- Measurement Equation
+
+<!-- formula-chart: linear-state-space -->
+
+\[ z_k = H_k x_k + v_k \]
 
 Where:
 - `x_k` is the state vector at time `k`.
@@ -38,15 +52,43 @@ Both errors are assumed to be Gaussian and independent.
 
 The [Kalman filter](../k/kalman_filter_in_trading.md) works recursively:
 1. **Prediction Step**: The algorithm projects the current state forward in time.
- - Predicted state estimate: `x_k|k-1 = F_k-1 * x_k-1|k-1 + B_k-1 * u_k-1`
- - Predicted [covariance](../c/covariance.md) estimate: `P_k|k-1 = F_k-1 * P_k-1|k-1 * F_k-1^T + Q_k-1`
+ - Predicted state estimate
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ \hat{x}_{k|k-1} = F_{k-1} \hat{x}_{k-1|k-1} + B_{k-1} u_{k-1} \]
+ - Predicted [covariance](../c/covariance.md) estimate
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ P_{k|k-1} = F_{k-1} P_{k-1|k-1} F_{k-1}^\top + Q_{k-1} \]
 
 2. **Update Step**: The newly received measurement is used to update the prediction.
- - Innovation: `y_k = z_k - H_k * x_k|k-1`
- - Innovation [covariance](../c/covariance.md): `S_k = H_k * P_k|k-1 * H_k^T + R_k`
- - Optimal [Kalman gain](../k/kalman_gain_in_trading.md): `K_k = P_k|k-1 * H_k^T * S_k^-1`
- - Updated state estimate: `x_k|k = x_k|k-1 + K_k * y_k`
- - Updated [covariance](../c/covariance.md) estimate: `P_k|k = (I - K_k * H_k) * P_k|k-1`
+ - Innovation
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ y_k = z_k - H_k \hat{x}_{k|k-1} \]
+ - Innovation [covariance](../c/covariance.md)
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ S_k = H_k P_{k|k-1} H_k^\top + R_k \]
+ - Optimal [Kalman gain](../k/kalman_gain_in_trading.md)
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ K_k = P_{k|k-1} H_k^\top S_k^{-1} \]
+ - Updated state estimate
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k y_k \]
+ - Updated [covariance](../c/covariance.md) estimate
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ P_{k|k} = (I - K_k H_k) P_{k|k-1} \]
 
 The [Kalman gain](../k/kalman_gain_in_trading.md) `K_k` essentially determines how much weight should be given to the new observation (or the innovation).
 
@@ -97,17 +139,17 @@ Calculating [hedge](../h/hedge.md) ratios is a common requirement in trading to 
 Below is a simplified Python implementation of the [Kalman filter](../k/kalman_filter_in_trading.md) for [financial time series](../f/financial_time_series.md).
 
 ```python
-[import](../i/import.md) numpy as np
+import numpy as np
 
 class KalmanFilter:
     def __init__(self, F, B, H, Q, R, x0, P0):
         self.F = F  # State transition matrix
         self.B = B  # Control input matrix
         self.H = H  # Observation matrix
-        self.Q = Q  # Process [noise](../n/noise.md) [covariance](../c/covariance.md)
-        self.R = R  # Measurement [noise](../n/noise.md) [covariance](../c/covariance.md)
+        self.Q = Q  # Process noise covariance
+        self.R = R  # Measurement noise covariance
         self.x = x0  # Initial state estimate
-        self.P = P0  # Initial [covariance](../c/covariance.md) estimate
+        self.P = P0  # Initial covariance estimate
 
     def predict(self, u=0):
         self.x = self.F @ self.x + self.B @ u
@@ -121,16 +163,16 @@ class KalmanFilter:
         self.P = self.P - K @ self.H @ self.P
 
     def get_state(self):
-        [return](../r/return.md) self.x
+        return self.x
 
 # Example usage:
 F = np.array([[1, 1], [0, 1]])  # State transition matrix
 B = np.array([[0.5], [1]])  # Control input matrix
 H = np.array([[1, 0]])  # Observation matrix
-Q = np.array([[0.0001, 0], [0, 0.0001]])  # Process noise [covariance](../c/covariance.md)
-R = np.array([[0.01]])  # Measurement noise [covariance](../c/covariance.md)
+Q = np.array([[0.0001, 0], [0, 0.0001]])  # Process noise covariance
+R = np.array([[0.01]])  # Measurement noise covariance
 x0 = np.array([[0], [1]])  # Initial state estimate
-P0 = np.array([[1, 0], [0, 1]])  # Initial [covariance](../c/covariance.md) estimate
+P0 = np.array([[1, 0], [0, 1]])  # Initial covariance estimate
 
 kf = KalmanFilter(F, B, H, Q, R, x0, P0)
 

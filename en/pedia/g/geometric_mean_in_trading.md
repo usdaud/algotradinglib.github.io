@@ -14,9 +14,9 @@ Where \(\prod\) denotes the product of the numbers.
 ---------------------------------
 In trading, the geometric mean is frequently used to calculate the [average return](../a/average_return.md) of an investment over time. If the returns over \(n\) periods are \(R_1, R_2, \ldots, R_n\), the geometric mean [return](../r/return.md) \(G\) is given by:
 
-\[
-G = \left( \prod_{i=1}^{n} (1 + R_i) \right)^{\frac{1}{n}} - 1
-\]
+<!-- formula-chart: period-return-summary -->
+
+\[ G = \left( \prod_{i=1}^{n} (1 + R_i) \right)^{\frac{1}{n}} - 1 \]
 
 Here, each \(R_i\) represents the [return](../r/return.md) in each period \(i\). The subtraction of 1 adjusts the mean back from the growth [factor](../f/factor.md) (1 + [return](../r/return.md)) to just the [return](../r/return.md) itself.
 
@@ -31,13 +31,15 @@ Applications in [Portfolio Management](../p/portfolio_management.md)
 ------------------------------------
 Portfolio managers often use the geometric mean to evaluate the performance of an investment portfolio. For instance, if a portfolio has returns of 10%, -5%, and 15% over three years, the geometric mean [return](../r/return.md) is calculated as follows:
 
-\[
-G = \left( (1 + 0.10) \cdot (1 - 0.05) \cdot (1 + 0.15) \right)^{\frac{1}{3}} - 1
-\]
+<!-- formula-chart: period-return-summary -->
 
-\[
-G = \left( 1.10 \cdot 0.95 \cdot 1.15 \right)^{\frac{1}{3}} - 1 \approx 0.063
-\]
+\[ G = \left( (1 + 0.10) \cdot (1 - 0.05) \cdot (1 + 0.15) \right)^{\frac{1}{3}} - 1 \]
+
+<!-- formula-chart: period-return-summary -->
+
+\[ G=(1.10\cdot0.95\cdot1.15)^{1/3}-1\approx0.06317 \]
+
+{% include formula_chart.html id="period-return-summary" %}
 
 Thus, the geometric mean [return](../r/return.md) is approximately 6.3%.
 
@@ -46,16 +48,16 @@ Comparison with [Arithmetic Mean](../a/arithmetic_mean.md)
 To highlight the differences, consider the same series of returns (10%, -5%, and 15%).
 
 - **[Arithmetic Mean](../a/arithmetic_mean.md)**:
-\[
-A = \frac{10\% + (-5\%) + 15\%}{3} = 6.67\%
-\]
+<!-- formula-chart: period-return-summary -->
+
+\[ A = \frac{10\% + (-5\%) + 15\%}{3} \approx 6.67\% \]
 
 - **Geometric Mean**:
-\[
-G \approx 6.3\%
-\]
+<!-- formula-chart: period-return-summary -->
 
-The [arithmetic mean](../a/arithmetic_mean.md) does not account for the decreased [value](../v/value.md) due to the [negative return](../n/negative_return.md) (-5%), inflating the average compared to the geometric mean.
+\[ G\approx6.3175\% \]
+
+Both averages use all three returns. The arithmetic mean averages the percentages. The geometric mean is the constant rate that produces the same final value when the returns compound.
 
 Geometric Mean in [Risk Management](../r/risk_management.md)
 ---------------------------------

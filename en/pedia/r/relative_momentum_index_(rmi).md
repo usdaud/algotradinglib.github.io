@@ -2,6 +2,8 @@
 
 The relative momentum index is a momentum oscillator that extends the RSI by using price changes over a longer interval rather than one period. It aims to filter noise and highlight more sustained momentum.
 
+{% include indicator_chart.html id="RelativeMomentumIndex" %}
+
 ## Formula outline
 - Choose a momentum period m and a smoothing period n.
 - Compute upward and downward price changes over m periods.

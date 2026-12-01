@@ -93,16 +93,16 @@ Let's explore a hypothetical case study of a trading [firm](../f/firm.md), "Algo
 ### Execution
 
 1. **Stock Trades**: Suppose the [firm](../f/firm.md) decides to buy [shares](../s/shares.md) of a tech company trading at $100 per share, with a stop loss at $95.
-2. **Forex Trades**: In a forex pair trading at 1.2000 with a stop loss at 1.1950.
+2. **Forex Trades**. The example uses EUR/USD at $1.2000 per euro, with a stop at $1.1950 per euro.
 3. **[Commodity](../c/commodity.md) Trades**: A [commodity](../c/commodity.md) trading at $1500 per unit with a stop loss at $1490.
 
 ### Calculations
 
-- **Stock Position Size**: \[ \frac{50000}{100 - 95} = 1000 \text{ [shares](../s/shares.md)} \]
-- **Forex Position Size**: \[ \frac{50000}{1.2000 - 1.1950} = 10,000 \text{ units} \]
-- **[Commodity](../c/commodity.md) Position Size**: \[ \frac{50000}{1500 - 1490} = 5 \text{ units} \]
+- **Stock position** \( \frac{50\,000}{100 - 95} = 10\,000 \text{ shares} \)
+- **Forex position** \( \frac{50\,000}{1.2000 - 1.1950} = 10\,000\,000 \text{ units} \) of the base currency
+- **Commodity position** \( \frac{50\,000}{1\,500 - 1\,490} = 5\,000 \text{ units} \)
 
-By following the Kenney Rule, AlgoTrade Solutions effectively allocates its [capital](../c/capital.md) across [multiple](../m/multiple.md) [asset](../a/asset.md) classes while adhering to [risk management](../r/risk_management.md) principles, thereby safeguarding its [capital](../c/capital.md).
+Each calculation targets a loss of $50,000 at its specified stop price. Actual position sizing also depends on available capital or margin, lot sizes, transaction costs and the execution price.
 
 ## Software and Tools for Implementation
 

@@ -35,9 +35,15 @@ An increase in the number of buyers in the [market](../m/market.md) increases [d
 
 ## Mathematical Representation
 The [demand](../d/demand.md) curve can be expressed as:
-\[ Q_d = f(P) \]
+<!-- formula-chart: linear-market-equilibrium -->
+
+\[ Q_d=f(P) \]
+
+{% include formula_chart.html id="linear-market-equilibrium" %}
 where \( Q_d \) is the [quantity demanded](../q/quantity_demanded.md) and \( P \) is the price. This can be further specified in a linear form:
-\[ Q_d = a - bP \]
+<!-- formula-chart: linear-market-equilibrium -->
+
+\[ Q_d(P)=\max(0,a_d-b_d P),\qquad b_d>0 \]
 where \( a \) and \( b \) are constants. \( a \) represents the intercept, and \( b \) shows the slope of the [demand](../d/demand.md) curve.
 
 ## Elasticity of Demand

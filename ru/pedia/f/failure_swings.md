@@ -6,7 +6,11 @@
 
 Интенсивность отказов \(h(t)\) в момент времени \(t\) определяется как:
 
-\[ h(t) = \lim_{\Delta t \to 0} \frac{P(t \leq T < t + \Delta t | T \geq t)}{\Delta t} \]
+<!-- formula-chart: weibull-survival -->
+
+\[ h(t)=\lim_{\Delta t\downarrow0}\frac{\Pr(t\le T<t+\Delta t\mid T\ge t)}{\Delta t} \]
+
+{% include formula_chart.html id="weibull-survival" %}
 
 где:
 - \( T \) - случайная величина, представляющая время до наступления события.
@@ -18,11 +22,15 @@
 
 Функция выживания \(S(t)\), которая представляет вероятность того, что объект выживет после времени \(t\), связана с интенсивностью отказов следующим образом:
 
+<!-- formula-chart: weibull-survival -->
+
 \[ S(t) = e^{-\int_0^t h(u) \, du} \]
 
 ### Связь с функцией плотности вероятности
 
 Функция плотности вероятности (PDF) \(f(t)\) времени до события связана с интенсивностью отказов через:
+
+<!-- formula-chart: weibull-survival -->
 
 \[ f(t) = h(t) \cdot S(t) \]
 

@@ -44,9 +44,7 @@ This means ABC can cover its [debt service](../d/debt_service.md) [obligations](
 
 The Cash Coverage Ratio assesses a company's ability to cover its [interest](../i/interest.md) [obligations](../o/obligation.md) with its [cash flow](../c/cash_flow.md) from operations. It is calculated as:
 
-```
-Cash Coverage Ratio = (EBIT + [Depreciation](../d/depreciation.md)) / [Interest Expense](../i/interest_expense.md)
-```
+\[ \text{Cash Coverage Ratio} = (EBIT + \text{Depreciation}) / \text{Interest Expense} \]
 
 ### Interpretation
 - **High Cash Coverage Ratio**: Indicates ample [cash flow](../c/cash_flow.md) to meet [interest](../i/interest.md) payments, suggesting good [financial health](../f/financial_health.md).

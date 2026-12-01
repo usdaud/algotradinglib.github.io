@@ -36,7 +36,11 @@ DCF analysis is a [valuation](../v/valuation.md) method where future cash flows 
 
 The formula for DCF is:
 
+<!-- formula-chart: discounted-cash-flow-value -->
+
 \[ \text{DCF} = \sum \frac{CF_t}{(1 + r)^t} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" %}
 
 Where \( CF_t \) is the [cash flow](../c/cash_flow.md) at time \( t \) and \( r \) is the [discount rate](../d/discount_rate.md).
 

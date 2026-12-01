@@ -2,6 +2,8 @@
 
 An envelope, in the context of trading and [technical analysis](../t/technical_analysis.md), refers to a technical [indicator](../i/indicator.md) that is primarily used to identify the [overbought](../o/overbought.md) and [oversold](../o/oversold.md) conditions in a [security](../s/security.md)'s price. Envelopes are created by plotting two lines above and below a simple moving average (SMA) or an exponential moving average (EMA) of a [security](../s/security.md)’s price data. These lines are generally set at a predetermined percentage distance from the moving average, which envelops the price with a [range](../r/range.md). The envelope provides traders with a clear picture of the [range](../r/range.md) within which the [security](../s/security.md)'s price typically moves. This [range](../r/range.md) can then be used to predict potential [trading signals](../t/trading_signals.md) based on price movements.
 
+{% include indicator_chart.html id="Envelope" %}
+
 ## Components of an Envelope
 
 1. **Moving Average**: The central line or base around which the envelope is plotted. It can be a simple moving average (SMA) or an exponential moving average (EMA). The selection of the type and period of the moving average depends on the [trader](../t/trader.md)'s strategy and the [volatility](../v/volatility.md) of the [security](../s/security.md) being traded.
@@ -10,26 +12,34 @@ An envelope, in the context of trading and [technical analysis](../t/technical_a
 
 ## Calculation of Envelope
 
-1. Compute the moving average:
- If SMA is used, the formula is:
- \[
- SMA = \frac{\sum{Price_i}}{n}
- \]
- where \( n \) is the number of periods and \( Price_i \) is the price at period \( i \).
+For an envelope with an SMA center line, average the last \(n\) closing prices.
 
- If EMA is used, the formula is a bit more complex:
- \[
- EMA_t = Price_t \times K + EMA_{t-1} \times (1-K)
- \]
- where \( K = \frac{2}{n+1} \).
+<!-- formula-chart: Envelope -->
 
-2. Calculate the upper and lower bands:
- \[
- Upper Band = SMA \times (1 + \%\text{Envelope})
- \]
- \[
- Lower Band = SMA \times (1 - \%\text{Envelope})
- \]
+\[
+M_t = \operatorname{SMA}_{n}(C)_t = \frac{1}{n}\sum_{i=0}^{n-1}C_{t-i}
+\]
+
+Let \(M_t\) be the moving average and \(d\) the distance as a fraction. A value of 0.02 places the bands 2% from the center line.
+
+<!-- formula-chart: Envelope -->
+
+\[
+\begin{aligned}
+U_t &= M_t\cdot(1+d) \\
+L_t &= M_t\cdot(1-d)
+\end{aligned}
+\]
+
+For an EMA center line, use \(k=2/(n+1)\) and start with the average of the first \(n\) closes.
+
+<!-- formula-chart: ExponentialMovingAverage -->
+
+\[
+\operatorname{EMA}_t = k\cdot C_t+(1-k)\cdot\operatorname{EMA}_{t-1}
+\]
+
+{% include indicator_chart.html id="ExponentialMovingAverage" length="50" %}
 
 ## Usage of Envelopes in Trading
 

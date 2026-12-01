@@ -1,6 +1,6 @@
 # Interpolated Yield Curve (I Curve)
 
-The Interpolated [Yield Curve](../y/yard.md) (I Curve) is a crucial concept in the fields of [finance](../f/finance.md), specifically in [bond](../b/bond.md) pricing and fixed-[income](../i/income.md) trading. It represents a graphical model that plots the yields of bonds with varying maturities but similar [credit](../c/credit.md) quality. Essentially, it offers a visual and analytical means to understand the relationship between the [yield](../y/yield.md) (the [return](../r/return.md) an [investor](../i/investor.md) can expect) and the time to [maturity](../m/maturity.md) of different bonds.
+The Interpolated [Yield Curve](../y/yield_curve.md) (I Curve) is a crucial concept in the fields of [finance](../f/finance.md), specifically in [bond](../b/bond.md) pricing and fixed-[income](../i/income.md) trading. It represents a graphical model that plots the yields of bonds with varying maturities but similar [credit](../c/credit.md) quality. Essentially, it offers a visual and analytical means to understand the relationship between the [yield](../y/yield.md) (the [return](../r/return.md) an [investor](../i/investor.md) can expect) and the time to [maturity](../m/maturity.md) of different bonds.
 
 ## Definition of I Curve
 
@@ -25,6 +25,7 @@ The I Curve can display either zero-coupon [yield](../y/yield.md) curves or par 
 ### Linear Interpolation
 
 Linear [interpolation](../i/interpolation.md) is the simplest form, connecting two adjacent data points with a straight line. The formula is:
+<!-- formula-chart: yield-curve-interpolation -->
 \[ y(x) = y_1 + (y_2 - y_1) \frac{(x - x_1)}{(x_2 - x_1)} \]
 Where:
 - \( y(x) \) is the interpolated [yield](../y/yield.md) at \( x \)
@@ -34,14 +35,18 @@ Where:
 ### Spline Interpolation
 
 Spline [interpolation](../i/interpolation.md) uses piecewise polynomials to ensure smoothness at the data points. The cubic spline is a common choice:
-\[ S(x) = a_i + b_i (x - x_i) + c_i (x - x_i)^2 + d_i (x - x_i)^3 \]
+<!-- formula-chart: yield-curve-interpolation -->
+\[ S(x) = a_i + b_i\cdot (x - x_i) + c_i\cdot (x - x_i)^2 + d_i\cdot (x - x_i)^3 \]
 Where:
 - \( a_i, b_i, c_i, \) and \( d_i \) are coefficients determined to ensure the curve is smooth.
 
 ### Polynomial Interpolation
 
 Polynomial [interpolation](../i/interpolation.md) fits a single polynomial to the entire dataset, which can sometimes introduce oscillations. The Lagrange polynomial is a notable example:
+<!-- formula-chart: yield-curve-interpolation -->
 \[ L(x) = \sum_{i=0}^{n} \left( y_i \prod_{j=0, j \neq i}^{n} \frac{(x - x_j)}{(x_i - x_j)} \right) \]
+
+{% include formula_chart.html id="yield-curve-interpolation" %}
 
 ## Applications in Finance
 

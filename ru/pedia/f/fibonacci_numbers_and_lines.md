@@ -11,12 +11,16 @@
 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144,...
 
 Математически это выражается как:
-F(n) = F(n-1) + F(n-2)
+<!-- formula-chart: fibonacci-sequence -->
+\[ F(n)=F(n-1)+F(n-2) \]
 
 для n >= 2 с начальными условиями:
-F(0) = 0, F(1) = 1
+<!-- formula-chart: fibonacci-sequence -->
+\[ F(0)=0,\qquad F(1)=1 \]
 
 Эти числа обладают уникальными свойствами, и коэффициенты, полученные из этой последовательности, составляют основу уровней коррекции и расширения Фибоначчи, используемых в торговле.
+
+{% include formula_chart.html id="fibonacci-sequence" %}
 
 ## Коэффициенты Фибоначчи
 
@@ -47,6 +51,18 @@ F(0) = 0, F(1) = 1
 
 Алгоритмические стратегии, включающие эти уровни, могут устанавливать цели по прибыли на этих расширениях, активируя автоматические действия продажи или покупки.
 
+Для движения от \(A\) до \(B\) коррекция на долю \(r\) отмеряется от \(B\) к \(A\). На графике также показана проекция расширения с долей \(e\) от \(A\).
+
+<!-- formula-chart: RollingFibonacciLevels -->
+
+\[ L_{\mathrm{ret}}=B+r(A-B) \]
+
+<!-- formula-chart: RollingFibonacciLevels -->
+
+\[ L_{\mathrm{ext}}=A+e(B-A) \]
+
+{% include indicator_chart.html id="RollingFibonacciLevels" %}
+
 ### Практический пример
 
 Например, в нисходящем тренде, если цена актива начинает корректироваться вверх:
@@ -66,28 +82,12 @@ F(0) = 0, F(1) = 1
 Вот упрощенный пример псевдокода, демонстрирующий, как коррекция Фибоначчи может быть включена в стратегию алгоритмической торговли:
 
 ```python
-def calculate_fibonacci_levels(high, low):
-    difference = high - low
-    fibonacci_levels = [high - difference * level for level in [0.236, 0.382, 0.5, 0.618, 0.786]]
-    return fibonacci_levels
 
-def trading_strategy(current_price, high, low):
-    fibonacci_levels = calculate_fibonacci_levels(high, low)
+def fibonacci_levels(start, end):
+    ratios = [0.236, 0.382, 0.5, 0.618, 0.786]
+    return {ratio: end + ratio * (start - end) for ratio in ratios}
 
-    for level in fibonacci_levels:
-        if current_price <= level:
-            trigger_buy_signal()
-            break
-        elif current_price >= high:
-            trigger_sell_signal()
-            break
-
-# Предположим, что эти цены получены из исторических данных
-high_price = 100
-low_price = 80
-current_market_price = 90
-
-trading_strategy(current_market_price, high_price, low_price)
+print(fibonacci_levels(80, 100))
 ```
 
 ## Использование в реальной практике

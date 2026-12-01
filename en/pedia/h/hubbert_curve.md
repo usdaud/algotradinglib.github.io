@@ -12,7 +12,7 @@ In 1956, M. King Hubbert introduced the Hubbert Curve in a paper titled "Nuclear
 
 The Hubbert Curve is derived from a logistic growth function, typically represented by:
 
-\[ Q(t) = \frac{1}{1 + e^{(-k(t-t_0))}} \]
+\[ Q(t) = \frac{1}{1 + e^{(-k\cdot(t-t_0))}} \]
 
 - \( Q(t) \) is the quantity of resource produced by time \( t \).
 - \( e \) is the base of the natural logarithm.

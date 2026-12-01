@@ -48,21 +48,19 @@ Weyerhaeuser is a key company in the timber and wood products sector. They manag
 
 ## Mathematical Formulations
 
-In economic theories, [joint](../j/joint.md) [supply](../s/supply.md) is often represented using [supply](../s/supply.md) functions and [equilibrium models](../e/equilibrium_models_in_trading.md). Let \( Q_A \) and \( Q_B \) represent the quantities of two jointly supplied products A and B, respectively. The production function could be represented as:
+Consider a process with common input \(L\) and fixed yields \(k_A\) and \(k_B\). Each yield is the output per unit of input and may differ by product.
 
-\[ Q_A = f(A, B) \]
-\[ Q_B = g(A, B) \]
+<!-- formula-chart: joint-output -->
 
-where \( A \) and \( B \) are the inputs used in producing the goods. The interrelationship between these quantities indicates that the [supply](../s/supply.md) functions are not independent. More complex models incorporate multi-variable calculus and econometric models to capture the dynamics of [joint](../j/joint.md) production and [supply](../s/supply.md).
+\[ Q_A=k_A L,\qquad Q_B=k_B L \]
 
-### Example Model
+With 100 kg of input and yields of 0.7 and 0.2, the process produces 70 kg of A and 20 kg of B.
 
-Assume a simplified model where a [firm](../f/firm.md) produces beef (\(Q_B\)) and leather (\(Q_L\)). Let the outputs be related by a [joint](../j/joint.md) production function:
+<!-- formula-chart: joint-output -->
 
-\[ Q_B = kL \]
-\[ Q_L = kL \]
+\[ Q_A=0.7\cdot 100=70,\qquad Q_B=0.2\cdot100=20 \]
 
-where \( k \) is a constant representing the conversion ratio and \( L \) is the number of cows. In this model, increasing the number of cows (L) [will](../w/will.md) proportionately increase the quantities of both beef and leather, illustrating the [joint](../j/joint.md) [supply](../s/supply.md) relationship.
+{% include formula_chart.html id="joint-output" %}
 
 ## Challenges and Strategies
 

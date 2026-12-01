@@ -10,7 +10,11 @@
 
 Учитывая набор точек данных \((x_i, y_i)\) где \(i = 1,2,...,n\), целью метода наименьших абсолютных отклонений является найти коэффициенты \( \beta_0, \beta_1,..., \beta_k \), которые минимизируют функцию целей:
 
+<!-- formula-chart: quantile-regression-line -->
+
 \[ \text{Minimize} \sum_{i=1}^{n} |y_i - ( \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} +... + \beta_k x_{ik} )| \]
+
+{% include formula_chart.html id="quantile-regression-line" %}
 
 Здесь, \(y_i\) представляет наблюдаемое значение, и \( \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} +... + \beta_k x_{ik} \) - это предсказанное значение.
 

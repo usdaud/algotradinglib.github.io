@@ -9,7 +9,12 @@ Alpha represents the [excess return](../e/excess_return.md) on an investment rel
 Alpha can be calculated using the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM), which factors in the [expected return](../e/expected_return.md) of an investment, the [risk-free rate of return](../r/risk-free_rate_of_return.md), and the [return](../r/return.md) of the [market](../m/market.md).
 
 The formula for Alpha is:
-\[ \alpha = \text{R}_\text{i} - [\text{R}_\text{f} + \[beta](../b/beta.md)(\text{R}_\text{m} - \text{R}_\text{f})] \]
+<!-- formula-chart: capm-alpha -->
+
+\[ \alpha=R_i-[R_f+\beta_i\cdot(R_m-R_f)] \]
+
+{% include formula_chart.html id="capm-alpha" %}
+
 
 Where:
 - \(\text{R}_\text{i}\) is the [return](../r/return.md) on the investment.

@@ -10,7 +10,9 @@ At its core, consumer [surplus](../s/surplus.md) arises from the varying degrees
 
 Consumer [surplus](../s/surplus.md) can be visually represented on a [demand](../d/demand.md) and [supply](../s/supply.md) graph. The [demand curve](../d/demand_curve.md) slopes downward, reflecting the [law of demand](../l/law_of_demand.md) where consumers are willing to buy more of a good at lower prices. The consumer [surplus](../s/surplus.md) is shown as the area between the [demand curve](../d/demand_curve.md) and the [market price](../m/market_price.md) line, up to the quantity purchased. Mathematically, it can be expressed as:
 
-\[ CS = \int_{0}^{Q_d} D(q) dq - P \times Q_d \]
+<!-- formula-chart: linear-market-surplus -->
+
+\[ \operatorname{CS}=\int_0^Q[D(q)-P]\,dq \]
 
 Where:
 - \( CS \) is consumer [surplus](../s/surplus.md)
@@ -52,21 +54,19 @@ Governments may evaluate the impact of regulations, such as [antitrust](../a/ant
 
 ## Calculation Example
 
-Let’s consider a simple linear [demand](../d/demand.md) function where the maximum willingness to pay for a good is $100, and the [quantity demanded](../q/quantity_demanded.md) decreases uniformly with price. Suppose the [market price](../m/market_price.md) is $50, and at this price, 50 units are sold.
+For a linear inverse demand curve \(D(q)=D_0-bq\), the surplus is the area above the market price \(P\) over units \(0\) through \(Q\). When the last customer's willingness to pay equals the price, this area is triangular.
 
-1. Calculate the area of consumer [surplus](../s/surplus.md).
-2. The linear [demand](../d/demand.md) function can be expressed as: \( P = 100 - Q \)
+<!-- formula-chart: linear-market-surplus -->
 
-The consumer [surplus](../s/surplus.md) area is:
-\[ CS = \frac{1}{2} \times Base \times Height \]
-Where the base is the quantity (50 units) and the height is the difference between the highest price consumers are willing to pay (100) and the [market price](../m/market_price.md) (50).
+\[ \operatorname{CS}=(D_0-P)Q-\tfrac12 bQ^2 \]
 
-So,
-\[ CS = \frac{1}{2} \times 50 \times (100 - 50) \]
-\[ CS = \frac{1}{2} \times 50 \times 50 \]
-\[ CS = 1250 \]
+The published example uses a demand intercept of 100, slope magnitude 1, price 50 and quantity 50. The resulting consumer surplus is 1,250.
 
-Hence, the consumer [surplus](../s/surplus.md) is $1250.
+<!-- formula-chart: linear-market-surplus -->
+
+\[ \operatorname{CS}=\tfrac12\cdot50(100-50)=1250 \]
+
+{% include formula_chart.html id="linear-market-surplus" %}
 
 ## Real-World Implications
 

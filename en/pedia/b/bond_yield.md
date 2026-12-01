@@ -40,9 +40,7 @@ Applicable to callable bonds, [Yield to Call](../y/yield_to_call.md) is similar 
 ### Taxable Equivalent Yield (TEY)
 For tax-exempt bonds like [municipal bonds](../m/municipal_bonds.md), the Taxable Equivalent [Yield](../y/yield.md) can be a useful measure for comparing against taxable bonds. It is calculated by dividing the tax-exempt [yield](../y/yield.md) by one minus the [investor](../i/investor.md)'s [tax rate](../t/tax_rate.md).
 
-```
-TEY = Tax-Exempt [Yield](../y/yield.md) / (1 - [Tax Rate](../t/tax_rate.md))
-```
+\[ TEY = \text{Tax-exempt yield} / (1 - \text{Tax Rate}) \]
 
 ### Forward Rate
 The [forward rate](../f/forward_rate.md) is the [yield](../y/yield.md) on a [bond](../b/bond.md) assuming that [interest](../i/interest.md) rates [will](../w/will.md) change in line with forward rates. This is particularly useful for [floating rate notes](../f/floating_rate_notes.md).

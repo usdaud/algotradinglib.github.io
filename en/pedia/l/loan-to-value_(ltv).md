@@ -4,9 +4,7 @@
 
 [Loan](../l/loan.md)-to-[Value](../v/value.md) (LTV) ratio is a critical financial metric used primarily in the [mortgage](../m/mortgage.md) [industry](../i/industry.md), but also applicable across various types of loans. It represents the ratio of a [loan](../l/loan.md) to the [value](../v/value.md) of an [asset](../a/asset.md) purchased. The formula for calculating LTV is:
 
-```
-LTV = ([Loan](../l/loan.md) Amount / Appraised [Value](../v/value.md) of [Asset](../a/asset.md)) * 100%
-```
+\[ LTV = (\text{Loan Amount} / \text{Appraised Value of Asset}) \cdot 100\% \]
 
 For instance, if someone is purchasing a [home](../h/home.md) valued at $100,000 and they secure a [loan](../l/loan.md) for $80,000, the LTV ratio would be 80%. This ratio is fundamental in assessing the [risk](../r/risk.md) associated with the [loan](../l/loan.md), determining conditions and terms of the [loan](../l/loan.md), including [interest](../i/interest.md) rates and the requirement for [mortgage insurance](../m/mortgage_insurance.md).
 

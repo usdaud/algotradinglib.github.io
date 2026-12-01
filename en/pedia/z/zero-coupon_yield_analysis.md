@@ -63,7 +63,9 @@ Example of the bootstrapping process:
  \[ r_1 = \left( \frac{1000}{950} \right) - 1 \approx 5.26\% \]
 
  Use the [spot rate](../s/spot_rate.md) of [Bond](../b/bond.md) 1 to determine the rate for [Bond](../b/bond.md) 2:
- \[ 900 = \frac{1000}{(1 + r_2)^2} \implies r_2 = \left( \frac{1000}{900} \right)^{\frac{1}{2}} - 1 \approx 5.41\% \]
+ <!-- formula-inputs: {"inputs":{"F":1000,"P":900,"n":2},"result_format":"percent"} -->
+
+\[ r=(F/P)^{1/n}-1 \]
 
 3. **[Yield Curve](../y/yield_curve.md) Graphical Representation:**
  - Plot [bond](../b/bond.md) maturities on the x-axis.

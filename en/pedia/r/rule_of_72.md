@@ -6,9 +6,8 @@ The Rule of 72 is a straightforward and useful formula in [finance](../f/finance
 
 The Rule of 72 states that you can estimate the doubling time of an investment by dividing 72 by the annual [rate of return](../r/rate_of_return.md) (expressed as a percentage). The formula looks like this:
 
-```
-Doubling Time (in years) = 72 / Annual [Rate of Return](../r/rate_of_return.md)
-```
+<!-- formula-inputs: {"inputs":{"Annual Return (%)":8}} -->
+\[ \text{Doubling Time (years)} \approx \frac{72}{\text{Annual Return (\%)}} \]
 
 For example, if you have an investment that earns a 6% annual [interest rate](../i/interest_rate.md), the estimated time to double the investment would be approximately:
 

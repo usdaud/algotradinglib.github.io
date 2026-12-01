@@ -5,21 +5,25 @@ The [Volatility](../v/volatility.md) [Index](../i/index_instrument.md) (VIX), al
 
 ## Calculation of VIX
 
-### Methodology
-The VIX is calculated in real-time and is designed to be a forward-looking measure of [volatility](../v/volatility.md). The methodology involves averaging the [weighted](../w/weighted.md) prices of a [range](../r/range.md) of [options](../o/options.md), both calls and puts, over a broad array of strike prices, and utilizing these averages to estimate the implied [volatility](../v/volatility.md) over the next 30 days.
+### Calculation from two expiries
 
-The essential formula for the VIX is rooted in the concept of [option pricing models](../o/option_pricing_models.md), such as the [Black-Scholes model](../b/black-scholes_model.md), but it incorporates a series of [weighted averages](../w/weighted_averages_in_trading.md) that provide a broad measure of [market sentiment](../m/market_sentiment.md).
+For each expiry \(T\), Cboe computes annualized variance from the selected S&P 500 option midpoints. \(F\) is the forward index level inferred from put–call parity at the strike with the smallest absolute call–put price difference. \(K_0\) is the largest selected strike at or below \(F\).
 
-### Core Formula
-The core formula for the VIX involves a more sophisticated approach encapsulated by the following:
+<!-- formula-chart: vix-option-strips -->
 
-\[ VIX = 100 \times \sqrt{\frac{2}{\pi} \times \int_{0}^{\infty} \frac{K^2 e^{-\left(rT\right)} Q\left(K\right)}{dK}} \]
+\[ \sigma^2(T)=\frac{2e^{rT}}{T}\sum_i\frac{\Delta K_i}{K_i^2}Q(K_i)-\frac1T\left(\frac{F}{K_0}-1\right)^2 \]
 
-Where:
-- \( K \) stands for strike prices.
-- \( Q(K) \) represents the midpoint of the [bid-ask spread](../b/bid-ask_spread.md) for each [listed option](../l/listed_option.md) contract with a particular [strike price](../s/strike_price.md) \( K \).
-- \( T \) is the time to expiration.
-- \( r \) denotes the [risk](../r/risk.md)-free rate.
+{% include formula_chart.html id="vix-option-strips" %}
+
+At strikes below \(K_0\), \(Q(K_i)\) is the put midpoint. Above \(K_0\) it is the call midpoint, and at \(K_0\) it is the average of both. \(\Delta K_i\) is half the distance between the adjacent strikes, with one-sided intervals at the ends. The rate \(r\) is continuously compounded.
+
+Interpolate the two total variances \(T_i\sigma^2(T_i)\) to the target time, then annualize and take the square root.
+
+<!-- formula-chart: vix-option-strips -->
+
+\[ \mathrm{VIX}=100\sqrt{\frac{wT_1\sigma^2(T_1)+(1-w)T_2\sigma^2(T_2)}{T_*}},\quad w=\frac{T_2-T_*}{T_2-T_1},\quad T_*=30/365 \]
+
+[Cboe VIX methodology](https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf)
 
 ## Importance of VIX in Financial Markets
 

@@ -2,7 +2,9 @@
 
 In the context of both [finance](../f/finance.md) and trading, a linear relationship is a fundamental concept that helps in understanding the association between two variables. It is particularly relevant when creating [predictive models](../p/predictive_models_in_trading.md), designing algorithms, and implementing strategies that may rely on historical data patterns. In essence, a linear relationship means that the change in one variable is proportional to the change in another variable. The simplest form of this relationship is represented by the equation of a straight line:
 
-\[ y = mx + b \]
+<!-- formula-inputs: {"inputs":{"m":2,"x":3,"b":1}} -->
+
+\[ y=m\cdot x+b \]
 
 Here, \( y \) is the dependent variable, \( x \) is the independent variable, \( m \) is the slope of the line, and \( b \) is the y-intercept.
 
@@ -38,7 +40,12 @@ Where:
 
 In cases where [multiple](../m/multiple.md) factors may influence an outcome, [multiple linear regression](../m/multiple_linear_regression.md) is used. The model is represented as:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \ldots + \beta_n X_n + \epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 Where:
 - **Y**: Dependent variable.
@@ -64,7 +71,12 @@ Where:
 
 The CAPM is widely used in [finance](../f/finance.md) to determine the [expected return](../e/expected_return.md) on an [asset](../a/asset.md). The fundamental equation is:
 
+<!-- formula-chart: capm -->
+
 \[ R_i = R_f + \beta_i (R_m - R_f) \]
+
+{% include formula_chart.html id="capm" %}
+
 
 Where:
 - **\( R_i \)**: [Expected return](../e/expected_return.md) on the [asset](../a/asset.md).
@@ -76,7 +88,12 @@ Where:
 
 The [Arbitrage Pricing Theory](../a/arbitrage_pricing_theory.md) suggests that [asset](../a/asset.md) returns can be predicted using the linear relationship between various macroeconomic factors:
 
+<!-- formula-chart: factor-realized-return -->
+
 \[ R_i = \alpha_i + \beta_{i1}F_1 + \beta_{i2}F_2 + \ldots + \beta_{ik}F_k + \epsilon_i \]
+
+{% include formula_chart.html id="factor-realized-return" %}
+
 
 Where:
 - **\( R_i \)**: [Return](../r/return.md) on the [asset](../a/asset.md).

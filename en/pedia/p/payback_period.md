@@ -29,9 +29,13 @@ The calculation would proceed as follows:
 - Year 3 Cumulative [Cash Flow](../c/cash_flow.md): $5,000 + $4,000 = $9,000
 - Year 4 Cumulative [Cash Flow](../c/cash_flow.md): $9,000 + $2,000 = $11,000
 
-The investment is recovered between Year 3 ($9,000) and Year 4 ($11,000). The exact Payback Period can be interpolated:
+The investment is recovered between Year 3 ($9,000) and Year 4 ($11,000). A linear estimate assumes cash arrives uniformly during the fourth year.
 
-\[ \text{Payback Period} = 3 + \frac{(10,000 - 9,000)}{2,000} = 3 + \frac{1,000}{2,000} = 3.5 \text{ years} \]
+<!-- formula-chart: simple-payback-example -->
+
+\[ \mathrm{PBP}\approx3+\frac{10000-9000}{2000}=3.5 \]
+
+{% include formula_chart.html id="simple-payback-example" model="discounted-payback" inputs='{"valuationCashFlows":"2000\n3000\n4000\n2000","discountRate":0}' %}
 
 Therefore, the Payback Period is 3.5 years.
 
@@ -65,10 +69,10 @@ To address the limitation of ignoring the [time value](../t/time_value.md) of [m
 
 Assume the same $10,000 investment with a [discount rate](../d/discount_rate.md) of 10%. The cash inflows are discounted as follows:
 
-- Year 1: \( \frac{2000}{(1+0.10)^1} = 1,818 \)
-- Year 2: \( \frac{3000}{(1+0.10)^2} = 2,479 \)
-- Year 3: \( \frac{4000}{(1+0.10)^3} = 3,005 \)
-- Year 4: \( \frac{2000}{(1+0.10)^4} = 1,366 \)
+- Year 1: \( \frac{2000}{(1+0.10)^1} \approx 1,818 \)
+- Year 2: \( \frac{3000}{(1+0.10)^2} \approx 2,479 \)
+- Year 3: \( \frac{4000}{(1+0.10)^3} \approx 3,005 \)
+- Year 4: \( \frac{2000}{(1+0.10)^4} \approx 1,366 \)
 
 Cumulative discounted cash flows:
 

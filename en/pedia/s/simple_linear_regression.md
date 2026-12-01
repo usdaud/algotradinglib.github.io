@@ -5,7 +5,12 @@ Simple [Linear Regression](../l/linear_regression.md) is a fundamental statistic
 ## Introduction to Simple Linear Regression
 
 Understanding Simple [Linear Regression](../l/linear_regression.md) requires a solid grasp of its components, assumptions, and the mathematical principles behind the model. At its core, Simple [Linear Regression](../l/linear_regression.md) models the relationship between a dependent variable \(Y\) and an independent variable \(X\) using a linear approach:
+
+<!-- formula-chart: simple-linear-fit -->
 \[ Y = \beta_0 + \beta_1X + \epsilon \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
+
 where:
 - \(Y\) is the dependent variable (what you're trying to predict).
 - \(X\) is the independent variable (the predictor).
@@ -43,14 +48,21 @@ For Simple [Linear Regression](../l/linear_regression.md) to provide valid resul
 
 To find the coefficients \(\beta_0\) and \(\beta_1\), the [least squares method](../l/least_squares_method.md) is commonly used. This method minimizes the sum of the squared residuals, providing the best-fitting line:
 
+<!-- formula-chart: simple-linear-fit -->
 \[ \text{RSS} = \sum_{i=1}^{n} (Y_i - (\beta_0 + \beta_1X_i))^2 \]
+
+
 where \(n\) is the number of observations.
 
 Minimizing RSS involves taking partial [derivatives](../d/derivatives.md) of RSS with respect to \(\beta_0\) and \(\beta_1\), setting them to zero, and solving for both coefficients:
 
+<!-- formula-chart: simple-linear-fit -->
 \[ \beta_1 = \frac{n\sum_{i=1}^{n} (X_iY_i) - \sum_{i=1}^{n} X_i \sum_{i=1}^{n} Y_i}{n\sum_{i=1}^{n} X_i^2 - (\sum_{i=1}^{n} X_i)^2} \]
 
+<!-- formula-chart: simple-linear-fit -->
 \[ \beta_0 = \overline{Y} - \beta_1 \overline{X} \]
+
+
 
 ## Model Evaluation and Diagnostics
 
@@ -60,7 +72,10 @@ After estimating the coefficients, the performance and validity of the model can
 
 This statistic measures the proportion of the variance in the dependent variable that is predictable from the independent variable:
 
-\[ R^2 = 1 - \frac{\sum_{i=1}^{n} (Y_i - \hat{Y_i})^2}{\sum_{i=1}^{n} (Y_i - \overline{Y})^2} \]
+<!-- formula-chart: simple-linear-fit -->
+\[ R^2 = 1 - \frac{\sum_{i=1}^{n} (Y_i - \hat{Y}_i)^2}{\sum_{i=1}^{n} (Y_i - \overline{Y})^2} \]
+
+
 
 Values closer to 1 indicate a better fit, with 1 representing a perfect fit.
 
@@ -68,7 +83,10 @@ Values closer to 1 indicate a better fit, with 1 representing a perfect fit.
 
 MSE measures the average of the squares of the errors:
 
-\[ \text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (Y_i - \hat{Y_i})^2 \]
+<!-- formula-chart: simple-linear-fit -->
+\[ \text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (Y_i - \hat{Y}_i)^2 \]
+
+
 
 ### Residual Plots
 

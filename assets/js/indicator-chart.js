@@ -1,6 +1,9 @@
 (() => {
   const engine = window.SSChart;
-  const indicators = window.SSIndicators;
+  const chartUI = window.SSChartUI;
+  const indicators = window.AlgopediaIndicatorCalculations;
+  const { themeOptions, watchTheme, makeLabel, rangeControl, numberControl, seriesControl } = window.AlgopediaCharts;
+  const controlTypes = { number: numberControl, series: seriesControl };
   const histories = new Map();
 
   function loadHistory(url) {
@@ -15,122 +18,176 @@
     return histories.get(url);
   }
 
-  function themeOptions(block) {
-    const { backgroundColor, borderTopColor, color, colorScheme, fontFamily } = getComputedStyle(block);
-    return {
-      layout: { background: { type: 'solid', color: backgroundColor }, textColor: color, fontFamily },
-      grid: { vertLines: { color: borderTopColor }, horzLines: { color: borderTopColor } },
-      timeScale: { borderColor: borderTopColor },
-      rightPriceScale: { borderColor: borderTopColor },
-      crosshair: {
-        vertLine: { color: colorScheme === 'dark' ? '#8293ac' : '#65748d' },
-        horzLine: { color: colorScheme === 'dark' ? '#8293ac' : '#65748d' }
+  const periodStarts = {
+    // UTC midnight on Monday of the candle's week.
+    week: time => time - ((Math.floor(time / 86400) + 3) % 7) * 86400,
+    month: time => {
+      const date = new Date(time * 1000);
+      return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1) / 1000;
+    }
+  };
+
+  function historyForInterval(bars, interval) {
+    const startOfPeriod = periodStarts[interval];
+    if (!startOfPeriod) return bars;
+
+    const candles = new Map();
+    bars.forEach(bar => {
+      const time = startOfPeriod(bar.time);
+      const candle = candles.get(time);
+      if (candle) {
+        candle.high = Math.max(candle.high, bar.high);
+        candle.low = Math.min(candle.low, bar.low);
+        candle.close = bar.close;
+        candle.volume += bar.volume;
+      } else {
+        candles.set(time, { ...bar, time });
       }
-    };
+    });
+    return [...candles.values()];
   }
 
-  function mount(block, chart, bars, definition, locale) {
-    const isBand = definition.id === 'BollingerBands';
-    const isOscillator = definition.naturalPane === 'separate';
-    const pane = isOscillator ? chart.addPane({ height: 110, minHeight: 90 }) : chart.panes()[0];
-    const band = isBand ? pane.addSeries(engine.BandSeries, {
-      fillColor: 'rgba(76, 143, 204, .14)',
-      priceLineVisible: false,
-      lastValueVisible: false
-    }) : null;
+  function makeValues(container, outputs, labels) {
+    return outputs.map(output => {
+      const element = document.createElement('span');
+      element.className = 'indicator-chart__line-value';
+      element.dataset.chartOutput = output.id;
+      const value = document.createElement('strong');
+      value.dataset.chartValue = '';
+      element.append(labels[output.id] ?? output.name, ' ', value);
+      container.append(element);
+      return { id: output.id, element, value };
+    });
+  }
+
+  function historyDateControl(container, field, text, history) {
+    const { label } = makeLabel(container, text);
+    const input = document.createElement('input');
+    const dateKey = time => new Date(time * 1000).toISOString().slice(0, 10);
+    input.type = 'date';
+    input.name = field.id;
+    input.min = dateKey(history[0].time);
+    input.max = dateKey(history.at(-1).time);
+    input.value = input.min;
+    label.append(input);
+    return { id: field.id, input, read: () => input.validity.valid ? input.valueAsNumber / 1000 : NaN };
+  }
+
+  function mount(block, chart, bars, benchmarkBars, definition, locale) {
     const candles = chart.addSeries(engine.CandlestickSeries, {
       upColor: '#168867', wickUpColor: '#168867',
       downColor: '#cf4d60', wickDownColor: '#cf4d60',
       borderVisible: false,
       priceLineVisible: false
     });
-    candles.setData(bars);
+    const labels = window.AlgopediaCharts.chartLabels('chartLabels');
+    const defaults = JSON.parse(block.dataset.chartParameters) ?? {};
+    const presetLength = Number(block.dataset.chartLength);
+    if (Number.isSafeInteger(presetLength) && presetLength > 0) defaults.length = presetLength;
+    const initialInterval = block.dataset.historyInterval ?? 'day';
+    let history = historyForInterval(bars, initialInterval);
+    const benchmarkHistory = historyForInterval(benchmarkBars, initialInterval);
+    const lengthLimit = presetLength > 0 ? history.length : 200;
+    const fields = JSON.parse(block.dataset.chartFields);
+    const controls = block.querySelector('[data-chart-controls]');
+    const status = block.querySelector('[data-chart-status]');
+    const numbers = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+    const schema = definition.parameters.filter(parameter => !fields || fields.includes(parameter.id));
+    const parameters = schema.map(parameter => {
+      const label = labels[parameter.id] ?? parameter.name;
+      if (parameter.type === 'history-date') return historyDateControl(controls, parameter, label, history);
 
-    const output = isBand ? 'middle' : definition.outputs[0].id;
-    const line = pane.addSeries(engine.LineSeries, { lineWidth: 2, priceLineVisible: false });
-    const referenceLines = isOscillator ? definition.levels.map(price => {
-      const reference = new engine.HorizontalLine({
-        price, lineStyle: engine.LineStyle.Dashed, axisLabelVisible: true, autoscale: true
-      });
-      chart.attachPrimitive(reference, { pane, series: line });
-      return reference;
-    }) : [];
-
-    const inputs = [...block.querySelectorAll('input[type="range"]')];
+      const control = controlTypes[parameter.type] ?? rangeControl;
+      return control(controls, {
+        ...parameter,
+        max: /length/i.test(parameter.id) ? Math.min(lengthLimit, parameter.max) : parameter.max,
+        value: defaults[parameter.id] ?? parameter.defaultValue
+      }, label, locale);
+    });
+    const values = makeValues(block.querySelector('[data-chart-values]'), definition.outputs, labels);
     const dateLabel = block.querySelector('[data-chart-time]');
     const closeLabel = block.querySelector('[data-chart-close]');
-    const values = [...block.querySelectorAll('[data-chart-output]')].map(element => ({
-      id: element.dataset.chartOutput,
-      element,
-      label: element.querySelector('[data-chart-value]')
-    }));
-    const lineLabel = values.find(value => value.id === output).element;
-    const bandLabel = values.find(value => value.id === 'upper')?.element;
-    const numbers = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
-    const dates = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
-    const barsByTime = new Map(bars.map(bar => [bar.time, bar]));
-    const latest = bars.at(-1);
-    let selected = latest;
+    const intraday = initialInterval === '4h';
+    const dates = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC', timeStyle: intraday ? 'short' : undefined });
+    const pane = definition.naturalPane === 'separate'
+      ? chart.addPane({ height: 125, minHeight: 90 })
+      : chart.panes()[0];
+    const renderer = new chartUI.IndicatorRenderer(chart);
+    const settings = chartUI.IndicatorSettings.getIndicator(definition.id) ?? definition;
+    const entry = { type: definition.id, outputNames: definition.outputs.map(output => output.id), seriesRefs: [] };
+    let barsByTime;
+    let selected;
+    let latest;
     let seriesValues;
+    let colors;
+
+    function setCandles() {
+      barsByTime = new Map(history.map(bar => [bar.time, bar]));
+      latest = history.at(-1);
+      selected = latest;
+      candles.setData(history);
+    }
 
     function updateReadout() {
       const date = new Date(selected.time * 1000);
-      dateLabel.dateTime = date.toISOString().slice(0, 10);
+      dateLabel.dateTime = intraday ? date.toISOString() : date.toISOString().slice(0, 10);
       dateLabel.textContent = dates.format(date);
       closeLabel.textContent = numbers.format(selected.close);
-      values.forEach(({ id, label }) => {
-        const value = seriesValues[id].get(selected.time);
-        label.textContent = value === undefined ? '—' : numbers.format(value);
+      values.forEach(({ id, value, element }, index) => {
+        const output = seriesValues[id].get(selected.time);
+        value.textContent = Number.isFinite(output) ? numbers.format(output) : '—';
+        const color = colors[index];
+        if (color) element.style.setProperty('--indicator-output-color', color);
       });
     }
 
     function updateIndicator() {
-      const parameters = Object.fromEntries(inputs.map(input => {
-        input.parentElement.querySelector('[data-chart-param-value]').textContent = numbers.format(input.valueAsNumber);
-        return [input.name, input.valueAsNumber];
-      }));
-      const runtime = new indicators.IndicatorRuntime({ definition, parameters });
-      bars.forEach(bar => runtime.update({ time: bar.time, value: bar }, true));
-      seriesValues = Object.fromEntries(values.map(({ id }) => [
-        id, new Map(runtime.points(id).map(({ time, value }) => [time, value]))
+      entry.params = { ...defaults, ...Object.fromEntries(parameters.map(({ id, read }) => [id, read()])) };
+      const validParameters = Object.values(entry.params).every(value => typeof value !== 'number' || Number.isFinite(value));
+      const points = validParameters ? indicators.points(definition, history, entry.params, benchmarkHistory) : [];
+      const data = Object.fromEntries(entry.outputNames.map(id => [id, []]));
+      for (const { outputId, time, value, metadata } of points) {
+        if (Number.isFinite(time) && Number.isFinite(value)) data[outputId].push({ ...metadata, time, value });
+      }
+      seriesValues = Object.fromEntries(Object.entries(data).map(([id, rows]) => [
+        id, new Map(rows.map(point => [point.time, point.value]))
       ]));
-      const linePoints = Array.from(seriesValues[output], ([time, value]) => ({ time, value }));
-      line.setData(linePoints);
-      if (band) {
-        band.setData(linePoints.map(point => ({
-          ...point,
-          upper: seriesValues.upper.get(point.time),
-          lower: seriesValues.lower.get(point.time)
-        })));
+      status.textContent = labels.empty_output;
+      status.hidden = Object.values(data).some(rows => rows.length > 0);
+      if (entry.seriesRefs.length) {
+        renderer.update(entry, data, pane, settings);
+      } else {
+        entry.seriesRefs = renderer.render(entry, data, pane, settings);
+        colors = renderer.getLastColors();
+        entry.seriesRefs.forEach(series => series.applyOptions({ lastValueVisible: false, priceLineVisible: false }));
       }
       updateReadout();
     }
 
-    function updateTheme() {
-      const options = themeOptions(block);
-      chart.applyOptions(options);
-      line.applyOptions({ color: getComputedStyle(lineLabel).color });
-      if (band) {
-        const color = getComputedStyle(bandLabel).color;
-        band.applyOptions({ upperColor: color, lowerColor: color });
-      }
-      referenceLines.forEach(reference => reference.applyOptions({ color: options.crosshair.horzLine.color }));
-    }
-
+    setCandles();
     updateIndicator();
-    updateTheme();
-    const lastIndex = bars.length - 1;
-    const visible = Math.min(160, Math.max(40, Math.floor(block.clientWidth / 5)));
-    chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, lastIndex - visible), to: lastIndex + 3 });
+
+    if (!parameters.length || definition.showTimeframe) {
+      const { label } = makeLabel(controls, labels.timeframe);
+      const select = document.createElement('select');
+      select.append(new Option(labels.day, 'day'), new Option(labels.week, 'week'));
+      label.append(select);
+      select.addEventListener('change', () => {
+        const weekly = select.value === 'week';
+        history = historyForInterval(bars, select.value);
+        block.querySelector('[data-chart-interval]').textContent = weekly ? labels.weekly : labels.daily;
+        setCandles();
+        updateIndicator();
+        chart.timeScale().fitContent();
+      });
+    }
+    chart.timeScale().fitContent();
     chart.subscribeCrosshairMove(({ time }) => {
       selected = barsByTime.get(time) ?? latest;
       updateReadout();
     });
-    inputs.forEach(input => input.addEventListener('input', updateIndicator));
-    new MutationObserver(updateTheme).observe(document.documentElement, {
-      attributes: true, attributeFilter: ['data-theme']
-    });
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme);
+    parameters.forEach(({ input }) => input.addEventListener('input', updateIndicator));
+    watchTheme(block, chart);
   }
 
   async function start(block) {
@@ -141,26 +198,30 @@
     let chart;
 
     try {
-      const definition = indicators?.getIndicatorDefinition(block.dataset.indicatorChart);
-      if (!engine || !definition) throw new Error('StockSharp chart or indicator library unavailable');
-      const bars = await loadHistory(block.dataset.historyUrl);
+      const definition = indicators?.definition(block.dataset.indicatorChart);
+      if (!engine || !chartUI || !definition) throw new Error('StockSharp chart or indicator library unavailable');
+      const [bars, benchmarkBars] = await Promise.all([
+        loadHistory(block.dataset.historyUrl),
+        block.dataset.benchmarkUrl ? loadHistory(block.dataset.benchmarkUrl) : []
+      ]);
       const locale = document.documentElement.lang || 'en';
+      plot.classList.toggle('indicator-chart__plot--with-pane', definition.naturalPane === 'separate');
       plot.hidden = false;
       chart = engine.createChart(plot, {
         autoSize: true,
         ...themeOptions(block),
-        timeScale: { locale, timeZone: 'UTC', timeVisible: false },
+        timeScale: { locale, timeZone: 'UTC', timeVisible: block.dataset.historyInterval === '4h', secondsVisible: false },
         handleScroll: { mouseWheel: false },
         handleScale: { mouseWheel: false }
       });
-      mount(block, chart, bars, definition, locale);
+      mount(block, chart, bars, benchmarkBars, definition, locale);
       controls.hidden = false;
       values.hidden = false;
-      status.hidden = true;
     } catch (error) {
       chart?.remove();
       plot.hidden = true;
       status.textContent = status.dataset.error;
+      status.hidden = false;
       console.error(error);
     }
   }

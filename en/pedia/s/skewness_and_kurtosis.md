@@ -16,7 +16,14 @@ In the domain of statistical analysis and [financial modeling](../f/financial_mo
 
 The formula for [skewness](../s/skewness.md) (γ) is:
 
+<!-- formula-chart: sample-shape -->
+
 \[ \[gamma](../g/gamma.md) = \frac{n}{(n-1)(n-2)} \sum \left( \frac{x_i - \bar{x}}{s} \right)^3 \]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 where:
 - \( n \) is the number of observations,
@@ -47,7 +54,11 @@ In [algorithmic trading](../a/algorithmic_trading.md), [skewness](../s/skewness.
 
 The formula for [kurtosis](../k/kurtosis.md) (κ) is:
 
-\[ \[kappa](../k/kappa.md) = \frac{n(n + 1)}{(n - 1)(n - 2)(n - 3)} \sum \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n - 1)^2}{(n - 2)(n - 3)} \]
+<!-- formula-chart: sample-shape -->
+
+\[
+G_2 = \frac{n(n + 1)}{(n - 1)(n - 2)(n - 3)} \sum \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n - 1)^2}{(n - 2)(n - 3)}
+\]
 
 where:
 - \( n \) is the number of observations,

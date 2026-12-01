@@ -8,17 +8,21 @@ The [Central Limit Theorem](../c/central_limit_theorem_in_trading.md) can be des
 - Let \(X_1, X_2, \ldots, X_n\) be a random sample of size \(n\) drawn from a population with mean \(\mu\) and finite variance \(\sigma^2\).
 - The sample mean \(\overline{X}\) is given by:
 
- \[
- \overline{X} = \frac{1}{n} \sum_{i=1}^n X_i
- \]
+<!-- formula-chart: descriptive-statistics -->
 
-- As the sample size \(n\) becomes large, the [distribution](../d/distribution.md) of the sample mean \(\overline{X}\) approaches a [normal distribution](../n/normal_distribution_in_trading.md) with mean \(\mu\) and variance \(\frac{\sigma^2}{n}\). Mathematically, this can be expressed as:
+\[ \overline{X} = \frac{1}{n} \sum_{i=1}^n X_i \]
 
- \[
- \overline{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)
- \]
+{% include formula_chart.html id="descriptive-statistics" %}
 
-This implies that no matter what the original [distribution](../d/distribution.md) of the data is, the [sampling distribution](../s/sampling_distribution.md) of the mean [will](../w/will.md) tend to be normal if we take sufficiently large samples.
+- If the observations are independent and normally distributed, the sampling distribution is exact for every sample size.
+
+<!-- formula-chart: normal-sample-mean -->
+
+\[ \overline{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right) \]
+
+{% include formula_chart.html id="normal-sample-mean" %}
+
+For other independent, identically distributed observations with finite, positive variance, the theorem gives convergence of the standardized mean below. [MIT probability notes](https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/20b9ab92704112083d78d0af846ac13f_MIT18_175S14_Lecture15.pdf)
 
 ## Importance in Statistical Inference
 
@@ -62,21 +66,27 @@ The proof of the [Central Limit Theorem](../c/central_limit_theorem_in_trading.m
 
 1. Define the standardized sample mean:
 
-\[
-Z_n = \frac{\overline{X} - \mu}{\sigma/\sqrt{n}}
-\]
+<!-- formula-chart: bernoulli-central-limit -->
 
-2. Using the linearity of the characteristic functions, show that the characteristic function of \( Z_n \) converges to the characteristic function of the standard [normal distribution](../n/normal_distribution_in_trading.md) \( N(0,1) \), which is:
+\[ Z_n = \frac{\overline{X} - \mu}{\sigma/\sqrt{n}} \]
 
-\[
-\Phi_{Z_n}(t) = \left[ \Phi_{\left(\frac{X - \mu}{\sigma}\right)}\left(\frac{t}{\sqrt{n}}\right) \right]^n \rightarrow e^{-t^2/2}
-\]
+{% include formula_chart.html id="bernoulli-central-limit" %}
+
+Change the number of Bernoulli trials and the success probability to compare the exact CDF of the standardized count with the limiting normal CDF.
+
+2. By independence, the characteristic function of the sum is the product of the individual characteristic functions. Show that the characteristic function of \( Z_n \) converges to the characteristic function of the standard [normal distribution](../n/normal_distribution_in_trading.md) \( N(0,1) \), which is:
+
+<!-- formula-chart: bernoulli-characteristic-limit -->
+
+\[ \varphi_{Z_n}(t)=\left[\varphi_{(X-\mu)/\sigma}\!\left(\frac{t}{\sqrt n}\right)\right]^n\longrightarrow e^{-t^2/2} \]
+
+{% include formula_chart.html id="bernoulli-characteristic-limit" %}
 
 3. By Lévy's continuity theorem, the convergence in characteristic functions implies convergence in [distribution](../d/distribution.md):
 
-\[
-Z_n \xrightarrow{d} N(0,1)
-\]
+<!-- formula-chart: bernoulli-central-limit -->
+
+\[ Z_n \xrightarrow{d} N(0,1) \]
 
 This shows that \(Z_n\), and hence \(\overline{X}\), tends to a [normal distribution](../n/normal_distribution_in_trading.md) as \(n\) grows.
 

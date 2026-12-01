@@ -8,6 +8,8 @@ The output gap is defined as the difference between the actual output of an [eco
 
 In mathematical terms:
 
+<!-- formula-chart: hp-output-gap -->
+
 \[ \text{Output Gap} = \frac{(\text{Actual Output} - \text{Potential Output})}{\text{Potential Output}} \times 100 \]
 
 The output gap can be positive or negative.
@@ -24,12 +26,19 @@ There are several methods to estimate the output gap, each with its own set of a
 
 The HP filter is a widely used technique to separate the cyclical component of economic [time series](../t/time_series.md) from the [trend](../t/trend.md) component. The formula minimizes the [sum of squares](../s/sum_of_squares.md) of the gap between actual and potential output, subject to a penalty for changes in the growth rate of potential output.
 
-\[ \min \sum_{t=1}^{T} (y_t - y_t^*)^2 + \[lambda](../l/lambda.md) \sum_{t=2}^{T-1} ((y_{t+1}^* - y_{t}^*) - (y_{t}^* - y_{t-1}^*))^2 \]
+<!-- formula-chart: hp-output-gap -->
+
+\[ \min_{\{y_t^*\}}\left[\sum_{t=1}^{T}(y_t-y_t^*)^2+\lambda\sum_{t=2}^{T-1}(y_{t+1}^*-2y_t^*+y_{t-1}^*)^2\right] \]
 
 Where:
 - \(y_t\) = Actual output
 - \(y_t^*\) = [Trend](../t/trend.md) (potential) output
 - \(\[lambda](../l/lambda.md)\) = Smoothing parameter that determines the sensitivity of the [trend](../t/trend.md)
+
+The chart estimates the trend from illustrative quarterly output. Its gap is the deviation from the fitted trend as a percentage of that trend.
+
+{% include formula_chart.html id="hp-output-gap" %}
+
 
 ### 2. Production Function Approach
 

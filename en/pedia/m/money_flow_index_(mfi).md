@@ -2,33 +2,30 @@
 
 The [Money Flow](../m/money_flow.md) [Index](../i/index_instrument.md) (MFI) is a [momentum](../m/momentum.md) [indicator](../i/indicator.md) that uses both price and [volume](../v/volume.md) data to identify [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions in an [asset](../a/asset.md). It is similar to the [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md) (RSI) but includes [volume](../v/volume.md), whereas the RSI considers only price. The MFI is a useful tool for traders and investors to gauge [market sentiment](../m/market_sentiment.md) and potential [reversal](../r/reversal.md) points in the [market](../m/market.md).
 
+{% include indicator_chart.html id="MoneyFlowIndex" %}
+
 ### Calculation of MFI
 
-The MFI is calculated through a multi-step process that involves the use of typical price, [money flow](../m/money_flow.md), and [money flow](../m/money_flow.md) ratio:
+For each candle, start with typical price \(TP_t\) and raw money flow \(F_t\).
 
-1. **Typical Price (TP):**
- \[
- TP = \frac{\text{High} + \text{Low} + \text{Close}}{3}
- \]
+<!-- formula-chart: MoneyFlowIndex -->
 
-2. **Raw [Money Flow](../m/money_flow.md) (RMF):**
- \[
- RMF = TP \times \text{[Volume](../v/volume.md)}
- \]
+\[
+\begin{aligned}
+TP_t&=\frac{H_t+L_t+C_t}{3}\\
+F_t&=TP_t\cdot V_t
+\end{aligned}
+\]
 
-3. **Positive and Negative [Money Flow](../m/money_flow.md):**
- - If today's Typical Price is greater than yesterday's Typical Price, it is considered a positive [money flow](../m/money_flow.md).
- - If today's Typical Price is less than yesterday's Typical Price, it is considered a negative [money flow](../m/money_flow.md).
+For a window of \(n\) candles, sum \(F_t\) into \(P\) when typical price increases and into \(N\) when typical price falls. Both sums use positive amounts. An unchanged typical price contributes zero. The usual window is 14 candles.
 
-4. **[Money Flow](../m/money_flow.md) Ratio (MFR):**
- \[
- MFR = \frac{\text{Positive [Money Flow](../m/money_flow.md) (over 14 periods)}}{\text{Negative [Money Flow](../m/money_flow.md) (over 14 periods)}}
- \]
+If \(N>0\), the money flow ratio is \(P/N\). The equivalent MFI expression also gives 100 when \(N=0\) and \(P>0\). If both flows are zero, the chart uses zero. [TA-Lib MFI formula](https://ta-lib.org/functions/mfi.html)
 
-5. **[Money Flow](../m/money_flow.md) [Index](../i/index_instrument.md) (MFI):**
- \[
- MFI = 100 - \frac{100}{1 + MFR}
- \]
+<!-- formula-chart: MoneyFlowIndex -->
+
+\[
+\operatorname{MFI}=100\cdot\frac{P}{P+N}
+\]
 
 ### Interpretation of MFI
 
@@ -48,53 +45,15 @@ Detected divergences between the MFI and the price can serve as a signal for tra
 
 ### Example Calculation
 
-Assume the following data points (for simplicity):
+Two successive candles have highs, lows and closes of $50, $42, $46 and $48, $41, $44. Their typical prices are $46 and $133/3 respectively. On the second candle, trading volume of 220,000 gives negative money flow of $9,753,333.33 after rounding.
 
-- High: $50, Low: $42, Close: $46, [Volume](../v/volume.md): 200,000
-- High: $48, Low: $41, Close: $44, [Volume](../v/volume.md): 220,000
+Suppose positive and negative flows over the complete window total $50 million and $30 million. The ratio is exactly \(5/3\), so MFI equals 62.5.
 
-#### Step-by-Step Calculation:
+<!-- formula-inputs: {"inputs":{"P":50000000,"N":30000000}} -->
 
-1. **Typical Price (TP):**
- \[
- TP_1 = \frac{50 + 42 + 46}{3} = 46
- \]
- \[
- TP_2 = \frac{48 + 41 + 44}{3} = 44.33
- \]
-
-2. **Raw [Money Flow](../m/money_flow.md) (RMF):**
- \[
- RMF_1 = 46 \times 200000 = 9200000
- \]
- \[
- RMF_2 = 44.33 \times 220000 = 9752600
- \]
-
-3. **Positive and Negative [Money Flow](../m/money_flow.md):**
- - For TP_2 (44.33 < 46), RMF is negative
- - For TP_1 (no previous day to compare yet)
-
- Let's assume you have 14 periods and sum positive and negative [money](../m/money.md) flows accordingly.
-
-4. **[Money Flow](../m/money_flow.md) Ratio (MFR):**
- Suppose,
- \[
- \text{Sum of Positive [Money Flow](../m/money_flow.md)} = 50000000
- \]
- \[
- \text{Sum of Negative [Money Flow](../m/money_flow.md)} = 30000000
- \]
- \[
- MFR = \frac{50000000}{30000000} = 1.67
- \]
-
-5. **[Money Flow](../m/money_flow.md) [Index](../i/index_instrument.md) (MFI):**
- \[
- MFI = 100 - \frac{100}{1 + 1.67} \approx 62.5
- \]
-
- With an MFI of 62.5, the [security](../s/security.md) isn’t in [overbought](../o/overbought.md) or [oversold](../o/oversold.md) territory.
+\[
+\mathrm{MFI}=100\cdot\frac{P}{P+N}
+\]
 
 ### Practical Use Cases
 

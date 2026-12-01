@@ -9,7 +9,13 @@ Recursive modeling is a sophisticated approach increasingly used in [algorithmic
 
 Recursive modeling in trading is founded on the principle of [feedback loops](../f/feedback_loops_in_trading.md), where the output of a system is fed back into the system as input for future iterations. This allows the model to self-correct and improve over time. In mathematical terms, recursive models are often described by difference equations, where the next state of a system depends on the current state and some function of it:
 
-\[x_{t+1} = f(x_t, \[theta](../t/theta.md)) + \epsilon_t\]
+<!-- formula-chart: ar1-sample-path -->
+
+\[ x_{t+1}=f(x_t,\theta)+\epsilon_{t+1},\qquad f(x_t,\theta)=a+b x_t\quad\text{(AR(1))} \]
+
+The editable example takes the affine special case \(f(x_t,\theta)=a+b x_t\). Enter the initial value, the coefficients and one shock per observation to generate the recursive trajectory.
+
+{% include formula_chart.html id="ar1-sample-path" inputs='{"arPathIntercept":2,"arPathCoefficient":0.8}' %}
 
 Here, \(x_{t+1}\) is the state of the system at the next time step, \(f(x_t, \[theta](../t/theta.md))\) is the modeling function parameterized by \(\[theta](../t/theta.md)\), and \(\epsilon_t\) represents randomness or error in the system.
 

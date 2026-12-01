@@ -16,7 +16,7 @@ Short [interest](../i/interest.md) is usually reported semi-monthly in the Unite
 
 This calculation gives the short [interest](../i/interest.md) as a percentage. For instance, if there are 1 million [shares](../s/shares.md) of a company outstanding and 100,000 of those [shares](../s/shares.md) have been sold short, the short [interest](../i/interest.md) would be:
 
-\[ \text{Short [Interest](../i/interest.md)} = \frac{100,000}{1,000,000} \times 100 = 10\% \]
+\[ \text{Short [Interest](../i/interest.md)} = \frac{100,000}{1,000,000} \times 100\% = 10\% \]
 
 In addition to the short [interest](../i/interest.md) percentage, another useful metric is the "days to cover" or "[short interest ratio](../s/short_interest_ratio.md)," which measures the number of days it would take to cover all short positions based on the average daily trading [volume](../v/volume.md). This ratio is calculated by:
 

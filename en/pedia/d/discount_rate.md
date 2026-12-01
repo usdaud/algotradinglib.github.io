@@ -37,7 +37,11 @@ In [corporate finance](../c/corporate_finance.md), the [discount](../d/discount.
 DCF analysis is a method used to determine the [present value](../p/present_value.md) of an investment based on its expected future cash flows. The analysis involves [forecasting](../f/forecasting.md) the cash flows and then [discounting](../d/discounting.md) them back to the [present value](../p/present_value.md) using the [discount](../d/discount.md) rate.
 
 **Formula:**
-\[ \text{[Present Value](../p/present_value.md)} = \sum \left( \frac{\text{[Cash Flow](../c/cash_flow.md)}_t}{(1 + r)^t} \right) \]
+<!-- formula-chart: discounted-cash-flow-value -->
+
+\[ \text{Present Value} = \sum \left( \frac{\text{Cash Flow}_t}{(1 + r)^t} \right) \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" %}
 Where:
 - \( \text{[Cash Flow](../c/cash_flow.md)}_t \) is the [cash flow](../c/cash_flow.md) in period \( t \)
 - \( r \) is the [discount](../d/discount.md) rate

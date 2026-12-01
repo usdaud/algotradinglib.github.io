@@ -10,7 +10,11 @@ The [Parabolic SAR](../p/parabolic_sar.md) is plotted on the price chart itself 
 
 The [Parabolic SAR](../p/parabolic_sar.md) is calculated using the following formula:
 
-\[ SAR_{n+1} = SAR_n + \[alpha](../a/alpha.md) ( EP - SAR_n ) \]
+<!-- formula-chart: ParabolicSar -->
+
+\[ \widehat{\mathrm{SAR}}_{t+1}=\mathrm{SAR}_t+\alpha_t(\mathrm{EP}_t-\mathrm{SAR}_t) \]
+
+{% include indicator_chart.html id="ParabolicSar" %}
 
 Where:
 - \( SAR_{n+1} \) = the SAR [value](../v/value.md) for the next period.
@@ -20,7 +24,7 @@ Where:
 
 ### Reversal
 
-A [reversal](../r/reversal.md) occurs when the price closes below the SAR [value](../v/value.md) (in an [uptrend](../u/uptrend.md)) or above it (in a [downtrend](../d/downtrend.md)). When this happens, the SAR switches sides.
+Before using the tentative value, the algorithm bounds it against recent lows in a rising trend or recent highs in a falling trend. A reversal moves the indicator to the other side of the price and resets its acceleration.
 
 ## Parameters and Customization
 

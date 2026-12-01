@@ -75,7 +75,7 @@ Closely related to NII, the [Net Interest Margin](../n/net_interest_margin.md) (
 
 Using the previous example with NII of $3 million, suppose the average earning assets of the [bank](../b/bank.md) are $50 million.
 
-\[ \text{NIM} = \left( \frac{3,000,000}{50,000,000} \right) \times 100 = 6\% \]
+\[ \text{NIM} = \left( \frac{3,000,000}{50,000,000} \right) \times 100\% = 6\% \]
 
 This 6% NIM indicates that for every dollar of earning assets, the [bank](../b/bank.md) earns 6 cents in net [interest](../i/interest.md).
 

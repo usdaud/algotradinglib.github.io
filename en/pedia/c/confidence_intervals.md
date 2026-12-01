@@ -14,18 +14,19 @@ A [confidence interval](../c/confidence_interval.md) is a [range](../r/range.md)
 
 ## Calculation of Confidence Intervals
 
-For the mean of a normally distributed population, the [confidence interval](../c/confidence_interval.md) is calculated using the formula:
-\[ \text{[Confidence Interval](../c/confidence_interval.md)} = \bar{x} \pm z \left( \frac{\sigma}{\sqrt{n}} \right) \]
+For \(n\) independent observations from a normal population, write \(\bar x\) for the sample mean and \(1-\alpha\) for the confidence level. When the population standard deviation \(\sigma\) is known, use the normal quantile \(z_{1-\alpha/2}\).
 
-Here,
-- \( \bar{x} \) is the sample mean.
-- \( z \) is the [z-value](../z/z-value_in_trading.md) from the standard [normal distribution](../n/normal_distribution_in_trading.md) corresponding to the desired confidence level.
-- \( \sigma \) is the population [standard deviation](../s/standard_deviation.md).
-- \( n \) is the sample size.
+<!-- formula-chart: mean-z-interval -->
 
-When the population [standard deviation](../s/standard_deviation.md) (\( \sigma \)) is unknown, it is often estimated using the sample [standard deviation](../s/standard_deviation.md) (\( s \)), and the t-[distribution](../d/distribution.md) is used instead of the z-[distribution](../d/distribution.md):
-\[ \text{[Confidence Interval](../c/confidence_interval.md)} = \bar{x} \pm t \left( \frac{s}{\sqrt{n}} \right) \]
-where \( t \) is the t-[value](../v/value.md) from the t-[distribution](../d/distribution.md).
+\[ \mathrm{CI}_z=\bar x\pm z_{1-\alpha/2}\cdot\frac{\sigma}{\sqrt{n}} \]
+
+{% include formula_chart.html id="mean-z-interval" %}
+
+When the population standard deviation is unknown, use the sample standard deviation \(s\) together with the Student quantile for \(n-1\) degrees of freedom.
+
+<!-- formula-chart: mean-t-interval -->
+
+\[ \mathrm{CI}_t=\bar x\pm t_{1-\alpha/2,n-1}\cdot\frac{s}{\sqrt{n}} \]
 
 ## Application in Algorithmic Trading
 
@@ -45,7 +46,7 @@ Traders use historical data to estimate future returns. By calculating the [conf
 
 ### Performance Evaluation
 
-When comparing [multiple](../m/multiple.md) [trading strategies](../t/trading_strategies.md), confidence intervals can help determine if the difference in performance is statistically significant. A non-overlapping [confidence interval](../c/confidence_interval.md) for the returns of two strategies generally indicates a statistically significant difference.
+To compare strategies formally, estimate a confidence interval for the difference in mean returns. Use paired return differences when both strategies are evaluated on the same dates and the differences meet the sampling assumptions.
 
 ### Anomaly Detection
 
@@ -55,29 +56,35 @@ Confidence intervals can be used to detect anomalies or outliers in trading data
 
 ### Example 1: Estimating Returns
 
-Consider a [trader](../t/trader.md) who has developed a new [algorithmic trading](../a/algorithmic_trading.md) strategy. To estimate the mean [return](../r/return.md) of the strategy, the [trader](../t/trader.md) collects daily returns over a period of 50 trading days, yielding a sample mean [return](../r/return.md) (\( \bar{x} \)) of 1.5% and a sample [standard deviation](../s/standard_deviation.md) (\( s \)) of 2%.
+The sample mean is 1.5%, the sample standard deviation is 2%, and there are 50 observations. The two-sided 95% interval uses the 0.975 quantile with 49 degrees of freedom, about 2.00958.
 
-To calculate the [95% confidence interval](../1/95%_confidence_interval.md) for the mean [return](../r/return.md):
-\[ \text{[Confidence Interval](../c/confidence_interval.md)} = 1.5 \% \pm t_{0.025,49} \left( \frac{2\%}{\sqrt{50}} \right) \]
-Looking up the t-[value](../v/value.md) for 95% confidence and 49 [degrees of freedom](../d/degrees_of_freedom.md), we get \( t_{0.025,49} \approx 2.009 \):
-\[ \text{[Confidence Interval](../c/confidence_interval.md)} = 1.5 \% \pm 2.009 \left( \frac{2\%}{\sqrt{50}} \right) \approx 1.5 \% \pm 0.57 \% \]
-Thus, the [95% confidence interval](../1/95%_confidence_interval.md) for the mean [return](../r/return.md) is approximately \( 0.93\% \) to \( 2.07\% \).
+<!-- formula-chart: mean-t-interval -->
+
+\[ \mathrm{CI}=1.5\%\pm t_{0.975,49}\cdot\frac{2\%}{\sqrt{50}} \]
+
+The limits are about 0.93% and 2.07%.
+
+{% include formula_chart.html id="mean-t-interval" %}
 
 ### Example 2: Comparing Strategies
 
-Suppose a [trader](../t/trader.md) wants to compare two different [trading algorithms](../t/trading_algorithms.md). The returns of the first algorithm have a sample mean of 2% and a sample [standard deviation](../s/standard_deviation.md) of 1.5%, based on 30 days of data. The second algorithm has a sample mean [return](../r/return.md) of 2.5% and a sample [standard deviation](../s/standard_deviation.md) of 1.2%, also based on 30 days of data.
+Two strategies each have 30 daily returns. The first has a sample mean of 2% and standard deviation of 1.5%. The second has a sample mean of 2.5% and standard deviation of 1.2%.
 
-Calculate the 95% confidence intervals for both algorithms:
+Both 95% intervals use \(t_{0.975,29}\approx2.04523\). Enter means and standard deviations in percentage points.
 
-**First Algorithm:**
-\[ \text{CI}_1 = 2\% \pm t_{0.025,29} \left( \frac{1.5\%}{\sqrt{30}} \right) \approx 2\% \pm 2.045 \left( \frac{1.5\%}{\sqrt{30}} \right) \approx 2\% \pm 0.56\% \]
-Thus, the [95% confidence interval](../1/95%_confidence_interval.md) is \( 1.44\% \) to \( 2.56\% \).
+<!-- formula-chart: mean-t-interval-strategy-a -->
 
-**Second Algorithm:**
-\[ \text{CI}_2 = 2.5\% \pm t_{0.025,29} \left( \frac{1.2\%}{\sqrt{30}} \right) \approx 2.5\% \pm 2.045 \left( \frac{1.2\%}{\sqrt{30}} \right) \approx 2.5\% \pm 0.45\% \]
-Thus, the [95% confidence interval](../1/95%_confidence_interval.md) is \( 2.05\% \) to \( 2.95\% \).
+\[ \mathrm{CI}_1=2\%\pm t_{0.975,29}\cdot\frac{1.5\%}{\sqrt{30}} \]
 
-Since the confidence intervals overlap, the difference in the mean returns of the two algorithms is not statistically significant at the 95% confidence level.
+{% include formula_chart.html id="mean-t-interval-strategy-a" model="mean-t-interval" inputs='{"meanEstimate":2,"meanDeviation":1.5,"meanSampleCount":30}' %}
+
+<!-- formula-chart: mean-t-interval-strategy-b -->
+
+\[ \mathrm{CI}_2=2.5\%\pm t_{0.975,29}\cdot\frac{1.2\%}{\sqrt{30}} \]
+
+{% include formula_chart.html id="mean-t-interval-strategy-b" model="mean-t-interval" inputs='{"meanEstimate":2.5,"meanDeviation":1.2,"meanSampleCount":30}' %}
+
+The individual intervals are approximately 1.44%–2.56% and 2.05%–2.95%. A formal comparison uses the interval for their difference.
 
 ## Advantages and Disadvantages
 

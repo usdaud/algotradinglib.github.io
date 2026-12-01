@@ -14,29 +14,29 @@ The empirical rule pertains to normal distributions, a type of continuous [proba
 
 ## Formula
 
-For a [normal distribution](../n/normal_distribution_in_trading.md) with mean μ and [standard deviation](../s/standard_deviation.md) σ, the empirical rule can be summarized as:
+For a normal variable \(X\) with mean \(\mu\) and standard deviation \(\sigma>0\), let \(\Phi\) denote the standard normal cumulative distribution function.
 
-- 68% of observations lie within the [range](../r/range.md) [μ - σ, μ + σ].
-- 95% of observations lie within the [range](../r/range.md) [μ - 2σ, μ + 2σ].
-- 99.7% of observations lie within the [range](../r/range.md) [μ - 3σ, μ + 3σ].
+<!-- formula-chart: normal-sigma-range -->
 
-Mathematically, this can be represented as:
+\[ P(\mu-k\sigma\le X\le\mu+k\sigma)=2\Phi(k)-1,\qquad k\ge0 \]
 
-\[ P(\mu - σ \leq X \leq μ + σ) \approx 0.68 \]
+<!-- formula-chart: normal-sigma-range -->
 
-\[ P(\mu - 2σ \leq X \leq μ + 2σ) \approx 0.95 \]
+\[ P(\mu-\sigma\le X\le\mu+\sigma)\approx68.27\% \]
 
-\[ P(\mu - 3σ \leq X \leq μ + 3σ) \approx 0.997 \]
+<!-- formula-chart: normal-sigma-range -->
 
-Where \( X \) represents the [value](../v/value.md) of the normally distributed variable.
+\[ P(\mu-2\sigma\le X\le\mu+2\sigma)\approx95.45\% \]
+
+<!-- formula-chart: normal-sigma-range -->
+
+\[ P(\mu-3\sigma\le X\le\mu+3\sigma)\approx99.73\% \]
 
 ## Example
 
-Consider a dataset of students' math scores which are normally distributed with a mean (μ) of 70 and a [standard deviation](../s/standard_deviation.md) (σ) of 10. Using the empirical rule:
+The calculator starts with a mean of 70 and a standard deviation of 10. For \(k=1,2,3\) the corresponding score ranges are 60–80, 50–90 and 40–100.
 
-- About 68% of students scored between 60 (70-10) and 80 (70+10).
-- About 95% of students scored between 50 (70-20) and 90 (70+20).
-- About 99.7% of students scored between 40 (70-30) and 100 (70+30).
+{% include formula_chart.html id="normal-sigma-range" inputs='{"sigmaDistance":1}' %}
 
 ## How It's Used
 

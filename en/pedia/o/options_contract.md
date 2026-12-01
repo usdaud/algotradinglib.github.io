@@ -25,22 +25,30 @@ Understanding the key components of an [options](../o/options.md) contract is cr
 
 The [valuation](../v/valuation.md) of [options](../o/options.md) is complex and typically accomplished through various [mathematical models](../m/mathematical_models_in_trading.md). The most widely used models include:
 
-- **[Black-Scholes Model](../b/black-scholes_model.md)**: A mathematical model that provides a theoretical estimate of European-style [options](../o/options.md). The formula takes into account factors such as the current stock price, the option's [strike price](../s/strike_price.md), the time to expiration, [risk](../r/risk.md)-free [interest](../i/interest.md) rates, and the [asset](../a/asset.md)'s [volatility](../v/volatility.md).
+**[Black–Scholes model](../b/black-scholes_model.md)**. For a European call with no dividends, \(N\) denotes the standard normal cumulative distribution.
 
- ```math
- C = S_0N(d_1) - Ke^{-rt}N(d_2)
- ```
- where:
- - \( d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)t}{\sigma\sqrt{t}} \)
- - \( d_2 = d_1 - \sigma\sqrt{t} \)
+<!-- formula-chart: black-scholes-call -->
+\[ C=S_0\cdot N(d_1)-K\cdot e^{-r\cdot t}\cdot N(d_2) \]
 
-- **[Binomial Option Pricing Model](../b/binomial_option_pricing_model.md)**: A flexible model that uses a tree of potential future prices where each node represents a potential price of the [underlying asset](../u/underlying_asset.md) at a given point in time until the option expires.
+<!-- formula-chart: black-scholes-call -->
+\[ d_1=\frac{\ln(S_0/K)+(r+\sigma^2/2)\cdot t}{\sigma\cdot\sqrt{t}} \]
 
- ```math
- C = \frac{pC_u + (1 - p)C_d}{1 + r}
- ```
- where:
- - \( p = \frac{e^{(\mu - r) \[Delta](../d/delta.md) t} - d}{u - d} \)
+<!-- formula-chart: black-scholes-call -->
+\[ d_2=d_1-\sigma\cdot\sqrt{t} \]
+
+{% include formula_chart.html id="black-scholes-call" %}
+
+**[Binomial option pricing](../b/binomial_option_pricing_model.md)**. For one step, \(u\) and \(d\) are the gross up and down factors, \(r_s\) is the simple risk-free rate per step, and \(C_u,C_d\) are the option values after the step.
+
+<!-- formula-chart: binomial-options -->
+\[ p=\frac{1+r_s-d}{u-d} \]
+
+<!-- formula-chart: binomial-options -->
+\[ C=\frac{p\cdot C_u+(1-p)\cdot C_d}{1+r_s} \]
+
+The tree below converts an annual continuously compounded rate \(r\) to a simple per-step rate \(r_s=e^{r\Delta t}-1\).
+
+{% include formula_chart.html id="binomial-options" inputs='{"timeSteps":1}' %}
 
 ## Strategies Involving Options
 

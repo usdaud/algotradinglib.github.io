@@ -6,10 +6,12 @@ The Average [Annual Return](../a/annual_return.md), often abbreviated as AAR, is
 
 ### Definition
 
-AAR is defined as the average amount of [money](../m/money.md) an investment has made or lost each year over a specified period. It effectively provides a snapshot of the investment's performance, making it easy for investors to compare it against benchmarks or other investments.
+AAR is the arithmetic average of the annual percentage returns. The annual returns quantify the amount of [money](../m/money.md) an investment has made or lost each year over a specified period. It effectively provides a snapshot of the investment's performance, making it easy for investors to compare it against benchmarks or other investments.
 
 Mathematically, AAR is calculated using the following formula:
-\[ \text{AAR} = \frac{1}{N} \sum_{i=1}^{N} R_i \]
+<!-- formula-chart: annual-return-sequence -->
+
+\[ \mathrm{AAR}=\frac1N\sum_{i=1}^{N}R_i \]
 
 Where:
 - \(N\) is the number of years.
@@ -26,7 +28,11 @@ Where:
 
 Consider a trading algorithm that yields the following annual returns over a five-year period: 8%, 12%, -5%, 15%, and 10%. To calculate the AAR:
 
-\[ \text{AAR} = \frac{1}{5} (8\% + 12\% - 5\% + 15\% + 10\%) = \frac{1}{5} (40\%) = 8\% \]
+<!-- formula-chart: annual-return-sequence -->
+
+\[ \mathrm{AAR}=\frac{8\%+12\%-5\%+15\%+10\%}{5}=8\% \]
+
+{% include formula_chart.html id="annual-return-sequence" %}
 
 This tells us that the trading algorithm has an average [annual return](../a/annual_return.md) of 8% over the specified period.
 
@@ -45,7 +51,11 @@ Compound Annual Growth Rate (CAGR) is often compared with AAR:
 ### CAGR Definition
 
 CAGR represents the mean annual growth rate of an investment over a specified period of time longer than one year. It is calculated using the following formula:
-\[ \text{CAGR} = \left( \frac{V_f}{V_i} \right)^{\frac{1}{t}} - 1 \]
+<!-- formula-chart: compound-growth -->
+
+\[ \mathrm{CAGR}=\left(\frac{V_f}{V_i}\right)^{1/t}-1 \]
+
+{% include formula_chart.html id="compound-growth" inputs='{"initialValue":1000,"endingValue":1453.6368,"growthYears":5}' %}
 
 Where:
 - \(V_f\) is the final [value](../v/value.md).
@@ -55,7 +65,7 @@ Where:
 ### Differences
 
 1. **[Compounding](../c/compounding.md)**: CAGR accounts for the [compounding](../c/compounding.md) of returns, showing a smoothed annual growth rate.
-2. **[Return](../r/return.md) Path**: AAR ignores the path of returns, while CAGR considers the geometric progression leading to the final [value](../v/value.md).
+2. **Inputs.** AAR uses each annual return. CAGR uses the total compounded growth and the number of years.
 
 For example, using the same returns series from earlier, the CAGR can be calculated assuming an initial investment of $1,000:
 
@@ -66,9 +76,11 @@ Year 4: $1,149.12 \times (1 + 0.15) = $1,321.49
 Year 5: $1,321.49 \times (1 + 0.10) = $1,453.64
 
 So,
-\[ \text{CAGR} = \left( \frac{1453.64}{1000} \right) ^ \frac{1}{5} - 1 = 7.76\% \]
+<!-- formula-chart: annual-return-sequence -->
 
-While AAR was 8%, CAGR is lower at 7.76%, showing how [compounding](../c/compounding.md) affects the average rate.
+\[ \mathrm{CAGR}=\left(\frac{1453.6368}{1000}\right)^{1/5}-1\approx7.77\% \]
+
+While AAR was 8%, CAGR is lower at 7.77%, showing how [compounding](../c/compounding.md) affects the average rate.
 
 ## Application in Algorithmic Trading
 

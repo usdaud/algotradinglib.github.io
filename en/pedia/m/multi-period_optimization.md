@@ -32,7 +32,11 @@ Mathematically, multi-period [optimization](../o/optimization.md) models can be 
 
 [Dynamic programming](../d/dynamic_programming_in_trading.md) breaks down the multi-period [optimization](../o/optimization.md) problem into simpler sub-problems. The Bellman equation expresses the principle of optimality, providing a recursive solution:
 
-\[ V_t(x_t) = \max_{a_t \in A_t} \left( r_t(x_t, a_t) + \[beta](../b/beta.md) E_t[V_{t+1}(x_{t+1})] \right) \]
+<!-- formula-chart: markov-decision-values -->
+
+\[ V_t(x_t) = \max_{a_t \in A_t} \left( r_t(x_t, a_t) + \beta E_t[V_{t+1}(x_{t+1})] \right) \]
+
+{% include formula_chart.html id="markov-decision-values" %}
 
 Where:
 - \( V_t(x_t) \) is the [value](../v/value.md) function at time \(t\) given state \(x_t\),
@@ -43,21 +47,37 @@ Where:
 
 ### Stochastic Control Approach
 
-Another method involves [stochastic control](../s/stochastic_control.md), where [asset](../a/asset.md) prices and portfolio weights are modeled as [stochastic processes](../s/stochastic_processes.md).
+Consider wealth \(X_t\), a risky allocation \(w_t\) and an annual consumption flow \(c_t\). For a risk-free rate \(r\), risky drift \(\mu\), and volatility \(\sigma\), wealth follows
 
-Consider the state variable \( X_t \) evolving according to:
+<!-- formula-chart: merton-consumption-portfolio -->
 
-\[ dX_t = (\alpha_t X_t - C_t) dt + \sigma_t X_t dW_t \]
+\[
+dX_t=\big([r+w_t(\mu-r)]X_t-c_t\big)\,dt+w_t\sigma X_t\,dW_t.
+\]
 
-Where:
-- \( \alpha_t \) is the drift term,
-- \( \sigma_t \) is the [volatility](../v/volatility.md),
-- \( W_t \) is the Wiener process,
-- \( C_t \) are the consumption or cost terms.
+The finite-horizon example maximizes discounted CRRA utility of consumption and terminal wealth, with \(u(x)=x^{1-\gamma}/(1-\gamma)\) or \(u(x)=\log x\) at \(\gamma=1\).
 
-The objective is to maximize the [expected utility](../e/expected_utility.md) function over the [investment horizon](../i/investment_horizon.md):
+<!-- formula-chart: merton-consumption-portfolio -->
 
-\[ \max_{\{\alpha_t, C_t\}} E \left[ \int_0^T U(X_t, C_t) dt \right] \]
+\[
+\sup_{w,c}\mathbb E\!\left[\int_0^T e^{-\rho t}u(c_t)\,dt+\eta e^{-\rho T}u(X_T)\right].
+\]
+
+For fixed parameters, the solution uses a constant risky allocation and a time-varying fraction of wealth consumed per year.
+
+<!-- formula-chart: merton-consumption-portfolio -->
+
+\[
+\begin{aligned}
+w_t^*&=\frac{\mu-r}{\gamma\sigma^2},\qquad c_t^*=\frac{X_t}{g(t)},\
+\kappa&=\frac{\rho-(1-\gamma)\bigl[r+(\mu-r)^2/(2\gamma\sigma^2)\bigr]}{\gamma},\
+g(t)&=\eta^{1/\gamma}e^{-\kappa(T-t)}+\int_0^{T-t}e^{-\kappa s}\,ds.
+\end{aligned}
+\]
+
+{% include formula_chart.html id="merton-consumption-portfolio" %}
+
+The chart shows expected wealth and consumption under this policy as time elapses. The model holds investment opportunities fixed and permits borrowing and short sales. [Merton’s continuous-time portfolio model](https://dspace.mit.edu/entities/publication/45b93de3-551e-475d-9d42-4724ecd84484)
 
 ## It's implications
 

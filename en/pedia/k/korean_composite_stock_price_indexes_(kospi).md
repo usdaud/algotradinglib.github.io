@@ -28,7 +28,11 @@ The KOSPI includes companies from a broad [range](../r/range.md) of industries s
 
 The KOSPI is a [market capitalization](../m/market_capitalization.md)-[weighted](../w/weighted.md) [index](../i/index_instrument.md). This means that each constituent stock is [weighted](../w/weighted.md) according to its [market capitalization](../m/market_capitalization.md), calculated by multiplying the share price by the number of outstanding [shares](../s/shares.md). The formula for calculating the [index](../i/index_instrument.md) [value](../v/value.md) is:
 
-\[ \text{KOSPI} = \left( \frac{\sum (\text{Current [Market](../m/market.md) Cap of Constituents})}{\sum (\text{Base [Market](../m/market.md) Cap of Constituents})} \right) \times 100 \]
+<!-- formula-chart: divisor-weighted-index -->
+
+\[ \mathrm{KOSPI}_t=\frac{\sum_iP_{i,t}Q_{i,t}}{D_t},\qquad D_t=\frac{\text{adjusted base capitalization}}{100} \]
+
+{% include formula_chart.html id="divisor-weighted-index" %}
 
 ## Major Variants
 

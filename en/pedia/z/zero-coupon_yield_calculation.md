@@ -43,7 +43,7 @@ YTM = \left( 1.25 \right)^{0.20} - 1 \]
 YTM = 1.045639 - 1 \]
 
 \[
-YTM = 0.045639 \text{ or } 4.56\%
+YTM = 0.045639 \approx 4.56\%
 \]
 
 Therefore, the [yield to maturity](../y/yield_to_maturity.md) on this [zero-coupon bond](../z/zero-coupon_bond.md) is 4.56%.

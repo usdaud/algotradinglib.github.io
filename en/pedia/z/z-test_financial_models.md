@@ -54,7 +54,9 @@ Suppose you are analyzing the returns of a stock. You want to determine if the m
  - Sample size (n) = 50
 
 3. **Calculate the [Z-Score](../z/z-score.md)**:
- \[ Z = \frac{(X̄ - μ₀)}{(\sigma/\sqrt{n})} = \frac{(0.02 - 0)}{(0.05/\sqrt{50})} = 2.828 \]
+ <!-- formula-inputs: {"inputs":{"m":0.02,"μ_0":0,"σ":0.05,"n":50}} -->
+
+\[ Z=\frac{m-\mu_0}{\sigma/\sqrt{n}} \]
 
 4. **Find the p-[Value](../v/value.md)**:
  - Using Z-tables or statistical software, you find the p-[value](../v/value.md). For Z = 2.828, p = 0.0047.

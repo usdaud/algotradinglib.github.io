@@ -28,9 +28,7 @@ Where:
 
 Suppose an [investor](../i/investor.md) is considering purchasing a zero coupon [bond](../b/bond.md) with a [face value](../f/face_value.md) of $1,000, maturing in 10 years, with a [yield to maturity](../y/yield_to_maturity.md) of 5%. The [valuation](../v/valuation.md) would be:
 
-\[ P = \frac{1000}{(1 + 0.05)^{10}} \]
-\[ P = \frac{1000}{1.62889} \]
-\[ P = 613.91 \]
+\[ P = \frac{1000}{(1 + 0.05)^{10}}\approx 613.91 \]
 
 Thus, the current price of the [bond](../b/bond.md) would be approximately $613.91.
 

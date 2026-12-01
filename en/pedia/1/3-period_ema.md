@@ -2,13 +2,14 @@
 
 The 3-Period Exponential Moving Average (EMA) is a popular [technical analysis](../t/technical_analysis.md) tool used in various [trading strategies](../t/trading_strategies.md) to help identify [market](../m/market.md) trends and signals. Unlike the Simple Moving Average (SMA), which gives [equal weight](../e/equal_weight.md) to all data points in the period, the EMA assigns more weight to recent data points, thereby reacting more quickly to price changes.
 
+{% include indicator_chart.html id="ema" length="3" %}
+
 ## Understanding EMA
 
 To fully understand the 3-Period EMA, it's essential to delve into the concept of an Exponential Moving Average. An EMA is calculated by applying a weighting [factor](../f/factor.md) to the most recent data points, ensuring that more recent prices have a more significant impact than older ones. This weighting [factor](../f/factor.md) is determined by the formula:
 
-```
-EMA = (Price_today * (2 / (n + 1))) + (EMA_yesterday * (1 - (2 / (n + 1))))
-```
+<!-- formula-chart: ema -->
+\[ \mathrm{EMA}_t = \frac{2}{n+1}\cdot P_t + \left(1-\frac{2}{n+1}\right)\cdot \mathrm{EMA}_{t-1} \]
 
 Where `n` is the number of periods. In the case of a 3-Period EMA, `n` equals 3.
 
@@ -37,32 +38,17 @@ Where `n` is the number of periods. In the case of a 3-Period EMA, `n` equals 3.
 
 ### Example Calculation
 
-Assume the closing prices for five days are as follows:
-- Day 1: 50
-- Day 2: 51
-- Day 3: 52
-- Day 4: 53
-- Day 5: 54
+Use the closing prices 50, 51, 52, 53 and 54. With three periods, the smoothing factor is 0.5.
 
-1. **Calculate the initial SMA for the first 3 days:**
+<!-- formula-chart: moving-average-sample -->
 
- ```
- SMA = (50 + 51 + 52) / 3 = 51
- ```
+\[ \mathrm{EMA}_3=(50+51+52)/3=51 \]
 
-2. **Now apply the EMA formula from Day 4 onwards:**
+<!-- formula-chart: moving-average-sample -->
 
- - **Day 4:**
+\[ \mathrm{EMA}_4=(53+51)/2=52,\qquad \mathrm{EMA}_5=(54+52)/2=53 \]
 
- ```
- EMA_4 = (53 * 0.5) + (51 * 0.5) = 52
- ```
-
- - **Day 5:**
-
- ```
- EMA_5 = (54 * 0.5) + (52 * 0.5) = 53
- ```
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[50,51,52,53,54],"sampleAverageLength":3,"sampleAverageKind":"sampleExponentialAverage","observationNumber":5}' %}
 
 ### Practical Applications in Trading
 

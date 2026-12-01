@@ -8,21 +8,20 @@
 
 1. **Линия MACD**: Линия MACD рассчитывается путем вычитания 26-периодной EMA (экспоненциальной скользящей средней) из 12-периодной EMA. Эта линия служит ядром индикатора MACD и дает представление о направлении и силе тренда рынка.
 
- \[
- \text{Линия MACD} = \text{EMA}_{12} - \text{EMA}_{26}
- \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
 
 2. **Сигнальная линия**: Сигнальная линия - это 9-периодная EMA линии MACD. Она действует как триггер для сигналов покупки и продажи. Когда линия MACD пересекает сигнальную линию снизу вверх, это обычно интерпретируется как бычий сигнал (указывающий, что цена может вырасти), а когда линия MACD пересекает сигнальную линию сверху вниз, это рассматривается как медвежий сигнал (указывающий, что цена может упасть).
 
- \[
- \text{Сигнальная линия} = \text{EMA}_{9}(\text{Линия MACD})
- \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
 
 3. **Гистограмма**: Гистограмма представляет разницу между линией MACD и сигнальной линией. Она обеспечивает визуальное представление импульса MACD, при этом положительные значения указывают на бычий импульс, а отрицательные значения указывают на медвежий импульс.
 
- \[
- \text{Гистограмма} = \text{Линия MACD} - \text{Сигнальная линия}
- \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Histogram}_t = \mathrm{MACD}_t-\mathrm{Signal}_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 ## Интерпретация MACD
 

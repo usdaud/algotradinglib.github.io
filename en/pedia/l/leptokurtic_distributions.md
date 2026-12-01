@@ -10,7 +10,11 @@ Leptokurtic distributions are a type of [probability distribution](../p/probabil
 3. **[Platykurtic](../p/platykurtic.md)**: Distributions with [kurtosis](../k/kurtosis.md) less than 3.
 
 The [kurtosis](../k/kurtosis.md) of a [distribution](../d/distribution.md) can be mathematically represented as:
-\[ \text{[Kurtosis](../k/kurtosis.md)} = \frac{E[(X - \mu)^4]}{(\sigma^4)} \]
+<!-- formula-chart: sample-shape -->
+
+\[ \text{Kurtosis} = \frac{E[(X - \mu)^4]}{(\sigma^4)} \]
+
+{% include formula_chart.html id="sample-shape" %}
 where \( E \) is the expectation operator, \( X \) is the random variable, \( \mu \) is the mean of \( X \), and \( \sigma \) is the [standard deviation](../s/standard_deviation.md) of \( X \). Leptokurtic distributions have high values in the numerator, leading to a high [kurtosis](../k/kurtosis.md) [value](../v/value.md).
 
 ## Characteristics of Leptokurtic Distributions

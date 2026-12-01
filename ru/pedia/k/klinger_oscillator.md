@@ -10,37 +10,25 @@
 
 ## Методология расчета
 
-### Сила объема (VF)
+Вычислите накопленный диапазон и силу объёма, затем сгладьте силу объёма двумя EMA.
 
-Сила объема (VF) включает данные о цене и объеме:
+\(V_t\) — объём свечи, \(\mathrm{DM}_t=H_t-L_t\) — её диапазон, \(\mathrm{CM}_t\) — накопленный диапазон. Направление \(T_t\) определяется изменением \(H_t+L_t+C_t\) и сохраняется при равенстве.
 
-- **Направление тренда (TD)**: Если сегодняшняя цена закрытия выше предыдущего закрытия, тренд положительный (+1). Если сегодняшнее закрытие ниже предыдущего, тренд отрицательный (-1). Если сегодняшнее закрытие равно вчерашнему, тренд нейтральный (0).
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{CM}_t=\begin{cases}\mathrm{CM}_{t-1}+\mathrm{DM}_t,&T_t=T_{t-1}\\\mathrm{DM}_{t-1}+\mathrm{DM}_t,&T_t\ne T_{t-1}\end{cases} \]
 
-- **Формула силы объема**:
- ```
- VF = Объем * [2 * ((Максимум - Минимум) / (Максимум + Минимум)) - Тренд]
- ```
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{VF}_t=100\cdot V_t\cdot\left|2\cdot\frac{\mathrm{DM}_t}{\mathrm{CM}_t}-1\right|\cdot T_t \]
 
- Здесь Объем - это торгуемый объем актива, Максимум и Минимум - это максимальная и минимальная цены за текущий период соответственно, а Тренд - это направление тренда.
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{KVO}_t=\operatorname{EMA}_{34}(\mathrm{VF})_t-\operatorname{EMA}_{55}(\mathrm{VF})_t \]
 
-### Осциллятор Клингера (KO)
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{Signal}_t=\operatorname{EMA}_{13}(\mathrm{KVO})_t \]
 
-Линия Осциллятора Клингера по сути является экспоненциальной скользящей средней (EMA) Силы объема:
+[Исходный расчёт Клингера](https://nexusfi.com/attachments/255238d1536854261#page=3)
 
-- **Короткопериодная EMA**: Обычно 34-периодная EMA.
-- **Длиннопериодная EMA**: Обычно 55-периодная EMA.
-
-Осциллятор Клингера рассчитывается как:
-```
-KO = Короткопериодная EMA - Длиннопериодная EMA
-```
-
-### Сигнальная линия
-
-Сигнальная линия - это скользящая средняя KO, обычно используется 13-периодная скользящая средняя.
-```
-Сигнальная линия = EMA(KO, 13)
-```
+{% include indicator_chart.html id="KlingerRangeVolume" %}
 
 ## Применение в торговле
 
@@ -78,52 +66,27 @@ KO = Короткопериодная EMA - Длиннопериодная EMA
 ```python
 import pandas as pd
 
-def calculate_vf(df):
-    """
-    Рассчитать Силу объема.
-    :param df: DataFrame с колонками 'High', 'Low', 'Close' и 'Volume'.
-    :return: Серия значений Силы объема.
-    """
-    # Рассчитать Тренд
-    df['Trend'] = 0
-    df.loc[df['Close'] > df['Close'].shift(1), 'Trend'] = 1
-    df.loc[df['Close'] < df['Close'].shift(1), 'Trend'] = -1
-
-    # Рассчитать Силу объема
-    vf = df['Volume'] * (2 * ((df['High'] - df['Low']) / (df['High'] + df['Low'])) - df['Trend'])
-    return vf
-
-def calculate_ema(series, span):
-    """
-    Рассчитать Экспоненциальную скользящую среднюю.
-    :param series: Серия данных для расчета EMA.
-    :param span: Период для EMA.
-    :return: Серия значений EMA.
-    """
-    return series.ewm(span=span, adjust=False).mean()
-
-def klinger_oscillator(df):
-    """
-    Вычислить Осциллятор Клингера и Сигнальную линию.
-    :param df: DataFrame с колонками 'High', 'Low', 'Close' и 'Volume'.
-    :return: DataFrame с Осциллятором Клингера и Сигнальной линией.
-    """
-    df['VF'] = calculate_vf(df)
-
-    df['KO_short'] = calculate_ema(df['VF'], 34)
-    df['KO_long'] = calculate_ema(df['VF'], 55)
-
-    df['KO'] = df['KO_short'] - df['KO_long']
-    df['Signal'] = calculate_ema(df['KO'], 13)
-
-    return df[['KO', 'Signal']]
-
-# Пример DataFrame
-data = {'High': [1, 2, 3], 'Low': [0.5, 1.5, 2.5], 'Close': [0.8, 1.8, 2.8], 'Volume': [1000, 1500, 2000]}
-df = pd.DataFrame(data)
-
-df = klinger_oscillator(df)
-print(df)
+def klinger_oscillator(candles, fast=34, slow=55, signal=13):
+    totals = candles["High"] + candles["Low"] + candles["Close"]
+    ranges = candles["High"] - candles["Low"]
+    values = []
+    previous_total = None
+    previous_range = cumulative = trend = 0
+    for total, daily_range, volume in zip(totals, ranges, candles["Volume"]):
+        if previous_total is None:
+            values.append(float("nan"))
+            cumulative = daily_range
+        else:
+            move = 1 if total > previous_total else -1 if total < previous_total else 0
+            direction = move or trend
+            cumulative = daily_range + (cumulative if direction == trend else previous_range)
+            force = 100 * volume * abs(2 * daily_range / cumulative - 1) * direction if cumulative else 0
+            values.append(force)
+            trend = direction
+        previous_total, previous_range = total, daily_range
+    force = pd.Series(values, index=candles.index, dtype=float)
+    kvo = force.ewm(span=fast, adjust=False).mean() - force.ewm(span=slow, adjust=False).mean()
+    return pd.DataFrame({"KVO": kvo, "Signal": kvo.ewm(span=signal, adjust=False).mean()})
 ```
 
 ## Более широкий контекст в алгоритмической торговле

@@ -10,7 +10,7 @@ In the world of [finance](../f/finance.md), YTD is frequently used to evaluate t
 
 For individual [stocks](../s/stock.md), the [YTD return](../y/ytd_return_calculation.md) is calculated as the change in the stock price from the beginning of the year to the current date, usually expressed as a percentage. For example, if a stock was priced at $50 on January 1 and is priced at $75 on October 1 of the same year, the [YTD return](../y/ytd_return_calculation.md) would be:
 
-\[ YTD\ [Return](../r/return.md) = \left( \frac{75}{50} - 1 \right) \times 100 = 50\% \]
+\[ YTD\ [Return](../r/return.md) = \left( \frac{75}{50} - 1 \right) \times 100\% = 50\% \]
 
 ### Corporate Earnings
 
@@ -48,13 +48,17 @@ Performance assessment through YTD helps in adjusting investment strategies. For
 
 To calculate YTD [revenue](../r/revenue.md), sum up all monthly revenues from the start of the year up to the current month.
 
-\[ YTD\ [Revenue](../r/revenue.md) = Revenue_{Jan} + Revenue_{Feb} + \ldots + Revenue_{CurrentMonth} \]
+<!-- formula-inputs: {"inputs":{"n":7},"series":{"R":[80,85,90,110,105,120,112]}} -->
+
+\[ R_{\mathrm{YTD}}=\sum_{i=1}^n R_i \]
 
 ### Expenses
 
 Similarly, YTD expenses are calculated by summing all monthly expenses to the current month.
 
-\[ YTD\ Expenses = Expenses_{Jan} + Expenses_{Feb} + \ldots + Expenses_{CurrentMonth} \]
+<!-- formula-inputs: {"inputs":{"n":7},"series":{"E":[54,59,60,75,68,80,82]}} -->
+
+\[ E_{\mathrm{YTD}}=\sum_{i=1}^n E_i \]
 
 ### Net Income
 
@@ -66,7 +70,9 @@ Net [income](../i/income.md) YTD can be found by subtracting expenses YTD from r
 
 For investment returns, the YTD performance is calculated by measuring the [percentage change](../p/percentage_change.md) in the [value](../v/value.md) of the investment from the beginning of the year to the current date.
 
-\[ YTD\ [Return](../r/return.md) = \left( \frac{Value_{CurrentDate}}{Value_{StartOfYear}} - 1 \right) \times 100 \]
+<!-- formula-inputs: {"inputs":{"V_1":124,"V_0":100},"result_format":"percent"} -->
+
+\[ r=V_1/V_0-1 \]
 
 ## Examples
 
@@ -74,13 +80,13 @@ For investment returns, the YTD performance is calculated by measuring the [perc
 
 Consider a stock that was priced at $100 on January 1. If it is priced at $120 on September 30, the [YTD return](../y/ytd_return_calculation.md) is:
 
-\[ YTD\ [Return](../r/return.md) = \left( \frac{120}{100} - 1 \right) \times 100 = 20\% \]
+\[ YTD\ [Return](../r/return.md) = \left( \frac{120}{100} - 1 \right) \times 100\% = 20\% \]
 
 ### Example 2: Mutual Fund
 
 A [mutual fund](../m/mutual_fund.md) had a Net [Asset](../a/asset.md) [Value](../v/value.md) (NAV) of $50 at the start of the year and a NAV of $55 on October 1. The [YTD return](../y/ytd_return_calculation.md) is:
 
-\[ YTD\ [Return](../r/return.md) = \left( \frac{55}{50} - 1 \right) \times 100 = 10\% \]
+\[ YTD\ [Return](../r/return.md) = \left( \frac{55}{50} - 1 \right) \times 100\% = 10\% \]
 
 ### Example 3: Personal Finance
 

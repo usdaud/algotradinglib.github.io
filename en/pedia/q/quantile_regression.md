@@ -2,11 +2,45 @@
 
 Quantile regression estimates conditional quantiles of a response variable rather than the mean. It is useful when the distribution of outcomes is asymmetric or when tail behavior matters.
 
+## Fitting a conditional quantile
+
+The \(\tau\)-quantile, with \(0<\tau<1\), is the threshold with probability \(\tau\) below it in a continuous conditional distribution. For example, \(\tau=0.5\) gives the conditional median. In the one-predictor model, the threshold is a line.
+
+<!-- formula-chart: quantile-regression-line -->
+
+\[ Q_\tau(Y\mid X=x)=a_\tau+b_\tau x \]
+
+For observation \(i\), use residual \(u_i=y_i-a-bx_i\). Choose the intercept and slope that minimize the sum of the asymmetric pinball losses.
+
+<!-- formula-chart: quantile-regression-line -->
+
+\[ (\hat a_\tau,\hat b_\tau)=\arg\min_{a,b}\sum_{i=1}^n \rho_\tau(y_i-a-bx_i) \]
+
+{% include formula_chart.html id="quantile-regression-line" %}
+
+<!-- formula-chart: pinball-loss -->
+
+\[ \rho_\tau(u)=\max(\tau u,(\tau-1)u) \]
+
+At \(\tau=0.5\), pinball loss is half the absolute residual. At \(\tau=0.9\), the same error magnitude costs nine times as much when the fitted value lies below the observation.
+
+{% include formula_chart.html id="pinball-loss" %}
+
+## Quantile forecast on BTC/USD
+
+For each target candle \(t\), use the preceding \(n\) closes as responses and their positions \(0,\ldots,n-1\) as predictors. Refit the line at the selected quantile and evaluate it at position \(n\) for the target candle.
+
+<!-- formula-chart: RollingQuantileForecast -->
+
+\[ \widehat Q_{\tau,t}=\hat a_{\tau,t-1}+n\hat b_{\tau,t-1} \]
+
+{% include indicator_chart.html id="RollingQuantileForecast" %}
+
 ## Why It Is Useful
 Traditional regression focuses on average outcomes, but trading often depends on tail risk. Quantile regression can model the behavior of returns during extreme conditions, which is valuable for risk management and stress testing.
 
 ## Trading Applications
-Quantile regression can forecast downside risk thresholds, estimate conditional value at risk, and build signals that react to skewed distributions. It can also identify factors that impact the tails differently than the center of the distribution.
+Quantile regression can forecast downside risk thresholds and help build signals that respond to skewed distributions. Estimating expected shortfall requires an estimate of the mean loss beyond the threshold. It can also identify factors that impact the tails differently than the center of the distribution.
 
 ## Considerations
 Results are sensitive to sample size and regime shifts. Selecting the right quantiles and covariates requires domain knowledge and careful validation. Transaction costs must still be considered when turning quantile predictions into trades.

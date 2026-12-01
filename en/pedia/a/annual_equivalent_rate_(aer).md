@@ -19,7 +19,11 @@ In the context of [algorithmic trading](../a/accountability.md), AER is often us
 
 The calculation of AER involves the formula:
 
+<!-- formula-chart: aer-monthly -->
+
 \[ \text{AER} = \left(1 + \frac{r}{n}\right)^n - 1 \]
+
+{% include formula_chart.html id="aer-monthly" model="effective-annual-interest" inputs='{"nominalRate":5,"compoundsPerYear":12}' %}
 
 Where:
 - \( r \) is the [nominal interest rate](../n/nominal_interest_rate.md).
@@ -36,11 +40,17 @@ To illustrate, consider two banks [offering](../o/offering.md) savings accounts:
 
 To calculate the AER for [Bank](../b/bank.md) A:
 
-\[ \text{AER} = \left(1 + \frac{0.05}{12}\right)^{12} - 1 \approx 0.051161 \text{ or } 5.12\% \]
+<!-- formula-chart: aer-monthly -->
+
+\[ \text{AER} = \left(1 + \frac{0.05}{12}\right)^{12} - 1 \approx 0.051162 \approx 5.12\% \]
 
 For [Bank](../b/bank.md) B:
 
-\[ \text{AER} = \left(1 + 0.05\right)^1 - 1 = 0.05 \text{ or } 5\% \]
+<!-- formula-chart: aer-annual -->
+
+\[ \text{AER} = \left(1 + 0.05\right)^1 - 1 = 0.05=5\% \]
+
+{% include formula_chart.html id="aer-annual" model="effective-annual-interest" inputs='{"nominalRate":5,"compoundsPerYear":1}' %}
 
 Thus, [Bank](../b/bank.md) A's AER is higher due to monthly [compounding](../c/compounding.md).
 

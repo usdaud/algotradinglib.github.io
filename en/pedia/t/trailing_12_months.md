@@ -35,7 +35,7 @@ Consider a company with the following quarterly revenues:
 
 TTM [Revenue](../r/revenue.md):
 
-\[ \text{TTM} = 10 + 8 + 9 + 7 = 34 \text{ million dollars} \]
+\[ \text{TTM} = 10 \text{ million dollars} + 8 \text{ million dollars} + 9 \text{ million dollars} + 7 \text{ million dollars} = 34 \text{ million dollars} \]
 
 ## Applications in Financial Metrics
 

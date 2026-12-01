@@ -57,10 +57,9 @@ To illustrate these concepts, consider two employees, Alice and Bob, who both jo
  \text{[Withdrawal](../w/withdrawal.md) Credits} = \text{Years of Service} \times \text{Benefit Percentage} \times \text{Final Average Salary}
  \]
 
- \[
- = 10 \times 0.015 \times 70,000
- = 10,500
- \]
+ <!-- formula-inputs: {"inputs":{"S":70000,"n":10,"a":1.5}} -->
+
+\[ B=S\cdot n\cdot a/100 \]
 
  Alice would receive annual [withdrawal](../w/withdrawal.md) credits of $10,500 upon leaving.
 

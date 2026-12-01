@@ -43,7 +43,7 @@ Let's assume a hypothetical company has the following data for a fiscal quarter:
 
 OCF Calculation:
 
-\[ OCF = Net Income + [Depreciation](../d/depreciation.md) \, & \, Amortization - Increase \, in \, Accounts \, [Receivable](../r/receivable.md) + Increase \, in \, Accounts \, Payable + Decrease \, in \, [Inventory](../i/inventory.md) \]
+\[ \mathrm{OCF} = \text{Net Income} + \text{Depreciation and Amortization} - \text{Increase in Accounts Receivable} + \text{Increase in Accounts Payable} + \text{Decrease in Inventory} \]
 \[ OCF = \$50,000 + \$10,000 - \$5,000 + \$7,000 + \$3,000 \]
 \[ OCF = \$65,000 \]
 

@@ -7,7 +7,10 @@
 ### Equation of Multiple Linear Regression
 The general form of a [multiple linear regression](../m/multiple_linear_regression.md) model is:
 
+<!-- formula-chart: multiple-linear-fit -->
 \[ Y = \beta_0 + \beta_1X_1 + \beta_2X_2 + \cdots + \beta_pX_p + \varepsilon \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Where:
 - \( Y \) is the dependent variable.
@@ -28,7 +31,10 @@ To ensure the validity of the MLR model, several key assumptions must be satisfi
 
 To estimate the coefficients (\( \[beta](../b/beta.md) \)) in the MLR model, the most common method is Ordinary Least Squares (OLS). This method minimizes the sum of squared residuals (the differences between observed and predicted values). Mathematically, OLS solves the following [optimization](../o/optimization.md) problem:
 
-\[ \min_{\[beta](../b/beta.md)} \sum_{i=1}^{n} (y_i - \mathbf{x}_i^\top \[beta](../b/beta.md) )^2 \]
+<!-- formula-chart: multiple-linear-fit -->
+\[ \min_{\beta} \sum_{i=1}^{n} (y_i - \mathbf{x}_i^\top \beta )^2 \]
+
+
 
 Where:
 - \( y_i \) is the observed [value](../v/value.md) of the dependent variable.
@@ -45,9 +51,17 @@ Evaluating the performance of an MLR model typically involves several metrics an
 
 ### R-Squared and Adjusted R-Squared
 - **[R-Squared](../r/r-squared_in_trading.md)**: Measures the proportion of the variance in the dependent variable that is predictable from the independent variables.
+
+<!-- formula-chart: multiple-linear-fit -->
 \[ R^2 = 1 - \frac{SS_{res}}{SS_{tot}} \]
+
+
 - **Adjusted [R-Squared](../r/r-squared_in_trading.md)**: Adjusts the [R-Squared](../r/r-squared_in_trading.md) for the number of predictors, providing a more accurate measure when [multiple](../m/multiple.md) predictors are in the model.
+
+<!-- formula-chart: multiple-linear-fit -->
 \[ \overline{R}^2 = 1 - \left( \frac{1 - R^2}{n - p - 1} \right) (n-1) \]
+
+
 
 ### F-Test
 Used to determine the overall significance of the model. It tests the [null hypothesis](../n/null_hypothesis.md) that all regression coefficients are equal to zero.

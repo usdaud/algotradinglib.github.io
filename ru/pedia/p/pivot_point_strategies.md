@@ -4,105 +4,101 @@
 
 ## Расчет Pivot Points
 
-### Базовый Pivot Point (P)
+Обозначим максимум, минимум, закрытие и открытие предыдущей свечи через \(H\), \(L\), \(C\) и \(O\). Уровни относятся к следующей свече. Чтобы изменить период расчёта, переключите дневные свечи на недельные или наоборот.
 
-Центральный Pivot Point (P) рассчитывается по следующей формуле:
+Центральный уровень — среднее максимума, минимума и закрытия. Первые три пары поддержки и сопротивления рассчитываются по центральному уровню и диапазону \(D=H-L\).
 
-\[ P = \frac{(High_{previous} + Low_{previous} + Close_{previous})}{3} \]
+<!-- formula-chart: PivotPoints -->
 
-Где:
-- \( High_{previous} \) — самая высокая цена предыдущего торгового дня.
-- \( Low_{previous} \) — самая низкая цена предыдущего торгового дня.
-- \( Close_{previous} \) — цена закрытия предыдущего торгового дня.
+\[
+P=\frac{H+L+C}{3}
+\]
 
-### Уровни поддержки и сопротивления
+<!-- formula-chart: PivotPoints -->
 
-После определения центрального Pivot Point (P) дополнительные уровни поддержки и сопротивления могут быть рассчитаны следующим образом:
+\[
+\begin{aligned}
+R_1 &= 2P-L & S_1 &= 2P-H \\
+R_2 &= P+D & S_2 &= P-D \\
+R_3 &= H+2(P-L) & S_3 &= L-2(H-P)
+\end{aligned}
+\]
 
-#### Первый уровень сопротивления (R1) и поддержки (S1)
-
-\[ R1 = (2 \times P) - Low_{previous} \]
-\[ S1 = (2 \times P) - High_{previous} \]
-
-#### Второй уровень сопротивления (R2) и поддержки (S2)
-
-\[ R2 = P + (High_{previous} - Low_{previous}) \]
-\[ S2 = P - (High_{previous} - Low_{previous}) \]
-
-#### Третий уровень сопротивления (R3) и поддержки (S3)
-
-\[ R3 = High_{previous} + 2 \times (P - Low_{previous}) \]
-\[ S3 = Low_{previous} - 2 \times (High_{previous} - P) \]
+{% include indicator_chart.html id="PivotPoints" %}
 
 ## Типы Pivot Points
 
-### Стандартные Pivot Points
-Стандартные Pivot Points, как описано выше, используют значения максимума, минимума и закрытия предыдущего торгового дня. Они являются наиболее часто используемым типом Pivot Points.
+### Традиционные пивотные уровни
 
-### Fibonacci Pivot Points
-Fibonacci Pivot Points включают уровни коррекции и расширения Фибоначчи в расчет уровней поддержки и сопротивления:
+На первом графике показаны традиционные уровни.
 
-#### Pivot Point (P)
+### Пивотные уровни Фибоначчи
 
-\[ P = \frac{(High_{previous} + Low_{previous} + Close_{previous})}{3} \]
+Возьмите тот же центральный уровень и умножьте предыдущий диапазон \(D\) на указанные ниже коэффициенты Фибоначчи.
 
-#### Уровни поддержки и сопротивления
+<!-- formula-chart: FibonacciPivotPoints -->
 
-\[ R1 = P + 0.382 \times (High_{previous} - Low_{previous}) \]
-\[ R2 = P + 0.618 \times (High_{previous} - Low_{previous}) \]
-\[ R3 = P + (High_{previous} - Low_{previous}) \]
-
-\[ S1 = P - 0.382 \times (High_{previous} - Low_{previous}) \]
-\[ S2 = P - 0.618 \times (High_{previous} - Low_{previous}) \]
-\[ S3 = P - (High_{previous} - Low_{previous}) \]
-
-### Woodie's Pivot Points
-Woodie's Pivot Points придают больший вес цене закрытия предыдущего торгового периода:
-
-#### Pivot Point (P)
-
-\[ P = \frac{(High_{current} + Low_{current} + 2 \times Close_{previous})}{4} \]
-
-#### Уровни поддержки и сопротивления
-
-\[ R1 = 2 \times P - Low_{current} \]
-\[ S1 = 2 \times P - High_{current} \]
-\[ R2 = P + (High_{current} - Low_{current}) \]
-\[ S2 = P - (High_{current} - Low_{current}) \]
-
-### Camarilla Pivot Points
-Camarilla Pivot Points были разработаны Ником Стоттом в конце 1980-х годов и используют цены закрытия и серию множителей для расчета уровней поддержки и сопротивления:
-
-\[ R1 = Close_{previous} + (High_{previous} - Low_{previous}) \times 1.1 \times \frac{1}{20} \]
-\[ R2 = Close_{previous} + (High_{previous} - Low_{previous}) \times 1.1 \times \frac{2}{20} \]
-\[ R3 = Close_{previous} + (High_{previous} - Low_{previous}) \times 1.1 \times \frac{3}{20} \]
-\[ R4 = Close_{previous} + (High_{previous} - Low_{previous}) \times 1.1 \times \frac{4}{20} \]
-
-\[ S1 = Close_{previous} - (High_{previous} - Low_{previous}) \times 1.1 \times \frac{1}{20} \]
-\[ S2 = Close_{previous} - (High_{previous} - Low_{previous}) \times 1.1 \times \frac{2}{20} \]
-\[ S3 = Close_{previous} - (High_{previous} - Low_{previous}) \times 1.1 \times \frac{3}{20} \]
-\[ S4 = Close_{previous} - (High_{previous} - Low_{previous}) \times 1.1 \times \frac{4}{20} \]
-
-### DeMark's Pivot Points
-DeMark's Pivot Points, названные в честь Тома ДеМарка, используют другой подход к расчету центральных Pivot Points:
-
-#### Определение значения X на основе Close
-
-\[ X = \begin{cases}
-High_{previous} + Low_{previous} + 2 \times Close_{previous}, & \text{если Close_{previous} < Open_{previous}} \\
-High_{previous} + 2 \times Low_{previous} + Close_{previous}, & \text{если Close_{previous} > Open_{previous}} \\
-2 \times (High_{previous} + Low_{previous}), & \text{если Close_{previous} = Open_{previous}}
-\end{cases}
+\[
+\begin{gathered}
+P=\frac{H+L+C}{3},\qquad (a_1,a_2,a_3)=(0.382,\,0.618,\,1) \\
+R_i=P+a_iD,\qquad S_i=P-a_iD
+\end{gathered}
 \]
 
-#### Центральный Pivot Point (P)
+{% include indicator_chart.html id="FibonacciPivotPoints" %}
 
-\[ P = X / 4 \]
+### Пивотные уровни Вуди
 
-#### Уровни поддержки и сопротивления
+В методе Вуди цена открытия текущей свечи \(O_t\) получает двойной вес. Для расчёта поддержки и сопротивления используются максимум и минимум предыдущей свечи.
 
-\[ R1 = X / 2 - Low_{previous} \]
-\[ S1 = X / 2 - High_{previous} \]
+<!-- formula-chart: WoodiePivotPoints -->
+
+\[
+\begin{gathered}
+P=\frac{H+L+2O_t}{4} \\
+\begin{aligned}
+R_1 &= 2P-L & S_1 &= 2P-H \\
+R_2 &= P+D & S_2 &= P-D
+\end{aligned}
+\end{gathered}
+\]
+
+{% include indicator_chart.html id="WoodiePivotPoints" %}
+
+### Пивотные уровни Камарилья
+
+Четыре пары уровней Камарилья отсчитываются от предыдущей цены закрытия \(C\). Знаменатели \(d_i\) задают расстояние от каждой пары уровней до закрытия.
+
+<!-- formula-chart: CamarillaPivotPoints -->
+
+\[
+\begin{gathered}
+(d_1,d_2,d_3,d_4)=(12,\,6,\,4,\,2) \\
+R_i=C+\frac{1.1D}{d_i},\qquad S_i=C-\frac{1.1D}{d_i}
+\end{gathered}
+\]
+
+{% include indicator_chart.html id="CamarillaPivotPoints" %}
+
+### Пивотные уровни ДеМарка
+
+Метод ДеМарка меняет веса в зависимости от направления предыдущей свечи. Его определяют, сравнивая цену закрытия с ценой открытия.
+
+<!-- formula-chart: DeMarkPivotPoints -->
+
+\[
+X=\begin{cases}
+H+2L+C & C<O \\
+2H+L+C & C>O \\
+H+L+2C & C=O
+\end{cases},
+\qquad
+P=\frac{X}{4},\quad R_1=\frac{X}{2}-L,\quad S_1=\frac{X}{2}-H
+\]
+
+{% include indicator_chart.html id="DeMarkPivotPoints" %}
+
+[Формулы пивотных уровней в TradingView](https://www.tradingview.com/support/solutions/43000521824-pivot-points-standard/)
 
 ## Внедрение стратегий Pivot Point в алгоритмической торговле
 
@@ -141,39 +137,33 @@ High_{previous} + 2 \times Low_{previous} + Close_{previous}, & \text{если C
 
 ```python
 import pandas as pd
-import numpy as np
 
-def calculate_pivot_points(df):
-    df['P'] = (df['High'] + df['Low'] + df['Close']) / 3
-    df['R1'] = (2 * df['P']) - df['Low']
-    df['S1'] = (2 * df['P']) - df['High']
-    df['R2'] = df['P'] + (df['High'] - df['Low'])
-    df['S2'] = df['P'] - (df['High'] - df['Low'])
-    df['R3'] = df['High'] + 2 * (df['P'] - df['Low'])
-    df['S3'] = df['Low'] - 2 * (df['High'] - df['P'])
-    return df
+def calculate_pivots(data):
+    high = data["High"].shift()
+    low = data["Low"].shift()
+    close = data["Close"].shift()
+    pivot = (high + low + close) / 3
+    spread = high - low
+    return data.assign(
+        P=pivot,
+        R1=2 * pivot - low,
+        S1=2 * pivot - high,
+        R2=pivot + spread,
+        S2=pivot - spread,
+        R3=high + 2 * (pivot - low),
+        S3=low - 2 * (high - pivot),
+    )
 
-def trading_signal(df):
-    conditions = [
-        (df['Close'] < df['S1']),
-        (df['Close'] > df['R1'])
-    ]
-    choices = ['Sell', 'Buy']
-    df['Signal'] = np.select(conditions, choices, default='Hold')
-    return df
-
-# Пример DataFrame
-data = {
-    'Date': pd.date_range(start='2023-01-01', periods=5, freq='D'),
-    'High': [150, 155, 160, 165, 170],
-    'Low': [140, 142, 145, 148, 150],
-    'Close': [147, 150, 155, 160, 165]
-}
-df = pd.DataFrame(data)
-df = calculate_pivot_points(df)
-df = trading_signal(df)
-
-print(df)
+data = pd.DataFrame({
+    "High": [150, 155, 160, 165, 170],
+    "Low": [140, 142, 145, 148, 150],
+    "Close": [147, 150, 155, 160, 165],
+})
+levels = calculate_pivots(data)
+levels["Signal"] = "Hold"
+levels.loc[levels["Close"] > levels["R1"], "Signal"] = "Buy"
+levels.loc[levels["Close"] < levels["S1"], "Signal"] = "Sell"
+print(levels[["P", "R1", "S1", "Signal"]])
 ```
 
 ## Популярные инструменты и платформы для стратегий Pivot Point

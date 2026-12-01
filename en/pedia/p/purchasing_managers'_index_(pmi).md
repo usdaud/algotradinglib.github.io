@@ -33,9 +33,8 @@ There are different types of PMIs based on the sector they examine:
 The PMI is compiled through surveys conducted by organizations like Markit (now IHS Markit, part of S&P Global) and the Institute for [Supply](../s/supply.md) Management (ISM) in the United States. The surveys are sent to purchasing managers across various sectors, and the data collected is seasonally adjusted to account for fluctuations that could distort the trends.
 
 The formula to calculate PMI is:
-```
-PMI = (P1 * 1) + (P2 * 0.5) + (P3 * 0)
-```
+<!-- formula-inputs: {"inputs":{"P_1":40,"P_2":40,"P_3":20}} -->
+\[ PMI = (P_{1} \cdot 1) + (P_{2} \cdot 0.5) + (P_{3} \cdot 0) \]
 Where,
 - `P1` is the percentage of respondents reporting an improvement.
 - `P2` is the percentage of respondents reporting no change.

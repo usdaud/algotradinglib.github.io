@@ -6,7 +6,7 @@ Quality Spread Differential (QSD) is a measure used in the context of [credit](.
 
 ### Definition
 
-Quality Spread Differential (QSD) measures the spread difference between the [credit](../c/credit.md) [spreads](../s/spreads.md) of two financial instruments or entities with different [credit](../c/credit.md) qualities but similar maturities. It is commonly used to compare the [debt](../d/debt.md) issuance costs between high-quality (investment-grade) and low-quality (non-investment-grade) borrowers.
+In an interest-rate swap comparison, QSD is the borrowing-rate gap between two credit qualities in the fixed-rate market minus their gap in the floating-rate market. Compare offers in the same currency on comparable terms.
 
 ### Components
 
@@ -17,7 +17,14 @@ Quality Spread Differential (QSD) measures the spread difference between the [cr
 
 QSD is calculated as follows:
 
-\[ \text{QSD} = (\text{[Yield](../y/yield.md)} - \text{[Risk](../r/risk.md)-free rate})_{\text{Low Quality}} - (\text{[Yield](../y/yield.md)} - \text{[Risk](../r/risk.md)-free rate})_{\text{High Quality}} \]
+<!-- formula-chart: swap-quality-spread -->
+
+\[ \mathrm{QSD}=(r_L-r_H)-(s_L-s_H) \]
+
+{% include formula_chart.html id="swap-quality-spread" inputs='{"swapLowerFixed":7,"swapHigherFixed":4}' %}
+
+The fixed rates are \(r_L\) and \(r_H\), and the floating margins above the same reference rate are \(s_L\) and \(s_H\). The subscripts identify the lower- and higher-rated borrowers. The calculator shows both credit spreads and their difference. [MIT interest-rate swap example](https://ocw.mit.edu/courses/15-433-investments-spring-2003/abfe7b1a57a66c6daf4c6380b8ef617e_1543315fixedincome3.pdf)
+
 
 Where:
 - **[Yield](../y/yield.md)**: The [return](../r/return.md) on the [financial instrument](../f/financial_instrument.md).
@@ -29,9 +36,11 @@ Where:
 
 Suppose the [yield](../y/yield.md) on a 10-year investment-grade [corporate bond](../c/corporate_bond.md) (high-quality) is 4%, and the [yield](../y/yield.md) on a 10-year high-[yield](../y/yield.md) [corporate bond](../c/corporate_bond.md) (low-quality) is 7%. If the [risk](../r/risk.md)-free rate ([yield](../y/yield.md) on 10-year government bonds) is 2.5%, the QSD would be calculated as follows:
 
-\[ \text{QSD} = (7\% - 2.5\%) - (4\% - 2.5\%) = 4.5\% - 1.5\% = 3\% \]
+<!-- formula-chart: swap-quality-spread -->
 
-In this example, the QSD is 3%, indicating that there is a 3% additional spread required to compensate for the increased [credit risk](../c/credit_risk.md) of the low-quality [bond](../b/bond.md) compared to the high-quality [bond](../b/bond.md).
+\[ r_L-r_H=(7\%-2.5\%)-(4\%-2.5\%)=3\text{ pp} \]
+
+The fixed-rate credit spread is 3 percentage points. With floating margins of 1.25 and 0.25 percentage points over the same reference rate, the floating-rate gap is 1 percentage point and QSD is 2 percentage points.
 
 ## Applications of Quality Spread Differential
 
@@ -79,11 +88,15 @@ The yields on their respective bonds are:
 - XYZ [Corporation](../c/corporation.md): 3.5%
 - ABC Enterprises: 7.5%
 
-Applying the QSD formula, we get:
+Subtracting the two fixed-rate spreads over the government benchmark gives the fixed-rate credit spread.
 
-\[ \text{QSD} = (7.5\% - 2\%) - (3.5\% - 2\%) = 5.5\% - 1.5\% = 4\% \]
+<!-- formula-chart: swap-quality-spread-case -->
 
-This QSD of 4% highlights the significant additional cost ABC Enterprises faces due to its lower [credit](../c/credit.md) quality. Investors and analysts tracking these companies can use this information to assess relative [risk](../r/risk.md) and potential returns.
+\[ r_L-r_H=(7.5\%-2\%)-(3.5\%-2\%)=4\text{ pp} \]
+
+{% include formula_chart.html id="swap-quality-spread-case" model="swap-quality-spread" inputs='{"swapLowerFixed":7.5,"swapHigherFixed":3.5}' %}
+
+ABC pays 4 percentage points more in the fixed-rate market. If the floating-rate gap is 1 percentage point as in the calculator, the QSD is 3 percentage points.
 
 ## Limitations of Quality Spread Differential
 

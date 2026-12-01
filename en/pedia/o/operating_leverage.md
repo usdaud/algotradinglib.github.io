@@ -69,7 +69,9 @@ If the airline carries 5 million passengers annually, calculate the operating [l
 \[ CM = 1,000,000,000 - 250,000,000 = 750,000,000 \]
 
 EBIT ([Earnings](../e/earnings.md) Before [Interest](../i/interest.md) and [Taxes](../t/taxes.md)):
-\[ EBIT = CM - Fixed Costs \]
+<!-- formula-inputs: {"inputs":{"CM":200000,"F":120000}} -->
+
+\[ \mathrm{EBIT}=\mathrm{CM}-F \]
 \[ EBIT = 750,000,000 - 500,000,000 = 250,000,000 \]
 
 [Degree of Operating Leverage](../d/degree_of_operating_leverage.md) (DOL):

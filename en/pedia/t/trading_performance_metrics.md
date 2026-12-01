@@ -33,7 +33,11 @@ Annualized [return](../r/return.md) extrapolates the periodic [return](../r/retu
 ### Maximum Drawdown
 Maximum [drawdown](../d/drawdown.md) represents the largest peak-to-[trough](../t/trough.md) decline in the [equity](../e/equity.md) curve of a [trading strategy](../t/trading_strategy.md). It is critical for evaluating the riskiness of the [trading strategy](../t/trading_strategy.md).
 
-\[ \text{Maximum [Drawdown](../d/drawdown.md)} = \max_{\text{i, j}}\left( \frac{\text{Peak [Equity](../e/equity.md)} - \text{[Trough](../t/trough.md) [Equity](../e/equity.md)}}{\text{Peak [Equity](../e/equity.md)}} \right) \]
+<!-- formula-chart: RollingMaximumDrawdown -->
+
+\[ \mathrm{MDD}=\max_{i\le j}\left(1-\frac{V_j}{V_i}\right) \]
+
+{% include indicator_chart.html id="RollingMaximumDrawdown" %}
 
 ### Average Drawdown
 Average [drawdown](../d/drawdown.md) provides an average of [drawdown](../d/drawdown.md) percentage values and helps in understanding the persistence of drawdowns over a period.

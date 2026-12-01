@@ -5,7 +5,10 @@ A unit root in a [time series](../t/time_series.md) indicates that the series is
 ## Definition and Implications
 
 In [time series analysis](../t/time_series_analysis.md), a unit root signifies that a series can be written as:
-\[ y_t = \[rho](../r/rho.md) y_{t-1} + \epsilon_t \]
+<!-- formula-chart: ar1-sample-path -->
+\[ y_t=c+\rho y_{t-1}+\varepsilon_t \]
+
+{% include formula_chart.html id="ar1-sample-path" %}
 where \( \[rho](../r/rho.md) = 1 \) and \( \epsilon_t \) is a [white noise](../w/white_noise_in_trading.md) [error term](../e/error_term.md). If \( |\[rho](../r/rho.md)| < 1 \), the series is stationary. If \( \[rho](../r/rho.md) = 1 \), the series follows a random walk, and if \( |\[rho](../r/rho.md)| > 1 \), the series is explosive.
 
 When analyzing financial data such as stock prices, [interest](../i/interest.md) rates, or [exchange](../e/exchange.md) rates, a unit root suggests that the series has a stochastic [trend](../t/trend.md). This has significant consequences:
@@ -23,7 +26,19 @@ There are several tests to determine the presence of a unit root in a [time seri
 ### Augmented Dickey-Fuller (ADF) Test
 
 The ADF test involves estimating the model:
-\[ \Delta y_t = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) t + \[gamma](../g/gamma.md) y_{t-1} + \sum_{i=1}^p \delta_i \[Delta](../d/delta.md) y_{t-i} + \epsilon_t \]
+<!-- formula-chart: adf-unit-root-test -->
+\[ \Delta y_t=d_t+\gamma y_{t-1}+\sum_{i=1}^{p}\delta_i\Delta y_{t-i}+\varepsilon_t \]
+
+Choose the deterministic term \(d_t\). It can be zero, a constant or a constant plus a linear trend. A lag order of zero gives the Dickey–Fuller regression. The test has a unit root as its null hypothesis.
+
+{% include formula_chart.html id="adf-unit-root-test" %}
+
+<!-- formula-chart: RollingAdfTest -->
+
+\[ \tau_{\mathrm{ADF}}=\frac{\widehat\gamma}{\operatorname{SE}(\widehat\gamma)},\qquad H_0:\gamma=0 \]
+
+
+{% include indicator_chart.html id="RollingAdfTest" %}
 
 Here, the [null hypothesis](../n/null_hypothesis.md) (\(H_0\)) is \( \[gamma](../g/gamma.md) = 0 \) (unit root present), against the alternative hypothesis (\(H_1\)) that \( \[gamma](../g/gamma.md) < 0 \) (no unit root).
 
@@ -42,15 +57,25 @@ In [algorithmic trading](../a/algorithmic_trading.md), recognizing and transform
 ### Differencing
 
 Differencing is a common technique to remove the unit root and achieve stationarity:
-\[ \[Delta](../d/delta.md) y_t = y_t - y_{t-1} \]
+<!-- formula-chart: PriceDifferences -->
+\[ \Delta y_t=y_t-y_{t-1} \]
+
+{% include indicator_chart.html id="PriceDifferences" %}
 
 This removes the stochastic [trend](../t/trend.md), stabilizing the mean of the [time series](../t/time_series.md).
 
 ### Cointegration
 
 When dealing with [multiple](../m/multiple.md) [time series](../t/time_series.md), cointegration is a method used to discover whether a linear combination of non-stationary series is stationary:
-\[ y_t^1 \sim I(1), y_t^2 \sim I(1) \]
-\[ y_t^1 - \[beta](../b/beta.md) y_t^2 \sim I(0) \]
+<!-- formula-chart: engle-granger-cointegration -->
+
+\[ y_{1,t},y_{2,t}\sim I(1),\qquad e_t=y_{1,t}-\alpha-\beta y_{2,t}\sim I(0)\quad\text{under cointegration} \]
+<!-- formula-chart: engle-granger-cointegration -->
+\[ \widehat e_t=Y_t-\widehat a-\widehat b X_t \]
+
+For two series that are individually integrated of order one, the Engle–Granger example first fits a levels regression with an intercept. It then tests the residuals for a unit root using critical values for the fitted regression.
+
+{% include formula_chart.html id="engle-granger-cointegration" %}
 
 ### Example: Applying Unit Root Tests in R
 

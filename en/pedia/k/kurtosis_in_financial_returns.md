@@ -6,7 +6,14 @@
 
 [Kurtosis](../k/kurtosis.md) is calculated using the fourth central moment of a [distribution](../d/distribution.md). The fourth central moment is a measure of the shape of a [probability distribution](../p/probability_distribution.md) and is sensitive to extreme values or "tails" of the [distribution](../d/distribution.md). Mathematically, [kurtosis](../k/kurtosis.md) (K) can be expressed as:
 
+<!-- formula-chart: sample-shape -->
+
 \[ K = \frac{n \sum_{i=1}^{n} (X_i - \bar{X})^4}{(\sum_{i=1}^{n} (X_i - \bar{X})^2)^2} \]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 Where:
 - \( n \) = number of data points
@@ -16,6 +23,8 @@ Where:
 While there are different types of [kurtosis](../k/kurtosis.md) measurements, the most commonly used are:
 
 1. **Excess [Kurtosis](../k/kurtosis.md)**: It measures the deviation of the [kurtosis](../k/kurtosis.md) from the [kurtosis](../k/kurtosis.md) of a [normal distribution](../n/normal_distribution_in_trading.md) (which is 3). Excess [kurtosis](../k/kurtosis.md) is given by:
+<!-- formula-chart: sample-shape -->
+
  \[ \text{Excess [Kurtosis](../k/kurtosis.md)} = K - 3 \]
 
 2. **Fisher's [Kurtosis](../k/kurtosis.md)**: This is the standardized form of excess [kurtosis](../k/kurtosis.md).

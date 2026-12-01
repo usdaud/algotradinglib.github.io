@@ -2,6 +2,10 @@
 
 The 5-Day Moving Average (5MA) is a commonly used technical [indicator](../i/indicator.md) in [financial markets](../f/financial_market.md), predominantly in the contexts of stock trading and [algorithmic trading](../a/algorithmic_trading.md) (algo-trading). This [indicator](../i/indicator.md) belongs to the broader category of moving averages, which are statistical calculations used to analyze data points by creating a series of averages of different subsets of the full data set.
 
+{% include indicator_chart.html id="sma" length="5" %}
+
+{% include indicator_chart.html id="ema" length="5" %}
+
 ## Basics of Moving Averages
 
 A moving average helps to smooth out price data by creating a constantly updated average price. The primary purpose of a moving average (MA) is to filter out the [noise](../n/noise.md) from random price fluctuations, allowing traders to capture trends more effectively. The most commonly used moving averages are the Simple Moving Average (SMA) and the Exponential Moving Average (EMA).
@@ -11,6 +15,7 @@ A moving average helps to smooth out price data by creating a constantly updated
 The Simple Moving Average is calculated by taking the [arithmetic mean](../a/arithmetic_mean.md) of a given set of values. For example, in a [5-day SMA](../1/5-day_sma.md), the average is taken for the past five days' closing prices.
 
 **Formula:**
+<!-- formula-chart: sma -->
 \[ \text{SMA} = \frac{P_1 + P_2 + P_3 + P_4 + P_5}{5} \]
 Where \( P \) is the price (often the closing price) and the indices represent the past five days.
 
@@ -19,6 +24,7 @@ Where \( P \) is the price (often the closing price) and the indices represent t
 Compared to the SMA, the Exponential Moving Average places more weight on recent prices, making it more responsive to new information.
 
 **Formula:**
+<!-- formula-chart: ema -->
 \[ \text{EMA}_t = (P_t \times \frac{2}{n+1}) + (EMA_{t-1} \times \frac{n-1}{n+1}) \]
 Where \( P_t \) is the current price, \( n \) is the number of days in the EMA, and \( EMA_{t-1} \) is the EMA of the previous day.
 

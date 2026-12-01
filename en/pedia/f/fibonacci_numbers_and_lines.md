@@ -11,12 +11,16 @@ The Fibonacci sequence is a series of numbers where each number is the sum of th
 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144,...
 
 Mathematically, it is expressed as:
+<!-- formula-chart: fibonacci-sequence -->
 \[ F(n) = F(n-1) + F(n-2) \]
 
 for \( n \geq 2 \) with initial conditions:
+<!-- formula-chart: fibonacci-sequence -->
 \[ F(0) = 0, F(1) = 1 \]
 
 These numbers exhibit unique properties, and ratios derived from this sequence form the [basis](../b/basis.md) of [Fibonacci retracement](../f/fibonacci_retracement.md) and extension levels used in trading.
+
+{% include formula_chart.html id="fibonacci-sequence" %}
 
 ## Fibonacci Ratios
 
@@ -47,6 +51,18 @@ Unlike [retracement](../r/retracement.md) levels, Fibonacci extension levels are
 
 Algorithmic strategies incorporating these levels might set [profit](../p/profit.md) targets at these extensions, activating automated selling or buying actions.
 
+For a swing from \(A\) to \(B\), a retracement of fraction \(r\) starts at \(B\) and moves toward \(A\). The chart also projects an extension of fraction \(e\) from \(A\).
+
+<!-- formula-chart: RollingFibonacciLevels -->
+
+\[ L_{\mathrm{ret}}=B+r(A-B) \]
+
+<!-- formula-chart: RollingFibonacciLevels -->
+
+\[ L_{\mathrm{ext}}=A+e(B-A) \]
+
+{% include indicator_chart.html id="RollingFibonacciLevels" %}
+
 ### Practical Example
 
 For instance, in a [downtrend](../d/downtrend.md), if the price of an [asset](../a/asset.md) starts to retrace upwards:
@@ -66,28 +82,12 @@ For instance, in a [downtrend](../d/downtrend.md), if the price of an [asset](..
 Here is a simplified pseudo-code example demonstrating how [Fibonacci retracement](../f/fibonacci_retracement.md) might be incorporated into an [algorithmic trading](../a/accountability.md) strategy:
 
 ```python
-def calculate_fibonacci_levels(high, low):
-    difference = high - low
-    fibonacci_levels = [high - difference * level for level in [0.236, 0.382, 0.5, 0.618, 0.786]]
-    [return](../r/return.md) fibonacci_levels
 
-def trading_strategy(current_price, high, low):
-    fibonacci_levels = calculate_fibonacci_levels(high, low)
-    
-    for level in fibonacci_levels:
-        if current_price <= level:
-            trigger_buy_signal()
-            break
-        elif current_price >= high:
-            trigger_sell_signal()
-            break
+def fibonacci_levels(start, end):
+    ratios = [0.236, 0.382, 0.5, 0.618, 0.786]
+    return {ratio: end + ratio * (start - end) for ratio in ratios}
 
-# Assume these prices are fetched from historical data
-high_price = 100
-low_price = 80
-current_market_price = 90
-
-trading_strategy(current_market_price, high_price, low_price)
+print(fibonacci_levels(80, 100))
 ```
 
 ## Real-World Usage

@@ -14,17 +14,23 @@ To appreciate the workings of the Black-Litterman model, it is essential to unde
 
 The core of the Black-Litterman model can be expressed through the following set of equations:
 
-1. **[Market](../m/market.md) [Equilibrium](../e/equilibrium.md) Returns**:
- \[
- \Pi = \tau \Sigma q
- \]
- where \(\Pi\) represents the [equilibrium](../e/equilibrium.md) excess returns, \(\tau\) is a scalar indicating the [uncertainty](../u/uncertainty_in_trading.md) in the [equilibrium](../e/equilibrium.md), \(\Sigma\) is the [covariance](../c/covariance.md) matrix of excess returns, and \(q\) is the vector of [market capitalization](../m/market_capitalization.md) weights.
+<!-- formula-chart: black-litterman-returns -->
 
-2. **Incorporating Views**:
- \[
- E(R) = \Pi + (P^T \[Omega](../o/omega.md)^{-1} P + \tau^{-1} \Sigma^{-1})^{-1} (P^T \[Omega](../o/omega.md)^{-1} Q - \Pi)
- \]
- where \(E(R)\) represents the adjusted [return](../r/return.md) expectations, \(P\) is the matrix that identifies the assets in which views are expressed, \(\[Omega](../o/omega.md)\) is the [covariance](../c/covariance.md) matrix of the error terms in the views, and \(Q\) is the vector of view returns.
+\[ \boldsymbol\Pi=\delta\Sigma\mathbf w_{\mathrm{market}} \]
+
+
+
+Here \(\boldsymbol\Pi\) is the equilibrium excess return, \(\delta\) is risk aversion, \(\Sigma\) is the covariance of asset returns, and \(\mathbf w_{\mathrm{market}}\) contains the benchmark weights.
+
+<!-- formula-chart: black-litterman-returns -->
+
+\[ \boldsymbol\mu_{\mathrm{post}}=\boldsymbol\Pi+\tau\Sigma P^\top(P\tau\Sigma P^\top+\Omega)^{-1}(\mathbf Q-P\boldsymbol\Pi) \]
+
+
+
+The rows of \(P\) specify the asset exposures in the views, \(\mathbf Q\) contains their excess return targets, and \(\Omega\) is the covariance of view errors. The scale \(\tau\) multiplies the prior covariance of the expected returns.
+
+{% include formula_chart.html id="black-litterman-returns" %}
 
 ### Practical Implementation
 

@@ -64,7 +64,7 @@ Consider a company, ABC Corp., which reports the following:
 
 The current ratio for ABC Corp. would be:
 
-\[ \text{Current Ratio} = \frac{500,000}{300,000} = 1.67 \]
+\[ \text{Current Ratio} = \frac{500,000}{300,000} \approx 1.67 \]
 
 This means that for every dollar of [current liabilities](../c/current_liabilities.md), ABC Corp. has $1.67 in [current assets](../c/current_assets.md), indicating good [liquidity](../l/liquidity.md).
 

@@ -48,7 +48,12 @@ print(predictions)
 
 Множественная линейная регрессия включает две или более переменных-предикторов. Взаимосвязь может быть описана как:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ Y = \beta_0 + \beta_1X_1 + \beta_2X_2 + \ldots + \beta_pX_p + \epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 Где:
 
@@ -82,7 +87,11 @@ print(predictions)
 
 Когда взаимосвязь между независимой переменной и зависимой переменной нелинейна, можно использовать полиномиальную регрессию. Взаимосвязь может быть описана как:
 
+<!-- formula-chart: polynomial-regression -->
+
 \[ Y = \beta_0 + \beta_1X + \beta_2X^2 + \beta_3X^3 + \ldots + \beta_dX^d + \epsilon \]
+
+{% include formula_chart.html id="polynomial-regression" inputs='{"polynomialCoefficients":[100,0.5,0.5]}' %}
 
 Где:
 
@@ -92,28 +101,17 @@ print(predictions)
 
 Прогнозирование будущих цен акции, где цена может иметь квадратичную или кубическую взаимосвязь с независимыми переменными.
 
-```python
-from sklearn.preprocessing import PolynomialFeatures
-from sklearn.linear_model import LinearRegression
+~~~python
+import numpy as np
+from numpy.polynomial import polynomial
 
-# Создание dataframe
-data = pd.DataFrame{
-    'Historical_Price': [100, 101, 102, 103, 104],
-    'Future_Price': [101, 102, 103, 104, 105]
-})
+x = np.arange(5, dtype=float)
+y = np.array([100, 101, 103, 106, 110], dtype=float)
+coefficients = polynomial.polyfit(x, y, deg=2)
 
-# Подготовка полиномиальных признаков
-poly = PolynomialFeatures(degree=2)
-X_poly = poly.fit_transform(data[['Historical_Price']])
-
-# Подгонка модели
-lin_reg = LinearRegression()
-lin_reg.fit(X_poly, data['Future_Price'])
-
-# Прогнозы
-predictions = lin_reg.predict(X_poly)
-print(predictions)
-```
+print("Coefficients in ascending order", coefficients)
+print("Prediction for x=2", polynomial.polyval(2, coefficients))
+~~~
 
 ## Методы оценки точности модели
 
@@ -121,7 +119,11 @@ print(predictions)
 
 R-квадрат — это статистическая мера, которая представляет долю дисперсии зависимой переменной, которая объясняется независимой переменной (переменными).
 
+<!-- formula-chart: multiple-linear-fit -->
+
 \[ R^2 = 1 - \frac{SS_{res}}{SS_{tot}} \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Где:
 
@@ -132,7 +134,9 @@ R-квадрат — это статистическая мера, котора�
 
 Скорректированный R-квадрат корректирует значение R-квадрат на основе количества предикторов в модели. Он полезен при сравнении моделей с разным количеством предикторов.
 
-\[ \text{Скорректированный } R^2 = 1 - \frac{(1-R^2)(n-1)}{n-k-1} \]
+<!-- formula-chart: multiple-linear-fit -->
+
+\[ R_{\mathrm{adj}}^2=1-\frac{(1-R^2)(n-1)}{n-k-1},\qquad n>k+1 \]
 
 Где:
 
@@ -143,7 +147,10 @@ R-квадрат — это статистическая мера, котора�
 
 Среднеквадратическая ошибка — это среднее значение квадратов ошибок. Ошибка — это величина, на которую наблюдаемое значение отличается от прогнозируемого значения.
 
-\[ MSE = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2 \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE}=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2 \]
+
+{% include formula_chart.html id="forecast-errors" %}
 
 Где:
 
@@ -157,7 +164,11 @@ R-квадрат — это статистическая мера, котора�
 
 Ридж-регрессия использует L2-регуляризацию для сжатия коэффициентов модели, что помогает предотвратить переобучение. Целевая функция:
 
-\[ \min_{\beta} \| y - X\beta \|^2_2 + \lambda \| \beta \|^2_2 \]
+<!-- formula-chart: ridge-linear-fit -->
+
+\[ \min_{\beta_0,\boldsymbol{\beta}}\left\{\|y-\beta_0\mathbf 1-X\boldsymbol\beta\|_2^2+\lambda\|\boldsymbol\beta\|_2^2\right\} \]
+
+{% include formula_chart.html id="ridge-linear-fit" %}
 
 Где:
 
@@ -167,7 +178,11 @@ R-квадрат — это статистическая мера, котора�
 
 Лассо-регрессия использует L1-регуляризацию для наложения ограничения, при котором некоторые коэффициенты точно равны нулю, тем самым обеспечивая выбор признаков. Целевая функция:
 
-\[ \min_{\beta} \| y - X\beta \|^2_2 + \lambda \| \beta \|_1 \]
+<!-- formula-chart: lasso-linear-fit -->
+
+\[ \min_{\beta_0,\boldsymbol{\beta}}\left\{\|y-\beta_0\mathbf 1-X\boldsymbol\beta\|_2^2+\lambda\|\boldsymbol\beta\|_1\right\} \]
+
+{% include formula_chart.html id="lasso-linear-fit" %}
 
 ### Пример ридж и лассо регрессии
 

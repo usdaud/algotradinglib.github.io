@@ -38,7 +38,7 @@ The simplest way to calculate the return on an investment is to use the formula:
 
 For example, if an [investor](../i/investor.md) buys a stock for $100 and sells it for $120, the return would be:
 
-\[ \frac{120 - 100}{100} \times 100 = 20\% \]
+\[ \frac{120 - 100}{100} \times 100\% = 20\% \]
 
 ### Compound Annual Growth Rate (CAGR)
 

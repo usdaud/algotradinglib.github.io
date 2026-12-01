@@ -8,11 +8,17 @@ Convex [optimization](../o/optimization.md) is a subfield of mathematical [optim
 
 **Convex Sets**:
 A set \( C \) in a vector space is convex if, for all \( x, y \in C \), the line segment connecting \( x \) and \( y \) is entirely contained within \( C \). Formally:
-\[ \forall \, \[theta](../t/theta.md) \in [0,1], \, \[theta](../t/theta.md) x + (1 - \[theta](../t/theta.md)) y \in C. \]
+<!-- formula-chart: jensen-expectation -->
+
+\[ \forall \, \theta \in [0,1], \, \theta x + (1 - \theta) y \in C. \]
+
+{% include formula_chart.html id="jensen-expectation" %}
 
 **Convex Functions**:
 A function \( f: \mathbb{R}^n \rightarrow \mathbb{R} \) is convex if its domain is a convex set and for all \( x, y \) in its domain and \( \[theta](../t/theta.md) \in [0,1] \), the following inequality holds:
-\[ f(\[theta](../t/theta.md) x + (1 - \[theta](../t/theta.md)) y) \leq \[theta](../t/theta.md) f(x) + (1 - \[theta](../t/theta.md)) f(y). \]
+<!-- formula-chart: jensen-expectation -->
+
+\[ f(\theta x + (1 - \theta) y) \leq \theta f(x) + (1 - \theta) f(y). \]
 
 ### Properties and Characteristics
 
@@ -50,7 +56,11 @@ These approaches solve both the primal and dual problems concurrently, providing
 **[Portfolio Optimization](../p/portfolio_optimization.md)**:
 The classic [mean-variance optimization](../m/mean-variance_optimization.md) problem, introduced by [Harry Markowitz](../h/harry_markowitz.md), is fundamentally a convex [optimization](../o/optimization.md) problem. The aim is to find a portfolio that minimizes [risk](../r/risk.md) (variance) for a given [expected return](../e/expected_return.md).
 
-\[ \min_{w} \frac{1}{2} w^T \Sigma w - \[lambda](../l/lambda.md) \mu^T w \]
+<!-- formula-chart: long-only-mean-variance -->
+
+\[ \min_{w} \frac{1}{2} w^T \Sigma w - \lambda \mu^T w \]
+
+{% include formula_chart.html id="long-only-mean-variance" %}
 subject to \( w \geq 0 \) and \( \sum w_i = 1 \), where \( \Sigma \) is the [covariance](../c/covariance.md) matrix of [asset](../a/asset.md) returns, \( \mu \) is the [expected return](../e/expected_return.md) vector, and \( \[lambda](../l/lambda.md) \) is the [risk](../r/risk.md) aversion parameter.
 
 **[Risk Management](../r/risk_management.md)**:

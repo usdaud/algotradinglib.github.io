@@ -6,26 +6,19 @@ Survival analysis is a branch of [statistics](../s/statistics.md) that deals wit
 
 ## Key Concepts in Survival Analysis
 
-### Survival Function
+The survival function gives the probability that the event time \(T\) exceeds \(t\). For continuous \(T\), instantaneous hazard is conditional on survival. Integrating it gives cumulative hazard.
 
-The survival function, S(t), represents the probability that an individual survives longer than time t. It is defined as:
-\[ S(t) = P(T > t) \]
-where T is a random variable denoting the time of the event.
+<!-- formula-chart: weibull-survival -->
 
-### Hazard Function
+\[ S(t)=\Pr(T>t) \]
 
-The hazard function, \( \[lambda](../l/lambda.md)(t) \), also known as the failure rate, represents the instantaneous [risk](../r/risk.md) of the event occurring at time t, given that the individual has survived up to that time. It is defined as:
-\[ \[lambda](../l/lambda.md)(t) = \lim_{\[Delta](../d/delta.md) t \to 0} \frac{P(t \leq T < t + \[Delta](../d/delta.md) t \mid T \geq t)}{\[Delta](../d/delta.md) t} \]
+<!-- formula-chart: weibull-survival -->
 
-### Cumulative Hazard Function
+\[ h(t)=\lim_{\varepsilon\downarrow0}\frac{\Pr(t\le T<t+\varepsilon\mid T\ge t)}{\varepsilon}=\frac{f(t)}{S(t)} \]
 
-The cumulative hazard function, \(\[Lambda](../l/lambda.md)(t)\), integrates the hazard function over time and provides a cumulative measure of [risk](../r/risk.md). It is defined as:
-\[ \[Lambda](../l/lambda.md)(t) = \int_0^t \[lambda](../l/lambda.md)(u) du \]
+<!-- formula-chart: weibull-survival -->
 
-### Relationship Between Functions
-
-The survival function and the cumulative hazard function have the following relationship:
-\[ S(t) = e^{-\[Lambda](../l/lambda.md)(t)} \]
+\[ H(t)=\int_0^t h(u)\,du,\qquad S(t)=e^{-H(t)} \]
 
 ## Applications in Finance and Actuarial Science
 
@@ -35,18 +28,23 @@ Life tables, also known as actuarial tables or mortality tables, provide an esse
 
 ### Mortality Rate
 
-Mortality rate is the proportion of individuals dying within a specific time period. In the context of life tables:
-\[ q_x = \frac{D_x}{N_x} \]
-where \( q_x \) is the mortality rate for age x, \( D_x \) is the number of deaths at age x, and \( N_x \) is the number of individuals initially alive at age x.
+In a closed cohort followed for the full year or until death, estimate the annual death probability by dividing deaths \(D_x\) by the people \(N_x\) alive at age \(x\). Survival through the next year is its complement.
+
+\[ \widehat q_x=D_x/N_x \]
+
+\[ \widehat p_x=1-\widehat q_x \]
 
 ### Life Expectancy
 
-[Life expectancy](../l/life_expectancy.md) is an estimate of the average number of years remaining in someone's life, given their age. It is calculated using life tables and survival analysis. [Life expectancy](../l/life_expectancy.md) has critical implications for pension plans and [insurance](../i/insurance.md) products.
+Life expectancy at age \(x\) averages the time remaining conditional on reaching that age. The integrand is a conditional survival probability, obtained by dividing survival at age \(x+u\) by survival at age \(x\).
 
-#### Calculating Life Expectancy
+<!-- formula-chart: weibull-survival -->
 
-[Life expectancy](../l/life_expectancy.md) at age x (denoted \( e_x \)) can be determined from the survival function:
-\[ e_x = \int_{0}^{\infty} S(x + t) dt \]
+\[ e_x=\mathbf E[T-x\mid T>x]=\int_0^\infty\frac{S(x+u)}{S(x)}\,du \]
+
+<!-- formula-chart: weibull-survival -->
+
+\[ \Pr(T>x+1\mid T>x)=\frac{S(x+1)}{S(x)}=e^{-[H(x+1)-H(x)]} \]
 
 ### Insurance Premium Calculation
 
@@ -60,30 +58,36 @@ Pension plans rely on [robust](../r/robust.md) survival analysis to determine th
 
 ### Kaplan-Meier Estimator
 
-The Kaplan-Meier estimator is a non-parametric statistic used to estimate the survival function from lifetime data. It provides a step function that increases at observed event times. The Kaplan-Meier survival function is defined as:
-\[ \hat{S}(t) = \prod_{t_i \leq t} \left( 1 - \frac{d_i}{n_i} \right) \]
-where \( d_i \) is the number of events at time \( t_i \), and \( n_i \) is the number of individuals at [risk](../r/risk.md) prior to time \( t_i \).
+At each observed event time \(t_i\), \(d_i\) events occur among the \(n_i\) observations at risk just before that time. The product decreases at event times. For tied times, events enter the calculation before right-censored observations leave the risk set. [Kaplan and Meier](https://doi.org/10.1080/01621459.1958.10501452)
+
+<!-- formula-chart: kaplan-meier-estimate -->
+
+\[ \widehat S(t)=\prod_{t_i\le t}\left(1-\frac{d_i}{n_i}\right) \]
+
+{% include formula_chart.html id="kaplan-meier-estimate" %}
 
 ### Cox Proportional Hazards Model
 
-The Cox proportional hazards model is a semiparametric model that allows for the estimation of the hazard function while controlling for covariates. The model assumes that the hazard for individual i at time t is given by:
-\[ \lambda_i(t) = \lambda_0(t) e^{\[beta](../b/beta.md)' X_i} \]
-where \( \lambda_0(t) \) is the [baseline](../b/baseline.md) hazard, \( \[beta](../b/beta.md) \) denotes the vector of coefficients for the covariates \( X_i \).
+With fixed covariates \(\mathbf x\), the log hazard ratio is \(\boldsymbol\beta^\top\mathbf x\). A given score and a Weibull baseline \(h_0\) produce the conditional hazard and survival in the example. [Cox’s model](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x)
+
+<!-- formula-chart: weibull-survival -->
+
+\[ h(t\mid\mathbf x)=h_0(t)e^{\boldsymbol\beta^\top\mathbf x},\qquad
+S(t\mid\mathbf x)=\exp[-H_0(t)e^{\boldsymbol\beta^\top\mathbf x}] \]
 
 ### Exponential and Weibull Models
 
-#### Exponential Model
+The Weibull model has scale \(\eta\) and shape \(p\). With \(p=1\), the hazard is \(1/\eta\) and the model becomes exponential. Zero log hazard ratio selects the baseline. [NIST Weibull formulas](https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm)
 
-The exponential model assumes a constant [hazard rate](../h/hazard_rate.md) over time, leading to a simple survival function:
-\[ S(t) = e^{-\[lambda](../l/lambda.md) t} \]
-where \( \[lambda](../l/lambda.md) \) is the constant [hazard rate](../h/hazard_rate.md).
+<!-- formula-chart: weibull-survival -->
 
-#### Weibull Model
+\[ H_0(t)=(t/\eta)^p,\qquad h_0(t)=\frac{p}{\eta}(t/\eta)^{p-1},\qquad S_0(t)=e^{-(t/\eta)^p} \]
 
-The Weibull model generalizes the exponential model by allowing the [hazard rate](../h/hazard_rate.md) to vary over time:
-\[ \[lambda](../l/lambda.md)(t) = \[lambda](../l/lambda.md) p t^{p-1} \]
-leading to a survival function:
-\[ S(t) = \exp(-\[lambda](../l/lambda.md) t^p) \]
+<!-- formula-chart: weibull-survival -->
+
+\[ S_0(t)=e^{-t/\eta}\qquad(p=1) \]
+
+{% include formula_chart.html id="weibull-survival" inputs='{"survivalTime":60,"survivalScale":80,"survivalShape":4.5}' %}
 
 ## Software and Tools for Survival Analysis
 

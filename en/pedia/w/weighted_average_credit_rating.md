@@ -26,7 +26,11 @@ The computation of WACR involves the following steps:
  The sum of the [weighted](../w/weighted.md) ratings is then scaled by the total of weights to get the WACR.
 
 The formula for WACR can be given as:
-\[ \text{WACR} = \sum \left( \text{[Credit Rating](../c/credit_rating.md)}\, of\, Security_i \times \text{Weight}_i \right) \]
+<!-- formula-chart: weighted-credit-score -->
+
+\[ \mathrm{WACR}=\frac{\sum_{i=1}^{n}w_i c_i}{\sum_{i=1}^{n}w_i} \]
+
+{% include formula_chart.html id="weighted-credit-score" model="weighted-observations" inputs='{"weightedValues":[5,6,8],"weightedMasses":[50,30,20],"weightedObservation":3}' %}
 where \( \sum \text{Weight}_i = 1 \).
 
 ### Example Calculation

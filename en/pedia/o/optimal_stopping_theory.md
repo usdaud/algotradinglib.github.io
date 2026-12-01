@@ -12,22 +12,25 @@ The optimal stopping time is the point in time at which the [expected value](../
 
 ### Mathematical Formulation
 
-The optimal stopping problem can be mathematically formulated as follows:
+Let \(S_i\) be the asset price at the \(i\)-th decision date \(t_i\), and let \(g(S_i)\) be the payoff on exercise. The holder of an American put has payoff \(g(s)=\max(K-s,0)\) for strike \(K\). The stopping time \(\tau\) can use observations up through the exercise date. Under risk-neutral pricing with a constant short rate \(r\), the optimal value is
 
-1. **Objective Function \( V(x) \)**: This is the function that one aims to optimize. For instance, maximizing the [expected return](../e/expected_return.md):
- \[
- V(x) = \mathbb{E}[f(X_\tau)],
- \]
- where \( X_\tau \) is the state of the system at the stopping time \( \tau \).
+<!-- formula-chart: binomial-options -->
 
-2. **State Process \( X \)**: The state of the system at any given time, often modeled as a stochastic process. In trading, \( X_t \) could represent the price of an [asset](../a/asset.md) at time \( t \).
+\[
+V_0(s)=\sup_{0\le\tau\le N}\mathbb E^{\mathbb Q}\big[e^{-r t_\tau}g(S_\tau)\mid S_0=s\big].
+\]
 
-3. **Stopping Time \( \tau \)**: A random time at which a decision is made to stop the process. \( \tau \) is chosen to maximize the objective function \( V(x) \).
+A binomial tree evaluates this expectation by backward induction. Start at maturity with \(V_N=g\). At earlier dates compare the exercise payoff with the continuation value over one time step \(\Delta t\).
 
-4. **Bellman Equation**: To find the optimal stopping time, one often solves a form of the Bellman equation:
- \[
- V(x) = \sup_\tau \mathbb{E}[f(X_\tau) \mid X_0 = x].
- \]
+<!-- formula-chart: binomial-options -->
+
+\[
+V_i(s)=\max\left\{g(s),e^{-r\Delta t}\mathbb E^{\mathbb Q}[V_{i+1}(S_{i+1})\mid S_i=s]\right\}.
+\]
+
+{% include formula_chart.html id="binomial-options" %}
+
+The chart compares exercise at maturity only (European) with exercise at any node of the tree (American) for both calls and puts. [MIT notes on optimal stopping](https://ocw.mit.edu/courses/2-997-decision-making-in-large-scale-systems-spring-2004/69b2f97c7cbe11f7f637788eac36dbb5_lec_15_v1.pdf)
 
 ### Applications in Algorithmic Trading
 

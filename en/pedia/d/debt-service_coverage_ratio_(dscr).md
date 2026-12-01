@@ -98,7 +98,7 @@ With a DSCR of 1.25, the property is generating sufficient [income](../i/income.
 ### 2. Corporate Finance
 A [corporation](../c/corporation.md) has an annual net [operating income](../o/operating_income.md) of $2,000,000 and total [debt service](../d/debt_service.md) [obligations](../o/obligation.md) of $1,500,000. The DSCR is:
 
-\[ \text{DSCR} = \frac{2,000,000}{1,500,000} = 1.33 \]
+\[ \text{DSCR} = \frac{2,000,000}{1,500,000} \approx 1.33 \]
 
 This DSCR indicates the company has enough [income](../i/income.md) to cover its [debt](../d/debt.md) payments, which is favorable for securing additional [financing](../f/financing.md) or negotiating better [loan](../l/loan.md) terms.
 

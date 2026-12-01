@@ -2,6 +2,8 @@
 
 Balance of Power is a momentum indicator that measures the strength of buyers versus sellers by comparing the relationship between the open and close relative to the high and low of the period.
 
+{% include indicator_chart.html id="BalanceOfPower" %}
+
 ## Formula
 BOP = (Close - Open) / (High - Low)
 

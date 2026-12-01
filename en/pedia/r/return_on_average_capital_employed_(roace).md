@@ -47,9 +47,7 @@ Let's consider a hypothetical example to illustrate the calculation of ROACE:
  \]
 
 2. **Calculate ROACE**:
- \[
- \text{ROACE} = \frac{120\, \text{million}}{850\, \text{million}} \times 100 = 14.12\%
- \]
+ \[ \text{ROACE} = \frac{120\, \text{million}}{850\, \text{million}} \approx 14.12\% \]
 
 ### Analysis
 

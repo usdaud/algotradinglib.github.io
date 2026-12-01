@@ -27,10 +27,14 @@ The [Black-Scholes model](../b/black-scholes_model.md) is a widely used method f
 
 The formula for a European [call option](../c/call_option.md) (C) is given by:
 
+<!-- formula-chart: black-scholes -->
 \[ C = S_0 \cdot N(d_1) - K \cdot e^{-rT} \cdot N(d_2) \]
+
+{% include formula_chart.html id="black-scholes" %}
 
 For a European [put option](../p/put.md) (P), the formula is:
 
+<!-- formula-chart: black-scholes -->
 \[ P = K \cdot e^{-rT} \cdot N(-d_2) - S_0 \cdot N(-d_1) \]
 
 Where:
@@ -41,9 +45,9 @@ Where:
 - \( N(\cdot) \) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md)
 - \( d_1 \) and \( d_2 \) are intermediary calculations defined as:
 
-\[ d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma \sqrt{T}} \]
+\[ d_1 = \frac{\ln(S_0/K) + (r+\sigma^2/2) \cdot T}{\sigma \cdot \sqrt{T}} \]
 
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
 
 ### Binomial Model
 

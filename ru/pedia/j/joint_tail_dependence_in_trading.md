@@ -27,11 +27,34 @@
 - **Коэффициент нижней хвостовой зависимости**: Обозначается как λL, измеряет вероятность того, что одна переменная упадёт ниже низкого квантиля, при условии что другая переменная также упадёт ниже низкого квантиля.
 
 Математически коэффициент верхней хвостовой зависимости может быть выражен как:
-\[ \lambda_U = \lim_{u \to 1^-} P(X > F_X^{-1}(u) | Y > F_Y^{-1}(u)) \]
+<!-- formula-chart: gumbel-tail-probabilities -->
+
+\[ \chi_U(u)=\frac{1-2u+C(u,u)}{1-u},\qquad \lambda_U=\lim_{u\uparrow1}\chi_U(u) \]
+
+{% include formula_chart.html id="gumbel-tail-probabilities" %}
 А коэффициент нижней хвостовой зависимости как:
-\[ \lambda_L = \lim_{u \to 0^+} P(X \le F_X^{-1}(u) | Y \le F_Y^{-1}(u)) \]
+<!-- formula-chart: clayton-tail-probabilities -->
+
+\[ \chi_L(u)=\frac{C(u,u)}{u},\qquad \lambda_L=\lim_{u\downarrow0}\chi_L(u) \]
+
+{% include formula_chart.html id="clayton-tail-probabilities" %}
+
+Условные вероятности относятся к непрерывным маргинальным распределениям с копулой \(C\). Для копулы Гумбеля верхний предел равен \(2-2^{1/\theta}\), для копулы Клейтона нижний равен \(2^{-1/\theta}\). [Сравнение копул](https://escholarship.org/uc/item/87p829d4)
+
 
 Где \(F_X^{-1}\) и \(F_Y^{-1}\) — обратные функции распределения (квантильные функции) X и Y соответственно.
+
+
+### Условные частоты на истории торгов
+
+В каждом окне пороги определяются эмпирическими квантилями доходности каждого актива. Число совместных попаданий в хвост делится на число попаданий ETH в хвост на том же процентиле. График показывает условные частоты для выбранных порогов.
+
+
+<!-- formula-chart: RollingTailDependence -->
+
+\[ \widehat\chi_L(u)=\frac{\#\{R_{\mathrm{BTC}}\le q_{\mathrm{BTC}}(u),\,R_{\mathrm{ETH}}\le q_{\mathrm{ETH}}(u)\}}{\#\{R_{\mathrm{ETH}}\le q_{\mathrm{ETH}}(u)\}} \]
+
+{% include indicator_chart.html id="RollingTailDependence" %}
 
 ## Применение в алгоритмической торговле
 

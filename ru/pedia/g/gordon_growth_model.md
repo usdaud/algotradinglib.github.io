@@ -14,7 +14,10 @@
 
 Формула модели роста Гордона выглядит следующим образом:
 
-\[ P_0 = \frac{D_0(1+g)}{r - g} \]
+<!-- formula-chart: constant-dividend-growth -->
+\[ P_0=\frac{D_0(1+g)}{r-g}=\frac{D_1}{r-g},\quad r>g \]
+
+{% include formula_chart.html id="constant-dividend-growth" model="dividend-growth-value" inputs='{"dividendLastPaid":2,"dividendStableGrowth":3,"dividendHighGrowthYears":0,"dividendDiscountRate":7}' %}
 
 Где:
 - \( P_0 \) — текущая цена акции
@@ -24,6 +27,7 @@
 
 В качестве альтернативы формула может быть записана как:
 
+<!-- formula-chart: constant-dividend-growth -->
 \[ P_0 = \frac{D_1}{r - g} \]
 
 Где \( D_1 \) — ожидаемый дивиденд в следующем периоде.
@@ -50,7 +54,10 @@
 
 Требуемая норма доходности часто рассчитывается с использованием модели оценки капитальных активов (CAPM), которая учитывает безрисковую ставку, бета акции и премию за риск фондового рынка.
 
-\[ r = R_f + \beta ( R_m - R_f ) \]
+<!-- formula-chart: capm -->
+\[ r=R_f+\beta\big(E(R_m)-R_f\big) \]
+
+{% include formula_chart.html id="capm" %}
 
 Где:
 - \( R_f \) — безрисковая ставка
@@ -91,7 +98,10 @@
 
 H-модель — это специфический тип многоступенчатой модели, которая определяется как:
 
-\[ P_0 = \frac{D_0(1 + g_L)}{r - g_L} + \frac{D_0H(g_S - g_L)}{r - g_L} \]
+<!-- formula-chart: h-model-value -->
+\[ P_0=\frac{D_0(1+g_L)}{r-g_L}+\frac{D_0H(g_S-g_L)}{r-g_L} \]
+
+{% include formula_chart.html id="h-model-value" model="dividend-growth-value" inputs='{"dividendValuationMethod":"dividendHModel","dividendLastPaid":1.5,"dividendInitialGrowth":10,"dividendStableGrowth":3,"dividendHighGrowthYears":6,"dividendDiscountRate":9}' %}
 
 Где:
 - \( g_L \) — долгосрочный темп роста
@@ -104,8 +114,10 @@ H-модель — это специфический тип многоступе
 
 Рассмотрим коммунальную компанию, которая выплатила дивиденд в размере 2 доллара в прошлом году (\( D_0 \)). Ожидается, что дивиденды будут расти с постоянным темпом 3% (\( g \)) ежегодно. Если требуемая норма доходности инвестора (\( r \)) составляет 7%, текущая цена акции (\( P_0 \)) может быть рассчитана как:
 
+<!-- formula-chart: constant-dividend-growth -->
 \[ D_1 = D_0 \times ( 1 + g ) = 2 \times 1.03 = 2.06 \]
 
+<!-- formula-chart: constant-dividend-growth -->
 \[ P_0 = \frac{2.06}{0.07 - 0.03} = \frac{2.06}{0.04} = 51.50 \]
 
 Таким образом, согласно модели роста Гордона, внутренняя стоимость акции коммунальной компании составляет 51,50 доллара.

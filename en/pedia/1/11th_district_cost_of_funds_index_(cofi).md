@@ -1,5 +1,7 @@
 # 11th District Cost of Funds Index (COFI)
 
+The Federal Home Loan Bank of San Francisco published the final value, for December 2021, on January 31, 2022. [Freddie Mac transition FAQ](https://www.freddiemac.com/about/pdf/COFI_transition_faqs.pdf)
+
 The 11th District Cost of Funds [Index](../i/index_instrument.md) (COFI) is a regional [economic indicator](../e/economic_indicator.md) that primarily affects the lending [economy](../e/economy.md), particularly in the western United States. This [index](../i/index_instrument.md) represents the [weighted average](../w/weighted_average.md) [interest](../i/interest.md) rates paid by savings institutions on deposits and advances. It's issued by the Federal [Home](../h/home.md) [Loan](../l/loan.md) [Bank](../b/bank.md) of San Francisco (FHLBSF). COFI is used extensively in the calculation of [interest](../i/interest.md) rates for adjustable-rate mortgages (ARMs), thereby influencing [mortgage](../m/mortgage.md) payments for a significant number of households.
 
 ## Background and Definition
@@ -25,18 +27,17 @@ These components reflect the [cost of capital](../c/cost_of_capital.md) for a bl
 The data used to calculate COFI is derived from monthly reports submitted by savings institutions to the Federal [Home](../h/home.md) [Loan](../l/loan.md) [Bank](../b/bank.md) of San Francisco. These institutions report the actual [interest](../i/interest.md) expenses incurred on their deposits, as well as other [interest](../i/interest.md)-bearing liabilities.
 
 ### Weighting
-Each type of [deposit](../d/deposit.md) or borrowing is [weighted](../w/weighted.md) according to its percentage share of the total funds. For instance, if savings deposits constitute 50% of the total funds, then the [interest](../i/interest.md) paid on savings deposits [will](../w/will.md) account for half of the [index](../i/index_instrument.md) calculation.
+The calculation divides total reported interest expense by average aggregate funding balances. Larger balance categories therefore carry more weight when the result is expressed as a weighted average of category rates.
 
 ### Calculation
-The [index](../i/index_instrument.md) is calculated monthly and released approximately 30 days after the end of the reporting period. The formula for calculating COFI can be simplified as:
+During publication, each value used the reported interest and balances for the preceding month.
 
-\[ \text{COFI} = \frac{\sum(\text{[Interest Expense](../i/interest_expense.md)}_i \times \text{Weight}_i)}{\sum \text{Total Funds}} \]
+<!-- formula-inputs: {"inputs":{"I":125000,"B_0":48000000,"B_1":50000000,"d":31},"result_format":"percent"} -->
 
-where:
-- \( \text{[Interest Expense](../i/interest_expense.md)}_i \) is the total [interest](../i/interest.md) paid on a particular category of funds
-- \( \text{Weight}_i \) is the proportion of that category in the total funds
+\[ \mathrm{COFI}=\frac{I}{(B_0+B_1)/2}\cdot\frac{365}{d} \]
 
-This calculation ensures that the [index](../i/index_instrument.md) accurately reflects the [weighted average](../w/weighted_average.md) cost of funds.
+\(I\) is the reported interest expense after any reporting-panel adjustment. \(B_0\) and \(B_1\) are aggregate balances at the previous and current month ends. \(d\) is the number of calendar days in the month. The example annualizes the monthly rate on a 365-day basis. [Historical calculation](https://www.anderson.ucla.edu/documents/areas/ctr/forecast/reports/Consequences_of_COFI_April2019.pdf#page=4)
+
 
 ## Applications
 

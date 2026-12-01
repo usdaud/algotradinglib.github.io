@@ -16,7 +16,12 @@ For example, a [10-day SMA](../1/10-day_sma.md) is the average of the closing pr
 The Exponential Moving Average gives more weight to recent prices, making it more responsive to new information. The EMA is calculated recursively, starting from an SMA.
 
 The formula for EMA is:
-\[ EMA_t = \left( \frac{P_t - EMA_{t-1}}{N+1} \right) + EMA_{t-1} \]
+<!-- formula-chart: ema -->
+
+\[ \mathrm{EMA}_t = \mathrm{EMA}_{t-1} + \frac{2}{N+1}\cdot(P_t-\mathrm{EMA}_{t-1}) \]
+
+{% include indicator_chart.html id="ema" %}
+
 Where:
 - \( P_t \) is the price at time t
 - \( EMA_{t-1} \) is the EMA [value](../v/value.md) at the previous time period
@@ -41,7 +46,12 @@ MACD is a [trend](../t/trend.md)-following [momentum](../m/momentum.md) [indicat
 RSI is a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) that measures the speed and change of price movements. It compares the magnitude of recent gains to recent losses to determine [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions.
 
 #### Calculation of RSI:
+<!-- formula-chart: rsi -->
+
 \[ RSI = 100 - \left( \frac{100}{1 + RS} \right) \]
+
+{% include indicator_chart.html id="rsi" %}
+
 Where:
 - \( RS \) ([Relative Strength](../r/relative_strength.md)) = Average of x days' up closes / Average of x days' down closes
 

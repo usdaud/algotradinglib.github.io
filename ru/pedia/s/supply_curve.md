@@ -9,7 +9,11 @@
 ### Математическое представление
 
 Математически функцию предложения можно выразить как:
-\[ Q_s = f(P) \]
+<!-- formula-chart: linear-market-equilibrium -->
+
+\[ Q_s(P)=\max(0,a_s+b_s P),\qquad b_s>0 \]
+
+{% include formula_chart.html id="linear-market-equilibrium" %}
 
 Где:
 - \( Q_s \) — предлагаемое количество

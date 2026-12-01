@@ -7,7 +7,12 @@ The Least Squares Method is a standard approach in statistical [regression analy
 ### Mathematical Foundation
 
 The least squares method aims to minimize the residual [sum of squares](../s/sum_of_squares.md), a measure of the discrepancy between the observed and fitted values:
+
+<!-- formula-chart: simple-linear-fit -->
 \[ S = \sum_{i=1}^{n} \left( y_i - f(x_i) \right)^2 \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
+
 where \( y_i \) are the observed values, \( f(x_i) \) is the estimated function, and \( n \) is the number of observations.
 
 There are two main types of least squares problems:
@@ -34,7 +39,11 @@ In [algorithmic trading](../a/algorithmic_trading.md), the least squares method 
 ### Example of Linear Regression in Trading
 
 Consider a simple [linear regression](../l/linear_regression.md) model of the form:
+
+<!-- formula-chart: simple-linear-fit -->
 \[ y = \beta_0 + \beta_1 x + \epsilon \]
+
+
 where \( y \) is the dependent variable (e.g., [asset](../a/asset.md) price), \( x \) is the independent variable (e.g., time), \( \beta_0 \) is the intercept, \( \beta_1 \) is the slope, and \( \epsilon \) is the [error term](../e/error_term.md).
 
 #### Implementing a Linear Regression Model in Python

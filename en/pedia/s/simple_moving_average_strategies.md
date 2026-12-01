@@ -8,7 +8,12 @@ A Simple Moving Average is a statistical calculation that takes the average clos
 
 #### Formula for SMA
 The formula for calculating the SMA is straightforward:
+<!-- formula-chart: sma -->
+
 \[ SMA = \frac{P1 + P2 + P3 + \ldots + Pn}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 Where:
 - \( P \) represents the price of the [asset](../a/asset.md) at each time period.
 - \( n \) is the number of periods over which the average is calculated.

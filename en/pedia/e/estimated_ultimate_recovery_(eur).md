@@ -62,7 +62,11 @@ Consider a hypothetical [oil field](../o/oil_field.md) "[Alpha](../a/alpha.md)."
 - **Decline Type:** Exponential
 
 The formula for exponential decline is:
-\[ Q(t) = Q_i \cdot e^{-D_i t} \]
+<!-- formula-chart: exponential-production-decline -->
+
+\[ q(t)=q_i e^{-D_i t},\qquad V(t)=365q_i\frac{1-e^{-D_i t}}{D_i},\qquad \mathrm{EUR}=\frac{365q_i}{D_i}\quad(D_i>0) \]
+
+{% include formula_chart.html id="exponential-production-decline" %}
 
 By integrating the production rate over time, we can calculate the EUR for the [Alpha](../a/alpha.md) field.
 

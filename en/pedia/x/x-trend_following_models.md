@@ -41,9 +41,14 @@ The MACD is a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) that
 Though primarily used as a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md), the RSI can also be employed as a [trend](../t/trend.md)-following [indicator](../i/indicator.md). It measures the speed and change of price movements on a scale from 0 to 100.
 
 ### Formula
+<!-- formula-chart: rsi -->
+
 \[
 RSI = 100 - \left(\frac{100}{1 + RS}\right)
 \]
+
+{% include indicator_chart.html id="rsi" %}
+
 Where \( RS \) is the [relative strength](../r/relative_strength.md), calculated as the average [gain](../g/gain.md) divided by the average loss over a given period.
 
 ### Application

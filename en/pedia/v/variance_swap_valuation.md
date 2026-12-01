@@ -19,31 +19,48 @@ A [variance swap](../v/variance_swap.md) is a financial [derivative](../d/deriva
 
 To compute the realized variance, we first need to calculate the log returns of the [underlying asset](../u/underlying_asset.md):
 
-\[ r_i = \ln\left(\frac{S_{i}}{S_{i-1}}\right) \]
+<!-- formula-chart: variance-swap-settlement -->
+\[ r_i=\log\left(S_i/S_{i-1}\right) \]
 
 where \( S_i \) is the price of the [underlying asset](../u/underlying_asset.md) at time \( i \).
 
 ### Realized Variance Calculation
 
-The realized variance over the period of the [swap](../s/swap.md) is given by:
+The contract specifies the observation schedule and annualization factor \(A\). In this convention, square the log returns directly and use the number of returns \(N\) as the divisor. A variance strike quoted as volatility must be squared in decimal units.
 
-\[ \sigma^2_{realized} = \frac{1}{N} \sum_{i=1}^{N} (r_i - \bar{r})^2 \]
+<!-- formula-chart: variance-swap-settlement -->
 
-where \( N \) is the number of observations and \( \bar{r} \) is the mean log [return](../r/return.md), often assumed to be zero in practice for simplicity.
+\[ V_{\mathrm{ann}}=\frac{A}{N}\sum_{i=1}^{N}r_i^2 \]
 
-### Variance Swap Payout
 
-The [payout](../p/payout.md) of the [variance swap](../v/variance_swap.md) at [maturity](../m/maturity.md) can be represented as:
+<!-- formula-chart: variance-swap-settlement -->
 
-\[ \text{[Payout](../p/payout.md)} = \text{Notional} \times (\sigma^2_{realized} - K_{var}) \]
+\[ \Pi=N_{\mathrm{var}}\bigl(V_{\mathrm{ann}}-K_{\mathrm{var}}\bigr),\qquad K_{\mathrm{var}}=(K_{\mathrm{vol}}/100)^2 \]
 
-where \( K_{var} \) is the variance strike.
+
+{% include formula_chart.html id="variance-swap-settlement" %}
+
+The market history chart evaluates the same payoff at the end of each rolling sample.
+
+<!-- formula-chart: RollingVarianceSwap -->
+
+\[ \Pi=N_{\mathrm{var}}\bigl(V_{\mathrm{ann}}-K_{\mathrm{var}}\bigr),\qquad K_{\mathrm{var}}=(K_{\mathrm{vol}}/100)^2 \]
+
+
+{% include indicator_chart.html id="RollingVarianceSwap" %}
 
 ## Valuation Techniques
 
 ### Black-Scholes Framework
 
-Although variance swaps do not have closed-form solutions in the Black-Scholes framework due to the payoff structure, insights can still be derived through approximation and modeling. One approximate [valuation](../v/valuation.md) approach involves using the fair variance, which is derived from the implied volatilities of a strip of [options](../o/options.md).
+Under Black–Scholes with constant diffusion volatility \(\sigma\), risk-free rate \(r\) and dividend yield \(q\), the fair strike equals the risk-neutral expected annualized variance. With \(A\) equally spaced observations per year, each squared log return includes its variance and its squared mean.
+
+<!-- formula-chart: variance-swap-fair-strike -->
+
+\[ K_{\mathrm{var}}^{\mathrm{disc}}=\sigma^2+\frac{(r-q-\tfrac12\sigma^2)^2}{A},\qquad K_{\mathrm{var}}^{\mathrm{cont}}=\sigma^2 \]
+
+
+{% include formula_chart.html id="variance-swap-fair-strike" %}
 
 ### Replication Strategy
 

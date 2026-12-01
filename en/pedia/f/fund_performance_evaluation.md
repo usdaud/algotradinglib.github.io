@@ -55,9 +55,11 @@ Evaluating the performance of investment funds is critical for investors, [fund]
 ### 3. **CAGR (Compound Annual Growth Rate)**
  CAGR represents the mean annual growth rate of an investment over a specified period longer than one year. It is calculated using:
 
- \[
- \text{CAGR} = \left( \frac{EV}{BV} \right)^\frac{1}{n} - 1
- \]
+<!-- formula-chart: compound-growth -->
+
+\[ \mathrm{CAGR}=\left(\frac{\mathrm{EV}}{\mathrm{BV}}\right)^{1/n}-1 \]
+
+{% include formula_chart.html id="compound-growth" %}
 
  Where \(EV\) is the ending [value](../v/value.md), \(BV\) is the beginning [value](../v/value.md), and \(n\) is the number of years.
 

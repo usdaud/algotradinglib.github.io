@@ -4,13 +4,13 @@ The [Sharpe Ratio](../s/sharpe_ratio.md), named after Nobel laureate [William F.
 
 ## Definition
 
-Mathematically, the [Sharpe Ratio](../s/sharpe_ratio.md) is defined as:
+Subtract the benchmark return from each corresponding portfolio return. Divide the mean of these differences by their standard deviation.
 
-\[ \text{[Sharpe Ratio](../s/sharpe_ratio.md)} = \frac{E[R_p - R_f]}{\sigma_p} \]
+`Sharpe ratio = mean(R_portfolio − R_benchmark) / stdDev(R_portfolio − R_benchmark)`
 
-Where:
-- \( E[R_p - R_f] \) is the expected [excess return](../e/excess_return.md) of the portfolio over the [risk](../r/risk.md)-free rate.
-- \( \sigma_p \) is the [standard deviation](../s/standard_deviation.md) of the portfolio's [excess return](../e/excess_return.md), which measures the investment's [volatility](../v/volatility.md) or [risk](../r/risk.md).
+The calculator takes a representative portfolio return and benchmark return for the same period, along with the standard deviation of the difference for that period. A risk-free asset can serve as the benchmark.
+
+{% include formula_chart.html id="sharpe" %}
 
 ## Components of the Sharpe Ratio
 
@@ -32,64 +32,43 @@ The [standard deviation](../s/standard_deviation.md) of a portfolio’s [excess 
 
 ## Steps to Calculate the Sharpe Ratio
 
-### 1. Calculate the Average Periodic Return
+For \(n\) periods with observed returns \(R_i\), subtract a risk-free rate \(r_f\) expressed in the same period units. With a constant \(r_f\), the standard deviations of \(R_i\) and \(d_i=R_i-r_f\) are equal.
 
-Determine the [average return](../a/average_return.md) of the portfolio over a set period. For instance, if calculating monthly returns over a year, sum the monthly returns and divide by 12.
+<!-- formula-chart: sample-performance-ratios -->
 
-\[ \text{[Average Return](../a/average_return.md)} = \frac{1}{N} \sum_{i=1}^{N} R_{p,i} \]
+\[ \bar R=\frac{1}{n}\sum_{i=1}^n R_i,\qquad d_i=R_i-r_f \]
 
-Where:
-- \( N \) is the number of periods.
-- \( R_{p,i} \) is the [return](../r/return.md) of the portfolio in period \( i \).
+<!-- formula-chart: sample-performance-ratios -->
 
-### 2. Determine the Risk-Free Rate
+\[ \bar d=\frac1n\sum_{i=1}^n d_i,\qquad s_d=\sqrt{\frac1{n-1}\sum_{i=1}^n(d_i-\bar d)^2} \]
 
-Identify the [risk](../r/risk.md)-free rate applicable to the period of investment. If using monthly data, ensure the [risk](../r/risk.md)-free rate is also expressed on a monthly [basis](../b/basis.md).
+<!-- formula-chart: sample-performance-ratios -->
 
-### 3. Compute the Excess Return per Period
+\[ S=\bar d/s_d \]
 
-Subtract the [risk](../r/risk.md)-free rate from the periodic returns to calculate the [excess return](../e/excess_return.md) for each period.
+### Twelve monthly returns
 
-\[ \text{[Excess Return](../e/excess_return.md)}_{i} = R_{p,i} - R_f \]
+The monthly returns in percent are 1.2, 0.8, 1.5, −0.5, 0.6, 1.3, 1.1, −0.2, 1.4, 0.9, 1.0, and 1.7. For an effective annual risk-free rate of 2%, the effective monthly rate is calculated by compounding.
 
-### 4. Compute the Average Excess Return
+\[ r_f=(1+r_a)^{1/12}-1=(1+0.02)^{1/12}-1\approx0.16516\% \]
 
-Calculate the average [excess return](../e/excess_return.md) over all periods.
+The sample mean return is 0.9%. The mean excess return is approximately 0.73484%, and the sample standard deviation is approximately 0.66195%. The ratio is at monthly frequency.
 
-\[ \text{Average [Excess Return](../e/excess_return.md)} = \frac{1}{N} \sum_{i=1}^{N} (R_{p,i} - R_f) \]
+<!-- formula-chart: sample-performance-ratios -->
 
-### 5. Calculate the Standard Deviation of Excess Returns
+\[ S\approx\frac{0.73484}{0.66195}\approx1.1101 \]
 
-Determine the [standard deviation](../s/standard_deviation.md) of the excess returns across the periods.
+{% include formula_chart.html id="sample-performance-ratios" %}
 
-\[ \sigma_p = \sqrt{\frac{\sum_{i=1}^{N} [(R_{p,i} - R_f) - \text{Average [Excess Return](../e/excess_return.md)}]^2}{N - 1}} \]
+### Sharpe ratio on BTC/USD
 
-### 6. Compute the Sharpe Ratio
+For each daily candle \(t\), compute the same ratio over the selected window of observed daily returns. Each point is placed on the last candle of its window.
 
-Divide the average [excess return](../e/excess_return.md) by the [standard deviation](../s/standard_deviation.md) of excess returns.
+<!-- formula-chart: RollingSharpeRatio -->
 
-\[ \text{[Sharpe Ratio](../s/sharpe_ratio.md)} = \frac{\text{Average [Excess Return](../e/excess_return.md)}}{\sigma_p} \]
+\[ S_t=\frac{\overline{d}_{t,n}}{s_{d,t,n}} \]
 
-## Practical Application Example
-
-### Portfolio X Analysis
-- Suppose Portfolio X has monthly returns for one year as follows: 1.2%, 0.8%, 1.5%, -0.5%, etc.
-- The [risk](../r/risk.md)-free rate (annualized) is 2%, which translates to a monthly rate of approximately 0.1667%.
-
-First, calculate the average monthly [return](../r/return.md) of Portfolio X. Assume the summation of these returns divided by 12 yields an [average return](../a/average_return.md) of 0.9%.
-
-Next, compute the [excess return](../e/excess_return.md) by subtracting the [risk](../r/risk.md)-free rate from each monthly [return](../r/return.md). For example:
-- January: 1.2% - 0.1667% = 1.0333%
-- February: 0.8% - 0.1667% = 0.6333%
-- Continue for each month.
-
-Calculate the average [excess return](../e/excess_return.md) from these values, let’s assume it’s 0.7333%, and then determine the [standard deviation](../s/standard_deviation.md) for these excess returns. Suppose the [standard deviation](../s/standard_deviation.md) comes out to 0.6%.
-
-Finally, compute the [Sharpe Ratio](../s/sharpe_ratio.md):
-
-\[ \text{[Sharpe Ratio](../s/sharpe_ratio.md)} = \frac{0.7333\%}{0.6\%} = 1.222 \]
-
-A [Sharpe Ratio](../s/sharpe_ratio.md) of 1.222 indicates that Portfolio X provides 1.222 units of extra [return](../r/return.md) per unit of [risk](../r/risk.md), suggesting that the [portfolio manager](../p/portfolio_manager.md) is generating excellent returns for the assumed level of [risk](../r/risk.md).
+{% include indicator_chart.html id="RollingSharpeRatio" %}
 
 ## Sharpe Ratio in Algorithmic Trading
 
@@ -99,9 +78,9 @@ In [algorithmic trading](../a/algorithmic_trading.md), system inefficiencies are
 
 ## Limitations of Sharpe Ratio
 
-### Assumption of Normally Distributed Returns
+### Distribution shape
 
-The calculation presumes [normal distribution](../n/normal_distribution_in_trading.md) of returns, which isn’t always true. Asymmetrical [return](../r/return.md) distributions affect the reliability of the [Sharpe Ratio](../s/sharpe_ratio.md).
+Mean and standard deviation can be computed for asymmetric returns. Portfolios with the same Sharpe ratio can have different tail losses.
 
 ### Risk-Free Rate Consistency
 

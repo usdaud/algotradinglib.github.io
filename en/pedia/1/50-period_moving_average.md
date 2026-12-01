@@ -4,6 +4,8 @@ In the world of [financial markets](../f/financial_market.md) and [algorithmic t
 
 The 50-period moving average is a type of simple moving average (SMA) that provides a smoothed line derived from averaging the closing prices over the last 50 trading periods. This [indicator](../i/indicator.md) is essential for reducing [noise](../n/noise.md) from random short-term price fluctuations and highlighting the [underlying](../u/underlying.md) [trend](../t/trend.md) direction.
 
+{% include indicator_chart.html id="sma" length="50" %}
+
 ## Importance in Algorithmic Trading
 
 [Algorithmic trading](../a/algorithmic_trading.md), commonly referred to as "algo trading," involves using automated, pre-programmed trading instructions based on various criteria such as time, price, and [volume](../v/volume.md). The 50-period moving average is a fundamental tool in developing complex [trading algorithms](../t/trading_algorithms.md). Its medium-term timeframe is well-suited for identifying significant [trend](../t/trend.md) changes while maintaining a balance between short-term sensitivity and long-term stability.

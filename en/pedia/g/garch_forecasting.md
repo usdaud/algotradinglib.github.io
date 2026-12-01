@@ -17,16 +17,21 @@ A GARCH(1, 1) model can be represented as:
  where \( r_t \) is the [return](../r/return.md) at time t, \( \mu \) is the mean [return](../r/return.md), and \( \epsilon_t \) is the [error term](../e/error_term.md) (innovation).
 
 2. [Variance equation](../v/variance_equation.md):
- \( \sigma_t^2 = \omega + \lpha \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2 \)
- where \( \sigma_t^2 \) is the conditional variance at time t, \( \omega \) is a constant, \( \lpha \) is the coefficient of the lagged squared returns (or ARCH term), and \( \beta \) is the coefficient of the lagged variance (or GARCH term).
+
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \omega + \alpha\cdot \epsilon_{t-1}^2 + \beta\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
+
+ where \( \sigma_t^2 \) is the conditional variance at time t, \( \omega \) is a constant, \( \alpha \) is the coefficient of the lagged squared returns (or ARCH term), and \( \beta \) is the coefficient of the lagged variance (or GARCH term).
 
 The [error term](../e/error_term.md) \( \epsilon_t \) is typically assumed to follow a [Normal distribution](../n/normal_distribution_in_trading.md) with zero mean and variance \( \sigma_t^2 \).
 
 ### Estimation and Parameter Stability
 
-The parameters of the GARCH model (\(\omega\), \(\lpha\), \(\beta\)) can be estimated using [Maximum Likelihood Estimation](../m/maximum_likelihood_estimation.md) (MLE). This involves maximizing the likelihood function constructed from the [probability distribution](../p/probability_distribution.md) of the residuals.
+The parameters of the GARCH model (\(\omega\), \(\alpha\), \(\beta\)) can be estimated using [Maximum Likelihood Estimation](../m/maximum_likelihood_estimation.md) (MLE). This involves maximizing the likelihood function constructed from the [probability distribution](../p/probability_distribution.md) of the residuals.
 
-An important aspect of GARCH modeling is the stability of the parameters. Stability ensures that the estimated parameters generate a stationary [time series](../t/time_series.md). For a GARCH(1, 1) model, the condition for stability is \(\lpha + \beta < 1\).
+An important aspect of GARCH modeling is the stability of the parameters. Stability ensures that the estimated parameters generate a stationary [time series](../t/time_series.md). For a GARCH(1, 1) model, the condition for stability is \(\alpha + \beta < 1\).
 
 ### Applications in Algorithmic Trading
 

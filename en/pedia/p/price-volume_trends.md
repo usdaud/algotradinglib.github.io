@@ -2,6 +2,8 @@
 
 Price-[Volume](../v/volume.md) [Trend](../t/trend.md) (PVT) is a [technical analysis](../t/technical_analysis.md) [indicator](../i/indicator.md) that combines price and [volume](../v/volume.md) data to form a cumulative line. Similar to the On-Balance [Volume](../v/volume.md) (OBV) [indicator](../i/indicator.md), the PVT helps traders identify the direction and strength of a [trend](../t/trend.md) through the relationship between price movements and trading [volume](../v/volume.md). The PVT [indicator](../i/indicator.md) is thought to provide more nuance and detail because it scales [volume](../v/volume.md) by the relative price change rather than simply adding or subtracting the entire [volume](../v/volume.md) figure based on whether the price closed up or down on the day.
 
+{% include indicator_chart.html id="PriceVolumeTrend" %}
+
 ## The Formula for PVT
 
 The PVT calculation can be broken down into a few straightforward steps:
@@ -12,14 +14,16 @@ The PVT calculation can be broken down into a few straightforward steps:
 
 Mathematically, it can be represented as:
 
-\[ PVT_t = PVT_{t-1} + \left( \frac{Close_t - Close_{t-1}}{Close_{t-1}} \times Volume_t \right) \]
+<!-- formula-chart: PriceVolumeTrend -->
+
+\[ \mathrm{PVT}_t=\mathrm{PVT}_{t-1}+V_t\cdot\frac{C_t-C_{t-1}}{C_{t-1}} \]
 
 Where:
 - \( PVT_t \) is the Price-[Volume](../v/volume.md) [Trend](../t/trend.md) [value](../v/value.md) for the current period.
 - \( PVT_{t-1} \) is the Price-[Volume](../v/volume.md) [Trend](../t/trend.md) [value](../v/value.md) for the previous period.
-- \( Close_t \) is the current period's closing price.
-- \( Close_{t-1} \) is the previous period's closing price.
-- \( Volume_t \) is the current period's [volume](../v/volume.md).
+- \( C_t \) is the current period's closing price.
+- \( C_{t-1} \) is the previous period's closing price.
+- \( V_t \) is the current period's [volume](../v/volume.md).
 
 ## Interpreting the PVT
 
@@ -66,23 +70,19 @@ PVT can be combined with other [technical indicators](../t/technical_indicators.
 
 Here is a simple Python implementation using pandas and numpy for calculating PVT:
 
-```python
-[import](../i/import.md) pandas as pd
-[import](../i/import.md) numpy as np
+~~~python
+import pandas as pd
 
-def calculate_pvt(data):
-    data['Close_Change'] = data['Close'].pct_change()
-    data['PVT_Change'] = data['Close_Change'] * data['[Volume](../v/volume.md)']
-    data['PVT'] = data['PVT_Change'].cumsum()
-    data.drop(columns=['Close_Change', 'PVT_Change'], inplace=True)
-    [return](../r/return.md) data
+def calculate_pvt(data, initial=0):
+    change = data['Close'].pct_change()
+    contribution = change * data['Volume']
+    if len(contribution):
+        contribution.iloc[0] = 0
+    return initial + contribution.cumsum()
 
-# Sample usage:
-# Assume `df` is a dataframe with columns 'Close' and 'Volume'
-df = pd.read_csv("historical_data.csv")
-df = calculate_pvt(df)
-print(df[['Date', 'Close', '[Volume](../v/volume.md)', 'PVT']])
-```
+prices = pd.DataFrame({'Close': [48, 50], 'Volume': [400000, 500000]})
+print(calculate_pvt(prices, initial=10000))
+~~~
 
 ## Real-World Applications
 

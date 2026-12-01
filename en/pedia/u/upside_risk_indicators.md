@@ -38,11 +38,15 @@ BlackRock's Aladdin is a sophisticated [risk management](../r/risk_management.md
 
 The formula for calculating [upside](../u/upside.md) [beta](../b/beta.md) is:
 
-\[ \text{[Upside](../u/upside.md) [Beta](../b/beta.md)} = \frac{\text{Cov}(\text{R_i}, \text{R_m}^+)}{\text{Var}(\text{R_m}^+)} \]
+<!-- formula-chart: RollingUpsideBeta -->
+
+\[ \beta_+=\frac{\operatorname{Cov}(R_i,R_m\mid R_m>0)}{\operatorname{Var}(R_m\mid R_m>0)} \]
+
+{% include indicator_chart.html id="RollingUpsideBeta" %}
 
 where:
-- \( \text{R_i} \) is the [return](../r/return.md) of the [asset](../a/asset.md).
-- \( \text{R_m}^+ \) is the [return](../r/return.md) of the [market](../m/market.md) in [uptrend](../u/uptrend.md) conditions.
+- \( R_i \) is the [return](../r/return.md) of the [asset](../a/asset.md).
+- \( R_m^+ \) is the [return](../r/return.md) of the [market](../m/market.md) in [uptrend](../u/uptrend.md) conditions.
 
 ### Sortino Ratio
 
@@ -59,7 +63,11 @@ where:
 
 The [Gain](../g/gain.md)-[Loss ratio](../l/loss_ratio.md) is:
 
-\[ \text{Gain-[Loss Ratio](../l/loss_ratio.md)} = \frac{\sum(R_p^+)}{|\sum(R_p^-)|} \]
+<!-- formula-chart: RollingGainLossRatio -->
+
+\[ \mathrm{GL}=\frac{\sum_t\max(R_{p,t},0)}{\sum_t\max(-R_{p,t},0)} \]
+
+{% include indicator_chart.html id="RollingGainLossRatio" %}
 
 where:
 - \( R_p^+ \) is the positive [return](../r/return.md) of the portfolio.
@@ -69,7 +77,11 @@ where:
 
 The [Omega](../o/omega.md) ratio can be defined as:
 
-\[ \Omega(\[alpha](../a/alpha.md)) = \frac{\int_{\[alpha](../a/alpha.md)}^{\infty} [1 - F(r)]dr}{\int_{-\infty}^{\[alpha](../a/alpha.md)} F(r)dr} \]
+<!-- formula-chart: partial-performance-ratios -->
+
+\[ \Omega(\tau)=\frac{\int_\tau^\infty[1-F(x)]\,dx}{\int_{-\infty}^{\tau}F(x)\,dx}=\frac{\mathbb E[(R-\tau)_+]}{\mathbb E[(\tau-R)_+]} \]
+
+{% include formula_chart.html id="partial-performance-ratios" %}
 
 where:
 - \( F(r) \) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of returns.

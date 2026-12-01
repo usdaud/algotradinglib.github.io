@@ -37,9 +37,7 @@ To apply this method, you need to:
 3. **Amortization of [Discount](../d/discount.md)/[Premium](../p/premium.md):**
  - Calculate the amortization amount as the difference between the [interest expense](../i/interest_expense.md) computed in step 2 and the actual [interest](../i/interest.md) paid (coupon [payment](../p/payment.md)):
 
- ```
- Amortization Amount = [Interest Expense](../i/interest_expense.md) - Coupon [Payment](../p/payment.md)
- ```
+ \[ \text{Amortization Amount} = \text{Interest Expense} - \text{Coupon Payment} \]
 
 4. **Adjust Carrying Amount:**
  - Adjust the [bond](../b/bond.md)'s carrying amount by adding the amortization amount (for a [discount](../d/discount.md)) or subtracting it (for a [premium](../p/premium.md)).

@@ -4,7 +4,9 @@ In [probability theory](../p/probability_theory_in_trading.md) and [statistics](
 
 ## Joint Probability Density Function (PDF)
 
-The [joint](../j/joint.md) [probability density function](../p/probability_density_function.md) of two continuous [random variables](../r/random_variables.md) \(X\) and \(Y\) is denoted as \(f_{X,Y}(x, y)\). This function gives the probability that \(X\) falls within an infinitesimal [range](../r/range.md) around \(x\) and \(Y\) falls within an infinitesimal [range](../r/range.md) around \(y\). Mathematically, it is defined as:
+A joint density assigns probability to regions of values through integration. For a rectangle with limits \(a,b\) for \(X\) and \(c,d\) for \(Y\), the probability is
+
+<!-- formula-chart: bivariate-normal-cdf -->
 
 \[ P(a \leq X \leq b, c \leq Y \leq d) = \int_{a}^{b} \int_{c}^{d} f_{X,Y}(x, y) \, dy \, dx \]
 
@@ -12,25 +14,38 @@ For the [joint](../j/joint.md) density function \(f_{X,Y}\) to be valid, it must
 1. **Non-negativity**: \( f_{X,Y}(x, y) \geq 0 \) for all \(x, y\).
 2. **Normalized**: The total integral of the density function over all possible values must equal 1:
 
+<!-- formula-chart: bivariate-normal-cdf -->
+
 \[ \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f_{X,Y}(x, y) \, dy \, dx = 1 \]
+
+{% include formula_chart.html id="bivariate-normal-cdf" %}
+
 
 ## Marginal Density Functions
 
 Given a [joint](../j/joint.md) density function of two [random variables](../r/random_variables.md), we can extract the marginal densities of each variable by integrating the [joint](../j/joint.md) density over the [range](../r/range.md) of the other variable. For a [joint](../j/joint.md) density function \(f_{X,Y}(x, y)\), the marginal densities \(f_X(x)\) and \(f_Y(y)\) are given by:
 
+<!-- formula-chart: bivariate-normal-density -->
+
 \[ f_X(x) = \int_{-\infty}^{\infty} f_{X,Y}(x, y) \, dy \]
+
+<!-- formula-chart: bivariate-normal-density -->
 
 \[ f_Y(y) = \int_{-\infty}^{\infty} f_{X,Y}(x, y) \, dx \]
 
-These marginal densities represent the probabilities of \(X\) and \(Y\) independently.
+A marginal density describes one variable after integrating over the other. The variables can still be dependent.
 
 ## Conditional Density Functions
 
 The conditional density function provides the density of one variable given that the other variable takes a specific [value](../v/value.md). If we want the density of \(X\) given \(Y = y\), denoted by \(f_{X|Y}(x|y)\), we use:
 
+<!-- formula-chart: bivariate-normal-density -->
+
 \[ f_{X|Y}(x|y) = \frac{f_{X,Y}(x, y)}{f_Y(y)} \]
 
 Similarly, for \(Y\) given \(X = x\):
+
+<!-- formula-chart: bivariate-normal-density -->
 
 \[ f_{Y|X}(y|x) = \frac{f_{X,Y}(x, y)}{f_X(x)} \]
 
@@ -40,6 +55,8 @@ These conditional densities can reveal dependencies between the variables.
 
 Two [random variables](../r/random_variables.md) \(X\) and \(Y\) are considered independent if their [joint](../j/joint.md) density function can be expressed as the product of their marginal densities:
 
+<!-- formula-chart: bivariate-normal-density -->
+
 \[ f_{X,Y}(x, y) = f_X(x) \cdot f_Y(y) \]
 
 Independence implies that knowing the [value](../v/value.md) of one variable provides no information about the other.
@@ -48,7 +65,11 @@ Independence implies that knowing the [value](../v/value.md) of one variable pro
 
 The expectation of a function \(g(X, Y)\) with respect to the [joint](../j/joint.md) density function \(f_{X,Y}(x, y)\) is given by:
 
+<!-- formula-chart: bivariate-normal-density -->
+
 \[ E[g(X, Y)] = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} g(x, y) f_{X,Y}(x, y) \, dy \, dx \]
+
+The normal example evaluates \(g(x,y)=xy\). Its expected product is \(E[XY]=\mu_X\mu_Y+\rho\sigma_X\sigma_Y\).
 
 Important moments such as the mean and variance can be derived using the [joint](../j/joint.md) density function.
 
@@ -56,15 +77,22 @@ Important moments such as the mean and variance can be derived using the [joint]
 
 The [covariance](../c/covariance.md) measures the [joint](../j/joint.md) [variability](../v/variability.md) of \(X\) and \(Y\):
 
+<!-- formula-chart: bivariate-normal-density -->
+
 \[ \text{Cov}(X, Y) = E[(X - E[X])(Y - E[Y])] \]
 
 Using [joint](../j/joint.md) density, it is expressed as:
+
+<!-- formula-chart: bivariate-normal-density -->
 
 \[ \text{Cov}(X, Y) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x - \mu_X)(y - \mu_Y) f_{X,Y}(x, y) \, dy \, dx \]
 
 The [correlation coefficient](../c/correlation_coefficient.md) is the standardized measure of this [covariance](../c/covariance.md):
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ \rho_{X,Y} = \frac{\text{Cov}(X, Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 where \(\sigma_X\) and \(\sigma_Y\) are the standard deviations of \(X\) and \(Y\).
 
@@ -82,13 +110,27 @@ In [algorithmic trading](../a/algorithmic_trading.md), [joint](../j/joint.md) de
 
 ### Example: Gaussian Copula
 
-One popular method for modeling [joint](../j/joint.md) distributions in [algorithmic trading](../a/algorithmic_trading.md) is the Gaussian copula, which captures the dependency structure between [multiple](../m/multiple.md) variables. It is particularly useful for simulating correlated [asset](../a/asset.md) returns.
+A bivariate normal pair has means \(\mu_X,\mu_Y\), positive standard deviations \(\sigma_X,\sigma_Y\), and correlation \(\rho\) between −1 and 1. The standardized coordinates are \(z=(x-\mu_X)/\sigma_X\) and \(w=(y-\mu_Y)/\sigma_Y\). [Penn State STAT 505](https://online.stat.psu.edu/stat505/Lesson04)
 
-The [joint](../j/joint.md) density function for a bivariate Gaussian copula with [correlation](../c/correlation.md) \(\[rho](../r/rho.md)\) is given by:
+<!-- formula-chart: bivariate-normal-density -->
 
-\[ f_{X,Y}(x,y) = \frac{1}{2\pi \sqrt{1-\[rho](../r/rho.md)^2}} \exp\left\{ -\frac{1}{2(1-\[rho](../r/rho.md)^2)} \left( x^2 - 2\[rho](../r/rho.md) xy + y^2 \right) \right\} \]
+\[
+f_{X,Y}(x,y)=\frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}
+\exp\left(-\frac{z^2-2\rho zw+w^2}{2(1-\rho^2)}\right)
+\]
 
-Here, \(X\) and \(Y\) follow standard normal distributions but are correlated with each other through \(\[rho](../r/rho.md)\). This copula approach allows for flexible modeling by combining marginal distributions with various dependency structures.
+For the conditional density given \(Y=y\), the mean is \(\mu_X+\rho\sigma_Xw\) and the variance is \(\sigma_X^2(1-\rho^2)\). Setting \(\rho=0\) makes the normal marginals independent. [Penn State STAT 505](https://online.stat.psu.edu/stat505/Lesson06)
+
+To obtain the Gaussian copula, transform the standardized normal variables into uniform variables \(u=\Phi(z)\) and \(v=\Phi(w)\). Divide the standardized joint density \(\phi_\rho(z,w)\) by the two standard normal marginal densities.
+
+<!-- formula-chart: bivariate-normal-density -->
+
+\[
+c_\rho(u,v)=\frac{\phi_\rho(\Phi^{-1}(u),\Phi^{-1}(v))}
+{\phi(\Phi^{-1}(u))\phi(\Phi^{-1}(v))}
+\]
+
+{% include formula_chart.html id="bivariate-normal-density" %}
 
 ## Conclusion
 

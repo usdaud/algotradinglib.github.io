@@ -6,9 +6,7 @@ Owner [Earnings](../e/earnings.md) [Run Rate](../r/run_rate.md) is a crucial met
 ## What are Owner Earnings?
 Owner [Earnings](../e/earnings.md), a term popularized by Warren Buffett, represents the true profitability of a company. The measure strips out non-cash charges and adjusts for maintenance [capital](../c/capital.md) expenditures to reveal the actual cash [earnings](../e/earnings.md) that are available to the company's owners. The formula can be summarized as follows:
 
-```
-Owner [Earnings](../e/earnings.md) = Net [Income](../i/income.md) + [Depreciation](../d/depreciation.md) + Amortization - [Capital Expenditure](../c/capital_expenditure.md) - Change in Working [Capital](../c/capital.md)
-```
+\[ \text{Owner Earnings} = \text{Net Income} + \text{Depreciation} + \text{Amortization} - \text{Capital Expenditure} - \text{Change in Working Capital} \]
 
 ### Components of Owner Earnings
 - **Net [Income](../i/income.md)**: This is the [profit](../p/profit.md) a company has left after all expenses, [taxes](../t/taxes.md), and costs are subtracted from total [revenue](../r/revenue.md).
@@ -50,9 +48,7 @@ The fusion of these two concepts results in Owner [Earnings](../e/earnings.md) [
 
 ### Calculating Owner Earnings Run Rate
 If the owner's [earnings](../e/earnings.md) are available for a shorter period such as a quarter or month, the [run rate](../r/run_rate.md) can be calculated as follows:
-```
-Owner [Earnings](../e/earnings.md) [Run Rate](../r/run_rate.md) = Owner [Earnings](../e/earnings.md) for the period * (12 / Number of months in the period)
-```
+\[ \text{Owner Earnings Run Rate} = \text{Owner Earnings for the period} \cdot (12 / \text{Number of months in the period}) \]
 ```
 Owner [Earnings](../e/earnings.md) [Run Rate](../r/run_rate.md) = Owner [Earnings](../e/earnings.md) for the quarter * 4
 ```

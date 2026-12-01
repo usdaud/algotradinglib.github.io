@@ -29,7 +29,11 @@ Holt's Linear [Trend](../t/trend.md) Model is an extension of SES that accounts 
 #### Mathematical Formulas for Holt’s Linear Trend Model
 
 The level equation:
-\[ L_t = \[alpha](../a/alpha.md) \cdot Y_t + (1-\[alpha](../a/alpha.md)) \cdot (L_{t-1} + T_{t-1}) \]
+<!-- formula-chart: HoltWintersAdditive -->
+
+\[ L_t=\alpha(Y_t-S_{t-p})+(1-\alpha)(L_{t-1}+T_{t-1}) \]
+
+{% include indicator_chart.html id="HoltWintersAdditive" %}
 
 The [trend](../t/trend.md) equation:
 \[ T_t = \[beta](../b/beta.md) \cdot (L_t - L_{t-1}) + (1-\[beta](../b/beta.md)) \cdot T_{t-1} \]
@@ -46,13 +50,17 @@ Holt-Winters Seasonal Model builds upon Holt’s Linear [Trend](../t/trend.md) M
 #### Mathematical Formulas for Holt-Winters Seasonal Model
 
 The level equation:
-\[ L_t = \[alpha](../a/alpha.md) \cdot (Y_t - S_{t-p}) + (1 - \[alpha](../a/alpha.md)) \cdot (L_{t-1} + T_{t-1}) \]
+<!-- formula-chart: HoltWintersAdditive -->
+
+\[ L_t=\alpha(Y_t-S_{t-p})+(1-\alpha)(L_{t-1}+T_{t-1}) \]
 
 The [trend](../t/trend.md) equation:
 \[ T_t = \[beta](../b/beta.md) \cdot (L_t - L_{t-1}) + (1 - \[beta](../b/beta.md)) \cdot T_{t-1} \]
 
 The seasonal equation:
-\[ S_t = \[gamma](../g/gamma.md) \cdot (Y_t - L_{t-1} - T_{t-1}) + (1 - \[gamma](../g/gamma.md)) \cdot S_{t-p} \]
+<!-- formula-chart: HoltWintersAdditive -->
+
+\[ S_t=\gamma(Y_t-L_t)+(1-\gamma)S_{t-p} \]
 
 where:
 - \( S_t \) is the seasonal component at time \( t \).

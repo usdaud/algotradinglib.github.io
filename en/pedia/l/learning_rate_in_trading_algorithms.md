@@ -10,7 +10,11 @@ The learning rate, commonly denoted as η (eta), is a hyperparameter that dictat
 
 In the realm of [machine learning](../m/machine_learning.md), gradient descent is a fundamental algorithm used to minimize a given function, often referred to as the loss function. The process involves computing the gradient of the loss function with respect to the model parameters and then updating the parameters in the opposite direction of the gradient. The learning rate, η, is a scalar [factor](../f/factor.md) that scales the size of these updates:
 
-\[ \theta_{t+1} = \theta_t - \eta \nabla_\[theta](../t/theta.md) J(\theta_t) \]
+<!-- formula-chart: gradient-optimization -->
+
+\[ \theta_{t+1} = \theta_t - \eta \nabla_\theta J(\theta_t) \]
+
+{% include formula_chart.html id="gradient-optimization" %}
 
 Here, \( \theta_t \) represents the parameters at iteration \( t \), \( \nabla_\[theta](../t/theta.md) J(\theta_t) \) is the gradient of the loss function \( J \) at \( \theta_t \), and \( \eta \) is the learning rate.
 

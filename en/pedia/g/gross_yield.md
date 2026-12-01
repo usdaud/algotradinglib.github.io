@@ -26,7 +26,7 @@ In [real estate](../r/real_estate.md), gross [yield](../y/yield.md) is used exte
 
 - **Example**: If a property is purchased for $200,000 and the annual rental [income](../i/income.md) is $20,000, the gross [yield](../y/yield.md) would be:
 
- \[ \text{Gross [Yield](../y/yield.md)} = \left( \frac{20,000}{200,000} \right) \times 100 = 10\% \]
+ \[ \text{Gross [Yield](../y/yield.md)} = \left( \frac{20,000}{200,000} \right) \times 100\% = 10\% \]
 
 ### Bonds
 
@@ -34,7 +34,7 @@ For bonds, gross [yield](../y/yield.md) helps investors understand the [annual r
 
 - **Example**: A [bond](../b/bond.md) with a [face value](../f/face_value.md) of $1,000 purchased at $950 and an annual coupon [payment](../p/payment.md) of $50 has a gross [yield](../y/yield.md) of:
 
- \[ \text{Gross [Yield](../y/yield.md)} = \left( \frac{50}{950} \right) \times 100 \approx 5.26\% \]
+ \[ \text{Gross [Yield](../y/yield.md)} = \left( \frac{50}{950} \right) \times 100\% \approx 5.26\% \]
 
 ### Dividend Stocks
 
@@ -42,7 +42,7 @@ Investors in [dividend](../d/dividend.md)-paying [stocks](../s/stock.md) use gro
 
 - **Example**: If a stock is priced at $100 per share and pays an annual [dividend](../d/dividend.md) of $5, the gross [yield](../y/yield.md) would be:
 
- \[ \text{Gross [Yield](../y/yield.md)} = \left( \frac{5}{100} \right) \times 100 = 5\% \]
+ \[ \text{Gross [Yield](../y/yield.md)} = \left( \frac{5}{100} \right) \times 100\% = 5\% \]
 
 ## Importance of Gross Yield
 

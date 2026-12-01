@@ -10,7 +10,11 @@ At its core, objective probability is anchored in the principle of repeatability
 
 Formally, if \( n \) represents the number of trials, and \( n(A) \) represents the number of times event \( A \) occurs, the objective probability \( P(A) \) of event \( A \) is given by:
 
-\[ P(A) = \lim_{n \to \infty} \frac{n(A)}{n} \]
+<!-- formula-chart: bernoulli-frequency-convergence -->
+
+\[ P(A)=\lim_{n\to\infty}\frac{n(A)}n\quad\text{almost surely for independent repetitions} \]
+
+{% include formula_chart.html id="bernoulli-frequency-convergence" %}
 
 ### Key Properties
 

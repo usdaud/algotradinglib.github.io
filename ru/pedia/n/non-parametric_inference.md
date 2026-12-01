@@ -24,9 +24,11 @@
 
 **Математическая формулировка:**
 
-$$
-\hat{f}(x) = \frac{1}{n h} \sum_{i=1}^{n} K\left(\frac{x - x_i}{h}\right)
-$$
+<!-- formula-chart: gaussian-kernel-density -->
+
+\[ \hat f(x)=\frac1{nh}\sum_{i=1}^n K\left(\frac{x-x_i}{h}\right),\qquad K(z)=\frac{e^{-z^2/2}}{\sqrt{2\pi}} \]
+
+{% include formula_chart.html id="gaussian-kernel-density" %}
 
 Где:
 - \( \hat{f}(x) \) - оценочная плотность в точке \( x \)
@@ -59,9 +61,11 @@ $$
 
 **Математическая формулировка:**
 
-$$
-\min_{f} \left\{ \sum_{i=1}^{n} (y_i - f(x_i))^2 + \lambda \int \left[ f''(x) \right]^2 dx \right\}
-$$
+<!-- formula-chart: smoothing-spline-sample -->
+
+\[ \min_f\left\{\sum_{i=1}^n(y_i-f(x_i))^2+\lambda\int_{x_1}^{x_n}[f^{\prime\prime}(x)]^2\,dx\right\},\qquad \lambda\ge0 \]
+
+{% include formula_chart.html id="smoothing-spline-sample" %}
 
 Где:
 - \( y_i \) - наблюдаемые значения

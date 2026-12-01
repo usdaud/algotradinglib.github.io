@@ -2,13 +2,14 @@
 
 The 4-Week Moving Average (4WMA) is a type of moving average that is commonly used in trading and [technical analysis](../t/technical_analysis.md). It smooths out price data by averaging the prices from the most recent four weeks. This simple but effective technique helps traders and analysts identify trends by removing some of the "[noise](../n/noise.md)" caused by daily price fluctuations.
 
+{% include indicator_chart.html id="sma" length="4" interval="week" %}
+
 ## Calculation of 4-Week Moving Average
 
 The calculation of the 4WMA is straightforward. To find the 4-week moving average, you add up the closing prices of the [asset](../a/asset.md) over the last four weeks and then divide this sum by four. Mathematically, the formula is expressed as:
 
-```
-4WMA = (P1 + P2 + P3 + P4) / 4
-```
+<!-- formula-chart: sma -->
+\[ \mathrm{SMA}_4 = \frac{P_1+P_2+P_3+P_4}{4} \]
 
 Where:
 - `P1` is the closing price of the first week
@@ -91,11 +92,7 @@ Consider a case where a [trader](../t/trader.md) is analyzing the stock of Compa
 
 Using the 4WMA formula, the calculation is:
 
-```
-4WMA = ($150 + $155 + $160 + $170) / 4
-     = $635 / 4
-     = $158.75
-```
+\[ \mathrm{SMA}_4 = \frac{P_1+P_2+P_3+P_4}{4} = \frac{\$150+\$155+\$160+\$170}{4} = \frac{\$635}{4} = \$158.75 \]
 
 If the current stock price is $172, which is above the 4WMA of $158.75, this might indicate a bullish [trend](../t/trend.md). The [trader](../t/trader.md) might decide to enter a long position.
 
@@ -109,11 +106,7 @@ In the [currency](../c/currency.md) [market](../m/market.md), suppose a [trader]
 
 The 4WMA is calculated as:
 
-```
-4WMA = (1.1200 + 1.1250 + 1.1300 + 1.1350) / 4
-     = 4.5100 / 4
-     = 1.1275
-```
+\[ \mathrm{SMA}_4 = \frac{P_1+P_2+P_3+P_4}{4} = \frac{1.1200+1.1250+1.1300+1.1350}{4} = \frac{4.5100}{4} = 1.1275 \]
 
 If the current EUR/USD price is 1.1400, which is above the 4WMA, this could indicate a bullish [trend](../t/trend.md) in the pair. The [trader](../t/trader.md) might consider entering a long position on EUR/USD.
 

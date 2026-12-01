@@ -6,11 +6,11 @@ The [payout](../p/payout.md) ratio, also known as the [dividend payout ratio](..
 
 The [payout](../p/payout.md) ratio is calculated using the following formula:
 
-\[ Payout Ratio = \left( \frac{\text{Dividends Per Share (DPS)}}{\text{[Earnings](../e/earnings.md) Per Share (EPS)}} \right) \times 100 \]
+\[ Payout Ratio = \left( \frac{\text{Dividends Per Share (DPS)}}{\text{[Earnings](../e/earnings.md) Per Share (EPS)}} \right) \times 100\% \]
 
 Alternatively, it can also be expressed as:
 
-\[ Payout Ratio = \left( \frac{\text{Total Dividends}}{\text{Net [Income](../i/income.md)}} \right) \times 100 \]
+\[ Payout Ratio = \left( \frac{\text{Total Dividends}}{\text{Net [Income](../i/income.md)}} \right) \times 100\% \]
 
 This metric can be expressed as a percentage or as a decimal. For instance, a [payout](../p/payout.md) ratio of 50% means that the company is paying out 50% of its [earnings](../e/earnings.md) as dividends.
 
@@ -61,7 +61,7 @@ Let’s consider some real-world examples to see how [payout](../p/payout.md) ra
 - **[Earnings](../e/earnings.md) Per Share (EPS)**: $12.01
 - **Dividends Per Share (DPS)**: $3.28
 
-\[ [Payout](../p/payout.md) Ratio = \left( \frac{3.28}{12.01} \right) \times 100 = 27.3\% \]
+\[ [Payout](../p/payout.md) Ratio = \left( \frac{3.28}{12.01} \right) \times 100\% \approx 27.3\% \]
 
 Apple’s low [payout](../p/payout.md) ratio indicates that it retains a significant portion of its [earnings](../e/earnings.md) for growth opportunities, R&D, and other investments.
 
@@ -70,7 +70,7 @@ Apple’s low [payout](../p/payout.md) ratio indicates that it retains a signifi
 - **[Earnings](../e/earnings.md) Per Share (EPS)**: $2.85
 - **Dividends Per Share (DPS)**: $2.08
 
-\[ [Payout](../p/payout.md) Ratio = \left( \frac{2.08}{2.85} \right) \times 100 = 73\% \]
+\[ [Payout](../p/payout.md) Ratio = \left( \frac{2.08}{2.85} \right) \times 100\% \approx 73\% \]
 
 AT&T’s high [payout](../p/payout.md) ratio shows that it distributes a significant portion of its [earnings](../e/earnings.md) as dividends, which is typical for mature companies in the telecommunications [industry](../i/industry.md) with steady cash flows.
 

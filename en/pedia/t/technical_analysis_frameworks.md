@@ -8,27 +8,45 @@
 The Simple Moving Average (SMA) is the [arithmetic mean](../a/arithmetic_mean.md) of a given set of prices over a specified number of periods. It smooths out price data to identify trends over time.
 
 **Formula:**
+<!-- formula-chart: sma -->
+
 \[ \text{SMA} = \frac{P_1 + P_2 +... + P_n}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 
 #### Exponential Moving Average (EMA)
 The Exponential Moving Average (EMA) gives more weight to the most recent prices, making it more responsive to new information.
 
 **Formula:**
+<!-- formula-chart: ema -->
+
 \[ \text{EMA}_t = \[alpha](../a/alpha.md) \cdot P_t + (1 - \[alpha](../a/alpha.md)) \cdot EMA_{t-1} \]
+
+{% include indicator_chart.html id="ema" %}
+
 Where \( \[alpha](../a/alpha.md) = \frac{2}{n + 1} \)
 
 #### Moving Average Convergence Divergence (MACD)
 MACD is a [trend](../t/trend.md)-following [momentum](../m/momentum.md) [indicator](../i/indicator.md) that shows the relationship between two moving averages of prices.
 
 **Formulas:**
-\[ \text{MACD Line} = EMA_{12} - EMA_{26} \]
-\[ \text{Signal Line} = EMA_9(\text{MACD Line}) \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 ### Relative Strength Index (RSI)
 
 The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md) (RSI) measures the magnitude of recent price changes to evaluate [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions in [asset](../a/asset.md) prices.
 
 **Formula:**
+
+{% include indicator_chart.html id="rsi" %}
+
+<!-- formula-chart: rsi -->
 \[ RSI = 100 - \frac{100}{1 + RS} \]
 \[ RS = \frac{\text{Average [Gain](../g/gain.md)}}{\text{Average Loss}} \]
 
@@ -37,17 +55,33 @@ The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument
 [Bollinger Bands](../b/bollinger_bands.md) consist of a middle band (usually a 20-day SMA) and two outer bands set two standard deviations away from the middle band, capturing [volatility](../v/volatility.md).
 
 **Formulas:**
-\[ \text{Middle Band} = 20\text{-day SMA} \]
-\[ \text{Upper Band} = \text{Middle Band} + (2 \cdot \sigma_{20}) \]
-\[ \text{Lower Band} = \text{Middle Band} - (2 \cdot \sigma_{20}) \]
+<!-- formula-chart: bollinger -->
+
+\[ M_t=\operatorname{SMA}_n(C)_t \]
+
+{% include indicator_chart.html id="bollinger" %}
+
+<!-- formula-chart: bollinger -->
+
+\[ U_t=M_t+k\sigma_{n,t} \]
+<!-- formula-chart: bollinger -->
+
+\[ L_t=M_t-k\sigma_{n,t} \]
 
 ### Stochastic Oscillator
 
 The [Stochastic Oscillator](../s/stochastic_oscillator.md) compares a particular closing price of an [asset](../a/asset.md) to its price [range](../r/range.md) over a period, providing indications of [momentum](../m/momentum.md).
 
 **Formulas:**
+<!-- formula-chart: StochasticOscillator -->
+
 \[ \%K = \frac{(C - L_{14})}{(H_{14} - L_{14})} \times 100 \]
-\[ \%D = 3\text{-day SMA of } \%K \]
+
+{% include indicator_chart.html id="StochasticOscillator" %}
+
+<!-- formula-chart: StochasticOscillator -->
+
+\[ \%D_t=\operatorname{SMA}_m(\%K)_t,\qquad m=3 \]
 
 ### Fibonacci Retracement
 
@@ -59,19 +93,33 @@ Ichimoku Kinko Hyo ([Ichimoku Cloud](../i/ichimoku_cloud.md)) provides [support 
 
 #### Components:
 - **Tenkan-sen (Conversion Line)**
-\[ \text{Tenkan-sen} = \frac{(\text{Highest High} + \text{Lowest Low})}{2} \text{ for the past 9 periods} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ T_t=\tfrac12(H_{n_T,t}+L_{n_T,t}),\qquad n_T=9 \]
 
 - **Kijun-sen (Base Line)**
-\[ \text{Kijun-sen} = \frac{(\text{Highest High} + \text{Lowest Low})}{2} \text{ for the past 26 periods} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ K_t=\tfrac12(H_{n_K,t}+L_{n_K,t}),\qquad n_K=26 \]
 
 - **Senkou Span A (Leading Span A)**
-\[ \text{Senkou Span A} = \frac{(\text{Tenkan-sen} + \text{Kijun-sen})}{2} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ A_{t+d}=\tfrac12(T_t+K_t),\qquad d=26 \]
 
 - **Senkou Span B (Leading Span B)**
-\[ \text{Senkou Span B} = \frac{(\text{Highest High} + \text{Lowest Low})}{2} \text{ for the past 52 periods} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ B_{t+d}=\tfrac12(H_{n_B,t}+L_{n_B,t}),\qquad n_B=52 \]
 
 - **Chikou Span (Lagging Span)**
-\[ \text{Chikou Span} = \text{Current closing price shifted 26 periods back} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ \chi_{t-d}=C_t \]
+
+{% include indicator_chart.html id="Ichimoku" %}
+
+For each period, the chart uses the highest high and lowest low over the corresponding window. The two leading spans are plotted forward, and the lagging span is plotted backward.
 
 ### Volume Analysis
 
@@ -79,8 +127,15 @@ Ichimoku Kinko Hyo ([Ichimoku Cloud](../i/ichimoku_cloud.md)) provides [support 
 OBV uses [volume](../v/volume.md) flow to predict changes in stock price. OBV is a cumulative total of [volume](../v/volume.md), adding [volume](../v/volume.md) on up days and subtracting on down days.
 
 **Formula:**
+<!-- formula-chart: OnBalanceVolume -->
+
 \[ OBV_t = OBV_{t-1} + V \text{ (if } P_t > P_{t-1}) \]
-\[ OBV_t = OBV_{t-1} - V \text{ (if } P_t < P_{t-1}) \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
+<!-- formula-chart: OnBalanceVolume -->
+
+\[ \mathrm{OBV}_t=\mathrm{OBV}_{t-1}-V_t\quad(C_t<C_{t-1}) \]
 
 #### Volume-Weighted Average Price (VWAP)
 VWAP calculates a trading period's average price, [weighted](../w/weighted.md) by [volume](../v/volume.md), often used to assess the [efficiency](../e/efficiency.md) of [trade](../t/trade.md) executions.

@@ -6,7 +6,11 @@
 
 В упрощенной экономике с \( n \) рынками закон Вальраса может быть математически выражен как:
 
+<!-- formula-chart: two-good-exchange -->
+
 \[ \sum_{i=1}^{n} p_i (D_i - S_i) = 0 \]
+
+{% include formula_chart.html id="two-good-exchange" %}
 
 где:
 - \( p_i \) — цена товара \( i \),

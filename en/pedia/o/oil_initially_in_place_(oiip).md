@@ -27,21 +27,13 @@ Where:
 
 ### Material Balance Method
 
-The Material Balance Method uses the reservoir pressure data over time to estimate OIIP. It applies the principle of conservation of mass that accounts for the total [volume](../v/volume.md) of fluids withdrawn from the reservoir, and the changes in reservoir pressure.
+With no injection, a material balance can estimate original oil in place from production and pressure data. Use consistent reservoir volumes for withdrawal \(F\) and cumulative water influx \(W\). \(E_o\), \(E_g\) and \(E_f\) are the oil-zone, gas-cap, and formation plus connate-water expansion terms per stock-tank barrel, with \(m\) the initial gas-cap to oil-zone volume ratio.
 
-The simplified material balance equation for a solution gas drive reservoir is:
+<!-- formula-inputs: {"inputs":{"F":90000,"W":10000,"E_o":0.12,"m":0.25,"E_g":0.05,"E_f":0.02}} -->
 
-\[ N = \frac{(G_p - W_p + W_e)}{B_t / B_o - m \[Delta](../d/delta.md) P} \]
+\[ N=(F-W)/(E_o+m\cdot E_g+E_f) \]
 
-Where:
-- \( N \) is the OIIP.
-- \( G_p \) is the cumulative gas produced.
-- \( W_p \) is the cumulative water produced.
-- \( W_e \) is the cumulative water influx.
-- \( B_t \) is the total formation [volume](../v/volume.md) [factor](../f/factor.md).
-- \( B_o \) is the oil formation [volume](../v/volume.md) [factor](../f/factor.md).
-- \( m \) is the gas/oil ratio.
-- \( \[Delta](../d/delta.md) P \) is the change in pressure.
+Use \(m=0\) for a reservoir without an initial gas cap. Report \(N\) in stock-tank barrels when \(F\) and \(W\) are in reservoir barrels and the expansion terms are in reservoir barrels per stock-tank barrel. [Havlena and Odeh’s material-balance formulation](https://blasingame.engr.tamu.edu/z_zCourse_Archive/P324_03A/Lecture_Refs_%28pdf%29/P324_Mod2_01_Havalena_Odeh_%28JPT_Aug_1963%29.pdf)
 
 ### Decline Curve Analysis
 

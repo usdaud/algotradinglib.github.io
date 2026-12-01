@@ -29,13 +29,23 @@ A Walrasian [equilibrium](../e/equilibrium.md), named after Léon Walras, occurs
 To formalize General [Equilibrium](../e/equilibrium.md), economists often rely on a system of equations representing [supply](../s/supply.md) and [demand](../d/demand.md) in all markets. Consider an [economy](../e/economy.md) with \( n \) goods and \( m \) agents. Each agent \( i \) has a [utility](../u/utility.md) function \( U_i(x_1, x_2,..., x_n) \) and an initial [endowment](../e/endowment.md) of goods. The problem involves solving:
 
 1. The [market](../m/market.md)-[clearing](../c/clearing.md) conditions for each good:
-\[ \sum_{i=1}^m D_{ij}(p_1, p_2,..., p_n) = \sum_{i=1}^m E_{ij}(p_1, p_2,..., p_n) \]
+<!-- formula-chart: two-good-exchange -->
 
-where \( D_{ij} \) is agent \( i \)'s [demand](../d/demand.md) for good \( j \), and \( E_{ij} \) is agent \( i \)'s [endowment](../e/endowment.md) of good \( j \).
+\[ \sum_{i=1}^m x_{ij}(p)=\sum_{i=1}^m \omega_{ij},\qquad j=1,\ldots,n \]
+
+{% include formula_chart.html id="two-good-exchange" %}
+
+The example uses two goods and Cobb–Douglas utility. Endowments determine each participant’s budget. Vary the relative price to see both markets clear together. [Yale economics lecture](https://oyc.yale.edu/economics/econ-251/lecture-3)
+
+Here \(x_{ij}(p)\) is participant \(i\)’s demand for good \(j\) at prices \(p\), and \(\omega_{ij}\) is their initial endowment of that good.
 
 2. The [utility maximization](../u/utility_maximization.md) for each agent given their [budget](../b/budget.md) constraint:
-\[ \max U_i(x_{i1}, x_{i2},..., x_{in}) \]
-\[ \text{subject to} \sum_{j=1}^n p_j x_{ij} = I_i \]
+<!-- formula-chart: two-good-exchange -->
+
+\[ \max_{x_i\ge0} U_i(x_{i1},\ldots,x_{in}) \]
+<!-- formula-chart: two-good-exchange -->
+
+\[ \sum_{j=1}^n p_j x_{ij}\le I_i \]
 
 where \( I_i \) is the [income](../i/income.md) of agent \( i \).
 

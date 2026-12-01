@@ -32,7 +32,10 @@ Implied [volatility](../v/volatility.md) is a forward-looking measure and is cru
 The GARCH model, developed by Robert Engle and Tim Bollerslev, extends the ARCH (Autoregressive Conditional [Heteroskedasticity](../h/heteroskedasticity.md)) model by incorporating lagged terms of both past squared returns and past variances. This model is particularly useful for capturing the clustering of [volatility](../v/volatility.md) over time - periods of high [volatility](../v/volatility.md) tend to be followed by high [volatility](../v/volatility.md), and similarly for low [volatility](../v/volatility.md).
 
 The standard GARCH(1,1) model can be expressed as:
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \alpha_0 + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 Where:
 - \( \sigma_t^2 \) is the variance at time \( t \)
@@ -44,9 +47,13 @@ Fitting a GARCH model involves estimating these parameters, typically using [max
 #### EWMA (Exponentially Weighted Moving Average)
 
 EWMA is another method for calculating [volatility](../v/volatility.md) that gives more weight to recent data points. The exponentially [weighted](../w/weighted.md) moving average [volatility](../v/volatility.md) can be calculated using the formula:
-\[ \sigma_t^2 = (1 - \[lambda](../l/lambda.md)) \sum_{i=0}^{\infty} \[lambda](../l/lambda.md)^i R_{t-i}^2 \]
+<!-- formula-chart: EwmaVolatility -->
 
-Where \( \[lambda](../l/lambda.md) \) is the decay [factor](../f/factor.md), typically set between 0.94 and 0.97 in financial applications, and \( R_{t-i} \) are past returns. The higher the \( \[lambda](../l/lambda.md) \), the faster the weights decay.
+\[ \sigma_t^2=(1-\lambda)\sum_{i=0}^{\infty}\lambda^i R_{t-1-i}^2 \]
+
+{% include indicator_chart.html id="EwmaVolatility" %}
+
+Here \(R_t\) is the daily log return and \(0<\lambda<1\) is the decay factor. A higher \(\lambda\) gives more weight to earlier observations.
 
 #### Realized Volatility
 
@@ -72,13 +79,19 @@ The VIX is widely used for gauging [market sentiment](../m/market_sentiment.md) 
 [Stochastic volatility models](../s/stochastic_volatility_models.md) treat [volatility](../v/volatility.md) as a random process that evolves over time. One well-known stochastic [volatility](../v/volatility.md) model is the [Heston model](../h/heston_model.md), which assumes that [volatility](../v/volatility.md) follows a mean-reverting square root process.
 
 The [Heston model](../h/heston_model.md) can be represented by:
+
+<!-- formula-chart: heston-path -->
 \[ dS_t = \mu S_t dt + \sqrt{V_t} S_t dW_t^S \]
-\[ dV_t = \[kappa](../k/kappa.md) (\[theta](../t/theta.md) - V_t) dt + \sigma_v \sqrt{V_t} dW_t^V \]
+
+<!-- formula-chart: heston-path -->
+\[ dV_t = \kappa (\theta - V_t) dt + \sigma_v \sqrt{V_t} dW_t^V \]
+
+{% include formula_chart.html id="heston-path" %}
 
 Where:
 - \( S_t \) is the [asset](../a/asset.md) price
 - \( V_t \) is the variance
-- \( \mu \) is the drift rate
+- \(\mu\) is the price drift
 - \( \[kappa](../k/kappa.md) \) is the rate of [mean reversion](../m/mean_reversion.md)
 - \( \[theta](../t/theta.md) \) is the long-term mean of the variance
 - \( \sigma_v \) is the [volatility](../v/volatility.md) of variance
@@ -91,15 +104,19 @@ Where:
 Jump-diffusion models, such as the [Merton model](../m/merton_model.md), account for sudden jumps in [asset](../a/asset.md) prices in addition to the continuous price changes described by standard diffusion processes. These models are useful for capturing extreme events and sharp movements in [asset](../a/asset.md) prices.
 
 The Merton jump-diffusion model can be expressed as:
-\[ dS_t = \mu S_t dt + \sigma S_t dW_t + S_t (e^J - 1) dq_t \]
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ dS_t=(\mu-\lambda k)S_{t-}\,dt+\sigma S_{t-}\,dW_t+S_{t-}(e^J-1)\,dN_t,\qquad k=\mathbb E[e^J-1] \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
 
 Where:
 - \( S_t \) is the [asset](../a/asset.md) price
-- \( \mu \) is the drift rate
+- \(\mu\) is the expected price growth rate including jumps
 - \( \sigma \) is the [volatility](../v/volatility.md)
 - \( W_t \) is a standard Wiener process
-- \( J \) is the jump size (log-normally distributed)
-- \( dq_t \) is a [Poisson process](../p/poisson_process_in_trading.md) with jump intensity λ
+- \(J\) is normally distributed, so the price multiplier \(e^J\) is log-normal
+- \(N_t\) is a [Poisson process](../p/poisson_process_in_trading.md) with intensity \(\lambda\)
 
 Jump-diffusion models are used to better capture the leptokurtic nature of [asset](../a/asset.md) [return](../r/return.md) distributions (i.e., heavy tails).
 

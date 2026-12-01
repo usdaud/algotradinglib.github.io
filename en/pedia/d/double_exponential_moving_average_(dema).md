@@ -2,6 +2,8 @@
 
 The Double Exponential Moving Average (DEMA) is a technical [indicator](../i/indicator.md) used in trading to smooth out price data and identify trends more responsively compared to a traditional Exponential Moving Average (EMA). Invented by Patrick G. Mulloy and introduced in [Technical Analysis](../t/technical_analysis.md) of [Stocks](../s/stock.md) & Commodities magazine in 1994, DEMA minimizes the lag associated with moving averages, thereby providing traders with more timely signal generation for buy and sell decisions.
 
+{% include indicator_chart.html id="DoubleExponentialMovingAverage" %}
+
 ## Concept and Calculation
 
 ### Basics of Moving Averages

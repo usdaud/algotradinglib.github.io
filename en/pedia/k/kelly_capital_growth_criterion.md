@@ -10,7 +10,10 @@ The [Kelly criterion](../k/kelly_criterion.md) was developed by John L. Kelly Jr
 
 The Kelly formula is given by:
 
+<!-- formula-chart: kelly-growth -->
 \[ f^* = \frac{bp - q}{b} \]
+
+{% include formula_chart.html id="kelly-growth" %}
 
 Where:
 - \( f^* \) is the fraction of the current bankroll to bet,
@@ -20,7 +23,8 @@ Where:
 
 For example, if a bet has even odds (\( b = 1 \)), a 60% chance of winning (\( p = 0.6 \)), and a 40% chance of losing (\( q = 0.4 \)), the Kelly fraction would be:
 
-\[ f^* = \frac{(1 \cdot 0.6) - 0.4}{1} = 0.2 \]
+<!-- formula-chart: kelly-growth -->
+\[ f^*=\frac{1\cdot0.60-0.40}{1}=20\% \]
 
 This result suggests that one should bet 20% of their bankroll on the opportunity to maximize long-term growth.
 
@@ -44,7 +48,8 @@ In [algorithmic trading](../a/algorithmic_trading.md), the [Kelly criterion](../
 
 Due to its high [volatility](../v/volatility.md), many practitioners use a "fractional Kelly" strategy, betting a consistent fraction (like half) of the Kelly amount. This approach reduces [volatility](../v/volatility.md) while preserving much of the growth benefit.
 
-\[ f_{\text{fractional}} = c \cdot f^* \]
+<!-- formula-chart: kelly-growth -->
+\[ f_c=c\max(0,f^*) \]
 
 Where \( c \) is a fraction less than 1 (commonly 0.5).
 

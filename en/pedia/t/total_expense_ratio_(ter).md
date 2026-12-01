@@ -26,7 +26,7 @@ The Total [Expense Ratio](../e/expense_ratio.md) is calculated by dividing the t
 
 For example, if a [fund](../f/fund.md) has total annual expenses of $1 million and average net assets of $50 million, the TER would be calculated as:
 
-\[ \text{TER} = \frac{1,000,000}{50,000,000} \times 100 = 2\% \]
+\[ \text{TER} = \frac{1,000,000}{50,000,000} \times 100\% = 2\% \]
 
 ## Significance of Total Expense Ratio
 

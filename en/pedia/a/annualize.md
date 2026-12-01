@@ -50,7 +50,7 @@ Annualizing can also apply to financial metrics such as [interest](../i/interest
 
 Let’s say you have a portfolio that returned 2% over a single month. To annualize this [return](../r/return.md):
 
-\[ \text{Annualized Monthly [Return](../r/return.md)} = (1 + 0.02)^{12} - 1 = 0.2682 \text{ or } 26.82\% \]
+\[ \text{Annualized Monthly [Return](../r/return.md)} = (1 + 0.02)^{12} - 1 \approx 0.2682 \text{ or } 26.82\% \]
 
 So, a 2% monthly [return](../r/return.md) annualized would be approximately 26.82%, under the assumption that this 2% [return](../r/return.md) continues uniformly every month for a year.
 

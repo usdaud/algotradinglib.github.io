@@ -8,7 +8,12 @@ In a [simple linear regression](../s/simple_linear_regression.md) model, it's a 
 
 In formal terms, for a regression model:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ Y_i = \beta_0 + \beta_1 X_i + \epsilon_i \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 where:
 - \( Y_i \) = Dependent variable

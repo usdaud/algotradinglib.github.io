@@ -43,21 +43,25 @@ Apart from standard lots, forex trading also uses mini and micro lots:
 
 ### Pip Calculation Formula
 
-To calculate the monetary [value](../v/value.md) of a pip movement, you can use the following formula for pairs where USD is not the [quote currency](../q/quote_currency.md):
+Multiply the position size \(N\), in base currency units, by the pip size \(s\), in quote currency per base currency unit.
 
-\[ \text{Pip Value} = \frac{1 \text{ Pip}} { \text{[Exchange Rate](../e/exchange_rate.md)}} \times \text{Lot Size} \]
+<!-- formula-chart: currency-pip-value -->
 
-For pairs where the USD is the [quote currency](../q/quote_currency.md) and not involved in the [exchange rate](../e/exchange_rate.md):
+\[ V_{\mathrm{quote}}=N\cdot s \]
 
-\[ \text{Pip Value} = \frac{1 \text{ Pip}} { \text{Cross [Exchange Rate](../e/exchange_rate.md)}} \times \text{Lot Size} \]
+Divide by \(c\), the number of quote currency units per account currency unit, to express the value in the account currency. Set \(c=1\) when the currencies match.
 
-For instance, if you're trading EUR/GBP:
+<!-- formula-chart: currency-pip-value -->
 
-1. Determine the [exchange rate](../e/exchange_rate.md): Suppose it is 0.85000.
+\[ V_{\mathrm{account}}=\frac{N\cdot s}{c},\quad c>0 \]
 
-2. Calculate:
+{% include formula_chart.html id="currency-pip-value" %}
 
-\[ \text{Pip [Value](../v/value.md)} = \frac{0.0001} {0.85000} \times 100,000 \approx 11.76 \text{ GBP per pip per standard lot} \]
+For a position of 100,000 EUR in EUR/GBP with a pip size of 0.0001, one pip is 10 GBP. At 0.85 GBP per EUR, an EUR account values the same pip at about 11.76 EUR.
+
+<!-- formula-chart: currency-pip-value -->
+
+\[ V_{\mathrm{account}}=\frac{100000\cdot0.0001}{0.85}\approx11.76\text{ EUR} \]
 
 ## Practical Applications
 

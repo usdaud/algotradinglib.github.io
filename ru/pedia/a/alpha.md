@@ -9,7 +9,12 @@
 Альфа может рассчитываться с помощью модели CAPM, учитывающей ожидаемую доходность, безрисковую ставку и доходность рынка.
 
 Формула альфы:
-\[ \alpha = \text{R}_\text{i} - [\text{R}_\text{f} + \beta(\text{R}_\text{m} - \text{R}_\text{f})] \]
+<!-- formula-chart: capm-alpha -->
+
+\[ \alpha=R_i-[R_f+\beta_i\cdot(R_m-R_f)] \]
+
+{% include formula_chart.html id="capm-alpha" %}
+
 
 Где:
 - \(\text{R}_\text{i}\) - доходность инвестиции.

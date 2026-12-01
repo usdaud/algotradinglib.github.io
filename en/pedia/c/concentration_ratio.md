@@ -10,7 +10,11 @@ Concentration Ratio is most commonly defined as the sum of the [market](../m/mar
 
 The formula for calculating the Concentration Ratio is:
 
+<!-- formula-chart: firm-concentration-ratio -->
+
 \[ CR_n = \sum_{i=1}^{n} s_i \]
+
+{% include formula_chart.html id="firm-concentration-ratio" %}
 
 where:
 - \( CR_n \) is the concentration ratio for the top n firms,
@@ -44,9 +48,12 @@ Let’s illustrate how concentration ratios are calculated with a hypothetical e
 - [Firm](../f/firm.md) D: $100 million (10%)
 - [Firm](../f/firm.md) E: $70 million (7%)
 - [Firm](../f/firm.md) F: $50 million (5%)
-- Other firms: $80 million (8%)
+- Firm G has $40 million in sales (4%).
+- Firm H has $40 million in sales (4%).
 
 ### CR4 Calculation
+
+<!-- formula-chart: firm-concentration-ratio -->
 
 \[ CR4 = 30\% + 25\% + 15\% + 10\% = 80\% \]
 
@@ -56,7 +63,9 @@ This means that the four largest firms in the solar panel [manufacturing](../m/m
 
 If we consider the [market](../m/market.md) [shares](../s/shares.md) of all firms up to the eighth largest, the concentration ratio can be calculated as follows:
 
-\[ CR8 = 30\% + 25\% + 15\% + 10\% + 7\% + 5\% + 8\% = 100\% \]
+<!-- formula-chart: firm-concentration-ratio -->
+
+\[ CR8 = 30\% + 25\% + 15\% + 10\% + 7\% + 5\%+4\%+4\% = 100\% \]
 
 This implies that the largest eight firms control the entire [market](../m/market.md), which indicates an extremely high level of concentration.
 
@@ -73,6 +82,8 @@ While concentration ratios are useful for assessing [market](../m/market.md) str
 ### Herfindahl-Hirschman Index (HHI)
 
 The **Herfindahl-Hirschman [Index](../i/index_instrument.md)** (HHI) is another measure of [market](../m/market.md) concentration, which adds the squares of the [market](../m/market.md) [shares](../s/shares.md) of all firms in the [market](../m/market.md). Unlike the Concentration Ratio, HHI considers the [distribution](../d/distribution.md) of the entire [market](../m/market.md) and penalizes more unequal distributions of [market](../m/market.md) [shares](../s/shares.md).
+
+<!-- formula-chart: firm-concentration-ratio -->
 
 \[ HHI = \sum_{i=1}^{N} s_i^2 \]
 

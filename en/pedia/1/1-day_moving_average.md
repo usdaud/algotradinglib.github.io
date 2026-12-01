@@ -2,6 +2,8 @@
 
 A 1-day moving average is one of the simplest forms of moving averages used in [financial analysis](../f/financial_analysis.md) and [algorithmic trading](../a/algorithmic_trading.md). Moving averages are statistical calculations used to analyze data points by creating a series of averages of different subsets of the full data set. They are used in [time series](../t/time_series.md) data to smooth out short-term fluctuations and highlight longer-term trends or cycles. The 1-day moving average specifically focuses on the shortest possible time frame, providing a direct reflection of the latest data point.
 
+{% include indicator_chart.html id="sma" length="1" %}
+
 ## Definition and Concept
 
 The 1-day moving average (1MA) is essentially the price or [value](../v/value.md) point of a given [asset](../a/asset.md) at the close of a single trading day. Unlike longer moving averages which may aggregate data over days, weeks, or even months, the 1-day moving average is not a true moving average in the traditional sense. It simply mirrors the most recent day's closing [value](../v/value.md).
@@ -9,6 +11,7 @@ The 1-day moving average (1MA) is essentially the price or [value](../v/value.md
 ### Calculation
 
 The calculation of the 1-day moving average is straightforward:
+<!-- formula-chart: sma -->
 \[ 1MA(n) = P(n) \]
 Where:
 - \( 1MA(n) \) is the moving average for day \( n \)

@@ -6,9 +6,7 @@ Operating [income](../i/income.md), also referred to as [operating profit](../o/
 
 The basic formula for operating [income](../i/income.md) is:
 
-```
-Operating [Income](../i/income.md) = [Gross Income](../g/gross_income.md) - Operating Expenses
-```
+\[ \text{Operating Income} = \text{Gross Income} - \text{Operating Expenses} \]
 
 Where:
 - **[Gross Income](../g/gross_income.md)** is the [revenue](../r/revenue.md) from sales minus the cost of goods sold (COGS).

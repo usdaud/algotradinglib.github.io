@@ -35,22 +35,27 @@ The model is implemented through a step-by-step process:
 
 ### 2. Calculating Step Size
 
-The time step (\( \[Delta](../d/delta.md) t \)) is calculated as:
+\( \[Delta](../d/delta.md) t \) is the duration of each step in years.
 
+<!-- formula-chart: binomial-options -->
 \[ \[Delta](../d/delta.md) t = \frac{T}{N} \]
 
 ### 3. Calculating Up and Down Factors
 
 The up [factor](../f/factor.md) (u) and down [factor](../f/factor.md) (d) represent the size of an upward and downward price movement within a single time step. They are calculated using the [asset](../a/asset.md) [volatility](../v/volatility.md) (\( \sigma \)) and time step (\( \[Delta](../d/delta.md) t \)):
 
-\[ u = e^{\sigma\sqrt{\[Delta](../d/delta.md) t}} \]
-\[ d = e^{-\sigma\sqrt{\[Delta](../d/delta.md) t}} \]
+<!-- formula-chart: binomial-options -->
+\[ u = e^{\sigma \cdot \sqrt{\[Delta](../d/delta.md) t}} \]
+<!-- formula-chart: binomial-options -->
+\[ d = e^{-\sigma \cdot \sqrt{\[Delta](../d/delta.md) t}} \]
 
 ### 4. Calculating Risk-Neutral Probabilities
 
 [Risk-neutral probabilities](../r/risk-neutral_probabilities.md) (p and q) denote the probabilities of upward and downward movements in a [risk](../r/risk.md)-[neutral](../n/neutral.md) world. These are calculated using the up [factor](../f/factor.md) (u), down [factor](../f/factor.md) (d), and [risk](../r/risk.md)-free rate (r):
 
-\[ p = \frac{e^{r\[Delta](../d/delta.md) t} - d}{u - d} \]
+<!-- formula-chart: binomial-options -->
+\[ p = \frac{e^{r \cdot \[Delta](../d/delta.md) t} - d}{u - d} \]
+<!-- formula-chart: binomial-options -->
 \[ q = 1 - p \]
 
 ### 5. Building the Binomial Tree
@@ -68,7 +73,8 @@ At expiration (final nodes of the tree), the option’s [intrinsic value](../i/i
 
 The option values are then discounted back through the tree to [present value](../p/present_value.md) using the [risk-neutral probabilities](../r/risk-neutral_probabilities.md) (p and q) and the [risk](../r/risk.md)-free rate (r). The [value](../v/value.md) at each node is calculated as:
 
-\[ V = e^{-r\[Delta](../d/delta.md) t} (p V_u + q V_d) \]
+<!-- formula-chart: binomial-options -->
+\[ V = e^{-r \cdot \[Delta](../d/delta.md) t} (p \cdot V_u + q \cdot V_d) \]
 
 where \( V_u \) and \( V_d \) are the option values at the next time step’s upward and downward nodes, respectively.
 
@@ -91,59 +97,44 @@ Let's go through an example to see how the [Binomial Option Pricing](../b/binomi
 
 ### Step 1: Calculate the time step
 
-\[ \[Delta](../d/delta.md) t = \frac{1}{3} = 0.3333 \text{ years} \]
+The example uses a stock that pays no dividends.
 
-### Step 2: Calculate up and down factors
+<!-- formula-chart: binomial-options -->
+\[ \Delta t = \frac{T}{N} = \frac{1}{3} \]
 
-\[ u = e^{0.30 \sqrt{0.3333}} = 1.1832 \]
-\[ d = e^{-0.30 \sqrt{0.3333}} = 0.8453 \]
+### Step 2: Calculate the up and down factors
 
-### Step 3: Calculate risk-neutral probabilities
+<!-- formula-chart: binomial-options -->
+\[ u = e^{\sigma \cdot \sqrt{\Delta t}} = e^{0.30 \cdot \sqrt{\frac{1}{3}}} \approx 1.18911 \]
+<!-- formula-chart: binomial-options -->
+\[ d = e^{-\sigma \cdot \sqrt{\Delta t}} = e^{-0.30 \cdot \sqrt{\frac{1}{3}}} \approx 0.84097 \]
 
-\[ p = \frac{e^{0.05 \cdot 0.3333} - 0.8453}{1.1832 - 0.8453} = 0.5223 \]
-\[ q = 1 - 0.5223 = 0.4777 \]
+### Step 3: Calculate the risk-neutral probabilities
 
-### Step 4: Build the Binomial Tree
+With the exact up and down factors, the risk-neutral probability \(p\) is about 0.50508 and \(q=1-p\) is about 0.49492. The binomial model requires the risk-free growth factor \(e^{r\cdot\Delta t}\) to lie strictly between \(d\) and \(u\).
 
-#### Node Prices
+### Steps 4 and 5: Build the tree and value the call
 
-- \( S(0,0) = 100 \)
-- \( S(1,1) = 100 \cdot 1.1832 = 118.32 \)
-- \( S(1,0) = 100 \cdot 0.8453 = 84.53 \)
-- \( S(2,2) = 118.32 \cdot 1.1832 = 140.03 \)
-- \( S(2,1) = 100 \cdot 1.1832 \cdot 0.8453 = 100 \)
-- \( S(2,0) = 84.53 \cdot 0.8453 = 71.45 \)
-- \( S(3,3) = 140.03 \cdot 1.1832 = 165.79 \)
-- \( S(3,2) = 100 \cdot (1.1832)^2 \cdot (0.8453) = 118.32 \)
-- \( S(3,1) = 100 \cdot 1.1832 \cdot (0.8453)^2 = 84.53 \)
-- \( S(3,0) = 71.45 \cdot 0.8453 = 60.37 \)
+The price after \(j\) up moves in \(i\) steps is \(S_{i,j}=S_0\cdot u^j\cdot d^{i-j}\). At step 3 the call value is its payoff, \(\max(S_{3,j}-K,0)\). At each earlier step, discount the expected call value at the two next nodes. The table rounds the values to cents after the calculation.
 
-#### Option Values at Terminal Nodes
+| Step \(i\) | Up moves \(j\) | Stock price | European call value |
+|---|---|---:|---:|
+| 0 | 0 | 100.00 | 15.16 |
+| 1 | 0 | 84.10 | 4.67 |
+| 1 | 1 | 118.91 | 25.96 |
+| 2 | 0 | 70.72 | 0.00 |
+| 2 | 1 | 100.00 | 9.39 |
+| 2 | 2 | 141.40 | 43.05 |
+| 3 | 0 | 59.47 | 0.00 |
+| 3 | 1 | 84.10 | 0.00 |
+| 3 | 2 | 118.91 | 18.91 |
+| 3 | 3 | 168.14 | 68.14 |
 
-- For [call option](../c/call_option.md): \( \max(S_T - K, 0) \)
-- \( V(3,3) = \max(165.79 - 100, 0) = 65.79 \)
-- \( V(3,2) = \max(118.32 - 100, 0) = 18.32 \)
-- \( V(3,1) = \max(84.53 - 100, 0) = 0 \)
-- \( V(3,0) = \max(60.37 - 100, 0) = 0 \)
+### Step 6: Compare exercise styles
 
-### Step 5: Discount Back to Present Value
+The European call is worth $15.16496 at the initial node. For an American option, compare the immediate payoff with the value of continuing at each node. With these inputs the American call has the same value, while the American put is worth $10.67949 and the European put is worth $10.28790.
 
-- For node \( (2,2) \):
- \[ V(2,2) = e^{-0.05 \cdot 0.3333} (0.5223 \cdot 65.79 + 0.4777 \cdot 18.32) = 42.41 \]
-- For node \( (2,1) \):
- \[ V(2,1) = e^{-0.05 \cdot 0.3333} (0.5223 \cdot 18.32 + 0.4777 \cdot 0) = 9.23 \]
-- For node \( (2,0) \):
- \[ V(2,0) = e^{-0.05 \cdot 0.3333} (0.5223 \cdot 0 + 0.4777 \cdot 0) = 0 \]
-
-Continue [discounting](../d/discounting.md) back to today’s [value](../v/value.md) for nodes (1,1), (1,0), and finally (0,0).
-
-### Step 6: Adjusting for Early Exercise
-
-For American [options](../o/options.md), you [check](../c/check.md) each node to see if [early exercise](../e/early_exercise.md) is advantageous. If so, the [value](../v/value.md) at the node is adjusted to reflect this possibility.
-
-### Final Option Price
-
-After [discounting](../d/discounting.md) through all time steps and [accounting](../a/accounting.md) for possible [early exercise](../e/early_exercise.md), the calculated [value](../v/value.md) at the initial node \( (0,0) \) [will](../w/will.md) give the price of the option.
+{% include formula_chart.html id="binomial-options" %}
 
 ## Advantages of the Binomial Model
 

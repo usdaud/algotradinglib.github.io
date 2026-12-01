@@ -33,13 +33,26 @@ VPT аналогичен OBV, но учитывает процентное из�
 #### Денежный поток Чайкина (CMF)
 
 CMF измеряет линию накопления-распределения за интервал, учитывая объем. Он рассчитывается по формуле:
-\[ CMF = \frac{\sum_{i=1}^n ((C_i - L_i) - (H_i - C_i))/ (H_i - L_i) \cdot V_i}{\sum_{i=1}^n V_i} \]
+\[
+\mathrm{MFV}_i = \begin{cases}
+V_i \times \frac{(C_i-L_i) - (H_i-C_i)}{H_i-L_i}, & H_i>L_i \\
+0, & H_i=L_i
+\end{cases}
+\]
+
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF} = \frac{\sum_{i=1}^{n} \mathrm{MFV}_i}{\sum_{i=1}^{n} V_i} \]
 
 Где:
 - \(C_i\) — цена закрытия
 - \(L_i\) — минимальная цена
 - \(H_i\) — максимальная цена
 - \(V_i\) — объем
+
+Начальное окно графика — 20 свечей. CMF определён для окон с положительным суммарным объёмом.
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 ### Продвинутые техники
 

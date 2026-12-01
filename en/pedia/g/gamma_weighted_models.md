@@ -8,7 +8,10 @@ Before diving into [Gamma](../g/gamma.md) [Weighted](../w/weighted.md) Models, i
 
 Mathematically, [Gamma](../g/gamma.md) is given by:
 
+<!-- formula-chart: option-gamma -->
 \[ \[Gamma](../g/gamma.md) = \frac{\partial^2 C}{\partial S^2} \]
+
+{% include formula_chart.html id="option-gamma" %}
 
 where \( C \) represents the option price, and \( S \) is the [underlying asset](../u/underlying_asset.md)’s price.
 
@@ -40,7 +43,11 @@ The foundation of [Gamma](../g/gamma.md) [Weighted](../w/weighted.md) Models rel
 
 The Taylor series [expansion](../e/expansion.md) of the option price helps in understanding the relationships between [Gamma](../g/gamma.md), [Delta](../d/delta.md), and other [Greeks](../g/greeks.md). The price of an option can be expressed as:
 
-\[ C(S) \approx C(S_0) + \[Delta](../d/delta.md) (S - S_0) + \frac{1}{2} \[Gamma](../g/gamma.md) (S - S_0)^2 + \cdots \]
+<!-- formula-chart: option-price-taylor-expansion -->
+
+\[ C(S)\approx C(S_0)+\Delta(S_0)(S-S_0)+\tfrac12\Gamma(S_0)(S-S_0)^2 \]
+
+{% include formula_chart.html id="option-price-taylor-expansion" %}
 
 where \( S_0 \) is the current price of the [underlying asset](../u/underlying_asset.md).
 
@@ -48,6 +55,7 @@ where \( S_0 \) is the current price of the [underlying asset](../u/underlying_a
 
 [Gamma](../g/gamma.md) [Weighted](../w/weighted.md) Models often require [rebalancing](../r/rebalancing.md) the [Delta](../d/delta.md)-[hedge](../h/hedge.md). The relationship between [Gamma](../g/gamma.md) and [Delta](../d/delta.md) can be described by the partial [derivative](../d/derivative.md) of [Delta](../d/delta.md) with respect to the [underlying asset](../u/underlying_asset.md)'s price:
 
+<!-- formula-chart: option-gamma -->
 \[ \Gamma = \frac{\partial \[Delta](../d/delta.md)}{\partial S} \]
 
 This relationship is central to [dynamic hedging](../d/dynamic_hedging.md) strategies where adjustments are made to maintain a [neutral](../n/neutral.md) [Delta](../d/delta.md) position.
@@ -56,7 +64,10 @@ This relationship is central to [dynamic hedging](../d/dynamic_hedging.md) strat
 
 [Financial markets](../f/financial_market.md) are often modeled using [stochastic processes](../s/stochastic_processes.md), and [Gamma](../g/gamma.md) [Weighted](../w/weighted.md) Models take these into account. The most common model employed is the [Black-Scholes model](../b/black-scholes_model.md), which assumes that the price of the [underlying asset](../u/underlying_asset.md) follows a [geometric Brownian motion](../g/geometric_brownian_motion.md):
 
+<!-- formula-chart: geometric-brownian-motion -->
 \[ dS = \mu S dt + \sigma S dW \]
+
+{% include formula_chart.html id="geometric-brownian-motion" %}
 
 where \( \mu \) is the drift rate, \( \sigma \) is the [volatility](../v/volatility.md), and \( dW \) is the Wiener process. [Gamma](../g/gamma.md) becomes a crucial measure when taking the second [derivative](../d/derivative.md) of the option's price with respect to \( S \).
 

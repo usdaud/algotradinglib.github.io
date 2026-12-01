@@ -11,7 +11,13 @@ A sequence of [random variables](../r/random_variables.md) \( \{X_t\}_{t=0}^\inf
 2. \( X_t = X_{t-1} + \epsilon_t \), where \( \epsilon_t \) are i.i.d. normal [random variables](../r/random_variables.md)
 
 Formally:
-\[ X_t = X_{t-1} + \epsilon_t, \quad \epsilon_t \sim N(\mu, \sigma^2) \]
+<!-- formula-chart: ar1-sample-path -->
+
+\[ X_t=X_{t-1}+\epsilon_t,\qquad \epsilon_t\overset{\rm iid}{\sim}\mathcal N(\mu,\sigma^2) \]
+
+{% include formula_chart.html id="ar1-sample-path" inputs='{"arPathCoefficient":1,"arPathIntercept":0,"arPathShocks":[1,-0.3,0.8,-0.7,0.4,0.3,-0.2,0.9],"arPathTime":8}' %}
+
+The first chart builds a walk from entered increments. The second chart starts with the same increments and estimates their mean and sample variance. Edit either sample to see how a different observed path changes the result.
 
 Here, \( N(\mu, \sigma^2) \) represents a [normal distribution](../n/normal_distribution_in_trading.md) with mean \( \mu \) and variance \( \sigma^2 \).
 
@@ -47,8 +53,14 @@ In the realm of [derivative](../d/derivative.md) pricing, GRW forms the [basis](
 
 Accurately estimating parameters \( \mu \) and \( \sigma \) from historical data is crucial for implementing models based on Gaussian Random Walks. Techniques such as [Maximum Likelihood Estimation](../m/maximum_likelihood_estimation.md) (MLE) are frequently used.
 
-\[ \hat{\mu} = \frac{1}{n}\sum_{t=1}^n \[Delta](../d/delta.md) X_t \]
-\[ \hat{\sigma}^2 = \frac{1}{n-1}\sum_{t=1}^n (\[Delta](../d/delta.md) X_t - \hat{\mu})^2 \]
+<!-- formula-chart: descriptive-statistics -->
+
+\[ \hat\mu=\frac{1}{n}\sum_{t=1}^n\Delta X_t \]
+<!-- formula-chart: descriptive-statistics -->
+
+\[ \hat\sigma^2=\frac{1}{n-1}\sum_{t=1}^n(\Delta X_t-\hat\mu)^2 \]
+
+{% include formula_chart.html id="descriptive-statistics" inputs='{"sampleObservations":[1,-0.3,0.8,-0.7,0.4,0.3,-0.2,0.9],"sampleCount":8}' %}
 
 #### Limitations
 

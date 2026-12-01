@@ -10,31 +10,23 @@ SEC [Yield](../y/yield.md) is an annualized [yield](../y/yield.md) based on the 
 
 ### Calculation of SEC Yield
 
-The calculation of SEC [Yield](../y/yield.md) follows a formula prescribed by the SEC, ensuring consistency and [transparency](../t/transparency.md). Here's how it's done:
+The SEC formula uses the fund's net investment income per share over 30 days or one month and its maximum offering price per share at the end of the period. It compounds the period yield over six periods and doubles the result. [SEC Form N-1A, Item 26(b)(2)](https://www.sec.gov/about/forms/form-n-1a.pdf#page=67)
 
-1. **Accrual of [Bond](../b/bond.md) [Interest](../i/interest.md) Payments**: [Interest](../i/interest.md) payments received from the [bond](../b/bond.md) [holdings](../h/holdings.md) in the [fund](../f/fund.md) are accrued for a 30-day period.
-2. **[Deduction](../d/deduction.md) of Expenses**: The [fund](../f/fund.md)'s operating expenses are deducted to reflect the net [income](../i/income.md) to the [investor](../i/investor.md).
-3. **Annualization**: The net [income](../i/income.md) over the 30-day period is annualized to get a [yield](../y/yield.md) that represents a yearly rate.
+- \(a\) is interest and dividends earned during the period, calculated under the SEC method.
+- \(b\) is the expense accrued during the period after reimbursements.
+- \(c\) is the period's average daily number of shares entitled to dividends.
+- \(d\) is the maximum offering price per share on the last day of the period.
 
-The formula for SEC [Yield](../y/yield.md) can be represented as:
-
-\[ \text{SEC Yield} = \left( \frac{\text{Net [Investment Income](../i/investment_income.md)}}{\text{Average Daily Net Assets}} \right) \times \frac{365}{30} \]
+<!-- formula-inputs: {"inputs":{"a":5000,"b":416.67,"c":10000,"d":100},"result_format":"percent"} -->
+\[ Y = 2 \cdot \left[\left(1 + \frac{a-b}{c \cdot d}\right)^6 - 1\right] \]
 
 ### Practical Example
 
-Consider a [bond fund](../b/bond_fund.md) that has accrued $5,000 in [interest](../i/interest.md) payments over a 30-day period, with average daily net assets of $1,000,000 and annual operating expenses of 0.5%.
+Suppose a [bond fund](../b/bond_fund.md) earns $5,000 of interest under the SEC method and accrues $416.67 of expenses over the period. An average of 10,000 shares qualify for dividends and the final maximum offering price is $100 per share.
 
-1. Calculate the net [investment income](../i/investment_income.md):
-\[ \text{Net [Investment Income](../i/investment_income.md)} = \text{[Accrued Interest](../a/accrued_interest.md)} - \text{Expenses} = 5000 - (1000000 \times \frac{0.5}{100})/12 = 5000 - 416.67 = 4583.33 \]
+The net income is \(5\,000 - 416.67 = 4\,583.33\) dollars. Applying the formula gives an SEC yield of approximately 5.56%.
 
-2. Determine the [yield](../y/yield.md) by dividing the net [investment income](../i/investment_income.md) by the average daily net assets:
-\[ \frac{4583.33}{1000000} = 0.00458333 \]
-
-3. [Annualize](../a/annualize.md) the [yield](../y/yield.md):
-\[ 0.00458333 \times \frac{365}{30} = 0.055541 \]
-\[ \text{SEC [Yield](../y/yield.md)} = 5.55\% \]
-
-Thus, the SEC [Yield](../y/yield.md) of this [bond fund](../b/bond_fund.md) is 5.55%.
+\[ Y = 2 \cdot \left[\left(1 + \frac{5\,000-416.67}{10\,000 \cdot 100}\right)^6 - 1\right] \approx 5.56\% \]
 
 ## SEC Yield vs. Other Yields
 

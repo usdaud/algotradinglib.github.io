@@ -20,68 +20,35 @@ The CTD [bond](../b/bond.md) is crucial in the context of [fixed income derivati
 
 ## Calculation Formula for Cheapest to Deliver (CTD)
 
-The determination of the CTD [bond](../b/bond.md) involves comparing the cost of delivering various eligible bonds into the [futures contract](../f/futures_contract.md). The CTD [bond](../b/bond.md) is the one with the lowest cost of delivery, calculated as follows:
+For a Treasury futures contract, the invoice paid at delivery is the futures price times the bond's published conversion factor, plus accrued interest. Values below are stated per $100 of face value. [CME Treasury futures conversion factors](https://www.cmegroup.com/trading/interest-rates/us-treasury-futures-conversion-factor-lookup-tables.html)
 
-\[ \text{CTD Price} = \frac{\text{Cash Price of Bond}}{\text{Conversion Factor}} + \text{[Accrued Interest](../a/accrued_interest.md)} \]
+<!-- formula-inputs: {"inputs":{"F":103,"CF":0.9785,"AI":1.2}} -->
+\[ I = F \cdot \mathrm{CF} + \mathrm{AI} \]
 
-Where:
-- **Cash Price of [Bond](../b/bond.md)**: The current [market price](../m/market_price.md) of the [bond](../b/bond.md).
-- **Conversion [Factor](../f/factor.md) (CF)**: A [factor](../f/factor.md) provided by the [exchange](../e/exchange.md) (e.g., CME Group) that adjusts the [value](../v/value.md) of the [bond](../b/bond.md) to a standardized [yield](../y/yield.md), allowing for fair comparison across different bonds. The conversion [factor](../f/factor.md) reflects the [bond](../b/bond.md)'s [market value](../m/market_value.md) relative to a notional [bond](../b/bond.md) with a fixed [yield](../y/yield.md).
-- **[Accrued Interest](../a/accrued_interest.md)**: The [interest](../i/interest.md) that has accumulated on the [bond](../b/bond.md) since the last coupon [payment](../p/payment.md) date up until the delivery date.
+\(F\) is the futures price, \(\mathrm{CF}\) is the conversion factor and \(\mathrm{AI}\) is accrued interest at delivery.
 
-The [bond](../b/bond.md) with the lowest CTD Price is identified as the CTD [bond](../b/bond.md). Let's break down the relevant components in detail:
+The net basis accounts for the clean cash price \(P\), the converted futures price and the net carry \(K\) from coupon income and funding costs up to delivery. For a specified delivery date and funding assumptions, the eligible security with the lowest net basis is cheapest to deliver. [CME discussion of carry and Treasury futures](https://www.cmegroup.com/articles/faqs/yield-futures-faq.html)
 
-### Cash Price of Bond
+<!-- formula-inputs: {"inputs":{"P":101,"F":103,"CF":0.9785,"K":0}} -->
+\[ B = P - F \cdot \mathrm{CF} - K \]
 
-The cash price of the [bond](../b/bond.md) is the current trading price in the [bond market](../b/bond_market.md). It includes the [principal](../p/principal.md) amount plus any [market](../m/market.md) [premium](../p/premium.md) or [discount](../d/discount.md).
+For a regular coupon period, accrued interest equals the coupon payment \(C\) times the elapsed fraction \(d/D\) of the coupon period. The bond's day-count convention determines \(d\) and \(D\).
 
-### Conversion Factor (CF)
-
-The conversion [factor](../f/factor.md) is calculated by the [exchange](../e/exchange.md) and reflects the [present value](../p/present_value.md) adjustment for different [bond](../b/bond.md) characteristics, such as [coupon rate](../c/coupon_rate.md) and time to [maturity](../m/maturity.md). The conversion [factor](../f/factor.md) standardizes the [bond](../b/bond.md) to a [yield](../y/yield.md) of 6% for [U.S. Treasury](../u/u.s._treasury.md) [futures](../f/futures.md), which allows for fair comparisons.
-
-\[ \text{Conversion Factor} = \frac{\text{Factor Value}}{\text{[Par Value](../p/par_value.md)}} \]
-
-The [factor](../f/factor.md) [value](../v/value.md) is influenced by the [bond](../b/bond.md)’s [coupon rate](../c/coupon_rate.md) and [maturity](../m/maturity.md):
-- **Higher Coupon Bonds**: Generally have higher conversion factors because they pay more [interest](../i/interest.md).
-- **Longer [Maturity](../m/maturity.md) Bonds**: Lower conversion factors because they are subject to more [interest rate risk](../i/interest_rate_risk.md).
-
-### Accrued Interest
-
-[Accrued interest](../a/accrued_interest.md) is calculated as the [interest](../i/interest.md) accumulated on the [bond](../b/bond.md) since the last coupon [payment](../p/payment.md). This is done using the following formula:
-
-\[ \text{[Accrued Interest](../a/accrued_interest.md)} = \frac{\text{Coupon [Payment](../p/payment.md)} \times \text{Days Since Last Coupon [Payment](../p/payment.md)}}{\text{Days in Coupon Period}} \]
+\[ \mathrm{AI} = \frac{C \cdot d}{D} \]
 
 ### Example Calculation
 
-Assume we have three bonds eligible for delivery into a Treasury [futures contract](../f/futures_contract.md). Here are their respective details:
+Assume a futures price of $103 per $100 of face value and same-day purchase and delivery. There is no net carry over this interval. Accrued interest is included in both the cash purchase and the delivery invoice.
 
-1. **[Bond](../b/bond.md) A**:
- - Cash Price: $101.00
- - Conversion [Factor](../f/factor.md): 0.9785
- - [Accrued Interest](../a/accrued_interest.md): $1.20
+| Eligible bond | Clean cash price | Conversion factor | Accrued interest | Net basis |
+| --- | ---: | ---: | ---: | ---: |
+| A | 101.00 | 0.9785 | 1.20 | 0.2145 |
+| B | 102.50 | 0.9850 | 1.50 | 1.0450 |
+| C | 100.75 | 0.9700 | 1.10 | 0.8400 |
 
-2. **[Bond](../b/bond.md) B**:
- - Cash Price: $102.50
- - Conversion [Factor](../f/factor.md): 0.9850
- - [Accrued Interest](../a/accrued_interest.md): $1.50
+For bond A, the dirty purchase price is $102.20 and the delivery invoice is $101.9855. The net cost is $0.2145 per $100 of face value, the lowest in this example.
 
-3. **[Bond](../b/bond.md) C**:
- - Cash Price: $100.75
- - Conversion [Factor](../f/factor.md): 0.9700
- - [Accrued Interest](../a/accrued_interest.md): $1.10
-
-Now, calculate the CTD Price for each [bond](../b/bond.md):
-
-1. **[Bond](../b/bond.md) A:**
-\[ \text{CTD Price} = \frac{101.00}{0.9785} + 1.20 = 103.29 + 1.20 = 104.49 \]
-
-2. **[Bond](../b/bond.md) B:**
-\[ \text{CTD Price} = \frac{102.50}{0.9850} + 1.50 = 104.14 + 1.50 = 105.64 \]
-
-3. **[Bond](../b/bond.md) C:**
-\[ \text{CTD Price} = \frac{100.75}{0.9700} + 1.10 = 103.87 + 1.10 = 104.97 \]
-
-From the calculations above, **[Bond](../b/bond.md) A** has the lowest CTD Price of 104.49 and is therefore identified as the Cheapest to Deliver.
+\[ B = 101.00 - 103 \cdot 0.9785 = 0.2145 \]
 
 ## Factors Influencing CTD Selection
 

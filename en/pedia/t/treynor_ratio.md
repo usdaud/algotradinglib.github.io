@@ -78,7 +78,7 @@ For a practical application, consider two mutual funds, [Fund](../f/fund.md) A a
 Calculating the Treynor Ratios:
 
 \[ \text{Treynor Ratio for [Fund](../f/fund.md) A} = \frac{15\% - 3\%}{0.8} = \frac{12\%}{0.8} = 15\% \]
-\[ \text{Treynor Ratio for [Fund](../f/fund.md) B} = \frac{20\% - 3\%}{1.5} = \frac{17\%}{1.5} = 11.33\% \]
+\[ \text{Treynor Ratio for [Fund](../f/fund.md) B} = \frac{20\% - 3\%}{1.5} = \frac{17\%}{1.5} \approx 11.33\% \]
 
 Although [Fund](../f/fund.md) B has a higher [return](../r/return.md), [Fund](../f/fund.md) A has a better Treynor Ratio, suggesting that it has achieved a better [risk-adjusted return](../r/risk-adjusted_return.md).
 

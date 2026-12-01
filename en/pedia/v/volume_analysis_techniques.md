@@ -85,9 +85,13 @@ The [Volume](../v/volume.md) [Weighted Average](../w/weighted_average.md) Price 
 
 Formula:
 
-```
-VWAP = Sum of (Price * [Volume](../v/volume.md)) during the day / Sum of [Volume](../v/volume.md) during the day
-```
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Here \(s\) is the start of the session. For exact trade VWAP, each price is a trade price and each volume is the corresponding trade size. The candle example uses the typical price (high + low + close) / 3. [VWAP calculation](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
 
 VWAP is commonly used by institutional traders to determine whether to buy or sell.
 
@@ -97,9 +101,7 @@ Relative [Volume](../v/volume.md) (RVOL) measures the ratio of the current [volu
 
 Formula:
 
-```
-RVOL = Current [volume](../v/volume.md) / Average [volume](../v/volume.md)
-```
+\[ RVOL = \text{Current volume} / \text{Average volume} \]
 
 A high RVOL suggests increased [interest](../i/interest.md) in the [security](../s/security.md), while a low RVOL indicates reduced [interest](../i/interest.md).
 

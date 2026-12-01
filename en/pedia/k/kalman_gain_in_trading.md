@@ -1,5 +1,9 @@
 # Kalman Gain
 
+{% include indicator_chart.html id="KalmanPrice" %}
+
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 ## Introduction to Kalman Filter
 The [Kalman Filter](../k/kalman_filter_in_trading.md) is an algorithm that uses a series of measurements observed over time, containing statistical [noise](../n/noise.md) and other inaccuracies, and produces estimates of unknown variables that tend to be more accurate than those based on a single measurement alone. The algorithm works in a two-step process: **predict** and **update**.
 
@@ -7,7 +11,8 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md) is an algorithm that uses 
 Kalman [Gain](../g/gain.md), a fundamental part of the [Kalman Filter](../k/kalman_filter_in_trading.md) algorithm, helps in adjusting the weights of the predicted and observed values. The Kalman [Gain](../g/gain.md) determines how much of the new measurement should be incorporated into the updated estimate. Essentially, it balances the [trust](../t/trust.md) between predicted values and measured values.
 
 The formula for Kalman [Gain](../g/gain.md) \( K_t \) is:
-\[ K_t = \frac{P_{t|t-1} H_t^T}{H_t P_{t|t-1} H_t^T + R_t} \]
+<!-- formula-chart: kalman-measurement-step -->
+\[ K_t = P_{t|t-1} H_t^\top (H_t P_{t|t-1} H_t^\top + R_t)^{-1} \]
 Where:
 - \( P_{t|t-1} \) is the predicted estimate [covariance](../c/covariance.md).
 - \( H_t \) is the measurement matrix.
@@ -30,7 +35,7 @@ Traders often use the [Kalman Filter](../k/kalman_filter_in_trading.md) to predi
 Here’s a Python snippet demonstrating the concept:
 
 ```python
-[import](../i/import.md) numpy as np
+import numpy as np
 ```
 
 # Define initial parameters
@@ -59,7 +64,7 @@ def kalman_filter(measured_price):
     state_estimate = state_estimate + kalman_gain * (measured_price - H * state_estimate)
     estimate_covariance = (1 - kalman_gain * H) * estimate_covariance
 
-    [return](../r/return.md) state_estimate
+    return state_estimate
 ```
 
 # Example usage with a series of measured prices

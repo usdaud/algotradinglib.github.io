@@ -23,9 +23,11 @@ Monitoring growth rates also plays a crucial role in [risk management](../r/risk
 CAGR is one of the most widely used metrics for assessing the growth of investments over [multiple](../m/multiple.md) periods. It represents the geometric progression ratio that provides a constant [rate of return](../r/rate_of_return.md) over a time period.
 
 #### Formula:
-\[
-CAGR = \left( \frac{EV}{BV} \right)^{\frac{1}{n}} - 1
-\]
+<!-- formula-chart: compound-growth -->
+
+\[ CAGR = \left( \frac{EV}{BV} \right)^{\frac{1}{n}} - 1 \]
+
+{% include formula_chart.html id="compound-growth" %}
 
 - **EV**: Ending [Value](../v/value.md)
 - **BV**: Beginning [Value](../v/value.md)
@@ -36,9 +38,14 @@ CAGR = \left( \frac{EV}{BV} \right)^{\frac{1}{n}} - 1
 EMA is used to measure the growth rate by giving more weight to recent prices and less to older prices, making it more responsive to new information.
 
 #### Formula:
+<!-- formula-chart: ema -->
+
 \[
 EMA_{t} = \[alpha](../a/alpha.md) \times Price_{t} + (1-\[alpha](../a/alpha.md)) \times EMA_{t-1}
 \]
+
+{% include indicator_chart.html id="ema" %}
+
 
 - **Price**: Current Price
 - **EMA_{t-1}**: Previous EMA
@@ -49,9 +56,9 @@ EMA_{t} = \[alpha](../a/alpha.md) \times Price_{t} + (1-\[alpha](../a/alpha.md))
 Logarithmic growth rates [offer](../o/offer.md) a way to [handle](../h/handle.md) compound growth mathematically, converting multiplicative processes into additive processes. This approach is particularly useful for [high-frequency trading algorithms](../h/high-frequency_trading_algorithms.md) that need to account for micro variations in [asset](../a/asset.md) prices.
 
 #### Formula:
-\[
-LGR = \log\left( \frac{EV}{BV} \right)
-\]
+<!-- formula-inputs: {"inputs":{"V_1":121,"V_0":100}} -->
+
+\[ \mathrm{LGR}=\ln(V_1/V_0) \]
 
 ### Daily Growth Rate
 

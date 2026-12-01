@@ -6,33 +6,40 @@
 
 WACC takes into account both the [cost of equity](../c/cost_of_equity.md) and the [cost of debt](../c/cost_of_debt.md), [weighted](../w/weighted.md) according to the proportion of each funding source in the company’s [capital structure](../c/capital_structure.md). The formula for WACC is:
 
-\[ \text{WACC} = \left( \frac{E}{V} \times Re \right) + \left( \frac{D}{V} \times Rd \times (1 - Tc) \right) \]
+<!-- formula-chart: weighted-capital-cost -->
+\[ \mathrm{WACC}=\frac{E}{E+D}\,r_E+\frac{D}{E+D}\,r_D(1-T) \]
+
+{% include formula_chart.html id="weighted-capital-cost" %}
 
 where:
 - \( E \) = [Market value of equity](../m/market_value_of_equity.md)
 - \( V \) = Total [market value of equity](../m/market_value_of_equity.md) and [debt](../d/debt.md) (E + D)
-- \( Re \) = [Cost of equity](../c/cost_of_equity.md)
+- \( r_E \) = [Cost of equity](../c/cost_of_equity.md)
 - \( D \) = [Market value](../m/market_value.md) of [debt](../d/debt.md)
-- \( Rd \) = [Cost of debt](../c/cost_of_debt.md)
-- \( Tc \) = [Corporate tax](../c/corporate_tax.md) rate
+- \( r_D \) = [Cost of debt](../c/cost_of_debt.md)
+- \( T \) = [Corporate tax](../c/corporate_tax.md) rate
 
-### Calculation of Cost of Equity (Re)
+### Calculation of Cost of Equity \(r_E\)
 
-The [cost of equity](../c/cost_of_equity.md) (\( Re \)) represents the [return](../r/return.md) required by [equity](../e/equity.md) investors. It can be estimated using various models, with the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM) being the most common:
+The [cost of equity](../c/cost_of_equity.md) (\( r_E \)) represents the [return](../r/return.md) required by [equity](../e/equity.md) investors. It can be estimated using various models, with the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM) being the most common:
 
-\[ Re = Rf + \[beta](../b/beta.md) (Rm - Rf) \]
+<!-- formula-chart: capm -->
+\[ r_E=R_f+\beta(E(R_m)-R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 where:
-- \( Rf \) = [Risk](../r/risk.md)-free rate (e.g., the [yield](../y/yield.md) on 10-year Treasury bonds)
+- \( R_f \) = [Risk](../r/risk.md)-free rate (e.g., the [yield](../y/yield.md) on 10-year Treasury bonds)
 - \( \[beta](../b/beta.md) \) = [Beta](../b/beta.md), a measure of the stock’s [volatility](../v/volatility.md) relative to the [market](../m/market.md)
-- \( Rm \) = Expected [market](../m/market.md) [return](../r/return.md)
-- \( (Rm - Rf) \) = [Market risk premium](../m/market_risk_premium.md)
+- \( E(R_m) \) = Expected [market](../m/market.md) [return](../r/return.md)
+- \( E(R_m)-R_f \) = [Market risk premium](../m/market_risk_premium.md)
 
-### Calculation of Cost of Debt (Rd)
+### Calculation of Cost of Debt \(r_D\)
 
-The [cost of debt](../c/cost_of_debt.md) (\( Rd \)) is the effective rate that a company pays on its borrowed funds. It is calculated by taking the average [yield to maturity](../y/yield_to_maturity.md) (YTM) on the [firm](../f/firm.md)’s existing [debt](../d/debt.md). Since [interest](../i/interest.md) expenses are tax-deductible, the after-tax [cost of debt](../c/cost_of_debt.md) is:
+The [cost of debt](../c/cost_of_debt.md) (\( r_D \)) is the effective rate that a company pays on its borrowed funds. It is calculated by taking the average [yield to maturity](../y/yield_to_maturity.md) (YTM) on the [firm](../f/firm.md)’s existing [debt](../d/debt.md). Since [interest](../i/interest.md) expenses are tax-deductible, the after-tax [cost of debt](../c/cost_of_debt.md) is:
 
-\[ \text{After-tax Rd} = Rd \times (1 - Tc) \]
+<!-- formula-chart: weighted-capital-cost -->
+\[ r_{D,\mathrm{after}}=r_D(1-T) \]
 
 ### Importance of WACC
 

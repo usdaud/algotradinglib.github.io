@@ -4,23 +4,27 @@ A 20-period moving average (MA) is a widely used [technical analysis](../t/techn
 
 The main [utility](../u/utility.md) of the 20-period moving average lies in its ability to filter out the [noise](../n/noise.md) from price movements and provide a clearer view of the [market](../m/market.md) [trend](../t/trend.md). When a [trader](../t/trader.md) observes the price crossing above or below the 20-period moving average, it can be an indication to buy or sell, respectively. This dynamic ability to help traders make informed decisions makes the 20-period moving average an invaluable tool in [algorithmic trading](../a/algorithmic_trading.md) systems.
 
+{% include indicator_chart.html id="sma" length="20" %}
+
 ### Calculation of the 20-Period Moving Average
 
 The calculation of a 20-period moving average involves summing the closing prices of the [asset](../a/asset.md) over the past 20 periods and then dividing by 20 to get the average. This provides a single data point that represents the average [value](../v/value.md) over those specific periods.
 
 For example, if we have the closing prices for an [asset](../a/asset.md) over the past 20 periods as follows:
 
-\[
-Price Data = [100, 102, 101, 103, 105, 107, 106, 108, 110, 111, 112, 113, 115, 116, 118, 119, 120, 121, 122, 123]
-\]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{Closing prices in order}:\quad [100, 102, 101, 103, 105, 107, 106, 108, 110, 111, 112, 113, 115, 116, 118, 119, 120, 121, 122, 123] \]
 
 The calculation of the 20-period moving average would be:
 
-\[
-MA_{20} = \frac{100 + 102 + 101 + 103 + 105 + 107 + 106 + 108 + 110 + 111 + 112 + 113 + 115 + 116 + 118 + 119 + 120 + 121 + 122 + 123}{20} = \frac{2281}{20} = 114.05
-\]
+<!-- formula-chart: moving-average-sample -->
 
-This [value](../v/value.md), 114.05, represents the 20-period moving average. For each new period, the moving average calculation would shift forward by one period, continuously updating to reflect the most current data.
+\[ MA_{20} = \frac{100 + 102 + 101 + 103 + 105 + 107 + 106 + 108 + 110 + 111 + 112 + 113 + 115 + 116 + 118 + 119 + 120 + 121 + 122 + 123}{20} = \frac{2232}{20} = 111.60 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[100,102,101,103,105,107,106,108,110,111,112,113,115,116,118,119,120,121,122,123],"sampleAverageLength":20,"sampleAverageKind":"sampleSimpleAverage","observationNumber":20}' %}
+
+This [value](../v/value.md), 111.60, represents the 20-period moving average. For each new period, the moving average calculation would shift forward by one period, continuously updating to reflect the most current data.
 
 ### Types of Moving Averages
 

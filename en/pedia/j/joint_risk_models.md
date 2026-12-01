@@ -26,14 +26,25 @@ In the realm of financial mathematics and [algorithmic trading](../a/algorithmic
 ### 2. Multivariate Normal Distribution
 The multivariate [normal distribution](../n/normal_distribution_in_trading.md) is often used to model [joint](../j/joint.md) [asset](../a/asset.md) returns. It is characterized by a mean vector \(\mu\) and a [covariance](../c/covariance.md) matrix \(\Sigma\). The [probability density function](../p/probability_density_function.md) (pdf) of a multivariate [normal distribution](../n/normal_distribution_in_trading.md) is given by:
 
+<!-- formula-chart: bivariate-normal-density -->
+
 \[ f(x) = \frac{1}{(2\pi)^{k/2} |\Sigma|^{1/2}} \exp\left(-\frac{1}{2}(x-\mu)^T \Sigma^{-1} (x-\mu) \right) \]
+
+{% include formula_chart.html id="bivariate-normal-density" %}
+
+The chart evaluates a two-dimensional normal density by varying the first variable and holding the second fixed.
+
 
 where \(x\) is a \(k\)-dimensional vector of [asset](../a/asset.md) returns.
 
 ### 3. Copula Functions
 A copula \(C\) is a function that links marginal distributions \(F_1, F_2, \ldots, F_n\) of individual assets to form their [joint](../j/joint.md) [distribution](../d/distribution.md) \(H\). Sklar's theorem states that any multivariate [joint](../j/joint.md) [distribution](../d/distribution.md) can be expressed in terms of marginal distributions and a copula that describes the dependency structure:
 
+<!-- formula-chart: gaussian-copula-cdf -->
+
 \[ H(x_1, x_2, \ldots, x_n) = C(F_1(x_1), F_2(x_2), \ldots, F_n(x_n)) \]
+
+{% include formula_chart.html id="gaussian-copula-cdf" %}
 
 Popular copulas include the Gaussian copula, which uses the multivariate [normal distribution](../n/normal_distribution_in_trading.md) to model dependencies, and the t-Copula, which accounts for tail dependencies.
 

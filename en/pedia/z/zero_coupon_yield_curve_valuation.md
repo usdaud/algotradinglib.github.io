@@ -34,12 +34,16 @@ The bootstrapping method is a step-by-step procedure to derive the zero coupon [
 
 The Nelson-Siegel model is a parametric model that fits a smooth [yield curve](../y/yield_curve.md) to observed [interest](../i/interest.md) rates. It captures the shape of the [yield curve](../y/yield_curve.md) using three factors: level, slope, and curvature. The model is defined by the equation:
 
-\[ y(t) = \beta_1 + \beta_2 \left( \frac{1 - e^{-\[lambda](../l/lambda.md) t}}{\[lambda](../l/lambda.md) t} \right) + \beta_3 \left( \frac{1 - e^{-\[lambda](../l/lambda.md) t}}{\[lambda](../l/lambda.md) t} - e^{-\[lambda](../l/lambda.md) t} \right) \]
+<!-- formula-chart: nelson-siegel -->
+\[ y(t) = \beta_0 + \beta_1 \frac{1-e^{-t/\tau_1}}{t/\tau_1} + \beta_2\left(\frac{1-e^{-t/\tau_1}}{t/\tau_1}-e^{-t/\tau_1}\right) \]
+
+Here \(t\) is maturity in years and \(\tau_1\) is a positive decay time in years. [Federal Reserve methodology](https://www.federalreserve.gov/pubs/feds/2006/200628/index.html) · [Historical data](https://www.federalreserve.gov/data/nominal-yield-curve.htm)
+
+{% include formula_chart.html id="nelson-siegel" %}
 
 Where:
 - \( y(t) \) is the [yield](../y/yield.md) at [maturity](../m/maturity.md) \( t \).
-- \( \beta_1, \beta_2, \beta_3 \) are parameters representing the level, slope, and curvature.
-- \( \[lambda](../l/lambda.md) \) is the decay [factor](../f/factor.md).
+- \( \beta_0, \beta_1, \beta_2 \) are parameters representing the level, slope, and curvature.
 
 ### 3. Cubic Spline Interpolation
 
@@ -57,9 +61,13 @@ Zero coupon [yield curve](../y/yield_curve.md) [valuation](../v/valuation.md) ha
 
 The zero coupon [yield curve](../y/yield_curve.md) is used to price coupon-bearing bonds and other [fixed income securities](../f/fixed_income_securities.md). The price of a [bond](../b/bond.md) is the [present value](../p/present_value.md) of its future cash flows, discounted using the zero coupon [yield curve](../y/yield_curve.md). Mathematically, the price \( P \) of a [bond](../b/bond.md) with \( n \) cash flows \( CF_i \) at times \( t_i \) is:
 
+<!-- formula-chart: spot-curve-discounting -->
+
 \[ P = \sum_{i=1}^{n} \frac{CF_i}{(1 + y(t_i))^{t_i}} \]
 
-Where \( y(t_i) \) is the zero coupon [yield](../y/yield.md) for [maturity](../m/maturity.md) \( t_i \).
+Where \( y(t_i) \) is the zero coupon [yield](../y/yield.md) for [maturity](../m/maturity.md) \( t_i \). The formula uses annual compounding. For a continuously compounded spot yield, the discount factor for that cash flow is (e^{-y(t_i)t_i}).
+
+{% include formula_chart.html id="spot-curve-discounting" %}
 
 ### 2. Interest Rate Risk Management
 

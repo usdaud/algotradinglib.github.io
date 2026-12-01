@@ -10,7 +10,10 @@ Mathematically, a positive random variable \( X \) follows a log-[normal distrib
 
 The [probability density function](../p/probability_density_function.md) (PDF) of a log-[normal distribution](../n/normal_distribution_in_trading.md) is given by:
 
+<!-- formula-chart: lognormal-density -->
 \[ f(x; \mu, \sigma) = \frac{1}{x\sigma\sqrt{2\pi}} \exp\left( -\frac{(\ln(x) - \mu)^2}{2\sigma^2} \right) \]
+
+{% include formula_chart.html id="lognormal-density" %}
 
 for \( x > 0 \).
 

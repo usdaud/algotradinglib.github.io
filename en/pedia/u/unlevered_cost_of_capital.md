@@ -40,9 +40,11 @@ The levered [cost of capital](../c/cost_of_capital.md) (\( r_L \)) reflects the 
 
 On the other hand, the unlevered [cost of capital](../c/cost_of_capital.md) (\( r_U \)) reflects the cost as if the [firm](../f/firm.md) had no [debt](../d/debt.md). It essentially calculates the [cost of equity](../c/cost_of_equity.md) assuming a 100% [equity](../e/equity.md)-financed [firm](../f/firm.md). This removes the financial [leverage](../l/leverage.md) and is solely based on the operating [risk](../r/risk.md) of the assets.
 
-\[ r_U = \frac{E}{V}(r_E) + \frac{D}{V}(r_D)(1-T) \]
+<!-- formula-inputs: {"inputs":{"E":500,"r_E":10,"D":200,"r_D":5,"t":30}} -->
 
-where \( E \) is [equity](../e/equity.md), \( V \) is the unlevered [firm](../f/firm.md) [value](../v/value.md) (E+D), \( r_E \) is the [cost of equity](../c/cost_of_equity.md), \( r_D \) is the [cost of debt](../c/cost_of_debt.md), and \( T \) is the [tax rate](../t/tax_rate.md).
+\[ \mathrm{WACC}=\frac{E\cdot r_E+D\cdot r_D\cdot(1-t/100)}{E+D} \]
+
+Here \(E\) and \(D\) are market values, \(r_E\) and \(r_D\) are their financing costs in percent, and \(t\) is the tax rate in percent. The displayed WACC uses the levered firm value \(E+D\). The worked example below recovers the unlevered cost using the value of the tax shield.
 
 ## Calculation Methods
 
@@ -62,7 +64,12 @@ Another approach involves using the [unlevered beta](../u/unlevered_beta.md) (\(
 
 The unlevered [cost of equity](../c/cost_of_equity.md) can then be obtained using the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM):
 
+<!-- formula-chart: capm -->
+
 \[ r_U = r_f + \beta_U (r_m - r_f) \]
+
+{% include formula_chart.html id="capm" %}
+
 
 where \( r_f \) represents the [risk](../r/risk.md)-free rate, and \( r_m \) is the expected [market](../m/market.md) [return](../r/return.md).
 
@@ -78,38 +85,13 @@ Another comprehensive method is through the WACC, unadjusted for the effect of [
 
 ### Example Calculation
 
-Let's consider a hypothetical company, XYZ Corp., with the following data:
-- [Market value of equity](../m/market_value_of_equity.md) (\( E \)): $500 million
-- [Market value](../m/market_value.md) of [debt](../d/debt.md) (\( D \)): $200 million
-- [Cost of equity](../c/cost_of_equity.md) (\( r_E \)): 10%
-- [Cost of debt](../c/cost_of_debt.md) (\( r_D \)): 5%
-- [Corporate tax](../c/corporate_tax.md) rate (\( T \)): 30%
+Assume fixed debt and a tax shield valued at the corporate tax rate times debt. Let \(E\) and \(D\) be the market values of equity and debt, \(r_E\) and \(r_D\) their costs in percent, and \(t\) the tax rate in percent. Under these assumptions, the unlevered asset value is \(E+(1-t/100)D\).
 
-Using the WACC formula and adjusting for [leverage](../l/leverage.md), we can calculate \( r_U \):
+<!-- formula-inputs: {"inputs":{"E":500,"D":200,"r_E":10,"r_D":5,"t":30}} -->
 
-\[ WACC = \left( \frac{E}{V} \times r_E \right) + \left( \frac{D}{V} \times r_D \times (1 - T) \) \]
+\[ r_U=\frac{E\cdot r_E+(1-t/100)\cdot D\cdot r_D}{E+(1-t/100)\cdot D} \]
 
-\[ WACC = \left( \frac{500}{700} \times 0.10 \right) + \left( \frac{200}{700} \times 0.05 \times (1 - 0.30) \right) \]
-
-\[ WACC = 0.0714 + 0.0071 \]
-
-\[ WACC = 0.0785 \text{ or } 7.85\% \]
-
-Next, derive the unlevered [cost of capital](../c/cost_of_capital.md) \( r_U \):
-
-\[ r_U = r_E \left[1 + (1 - T) \frac{D}{E}\right] \]
-
-\[ r_U = 0.10 \left[1 + (1 - 0.30) \frac{200}{500}\right] \]
-
-\[ r_U = 0.10 \left[1 + 0.70 \times 0.40\right] \]
-
-\[ r_U = 0.10 \left[1 + 0.28\right] \]
-
-\[ r_U = 0.10 \times 1.28 \]
-
-\[ r_U = 0.128 \text{ or } 12.8\% \]
-
-Thus, the unlevered [cost of capital](../c/cost_of_capital.md) for XYZ Corp. is 12.8%.
+With $500 million in equity at 10%, $200 million of debt at 5%, and a 30% tax rate, the unlevered cost is 8.90625%. Dividing the same weighted financing cost by the levered value \(E+D\) gives a WACC of approximately 8.14286%.
 
 ## Practical Applications
 

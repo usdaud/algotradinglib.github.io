@@ -30,7 +30,7 @@ To [value](../v/value.md) a stock using the Zero Growth Model, you need to deter
 ## Example
 Suppose XYZ [Corporation](../c/corporation.md) pays an annual [dividend](../d/dividend.md) of $5 per share, and you require a 10% [return](../r/return.md) on your investment. Applying the Zero Growth Model:
 
-\[ P_0 = \frac{5}{0.10} = $50 \]
+\[ P_0 = \frac{5}{0.10} = \$50 \]
 
 Thus, the [value](../v/value.md) of XYZ [Corporation](../c/corporation.md)'s stock, assuming zero growth in dividends, is $50 per share.
 
@@ -51,7 +51,7 @@ Consider a [utility](../u/utility.md) company like Consolidated Edison, Inc. (Co
 
 Suppose Con Edison pays an annual [dividend](../d/dividend.md) of $3 per share, and investors require a 5% [return](../r/return.md). Using the Zero Growth Model, the [valuation](../v/valuation.md) would be:
 
-\[ P_0 = \frac{3}{0.05} = $60 \]
+\[ P_0 = \frac{3}{0.05} = \$60 \]
 
 Therefore, Con Edison’s stock would be valued at $60 per share based on the assumption of zero growth in dividends.
 

@@ -35,7 +35,11 @@ Implied [volatility](../v/volatility.md) is extracted from the prices of [option
 
 The [Black-Scholes model](../b/black-scholes_model.md) calculates the theoretical price of a European call or [put option](../p/put.md). The model uses several inputs, including the current stock price, the option's [strike price](../s/strike_price.md), time to expiration, [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md), and the [asset](../a/asset.md)'s [volatility](../v/volatility.md). The key formula for a [call option](../c/call_option.md) is:
 
+<!-- formula-chart: black-scholes-call -->
+
 \[ C = S_0 \mathcal{N}(d_1) - X e^{-rT} \mathcal{N}(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 where:
 - \( C \) is the [call option](../c/call_option.md) price,
@@ -53,7 +57,10 @@ The [volatility](../v/volatility.md) (\( \sigma \)) is a critical input and affe
 
 Generalized Autoregressive Conditional [Heteroskedasticity](../h/heteroskedasticity.md) (GARCH) models are also widely used to estimate and predict financial [market](../m/market.md) [volatility](../v/volatility.md). These models consider [volatility clustering](../v/volatility_clustering.md), where high-[volatility](../v/volatility.md) events tend to cluster together. The basic form of a GARCH(1,1) model is:
 
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \alpha_0 + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 where:
 - \( \sigma_t^2 \) is the current period's variance,

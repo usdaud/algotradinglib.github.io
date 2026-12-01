@@ -6,7 +6,12 @@ Regression techniques are a cornerstone of statistical analysis and [machine lea
 
 **Definition:** [Linear regression](../l/linear_regression.md) is a statistical method that models the relationship between a dependent variable and one or more independent variables by fitting a linear equation to observed data. The linear equation can be expressed as:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 +... + \beta_n x_n + \epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 where:
 - \( y \) is the dependent variable.
@@ -32,7 +37,11 @@ where:
 
 **Definition:** Polynomial regression is a form of [regression analysis](../r/regression_analysis.md) where the relationship between the independent variable and the dependent variable is modeled as an \( n \)-th degree polynomial. It is useful for capturing non-linear relationships that cannot be represented by simple or [multiple](../m/multiple.md) [linear regression](../l/linear_regression.md).
 
+<!-- formula-chart: polynomial-regression -->
+
 \[ y = \beta_0 + \beta_1 x + \beta_2 x^2 +... + \beta_n x^n + \epsilon \]
+
+{% include formula_chart.html id="polynomial-regression" %}
 
 **Applications in Trading:**
 - **Modeling Non-linear Trends:** Polynomial regression can be used to model the curvilinear relationship between stock prices and time or other variables, providing a more accurate forecast in certain [market](../m/market.md) conditions.
@@ -42,7 +51,11 @@ where:
 
 **Definition:** [Logistic regression](../l/logistic_regression_in_trading.md) is used for binary classification problems, where the outcome variable is categorical and usually represents two classes (such as up/down or buy/sell). The logistic function transforms the linear equation output into probabilities.
 
-\[ P(Y=1) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 x_1 +... + \beta_n x_n)}} \]
+<!-- formula-chart: logistic-regression -->
+
+\[ p=P(Y=1\mid x)=\frac{1}{1+\exp(-\eta)},\qquad \eta=\beta_0+\sum_{j=1}^{m}\beta_j\cdot x_j \]
+
+{% include formula_chart.html id="logistic-regression" %}
 
 **Applications in Trading:**
 - **[Market](../m/market.md) Movement Prediction:** Classifying [market](../m/market.md) movements or trends (e.g., bullish or bearish) based on historical data and other indicators.
@@ -52,7 +65,10 @@ where:
 
 **Definition:** Ridge regression is a technique used to address [multicollinearity](../m/multicollinearity_in_trading.md) (high [correlation](../c/correlation.md) between predictor variables) by introducing a penalty term to the regression model. The objective function is modified to include a regularization term:
 
-\[ \min_{\beta} \left( \sum_{i=1}^{n} (y_i - \beta_0 - \sum_{j=1}^{p} \beta_j x_{ij})^2 + \[lambda](../l/lambda.md) \sum_{j=1}^{p} \beta_j^2 \right) \]
+<!-- formula-chart: ridge-linear-fit -->
+\[ \min_{\beta_0,\ldots,\beta_p}\left[\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j\cdot x_{ij}\right)^2+\lambda\cdot\sum_{j=1}^{p}\beta_j^2\right] \]
+
+{% include formula_chart.html id="ridge-linear-fit" %}
 
 where \( \[lambda](../l/lambda.md) \) is the regularization parameter.
 
@@ -64,7 +80,10 @@ where \( \[lambda](../l/lambda.md) \) is the regularization parameter.
 
 **Definition:** Lasso regression (Least Absolute [Shrinkage](../s/shrinkage.md) and Selection Operator) performs variable selection and regularization simultaneously by introducing an L1 penalty to the regression model:
 
-\[ \min_{\beta} \left( \sum_{i=1}^{n} (y_i - \beta_0 - \sum_{j=1}^{p} \beta_j x_{ij})^2 + \[lambda](../l/lambda.md) \sum_{j=1}^{p} |\beta_j| \right) \]
+<!-- formula-chart: lasso-linear-fit -->
+\[ \min_{\beta_0,\ldots,\beta_p}\left[\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j\cdot x_{ij}\right)^2+\lambda\cdot\sum_{j=1}^{p}|\beta_j|\right] \]
+
+{% include formula_chart.html id="lasso-linear-fit" %}
 
 **Applications in Trading:**
 - **Feature Selection:** Identifying the most significant predictors for the model, which is crucial when dealing with large datasets.
@@ -74,7 +93,10 @@ where \( \[lambda](../l/lambda.md) \) is the regularization parameter.
 
 **Definition:** [Elastic](../e/elastic.md) Net regression combines the properties of both Ridge and Lasso regressions by including both L1 and L2 penalties in the objective function:
 
-\[ \min_{\beta} \left( \sum_{i=1}^{n} (y_i - \beta_0 - \sum_{j=1}^{p} \beta_j x_{ij})^2 + \alpha \[lambda](../l/lambda.md) \sum_{j=1}^{p} |\beta_j| + \frac{1 - \[alpha](../a/alpha.md)}{2} \[lambda](../l/lambda.md) \sum_{j=1}^{p} \beta_j^2 \right) \]
+<!-- formula-chart: elastic-net-fit -->
+\[ \min_{\beta_0,\ldots,\beta_p}\left[\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j\cdot x_{ij}\right)^2+\lambda\cdot\left(\alpha\cdot\sum_{j=1}^{p}|\beta_j|+\frac{1-\alpha}{2}\cdot\sum_{j=1}^{p}\beta_j^2\right)\right] \]
+
+{% include formula_chart.html id="elastic-net-fit" %}
 
 **Applications in Trading:**
 - **Model Stability:** Combines the benefits of both techniques to [handle](../h/handle.md) [multicollinearity](../m/multicollinearity_in_trading.md) and perform variable selection.
@@ -84,9 +106,13 @@ where \( \[lambda](../l/lambda.md) \) is the regularization parameter.
 
 **Definition:** Quantile regression estimates the conditional quantiles (such as [median](../m/median.md) or percentiles) of the response variable's [distribution](../d/distribution.md), rather than the mean. It is useful for understanding the impact of predictors across different points of the [distribution](../d/distribution.md).
 
-\[ Q_y(\tau | X) = \beta_0^\tau + \beta_1^\tau x_1 +... + \beta_p^\tau x_p \]
+<!-- formula-chart: quantile-regression-line -->
 
-where \( \tau \) represents the quantile of [interest](../i/interest.md).
+\[ Q_\tau(Y\mid X=x)=\beta_{0,\tau}+\sum_{j=1}^{p}\beta_{j,\tau}x_j \]
+
+The coefficients depend on the chosen quantile \(\tau\). The example fits the one-predictor case, \(p=1\).
+
+{% include formula_chart.html id="quantile-regression-line" %}
 
 **Applications in Trading:**
 - **[Risk Analysis](../r/risk_analysis.md):** Modeling the tail behavior of [asset](../a/asset.md) returns to understand and manage [risk](../r/risk.md) more effectively.
@@ -96,7 +122,13 @@ where \( \tau \) represents the quantile of [interest](../i/interest.md).
 
 **Definition:** Bayesian regression incorporates prior distributions on the model parameters and updates these distributions with observed data to form posterior distributions. It provides a probabilistic framework for estimating the regression coefficients.
 
-\[ \text{Posterior} \propto \text{Likelihood} \times \text{Prior} \]
+<!-- formula-chart: bayesian-regression-slope -->
+
+\[ p(b\mid x,y)\propto \exp\left[-\frac{1}{2\sigma^2}\sum_i(y_i-bx_i)^2\right]\exp\left[-\frac{(b-b_0)^2}{2s_0^2}\right] \]
+
+{% include formula_chart.html id="bayesian-regression-slope" %}
+
+This example fits a slope \(b\) through the origin. Independent normal errors have known deviation \(\sigma\), and the normal prior has mean \(b_0\) and deviation \(s_0\).
 
 **Applications in Trading:**
 - **Incorporating Prior Knowledge:** Integrating expert knowledge or historical data into the model.

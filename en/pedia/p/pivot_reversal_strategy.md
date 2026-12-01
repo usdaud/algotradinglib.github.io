@@ -6,30 +6,33 @@ The Pivot [Reversal](../r/reversal.md) Strategy is a popular [technical analysis
 
 ### Definition and Calculation
 
-[Pivot points](../p/pivot_points.md) represent prices where the [market](../m/market.md) [trend](../t/trend.md) is expected to change direction. They are calculated based on the high, low, and closing prices of the previous trading period. The most common method is the standard [pivot point](../p/pivot_point.md) formula:
+Let \(H\), \(L\), \(C\) and \(O\) be the previous candle’s high, low, close and open. The levels apply to the next candle. Switch between daily and weekly candles to change the period used by the calculation.
 
-```
-[Pivot Point](../p/pivot_point.md) (P) = (High + Low + Close) / 3
-```
+The central pivot is the average of the high, low and close. The first three support and resistance pairs follow from the central pivot and the range \(D=H-L\).
 
-In addition to the main [pivot point](../p/pivot_point.md), other support (S) and resistance (R) levels are calculated as follows:
+<!-- formula-chart: PivotPoints -->
 
-```
-Resistance 1 (R1) = (2 * P) - Low
-Support 1 (S1) = (2 * P) - High
-Resistance 2 (R2) = P + (High - Low)
-Support 2 (S2) = P - (High - Low)
-Resistance 3 (R3) = High + 2(P - Low)
-Support 3 (S3) = Low - 2(High - P)
-```
+\[
+P=\frac{H+L+C}{3}
+\]
 
-These calculations are the foundation for the pivot [reversal](../r/reversal.md) strategy, indicating potential price [reversal](../r/reversal.md) points where traders can enter or exit positions.
+<!-- formula-chart: PivotPoints -->
+
+\[
+\begin{aligned}
+R_1 &= 2P-L & S_1 &= 2P-H \\
+R_2 &= P+D & S_2 &= P-D \\
+R_3 &= H+2(P-L) & S_3 &= L-2(H-P)
+\end{aligned}
+\]
+
+{% include indicator_chart.html id="PivotPoints" %}
 
 ### Types of Pivot Points
 
 While the standard [pivot point](../p/pivot_point.md) is the most commonly used, there are several variations including:
 
-- **Woodie's [Pivot Point](../p/pivot_point.md)**: Places more weight on the closing price.
+- **Woodie’s Pivot Point** uses the current candle’s open and the previous candle’s high and low.
 - **Camarilla [Pivot Point](../p/pivot_point.md)**: Provides additional levels based on a fraction of the previous day's [range](../r/range.md).
 - **Fibonacci [Pivot Point](../p/pivot_point.md)**: Incorporates [Fibonacci retracement](../f/fibonacci_retracement.md) levels into the pivot calculation.
 
@@ -76,38 +79,33 @@ An algorithm based on the Pivot [Reversal](../r/reversal.md) Strategy typically 
 ### Example in Python
 
 ```python
-[import](../i/import.md) pandas as pd
+import pandas as pd
 
-def calculate_pivots(df):
-    df['Pivot'] = (df['High'] + df['Low'] + df['Close']) / 3
-    df['R1'] = 2 * df['Pivot'] - df['Low']
-    df['S1'] = 2 * df['Pivot'] - df['High']
-    df['R2'] = df['Pivot'] + (df['High'] - df['Low'])
-    df['S2'] = df['Pivot'] - (df['High'] - df['Low'])
-    df['R3'] = df['High'] + 2 * (df['Pivot'] - df['Low'])
-    df['S3'] = df['Low'] - 2 * (df['High'] - df['Pivot'])
+def calculate_pivots(data):
+    high = data["High"].shift()
+    low = data["Low"].shift()
+    close = data["Close"].shift()
+    pivot = (high + low + close) / 3
+    spread = high - low
+    return data.assign(
+        P=pivot,
+        R1=2 * pivot - low,
+        S1=2 * pivot - high,
+        R2=pivot + spread,
+        S2=pivot - spread,
+        R3=high + 2 * (pivot - low),
+        S3=low - 2 * (high - pivot),
+    )
 
-def generate_signals(df):
-    buy_signals = []
-    sell_signals = []
-
-    for i in [range](../r/range.md)(len(df)):
-        if df['Low'][i] <= df['S1'][i]:
-            buy_signals.append(df['Close'][i])
-        else:
-            buy_signals.append(None)
-
-        if df['High'][i] >= df['R1'][i]:
-            sell_signals.append(df['Close'][i])
-        else:
-            sell_signals.append(None)
-    
-    df['Buy_Signal'] = buy_signals
-    df['Sell_Signal'] = sell_signals
-
-df = pd.read_csv('historical_data.csv')
-calculate_pivots(df)
-generate_signals(df)
+data = pd.DataFrame({
+    "High": [150, 155, 160, 165, 170],
+    "Low": [140, 142, 145, 148, 150],
+    "Close": [147, 150, 155, 160, 165],
+})
+levels = calculate_pivots(data)
+levels["Support_touched"] = levels["Low"] <= levels["S1"]
+levels["Resistance_touched"] = levels["High"] >= levels["R1"]
+print(levels[["P", "Support_touched", "Resistance_touched"]])
 ```
 
 ### Platforms and Tools

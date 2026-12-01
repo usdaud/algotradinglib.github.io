@@ -36,7 +36,10 @@ The historical approach involves calculating the [average return](../a/average_r
 
 Forward-looking estimations consider predictions and models instead of historical data. Models like CAPM use the following formula to estimate the [expected return](../e/expected_return.md) of an [asset](../a/asset.md):
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \[beta](../b/beta.md) (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) of the investment.

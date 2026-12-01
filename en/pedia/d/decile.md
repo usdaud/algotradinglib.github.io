@@ -1,6 +1,6 @@
 # Decile
 
-In the realm of statistical analysis and data representation, deciles are an essential tool often employed to assess the [distribution](../d/distribution.md) of data into parts. A decile divides a ranked dataset into ten equally large subgroups. Each decile contains 10% of the data, thus splitting the dataset to reflect the [distribution](../d/distribution.md) within it over tens, where the first decile includes the lowest 10% of the data values and the tenth decile includes the highest 10% of the data values.
+The nine decile cutoffs are the sample quantiles at probabilities 0.1 through 0.9. These cutoffs can be used to form ten groups. Tied values can put several observations at a cutoff.
 
 Deciles are commonly used in [finance](../f/finance.md), [economics](../e/economics.md), and other fields where understanding the [distribution](../d/distribution.md) of data is crucial. They can help identify economic disparity, [income](../i/income.md) [distribution](../d/distribution.md), [market](../m/market.md) performance, and more. For instance, in [financial markets](../f/financial_market.md), analysts might use deciles to analyze the [distribution](../d/distribution.md) of returns for securities or the division of [market capitalization](../m/market_capitalization.md) among companies.
 
@@ -16,32 +16,25 @@ In [economics](../e/economics.md), deciles are extensively used to analyze [inco
 
 ## Calculation of Deciles
 
-The process of calculating deciles involves organizing the data in ascending [order](../o/order.md) and then determining the [value](../v/value.md) below which a given percentage of the data falls. Here's a step-by-step method to calculate deciles:
+Sort \(n\) observations as \(x_{(1)},\ldots,x_{(n)}\). For decile \(j\), set \(p=j/10\). The plotted type 6 method starts at rank \(h=(n+1)p\). Type 7 instead uses \(h=1+(n-1)p\).
 
-1. **Sort the Data**: Arrange the data in ascending [order](../o/order.md).
-2. **Divide the Data into Ten Equal Parts**: Each part representing 10% of the data.
-3. **Determine the Position of Each Decile**: Use the formula \(D_j = j \cdot (N + 1) / 10\) for \(j = 1, 2, 3,..., 9\), where \(N\) is the number of observations.
-4. **Interpolate if Necessary**: If the position is not an integer, use [interpolation](../i/interpolation.md) to find the decile [value](../v/value.md).
+<!-- formula-chart: interpolated-order-statistic -->
 
-### Example Calculation
+\[ D_j=Q(j/10),\qquad h_6=(n+1)p,\qquad h_7=1+(n-1)p \]
 
-Suppose we have the following dataset of 10 returns: [2, 7, 15, 22, 27, 33, 38, 41, 45, 50].
+Restrict \(h\) to the observed rank interval. With \(k=\lfloor h\rfloor\) and fraction \(g=h-k\), interpolate between the surrounding observations. At the upper endpoint use the sample maximum.
 
-Sorted, this dataset is already in ascending [order](../o/order.md). Here is the step-by-step process to find deciles:
+<!-- formula-chart: interpolated-order-statistic -->
 
-1. **First Decile (D1)**:
- \[D1 = 1 \cdot (10 + 1) / 10 = 1.1\]
- Since the position is 1.1, we interpolate between the first (2) and second (7) data points.
- \[D1 = 2 + 0.1 \cdot (7 - 2) = 2 + 0.5 = 2.5\]
+\[ Q(p)=(1-g)x_{(k)}+gx_{(k+1)}\quad\text{for }1\le h<n \]
 
-2. **Second Decile (D2)**:
- \[D2 = 2 \cdot (10 + 1) / 10 = 2.2\]
- Interpolating between the second (7) and third (15) data points:
- \[D2 = 7 + 0.2 \cdot (15 - 7) = 7 + 1.6 = 8.6\]
+For the sorted sample 2, 7, 15, 22, 27, 33, 38, 41, 45, 50, use type 6. Select 10% for the first decile and 20% for the second.
 
-3. **Continue this process for all deciles**.
+<!-- formula-chart: interpolated-order-statistic -->
 
-Calculating deciles provides a granular understanding of data [distribution](../d/distribution.md), aiding in making empirical decisions.
+\[ h_1=1.1,\quad D_1=2+0.1(7-2)=2.5,\qquad h_2=2.2,\quad D_2=7+0.2(15-7)=8.6 \]
+
+{% include formula_chart.html id="interpolated-order-statistic" %}
 
 ## Deciles in Machine Learning and Data Science
 

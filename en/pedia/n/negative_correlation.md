@@ -12,7 +12,10 @@ Mathematically, [correlation](../c/correlation.md) is measured using the Pearson
 
 A negative [correlation](../c/correlation.md) (`r < 0`) implies that as one variable goes up, the other variable tends to go down. The formula for calculating the Pearson [correlation coefficient](../c/correlation_coefficient.md) between two variables \( X \) and \( Y \) is:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ r = \frac{\text{cov}(X, Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 where:
 

@@ -6,15 +6,22 @@ Logistic regression is a statistical method that is widely used in various field
 
 Logistic regression is a form of regression that models the probability of a binary outcome. Unlike [linear regression](../l/linear_regression.md), which predicts a continuous [value](../v/value.md), logistic regression predicts probabilities that a given input point belongs to a certain class. The formula for logistic regression is:
 
-```math
-P(y=1|X) = \frac{1}{1 + e^{-(β0 + β1X1 + β2X2 + ... + βpXp)}}
-```
+
+<!-- formula-chart: logistic-regression -->
+
+\[ \eta=\beta_0+\sum_{i=1}^{n}\beta_i\cdot X_i \]
+
+<!-- formula-chart: logistic-regression -->
+
+\[ p=P(Y=1\mid X)=\frac{1}{1+\exp(-\eta)} \]
+
+{% include formula_chart.html id="logistic-regression" %}
 
 Where:
-- \(P(y=1|X)\) is the probability that the dependent variable equals 1 given the predictors.
-- \(β0\) is the intercept term.
-- \(β1, β2,... βp\) are the coefficients.
-- \(X1, X2,... Xp\) are the independent variables (predictors).
+- \(p=P(y=1\mid X)\) is the probability that the dependent variable equals 1 given the predictors.
+- \(\beta_0\) is the intercept term.
+- \(\beta_1,\beta_2,\ldots,\beta_n\) are the coefficients.
+- \(X_1,X_2,\ldots,X_n\) are the independent variables (predictors).
 
 The logistic function (also known as the sigmoid function) ensures that the resulting probability is between 0 and 1.
 

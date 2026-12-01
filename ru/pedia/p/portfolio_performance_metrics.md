@@ -80,7 +80,10 @@
 
 **Формула:**
 
+<!-- formula-chart: RollingBeta -->
 \[ \beta = \frac{\text{Cov}(R_p, R_m)}{\text{Var}(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Где:
 - \( R_p \) — доходность портфеля
@@ -96,7 +99,12 @@
 
 **Формула:**
 
+<!-- formula-chart: capm-alpha -->
+
 \[ \alpha = R_p - \left( R_f + \beta (R_m - R_f) \right) \]
+
+{% include formula_chart.html id="capm-alpha" %}
+
 
 Где:
 - \( R_p \) — доходность портфеля
@@ -175,6 +183,8 @@ R-квадрат измеряет пропорцию движения портф
 Альфа Дженсена рассчитывает избыточную доходность портфеля по сравнению с ожидаемой доходностью на основе модели оценки капитальных активов (CAPM).
 
 **Формула:**
+
+<!-- formula-chart: capm-alpha -->
 
 \[ \alpha_j = R_p - \left( R_f + \beta (R_m - R_f) \right) \]
 

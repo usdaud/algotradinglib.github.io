@@ -31,15 +31,25 @@
 
 Формула Блэка-Шоулза для европейского опциона колл:
 
+<!-- formula-chart: black-scholes-call -->
+
 \[ C = S_0 \mathcal{N}(d_1) - X e^{-rT} \mathcal{N}(d_2) \]
 
-\[ d_1 = \frac{ \ln \left( \frac{S_0}{X} \right) + \left( r + \frac{\sigma^2}{2} \right) T }{\sigma \sqrt{T}} \]
+<!-- formula-chart: black-scholes-call -->
 
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_1 = \frac{\ln(\frac{S_0}{X}) + (r+\frac{\sigma^2}{2}) \cdot T}{\sigma \cdot \sqrt{T}} \]
+
+<!-- formula-chart: black-scholes-call -->
+
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
 
 Учитывая, что для ATM опционов \( S_0 = X \):
 
-\[ d_1 = \frac{ \left( r + \frac{\sigma^2}{2} \right) T }{\sigma \sqrt{T}} = \frac{\left( r + \frac{\sigma^2}{2} \right) \sqrt{T}}{\sigma} \]
+<!-- formula-chart: black-scholes-call -->
+
+\[ d_1=\frac{(r+\sigma^2/2)\sqrt T}{\sigma}\qquad(S_0=K) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 Учитывая специфические свойства ATM опционов, \( d_1 \) и \( d_2 \) могут значительно упроститься, влияя на оценку. Временная стоимость ATM опционов обычно максимизируется из-за баланса между потенциальными прибылями и защитой от краткосрочных потерь.
 

@@ -14,7 +14,9 @@ Before delving into modified [duration](../d/duration.md), it's essential to und
 
 Modified [duration](../d/duration.md) refines [Macaulay duration](../m/macaulay_duration.md) to provide a direct measure of a [bond](../b/bond.md)'s [price sensitivity](../p/price_sensitivity.md) to [interest rate](../i/interest_rate.md) changes. It is calculated using the following formula:
 
-\[ \text{Modified Duration} = \frac{\text{[Macaulay Duration](../m/macaulay_duration.md)}}{1 + \frac{y}{m}} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ D_{\mathrm{mod}}=\frac{D_{\mathrm M}}{1+y/m} \]
 
 where:
 - \( y \) is the [bond](../b/bond.md)'s [yield to maturity](../y/yield_to_maturity.md),
@@ -40,31 +42,23 @@ While modified [duration](../d/duration.md) provides a good first approximation,
 
 ## Calculation Example
 
-Consider a [bond](../b/bond.md) with the following attributes:
-- [Face value](../f/face_value.md): $1,000
-- [Coupon rate](../c/coupon_rate.md): 5%
-- [Yield to maturity](../y/yield_to_maturity.md): 6%
-- Time to [maturity](../m/maturity.md): 10 years
+The ten-year bond pays an annual coupon of $50 and redeems for $1,000. At a 6% annual yield its price is about $926.40.
 
-First, calculate the [Macaulay duration](../m/macaulay_duration.md):
+<!-- formula-chart: cash-flow-bond -->
 
-\[ D_{\text{Mac}} = \frac{\sum_{i=1}^{n} \left( \frac{t_i C}{(1 + y)^t} \right) + \frac{nP}{(1 + y)^n}} {P} \]
+\[ P(y)=\sum_{i=1}^{n}\frac{CF_i}{(1+y/m)^i} \]
 
-where:
-- \( t_i \) is the time period,
-- \( C \) is the annual coupon [payment](../p/payment.md) ($50 in this case),
-- \( P \) is the [bond](../b/bond.md) price,
-- \( y \) is the annual [yield](../y/yield.md) (0.06).
+<!-- formula-chart: cash-flow-bond -->
 
-Assuming the [bond](../b/bond.md) price is $950,
+\[ D_{\mathrm M}=\frac{1}{P(y)}\sum_{i=1}^{n}\frac{(i/m)\cdot CF_i}{(1+y/m)^i} \]
 
-\[ D_{\text{Mac}} ≈ 8.5 \text{ years} \]
+<!-- formula-chart: cash-flow-bond -->
 
-Next, calculate the modified [duration](../d/duration.md):
+\[ D_{\mathrm{mod}}\approx\frac{8.02253}{1.06}\approx7.56843 \]
 
-\[ \text{Modified [Duration](../d/duration.md)} = \frac{8.5}{1 + \frac{0.06}{1}} = \frac{8.5}{1.06} ≈ 8.02 \]
+The Macaulay duration is about 8.02253 years, and dividing it by 1.06 gives a modified duration of about 7.56843 years. A yield increase of one percentage point therefore gives a first-order price decline of about 7.57%.
 
-Hence, a 1% increase in [interest](../i/interest.md) rates would result in approximately an 8.02% decrease in the [bond](../b/bond.md)’s price.
+{% include formula_chart.html id="cash-flow-bond" inputs='{"bondCashFlows":[50,50,50,50,50,50,50,50,50,1050],"bondYield":6}' %}
 
 ## Software Implementation
 
@@ -72,34 +66,19 @@ Hence, a 1% increase in [interest](../i/interest.md) rates would result in appro
 
 In the context of [algorithmic trading](../a/algorithmic_trading.md) or [financial analysis](../f/financial_analysis.md), implementing modified [duration](../d/duration.md) in Python can be insightful. Below is a code snippet for calculating modified [duration](../d/duration.md):
 
-```python
-# Required libraries
-[import](../i/import.md) numpy as np
+~~~python
+import numpy as np
 
-def calculate_mod_duration(coupons, face_value, yield_to_maturity, years):
-    mac_duration = macaulay_duration(coupons, face_value, yield_to_maturity, years)
-    mod_duration = mac_duration / (1 + yield_to_maturity)
-    [return](../r/return.md) mod_duration
+def duration(cash_flows, annual_yield, payments_per_year=1):
+    periods = np.arange(1, len(cash_flows) + 1)
+    base = 1 + annual_yield / payments_per_year
+    present_values = np.asarray(cash_flows) / base ** periods
+    price = present_values.sum()
+    macaulay = np.dot(periods / payments_per_year, present_values) / price
+    return price, macaulay, macaulay / base
 
-def macaulay_duration(coupons, face_value, yield_to_maturity, years):
-    times = np.arange(1, len(coupons) + 1)
-    coupon_pv = coupons / ((1 + yield_to_maturity) ** times)
-    face_value_pv = face_value / ((1 + yield_to_maturity) ** years)
-    total_pv = np.sum(coupon_pv) + face_value_pv
-    weights = coupon_pv / total_pv
-    weights[-1] += face_value_pv / total_pv
-    mac_duration = np.sum(weights * times)
-    [return](../r/return.md) mac_duration
-
-# Example
-coupons = np.array([50]*10)  # 10 years of annual 5% coupon payments on $1,000 [face value](../f/face_value.md)
-face_value = 1000
-yield_to_maturity = 0.06  # 6% annual [yield to maturity](../y/yield_to_maturity.md)
-years = 10
-
-mod_duration = calculate_mod_duration(coupons, face_value, yield_to_maturity, years)
-print(f"Modified [Duration](../d/duration.md): {mod_duration:.2f} years")
-```
+print(duration([50] * 9 + [1050], 0.06))
+~~~
 
 This script calculates both Macaulay and modified durations using numpy for array operations, making it efficient and straightforward for larger data sets.
 

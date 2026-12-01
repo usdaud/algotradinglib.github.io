@@ -27,21 +27,30 @@ Scale effects refer to the proportional relationship between the size of the [ec
 ### AK Model
 The AK model is one of the simplest forms of endogenous growth models. It is characterized by a [linear relationship](../l/linear_relationship.md) between [capital](../c/capital.md) accumulation and output. The production function in the AK model is given by:
 
-\[ Y = A K \]
+<!-- formula-inputs: {"inputs":{"A":0.3,"K":1000}} -->
+
+\[ Y=A\cdot K \]
 
 where \( Y \) is the output, \( A \) is a constant representing technology level, and \( K \) is the [capital stock](../c/capital_stock.md). The model implies that economies can experience sustained growth without the [return](../r/return.md) to [capital](../c/capital.md) diminishing.
 
 ### Romer Model
 Developed by Paul Romer, the Romer model emphasizes the role of ideas and knowledge in driving [economic growth](../e/economic_growth.md). In this model, technological progress is the outcome of intentional actions by individuals and firms. The Romer model introduces endogenous technological change driven by R&D activities:
 
-\[ \dot{A} = \[delta](../d/delta.md) A^\phi L_A \]
+<!-- formula-inputs: {"inputs":{"δ":0.08,"A":100,"ϕ":0.5,"L_A":10}} -->
+
+\[ G_A=\delta\cdot A^\phi\cdot L_A \]
+
+\(G_A=dA/dt\) is the rate of change of the knowledge stock.
+
 
 where \( \dot{A} \) is the rate of technological change, \( \[delta](../d/delta.md) \) is the [productivity](../p/productivity.md) of R&D, \( A \) is the existing stock of knowledge, \( \phi \) reflects the degree of knowledge spillovers, and \( L_A \) is the labor allocated to R&D.
 
 ### Lucas Model
 Robert Lucas extended endogenous growth theory by focusing on [human capital](../h/human_capital.md) accumulation. The Lucas model posits that economies grow through the accumulation of [human capital](../h/human_capital.md) and the effective allocation of labor between production and education sectors. The production function can be expressed as:
 
-\[ Y = A K^\[alpha](../a/alpha.md) (uhL)^{1-\[alpha](../a/alpha.md)} \]
+<!-- formula-inputs: {"inputs":{"A":1,"K":100,"α":0.35,"u":0.8,"h":2,"L":80}} -->
+
+\[ Y=A\cdot K^\alpha\cdot(u\cdot h\cdot L)^{1-\alpha} \]
 
 where \( Y \) is the output, \( A \) is a technology constant, \( K \) is [physical capital](../p/physical_capital.md), \( u \) is the fraction of time spent working, \( h \) is the human [capital stock](../c/capital_stock.md), and \( L \) is the labor force.
 

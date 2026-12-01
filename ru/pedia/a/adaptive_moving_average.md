@@ -8,7 +8,9 @@
 
 Один из основных элементов AMA - коэффициент эффективности (ER), который измеряет относительную эффективность движения цены за период и помогает адаптировать коэффициент сглаживания. ER рассчитывается по формуле:
 
-\[ ER = \frac{\text{Изменение}}{\text{Волатильность}} \]
+<!-- formula-chart: kaufman-average-step -->
+
+\[ \mathrm{ER}_t=\frac{|C_t-C_{t-n}|}{\sum_{i=0}^{n-1}|C_{t-i}-C_{t-i-1}|} \]
 
 Где:
 - **Изменение** - абсолютная величина разницы между текущей ценой и ценой n периодов назад.
@@ -18,25 +20,39 @@ ER находится в диапазоне от 0 до 1:
 - Высокий ER (близко к 1) означает устойчивый тренд, когда цена движется в одном направлении.
 - Низкий ER (близко к 0) означает боковой рынок с меньшей направленностью.
 
+Здесь \(n\) — число изменений цены, \(f\) и \(s\) — быстрый и медленный периоды, \(C_t\) — закрытие. На плоском участке коэффициент эффективности равен нулю. На истории средняя начинается с закрытия с индексом \(n\), считая первую свечу нулевой.
+
 ### Коэффициент сглаживания (SC)
 
 Для настройки AMA используется ER, который модифицирует коэффициент сглаживания (SC) и определяет скорость реакции средней на изменение цены. Формула:
 
-\[ SC_{t} = (ER \times (FastestPeriod - SlowestPeriod) + SlowestPeriod)^2 \]
+<!-- formula-chart: kaufman-average-step -->
+
+\[ \mathrm{SC}_t=\bigl[a_s+\mathrm{ER}_t(a_f-a_s)\bigr]^2 \]
 
 Обычно быстрый и медленный периоды берут, например, 2 и 30, но их можно изменить в зависимости от предпочтений трейдера.
+
+<!-- formula-chart: kaufman-average-step -->
+
+\[ a_f=\frac{2}{f+1},\qquad a_s=\frac{2}{s+1} \]
 
 ### Расчет AMA
 
 После определения ER и SC рассчитывается AMA:
 
-\[ AMA_{t} = AMA_{t-1} + SC_{t} \times (Price_{t} - AMA_{t-1}) \]
+<!-- formula-chart: KaufmanAdaptiveMovingAverage -->
+
+\[ \mathrm{KAMA}_t=\mathrm{KAMA}_{t-1}+\mathrm{SC}_t(C_t-\mathrm{KAMA}_{t-1}) \]
 
 Где:
-- **AMA\(_{t}\)** - значение AMA в момент времени \( t \)
-- **AMA\(_{t-1}\)** - значение AMA в момент времени \( t-1 \)
+- **\(\mathrm{KAMA}_t\)** - значение AMA в момент времени \( t \)
+- **\(\mathrm{KAMA}_{t-1}\)** - значение AMA в момент времени \( t-1 \)
 - **Price\(_{t}\)** - цена актива в момент времени \( t \)
 - **SC\(_{t}\)** - коэффициент сглаживания в момент времени \( t \)
+
+{% include indicator_chart.html id="KaufmanAdaptiveMovingAverage" %}
+
+{% include formula_chart.html id="kaufman-average-step" %}
 
 ## Преимущества AMA
 
@@ -65,20 +81,25 @@ AMA подходит для разных инструментов: акций, �
 ```python
 import numpy as np
 
-def AMA(prices, period_fast=2, period_slow=30):
-    n = len(prices)
-    ama = np.zeros(n)
-    change = np.abs(prices - np.roll(prices, period_fast))
-    volatility = np.sum(np.abs(prices - np.roll(prices, 1)))
-    er = change / volatility
+def AMA(prices, efficiency_period=10, period_fast=2, period_slow=30):
+    prices = np.asarray(prices, dtype=float)
+    if min(efficiency_period, period_fast, period_slow) < 1:
+        raise ValueError("Periods must be positive")
+    ama = np.full(prices.size, np.nan)
+    if prices.size <= efficiency_period:
+        return ama
 
-    sc = (er * (2 / (period_fast + 1) - 2 / (period_slow + 1)) + 2 / (period_slow + 1)) ** 2
-    ama[0] = prices[0]
-
-    for i in range(1, n):
-        ama[i] = ama[i - 1] + sc[i] * (prices[i] - ama[i - 1])
-
+    fast = 2 / (period_fast + 1)
+    slow = 2 / (period_slow + 1)
+    ama[efficiency_period] = prices[efficiency_period]
+    for index in range(efficiency_period + 1, prices.size):
+        window = prices[index - efficiency_period:index + 1]
+        path = np.abs(np.diff(window)).sum()
+        efficiency = abs(window[-1] - window[0]) / path if path else 0.0
+        smoothing = (slow + efficiency * (fast - slow)) ** 2
+        ama[index] = ama[index - 1] + smoothing * (prices[index] - ama[index - 1])
     return ama
+
 
 prices = np.array([1, 2, 2.5, 2, 1.5, 2.2, 2.8, 3.0, 3.2, 3.6, 3.9, 3.7, 3.8])
 ama_values = AMA(prices)

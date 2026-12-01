@@ -41,7 +41,7 @@ Let’s incorporate a practical example for calculating the Overhead Ratio. Cons
 
 The Overhead Ratio would be:
 
-\[ \text{Overhead Ratio} = \left(\frac{500,000}{2,000,000}\right) \times 100 = 25\% \]
+\[ \text{Overhead Ratio} = \left(\frac{500,000}{2,000,000}\right) \times 100\% = 25\% \]
 
 This means that 25% of the company's [revenue](../r/revenue.md) goes into covering overhead costs.
 

@@ -15,7 +15,7 @@ The calculation of X-[turnover](../t/turnover.md) involves several key component
 3. **Algorithm’s Share of [Market](../m/market.md) [Volume](../v/volume.md)**: The fraction of [market](../m/market.md) [volume](../v/volume.md) attributed to the algorithm's trades.
 
 **Formula:**
-\[ X\text{-[Turnover](../t/turnover.md)} = \frac{\text{[Trade](../t/trade.md) [Volume](../v/volume.md) of Algorithm}}{\text{Total [Market](../m/market.md) [Volume](../v/volume.md)}} \]
+\[ \text{Volume Share}=\frac{\text{Strategy Trading Volume}}{\text{Market Trading Volume}} \]
 
 This formula shows the proportion of overall [market](../m/market.md) trading [volume](../v/volume.md) executed by the algorithm, thus indicating its impact on [market](../m/market.md) [liquidity](../l/liquidity.md) and [volatility](../v/volatility.md).
 

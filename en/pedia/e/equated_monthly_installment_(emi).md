@@ -22,7 +22,9 @@ Where:
 Suppose a borrower takes a [loan](../l/loan.md) of $10,000 at an annual [interest rate](../i/interest_rate.md) of 12% for a period of 2 years.
 
 1. First, convert annual [interest rate](../i/interest_rate.md) to monthly by dividing it by 12:
- \[ \text{Monthly [Interest Rate](../i/interest_rate.md) (r)} = \frac{12}{12 \times 100} = 0.01 \]
+ <!-- formula-inputs: {"inputs":{"r_a":12,"m":12},"result_format":"percent"} -->
+
+\[ r=\frac{r_a}{100\cdot m} \]
 2. [Loan](../l/loan.md) tenure in months (n):
  \[ \text{n} = 2 \times 12 = 24 \]
 3. Substituting the values into the EMI formula:

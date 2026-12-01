@@ -49,7 +49,10 @@ where the [Expected Return](../e/expected_return.md) is based on the [Capital As
 
 [Beta](../b/beta.md) is a measure of an investment’s [volatility](../v/volatility.md) compared to the [market](../m/market.md). A [beta](../b/beta.md) greater than 1 indicates higher [volatility](../v/volatility.md), while a [beta](../b/beta.md) less than 1 indicates lower [volatility](../v/volatility.md).
 
+<!-- formula-chart: RollingBeta -->
 \[ \beta = \frac{\text{[Covariance](../c/covariance.md) of the [Asset](../a/asset.md)'s [Return](../r/return.md) with the [Market](../m/market.md)'s [Return](../r/return.md)}}{\text{Variance of the [Market](../m/market.md)'s [Return](../r/return.md)}} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 ## Risk Metrics
 
@@ -111,7 +114,12 @@ Moving averages smooth out price data to identify trends over a specific period.
 
 RSI measures the magnitude of recent price changes to evaluate [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions.
 
+<!-- formula-chart: rsi -->
+
 \[ \text{RSI} = 100 - \left( \frac{100}{1 + RS} \right) \]
+
+{% include indicator_chart.html id="rsi" %}
+
 
 where RS is the average of 'n' days' up closes divided by the average of 'n' days' down closes.
 
@@ -123,7 +131,10 @@ where RS is the average of 'n' days' up closes divided by the average of 'n' day
 
 MACD is a [trend](../t/trend.md)-following [momentum](../m/momentum.md) [indicator](../i/indicator.md) that shows the relationship between two moving averages (typically the 12-day and 26-day EMAs).
 
-\[ \text{MACD Line} = 12\text{-day EMA} - 26\text{-day EMA} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 The Signal Line is usually the 9-day EMA of the MACD Line.
 

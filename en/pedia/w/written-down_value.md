@@ -46,7 +46,9 @@ The SYD fraction is then multiplied by the depreciable amount (cost of [asset](.
 
 This method ties the [depreciation](../d/depreciation.md) [expense](../e/expense.md) directly to the [asset](../a/asset.md)'s usage. [Depreciation](../d/depreciation.md) is calculated based on the actual output of the [asset](../a/asset.md). The formula is:
 
-\[ \text{Depreciation Expense} = \frac{\text{(Cost of Asset} - \text{[Salvage Value](../s/salvage_value.md))} \times \text{Units Produced}}{\text{Total Estimated Units}} \]
+<!-- formula-inputs: {"inputs":{"C":50000,"S":5000,"Q":1250,"Q_total":15000}} -->
+
+\[ D=(C-S)\cdot Q/Q_{\mathrm{total}} \]
 
 ## Application in Financial Analysis
 

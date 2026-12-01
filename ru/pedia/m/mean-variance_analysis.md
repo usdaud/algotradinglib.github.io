@@ -18,17 +18,27 @@
 
 Дисперсия измеряет дисперсию доходности вокруг средней доходности. Для одного актива отклонение \( \sigma_i^2 \) представлено как:
 
-\[ \sigma_i^2 = E[(R_i - E(R_i))^2] \]
+<!-- formula-chart: scenario-return-moments -->
+
+\[ \sigma_i^2=\sum_s p_s(r_{i,s}-\mu_i)^2 \]
+
+{% include formula_chart.html id="scenario-return-moments" %}
 
 В портфеле, состоящем из нескольких активов, риск (дисперсия доходности портфеля) определяется не только дисперсиями отдельных активов, но и ковариациями между доходностями активов. Ковариация измеряет, как два актива движутся относительно друг друга. Для активов \(i\) и \(j\) ковариация \( \text{Cov}(R_i, R_j) \) равна:
 
-\[ \text{Cov}(R_i, R_j) = E[(R_i - E(R_i))(R_j - E(R_j))] \]
+<!-- formula-chart: scenario-return-moments -->
+
+\[ \operatorname{Cov}(R_i,R_j)=\sum_s p_s(r_{i,s}-\mu_i)(r_{j,s}-\mu_j) \]
 
 ### Риск портфеля (дисперсия)
 
 Отклонение портфеля \( \sigma_p^2 \), состоящего из \(n\) активов, определяется выражением:
 
-\[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \text{Cov}(R_i, R_j) \]
+<!-- formula-chart: scenario-return-moments -->
+
+\[ \operatorname{Cov}(R_i,R_j)=\sum_s p_s(r_{i,s}-\mu_i)(r_{j,s}-\mu_j) \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 Если \( i = j \), то \(\text{Cov}(R_i, R_i) = \sigma_i^2 \). Это уравнение показывает, что риск портфеля зависит от весов активов, их индивидуальных отклонений и ковариаций между каждой парой активов.
 

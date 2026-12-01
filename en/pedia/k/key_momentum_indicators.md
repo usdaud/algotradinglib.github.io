@@ -8,7 +8,12 @@ The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument
 
 ### Calculation:
 The RSI is calculated using the following formula:
+<!-- formula-chart: rsi -->
+
 \[ \text{RSI} = 100 - \left( \frac{100}{1+RS} \right) \]
+
+{% include indicator_chart.html id="rsi" %}
+
 where RS ([Relative Strength](../r/relative_strength.md)) is the average [gain](../g/gain.md) of up periods during a specified time frame divided by the average loss of down periods during the same time frame.
 
 ### Interpretation:
@@ -48,7 +53,11 @@ The Rate of Change (ROC) [indicator](../i/indicator.md) measures the [percentage
 
 ### Calculation:
 ROC is calculated as:
-\[ \text{ROC} = \left( \frac{P_n - P_{n-x}}{P_{n-x}} \right) \times 100 \]
+<!-- formula-chart: RateOfChange -->
+
+\[ \mathrm{ROC}_t=100\,\frac{C_t-C_{t-n}}{C_{t-n}} \]
+
+{% include indicator_chart.html id="RateOfChange" %}
 where:
 - \( P_n \) is the price of the last closing period.
 - \( P_{n-x} \) is the closing price x periods ago.
@@ -78,7 +87,12 @@ The [Commodity](../c/commodity.md) Channel [Index](../i/index_instrument.md) (CC
 
 ### Calculation:
 CCI is computed with the following formula:
+<!-- formula-chart: CommodityChannelIndex -->
+
 \[ \text{CCI} = \frac{(TP - SMA) }{(0.015 \times MD) } \]
+
+{% include indicator_chart.html id="CommodityChannelIndex" %}
+
 where:
 - \( TP \) (Typical Price) is the average of the high, low, and close prices.
 - \( SMA \) is the Simple Moving Average of the Typical Price.
@@ -94,7 +108,11 @@ The [Momentum](../m/momentum.md) [Indicator](../i/indicator.md) measures the amo
 
 ### Calculation:
 It is calculated as:
-\[ \text{[Momentum](../m/momentum.md)} = P_n - P_{n-x} \]
+<!-- formula-chart: Momentum -->
+
+\[ M_t=C_t-C_{t-n} \]
+
+{% include indicator_chart.html id="Momentum" %}
 where:
 - \( P_n \) is the current closing price.
 - \( P_{n-x} \) is the closing price x periods ago.

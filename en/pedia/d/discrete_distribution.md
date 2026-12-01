@@ -20,10 +20,13 @@ A few types of discrete distributions are frequently used in [algorithmic tradin
 This [distribution](../d/distribution.md) describes the number of successes in a fixed number of independent Bernoulli trials, with a constant probability of success on each trial.
 
 - **PMF**: The probability of having exactly k successes in n trials is given by:
- \[
- P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}
- \]
- where \(\binom{n}{k}\) is the binomial coefficient, \(p\) is the probability of success, and \(n\) is the number of trials.
+
+<!-- formula-chart: binomial-distribution -->
+\[ P(X = k) = \binom{n}{k} p^k (1-p)^{n-k} \]
+
+{% include formula_chart.html id="binomial-distribution" %}
+
+where \(\binom{n}{k}\) is the binomial coefficient, \(p\) is the probability of success, and \(n\) is the number of trials.
 
 - **Example**: Modeling the number of days a stock price closes above a certain [value](../v/value.md) in a given month.
 
@@ -32,10 +35,13 @@ This [distribution](../d/distribution.md) describes the number of successes in a
 Used to model the number of times an event happens within a fixed interval of time or space, given the events occur at a constant rate and independently of the time since the last event.
 
 - **PMF**:
- \[
- P(X = k) = \frac{\[lambda](../l/lambda.md)^k e^{-\[lambda](../l/lambda.md)}}{k!}
- \]
- where \(\[lambda](../l/lambda.md)\) is the average rate (mean number of events in an interval), and \(k\) is the number of occurrences.
+
+<!-- formula-chart: poisson-distribution -->
+\[ P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!} \]
+
+{% include formula_chart.html id="poisson-distribution" %}
+
+where \(\[lambda](../l/lambda.md)\) is the average rate (mean number of events in an interval), and \(k\) is the number of occurrences.
 
 - **Example**: The number of [market](../m/market.md) orders placed by traders in an hour.
 
@@ -44,9 +50,11 @@ Used to model the number of times an event happens within a fixed interval of ti
 This [distribution](../d/distribution.md) models the number of trials needed to get the first success in a series of Bernoulli trials.
 
 - **PMF**:
- \[
- P(X = k) = (1-p)^{k-1} p
- \]
+<!-- formula-chart: geometric-distribution -->
+
+\[ P(X = k) = (1-p)^{k-1} p,\qquad k=1,2,\ldots \]
+
+{% include formula_chart.html id="geometric-distribution" %}
  where \(p\) is the probability of success and \(k\) is the trial on which the first success occurs.
 
 - **Example**: The number of trades required before achieving a successful [arbitrage](../a/arbitrage.md).
@@ -56,9 +64,11 @@ This [distribution](../d/distribution.md) models the number of trials needed to 
 Similar to the geometric [distribution](../d/distribution.md) but counts the number of trials required to achieve a fixed number of successes.
 
 - **PMF**:
- \[
- P(X = k) = \binom{k-1}{r-1} p^r (1-p)^{k-r}
- \]
+<!-- formula-chart: negative-binomial-trials -->
+
+\[ P(X = k) = \binom{k-1}{r-1} p^r (1-p)^{k-r},\qquad k=r,r+1,\ldots \]
+
+{% include formula_chart.html id="negative-binomial-trials" %}
  where \(\binom{k-1}{r-1}\) is the binomial coefficient, \(p\) is the probability of success, \(r\) is the number of successes, and \(k\) is the trial number on which the r-th success occurs.
 
 - **Example**: The number of trades needed to realize a certain number of profitable trades.
@@ -68,9 +78,10 @@ Similar to the geometric [distribution](../d/distribution.md) but counts the num
 Models the number of successes in a sample of size \(n\), drawn without replacement from a population of size \(N\) containing \(K\) successes.
 
 - **PMF**:
- \[
- P(X = k) = \frac{\binom{K}{k} \binom{N-K}{n-k}}{\binom{N}{n}}
- \]
+<!-- formula-chart: hypergeometric-distribution -->
+\[ P(X = k) = \frac{\binom{K}{k} \binom{N-K}{n-k}}{\binom{N}{n}} \]
+
+{% include formula_chart.html id="hypergeometric-distribution" %}
  where \(\binom{a}{b}\) is the binomial coefficient.
 
 - **Example**: The number of winning [stocks](../s/stock.md) chosen in a sample from a larger population.

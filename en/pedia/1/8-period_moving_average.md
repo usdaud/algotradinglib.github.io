@@ -1,5 +1,9 @@
 # 8-Period Moving Average
 
+{% include indicator_chart.html id="sma" length="8" %}
+
+{% include indicator_chart.html id="ema" length="8" %}
+
 ## Overview
 
 The 8-Period Moving Average (MA) is a popular technical [indicator](../i/indicator.md) used in [algorithmic trading](../a/algorithmic_trading.md) to analyze [market](../m/market.md) trends and make trading decisions based on historical price data. As the name implies, the 8-Period MA calculates the average price of an [asset](../a/asset.md) over the last eight periods, whether these periods are minutes, hours, days, or weeks. This relatively short moving average is designed to capture short-term [market](../m/market.md) trends and is often used in conjunction with other [technical indicators](../t/technical_indicators.md) to confirm [trading signals](../t/trading_signals.md) and manage [risk](../r/risk.md) effectively.
@@ -23,6 +27,7 @@ The 8-Period Moving Average can be calculated using any of these methods, though
 
 The [8-Period SMA](../1/8-period_sma.md) is straightforward to calculate. The formula for an [8-Period SMA](../1/8-period_sma.md) is as follows:
 
+<!-- formula-chart: sma -->
 \[ \text{SMA}_{8} = \frac{P_1 + P_2 + P_3 + P_4 + P_5 + P_6 + P_7 + P_8}{8} \]
 
 Where \(P_1\) to \(P_8\) are the prices at the designated periods. For example, if we are calculating the [8-Period SMA](../1/8-period_sma.md) of a stock using daily closing prices, then \(P_1\) to \(P_8\) would be the closing prices of the last eight days.
@@ -31,6 +36,7 @@ Where \(P_1\) to \(P_8\) are the prices at the designated periods. For example, 
 
 The [8-Period EMA](../1/8-period_ema.md) is a bit more complex to calculate. The formula involves using a smoothing [factor](../f/factor.md) or [multiplier](../m/multiplier.md) that places more weight on recent prices:
 
+<!-- formula-chart: ema -->
 \[ \text{EMA}_{8} = P_{t} \times \left( \frac{2}{8+1} \right) + \text{EMA}_{\text{prev}} \times \left(1 - \frac{2}{8+1} \right) \]
 
 Where:

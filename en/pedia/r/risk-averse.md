@@ -10,14 +10,19 @@
 
 ### Economic Theory
 
-In economic theory, [risk](../r/risk.md) aversion is typically represented through [utility functions](../u/utility_functions_in_trading.md). A [utility](../u/utility.md) function is a mathematical representation of an individual's preference ordering over a set of outcomes. For a [risk](../r/risk.md)-averse individual, the [utility](../u/utility.md) of an [expected value](../e/expected_value.md) of a gamble is always higher than the [expected utility](../e/expected_utility.md) of the gamble itself:
+In economic theory, [risk](../r/risk.md) aversion is typically represented through [utility functions](../u/utility_functions_in_trading.md). A [utility](../u/utility.md) function is a mathematical representation of an individual's preference ordering over a set of outcomes. For a concave utility function, Jensen’s inequality gives the following comparison.
 
-\[ U(E(X)) > E(U(X)) \]
+<!-- formula-chart: expected-utility-lottery -->
+\[ U(E[X]) \geq E[U(X)] \]
 
 Where:
 - \( U \) denotes the [utility](../u/utility.md) function,
 - \( E(X) \) signifies the [expected value](../e/expected_value.md) of the random variable \( X \),
 - \( E(U(X)) \) stands for the [expected utility](../e/expected_utility.md) of \( X \).
+
+The inequality is strict for a strictly concave utility and a lottery with more than one payoff of positive probability.
+
+{% include formula_chart.html id="expected-utility-lottery" %}
 
 ### Measuring Risk Aversion
 
@@ -29,14 +34,18 @@ Where:
 Both ARA and RRA can be quantified using the Arrow-Pratt measure, which defines [risk](../r/risk.md) aversion in terms of the second [derivative](../d/derivative.md) of the [utility](../u/utility.md) function:
 
 For absolute [risk](../r/risk.md) aversion:
+<!-- formula-chart: wealth-utility-curve -->
 \[ ARA(w) = -\frac{U''(w)}{U'(w)} \]
 
 For relative [risk](../r/risk.md) aversion:
+<!-- formula-chart: wealth-utility-curve -->
 \[ RRA(w) = -w \cdot \frac{U''(w)}{U'(w)} \]
 
 Where:
 - \( U'(w) \) is the first [derivative](../d/derivative.md) of the [utility](../u/utility.md) function with respect to [wealth](../w/wealth.md) \( w \),
 - \( U''(w) \) is the second [derivative](../d/derivative.md) of the [utility](../u/utility.md) function with respect to [wealth](../w/wealth.md) \( w \).
+
+{% include formula_chart.html id="wealth-utility-curve" %}
 
 ## Implications for Trading and Finance
 
@@ -48,7 +57,10 @@ Where:
 
 [Risk](../r/risk.md) aversion plays a crucial role in [asset pricing models](../a/asset_pricing_models.md) like the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM), which evaluates the relationship between [systematic risk](../s/systematic_risk.md) and [expected return](../e/expected_return.md). The model explains how [risk](../r/risk.md)-averse investors require higher returns for taking on additional [risk](../r/risk.md):
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i \cdot (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) on the [asset](../a/asset.md) \( i \),

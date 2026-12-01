@@ -12,9 +12,7 @@ The concept of the oversubscription rate plays a significant role in the realms 
 
 The formula to calculate the oversubscription rate is straightforward:
 
-```
-Oversubscription Rate = (Total [Shares](../s/shares.md) Requested) / (Total [Shares](../s/shares.md) Offered)
-```
+\[ \text{Oversubscription Rate} = (\text{Total Shares Requested}) / (\text{Total Shares Offered}) \]
 
 For example, if an IPO offers 500,000 [shares](../s/shares.md) and investors request 1,500,000 [shares](../s/shares.md), the oversubscription rate would be:
 

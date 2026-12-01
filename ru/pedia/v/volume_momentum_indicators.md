@@ -19,7 +19,11 @@ OBV может указывать на силу движения цены. Ра�
 Индикатор Volume Price Trend (VPT) объединяет цену и объем для предоставления понимания силы ценового тренда. Он накапливает процентное изменение цены и объема во времени.
 
 ##### Расчет:
-\[ \text{VPT}(i) = \text{VPT}(i-1) + \left( \frac{\text{Закрытие}(i) - \text{Закрытие}(i-1)}{\text{Закрытие}(i-1)} \right) \times \text{Объем}(i) \]
+<!-- formula-chart: PriceVolumeTrend -->
+
+\[ \mathrm{VPT}_t=\mathrm{VPT}_{t-1}+V_t\left(\frac{C_t}{C_{t-1}}-1\right) \]
+
+{% include indicator_chart.html id="PriceVolumeTrend" %}
 
 VPT помогает определить баланс между спросом и предложением и может указать, вероятно ли продолжение тренда или разворот.
 
@@ -28,7 +32,13 @@ VPT помогает определить баланс между спросом
 Индикатор Chaikin Money Flow (CMF) использует как цену, так и объем для измерения давления покупки и продажи за определенный период. Он варьируется от -1 до +1.
 
 ##### Расчет:
-\[ \text{CMF} = \frac{ \sum_{i=n}^{m} \text{ADL}_{i} \times \text{Объем}_{i} }{ \sum_{i=n}^{m} \text{Объем}_{i} } \]
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF}_t=\frac{\sum_{i=t-n+1}^{t}m_i V_i}{\sum_{i=t-n+1}^{t}V_i},\qquad m_i=\frac{2C_i-H_i-L_i}{H_i-L_i} \]
+
+Здесь m — множитель денежного потока, рассчитанный по каждой свече. При равных максимуме и минимуме объём денежного потока равен нулю. [Chaikin Money Flow](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/chaikin-money-flow-cmf)
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 где ADL (Accumulation/Distribution Line) рассчитывается как:
 \[ \text{ADL} = \frac{ (\text{Закрытие} - \text{Минимум}) - (\text{Максимум} - \text{Закрытие}) }{ \text{Максимум} - \text{Минимум} } \]
@@ -68,11 +78,19 @@ Negative Volume Index (NVI) и Positive Volume Index (PVI) - это индика
 
 #### Расчет NVI:
 - Если объем сегодняшнего дня меньше объема предыдущего дня:
-\[ \text{NVI}(i) = \text{NVI}(i-1) + \left( \frac{\text{Закрытие}(i) - \text{Закрытие}(i-1)}{\text{Закрытие}(i-1)} \right) \times \text{NVI}(i-1) \]
+<!-- formula-chart: NegativeVolumeIndex -->
+
+\[ \mathrm{NVI}_t=\begin{cases}\mathrm{NVI}_{t-1}\,C_t/C_{t-1},&V_t<V_{t-1}\\\mathrm{NVI}_{t-1},&V_t\ge V_{t-1}\end{cases} \]
+
+{% include indicator_chart.html id="NegativeVolumeIndex" %}
 
 #### Расчет PVI:
 - Если объем сегодняшнего дня больше объема предыдущего дня:
-\[ \text{PVI}(i) = \text{PVI}(i-1) + \left( \frac{\text{Закрытие}(i) - \text{Закрытие}(i-1)}{\text{Закрытие}(i-1)} \right) \times \text{PVI}(i-1) \]
+<!-- formula-chart: PositiveVolumeIndex -->
+
+\[ \mathrm{PVI}_t=\begin{cases}\mathrm{PVI}_{t-1}\,C_t/C_{t-1},&V_t>V_{t-1}\\\mathrm{PVI}_{t-1},&V_t\le V_{t-1}\end{cases} \]
+
+{% include indicator_chart.html id="PositiveVolumeIndex" %}
 
 Эти индикаторы помогают определять тренды и развороты на основе активности объема.
 
@@ -90,7 +108,13 @@ Negative Volume Index (NVI) и Positive Volume Index (PVI) - это индика
 Volume Weighted Average Price (VWAP) - это торговый эталон, который рассчитывает среднюю цену, по которой ценная бумага торговалась в течение дня, на основе как объема, так и цены.
 
 ##### Расчет:
-\[ \text{VWAP} = \frac{\sum{ \text{Типичная цена} \times \text{Объем} }}{\sum{ \text{Объем} }} \]
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Здесь \(s\) — начало сессии. Для расчёта VWAP по сделкам используются цена и объём каждой сделки. В примере со свечами берётся типичная цена (максимум + минимум + закрытие) / 3. [Расчёт VWAP](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
 
 где типичная цена:
 \[ \text{Типичная цена} = \frac{\text{Максимум} + \text{Минимум} + \text{Закрытие}}{3} \]

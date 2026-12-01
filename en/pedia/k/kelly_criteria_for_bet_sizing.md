@@ -6,7 +6,7 @@ The [Kelly Criterion](../k/kelly_criterion.md), also known simply as the Kelly f
 
 The [Kelly Criterion](../k/kelly_criterion.md) can be mathematically expressed as follows:
 
-\[ f^* = \left(\frac{bp - q}{b}\right) \]
+\[ f^* = \frac{b\cdot p - (1-p)}{b} \]
 
 Where:
 - \( f^* \) represents the fraction of the [capital](../c/capital.md) to bet,
@@ -58,7 +58,7 @@ There's a [risk](../r/risk.md) of over-optimizing the bet size based on past dat
 
 To mitigate some of the disadvantages, many traders use a fractional Kelly approach. Instead of betting the full Kelly fraction, they use a part, such as half-Kelly or quarter-Kelly. This adjustment softens the [volatility](../v/volatility.md) while still benefiting from the Kelly-based strategy.
 
-\[ f_{\text{fractional}} = c \times \left(\frac{bp - q}{b}\right) \]
+\[ f_{\text{fractional}} = c \cdot \frac{b\cdot p - (1-p)}{b} \]
 
 Where \( c \) is a constant less than 1 (e.g., for half-Kelly, \( c = 0.5 \)).
 

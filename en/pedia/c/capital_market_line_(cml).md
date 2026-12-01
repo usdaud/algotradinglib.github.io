@@ -35,7 +35,10 @@ It is important to distinguish between the CML and the [Security](../s/security.
 
 The SML equation is as follows:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i [E(R_m) - R_f] \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) on [security](../s/security.md) \( i \).

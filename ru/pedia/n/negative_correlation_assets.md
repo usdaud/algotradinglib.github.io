@@ -28,7 +28,10 @@
 
 Расчет корреляции включает статистическую формулу, которая производит коэффициент корреляции. Формула для корреляции (обозначаемой как \( r \)) между двумя переменными \( X \) и \( Y \):
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ r = \frac{ \sum {(X_i - \bar{X})(Y_i - \bar{Y})} }{ \sqrt{\sum {(X_i - \bar{X})^2} \sum {(Y_i - \bar{Y})^2}} } \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 Где:
 - \( X_i \) и \( Y_i \) - индивидуальные доходности активов.

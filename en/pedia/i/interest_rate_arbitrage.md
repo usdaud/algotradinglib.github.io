@@ -22,7 +22,9 @@ Uncovered [interest rate](../i/interest_rate.md) [arbitrage](../a/arbitrage.md) 
 
 ### Covered Interest Rate Parity
 [Covered Interest Rate Parity](../c/covered_interest_rate_parity.md) (CIRP) occurs when the [forward rate](../f/forward_rate.md) discounts or premiums neutralize the [interest rate](../i/interest_rate.md) differentials between two currencies, ensuring no [arbitrage](../a/arbitrage.md) [profit](../p/profit.md) is possible. The formula for CIRP is:
-\[ (1 + i_d) = \frac{F}{S} \times (1 + i_f) \]
+<!-- formula-inputs: {"inputs":{"S":1.2,"i_d":0.04,"i_f":0.02}} -->
+
+\[ F=S\cdot\frac{1+i_d}{1+i_f} \]
 Where:
 - \(i_d\) is the domestic [interest rate](../i/interest_rate.md).
 - \(i_f\) is the foreign [interest rate](../i/interest_rate.md).

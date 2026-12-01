@@ -2,35 +2,24 @@
 
 The Triple Exponential Average (TRIX) is a [momentum](../m/momentum.md) [indicator](../i/indicator.md) that displays the percent rate of change of a triple exponentially smoothed moving average of a [security](../s/security.md)'s closing price. The [indicator](../i/indicator.md) was developed by Jack Hutson in the early 1980s. It is designed to keep traders from reacting prematurely to price fluctuations by filtering out the "[noise](../n/noise.md)" that is inherent in securities trading.
 
+{% include indicator_chart.html id="Trix" %}
+
 #### Components and Calculation
 
-A TRIX line oscillates around a zero line. Positive values indicate upward [momentum](../m/momentum.md), while negative values indicate downward [momentum](../m/momentum.md). The TRIX is a much smoother [indicator](../i/indicator.md) than other typical [momentum indicators](../m/momentum_indicators.md) because it uses triple [exponential smoothing](../e/exponential_smoothing.md).
+Smooth the closing price \(E_{0,t}=C_t\) three times. Each pass uses the same length \(n\) and starts with the arithmetic mean of its first \(n\) inputs. [TA-Lib TRIX formula](https://ta-lib.org/functions/trix.html)
 
-The calculation of TRIX involves three main steps:
-1. **Single [Exponential Smoothing](../e/exponential_smoothing.md) (EMA1):** First, a single smoothing of the closing price over a chosen period (e.g., 15 days) is calculated:
-
- \[
- EMA1_t = \frac {P_t + (n-1) \times EMA1_{t-1}} {n}
- \]
-
- where \(P_t\) is the price at time \(t\) and \(n\) is the number of periods.
-
-2. **Double [Exponential Smoothing](../e/exponential_smoothing.md) (EMA2):** Then, a second [exponential smoothing](../e/exponential_smoothing.md) is applied to the result of the first smoothing:
-
- \[
- EMA2_t = \frac {EMA1_t + (n-1) \times EMA2_{t-1}} {n}
- \]
-
-3. **Triple [Exponential Smoothing](../e/exponential_smoothing.md) (EMA3):** Finally, a third [exponential smoothing](../e/exponential_smoothing.md) is applied to the result of the second smoothing:
-
- \[
- EMA3_t = \frac {EMA2_t + (n-1) \times EMA3_{t-1}} {n}
- \]
-
-Once EMA3 is computed, the TRIX is derived by calculating the [percentage change](../p/percentage_change.md) between the current and previous [value](../v/value.md) of EMA3:
+<!-- formula-chart: Trix -->
 
 \[
-TRIX_t = \frac {EMA3_t - EMA3_{t-1}} {EMA3_{t-1}} \times 100
+E_{j,t}=E_{j,t-1}+\frac{2}{n+1}\cdot(E_{j-1,t}-E_{j,t-1}),\qquad j=1,2,3
+\]
+
+TRIX is the percentage change in the third average. The usual setting is \(r=1\) candle.
+
+<!-- formula-chart: Trix -->
+
+\[
+\operatorname{TRIX}_t=100\cdot\left(\frac{E_{3,t}}{E_{3,t-r}}-1\right)
 \]
 
 #### Applications in Trading

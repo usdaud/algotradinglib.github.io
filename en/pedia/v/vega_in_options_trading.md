@@ -9,7 +9,10 @@ In the realm of [options](../o/options.md) trading, "[Vega](../v/vega.md)" refer
 ## Calculation of Vega
 Though typically calculated using [options](../o/options.md) pricing models like Black-Scholes or the Binomial Model, the general formula for [Vega](../v/vega.md) for a [European option](../e/european_option.md) is:
 
+<!-- formula-chart: option-vega -->
 \[ \text{[Vega](../v/vega.md)} = \frac{\partial C}{\partial \sigma} = S_0 \sqrt{T} \phi(d_1) \]
+
+{% include formula_chart.html id="option-vega" %}
 
 Where:
 - \( C \) is the option price

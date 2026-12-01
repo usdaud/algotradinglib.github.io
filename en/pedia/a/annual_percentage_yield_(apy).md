@@ -8,7 +8,11 @@ APY is defined as the total amount of [interest](../i/interest.md) earned on an 
 
 The formula for calculating APY is as follows:
 
+<!-- formula-chart: effective-annual-interest -->
+
 \[ \text{APY} = \left(1 + \frac{r}{n}\right)^n - 1 \]
+
+{% include formula_chart.html id="effective-annual-interest" inputs='{"nominalRate":5,"compoundsPerYear":12}' %}
 
 Where:
 - \( r \) is the [nominal interest rate](../n/nominal_interest_rate.md) (expressed in decimal form)
@@ -18,13 +22,21 @@ Where:
 
 Let’s assume you have a [savings account](../s/savings_account.md) with a [nominal interest rate](../n/nominal_interest_rate.md) of 5% (or 0.05 in decimal form) that compounds [interest](../i/interest.md) monthly. To determine the APY, you would plug these values into the formula:
 
+<!-- formula-chart: effective-annual-interest -->
+
 \[ \text{APY} = \left(1 + \frac{0.05}{12}\right)^{12} - 1 \]
 
-\[ \text{APY} = \left(1 + 0.004167\right)^{12} - 1 \]
+<!-- formula-chart: effective-annual-interest -->
 
-\[ \text{APY} \approx 1.05116 - 1 \]
+\[ r_{\mathrm{period}}=\frac{0.05}{12}=\frac{1}{240}\approx0.00416667 \]
 
-\[ \text{APY} \approx 0.05116 \text{ or } 5.12\% \]
+<!-- formula-chart: effective-annual-interest -->
+
+\[ (1+1/240)^{12}\approx1.05116190 \]
+
+<!-- formula-chart: effective-annual-interest -->
+
+\[ \text{APY} \approx 0.05116190\approx 5.12\% \]
 
 So, an account with a 5% [nominal interest rate](../n/nominal_interest_rate.md) compounded monthly would [yield](../y/yield.md) an APY of approximately 5.12%.
 

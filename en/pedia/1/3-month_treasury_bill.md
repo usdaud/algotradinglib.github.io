@@ -8,8 +8,17 @@ The 3-Month Treasury Bill (T-Bill) is a [short-term debt](../s/short-term_debt.m
 The 3-Month T-Bill has a [maturity](../m/maturity.md) period of 13 weeks from the date of issuance. Investors receive the [face value](../f/face_value.md) at [maturity](../m/maturity.md), while the purchase price is usually at a [discount](../d/discount.md) to the [face value](../f/face_value.md).
 
 ### Yield Calculation
-The [yield](../y/yield.md) on a 3-Month T-Bill is calculated as follows:
-\[ \text{Yield} = \left( \frac{\text{[Face Value](../f/face_value.md)} - \text{Purchase Price}}{\text{Purchase Price}} \right) \times \left( \frac{365}{Days\ to\ [Maturity](../m/maturity.md)} \right) \]
+The bank discount yield \(d\) annualizes the discount as a fraction of the face value \(F\). Here \(P\) is the purchase price and \(N\) is the number of days to maturity.
+
+<!-- formula-inputs: {"inputs":{"F":100,"P":99.0445,"N":91},"result_format":"percent"} -->
+\[ d = \frac{F-P}{F}\cdot\frac{360}{N} \]
+
+The investment yield \(i\) annualizes the return on the purchase price. The Treasury uses \(Y=365\), or \(Y=366\) if the 12 months following issuance include February 29. [U.S. Treasury calculation](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-II/subchapter-A/part-356/appendix-Appendix%20B%20to%20Part%20356)
+
+<!-- formula-inputs: {"inputs":{"F":100,"P":99.0445,"N":91,"Y":365},"result_format":"percent"} -->
+\[ i = \frac{F-P}{P}\cdot\frac{Y}{N} \]
+
+At the November 10, 2025 auction, the price of a 91-day bill was $99.044500 per $100 of face value. Its discount yield was 3.780% and its investment yield was 3.869%. [Auction results](https://treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20251110_2.pdf)
 
 ### Issuance and Auctions
 T-Bills are issued through regular auctions conducted by the U.S. Department of the Treasury. Non-competitive bids allow individual investors to submit bids up to $5 million without specifying a [yield](../y/yield.md). Competitive bids are usually submitted by institutional investors who specify the [discount rate](../d/discount_rate.md) they are willing to accept.

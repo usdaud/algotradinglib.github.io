@@ -2,7 +2,12 @@
 
 [Z-scores](../z/z-scores_in_trading.md) are a statistical measurement that describe a [value](../v/value.md)'s relationship to the mean of a group of values. It is measured in terms of standard deviations from the mean. In [financial modeling](../f/financial_modeling.md), [Z-scores](../z/z-scores_in_trading.md) are commonly used as a means to standardize returns, identify anomalies, and perform various types of [comparative analysis](../c/comparative_analysis.md). The formula for calculating a [Z-score](../z/z-score.md) is:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{(X - \mu)}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 Here,
 - \( X \) is the [value](../v/value.md) in question,

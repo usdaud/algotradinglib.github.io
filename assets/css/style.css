@@ -530,6 +530,17 @@ i[aria-hidden="true"] { flex: none; }
 .prose code { padding: .13em .3em; }
 .prose pre { overflow: auto; padding: 1rem; }
 .prose pre code { padding: 0; font-size: inherit; }
+.prose .formula-math--display {
+  max-width: 100%;
+  margin: .85rem 0;
+  overflow-x: auto;
+}
+.prose .formula-math--display > code {
+  display: block;
+  padding: .65rem .8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; background: var(--surface); }
 .prose td, .prose th { padding: .5rem .75rem; border: 1px solid var(--line); text-align: start; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 2rem; }

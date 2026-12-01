@@ -24,7 +24,7 @@ The ZEW [Indicator](../i/indicator.md) is calculated as follows:
 \[ \text{ZEW [Indicator](../i/indicator.md)} = (\text{Percentage of positive responses} - \text{Percentage of negative responses}) \]
 
 For example, if 40% of the experts provided a positive outlook, 20% a negative outlook, and the remaining 40% a [neutral](../n/neutral.md) outlook, the ZEW [Indicator](../i/indicator.md) [will](../w/will.md) be:
-\[ 40\% - 20\% = 20 \]
+\[ 40\% - 20\% = 20\% \]
 
 This means a net 20% of experts have a positive sentiment regarding Germany's economic future within the next six months.
 

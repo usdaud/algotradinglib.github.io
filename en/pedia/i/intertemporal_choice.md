@@ -18,7 +18,7 @@ The model assumes a consistent [discount rate](../d/discount_rate.md) over time 
 
 Hyperbolic [discounting](../d/discounting.md) is an alternative model that better captures observed inconsistencies in intertemporal choices. Unlike the DU model, which assumes exponential [discounting](../d/discounting.md), hyperbolic [discounting](../d/discounting.md) assumes that the [discount rate](../d/discount_rate.md) decreases over time. This can be represented mathematically as:
 
-\[ V = \frac{V_0}{1 + kt} \]
+\[ V = \frac{V_0}{1 + k\cdot t} \]
 
 where \(V_0\) is the [present value](../p/present_value.md), \(t\) is the delay, and \(k\) is the hyperbolic [discounting](../d/discounting.md) rate.
 

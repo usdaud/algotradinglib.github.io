@@ -8,9 +8,13 @@ Understanding covered [interest](../i/interest.md) [arbitrage](../a/arbitrage.md
 
 ### Interest Rate Parity
 
-[Interest rate parity](../i/interest_rate_parity.md) (IRP) is a financial theory that suggests the difference in [interest](../i/interest.md) rates between two countries is equal to the difference between the forward [exchange rate](../e/exchange_rate.md) and the [spot exchange rate](../s/spot_exchange_rate.md). It is articulated through the formula:
-\[ (1 + i_d) = (1 + i_f) \times \frac{F}{S} \]
-where \(i_d\) is the domestic [interest rate](../i/interest_rate.md), \(i_f\) is the foreign [interest rate](../i/interest_rate.md), \(F\) is the forward [exchange rate](../e/exchange_rate.md), and \(S\) is the [spot exchange rate](../s/spot_exchange_rate.md).
+Quote the spot rate \(S\) and the forward rate \(F\) in units of quote currency per unit of base currency. The annual simple rates \(r_q\) and \(r_b\) belong to the quote and base currencies. The period \(\tau\) is in years.
+
+<!-- formula-chart: fx-forward-prices -->
+
+\[ F=S\cdot\frac{1+r_q\tau}{1+r_b\tau} \]
+
+{% include formula_chart.html id="fx-forward-prices" inputs='{"fxQuoteRate":2,"fxBaseRate":5}' %}
 
 ### Spot Rate
 
@@ -38,21 +42,17 @@ The [profit](../p/profit.md) or [gain](../g/gain.md) from the [arbitrage](../a/a
 
 ### Example Illustration
 
-Suppose a [trader](../t/trader.md) based in the USA notices that:
+The annual USD rate is 2%, the EUR rate is 5%, the spot exchange rate is 1.20 USD per EUR, and the one-year market forward rate is 1.15. The parity rate is about 1.16571 USD per EUR.
 
-- The annual [interest rate](../i/interest_rate.md) in the USA is 2%.
-- The annual [interest rate](../i/interest_rate.md) in the [Eurozone](../e/eurozone.md) is 5%.
-- The [spot exchange rate](../s/spot_exchange_rate.md) (EUR/USD) is 1.2000.
-- The one-year forward [exchange rate](../e/exchange_rate.md) for EUR/USD is 1.1500.
+Let \(N\) be the starting amount in quote currency. The profit for the direction that borrows quote currency is \(\Pi_q\). Under symmetric rates and no fees, the result from borrowing base currency is \(-\Pi_q\).
 
-Steps involved:
+<!-- formula-chart: covered-fx-arbitrage -->
 
-1. **Borrow $1,000,000 at 2% in the USA**.
-2. **Convert $1,000,000 to euros** at the [spot rate](../s/spot_rate.md) of 1.2000 (getting €833,333.33).
-3. **Invest the €833,333.33 in an [Eurozone](../e/eurozone.md) [financial instrument](../f/financial_instrument.md)** at 5% for one year (yielding €875,000).
-4. **Enter a [forward contract](../f/forward_contract.md) to sell €875,000 for USD one year later** at the [forward rate](../f/forward_rate.md) of 1.1500 (€875,000 x 1.1500 = $1,006,250).
+\[ \Pi_q=\frac{N}{S}\cdot(1+r_b\tau)\cdot F_{\mathrm{market}}-N\cdot(1+r_q\tau) \]
 
-Finally, the [trader](../t/trader.md) repays the dollar [loan](../l/loan.md) of $1,020,000 ([principal](../p/principal.md) + 2% [interest](../i/interest.md)), leaving a [profit](../p/profit.md) of $1,006,250 - $1,020,000 = -$13,750. In this particular case, [arbitrage](../a/arbitrage.md) opportunity does not exist as it results in a loss.
+Borrowing $1,000,000 and investing the proceeds in euros produces €875,000 at maturity. Selling those euros forward returns $1,006,250 against a loan repayment of $1,020,000. This direction loses $13,750. Under the stated rates, the opposite direction yields $13,750. Borrow €833,333.33 at spot, invest $1,000,000, and buy the €875,000 loan repayment forward.
+
+{% include formula_chart.html id="covered-fx-arbitrage" inputs='{"fxQuoteRate":2,"fxBaseRate":5}' %}
 
 ## Real-world Applicability
 

@@ -2,15 +2,17 @@
 
 В области технического анализа осциллятор объема (VO) является важным инструментом, используемым трейдерами для измерения соотношения между двумя скользящими средними объема. Он помогает определять импульс данного актива, выявляя разницу между краткосрочным и долгосрочным средним объемом. Эти колебания объема могут сигнализировать о торговых возможностях, поскольку они часто предшествуют важным ценовым движениям.
 
+{% include indicator_chart.html id="VolumeSmaOscillator" %}
+
 ## Основы осциллятора объема
 
 По своей сути осциллятор объема строится путем вычитания долгосрочного скользящего среднего объема из краткосрочного скользящего среднего объема. Результат отображается в процентах для более интуитивного масштаба интерпретации:
 
-\[ VO = \left( \frac{Short-term \, Avg \, Vol - Long-term \, Avg \, Vol}{Long-term \, Avg \, Vol} \right) \times 100 \]
+<!-- formula-chart: VolumeSmaOscillator -->
+\[ \mathrm{VO}_t=100\cdot\frac{\operatorname{SMA}_{n_f}(V)_t-\operatorname{SMA}_{n_s}(V)_t}{\operatorname{SMA}_{n_s}(V)_t} \]
 
 Где:
-- `Short-term Avg Vol` - это скользящее среднее объема за более короткий период.
-- `Long-term Avg Vol` - это скользящее среднее объема за более длинный период.
+Здесь \(V_t\) — объём свечи, \(n_f\) и \(n_s\) — периоды быстрого и медленного простых скользящих средних.
 
 Обычные периоды, используемые для этих средних, обычно составляют 14 дней для краткосрочного и 28 дней для долгосрочного среднего. Однако эти периоды могут быть скорректированы на основе конкретных торговых стратегий и поведения класса активов.
 
@@ -80,13 +82,14 @@ import pandas as pd
 def calculate_volume_oscillator(volume_data, short_period=14, long_period=28):
     short_ma = volume_data.rolling(window=short_period).mean()
     long_ma = volume_data.rolling(window=long_period).mean()
-    volume_oscillator = ((short_ma - long_ma) / long_ma) * 100
+    volume_oscillator = ((short_ma - long_ma) / long_ma.where(long_ma > 0)) * 100
     return volume_oscillator
 
 # Пример использования с DataFrame 'df', содержащим колонку 'volume'
 df['VO'] = calculate_volume_oscillator(df['volume'])
-df['Buy_Signal'] = df['VO'] > 0
-df['Sell_Signal'] = df['VO'] <= 0
+previous = df['VO'].shift(1)
+df['Buy_Signal'] = (previous <= 0) & (df['VO'] > 0)
+df['Sell_Signal'] = (previous >= 0) & (df['VO'] < 0)
 ```
 
 ## Широко используемые инструменты и платформы

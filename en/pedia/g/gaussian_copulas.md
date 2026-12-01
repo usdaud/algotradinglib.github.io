@@ -30,15 +30,19 @@ The Gaussian copula is a specific type of copula that uses the multivariate [nor
 Mathematically, a Gaussian copula can be defined as follows:
 
 1. Let \(\Phi\) be the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) (CDF) of a standard [normal distribution](../n/normal_distribution_in_trading.md).
-2. Let \(\Phi_d\) be the CDF of a multivariate [normal distribution](../n/normal_distribution_in_trading.md) with mean vector \( \mu \) and [covariance](../c/covariance.md) matrix \( \Sigma \).
+2. Let \(\Phi_R\) be the centered multivariate normal CDF with unit marginal variances and correlation matrix \(R\). The calculator shows the two-variable case.
 3. The Gaussian copula \( C_R \) with [correlation](../c/correlation.md) matrix \( R \) is given by:
-\[ C_R(u_1, u_2, \ldots, u_d) = \Phi_d(\Phi^{-1}(u_1), \Phi^{-1}(u_2), \ldots, \Phi^{-1}(u_d)) \]
+<!-- formula-chart: gaussian-copula-cdf -->
+
+\[ C_R(u_1,\ldots,u_d)=\Phi_R(\Phi^{-1}(u_1),\ldots,\Phi^{-1}(u_d)) \]
+
+{% include formula_chart.html id="gaussian-copula-cdf" %}
 where \( u_i \) are the marginal CDF values of the variables.
 
 ### Properties
 
-1. **Symmetry**: Gaussian copulas are symmetric, which means that the dependency structure does not change if we permute the variables.
-2. **Tail Dependence**: Gaussian copulas exhibit weak tail dependence, meaning that they may not capture extreme co-movements well compared to other copulas like t-copulas.
+1. **Symmetry.** The bivariate Gaussian copula is symmetric under exchange of its two arguments.
+2. **Tail dependence.** For \(-1<\rho<1\), both asymptotic tail-dependence coefficients are zero.
 3. **Elliptical Distributions**: The dependency structure is derived from elliptical distributions, making it easy to work with mathematically.
 
 --------------------------------------------
@@ -54,11 +58,13 @@ A Gaussian copula is rooted in several key mathematical concepts, including [cor
 
 ### Example
 
-Suppose we have two [random variables](../r/random_variables.md) \( X \) and \( Y \) with marginal distributions \( F_X \) and \( F_Y \). Let their [correlation](../c/correlation.md) be \(\[rho](../r/rho.md)\). To construct the Gaussian copula, follow these steps:
+Suppose \(X\) and \(Y\) have continuous marginal CDFs \(F_X\) and \(F_Y\). The Gaussian copula parameter \(\rho\) is the correlation of the transformed normal scores \(Z_X\) and \(Z_Y\).
 
 1. Transform \( X \) and \( Y \) to standard normal variables \( Z_X = \Phi^{-1}(F_X(X)) \) and \( Z_Y = \Phi^{-1}(F_Y(Y)) \).
 2. Construct the [correlation](../c/correlation.md) matrix \( R \):
-\[ R = \begin{pmatrix} 1 & \[rho](../r/rho.md) \\ \[rho](../r/rho.md) & 1 \end{pmatrix} \]
+<!-- formula-chart: gaussian-copula-cdf -->
+
+\[ R = \begin{pmatrix} 1 & \rho \\ \rho & 1 \end{pmatrix} \]
 3. The Gaussian copula \( C_R \) is given by \( C_R(u, v) = \Phi_2(\Phi^{-1}(u), \Phi^{-1}(v); \[rho](../r/rho.md)) \).
 
 Applications in [Algorithmic Trading](../a/algorithmic_trading.md)

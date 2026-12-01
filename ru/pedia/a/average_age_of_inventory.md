@@ -12,9 +12,7 @@
 
 AAI рассчитывается по формуле:
 
-```
-Average Age of Inventory (AAI) = (Average Inventory / Cost of Goods Sold) * Number of Days in the Period
-```
+\[ \text{Average Age of Inventory (AAI)} = (\text{Average Inventory} / \text{Cost of Goods Sold}) \cdot \text{Number of Days in the Period} \]
 
 Где:
 - **Average Inventory** — средний уровень запасов за период (обычно среднее между началом и концом периода).

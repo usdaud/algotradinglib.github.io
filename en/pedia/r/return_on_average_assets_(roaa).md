@@ -30,7 +30,7 @@ First, compute the average total assets:
 
 Now, plug in the values into the ROAA formula:
 
-\[ \text{ROAA} = \frac{120,000}{900,000} = 0.1333 \text{ or } 13.33\% \]
+\[ \text{ROAA} = \frac{120,000}{900,000} \approx 0.1333 \text{ or } 13.33\% \]
 
 This means that for every dollar of average assets, the company generated approximately 13.33 cents in net [income](../i/income.md) over the period.
 

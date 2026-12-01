@@ -2,11 +2,14 @@
 
 The **5-Day Simple Moving Average (SMA)** is a type of moving average that is commonly used in the world of trading and [finance](../f/finance.md). It is one of the simplest forms of [technical analysis](../t/technical_analysis.md) used to analyze and predict [market](../m/market.md) trends. This measure smooths out price data to help traders and investors identify patterns or trends more easily.
 
+{% include indicator_chart.html id="sma" length="5" %}
+
 #### Definition
 
 The Simple Moving Average (SMA) is an arithmetic moving average calculated by adding the closing prices for a number of time periods and then dividing this total by the number of time periods. In the case of a 5-Day SMA, the period in question is five days. It can be applied to any set of values, including [open](../o/open.md), high, low, close, and even [volume](../v/volume.md).
 
 The formula to calculate a 5-Day SMA is:
+<!-- formula-chart: sma -->
 \[ \text{SMA} = \frac{P_1 + P_2 + P_3 + P_4 + P_5}{5} \]
 
 Where \( P \) represents the closing price for each day.
@@ -23,8 +26,11 @@ Let's assume we have the following closing prices for five consecutive days:
 
 The 5-Day SMA would be calculated as follows:
 
+<!-- formula-chart: sma -->
 \[ \text{SMA} = \frac{100 + 105 + 102 + 108 + 110}{5} \]
+<!-- formula-chart: sma -->
 \[ \text{SMA} = \frac{525}{5} \]
+<!-- formula-chart: sma -->
 \[ \text{SMA} = 105 \]
 
 The 5-Day SMA for these five days is $105.

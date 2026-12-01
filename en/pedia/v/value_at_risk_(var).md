@@ -1,6 +1,6 @@
 # Value at Risk (VaR)
 
-[Value](../v/value.md) at [Risk](../r/risk.md) (VaR) is a widely utilized [risk management](../r/risk_management.md) tool in the financial [industry](../i/industry.md) for quantifying the potential loss in [value](../v/value.md) of a portfolio or an individual [asset](../a/asset.md) over a specific time period under normal [market](../m/market.md) conditions. VaR is expressed as a single number representing the worst expected loss at a given confidence level (e.g., 95% or 99%) over the preset [holding period](../h/holding_period.md). It answers the essential question: "What is my worst-case scenario loss at a given confidence level over a specified period?"
+Value at Risk (VaR) is a quantile of the loss distribution for a portfolio or asset over a specified period. A 95% VaR is a threshold that losses exceed with probability at most 5% under the model.
 
 VaR is pivotal in the context of [algorithmic trading](../a/algorithmic_trading.md) (algo trading), where [trading strategies](../t/trading_strategies.md) are usually automated and require strict [risk management](../r/risk_management.md) to prevent large unexpected losses.
 
@@ -21,27 +21,29 @@ There are several methods to calculate VaR, each with its own set of assumptions
 
 ### 1. Historical Simulation
 
-The [Historical Simulation](../h/historical_simulation.md) method utilizes actual [historical returns](../h/historical_returns.md) to simulate the future. The steps to calculate VaR using this method are:
+Sort \(n\) observed losses from smallest to largest. For confidence level \(c\), the historical VaR is the following order statistic.
 
-- Collect past [return](../r/return.md) data for the portfolio or [asset](../a/asset.md).
-- Arrange the returns in ascending [order](../o/order.md).
-- Select the [return](../r/return.md) corresponding to the desired confidence level from the sorted returns.
+<!-- formula-chart: HistoricalTailRisk -->
+\[ \operatorname{VaR}_c = L_{(\lceil c \cdot n\rceil)} \]
 
-For example, if using a 95% confidence level, pick the [return](../r/return.md) at the 5th percentile of the historical [return](../r/return.md) [distribution](../d/distribution.md).
 
-### 2. Variance-Covariance (Parametric VaR)
+{% include indicator_chart.html id="HistoricalTailRisk" %}
 
-The [Variance-Covariance method](../v/variance-covariance_method.md) assumes that returns are normally distributed and relies on statistical measures such as the mean and [standard deviation](../s/standard_deviation.md). The typical steps include:
+### 2. Parametric estimate
 
-- Compute the mean ([expected return](../e/expected_return.md)) and [standard deviation](../s/standard_deviation.md) of returns.
-- Use the [Z-score](../z/z-score.md) corresponding to the desired confidence level.
-- Calculate VaR using the formula:
+With normally distributed returns for one period, use the mean return \(\mu\) and its standard deviation \(\sigma\). Loss is the negative of return. Here \(z_c=\Phi^{-1}(c)\), and \(\phi\) is the standard normal density.
 
- \[
- VaR = Z \times \sigma \times \sqrt{t}
- \]
+<!-- formula-chart: normal-tail-risk -->
+\[ \operatorname{VaR}_c = \sigma \cdot z_c - \mu \]
 
- Where \( Z \) is the [Z-score](../z/z-score.md) for the confidence level, \( \sigma \) is the [standard deviation](../s/standard_deviation.md), and \( t \) is the [time horizon](../t/time_horizon.md).
+
+{% include formula_chart.html id="normal-tail-risk" %}
+
+For \(h\) independent days, the additive approximation to the multi-day return scales the mean by \(h\) and the standard deviation by \(\sqrt{h}\).
+
+\[ \mathrm{VaR}(h) = z \cdot \sigma_d \cdot \sqrt{h} - h \cdot \mu_d \]
+
+In this formula \(z=z_c\), and \(\mu_d\) and \(\sigma_d\) are the daily mean and standard deviation.
 
 ### 3. Monte Carlo Simulation
 

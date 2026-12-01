@@ -24,7 +24,11 @@ One of the most famous applications of [risk](../r/risk.md)-[neutral](../n/neutr
 
 ### The Black-Scholes Formula
 The formula for pricing European call [options](../o/options.md) under the Black-Scholes framework is given by:
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - X e^{-rT} N(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
+
 where:
 - \( d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2) T}{\sigma \sqrt{T}} \)
 - \( d_2 = d_1 - \sigma \sqrt{T} \)
@@ -54,7 +58,7 @@ In the context of [risk](../r/risk.md)-[neutral](../n/neutral.md) [valuation](..
 
 ### Implementation
 1. **Generate paths** for the [underlying asset](../u/underlying_asset.md) using [geometric Brownian motion](../g/geometric_brownian_motion.md):
- \[ S_t = S_0 e^{(r - \sigma^2/2)t + \sigma W_t} \]
+ \[ S_t = S_0 e^{(r - \sigma^2/2)t + \sigma\cdot W_t} \]
  where \( W_t \) is a Wiener process under the [risk](../r/risk.md)-[neutral](../n/neutral.md) measure.
 2. **Calculate payoffs** for each scenario based on the type of [derivative](../d/derivative.md).
 3. **Average payoffs** and [discount](../d/discount.md) back at the [risk](../r/risk.md)-free rate.

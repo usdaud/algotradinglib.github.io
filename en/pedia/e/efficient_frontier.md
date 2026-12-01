@@ -42,21 +42,38 @@ The Efficient Frontier is derived using [mean-variance optimization](../m/mean-v
 ### Equations Used
 
 1. **[Expected Return](../e/expected_return.md)**:
+ <!-- formula-chart: weighted-observations -->
  \[
  E(R_p) = \sum_{i=1}^n w_i E(R_i)
  \]
 
+{% include formula_chart.html id="weighted-observations" inputs='{"weightedValues":[6,10,4],"weightedMasses":[50,30,20]}' %}
+
 2. **[Portfolio Variance](../p/portfolio_variance.md)**:
+<!-- formula-chart: portfolio-covariance -->
  \[
  \sigma^2_p = \sum_{i=1}^n \sum_{j=1}^n w_i w_j \sigma_{ij}
  \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
+
  where \( w_i \) and \( w_j \) are the weight of assets i and j, and \( \sigma_{ij} \) is the [covariance](../c/covariance.md) between the returns of assets i and j.
 
 3. **[Optimization](../o/optimization.md) Objective**:
- \[
- \text{Maximize } \frac{E(R_p) - R_f}{\sigma_p}
- \]
+ <!-- formula-chart: long-only-tangency -->
+ \[ \max_{\mathbf w\ge0,\ \mathbf 1^\top\mathbf w=1}\ \frac{\mathbf w^\top\boldsymbol\mu-R_f}{\sqrt{\mathbf w^\top\Sigma\mathbf w}} \]
+
+{% include formula_chart.html id="long-only-tangency" %}
  where \( R_f \) is the [risk](../r/risk.md)-free rate.
+
+The example finds the lowest variance for each minimum required return using fully invested portfolios with nonnegative weights.
+
+<!-- formula-chart: long-only-efficient-frontier -->
+
+\[ \begin{aligned} \min_{\mathbf w}\quad &\mathbf w^\top\Sigma\mathbf w \\ \text{s.t.}\quad &\mathbf w^\top\boldsymbol\mu\ge\mu_p,\quad \mathbf 1^\top\mathbf w=1,\quad \mathbf w\ge0.\end{aligned} \]
+
+
+{% include formula_chart.html id="long-only-efficient-frontier" %}
 
 ### Quadratic Programming
 

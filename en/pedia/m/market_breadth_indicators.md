@@ -42,7 +42,11 @@ Traders use the A/D line to confirm [market](../m/market.md) trends. For example
 The [McClellan Oscillator](../m/mcclellan_oscillator.md) is a [market](../m/market.md) [breadth indicator](../b/breadth_indicator.md) calculated using exponential moving averages of the daily advance-decline data.
 
 ### Calculation
-\[ \text{[McClellan Oscillator](../m/mcclellan_oscillator.md)} = \text{(19-day EMA of Advances - Declines)} - \text{(39-day EMA of Advances - Declines)} \]
+<!-- formula-chart: market-breadth-oscillator -->
+
+\[ M_t=\operatorname{EMA}_{n_f}(B)_t-\operatorname{EMA}_{n_s}(B)_t,\qquad (n_f,n_s)=(19,39) \]
+
+{% include formula_chart.html id="market-breadth-oscillator" %}
 
 ### Interpretation
 - **Positive Values**: Indicate bullish [market](../m/market.md) [momentum](../m/momentum.md).
@@ -89,7 +93,7 @@ TRIN can be integrated into [trading algorithms](../t/trading_algorithms.md) to 
 The Bullish Percent [Index](../i/index_instrument.md) (BPI) measures the percentage of [stocks](../s/stock.md) in a given [index](../i/index_instrument.md) or sector that are currently in a bullish technical pattern.
 
 ### Calculation
-\[ \text{BPI} = \left( \frac{\text{Number of Bullish [Stocks](../s/stock.md) in P&F Chart}}{\text{Total Number of [Stocks](../s/stock.md)}} \right) \times 100 \]
+\[ \text{BPI} = 100 \times \frac{\text{Index stocks on P\&F buy signals}}{\text{Total stocks in the index}} \]
 
 ### Interpretation
 - **BPI > 70%**: Indicates an [overbought](../o/overbought.md) [market](../m/market.md) condition; potential for a [correction](../c/correction.md).

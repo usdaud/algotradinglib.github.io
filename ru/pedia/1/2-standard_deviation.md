@@ -81,9 +81,11 @@
 
 3. **Диапазон 3 сигм**: диапазон значений в пределах трех стандартных отклонений от среднего задается как:
 
- \[
- [\mu - 3\sigma, \mu + 3\sigma]
- \]
+<!-- formula-chart: standard-deviation-bands -->
+
+\[ [\mu - 3\sigma, \mu + 3\sigma] \]
+
+{% include formula_chart.html id="standard-deviation-bands" model="sample-sigma-range" inputs='{"sigmaDistance":3}' %}
 
 ### Пример на Python
 

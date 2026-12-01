@@ -27,13 +27,17 @@ The calculation of the Z-spread involves the following steps:
 
 Mathematically, the Z-spread can be derived by iterating with different [spreads](../s/spreads.md) and solving for the spread that satisfies the equation:
 
-\[ \text{Price of [Bond](../b/bond.md)} = \sum_{t=1}^{T} \frac{CF_t}{(1 + r_t + ZS)^t} \]
+<!-- formula-chart: bond-z-spread -->
+
+\[ P_{\mathrm{market}}=\sum_{i=1}^n\frac{CF_i}{(1+r_i+z)^{t_i}} \]
+
+{% include formula_chart.html id="bond-z-spread" %}
 
 Where:
 - \( \text{Price of [Bond](../b/bond.md)} \) is the current [market price](../m/market_price.md) of the [bond](../b/bond.md).
 - \( CF_t \) is the [cash flow](../c/cash_flow.md) at time \( t \).
 - \( r_t \) is the [spot rate](../s/spot_rate.md) at time \( t \).
-- \( ZS \) is the Z-spread.
+- \( z \) is the Z-spread.
 - \( T \) is the [maturity](../m/maturity.md) period of the [bond](../b/bond.md).
 
 This iterative process is usually handled by financial software and analytical tools, which can efficiently perform the calculations.
@@ -75,7 +79,7 @@ Consider a [corporate bond](../c/corporate_bond.md) with the following character
 - Current [Market Price](../m/market_price.md): $1,050
 - [Coupon Rate](../c/coupon_rate.md): 5%
 - [Maturity](../m/maturity.md): 5 years
-- Semi-annual Coupon Payments
+- Annual coupon payments
 
 Assume the following spot rates for the respective maturities:
 - 1-year: 2%
@@ -87,15 +91,19 @@ Assume the following spot rates for the respective maturities:
 To find the Z-spread, we need to iterate and determine the spread that matches the [present value](../p/present_value.md) of the [bond](../b/bond.md)’s cash flows with its [market price](../m/market_price.md) of $1,050.
 
 The cash flows of the [bond](../b/bond.md) are:
-- Year 1: $25
-- Year 2: $25
-- Year 3: $25
-- Year 4: $25
-- Year 5: $1,025
+- Year 1: $50
+- Year 2: $50
+- Year 3: $50
+- Year 4: $50
+- Year 5: $1,050
 
-We calculate the [present value](../p/present_value.md) of these cash flows using different Z-[spreads](../s/spreads.md) until the sum of the discounted cash flows equals $1,050. If the Z-spread is found to be, say, 1.5%, it means investors require an additional 1.5% over the [risk](../r/risk.md)-free rate to compensate for holding the [corporate bond](../c/corporate_bond.md).
+The entered spread of 150 basis points prices the annual cash flows at about $982.88. The spread matching $1,050 is approximately −2.257 basis points.
 
-\[ \text{PV}_\text{cash flows} = \frac{25}{(1+0.02+0.015)^1} + \frac{25}{(1+0.025+0.015)^2} + \frac{25}{(1+0.03+0.015)^3} + \frac{25}{(1+0.035+0.015)^4} + \frac{1025}{(1+0.04+0.015)^5} \]
+<!-- formula-chart: z-spread-annual-coupon-example -->
+
+\[ P(0.015)=\sum_{i=1}^4\frac{50}{(1+r_i+0.015)^i}+\frac{1050}{(1+0.04+0.015)^5}\approx982.88 \]
+
+{% include formula_chart.html id="z-spread-annual-coupon-example" model="bond-z-spread" inputs='{"curveNodes":"1 2\n2 2.5\n3 3\n4 3.5\n5 4","curveCashFlows":"1 50\n2 50\n3 50\n4 50\n5 1050","curveMarketPrice":1050,"curveZSpread":150}' %}
 
 By iterative methods (often handled by specialized financial software), we can solve for the Z-spread that matches the [present value](../p/present_value.md) to the [bond](../b/bond.md)'s current [market price](../m/market_price.md).
 

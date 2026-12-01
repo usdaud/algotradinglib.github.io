@@ -37,7 +37,10 @@
 
 ### Объяснение модели GARCH(1,1)
 Модель GARCH(1,1) определяется как:
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \alpha_0 + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 Где:
 - \( \sigma_t^2 \): Дисперсия в момент времени \( t \)
 - \( \epsilon_t \): Остаточная доходность (наблюдаемая доходность - ожидаемая доходность)
@@ -56,7 +59,12 @@
 
 ### Модель Хестона
 Одной из популярных моделей является модель Хестона, которая описывает эволюцию дисперсии \( v_t \) как:
+
+<!-- formula-chart: heston-path -->
 \[ dv_t = \kappa(\theta - v_t)dt + \sigma_v \sqrt{v_t}dW_v \]
+
+{% include formula_chart.html id="heston-path" %}
+
 Где:
 - \( \kappa \): Скорость возврата к среднему
 - \( \theta \): Долгосрочное среднее дисперсии
@@ -76,7 +84,14 @@
 
 ### Расчет
 Дисперсия EWMA рассчитывается как:
-\[ \sigma_t^2 = \lambda \sigma_{t-1}^2 + (1 - \lambda) R_t^2 \]
+<!-- formula-chart: EwmaVolatility -->
+\[ \sigma_{t+1}^2=\lambda\cdot\sigma_t^2+(1-\lambda)\cdot R_t^2 \]
+
+Здесь \(R_t\) — доходность, известная после закрытия периода \(t\), при нулевом среднем. Уравнение прогнозирует дисперсию следующего наблюдения.
+
+{% include indicator_chart.html id="EwmaVolatility" %}
+
+[Технический документ RiskMetrics](https://zhiqiang.org/static/docs/riskmanage/RiskMetrics_-_Technical_Document.PDF#page=93)
 Где \( \lambda \) — это коэффициент затухания (0 < \( \lambda \) < 1).
 
 ### Преимущества
@@ -93,7 +108,11 @@ EWMA широко используется в рамках RiskMetrics для р
 
 ### Модель Мертона
 Модель скачкообразной диффузии Мертона сочетает как непрерывные Гауссовские процессы, так и процесс скачков:
-\[ dS_t = \mu S_t dt + \sigma S_t dW_t + J_t dq_t \]
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ \frac{dS_t}{S_{t^-}}=(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+(Y_t-1)\,dN_t,\qquad\kappa=\mathbb E[Y_t-1] \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
 Где:
 - \( J_t \) представляет размер скачка, моделируемый как случайная переменная.
 - \( dq_t \) — это пуассоновский процесс, указывающий на возникновение скачков.
@@ -131,7 +150,11 @@ EWMA широко используется в рамках RiskMetrics для р
 
 ### Модель BEKK
 Модель BEKK (Баба, Энгл, Крафт и Кронер) является часто используемой многомерной моделью GARCH:
-\[ H_t = C'C + A' \epsilon_{t-1} \epsilon_{t-1}' A + B'H_{t-1}B \]
+<!-- formula-chart: bekk-covariance-step -->
+
+\[ H_t=C^{\mathsf T}C+A^{\mathsf T}\epsilon_{t-1}\epsilon_{t-1}^{\mathsf T} A+B^{\mathsf T}H_{t-1}B \]
+
+{% include formula_chart.html id="bekk-covariance-step" %}
 Где:
 - \( H_t \): Условная ковариационная матрица в момент времени \( t \)
 - \( A, B, C \): Параметрические матрицы

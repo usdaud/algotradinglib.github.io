@@ -12,7 +12,7 @@ In the realm of [algorithmic trading](../a/algorithmic_trading.md), the concept 
 
 Let's suppose a portfolio's [value](../v/value.md) reached a high (peak) of $1,000,000 and then dropped to $700,000 ([trough](../t/trough.md)) before recovering. The calculation for [drawdown](../d/drawdown.md) would look like this:
 
-\[ \text{[Drawdown](../d/drawdown.md)} = \frac{1,000,000 - 700,000}{1,000,000} \times 100 = 30\% \]
+\[ \text{[Drawdown](../d/drawdown.md)} = \frac{1,000,000 - 700,000}{1,000,000} \times 100\% = 30\% \]
 
 ### Importance in Algorithmic Trading
 

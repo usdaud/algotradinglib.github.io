@@ -16,7 +16,9 @@ Where:
 
 Suppose Company ABC has 5 million [shares](../s/shares.md) outstanding, and the current share price is $20. The [market value](../m/market_value.md) of [equity](../e/equity.md) would be:
 
-\[ \text{MVE} = 5,000,000 \text{ [shares](../s/shares.md)} \times \$20/\text{share} = \$100,000,000 \]
+<!-- formula-inputs: {"inputs":{"N":5000000,"P":20}} -->
+
+\[ \mathrm{MVE}=N\cdot P \]
 
 ## Importance of Market Value of Equity
 

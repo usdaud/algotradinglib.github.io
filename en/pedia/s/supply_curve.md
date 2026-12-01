@@ -9,7 +9,11 @@ The [supply](../s/supply.md) curve is based on the [law of supply](../l/law_of_s
 ### Mathematical Representation
 
 Mathematically, the [supply](../s/supply.md) function can be expressed as:
-\[ Q_s = f(P) \]
+<!-- formula-chart: linear-market-equilibrium -->
+
+\[ Q_s(P)=\max(0,a_s+b_s P),\qquad b_s>0 \]
+
+{% include formula_chart.html id="linear-market-equilibrium" %}
 
 Where:
 - \( Q_s \) is the [quantity supplied](../q/quantity_supplied.md)

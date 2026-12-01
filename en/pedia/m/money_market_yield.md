@@ -26,7 +26,7 @@ where:
 For example, if you purchase a Treasury bill with a [face value](../f/face_value.md) of $1000 for $980 that matures in 90 days, the MMY is calculated as:
 
 \[
-\text{MMY} = \left( \frac{(1000 - 980) \times 360}{1000 \times 90} \right) \times 100 = 8.00\%
+\text{MMY} = \left( \frac{(1000 - 980) \times 360}{1000 \times 90} \right) \times 100\% = 8.00\%
 \]
 
 ## Types of Money Market Instruments

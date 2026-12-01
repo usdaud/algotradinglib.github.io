@@ -44,12 +44,14 @@ Different forms of [utility functions](../u/utility_functions_in_trading.md) cap
 
 A linear [utility](../u/utility.md) function represents a [risk](../r/risk.md)-[neutral](../n/neutral.md) attitude, where the [trader](../t/trader.md)’s [utility](../u/utility.md) increases proportionally with [wealth](../w/wealth.md). Such traders are indifferent to [risk](../r/risk.md), focusing solely on maximizing expected returns.
 
+<!-- formula-chart: wealth-utility-curve -->
 \[ U(W) = aW + b \]
 
 #### 4.2. Quadratic Utility Function
 
 A quadratic [utility](../u/utility.md) function can capture a more nuanced view of [risk](../r/risk.md) preferences, often used in traditional mean-[variance analysis](../v/variance_analysis.md).
 
+<!-- formula-chart: wealth-utility-curve -->
 \[ U(W) = aW - bW^2 \]
 
 This form suggests diminishing [marginal utility](../m/marginal_utility.md) for [wealth](../w/wealth.md) and increasing marginal disutility for losses.
@@ -58,15 +60,23 @@ This form suggests diminishing [marginal utility](../m/marginal_utility.md) for 
 
 A logarithmic [utility](../u/utility.md) function reflects a [risk-averse](../r/risk-averse.md) attitude, where the [utility](../u/utility.md) increases at a decreasing rate with [wealth](../w/wealth.md). It is particularly useful for modeling long-term investment behavior.
 
+<!-- formula-chart: wealth-utility-curve -->
 \[ U(W) = \log(W) \]
 
 #### 4.4. Power Utility Function
 
 The power [utility](../u/utility.md) function is another popular form, accommodating varying degrees of [risk](../r/risk.md) aversion with an exponent parameter.
 
-\[ U(W) = \frac{W^{1-\[gamma](../g/gamma.md)}}{1-\[gamma](../g/gamma.md)} \]
+<!-- formula-chart: wealth-utility-curve -->
+\[ U(W) = \frac{W^{1-\gamma}-1}{1-\gamma}\quad (W>0,\ \gamma\ne1) \]
 
-Here, \(\[gamma](../g/gamma.md)\) represents the relative [risk](../r/risk.md) aversion coefficient. Higher values of \(\[gamma](../g/gamma.md)\) indicate greater [risk](../r/risk.md) aversion.
+Here, \(\gamma\) represents the relative [risk](../r/risk.md) aversion coefficient. Higher values of \(\gamma\) indicate greater [risk](../r/risk.md) aversion.
+
+The parameter \(\gamma\) is relative risk aversion. At \(\gamma=1\), the formula has the limit \(\ln(W)\) for positive wealth.
+
+With \(b>0\), the quadratic is concave. It increases only for wealth below \(a/(2b)\), where marginal utility remains positive.
+
+{% include formula_chart.html id="wealth-utility-curve" %}
 
 ### 5. Advanced Topics in Utility Theory
 

@@ -11,7 +11,12 @@ Price oscillators are [technical analysis](../t/technical_analysis.md) tools use
 RSI was developed by J. Welles Wilder and is a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) that measures the speed and change of price movements. RSI oscillates between 0 and 100. Traditionally, RSI values above 70 indicate [overbought](../o/overbought.md) conditions, whereas values below 30 suggest [oversold](../o/oversold.md) conditions.
 
 *RSI Formula*:
+<!-- formula-chart: rsi -->
+
 \[ RSI = 100 - \left( \frac{100}{1 + \frac{\text{average [gain](../g/gain.md)}}{\text{average loss}}} \right) \]
+
+{% include indicator_chart.html id="rsi" %}
+
 
 - **[Overbought](../o/overbought.md):** RSI > 70
 - **[Oversold](../o/oversold.md):** RSI < 30
@@ -21,7 +26,12 @@ RSI was developed by J. Welles Wilder and is a [momentum](../m/momentum.md) [osc
 The [Stochastic Oscillator](../s/stochastic_oscillator.md), developed by George Lane, compares a particular closing price of a [security](../s/security.md) to a [range](../r/range.md) of its prices over a certain period. It consists of two lines: %K and %D. %K measures the current closing price in relation to the high/low [range](../r/range.md), while %D is a simple moving average of %K.
 
 *Stochastic Formula*:
+<!-- formula-chart: StochasticOscillator -->
+
 \[ \%K = 100 \times \left( \frac{\text{C} - \text{L}_n}{\text{H}_n - \text{L}_n} \right) \]
+
+{% include indicator_chart.html id="StochasticOscillator" %}
+
 where \( \text{C} \) is the most recent closing price, \( \text{L}_n \) is the lowest price during the given n-period, and \( \text{H}_n \) is the highest price during the n-period.
 
 #### Moving Average Convergence Divergence (MACD)
@@ -29,7 +39,10 @@ where \( \text{C} \) is the most recent closing price, \( \text{L}_n \) is the l
 The MACD, developed by Gerald Appel, is both an [oscillator](../o/oscillator.md) and a [trend](../t/trend.md)-following [indicator](../i/indicator.md). It indicates changes in the strength, direction, [momentum](../m/momentum.md), and [duration](../d/duration.md) of a [trend](../t/trend.md) in a stock's price. MACD is the difference between a 26-period and 12-period exponential moving average (EMA).
 
 *MACD Formula*:
-\[ \text{MACD} = \text{EMA}_{12} - \text{EMA}_{26} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 The 9-day EMA of the MACD, known as the "signal line," is then plotted over the MACD line to interpret signals.
 
@@ -38,7 +51,12 @@ The 9-day EMA of the MACD, known as the "signal line," is then plotted over the 
 The [Commodity](../c/commodity.md) Channel [Index](../i/index_instrument.md) was introduced by Donald Lambert. The CCI is a versatile [indicator](../i/indicator.md) that can be used to identify a new [trend](../t/trend.md) or warn of extreme [market](../m/market.md) conditions. Unlike most oscillators, CCI is not bounded by any limits, hence can provide insight into the strength of a given [trend](../t/trend.md).
 
 *CCI Formula*:
-\[ CCI = \frac{\text{Typical Price} - \text{SMA}(Typical \text{ Price})}{0.015 \times \text{Mean Deviation}} \]
+<!-- formula-chart: CommodityChannelIndex -->
+\[ \mathrm{CCI}_{n,t}=\frac{\mathrm{TP}_t-M_{n,t}}{0.015\cdot D_{n,t}} \]
+
+Here \(M_{n,t}\) is the simple mean of the last \(n\) typical prices and \(D_{n,t}\) is their mean absolute deviation from that mean. The formula requires a nonzero deviation. [CCI calculation](https://www.tradingview.com/support/solutions/43000502001-commodity-channel-index-cci/)
+
+{% include indicator_chart.html id="CommodityChannelIndex" length="20" %}
 
 Where Typical Price (TP) is the average of high, low, and close prices,
 \[ \text{Typical Price} = \frac{\text{High} + \text{Low} + \text{Close}}{3} \]

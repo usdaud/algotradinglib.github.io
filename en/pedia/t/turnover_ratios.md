@@ -41,7 +41,7 @@ Assume a portfolio has:
 The [portfolio turnover](../p/portfolio_turnover.md) ratio would be:
 
 \[
-\text{[Turnover Ratio](../t/turnover_ratio.md)} = \left( \frac{50,000 + 40,000}{200,000} \right) \times 100 = 45\%
+\text{[Turnover Ratio](../t/turnover_ratio.md)} = \left( \frac{50,000 + 40,000}{200,000} \right) \times 100\% = 45\%
 \]
 
 A 45% [turnover ratio](../t/turnover_ratio.md) indicates that the portfolio replaces nearly half of its assets annually.
@@ -92,7 +92,7 @@ Consider a hypothetical backtest of an [algorithmic trading](../a/algorithmic_tr
 The [turnover ratio](../t/turnover_ratio.md) is calculated as:
 
 \[
-\text{[Turnover Ratio](../t/turnover_ratio.md)} = \frac{2,000,000 + 1,800,000}{10,000,000} \times 100 \approx 38\%
+\text{[Turnover Ratio](../t/turnover_ratio.md)} = \frac{2,000,000 + 1,800,000}{10,000,000} \times 100\% \approx 38\%
 \]
 
 This ratio helps traders understand the mechanics of [transaction](../t/transaction.md) volumes and requisite [liquidity](../l/liquidity.md).

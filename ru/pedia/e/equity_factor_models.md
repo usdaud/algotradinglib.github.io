@@ -12,7 +12,12 @@
 
 Базовая многофакторная модель может быть представлена как:
 
+<!-- formula-chart: factor-realized-return -->
+
 \[ R_i = \alpha + \beta_1 F_1 + \beta_2 F_2 + \beta_3 F_3 +... + \beta_n F_n + \epsilon_i \]
+
+{% include formula_chart.html id="factor-realized-return" %}
+
 
 Где:
 - \(R_i\) представляет доходность актива \(i\)

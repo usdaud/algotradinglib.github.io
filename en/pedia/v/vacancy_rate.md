@@ -10,7 +10,7 @@ The vacancy rate is usually calculated using the following formula:
 
 For example, if a city has 1,000 rental units and 50 of these units are unoccupied, the vacancy rate would be:
 
-\[ \text{Vacancy Rate} = \left( \frac{50}{1000} \right) \times 100 = 5\% \]
+\[ \text{Vacancy Rate} = \left( \frac{50}{1000} \right) \times 100\% = 5\% \]
 
 Understanding vacancy rate involves comprehending several key aspects:
 

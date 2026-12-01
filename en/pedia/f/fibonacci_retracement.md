@@ -2,18 +2,28 @@
 
 ## Introduction to Fibonacci Retracement
 
+{% include indicator_chart.html id="FibonacciRetracement" %}
+
 Fibonacci [Retracement](../r/retracement.md) is a popular tool used in [technical analysis](../t/technical_analysis.md) that is based on the key numbers identified by the mathematician Leonardo Pisano, commonly known as Fibonacci. The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1. The sequence appears frequently in nature and has been found to be applicable in [financial markets](../f/financial_market.md) as well.
 
 ## Key Fibonacci Retracement Levels
 
-Technical analysts employ Fibonacci [retracement](../r/retracement.md) levels to identify potential areas of [support and resistance](../s/support_and_resistance.md). These levels are calculated by taking two extreme points on a chart and dividing the vertical distance by the key Fibonacci ratios of 23.6%, 38.2%, 50%, 61.8%, and 100%. The resulting [retracement](../r/retracement.md) levels are then plotted to identify areas where the price might find support or resistance.
+Technical analysts employ Fibonacci [retracement](../r/retracement.md) levels to identify potential areas of [support and resistance](../s/support_and_resistance.md). These levels are calculated by taking two extreme points on a chart and multiplying the vertical price change by the key ratios of 23.6%, 38.2%, 50%, 61.8%, and 100%. The resulting [retracement](../r/retracement.md) levels are then plotted to identify areas where the price might find support or resistance.
+
+Let \(A\) be the starting price and \(B\) the ending price. Measure the retracement from \(B\) back toward \(A\).
+
+<!-- formula-chart: RollingFibonacciLevels -->
+
+\[ L_{\mathrm{ret}}=B+r(A-B) \]
+
+{% include indicator_chart.html id="RollingFibonacciLevels" %}
 
 ### Explanation of Key Levels
 
 - **23.6% Level**: The price may have a minor [correction](../c/correction.md) and then continue its original [trend](../t/trend.md).
 - **38.2% Level**: A moderate level of [correction](../c/correction.md), often considered a first line of defense for a [market](../m/market.md) [trend](../t/trend.md).
 - **50% Level**: Though not a Fibonacci ratio, the 50% [retracement](../r/retracement.md) level is widely used and indicates a significant [retracement](../r/retracement.md) level.
-- **61.8% Level**: Often referred to as the “golden ratio” in Fibonacci analysis, this level is considered a strong area of support or resistance.
+- **61.8% Level**: Often referred to as the “reciprocal of the golden ratio” in Fibonacci analysis, this level is considered a strong area of support or resistance.
 - **100% Level**: Represents a full [retracement](../r/retracement.md) of the prior move, also acting as significant support or resistance at times.
 
 ## Applying Fibonacci Retracement
@@ -48,11 +58,19 @@ Fibonacci [retracement](../r/retracement.md) can be implemented in various [trad
 
 Assume a stock is trending upwards and forms a high at $100 after previously bottoming out at $75. Using Fibonacci [retracement](../r/retracement.md), the key levels are calculated as follows:
 
-- 23.6% level: $75 + (0.236 × ($100 - $75)) = $81.9
-- 38.2% level: $75 + (0.382 × ($100 - $75)) = $84.55
-- 50% level: $75 + (0.5 × ($100 - $75)) = $87.5
-- 61.8% level: $75 + (0.618 × ($100 - $75)) = $90.45
-- 76.4% level: $75 + (0.764 × ($100 - $75)) = $94.1
+| Retracement | Price |
+|---|---:|
+| 23.6% | 94.10 |
+| 38.2% | 90.45 |
+| 50% | 87.50 |
+| 61.8% | 84.55 |
+| 76.4% | 80.90 |
+
+<!-- formula-chart: fibonacci-retracement-level -->
+
+\[ L_{61.8\%}=100+0.618(75-100)=84.55 \]
+
+{% include formula_chart.html id="fibonacci-retracement-level" %}
 
 At each of these levels, the [trader](../t/trader.md) might look for signals that the price is finding support before it continues the [uptrend](../u/uptrend.md).
 

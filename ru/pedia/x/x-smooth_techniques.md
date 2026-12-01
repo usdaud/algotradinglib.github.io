@@ -29,7 +29,11 @@ SES — это метод прогнозирования временных ря
 #### Математические формулы для модели линейного тренда Хольта
 
 Уравнение уровня:
-\[ L_t = \alpha \cdot Y_t + (1-\alpha) \cdot (L_{t-1} + T_{t-1}) \]
+<!-- formula-chart: HoltWintersAdditive -->
+
+\[ L_t=\alpha(Y_t-S_{t-p})+(1-\alpha)(L_{t-1}+T_{t-1}) \]
+
+{% include indicator_chart.html id="HoltWintersAdditive" %}
 
 Уравнение тренда:
 \[ T_t = \beta \cdot (L_t - L_{t-1}) + (1-\beta) \cdot T_{t-1} \]
@@ -46,13 +50,17 @@ SES — это метод прогнозирования временных ря
 #### Математические формулы для сезонной модели Хольта-Винтерса
 
 Уравнение уровня:
-\[ L_t = \alpha \cdot (Y_t - S_{t-p}) + (1 - \alpha) \cdot (L_{t-1} + T_{t-1}) \]
+<!-- formula-chart: HoltWintersAdditive -->
+
+\[ L_t=\alpha(Y_t-S_{t-p})+(1-\alpha)(L_{t-1}+T_{t-1}) \]
 
 Уравнение тренда:
 \[ T_t = \beta \cdot (L_t - L_{t-1}) + (1 - \beta) \cdot T_{t-1} \]
 
 Уравнение сезонности:
-\[ S_t = \gamma \cdot (Y_t - L_{t-1} - T_{t-1}) + (1 - \gamma) \cdot S_{t-p} \]
+<!-- formula-chart: HoltWintersAdditive -->
+
+\[ S_t=\gamma(Y_t-L_t)+(1-\gamma)S_{t-p} \]
 
 где:
 - \( S_t \) — это сезонный компонент в момент времени \( t \).

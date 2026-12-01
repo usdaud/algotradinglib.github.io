@@ -30,7 +30,7 @@ Where:
 
 Suppose an [investor](../i/investor.md) is considering a [municipal bond](../m/municipal_bond.md) (which is tax-exempt) with a [yield](../y/yield.md) of 4%. The [investor](../i/investor.md)'s [marginal tax rate](../m/marginal_tax_rate.md) is 25%. The taxable equivalent [yield](../y/yield.md) can be calculated as follows:
 
-\[ \text{TEY} = \frac{0.04}{1 - 0.25} = \frac{0.04}{0.75} = 0.0533 \text{ or } 5.33\% \]
+\[ \text{TEY} = \frac{0.04}{1 - 0.25} = \frac{0.04}{0.75} \approx 0.0533 \text{ or } 5.33\% \]
 
 This means that a taxable [bond](../b/bond.md) must [offer](../o/offer.md) at least a 5.33% [yield](../y/yield.md) for the [investor](../i/investor.md) to get an equivalent [return](../r/return.md) to the 4% [yield](../y/yield.md) from the tax-exempt [municipal bond](../m/municipal_bond.md).
 

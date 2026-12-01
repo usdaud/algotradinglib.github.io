@@ -10,9 +10,12 @@ Inverse [correlation](../c/correlation.md), quantitatively represented by a [cor
 ### Mathematical Foundation
 The [correlation coefficient](../c/correlation_coefficient.md), often computed using Pearson’s [correlation](../c/correlation.md) formula, measures the [linear relationship](../l/linear_relationship.md) between two variables. For determining inverse [correlation](../c/correlation.md):
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[
 \rho_{XY} = \frac{cov(X, Y)}{\sigma_X \sigma_Y}
 \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 Where:
 - \( \rho_{XY} \) is the [correlation coefficient](../c/correlation_coefficient.md) between variables X and Y.

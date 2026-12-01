@@ -6,9 +6,7 @@ Occupancy rate is a crucial metric used to evaluate the utilization [efficiency]
 
 In simple terms, the occupancy rate quantifies how effectively a space is being used. For example, in the context of [real estate](../r/real_estate.md), it refers to the ratio between the number of occupied rental units and the total number of available units. In the hospitality [industry](../i/industry.md), it measures the percentage of available rooms that are rented out at a given time. It is calculated using the following formula:
 
-```
-Occupancy Rate = (Number of Occupied Units / Total Available Units) * 100
-```
+\[ \text{Occupancy Rate} = (\text{Number of Occupied Units} / \text{Total Available Units}) \cdot 100\% \]
 
 A higher occupancy rate indicates a greater level of utilization, which generally translates to higher [revenue](../r/revenue.md) and profitability for the [business](../b/business.md) or property owner.
 
@@ -54,9 +52,7 @@ Accurately calculating occupancy rate involves several factors:
 
 Imagine a residential building with 100 rental units. If 90 units are currently occupied, the occupancy rate is calculated as follows:
 
-```
-Occupancy Rate = (90 / 100) * 100 = 90%
-```
+\[ \text{Occupancy Rate} = (90 / 100) = 90\% \]
 
 #### Hospitality
 

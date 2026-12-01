@@ -2,15 +2,17 @@
 
 In the realm of [technical analysis](../t/technical_analysis.md), the [Volume](../v/volume.md) [Oscillator](../o/oscillator.md) (VO) is a crucial tool used by traders to measure the relationship between two [volume](../v/volume.md) moving averages. It assists in identifying the [momentum](../m/momentum.md) of a given [asset](../a/asset.md) by highlighting the differences between a shorter-term and a longer-term [volume](../v/volume.md) average. This fluctuations of [volume](../v/volume.md) can signal trading opportunities as they often precede important price movements.
 
+{% include indicator_chart.html id="VolumeSmaOscillator" %}
+
 ## Volume Oscillator Basics
 
 At its core, the [Volume](../v/volume.md) [Oscillator](../o/oscillator.md) is constructed by subtracting a longer-term [volume](../v/volume.md) moving average from a shorter-term [volume](../v/volume.md) moving average. The result is plotted as a percentage to [offer](../o/offer.md) a more intuitive scale for interpretation:
 
-\[ VO = \left( \frac{Short-term \, Avg \, Vol - Long-term \, Avg \, Vol}{Long-term \, Avg \, Vol} \right) \times 100 \]
+<!-- formula-chart: VolumeSmaOscillator -->
+\[ \mathrm{VO}_t=100\cdot\frac{\operatorname{SMA}_{n_f}(V)_t-\operatorname{SMA}_{n_s}(V)_t}{\operatorname{SMA}_{n_s}(V)_t} \]
 
 Where:
-- `Short-term Avg Vol` is the shorter period [volume](../v/volume.md) moving average.
-- `Long-term Avg Vol` is the longer period [volume](../v/volume.md) moving average.
+Here \(V_t\) is candle volume and \(n_f,n_s\) are the periods of the fast and slow simple moving averages.
 
 The conventional periods used for these averages are typically 14 days for the short-term and 28 days for the long-term averages. However, these periods can be adjusted based on specific [trading strategies](../t/trading_strategies.md) and [asset class](../a/asset_class.md) behaviors.
 
@@ -75,18 +77,19 @@ Let's consider a simple algorithm that utilizes the [Volume](../v/volume.md) [Os
 ### Example Code (Python Syntax):
 
 ```python
-[import](../i/import.md) pandas as pd
+import pandas as pd
 
 def calculate_volume_oscillator(volume_data, short_period=14, long_period=28):
     short_ma = volume_data.rolling(window=short_period).mean()
     long_ma = volume_data.rolling(window=long_period).mean()
-    volume_oscillator = ((short_ma - long_ma) / long_ma) * 100
-    [return](../r/return.md) volume_oscillator
+    volume_oscillator = ((short_ma - long_ma) / long_ma.where(long_ma > 0)) * 100
+    return volume_oscillator
 
 # Example usage with a DataFrame 'df' containing 'volume' column
-df['VO'] = calculate_volume_oscillator(df['[volume](../v/volume.md)'])
-df['Buy_Signal'] = df['VO'] > 0
-df['Sell_Signal'] = df['VO'] <= 0
+df['VO'] = calculate_volume_oscillator(df['volume'])
+previous = df['VO'].shift(1)
+df['Buy_Signal'] = (previous <= 0) & (df['VO'] > 0)
+df['Sell_Signal'] = (previous >= 0) & (df['VO'] < 0)
 ```
 
 ## Widely Used Tools and Platforms

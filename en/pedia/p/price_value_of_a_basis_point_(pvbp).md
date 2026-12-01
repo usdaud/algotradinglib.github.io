@@ -4,19 +4,20 @@
 Price [Value](../v/value.md) of a [Basis](../b/basis.md) Point (PVBP), also known as Dollar [Value](../v/value.md) of a [Basis](../b/basis.md) Point (DV01), is a key metric in [bond](../b/bond.md) trading and [fixed income](../f/fixed_income.md) [portfolio management](../p/par.md). It measures the change in the price of a [bond](../b/bond.md) or a [bond](../b/bond.md) portfolio for a 1 [basis](../b/basis.md) point (0.01%) change in [yield](../y/yield.md). Understanding PVBP helps traders, portfolio managers, and [risk](../r/risk.md) managers to assess [interest rate risk](../i/interest_rate_risk.md) and the sensitivity of [bond](../b/bond.md) prices to changes in [interest](../i/interest.md) rates.
 
 ## Calculation of PVBP
-PVBP can be calculated using the following formula:
 
-\[ PVBP = \frac{\[Delta](../d/delta.md) P}{\[Delta](../d/delta.md) Y} \]
+For a fixed-cash-flow bond, reprice it at the current yield and at a yield one basis point higher. One basis point equals 0.0001 in decimal yield.
 
-where:
-- \( \[Delta](../d/delta.md) P \) is the change in the price of the [bond](../b/bond.md).
-- \( \[Delta](../d/delta.md) Y \) is the change in the [yield](../y/yield.md), which is equal to 1 [basis](../b/basis.md) point or 0.0001.
+<!-- formula-chart: cash-flow-bond -->
 
-Alternatively, PVBP can be approximated using the [bond](../b/bond.md)’s [duration](../d/duration.md):
+\[ \mathrm{PVBP}=P(y)-P(y+0.0001) \]
 
-\[ PVBP \approx \text{[Duration](../d/duration.md)} \times 0.0001 \times \text{[Bond](../b/bond.md) Price} \]
+Modified duration gives the first-order approximation for the same upward move.
 
-Here, [Duration](../d/duration.md) measures the [weighted average](../w/weighted_average.md) time until the [bond](../b/bond.md)’s cash flows are received and indicates the [bond](../b/bond.md)’s sensitivity to changes in [interest](../i/interest.md) rates.
+<!-- formula-chart: cash-flow-bond -->
+
+\[ \mathrm{PVBP}\approx D_{\mathrm{mod}}\cdot P(y)\cdot0.0001 \]
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 ## Importance in Bond Trading
 PVBP is vital in [bond](../b/bond.md) trading for several reasons:
@@ -28,7 +29,9 @@ PVBP is vital in [bond](../b/bond.md) trading for several reasons:
 ## Practical Example
 Consider a [bond](../b/bond.md) with a [face value](../f/face_value.md) of $1000, a [coupon rate](../c/coupon_rate.md) of 5%, and a [yield to maturity](../y/yield_to_maturity.md) (YTM) of 4%. If the [bond](../b/bond.md)’s [duration](../d/duration.md) is 7 years and its current price is $1050, the PVBP can be calculated as follows:
 
-\[ PVBP \approx 7 \times 0.0001 \times 1050 = 0.735 \]
+<!-- formula-inputs: {"inputs":{"D_mod":7,"P":1050}} -->
+
+\[ \mathrm{PVBP}\approx D_{\mathrm{mod}}\cdot P\cdot0.0001 \]
 
 Therefore, for a 1 [basis](../b/basis.md) point increase in [yield](../y/yield.md), the [bond](../b/bond.md)’s price would decrease by approximately $0.735.
 
@@ -40,9 +43,11 @@ Portfolio managers use PVBP to:
 3. **Performance Measurement**: PVBP aids in measuring the performance of portfolio strategies by evaluating the impact of [interest rate](../i/interest_rate.md) changes.
 
 ## PVBP and Convexity
-While PVBP provides a linear approximation of price changes for small [yield](../y/yield.md) movements, it does not account for [convexity](../c/convexity.md), the measure of curvature in the price-[yield](../y/yield.md) relationship. For larger [yield](../y/yield.md) changes, [convexity](../c/convexity.md) must be considered to improve accuracy.
+A second-order price approximation combines the first derivative from modified duration and the second derivative from convexity.
 
-\[ \Delta P = PVBP \times \Delta Y + \frac{1}{2} \times \text{[Convexity](../c/convexity.md)} \times \[Delta](../d/delta.md) Y^2 \]
+\[ \mathrm{PriceChange}\approx P\cdot\left(-D_{\mathrm{mod}}\cdot h+\frac12\cdot C\cdot h^2\right) \]
+
+Here \(h\) is the signed change in yield as a decimal and \(C\) is convexity. Both sensitivity measures use the same annual yield convention.
 
 Including [convexity](../c/convexity.md) ensures more accurate price estimates, especially for bonds with significant price-[yield](../y/yield.md) curvature.
 

@@ -33,7 +33,10 @@
 
 CAPM — это однофакторная модель, которая описывает взаимосвязь между ожидаемой доходностью актива и его риском, измеряемым бетой. Формула:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Где:
 - \( E(R_i) \) — ожидаемая доходность актива \( i \)
@@ -45,7 +48,14 @@ CAPM — это однофакторная модель, которая опис
 
 Трёхфакторная модель Фамы-Френча расширяет CAPM, добавляя два дополнительных фактора: размер (SMB) и стоимость (HML). Формула:
 
+<!-- formula-chart: fama-french-three -->
+
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) + s_i \cdot SMB + h_i \cdot HML \]
+
+Премии трёх факторов — избыточная доходность рынка, SMB и HML. [Описание факторов Кеннета Френча](https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/Data_Library/f-f_factors.html)
+
+{% include formula_chart.html id="fama-french-three" model="factor-expected-return" inputs='{"factorBaseReturn":3,"factorPremia":[[1.2,5],[0.5,2],[0.3,3]],"factorIncluded":3}' %}
+
 
 Где:
 - \( SMB \) (Small Minus Big) — премия за размер
@@ -56,7 +66,12 @@ CAPM — это однофакторная модель, которая опис
 
 Четырёхфакторная модель Кархарта дополнительно расширяет модель Фамы-Френча, включая фактор импульса (MOM). Формула:
 
+<!-- formula-chart: carhart-four -->
+
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) + s_i \cdot SMB + h_i \cdot HML + m_i \cdot MOM \]
+
+{% include formula_chart.html id="carhart-four" model="factor-expected-return" inputs='{"factorBaseReturn":3,"factorPremia":[[1.2,5],[0.5,2],[0.3,3],[0.2,4]],"factorIncluded":4}' %}
+
 
 Где:
 - \( MOM \) — фактор импульса

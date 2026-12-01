@@ -15,17 +15,21 @@ Weekly [volatility analysis](../v/volatility_analysis.md) is a fundamental aspec
 
 1. **[Standard Deviation](../s/standard_deviation.md)**: A statistical measure that quantifies the average [dispersion](../d/dispersion.md) of [asset](../a/asset.md) returns around their mean. It is calculated as follows:
 
- \[
- \sigma = \sqrt{\frac{\sum_{i=1}^{N}(R_i - \mu)^2}{N}}
- \]
+<!-- formula-chart: descriptive-statistics -->
+
+\[ \sigma = \sqrt{\frac{\sum_{i=1}^{N}(R_i - \mu)^2}{N}} \]
+
+{% include formula_chart.html id="descriptive-statistics" %}
 
  where \( R_i \) are the returns, \( \mu \) is the mean [return](../r/return.md), and \( N \) is the number of returns.
 
 2. **[Historical Volatility](../h/historical_volatility.md) (HV)**: Calculated using past price data, [historical volatility](../h/historical_volatility.md) assesses the [dispersion](../d/dispersion.md) of historical prices. It is computed as:
 
- \[
- HV = \sqrt{\frac{\sum_{i=1}^{N}(log(P_i / P_{i-1}))^2}{N-1}}
- \]
+<!-- formula-chart: WeeklyLogVolatility -->
+
+\[ \mathrm{HV}_{\mathrm{week}}=\sqrt{\frac{1}{N-1}\sum_{i=1}^N (r_i-\bar r)^2},\qquad r_i=\ln(P_i/P_{i-1}) \]
+
+{% include indicator_chart.html id="WeeklyLogVolatility" interval="week" %}
 
  where \( P_i \) represents the price at time \( i \).
 
@@ -33,9 +37,11 @@ Weekly [volatility analysis](../v/volatility_analysis.md) is a fundamental aspec
 
 4. **[Average True Range](../a/average_true_range_(atr).md) (ATR)**: A [technical analysis](../t/technical_analysis.md) [indicator](../i/indicator.md) that measures [market](../m/market.md) [volatility](../v/volatility.md) by decomposing the entire [range](../r/range.md) of an [asset](../a/asset.md) price for a specific period. It is expressed as follows:
 
- \[
- ATR = \frac{1}{n} \sum_{t=1}^{n} TR_t
- \]
+<!-- formula-chart: AverageTrueRange -->
+
+\[ \mathrm{ATR}_n=\frac1n\sum_{i=1}^n \mathrm{TR}_i,\qquad \mathrm{ATR}_t=\frac{(n-1)\mathrm{ATR}_{t-1}+\mathrm{TR}_t}{n}\quad(t>n) \]
+
+{% include indicator_chart.html id="AverageTrueRange" interval="week" %}
 
  where \( TR_t \) is the true [range](../r/range.md) for period \( t \).
 
@@ -46,14 +52,16 @@ To conduct a weekly [volatility analysis](../v/volatility_analysis.md):
 1. **Collect Data**: Gather historical price data, such as closing prices, for the [asset](../a/asset.md) over the desired time frame (e.g., one year).
 2. **Calculate Returns**: Compute daily returns as:
 
- \[
- R_t = \frac{P_t - P_{t-1}}{P_{t-1}}
- \]
+<!-- formula-chart: CloseReturns -->
+
+\[ R_t = \frac{P_t - P_{t-1}}{P_{t-1}} \]
+
+{% include indicator_chart.html id="CloseReturns" %}
 
  where \( R_t \) is the [return](../r/return.md) on day \( t \), \( P_t \) is the closing price on day \( t \), and \( P_{t-1} \) is the closing price on the previous day.
 
-3. **Weekly [Aggregation](../a/aggregation.md)**: Aggregate daily returns into weekly returns by summing daily returns for each week.
-4. **Compute Weekly [Volatility](../v/volatility.md)**: Use the aggregated weekly returns to calculate weekly [volatility](../v/volatility.md) using [standard deviation](../s/standard_deviation.md) or ATR.
+3. **Aggregate returns.** Multiply the daily gross returns \(1+R_t\) for each week and subtract one, or use the ratio of consecutive weekly closes. Daily log returns sum to the weekly log return.
+4. **Estimate weekly volatility.** Use a rolling sample standard deviation of weekly log returns. To annualize, multiply it by \(\sqrt{52}\). Calculate weekly ATR separately using the weekly high, low and previous close.
 
 ## Applications in Algorithmic Trading
 
@@ -75,22 +83,15 @@ Several tools and platforms specialize in [volatility analysis](../v/volatility_
 Below is a sample Python code snippet that calculates weekly [volatility](../v/volatility.md) using historical price data:
 
 ```python
-[import](../i/import.md) pandas as pd
-[import](../i/import.md) numpy as np
+import numpy as np
+import pandas as pd
 
-# Load historical price data
 data = pd.read_csv('historical_prices.csv', parse_dates=['Date'], index_col='Date')
-
-# Calculate daily returns
-data['[Return](../r/return.md)'] = data['Close'].pct_change()
-
-# Resample data to weekly returns
-weekly_returns = data['[Return](../r/return.md)'].resample('W').sum()
-
-# Calculate weekly volatility (standard deviation)
-weekly_volatility = weekly_returns.std() * np.sqrt(52) # [Annualize](../a/annualize.md) the weekly [volatility](../v/volatility.md)
-
-print(f"Weekly [Volatility](../v/volatility.md): {weekly_volatility}")
+weekly_closes = data['Close'].sort_index().resample('W').last().dropna()
+weekly_log_returns = np.log(weekly_closes / weekly_closes.shift(1)).dropna()
+weekly_volatility = weekly_log_returns.rolling(20).std(ddof=1)
+annualized_volatility = weekly_volatility * np.sqrt(52)
+print(annualized_volatility.dropna().tail())
 ```
 
 This code demonstrates the steps to compute weekly [volatility](../v/volatility.md) using historical data, where the data is assumed to be in a CSV file with columns 'Date' and 'Close'.

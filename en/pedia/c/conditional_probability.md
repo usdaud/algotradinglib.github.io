@@ -8,13 +8,16 @@ Conditional probability is mathematically expressed as P(A|B), which reads "the 
 
 The basic formula for conditional probability is derived from the probability of the intersection of two events. For two events A and B, the conditional probability of A given B is defined as:
 
-\[ P(A|B) = \frac{P(A \cap B)}{P(B)} \]
+<!-- formula-chart: conditional-counts -->
+\[ P(A\mid B)=\frac{P(A\cap B)}{P(B)} \]
 
 where:
 - \( P(A \cap B) \) is the probability that both A and B occur,
 - \( P(B) \) is the probability that event B occurs.
 
 This formula is only defined when \( P(B) > 0 \).
+
+{% include formula_chart.html id="conditional-counts" %}
 
 # Application in Algorithmic Trading
 
@@ -31,12 +34,14 @@ Suppose we define:
 - Event B: The stock price crosses above its [50-day moving average](../1/50-day_moving_average.md).
 
 Using historical data, we can calculate:
-\[ P(A|B) = \frac{P(A \cap B)}{P(B)} \]
+<!-- formula-chart: conditional-counts -->
+\[ P(A\mid B)=\frac{P(A\cap B)}{P(B)} \]
 
 If historical analysis shows that out of 1000 days, 200 days have both an increase in stock price and the price crossing above the moving average, and 400 days have the price crossing above the moving average, then the conditional probability is:
-\[ P(A|B) = \frac{200}{400} = 0.5 \]
+<!-- formula-chart: conditional-counts -->
+\[ P(A\mid B)=\frac{200}{400}=0.5 \]
 
-This indicates a 50% chance of the stock price increasing after crossing the moving average.
+In this sample, the price rose on the following day after 50% of the crosses.
 
 ## 2. Risk Management
 
@@ -49,12 +54,16 @@ Consider:
 - Event B: The [unemployment rate](../u/unemployment_rate.md) increases by 1%.
 
 Using macroeconomic data and [portfolio performance](../p/portfolio_performance.md) records, one can calculate the conditional probability:
-\[ P(A|B) = \frac{P(A \cap B)}{P(B)} \]
+<!-- formula-chart: conditional-economic-counts -->
+\[ P(A\mid B)=\frac{P(A\cap B)}{P(B)} \]
 
-If the historical data reveals that out of 100 observed instances where the [unemployment rate](../u/unemployment_rate.md) increased, 20 instances resulted in a portfolio loss greater than 5%, and the [unemployment rate](../u/unemployment_rate.md) increased 50 times in total, the conditional probability would be:
-\[ P(A|B) = \frac{20}{50} = 0.4 \]
+Of 100 paired observations, unemployment rose in 50. It rose and the portfolio lost more than 5% in 20.
+<!-- formula-chart: conditional-economic-counts -->
+\[ P(A\mid B)=\frac{20}{50}=0.4 \]
 
-This indicates a 40% chance of a significant portfolio loss when the [unemployment rate](../u/unemployment_rate.md) increases by 1%.
+{% include formula_chart.html id="conditional-economic-counts" model="conditional-counts" inputs='{"givenEventCount":50,"jointEventCount":20}' %}
+
+In this sample, the portfolio lost more than 5% in 40% of the observations with rising unemployment.
 
 # Advanced Concepts and Techniques
 
@@ -62,7 +71,10 @@ This indicates a 40% chance of a significant portfolio loss when the [unemployme
 
 [Bayes' Theorem](../b/baye's_theorem.md) is a powerful tool for updating the probability of a hypothesis based on new evidence. It is particularly useful in [algorithmic trading](../a/accountability.md) for dynamic strategy adjustments. [Bayes' Theorem](../b/baye's_theorem.md) is formulated as:
 
+<!-- formula-chart: bayes -->
 \[ P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)} \]
+
+{% include formula_chart.html id="bayes" %}
 
 Bayesian updating allows traders to refine their predictions as new [market](../m/market.md) data becomes available.
 
@@ -78,11 +90,11 @@ A simple Markov Chain model can be used to predict future stock prices based on 
 - S3: Price goes down.
 
 The transition matrix represents the probabilities of moving from one state to another:
-\[ \mathbf{P} = \begin{pmatrix}
-P(S1|S1) & P(S2|S1) & P(S3|S1) \\
-P(S1|S2) & P(S2|S2) & P(S3|S2) \\
-P(S1|S3) & P(S2|S3) & P(S3|S3)
-\end{pmatrix} \]
+<!-- formula-chart: markov-state-probability -->
+
+\[ P_{ij}=\Pr(S_{t+1}=j\mid S_t=i),\qquad \sum_j P_{ij}=1 \]
+
+{% include formula_chart.html id="markov-state-probability" %}
 
 These probabilities can be estimated from historical price data. A [trader](../t/trader.md) can use the transition matrix to predict the likelihood of future price changes based on current [market](../m/market.md) conditions.
 

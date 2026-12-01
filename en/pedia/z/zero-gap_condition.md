@@ -23,13 +23,17 @@ The zero-gap condition is also important in the management of fixed-[income](../
 
 Mathematically, the zero-gap condition can be represented by the equation:
 
-\[ V(A) - V(B) = 0 \]
+<!-- formula-inputs: {"inputs":{"V_A":1000000,"V_B":1000000}} -->
 
-where \( V(A) \) is the [value](../v/value.md) of [asset](../a/asset.md) A, and \( V(B) \) is the [value](../v/value.md) of [asset](../a/asset.md) B. In the context of a hedging strategy, this might look like:
+\[ \mathrm{Gap}=V_A-V_B \]
 
-\[ \[Delta](../d/delta.md) A \times \[Delta](../d/delta.md) P_A - \[Delta](../d/delta.md) B \times \[Delta](../d/delta.md) P_B = 0 \]
+Here \(V_A\) and \(V_B\) are the values of the two positions in the same currency. For a hedge that is long A and short B, the change in combined position value over a given price move is
 
-where \( \[Delta](../d/delta.md) A \) and \( \[Delta](../d/delta.md) B \) are the quantities of assets A and B, respectively, and \( \[Delta](../d/delta.md) P_A \) and \( \[Delta](../d/delta.md) P_B \) are the changes in their prices.
+<!-- formula-inputs: {"inputs":{"a":1000,"b":2000,"d_A":10,"d_B":5}} -->
+
+\[ G=a\cdot d_A-b\cdot d_B \]
+
+Here \(a\) and \(b\) are the unsigned quantities of assets A and B, and \(d_A\) and \(d_B\) are the per-unit price changes. Matching position values and matching their changes are separate conditions. A hedge with \(G=0\) offsets the specified price move.
 
 In practice, achieving a true zero-gap condition is challenging due to [market](../m/market.md) factors such as [transaction costs](../t/transaction_costs.md), [market](../m/market.md) [liquidity](../l/liquidity.md), and the timing of trades. Therefore, traders and portfolio managers often aim for a close approximation of this condition.
 

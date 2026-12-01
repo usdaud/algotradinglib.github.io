@@ -43,7 +43,11 @@ Let:
 
 The [expected value](../e/expected_value.md) of the winning [bid](../b/bid.md) conditional on winning can be written as:
 
-\[ E(S_{\text{max}} | \text{Winning}) > V \]
+<!-- formula-inputs: {"inputs":{"V":100,"a":20,"n":5}} -->
+
+\[ M=V+a\cdot(n-1)/(n+1) \]
+
+The example averages the winning estimate of \(n\) equally informed bidders. Estimates are independent and uniform on \([V-a,V+a]\), so the expected maximum rises with the number of bidders.
 
 where \( S_{\text{max}} \) is the highest signal.
 

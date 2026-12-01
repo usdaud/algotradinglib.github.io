@@ -23,7 +23,9 @@ Each type of [yield](../y/yield.md) serves distinct purposes and provides unique
 
 For example, if a company pays $2 in annual dividends and its stock is currently priced at $40, the [dividend yield](../d/dividend_yield.md) would be:
 
-\[ \text{[Dividend Yield](../d/dividend_yield.md)} = \frac{2}{40} = 0.05 \text{ or 5\%} \]
+<!-- formula-inputs: {"inputs":{"D":2,"P":40},"result_format":"percent"} -->
+
+\[ y_D=D/P \]
 
 A higher [dividend yield](../d/dividend_yield.md) may indicate a good [income](../i/income.md)-generating investment, but it is also essential to consider the sustainability of the dividends.
 
@@ -38,7 +40,9 @@ The [current yield](../c/current_yield.md) is a simple measure of a [bond](../b/
 
 If a [bond](../b/bond.md) has an annual coupon [payment](../p/payment.md) of $50 and is trading at $1,000, the [current yield](../c/current_yield.md) is:
 
-\[ \text{[Current Yield](../c/current_yield.md)} = \frac{50}{1000} = 0.05 \text{ or 5\%} \]
+<!-- formula-inputs: {"inputs":{"C":50,"P":1000},"result_format":"percent"} -->
+
+\[ y_C=C/P \]
 
 This figure provides a quick snapshot of the [bond](../b/bond.md)'s [income](../i/income.md)-generating ability but doesn't account for the [bond](../b/bond.md)'s full lifecycle.
 
@@ -76,7 +80,9 @@ This spread reflects the additional [risk](../r/risk.md) investors associate wit
 
 If an [investor](../i/investor.md) initially purchases a stock for $20 and it pays an annual [dividend](../d/dividend.md) of $1, the [yield](../y/yield.md) on cost is:
 
-\[ \text{[Yield](../y/yield.md) on Cost} = \frac{1}{20} = 0.05 \text{ or 5\%} \]
+<!-- formula-inputs: {"inputs":{"D":1,"P_0":20},"result_format":"percent"} -->
+
+\[ y_O=D/P_0 \]
 
 This measure does not fluctuate with [market price](../m/market_price.md) changes, thus [offering](../o/offering.md) a stable view of investment returns based on the initial expenditure.
 

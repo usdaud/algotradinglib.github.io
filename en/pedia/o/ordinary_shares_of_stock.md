@@ -99,7 +99,11 @@ The P/E ratio compares a company's stock price to its [earnings](../e/earnings.m
 
 DCF analysis estimates the [intrinsic value](../i/intrinsic_value.md) of a stock by [discounting](../d/discounting.md) its expected future cash flows to their [present value](../p/present_value.md). The DCF formula is:
 
-\[ \text{[Intrinsic Value](../i/intrinsic_value.md)} = \sum \left( \frac{\text{CF}_t}{(1 + \text{r})^t} \right) \]
+<!-- formula-chart: discounted-cash-flow-value -->
+
+\[ V=\sum_{t=1}^{n}\frac{CF_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" inputs='{"valuationTerminalValue":0}' %}
 
 Where:
 - \( \text{CF}_t \) = [Cash flow](../c/cash_flow.md) in period \( t \)

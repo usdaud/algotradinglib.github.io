@@ -23,6 +23,7 @@ The Profitability [Index](../i/index_instrument.md) is a ratio that measures the
 
 The Profitability [Index](../i/index_instrument.md) is calculated using the following formula:
 
+<!-- formula-inputs: {"inputs":{"PVCF":129078.67694084479,"IIC":100000}} -->
 \[ PI = \frac{PVCF}{IIC} \]
 
 Where:
@@ -35,19 +36,21 @@ Where:
 Let's consider a project that requires an initial investment of $100,000. The expected cash flows for the next 5 years are as follows: $25,000, $30,000, $35,000, $40,000, and $45,000. Assume the [discount rate](../d/discount_rate.md) is 10%.
 
 1. Calculate the [present value](../p/present_value.md) of each [cash flow](../c/cash_flow.md):
- - Year 1: \( \frac{25,000}{(1 + 0.10)^1} = \frac{25,000}{1.10} = 22,727.27 \)
- - Year 2: \( \frac{30,000}{(1 + 0.10)^2} = \frac{30,000}{1.21} = 24,793.39 \)
- - Year 3: \( \frac{35,000}{(1 + 0.10)^3} = \frac{35,000}{1.331} = 26,286.92 \)
- - Year 4: \( \frac{40,000}{(1 + 0.10)^4} = \frac{40,000}{1.4641} = 27,324.08 \)
- - Year 5: \( \frac{45,000}{(1 + 0.10)^5} = \frac{45,000}{1.61051} = 27,928.42 \)
+ - Year 1: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{25\,000}{(1 + 0.10)^1} = \frac{25\,000}{1.10} \approx 22\,727.27 \)
+ - Year 2: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{30\,000}{(1 + 0.10)^2} = \frac{30\,000}{1.21} \approx 24\,793.39 \)
+ - Year 3: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{35\,000}{(1 + 0.10)^3} = \frac{35\,000}{1.331} \approx 26\,296.02 \)
+ - Year 4: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{40\,000}{(1 + 0.10)^4} = \frac{40\,000}{1.4641} \approx 27\,320.54 \)
+ - Year 5: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{45\,000}{(1 + 0.10)^5} = \frac{45\,000}{1.61051} \approx 27\,941.46 \)
 
-2. Sum up the present values of the cash flows:
- - Total PVCF = 22,727.27 + 24,793.39 + 26,286.92 + 27,324.08 + 27,928.42 = $129,060.08
+2. Add the present values of the future cash flows.
 
-3. Calculate the PI:
- - \( PI = \frac{129,060.08}{100,000} = 1.29 \)
+   \[ \text{PVCF} = 22\,727.27 + 24\,793.39 + 26\,296.02 + 27\,320.54 + 27\,941.46 = 129\,078.68 \]
 
-Since the PI is greater than 1, this project is considered profitable and worthwhile for investment.
+3. Divide by the initial investment.
+
+   \[ PI = \frac{129\,078.68}{100\,000} \approx 1.29 \]
+
+At the assumed discount rate, the present value of the future cash flows exceeds the initial investment.
 
 ## Application in Capital Budgeting
 

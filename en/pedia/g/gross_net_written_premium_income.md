@@ -43,7 +43,7 @@ Consider an [insurance](../i/insurance.md) company, ABC Insurances, which report
 
 Using the GNWPI formula, we can calculate:
 
-\[ \text{GNWPI} = 500 - 100 + 20 = 420 \text{ million USD} \]
+\[ \text{GNWPI} = 500 \text{ million USD} - 100 \text{ million USD} + 20 \text{ million USD} = 420 \text{ million USD} \]
 
 This result indicates that ABC Insurances retains a [net premium](../n/net_premium.md) [income](../i/income.md) of $420 million after consideration of [reinsurance](../r/reinsurance.md) transactions.
 

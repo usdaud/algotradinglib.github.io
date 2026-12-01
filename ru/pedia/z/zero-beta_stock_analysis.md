@@ -18,7 +18,10 @@
 
 Бета рассчитывается по следующей формуле:
 
+<!-- formula-chart: RollingBeta -->
 \[ \beta = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Где:
 - \( R_i \) = Доходность отдельной акции

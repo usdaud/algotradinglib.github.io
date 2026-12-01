@@ -35,11 +35,11 @@ Starting with an initial [value](../v/value.md) of $1,000, the VAMI calculation 
 
 - **End of Month 1**: \( \$1,000 \times (1 + 0.02) = \$1,020 \)
 - **End of Month 2**: \( \$1,020 \times (1 - 0.01) = \$1,009.8 \)
-- **End of Month 3**: \( \$1,009.8 \times (1 + 0.03) = \$1,040.9 \)
+- **End of Month 3**: \( \$1\,009.80 \times (1 + 0.03) \approx \$1\,040.09 \)
 
 ### Interpretation
 
-The final VAMI [value](../v/value.md) after the third month is $1,040.9, indicating that an initial $1,000 investment would have grown to $1,040.9 over the three-month period, given the specified monthly returns.
+The final VAMI [value](../v/value.md) after the third month is $1,040.09, indicating that an initial $1,000 investment would have grown to $1,040.09 over the three-month period, given the specified monthly returns.
 
 ## Importance and Applications
 

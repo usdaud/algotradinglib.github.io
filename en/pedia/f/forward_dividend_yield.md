@@ -12,7 +12,7 @@ The formula for calculating the Forward [Dividend Yield](../d/dividend_yield.md)
 
 Suppose a company is expected to pay an annual [dividend](../d/dividend.md) of $2 per share, and its current stock price is $40. The Forward [Dividend Yield](../d/dividend_yield.md) would be:
 
-\[ \text{Forward [Dividend Yield](../d/dividend_yield.md)} = \left( \frac{\$2}{\$40} \right) \times 100 = 5\% \]
+\[ \text{Forward [Dividend Yield](../d/dividend_yield.md)} = \left( \frac{\$2}{\$40} \right) \times 100\% = 5\% \]
 
 ## Importance of Forward Dividend Yield
 

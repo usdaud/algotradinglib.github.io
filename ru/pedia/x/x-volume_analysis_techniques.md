@@ -28,9 +28,14 @@
    OBV — это индикатор моментума, который измеряет давление покупки и продажи как кумулятивный индикатор, добавляя объем в дни роста и вычитая объем в дни падения. Он помогает в идентификации потенциальных точек прорыва путем изучения дивергенций между OBV и ценой.
 
    **Формула:**
+<!-- formula-chart: OnBalanceVolume -->
+
    \[
    OBV = OBV_{previous} + V
    \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
    \( OBV_{previous} \) — это OBV предыдущего периода, а \( V \) — объем текущего периода. Когда цена закрытия выше предыдущей, объем добавляется. Если закрытие ниже предыдущего, объем вычитается.
 
 3. **Линия Накопления/Распределения (A/D Line):**
@@ -43,35 +48,46 @@
    \[
    MFV = MFM \times Volume
    \]
-   \[
-   A/D = A/D_{previous} + MFV
-   \]
+<!-- formula-chart: AccumulationDistributionLine -->
+
+\[ \mathrm{ADL}_t=\mathrm{ADL}_{t-1}+m_tV_t,\qquad m_t=\frac{2C_t-H_t-L_t}{H_t-L_t} \]
+
+{% include indicator_chart.html id="AccumulationDistributionLine" %}
    Где \( MFM \) — это Множитель Денежного Потока, а \( MFV \) — Объем Денежного Потока.
 
 4. **Денежный Поток Чайкина (CMF):**
    CMF — это индикатор, разработанный Марком Чайкином, который измеряет поток объема за определенный период и помогает в идентификации давления покупки и продажи. Он исследует цену закрытия для определения мощных сдвигов в рыночном моментуме.
 
    **Формула:**
-   \[
-   CMF = \frac{ \sum_{i=1}^{n} (MFM \times Volume_i) }{ \sum_{i=1}^{n} Volume_i }
-   \]
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF}_t=\frac{\sum_{i=t-n+1}^{t}m_i V_i}{\sum_{i=t-n+1}^{t}V_i} \]
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 5. **Осциллятор Клингера:**
    Осциллятор Объема Клингера использует цены high, low, close и объем для создания осциллятора моментума, который эффективен для идентификации долгосрочных трендов денежного потока. Он направлен на прогнозирование разворотов цен путем сравнения объема, проходящего через ценную бумагу, с ее движением цены.
 
    **Формула:**
-   \[
-   KO = EMA_{34}(Vforce) - EMA_{55}(Vforce)
-   \]
-   Где \( Vforce \) — это разница между объемом в дни роста и объемом в дни падения, скорректированная за определенный период.
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{KVO}_t=\operatorname{EMA}_{34}(\mathrm{VF})_t-\operatorname{EMA}_{55}(\mathrm{VF})_t \]
+
+\(V_t\) — объём свечи, \(\mathrm{DM}_t=H_t-L_t\) — её диапазон, \(\mathrm{CM}_t\) — накопленный диапазон. Направление \(T_t\) определяется изменением \(H_t+L_t+C_t\) и сохраняется при равенстве. [Расчёт силы объёма](../k/klinger_volume_oscillator.md)
+
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{VF}_t=100\cdot V_t\cdot\left|2\cdot\frac{\mathrm{DM}_t}{\mathrm{CM}_t}-1\right|\cdot T_t \]
+
+{% include indicator_chart.html id="KlingerRangeVolume" %}
 
 6. **Тренд Объема-Цены (VPT):**
    VPT помогает в подтверждении направлений и силы ценового тренда путем добавления или вычитания доли объема для дней роста или падения.
 
    **Формула:**
-   \[
-   VPT = VPT_{previous} + \frac{[Close - Close_{previous}]}{Close_{previous}} \times Volume
-   \]
+<!-- formula-chart: PriceVolumeTrend -->
+
+\[ \mathrm{VPT}_t=\mathrm{VPT}_{t-1}+V_t\left(\frac{C_t}{C_{t-1}}-1\right) \]
+
+{% include indicator_chart.html id="PriceVolumeTrend" %}
 
 7. **Относительный Объем (RVOL):**
    Относительный Объем, или RVOL, сравнивает текущий торговый объем со средним объемом за тот же период в предыдущих сессиях. Он дает представление о том, как сегодняшний объем соотносится с историческими нормами.

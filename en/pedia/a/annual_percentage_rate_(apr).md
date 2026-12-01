@@ -26,7 +26,7 @@ Let's say you have a [loan](../l/loan.md) of \$10,000 with an [interest](../i/in
 - [Interest](../i/interest.md) Paid = \$10,000 \times 0.05 = \$500
 - Total Fees = \$200
 - Total Cost = \$500 + \$200 = \$700
-- APR = (\$700 / \$10,000) \times (365 / 365) \times 100 = 7%
+- APR = (\$700 / \$10,000) \times (365 / 365) = 7%
 
 Hence, the APR for this [loan](../l/loan.md) is 7%, even though the [nominal interest rate](../n/nominal_interest_rate.md) is 5%.
 

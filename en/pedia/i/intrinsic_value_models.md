@@ -16,7 +16,11 @@ Computation Steps:
 3. **[Discount](../d/discount.md) Future Cash Flows and Terminal [Value](../v/value.md)**: Apply the WACC to [discount](../d/discount.md) the projected cash flows and terminal [value](../v/value.md) to the [present value](../p/present_value.md).
 4. **Sum of Present Values (PV)**: Add the discounted cash flows and terminal [value](../v/value.md) to arrive at the total [intrinsic value](../i/intrinsic_value.md) of the company.
 
-\[ \text{DCF} = \sum \frac{FCF_t}{(1 + WACC)^t} + \frac{TV}{(1 + WACC)^n} \]
+<!-- formula-chart: discounted-cash-flow-value -->
+
+\[ V=\sum_{t=1}^n\frac{CF_t}{(1+r)^t}+\frac{TV}{(1+r)^n} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" %}
 
 Where \( t \) is the time period, and \( n \) represents the last period in the projection horizon.
 
@@ -30,7 +34,7 @@ Computation Steps:
 
 The basic formula for the [Gordon Growth Model](../g/gordon_growth_model.md), a simple form of DDM, is:
 
-\[ P_0 = \frac{D_0 (1+g)}{r - g} \]
+\[ P_0 = \frac{D_0\cdot (1+g)}{r - g} \]
 
 Where \( P_0 \) is the current stock price, \( D_0 \) is the current [dividend](../d/dividend.md), \( g \) is the growth rate of dividends, and \( r \) is the required [rate of return](../r/rate_of_return.md).
 

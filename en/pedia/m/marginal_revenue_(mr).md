@@ -6,7 +6,9 @@ Marginal [Revenue](../r/revenue.md) (MR) is a fundamental concept in [economics]
 
 Marginal [Revenue](../r/revenue.md) is the increase in total [revenue](../r/revenue.md) that results from the [sale](../s/sale.md) of one additional unit of output. The formula to calculate MR is:
 
-\[ \text{MR} = \frac{\[Delta](../d/delta.md) \text{TR}}{\[Delta](../d/delta.md) Q} \]
+<!-- formula-inputs: {"inputs":{"R_0":1600,"R_1":1790,"Q_0":50,"Q_1":55}} -->
+
+\[ \mathrm{MR}=\frac{R_1-R_0}{Q_1-Q_0} \]
 
 Where:
 - \( \[Delta](../d/delta.md) \text{TR} \) is the change in Total [Revenue](../r/revenue.md).

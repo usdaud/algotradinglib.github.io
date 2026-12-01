@@ -32,13 +32,15 @@ Understanding the calculation of TWR involves several steps:
 
 2. **Calculate Sub-period Returns**
  - For each sub-period, calculate the [return](../r/return.md) using the formula:
+ <!-- formula-chart: portfolio-time-weighted-return -->
  \[
  R_i = \frac{E_i - B_i}{B_i}
  \]
- where \( R_i \) is the [return](../r/return.md) of the i-th sub-period, \( E_i \) is the ending [value](../v/value.md) of the sub-period, and \( B_i \) is the beginning [value](../v/value.md).
+ Here \(R_i\) is the [return](../r/return.md) of the sub-period, \(E_i\) is its ending [value](../v/value.md) before the next external cash flow, and \(B_i\) is its beginning value after any opening cash flow.
 
 3. **Compound the Sub-period Returns**
  - Chain-link the sub-period returns to get the overall [return](../r/return.md):
+ <!-- formula-chart: portfolio-time-weighted-return -->
  \[
  TWR = \prod_{i=1}^{n} (1 + R_i) - 1
  \]
@@ -57,30 +59,31 @@ Suppose an [investor](../i/investor.md) starts with $10,000. During the year, th
 To calculate TWR:
 
 1. **First Sub-period (Jan 1 - Apr 1)**:
+ <!-- formula-chart: portfolio-time-weighted-return -->
  \[
- R_1 = \frac{10,500 - 10,000}{10,000} = 0.05
+ R_1 = \frac{E}{B} - 1 = \frac{10\,500}{10\,000} - 1 = 5\%
  \]
 
 2. **Second Sub-period (Apr 1 - Jul 1)**:
+ <!-- formula-chart: portfolio-time-weighted-return -->
  \[
- R_2 = \frac{16,000 - 15,500}{15,500} \approx 0.03226
+ R_2 = \frac{E}{B} - 1 = \frac{16\,000}{15\,500} - 1 \approx 3.23\%
  \]
 
 3. **Third Sub-period (Jul 1 - Oct 1)**:
+ <!-- formula-chart: portfolio-time-weighted-return -->
  \[
- R_3 = \frac{10,200 - 10,000}{10,000} = 0.02
+ R_3 = \frac{E}{B} - 1 = \frac{10\,200}{10\,000} - 1 = 2\%
  \]
 
 4. **Chain Linking**:
+ <!-- formula-chart: portfolio-time-weighted-return -->
  \[
  TWR = (1+R_1) \times (1+R_2) \times (1+R_3) - 1
+ = (1 + 0.05) \times (1 + \frac{1}{31}) \times (1 + 0.02) - 1 \approx 10.55\%
  \]
- \[
- TWR = (1+0.05) \times (1+0.03226) \times (1+0.02) - 1
- \]
- \[
- TWR \approx 1.05 \times 1.03226 \times 1.02 - 1 \approx 0.1055 \text{ or } 10.55\%
- \]
+
+{% include formula_chart.html id="portfolio-time-weighted-return" inputs='{"returnStartValue":10000,"returnValuations":"15500 5000\n10000 -6000\n10200 0","returnSubperiod":3}' %}
 
 ### Adjusting for Compounding
 The simplified example above is straightforward. In practice, the methodology often involves more frequent computations and may include daily cash flows, necessitating the use of financial software.

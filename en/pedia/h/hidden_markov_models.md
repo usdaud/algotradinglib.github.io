@@ -14,15 +14,30 @@ Observations are the visible outputs dependent on the hidden states. These could
 
 ### Transition Probabilities
 These probabilities govern the likelihood of transitioning from one state to another. Mathematically, if the states are denoted as \( S = \{s_1, s_2,..., s_N\} \), the transition probability matrix \( A \) is given by:
+<!-- formula-chart: hidden-markov-filter -->
 \[ A = \{a_{ij}\} \quad \text{where} \quad a_{ij} = P(Q_{t+1} = s_j | Q_t = s_i) \]
 
 ### Emission Probabilities
 Emission probabilities are the probabilities of an observation being generated from a particular state. If \( V = \{v_1, v_2,..., v_M\} \) are possible observations, the emission probability matrix \( B \) is given by:
+<!-- formula-chart: hidden-markov-filter -->
 \[ B = \{b_j(k)\} \quad \text{where} \quad b_j(k) = P(O_t = v_k | Q_t = s_j) \]
 
 ### Initial State Probabilities
 The initial state probabilities \( \pi \) represent the probability of the system being in each state at \( t = 0 \):
+<!-- formula-chart: hidden-markov-filter -->
 \[ \pi = \{\pi_i\} \quad \text{where} \quad \pi_i = P(Q_0 = s_i) \]
+
+The forward step multiplies the predicted state probabilities by the probabilities of the new observation. Normalizing gives the posterior probabilities. Observation 1 in the example corresponds to time \(0\).
+
+<!-- formula-chart: hidden-markov-filter -->
+
+\[ \alpha_0(j)=\pi_j b_j(o_0),\qquad \alpha_t(j)=b_j(o_t)\sum_i a_{ij}\alpha_{t-1}(i) \]
+
+<!-- formula-chart: hidden-markov-filter -->
+
+\[ \Pr(Q_t=s_j\mid O_{0:t}=o_{0:t})=\frac{\alpha_t(j)}{\sum_i\alpha_t(i)} \]
+
+{% include formula_chart.html id="hidden-markov-filter" %}
 
 ## Application in Algorithmic Trading
 

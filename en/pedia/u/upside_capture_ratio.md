@@ -8,9 +8,14 @@ The [Upside](../u/upside.md) Capture Ratio is a crucial metric for investors and
 
 The [Upside](../u/upside.md) Capture Ratio (UCR) is typically expressed as a percentage. The general formula for calculating the UCR is:
 
-```
-UCR = (r_fund_up / r_benchmark_up) * 100
-```
+<!-- formula-chart: market-capture-ratios -->
+\[ C_\uparrow=\frac{\overline{R}_{p,B_+}}{\overline{R}_{b,B_+}},\qquad B_+=\{t:R_{b,t}>0\} \]
+
+Use the same averaging convention for both return series. The example can switch between arithmetic and geometric means. Multiply the ratio by 100 to express it as a percentage.
+
+{% include formula_chart.html id="market-capture-ratios" inputs='{"pairedObservations":[[12,10],[-6,-8]],"pairedSampleCount":2}' %}
+
+
 
 Here:
 - `r_fund_up` is the portfolio's [return](../r/return.md) during up-[market](../m/market.md) periods.
@@ -41,9 +46,8 @@ An [Upside](../u/upside.md) Capture Ratio of 100% means the [fund](../f/fund.md)
 
 Consider a [mutual fund](../m/mutual_fund.md) that aims to [outperform](../o/outperform.md) the S&P 500. If over a specific period, the S&P 500 rises by 10% and the [mutual fund](../m/mutual_fund.md) rises by 12%, the [Upside](../u/upside.md) Capture Ratio would be calculated as follows:
 
-```
-UCR = (12% / 10%) * 100 = 120%
-```
+<!-- formula-chart: market-capture-ratios -->
+\[ C_\uparrow=\frac{12\%}{10\%}=120\% \]
 
 This ratio indicates that the [mutual fund](../m/mutual_fund.md) captured 120% of the [market](../m/market.md)'s [upside](../u/upside.md) during this period.
 

@@ -36,7 +36,7 @@ The [yield](../y/yield.md) on a T-Bill can be calculated using the following for
 \[ \text{Yield} = \left( \frac{\text{[Face Value](../f/face_value.md)} - \text{Purchase Price}}{\text{Purchase Price}} \right) \times \left( \frac{365}{\text{Days to [Maturity](../m/maturity.md)}} \right) \]
 
 For a 90-Day T-Bill:
-\[ \text{[Yield](../y/yield.md)} = \left( \frac{\$10,000 - \$9,900}{\$9,900} \right) \times \left( \frac{365}{90} \right) \approx 4.05\% \]
+\[ \text{[Yield](../y/yield.md)} = \left( \frac{\$10\,000 - \$9\,900}{\$9\,900} \right) \times \left( \frac{365}{90} \right) \approx 4.10\% \]
 
 ### Historical Performance and Analysis
 

@@ -93,9 +93,8 @@ Small-cap [stocks](../s/stock.md) have a [market](../m/market.md) [capitalizatio
 
 For a more comprehensive [valuation](../v/valuation.md), analysts often use Enterprise [Value](../v/value.md) (EV), which includes [market](../m/market.md) [capitalization](../c/capitalization.md), [debt](../d/debt.md), and cash. The formula is:
 
-```
-Enterprise [Value](../v/value.md) = [Market](../m/market.md) [Capitalization](../c/capitalization.md) + Total [Debt](../d/debt.md) - Cash and [Cash Equivalents](../c/cash_equivalents.md)
-```
+<!-- formula-inputs: {"inputs":{"Market Capitalization":250,"Total Debt":80,"Preferred Stock":0,"Noncontrolling Interest":0,"Cash and Cash Equivalents":20}} -->
+\[ \text{Enterprise Value} = \text{Market Capitalization} + \text{Total Debt} + \text{Preferred Stock} + \text{Noncontrolling Interest} - \text{Cash and Cash Equivalents} \]
 
 ### Free-Float Market Capitalization
 

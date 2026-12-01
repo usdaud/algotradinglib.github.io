@@ -9,14 +9,24 @@
 Простая скользящая средняя (SMA) является арифметическим средним заданного набора цен за указанное количество периодов. Она сглаживает данные о ценах для определения трендов во времени.
 
 **Формула:**
+<!-- formula-chart: sma -->
+
 \[ \text{SMA} = \frac{P_1 + P_2 +... + P_n}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 
 #### Экспоненциальная скользящая средняя (EMA)
 
 Экспоненциальная скользящая средняя (EMA) придает больший вес последним ценам, делая ее более отзывчивой на новую информацию.
 
 **Формула:**
+<!-- formula-chart: ema -->
+
 \[ \text{EMA}_t = \alpha \cdot P_t + (1 - \alpha) \cdot EMA_{t-1} \]
+
+{% include indicator_chart.html id="ema" %}
+
 Где \( \alpha = \frac{2}{n + 1} \)
 
 #### Схождение-расхождение скользящих средних (MACD)
@@ -24,14 +34,22 @@
 MACD — это индикатор импульса следования тренду, который показывает взаимосвязь между двумя скользящими средними цен.
 
 **Формулы:**
-\[ \text{Линия MACD} = EMA_{12} - EMA_{26} \]
-\[ \text{Сигнальная линия} = EMA_9(\text{Линия MACD}) \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 ### Индекс относительной силы (RSI)
 
 Индекс относительной силы (RSI) измеряет величину недавних изменений цен для оценки перекупленных или перепроданных условий в ценах активов.
 
 **Формула:**
+
+{% include indicator_chart.html id="rsi" %}
+
+<!-- formula-chart: rsi -->
 \[ RSI = 100 - \frac{100}{1 + RS} \]
 \[ RS = \frac{\text{Средняя прибыль}}{\text{Средний убыток}} \]
 
@@ -40,17 +58,32 @@ MACD — это индикатор импульса следования тре�
 Полосы Боллинджера состоят из средней полосы (обычно 20-дневная SMA) и двух внешних полос, расположенных на расстоянии двух стандартных отклонений от средней полосы, фиксируя волатильность.
 
 **Формулы:**
-\[ \text{Средняя полоса} = 20\text{-дневная SMA} \]
-\[ \text{Верхняя полоса} = \text{Средняя полоса} + (2 \cdot \sigma_{20}) \]
-\[ \text{Нижняя полоса} = \text{Средняя полоса} - (2 \cdot \sigma_{20}) \]
+<!-- formula-chart: bollinger -->
+
+\[ M_t=\operatorname{SMA}_n(C)_t \]
+<!-- formula-chart: bollinger -->
+
+\[ U_t=M_t+k\sigma_{n,t} \]
+<!-- formula-chart: bollinger -->
+
+\[ L_t=M_t-k\sigma_{n,t} \]
+
+{% include indicator_chart.html id="bollinger" %}
 
 ### Стохастический осциллятор
 
 Стохастический осциллятор сравнивает конкретную цену закрытия актива с его ценовым диапазоном за период, предоставляя указания на импульс.
 
 **Формулы:**
+<!-- formula-chart: StochasticOscillator -->
+
 \[ \%K = \frac{(C - L_{14})}{(H_{14} - L_{14})} \times 100 \]
-\[ \%D = 3\text{-дневная SMA от } \%K \]
+
+{% include indicator_chart.html id="StochasticOscillator" %}
+
+<!-- formula-chart: StochasticOscillator -->
+
+\[ \%D_t=\operatorname{SMA}_m(\%K)_t,\qquad m=3 \]
 
 ### Коррекция Фибоначчи
 
@@ -62,19 +95,33 @@ Ichimoku Kinko Hyo (облако Ишимоку) обеспечивает уро
 
 #### Компоненты:
 - **Tenkan-sen (конверсионная линия)**
-\[ \text{Tenkan-sen} = \frac{(\text{Наивысший максимум} + \text{Наименьший минимум})}{2} \text{ за последние 9 периодов} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ T_t=\tfrac12(H_{n_T,t}+L_{n_T,t}),\qquad n_T=9 \]
 
 - **Kijun-sen (базовая линия)**
-\[ \text{Kijun-sen} = \frac{(\text{Наивысший максимум} + \text{Наименьший минимум})}{2} \text{ за последние 26 периодов} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ K_t=\tfrac12(H_{n_K,t}+L_{n_K,t}),\qquad n_K=26 \]
 
 - **Senkou Span A (ведущий пролет A)**
-\[ \text{Senkou Span A} = \frac{(\text{Tenkan-sen} + \text{Kijun-sen})}{2} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ A_{t+d}=\tfrac12(T_t+K_t),\qquad d=26 \]
 
 - **Senkou Span B (ведущий пролет B)**
-\[ \text{Senkou Span B} = \frac{(\text{Наивысший максимум} + \text{Наименьший минимум})}{2} \text{ за последние 52 периода} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ B_{t+d}=\tfrac12(H_{n_B,t}+L_{n_B,t}),\qquad n_B=52 \]
 
 - **Chikou Span (запаздывающий пролет)**
-\[ \text{Chikou Span} = \text{Текущая цена закрытия, сдвинутая на 26 периодов назад} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ \chi_{t-d}=C_t \]
+
+{% include indicator_chart.html id="Ichimoku" %}
+
+Для каждого окна график берёт наибольший максимум и наименьший минимум. Две опережающие линии сдвинуты вперёд, а запаздывающая линия — назад.
 
 ### Анализ объема
 
@@ -83,8 +130,15 @@ Ichimoku Kinko Hyo (облако Ишимоку) обеспечивает уро
 OBV использует поток объема для прогнозирования изменений цены акций. OBV представляет собой кумулятивную сумму объема, добавляя объем в дни роста и вычитая в дни падения.
 
 **Формула:**
+<!-- formula-chart: OnBalanceVolume -->
+
 \[ OBV_t = OBV_{t-1} + V \text{ (если } P_t > P_{t-1}) \]
-\[ OBV_t = OBV_{t-1} - V \text{ (если } P_t < P_{t-1}) \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
+<!-- formula-chart: OnBalanceVolume -->
+
+\[ \mathrm{OBV}_t=\mathrm{OBV}_{t-1}-V_t\quad(C_t<C_{t-1}) \]
 
 #### Средневзвешенная цена по объему (VWAP)
 

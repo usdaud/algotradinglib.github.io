@@ -11,7 +11,12 @@ Moving Averages (MAs) are one of the most popular [technical indicators](../t/te
 The Simple Moving Average is calculated by adding the closing prices of a [security](../s/security.md) over a specific number of periods and then dividing the sum by the number of periods.
 
 **Formula:**
+<!-- formula-chart: sma -->
+
 \[ \text{SMA} = \frac{\sum_{i=1}^{n} P_i}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 where:
 - \( P_i \) is the closing price
 - \( n \) is the number of periods
@@ -21,17 +26,27 @@ where:
 The Exponential Moving Average gives more weight to recent prices, making it more responsive to new information.
 
 **Formula:**
-\[ \text{EMA} = \Big(\frac{P - \text{Previous EMA}}{K + 1}\Big) + \text{Previous EMA} \]
+<!-- formula-chart: ema -->
+
+\[ \mathrm{EMA} = \mathrm{EMA}_{\mathrm{prev}}+\frac{2}{K+1}\cdot(P-\mathrm{EMA}_{\mathrm{prev}}) \]
+
+{% include indicator_chart.html id="ema" %}
+
 where:
 - \( P \) is the current closing price
-- \( K \) is the smoothing [factor](../f/factor.md)
+- \(K\) is the number of candles in the EMA window.
 
 ### Relative Strength Index (RSI)
 
 The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md) is a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) that measures the speed and change of price movements. It oscillates between 0 and 100 and is typically used to identify [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions.
 
 **Formula:**
+<!-- formula-chart: rsi -->
+
 \[ \text{RSI} = 100 - \frac{100}{1 + \frac{\text{Average [Gain](../g/gain.md)}}{\text{Average Loss}}} \]
+
+{% include indicator_chart.html id="rsi" %}
+
 
 Traders use RSI by looking for readings above 70 indicating [overbought](../o/overbought.md) conditions, and readings below 30 indicating [oversold](../o/oversold.md) conditions.
 
@@ -63,7 +78,12 @@ The MACD is a [trend](../t/trend.md)-following [momentum](../m/momentum.md) [ind
 The [Stochastic Oscillator](../s/stochastic_oscillator.md) is a [momentum](../m/momentum.md) [indicator](../i/indicator.md) that compares a particular closing price to a [range](../r/range.md) of prices over a specific period. It oscillates between 0 and 100.
 
 **Formula:**
+<!-- formula-chart: StochasticOscillator -->
+
 \[ \%K = \frac{(C - L14)}{(H14 - L14)} \times 100 \]
+
+{% include indicator_chart.html id="StochasticOscillator" %}
+
 where:
 - \( C \) is the most recent closing price
 - \( L14 \) is the lowest price over the last 14 periods
@@ -96,7 +116,12 @@ The [Average Directional Index](../a/average_directional_index_(adx).md) is used
 The On-Balance [Volume](../v/volume.md) is a cumulative [volume](../v/volume.md)-based [indicator](../i/indicator.md) that measures buying and selling pressure.
 
 **Formula:**
+<!-- formula-chart: OnBalanceVolume -->
+
 \[ \text{OBV} = \text{Previous OBV} + \text{Current [Volume](../v/volume.md) (if price closes up)} \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 \[ \text{OBV} = \text{Previous OBV} - \text{Current [Volume](../v/volume.md) (if price closes down)} \]
 
 #### Chaikin Money Flow (CMF)

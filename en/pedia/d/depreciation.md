@@ -6,9 +6,7 @@ Depreciation is an [accounting method](../a/accounting_method.md) that allocates
 
 ### 1. Straight-Line Depreciation
 The straight-line method is the most straightforward and commonly used method. It distributes the cost of the [asset](../a/asset.md) equally across its [useful life](../u/useful_life.md). The formula for calculating straight-line depreciation is:
-```
-Annual Depreciation [Expense](../e/expense.md) = (Cost of [Asset](../a/asset.md) - [Salvage Value](../s/salvage_value.md)) / [Useful Life](../u/useful_life.md) of [Asset](../a/asset.md)
-```
+\[ \text{Annual Depreciation Expense} = (\text{Cost of Asset} - \text{Salvage Value}) / \text{Useful Life of Asset} \]
 - **Cost of [Asset](../a/asset.md)**: The initial purchase price of the [asset](../a/asset.md).
 - **[Salvage Value](../s/salvage_value.md)**: The estimated [value](../v/value.md) of the [asset](../a/asset.md) at the end of its [useful life](../u/useful_life.md).
 - **[Useful Life](../u/useful_life.md)**: The period over which the [asset](../a/asset.md) is expected to be used by the company.

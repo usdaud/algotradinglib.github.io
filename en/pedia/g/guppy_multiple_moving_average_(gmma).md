@@ -2,6 +2,8 @@
 
 Guppy [Multiple](../m/multiple.md) Moving Average (GMMA) is a [technical analysis](../t/technical_analysis.md) tool developed by the Australian [trader](../t/trader.md) Daryl Guppy. It is designed to analyze the behavior of two groups of moving averages—one representing the short-term traders and the other representing long-term investors. The GMMA provides valuable insights into the strength and direction of the current [trend](../t/trend.md), as well as potential breakouts and reversals.
 
+{% include indicator_chart.html id="GuppyMultipleMovingAverage" %}
+
 ## Concept and Purpose
 
 The core idea behind the GMMA is to combine [multiple](../m/multiple.md) moving averages to create a comprehensive view of [market sentiment](../m/market_sentiment.md). By observing the interaction between short-term and long-term moving averages, traders can better understand [market dynamics](../m/market_dynamics.md) and make more informed trading decisions. The GMMA is particularly useful for identifying trends, spotting reversals, and timing entries and exits.

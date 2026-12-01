@@ -44,15 +44,25 @@ One of the most common methods for constructing the zero curve is bootstrapping.
 ### Discount Factor and Spot Rate
 
 The relationship between the [discount](../d/discount.md) [factor](../f/factor.md) \(D(t)\) and the [spot rate](../s/spot_rate.md) \(r(t)\) is given by:
-\[ D(t) = e^{-r(t) \cdot t} \]
+<!-- formula-chart: spot-curve-discounting -->
+
+\[ D(t)=e^{-r_c(t)t}=(1+y(t))^{-t},\qquad r_c(t)=\ln(1+y(t)) \]
 
 ### Bootstrapping Equations
 
 For a [zero-coupon bond](../z/zero-coupon_bond.md) maturing at time \(T\),
-\[ P(T) = \frac{F}{(1 + r(T))^T} \]
+<!-- formula-chart: spot-curve-discounting -->
+
+\[ P_{\rm zero}(T)=F D(T) \]
 
 For a coupon-bearing [bond](../b/bond.md), the [yield](../y/yield.md) is derived by solving:
-\[ P = \sum_{t=1}^{T} \frac{C}{(1 + r(t))^t} + \frac{F}{(1 + r(T))^T} \]
+<!-- formula-chart: spot-curve-discounting -->
+
+\[ P=\sum_{i=1}^n CF_i D(t_i),\qquad D(t_i)=(1+y(t_i))^{-t_i} \]
+
+{% include formula_chart.html id="spot-curve-discounting" %}
+
+Use the continuous rate or the equivalent annual effective yield in the chart. Each payment is discounted at its own maturity.
 
 where \(P\) is the [bond](../b/bond.md) price, \(C\) is the coupon [payment](../p/payment.md), and \(F\) is the [face value](../f/face_value.md).
 

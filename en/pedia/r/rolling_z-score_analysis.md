@@ -6,7 +6,12 @@ Rolling [Z-Score Analysis](../z/z-score_analysis.md) is a statistical method wid
 
 A [Z-Score](../z/z-score.md), also known as a standard score, quantifies the number of standard deviations a particular data point is from the mean of a dataset. It is calculated as follows:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{(X - \mu)}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 Where:
 - \( Z \) is the [Z-Score](../z/z-score.md).
@@ -23,6 +28,8 @@ A Rolling [Z-Score](../z/z-score.md) applies the standard [Z-Score](../z/z-score
 ### Formula
 
 The formula for the Rolling [Z-Score](../z/z-score.md) is:
+
+<!-- formula-chart: RollingPriceZScore -->
 
 \[ Z_{t} = \frac{(X_{t} - \mu_{t,n})}{\sigma_{t,n}} \]
 

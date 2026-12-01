@@ -12,7 +12,7 @@ The goal of stochastic approximation is to find a parameter \( \[theta](../t/the
 
 The original Robbins-Monro algorithm is a classic example of stochastic approximation. The algorithm's iteratively updates an estimate of \( \[theta](../t/theta.md) \) through the recursion:
 
-\[ \theta_{t+1} = \theta_t - \gamma_t Y_t, \]
+\[ \theta_{t+1} = \theta_t - \gamma_t\cdot Y_t, \]
 
 where \( \gamma_t \) is a step size that typically decreases over time.
 

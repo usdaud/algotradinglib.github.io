@@ -12,7 +12,11 @@ Discounted [Cash Flow](../c/cash_flow.md) (DCF) analysis is a method used to est
 3. **Projection Period**: Future periods over which the cash flows [will](../w/will.md) be projected.
 
 ### Formula
-\[ \text{DCF} = \sum \left( \frac{\text{FCF}_t}{(1 + r)^t} \right) \]
+<!-- formula-chart: discounted-cash-flow-value -->
+
+\[ V=\sum_{t=1}^{n}\frac{CF_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" inputs='{"valuationTerminalValue":0}' %}
 where \( FCF_t \) is the free [cash flow](../c/cash_flow.md) at time \( t \), and \( r \) is the [discount rate](../d/discount_rate.md).
 
 ### Integration in Algorithmic Trading
@@ -76,7 +80,11 @@ Algorithms can be programmed to:
 [Option pricing models](../o/option_pricing_models.md), such as the [Black-Scholes model](../b/black-scholes_model.md), are essential in valuing financial [derivatives](../d/derivatives.md). These models use mathematical formulas to compute the [expected value](../e/expected_value.md) of [options](../o/options.md) based on various factors like [underlying asset](../u/underlying_asset.md) price, [volatility](../v/volatility.md), time to expiration, and [risk](../r/risk.md)-free [interest](../i/interest.md) rates.
 
 ### Black-Scholes Model
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - Xe^{-rt} N(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
+
 where \( C \) is the [call option](../c/call_option.md) price, \( S_0 \) is the current stock price, \( X \) is the [strike price](../s/strike_price.md), \( r \) is the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md), \( T \) is the time to expiration, and \( N \) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md).
 
 ### Integration in Algorithmic Trading

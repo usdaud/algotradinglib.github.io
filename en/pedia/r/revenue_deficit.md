@@ -37,7 +37,9 @@ Several factors can lead to a [revenue](../r/revenue.md) [deficit](../d/deficit.
 It is crucial to differentiate between [revenue](../r/revenue.md) [deficit](../d/deficit.md) and [fiscal deficit](../f/fiscal_deficit.md), as both measure different aspects of a government's [financial health](../f/financial_health.md):
 - **[Fiscal Deficit](../f/fiscal_deficit.md)**: Represents the total borrowing requirements of the government and is calculated as the difference between total expenditure (both [revenue](../r/revenue.md) and [capital](../c/capital.md)) and total [receipts](../r/receipt.md) (excluding borrowings).
 
-\[ \text{[Fiscal Deficit](../f/fiscal_deficit.md)} = \text{Total Expenditure} - \text{Total [Receipts](../r/receipt.md)} (excluding borrowings) \]
+<!-- formula-inputs: {"inputs":{"E":500,"R":460}} -->
+
+\[ \mathrm{FD}=E-R \]
 
 - **[Revenue](../r/revenue.md) [Deficit](../d/deficit.md)**: Focuses strictly on [revenue](../r/revenue.md)-related expenditures and [receipts](../r/receipt.md).
 

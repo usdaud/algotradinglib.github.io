@@ -50,7 +50,7 @@ Consider a company with the following financial data:
 
 Using the formula:
 
-\[ \text{Average Collection Period} = \frac{200,000 \times 365}{1,200,000} = 60.83 \text{ days} \]
+\[ \text{Average Collection Period} = \frac{200,000 \times 365}{1,200,000} \approx 60.83 \text{ days} \]
 
 This means it takes, on average, approximately 61 days for the company to collect payments from its customers.
 

@@ -10,7 +10,7 @@ Quarterly [earnings](../e/earnings.md) growth compares the net [income](../i/inc
 
 For example, if a company reports net [earnings](../e/earnings.md) of $5 million in Q2 of 2023 and had [earnings](../e/earnings.md) of $4 million in Q2 of 2022, the quarterly [earnings](../e/earnings.md) growth would be:
 
-\[ \text{Quarterly [Earnings](../e/earnings.md) Growth} = \left( \frac{5,000,000 - 4,000,000}{4,000,000} \right) \times 100 = 25\% \]
+\[ \text{Quarterly [Earnings](../e/earnings.md) Growth} = \left( \frac{5,000,000 - 4,000,000}{4,000,000} \right) \times 100\% = 25\% \]
 
 ## Importance in Financial Analysis
 

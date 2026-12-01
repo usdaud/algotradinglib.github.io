@@ -10,7 +10,11 @@ The Fourier Transform is the backbone of spectral methods. It transforms a time-
 
 Mathematically, the DFT of a sequence \( x_n \) of length \( N \) is given by:
 
+<!-- formula-chart: discrete-spectrum -->
+
 \[ X_k = \sum_{n=0}^{N-1} x_n e^{-i 2 \pi \frac{k n}{N}} \]
+
+{% include formula_chart.html id="discrete-spectrum" %}
 
 Where:
 - \( X_k \) are the frequency components.

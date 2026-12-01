@@ -40,7 +40,7 @@ To compute the paid-up [capital](../c/capital.md), one needs to sum the [par val
 
 For instance, if a company issues 1,000 [shares](../s/shares.md) with a [par value](../p/par_value.md) of $1 each at a price of $5 per share, the paid-up [capital](../c/capital.md) would be:
 
-\[ \text{Paid-Up [Capital](../c/capital.md)} = (1,000 \times 1) + (1,000 \times 4) = $5,000 \]
+\[ \text{Paid-Up [Capital](../c/capital.md)} = (1,000 \times 1) + (1,000 \times 4) = \$5,000 \]
 
 ## Paid-Up Capital vs. Authorized Capital
 

@@ -60,7 +60,9 @@ An essential distinction in [financial analysis](../f/financial_analysis.md) is 
 where \( r \) is the [real interest rate](../r/real_interest_rate.md) and \( \pi_e \) is the expected [inflation](../i/inflation.md) rate.
 
 The Fisher Equation provides a more exact relationship:
-\[ (1 + i) = (1 + r) (1 + \pi_e) \]
+<!-- formula-inputs: {"inputs":{"r":0.03,"π_e":0.02},"result_format":"percent"} -->
+
+\[ i=r+\pi_e+r\cdot\pi_e \]
 
 ## Determinants of Nominal Interest Rate
 

@@ -28,9 +28,11 @@
  \]
 
 - **[Yield to Maturity](../y/yield_to_maturity.md) (YTM)**:
- \[
- \text{YTM} = \sqrt[n]{\frac{C + \frac{F - P}{n}}{\frac{F + P}{2}}}
- \]
+<!-- formula-chart: annual-coupon-yield -->
+
+\[ 0=-P+\sum_{t=1}^n\frac{C}{(1+y)^t}+\frac{F}{(1+y)^n} \]
+
+{% include formula_chart.html id="annual-coupon-yield" model="periodic-irr" inputs='{"cashFlows":"-900\n50\n50\n50\n50\n50\n50\n50\n50\n50\n1050"}' %}
  Where \(C\) is the annual coupon [payment](../p/payment.md), \(F\) is the [face value](../f/face_value.md) of the [bond](../b/bond.md), \(P\) is the price of the [bond](../b/bond.md), and \(n\) is the years to [maturity](../m/maturity.md).
 
 - **[Yield Spread](../y/yield_spread.md)**:

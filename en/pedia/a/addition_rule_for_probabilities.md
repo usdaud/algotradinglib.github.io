@@ -12,7 +12,9 @@ One of the simplest cases of the Addition Rule is when we are dealing with mutua
 
 For two mutually exclusive events \( A \) and \( B \), the Addition Rule states:
 
-\[ P(A \text{ or } B) = P(A) + P(B) \]
+<!-- formula-chart: event-union-die -->
+
+\[ P(A\cup B)=P(A)+P(B) \]
 
 Here, \( P(A \text{ or } B) \) is the probability that either event \( A \) or event \( B \) occurs. Since the events are mutually exclusive, \( P(A \text{ and } B) = 0 \).
 
@@ -25,13 +27,19 @@ Consider the roll of a fair six-sided die. Let \( A \) be the event that the out
 
 Since these events cannot happen simultaneously, they are mutually exclusive. The probability of rolling either a 2 or a 4 is:
 
-\[ P(A \text{ or } B) = P(A) + P(B) = \frac{1}{6} + \frac{1}{6} = \frac{1}{3} \]
+<!-- formula-chart: event-union-die -->
+
+\[ P(A\cup B)=\frac{1}{6}+\frac{1}{6}=\frac{1}{3} \]
+
+{% include formula_chart.html id="event-union-die" model="event-union" inputs='{"eventsOnlyA":1,"eventsOnlyB":1,"eventsBoth":0,"eventsNeither":4}' %}
 
 ## Addition Rule for Non-Mutually Exclusive Events
 
 When events are not mutually exclusive, meaning they can occur simultaneously, the Addition Rule must be adjusted by subtracting the probability of both events occurring together. For two events \( A \) and \( B \):
 
-\[ P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B) \]
+<!-- formula-chart: event-union -->
+
+\[ P(A\cup B)=P(A)+P(B)-P(A\cap B) \]
 
 This formula accounts for the overlap where both events occur simultaneously.
 
@@ -48,7 +56,11 @@ Since the queen of hearts is both a heart and a queen, the events \( A \) and \(
 
 Using the Addition Rule for non-mutually exclusive events:
 
-\[ P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B) = \frac{1}{4} + \frac{1}{13} - \frac{1}{52} = \frac{13}{52} + \frac{4}{52} - \frac{1}{52} = \frac{16}{52} = \frac{4}{13} \]
+<!-- formula-chart: event-union -->
+
+\[ P(A\cup B)=\frac{13+4-1}{52}=\frac{4}{13} \]
+
+{% include formula_chart.html id="event-union" %}
 
 ## Practical Applications in Algorithmic Trading
 
@@ -79,7 +91,11 @@ Assuming these signals are independent, the occurrence of both signals can be ca
 
 Using the adjusted Addition Rule for non-mutually exclusive events, the probability that at least one of the indicators suggests a buy is:
 
-\[ P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B) = 0.3 + 0.4 - 0.12 = 0.58 \]
+<!-- formula-chart: event-union-market -->
+
+\[ P(A\cup B)=0.30+0.40-0.12=0.58 \]
+
+{% include formula_chart.html id="event-union-market" model="event-union" inputs='{"eventsOnlyA":18,"eventsOnlyB":28,"eventsBoth":12,"eventsNeither":42}' %}
 
 This information allows traders to automate decisions on executing trades based on a more comprehensive view of potential [market](../m/market.md) signals.
 

@@ -15,22 +15,32 @@ Realized [volatility](../v/volatility.md) measures the historical fluctuations o
 #### Calculation Methods
 
 1. **[Standard Deviation](../s/standard_deviation.md) of Returns**:
- - The simplest method to calculate realized [volatility](../v/volatility.md) is to compute the [standard deviation](../s/standard_deviation.md) of [logarithmic returns](../l/logarithmic_returns.md) of the [asset](../a/asset.md) over a specified period.
+ - The sample [standard deviation](../s/standard_deviation.md) estimates the dispersion of the [logarithmic returns](../l/logarithmic_returns.md) around their mean.
 
  - Formula:
+ <!-- formula-chart: RealizedVolatilityMeasures -->
+
  \[
  \sigma = \sqrt{\frac{1}{N-1} \sum_{i=1}^{N} (r_i - \bar{r})^2}
  \]
- where \( \sigma \) is the realized [volatility](../v/volatility.md), \( \bar{r} \) is the mean [return](../r/return.md), \( r_i \) is the [return](../r/return.md) on day \( i \), and \( N \) is the number of observations.
+ Here \( \bar{r} \) is the mean log return, \( r_i \) is the log return on day \( i \), and \( N \) is the number of observations.
 
 2. **High-Low [Range](../r/range.md) Measures**:
  - An alternative approach involves using intraday high and low prices to compute [volatility](../v/volatility.md), such as the Parkinson or Garman-Klass estimators. These methods can provide a more accurate estimate of [volatility](../v/volatility.md) by [accounting](../a/accounting.md) for the [range](../r/range.md) within each trading day.
 
- - Parkinson Estimator:
+ - Parkinson's variance estimator:
+ <!-- formula-chart: RealizedVolatilityMeasures -->
+
  \[
- \sigma_P = \frac{1}{N} \sum_{i=1}^{N} \left( \ln \frac{H_i}{L_i} \right)^2
+ \sigma_P^2 = \frac{1}{4N\ln(2)} \sum_{i=1}^{N} \left(\ln\left(\frac{H_i}{L_i}\right)\right)^2
  \]
- where \( H_i \) and \( L_i \) are the high and low prices on day \( i \), respectively.
+ Here \( H_i \) and \( L_i \) are the high and low prices on day \( i \). The square root gives the volatility estimate. [Parkinson's paper](https://www-2.rotman.utoronto.ca/~kan/3032/pdf/FinancialAssetReturns/Parkinson_JB_1980.pdf)
+
+### Comparison on BTC/USD
+
+The chart uses a rolling window of daily observations. For \(D\) observations per year, it plots \(100\sigma\sqrt{D}\), \(100\sigma_P\sqrt{D}\), \(100\sqrt{D\,RV/N}\), and \(100\sqrt{D\,BV/(N-1)}\) on the same annualized percentage scale. The next sections define \(RV\) and \(BV\).
+
+{% include indicator_chart.html id="RealizedVolatilityMeasures" %}
 
 #### Data Frequency and Sample Period
 
@@ -87,32 +97,40 @@ Several advanced techniques have been developed to enhance the accuracy and robu
  - Realized variance involves summing squared returns over a certain period. Bipower variation uses absolute returns to account for jumps and better estimate continuous variation components.
 
  - Formula for Realized Variance:
+ <!-- formula-chart: RealizedVolatilityMeasures -->
+
  \[
  RV_t = \sum_{i=1}^{N} r_{t,i}^2
  \]
  where \( RV_t \) is the realized variance on day \( t \), and \( r_{t,i} \) is the [return](../r/return.md) in intraday interval \( i \).
 
  - Formula for Bipower Variation:
+ <!-- formula-chart: RealizedVolatilityMeasures -->
+
  \[
- BV_t = \sum_{i=2}^{N} |r_{t,i-1}| \cdot |r_{t,i}|
+ BV_t = \frac{\pi}{2}\sum_{i=2}^{N} |r_{t,i-1}| \cdot |r_{t,i}|
  \]
+ The factor \(\pi/2\) normalizes the product of adjacent absolute returns. [Barndorff-Nielsen and Shephard's paper](https://doi.org/10.1093/jjfinec/nbh001)
 
-2. **Multivariate Models**:
- - Multivariate extensions, such as dynamic conditional [correlation](../c/correlation.md) (DCC) models, capture the time-varying [correlation](../c/correlation.md) between [multiple](../m/multiple.md) assets, improving [portfolio risk management](../p/portfolio_risk_management.md) and [trading strategies](../t/trading_strategies.md).
+#### Dynamic conditional correlation
 
- - DCC Model:
- \[
- Q_t = (1 - a - b)Q + a (r_{t-1}r_{t-1}^T) + b Q_{t-1}
- \]
- where \( Q_t \) is the [covariance](../c/covariance.md) matrix, and \( a \) and \( b \) are parameters.
+The DCC recursion updates the auxiliary matrix from standardized return shocks. After normalizing its diagonal, the off-diagonal entries are conditional correlations. Here the BTC/USD and ETH/USD training window sets the starting matrix. [Engle’s DCC formulation](https://faculty.washington.edu/ezivot/econ589/EngleDCCJBES.pdf)
 
-3. **Integrated [Volatility](../v/volatility.md)**:
- - Uses finer time intervals to capture aggregate [return](../r/return.md) variation. Methods like pre-averaging can smooth out [noise](../n/noise.md) and provide [robust](../r/robust.md) [volatility](../v/volatility.md) estimates.
+<!-- formula-chart: DynamicConditionalCorrelation -->
 
- - Pre-averaging Method:
- \[
- IV_t = \sum_{i=1}^{N} \left( \frac{1}{h} \sum_{j=i}^{i+h-1} r_{t,j} \right)^2
- \]
+\[ Q_t=(1-a-b)\overline Q+a\,z_{t-1}z_{t-1}^{\top}+bQ_{t-1},\qquad R_t=\operatorname{diag}(Q_t)^{-1/2}Q_t\operatorname{diag}(Q_t)^{-1/2} \]
+
+{% include indicator_chart.html id="DynamicConditionalCorrelation" %}
+
+#### Pre-averaging
+
+The pre-averaging example smooths adjacent log returns with tent weights. The correction uses the squared differences of consecutive weights and the realized variance. The formula uses finite-grid weights and equal spacing between observations. [Pre-averaging formulation](https://www.stat.uchicago.edu/~mykland/paperlinks/preaveraging.pdf)
+
+<!-- formula-chart: RealizedPreaveraging -->
+
+\[ \bar r_i=\sum_{j=1}^{k-1}g_j r_{i+j},\quad g_j=\min(j/k,1-j/k),\qquad \widehat V_{\mathrm{PA}}=\frac{\sum_{i=0}^{M-1}\bar r_i^2-\frac{M}{2n}\bigl[\sum_{j=0}^{k-1}(g_{j+1}-g_j)^2\bigr]RV_t}{\sum_{j=1}^{k-1}g_j^2},\quad M=n-k+2 \]
+
+{% include indicator_chart.html id="RealizedPreaveraging" interval="4h" %}
 
 ### Tools and Resources for Realized Volatility
 

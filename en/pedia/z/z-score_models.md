@@ -8,7 +8,12 @@
 
 The [z-score](../z/z-score.md) \( Z \) is calculated using the formula:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{(X - \mu)}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 where:
 - \( X \) is the [value](../v/value.md) being tested

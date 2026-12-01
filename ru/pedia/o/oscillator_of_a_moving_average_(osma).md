@@ -2,11 +2,14 @@
 
 Осциллятор скользящего среднего (OsMA) — это инструмент технического анализа, используемый в первую очередь в области торговли на финансовых рынках для понимания моментума и направления рыночного тренда. Он помогает трейдерам и аналитикам идентифицировать периоды, когда рынок перекуплен или перепродан, сигнализируя о потенциальных точках входа и выхода в сделках. OsMA получен из индикатора схождения/расхождения скользящих средних (MACD), предоставляя дополнительные сведения о рыночных условиях.
 
+{% include indicator_chart.html id="OscillatorOfMovingAverage" %}
+
 ## Что такое OsMA?
 
 OsMA — это, по сути, разница между MACD и его сигнальной линией. Это означает, что он рассчитывается как:
 
-\[ \text{OsMA} = \text{MACD} - \text{Сигнальная линия} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{OsMA}_t = \mathrm{MACD}_t-\mathrm{Signal}_t \]
 
 Где:
 - **MACD** — это разница между 12-периодной экспоненциальной скользящей средней (EMA) и 26-периодной EMA.
@@ -19,17 +22,24 @@ OsMA по существу количественно определяет ра�
 Для расчета OsMA следуйте этим шагам:
 
 1. **Рассчитайте линию MACD**:
- \[ \text{Линия MACD} = \text{EMA}_{12} - \text{EMA}_{26} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
 
 2. **Рассчитайте сигнальную линию**:
- \[ \text{Сигнальная линия} = \text{EMA}_{9} \text{ линии MACD} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 3. **Рассчитайте OsMA**:
  \[ \text{OsMA} = \text{Линия MACD} - \text{Сигнальная линия} \]
 
 Эти расчеты требуют понимания экспоненциальных скользящих средних (EMA). EMA рассчитывается как:
 
-\[ \text{EMA}_t = \left( \frac{Цена_t - EMA_{t-1}}{N + 1} \right) + EMA_{t-1} \]
+<!-- formula-chart: ExponentialMovingAverage -->
+\[ \operatorname{EMA}_{n,t} = \operatorname{EMA}_{n,t-1}+\frac{2}{n+1}\cdot(C_t-\operatorname{EMA}_{n,t-1}) \]
+
+{% include indicator_chart.html id="ExponentialMovingAverage" length="12" %}
 
 Где:
 - \( Цена_t \) — цена закрытия в момент времени \( t \)

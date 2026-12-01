@@ -31,7 +31,11 @@ Under the standardized approach, different types of assets are assigned fixed [r
 
 To calculate RWAs under this approach, the formula is:
 
+<!-- formula-chart: weighted-products -->
+
 \[ RWAs = \sum_{i=1}^{n} (Asset_{i} \times RiskWeight_{i}) \]
+
+{% include formula_chart.html id="weighted-products" %}
 
 ### Internal Ratings-Based (IRB) Approach
 
@@ -55,14 +59,14 @@ Suppose a [bank](../b/bank.md) holds the following assets:
 
 The RWA would be calculated as follows:
 
-\[
-\begin{align*}
+<!-- formula-chart: weighted-products -->
+
+\[ \begin{align*}
 RWA_{gov} & = \$1,000,000 \times 0\% = \$0 \\
 RWA_{corp} & = \$500,000 \times 100\% = \$500,000 \\
 RWA_{mort} & = \$300,000 \times 50\% = \$150,000 \\
 Total\, RWAs & = \$0 + \$500,000 + \$150,000 = \$650,000
-\end{align*}
-\]
+\end{align*} \]
 
 ### Example Calculation Using IRB Approach
 

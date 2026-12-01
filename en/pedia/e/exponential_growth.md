@@ -4,7 +4,7 @@ Exponential growth is a fundamental concept in various scientific disciplines, i
 
 The general form of the exponential growth formula is:
 
-\[ P(t) = P_0 \times e^{rt} \]
+\[ P(t) = P_0 \times e^{r\cdot t} \]
 
 where:
 - \( P(t) \) is the quantity at time \( t \),
@@ -80,7 +80,11 @@ The amount of [market](../m/market.md) data generated and the processing power r
 ### 1. Differential Equations
 Exponential growth can be described by the differential equation:
 
-\[ \frac{dP}{dt} = rP \]
+<!-- formula-chart: compound-interest -->
+
+\[ \frac{dP}{dt}=rP,\qquad P(t)=P(0)e^{rt} \]
+
+{% include formula_chart.html id="compound-interest" %}
 
 This equation states that the rate of change of \( P \) with respect to time \( t \) is proportional to \( P \).
 

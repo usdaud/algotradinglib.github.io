@@ -8,9 +8,12 @@ The High [Beta](../b/beta.md) [Index](../i/index_instrument.md) is a type of sto
 
 [Beta](../b/beta.md) (β) is a numerical [value](../v/value.md) that measures the fluctuations of a stock relative to changes in the overall [stock market](../s/stock_market.md). The formula for calculating [beta](../b/beta.md) is:
 
+<!-- formula-chart: RollingBeta -->
 \[
 \[beta](../b/beta.md) = \frac{\text{[covariance](../c/covariance.md)}(\text{stock}, \text{[market](../m/market.md)})}{\text{variance}(\text{[market](../m/market.md)})}
 \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 ### Interpretation
 

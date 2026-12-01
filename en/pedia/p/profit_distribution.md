@@ -27,7 +27,11 @@ Profits are allocated based on [performance metrics](../p/performance_metrics.md
 ### Formulas and Calculations
 
 #### Simple Proportional Distribution Formula
-\[ \text{[Profit](../p/profit.md) Share}_{i} = \frac{\text{Investment}_{i}}{\sum \text{Investments}} \times \text{Total Profits} \]
+<!-- formula-inputs: {"inputs":{"C_i":200000,"C":1000000,"G":75000}} -->
+
+\[ D_i=(C_i/C)\cdot G \]
+
+Enter the selected contribution \(C_i\), total capital contributed \(C\), and profit \(G\) available to distribute.
 
 In this formula,
 - \( \text{[Profit](../p/profit.md) Share}_{i} \) is the share of profits for the \( i^{th} \) [investor](../i/investor.md),

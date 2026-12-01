@@ -18,11 +18,17 @@
 
 Основная идея вейвлет-декомпозиции может быть математически описана с использованием дилатации и сдвига материнского вейвлета ψ(t):
 
+<!-- formula-chart: continuous-wavelet -->
+
 \[ \psi_{a,b}(t) = \frac{1}{\sqrt{a}} \psi\left(\frac{t - b}{a}\right) \]
+
+{% include formula_chart.html id="continuous-wavelet" %}
 
 где \( a \) - параметр масштабирования, а \( b \) - параметр сдвига.
 
 Вейвлет-преобразование сигнала f(t) определяется как:
+
+<!-- formula-chart: continuous-wavelet -->
 
 \[ \text{Wf}(a,b) = \int_{-\infty}^{\infty} f(t) \overline{\psi_{a,b}(t)} dt \]
 
@@ -43,7 +49,13 @@
 
 Математически:
 
+<!-- formula-chart: haar-decomposition -->
+
 \[ cA_{i+1}[n] = \sum_{k} h[k - 2n] cA_i[k] \]
+
+{% include formula_chart.html id="haar-decomposition" %}
+<!-- formula-chart: haar-decomposition -->
+
 \[ cD_{i+1}[n] = \sum_{k} g[k - 2n] cA_i[k] \]
 
 где \( cA_i \) и \( cD_i \) представляют коэффициенты приближения и детализации на уровне i, а h[k] и g[k] - коэффициенты фильтра нижних и высоких частот.

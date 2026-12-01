@@ -24,7 +24,11 @@ Different [risk](../r/risk.md) weights are assigned to these [asset](../a/asset.
 ### 2.3. Total RWA Calculation
 
 The total RWAs are calculated by multiplying the weight of each [asset class](../a/asset_class.md) by the [value](../v/value.md) of assets within that class and summing the total across all categories. The formula can be represented as:
-\[ \text{Total RWA} = \sum (\text{[Asset](../a/asset.md) [Value](../v/value.md)} \times \text{[Risk](../r/risk.md) Weight}) \]
+<!-- formula-chart: weighted-products -->
+
+\[ \text{Total RWA} = \sum (\text{Asset Value} \times \text{Risk Weight}) \]
+
+{% include formula_chart.html id="weighted-products" %}
 
 ## 3. Regulatory Framework
 

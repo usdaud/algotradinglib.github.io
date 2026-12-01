@@ -10,27 +10,29 @@ In the context of [algorithmic trading](../a/algorithmic_trading.md) and [quanti
 
 ARCH models assume that the variance of the current [error term](../e/error_term.md), conditional on past information, is a function of past squared error terms. Mathematically, an ARCH(q) model is expressed as:
 
-\[
-\sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \alpha_2 \epsilon_{t-2}^2 + \cdots + \alpha_q \epsilon_{t-q}^2
-\]
+<!-- formula-chart: ArchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}\alpha_i\cdot\epsilon_{t-i}^2 \]
+
+{% include indicator_chart.html id="ArchVolatility" %}
 
 where:
 - \(\sigma_t^2\) is the conditional variance at time \(t\).
-- \(\alpha_0, \alpha_1, \ldots, \alpha_q\) are model parameters.
+- \(\omega,\alpha_1,\ldots,\alpha_q\) are model parameters.
 - \(\epsilon_{t-1}, \epsilon_{t-2}, \ldots, \epsilon_{t-q}\) are past error terms.
 
 ### GARCH Models
 
 [GARCH models](../g/garch_models.md) generalize the ARCH models by incorporating lagged conditional variances. A GARCH(p, q) model is defined as:
 
-\[
-\sigma_t^2 = \alpha_0 + \sum_{i=1}^{q} \alpha_i \epsilon_{t-i}^2 + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^2
-\]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}\alpha_i\cdot\epsilon_{t-i}^2+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 where:
 - \(\beta_j\) are model parameters that capture the impact of past conditional variances.
 
-[GARCH models](../g/garch_models.md) are particularly powerful because they incorporate both the autoregressive (ARCH) and moving average (GARCH) components, making them suitable for capturing a wide [range](../r/range.md) of [volatility](../v/volatility.md) dynamics observed in [financial time series](../f/financial_time_series.md).
+The model combines lagged squared shocks and lagged forecasts of conditional variance. [Bollerslev’s GARCH model](https://doi.org/10.1016/0304-4076%2886%2990063-1)
 
 ## GARCH Filtering in Algorithmic Trading
 
@@ -58,35 +60,41 @@ While the basic GARCH model is useful, several extensions have been developed to
 
 EGARCH, proposed by Daniel Nelson in 1991, allows for asymmetry in the [volatility](../v/volatility.md) response to shocks. The model is specified in logarithmic form, ensuring positive [volatility](../v/volatility.md) without imposing non-negativity constraints on the parameters.
 
-\[
-\log(\sigma_t^2) = \alpha_0 + \sum_{i=1}^{q} \alpha_i \left( \frac{\epsilon_{t-i}}{\sigma_{t-i}} \right) + \sum_{j=1}^{p} \beta_j \log(\sigma_{t-j}^2)
-\]
+<!-- formula-chart: EgarchVolatility -->
+\[ \ln(\sigma_t^2)=\omega+\sum_{i=1}^{q}\left[\alpha_i\cdot(|z_{t-i}|-\sqrt{2/\pi})+\gamma_i\cdot z_{t-i}\right]+\sum_{j=1}^{p}\beta_j\cdot\ln(\sigma_{t-j}^2) \]
+
+Here \(z_{t-i}=\epsilon_{t-i}/\sigma_{t-i}\). Under standard normal innovations, the centering constant is \(\mathbb E|z|=\sqrt{2/\pi}\). [Nelson’s EGARCH model](https://doi.org/10.2307/2938260)
+
+{% include indicator_chart.html id="EgarchVolatility" %}
 
 ### GJR-GARCH
 
 The GJR-GARCH model, named after Glosten, Jagannathan, and Runkle, introduces an additional term to capture asymmetries in the [volatility](../v/volatility.md) process.
 
-\[
-\sigma_t^2 = \alpha_0 + \sum_{i=1}^{q} (\alpha_i + \gamma_i I_{t-i}) \epsilon_{t-i}^2 + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^2
-\]
+<!-- formula-chart: GjrGarchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}(\alpha_i+\gamma_i\cdot I_{t-i})\cdot\epsilon_{t-i}^2+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^2 \]
+
+{% include indicator_chart.html id="GjrGarchVolatility" %}
 
 where \(I_{t-i}\) is an [indicator](../i/indicator.md) function that equals 1 if \(\epsilon_{t-i} < 0\) and 0 otherwise.
 
-### TGARCH (Threshold GARCH)
+### Equivalent threshold form
 
-TGARCH, also known as GARCH with threshold effects, is another model that allows for different impacts of positive and negative shocks on [volatility](../v/volatility.md).
+The same GJR-GARCH variance can be written using the squared negative part of the residual. [Glosten, Jagannathan and Runkle](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x)
 
-\[
-\sigma_t^2 = \alpha_0 + \sum_{i=1}^{q} [\alpha_i \epsilon_{t-i}^2 + \gamma_i \max(0, -\epsilon_{t-i})^2] + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^2
-\]
+<!-- formula-chart: GjrGarchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}\left[\alpha_i\cdot\epsilon_{t-i}^2+\gamma_i\cdot\max(0,-\epsilon_{t-i})^2\right]+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^2 \]
 
 ### APARCH (Asymmetric Power ARCH)
 
 APARCH models, introduced by Ding, Granger, and Engle, allow for both asymmetry and a flexible power parameter, [offering](../o/offering.md) more flexibility in capturing the dynamics of [volatility](../v/volatility.md).
 
-\[
-\sigma_t^\delta = \alpha_0 + \sum_{i=1}^{q} [\alpha_i (|\epsilon_{t-i}| + \gamma_i \epsilon_{t-i})^\delta] + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^\delta
-\]
+<!-- formula-chart: AparchVolatility -->
+\[ \sigma_t^\delta=\omega+\sum_{i=1}^{q}\alpha_i\cdot(|\epsilon_{t-i}|-\gamma_i\cdot\epsilon_{t-i})^\delta+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^\delta \]
+
+With this sign convention, a positive \(\gamma_i\) increases the effect of a negative shock of the same absolute size. [Ding, Granger and Engle’s APARCH model](https://doi.org/10.1016/0927-5398%2893%2990006-D)
+
+{% include indicator_chart.html id="AparchVolatility" %}
 
 ## Case Studies and Practical Examples
 

@@ -2,6 +2,8 @@
 
 ### Overview
 
+{% include indicator_chart.html id="KeltnerChannels" %}
+
 Keltner Channels are [volatility](../v/volatility.md)-based envelopes that are set above and below an exponential moving average (EMA). The channels are typically plotted on a price chart to identify [overbought](../o/overbought.md) and [oversold](../o/oversold.md) levels relative to a moving average. This [technical analysis](../t/technical_analysis.md) tool helps traders determine the [trend](../t/trend.md) direction, potential [reversal](../r/reversal.md) points, and [trade](../t/trade.md) entries based on [price momentum](../p/price_momentum.md) and [volatility](../v/volatility.md).
 
 ### History and Origin

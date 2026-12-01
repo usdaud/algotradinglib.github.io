@@ -2,12 +2,15 @@
 
 The 10-period Simple Moving Average (SMA) is a common and fundamental [technical analysis](../t/technical_analysis.md) tool used in [algorithmic trading](../a/algorithmic_trading.md). It is a type of moving average, which is a statistical calculation used to analyze data points by creating a series of averages of different subsets of the complete data set. The 10-period SMA specifically helps traders determine the average price of an [asset](../a/asset.md) over the last 10 periods, be that 10 days, 10 hours, or any other time frames depending on the chart's setup.
 
+{% include indicator_chart.html id="sma" length="10" %}
+
 ## Understanding Moving Averages
 
 A moving average smoothes out price data to create a single flowing line, making it easier to identify the direction of the [market](../m/market.md) [trend](../t/trend.md). In the case of a simple moving average, each of the prices over a specified period is [weighted](../w/weighted.md) equally. The 10-period SMA is calculated by adding the closing prices of the [asset](../a/asset.md) over the last 10 periods and then dividing the sum by 10.
 
 ### Formula for 10-Period SMA
 
+<!-- formula-chart: sma -->
 \[ \text{SMA} = \frac{\sum_{n=1}^{10} P_n}{10} \]
 
 Where:
@@ -18,15 +21,23 @@ Where:
 
 Imagine the closing prices of a stock over the last 10 days are as follows:
 
+<!-- formula-chart: moving-average-sample -->
+
 \[ 20, 21, 22, 23, 24, 25, 26, 27, 28, 29 \]
 
 To calculate the 10-period SMA, sum these prices:
+
+<!-- formula-chart: moving-average-sample -->
 
 \[ 20 + 21 + 22 + 23 + 24 + 25 + 26 + 27 + 28 + 29 = 245 \]
 
 Then divide by the number of periods (10):
 
+<!-- formula-chart: moving-average-sample -->
+
 \[ \text{10-Period SMA} = \frac{245}{10} = 24.5 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[20,21,22,23,24,25,26,27,28,29],"sampleAverageLength":10,"sampleAverageKind":"sampleSimpleAverage","observationNumber":10}' %}
 
 ## Applications in Algorithmic Trading
 

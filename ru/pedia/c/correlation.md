@@ -28,7 +28,10 @@
 
 Коэффициент корреляции Пирсона (обозначается как \( \rho \) или \( r \)) измеряет линейную связь между двумя переменными. Он рассчитывается по следующей формуле:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ r = \frac{\sum{(x_i - \overline{x})(y_i - \overline{y})}}{\sqrt{\sum{(x_i - \overline{x})^2}\sum{(y_i - \overline{y})^2}}} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 где:
 - \( x_i \) и \( y_i \) — отдельные точки данных переменных X и Y.
@@ -38,7 +41,17 @@
 
 Коэффициент ранговой корреляции Спирмена (обозначается \( \rho_s \) или \( r_s \)) измеряет ранговую корреляцию между двумя переменными. Это особенно полезно для нелинейных отношений. Формула состоит из ковариации ранговых переменных, разделенной на произведение их стандартных отклонений.
 
-\[ r_s = 1 - \frac{6 \sum d_i^2}{n(n^2 - 1)} \]
+<!-- formula-chart: spearman-rank -->
+\[ \rho_s=\operatorname{Corr}\left(\operatorname{rank}(X),\operatorname{rank}(Y)\right) \]
+
+{% include formula_chart.html id="spearman-rank" %}
+
+Формула через разности рангов \(d_i\) применима при отсутствии совпадающих значений в обоих рядах. При совпадениях используют корреляцию Пирсона по средним рангам. [Методика NIST](https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/rankcorr.htm)
+
+<!-- formula-chart: RollingReturnSpearman -->
+\[ \rho_s=1-\frac{6\sum_{i=1}^{n} d_i^2}{n(n^2-1)} \]
+
+{% include indicator_chart.html id="RollingReturnSpearman" %}
 
 где:
 - \( d_i \) — разница между рангами соответствующих переменных.

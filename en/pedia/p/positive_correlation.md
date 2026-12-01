@@ -10,7 +10,10 @@ Positive [correlation](../c/correlation.md) refers to a relationship between two
 
 The [correlation coefficient](../c/correlation_coefficient.md), usually denoted by "r," can be calculated using the formula:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ r = \frac{\sum (X_i - \bar{X})(Y_i - \bar{Y})}{\sqrt{\sum (X_i - \bar{X})^2 \sum (Y_i - \bar{Y})^2}} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 where:
 

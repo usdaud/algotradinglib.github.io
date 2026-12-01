@@ -55,40 +55,34 @@ Geopolitical events, such as wars, political instability, and natural disasters,
 
 ## Calculating Spot Rate
 
-Spot rate calculations vary depending on the [asset class](../a/asset_class.md) and [market dynamics](../m/market_dynamics.md). In general, the spot rate is derived based on current [market](../m/market.md) prices and relevant [interest](../i/interest.md) rates. Here’s an example of spot rate calculation for a forex [currency](../c/currency.md) pair:
+Spot rates are current market prices. A currency cross rate can be calculated from two spot prices quoted in the same third currency.
 
 ### Forex Spot Rate Calculation
-Consider two currencies, [Currency](../c/currency.md) A and [Currency](../c/currency.md) B, with current [market](../m/market.md) prices P_A and P_B, and relevant [interest](../i/interest.md) rates i_A and i_B:
+Let \(P_A\) and \(P_B\) be the prices of one unit each of currencies A and B in the same third currency. The cross spot rate \(S\) is in units of B per unit of A.
 
 1. Determine the [spot exchange rate](../s/spot_exchange_rate.md) (S) between [Currency](../c/currency.md) A and [Currency](../c/currency.md) B directly from [market](../m/market.md) prices:
  \[
  S = \frac{P_A}{P_B}
  \]
 
-2. Adjust for [interest rate](../i/interest_rate.md) differentials if necessary using the formula:
+2. For a later delivery date, covered [interest rate parity](../i/interest_rate_parity.md) gives the implied forward rate \(F\).
  \[
- S_{adjusted} = S \times e^{(i_B - i_A) \times t}
+ F = S \cdot \exp((i_B - i_A) \cdot t)
  \]
- Here, \( e \) represents the base of the natural logarithm, and \( t \) represents the time to [maturity](../m/maturity.md).
+ Here \(i_A\) and \(i_B\) are continuously compounded annual interest rates, and \(t\) is the time to delivery in years.
 
 ### Example
 If P_A is 1.30, P_B is 1.10, i_A is 2%, and i_B is 1% over a 1-year period (t=1), the spot rate calculation is:
 
 \[
-S = \frac{1.30}{1.10} = 1.1818
+S = \frac{1.30}{1.10} \approx 1.1818
 \]
 
-Adjusting for [interest rate](../i/interest_rate.md) differentials:
+The implied one-year forward rate in units of B per unit of A is approximately 1.1701.
 
 \[
-S_{adjusted} = 1.1818 \times e^{(0.01 - 0.02) \times 1}
+F = \frac{1.30}{1.10} \cdot \exp((0.01-0.02) \cdot 1) \approx 1.1701
 \]
-
-\[
-S_{adjusted} = 1.1818 \times e^{-0.01} \approx 1.1818 \times 0.9900 \approx 1.1700
-\]
-
-So, the adjusted spot rate for [Currency](../c/currency.md) A and [Currency](../c/currency.md) B is approximately 1.1700.
 
 ## Applications of Spot Rate
 

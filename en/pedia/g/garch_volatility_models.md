@@ -18,11 +18,14 @@ To address these shortcomings, Tim Bollerslev introduced the GARCH model in 1986
 
 The standard GARCH(p, q) model can be expressed mathematically as follows:
 
-\[ \sigma_t^2 = \alpha_0 + \sum_{i=1}^{q} \alpha_i \epsilon_{t-i}^2 + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}\alpha_i\cdot\epsilon_{t-i}^2+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 Where:
 - \( \sigma_t^2 \) is the conditional variance at time t.
-- \( \alpha_0 \) is a constant term.
+- \( \omega \) is a constant term.
 - \( \epsilon_{t-i}^2 \) are past squared residual returns (innovations).
 - \( \sigma_{t-j}^2 \) are past variances.
 - \( \alpha_i \) and \( \beta_j \) are parameters to be estimated.
@@ -32,27 +35,41 @@ Where:
 
 The simplest and most commonly used version is the GARCH(1,1) model:
 
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \omega + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
 
 This indicates that today’s variance is a function of a constant, yesterday’s squared [return](../r/return.md) (shock), and yesterday’s variance.
 
 ### Extensions of GARCH Models
 
-1. **EGARCH (Exponential GARCH)**: Models the logarithm of the conditional variance, capturing asymmetry in [volatility](../v/volatility.md).
+#### EGARCH (Exponential GARCH)
 
- \[ \ln(\sigma_t^2) = \omega + \beta \ln(\sigma_{t-1}^2) + \lpha \left( \frac{\epsilon_{t-1}}{\sigma_{t-1}} \right) + \gamma \left( \left| \frac{\epsilon_{t-1}}{\sigma_{t-1}} \right| - \sqrt{\frac{2}{\pi}} \right) \]
+EGARCH models log variance and allows the response to differ between positive and negative innovations.
 
-2. **TGARCH (Threshold GARCH)**: Captures [leverage](../l/leverage.md) effects in financial data through threshold effects.
+<!-- formula-chart: EgarchVolatility -->
+\[ \ln(\sigma_t^2)=\omega+\alpha\cdot(|z_{t-1}|-\sqrt{2/\pi})+\gamma\cdot z_{t-1}+\beta\cdot\ln(\sigma_{t-1}^2) \]
 
- \[ \sigma_t^2 = \omega + \lpha \epsilon_{t-1}^2 + \gamma \epsilon_{t-1}^2 I(\epsilon_{t-1} < 0) + \beta \sigma_{t-1}^2 \]
+Here \(z_{t-1}=\epsilon_{t-1}/\sigma_{t-1}\). The centering constant is the mean absolute standard normal innovation. [Nelson’s EGARCH model](https://doi.org/10.2307/2938260)
 
-3. **GJR-GARCH**: Extends the TGARCH model by adding a [leverage](../l/leverage.md) term.
+{% include indicator_chart.html id="EgarchVolatility" %}
 
- \[ \sigma_t^2 = \omega + (\lpha + \gamma I(\epsilon_{t-1} < 0)) \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2 \]
+#### GJR-GARCH
 
-4. **CARR (Conditional Autoregressive [Range](../r/range.md))**: Focuses on the [range](../r/range.md) (high - low) of [asset](../a/asset.md) prices.
+The indicator \(I_{t-1}\) is one for negative residuals and zero otherwise. A positive \(\gamma\) increases the response to negative residuals. [Glosten, Jagannathan and Runkle](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x)
 
- \[ r_t = \sigma_t v_t, \quad \sigma_t^2 = \omega + \beta \sigma_{t-1}^2 + \lpha r_{t-1}^2 \]
+<!-- formula-chart: GjrGarchVolatility -->
+\[ \sigma_t^2=\omega+(\alpha+\gamma\cdot I_{t-1})\cdot\epsilon_{t-1}^2+\beta\cdot\sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GjrGarchVolatility" %}
+
+#### CARR (Conditional Autoregressive Range)
+
+CARR forecasts the high-to-low log range \(X_t=100\cdot\ln(H_t/L_t)\). Its conditional mean is \(\psi_t\). In \(X_t=\psi_t\cdot\eta_t\), the innovation \(\eta_t\) has conditional mean one. [Chou’s CARR model](https://ir.lib.nycu.edu.tw/bitstream/11536/14403/1/000230133700010.pdf#page=5)
+
+<!-- formula-chart: ConditionalRange -->
+\[ \psi_t=\omega+\alpha\cdot X_{t-1}+\beta\cdot\psi_{t-1} \]
+
+{% include indicator_chart.html id="ConditionalRange" %}
 
 ## Why GARCH Models are Important in Algotrading
 

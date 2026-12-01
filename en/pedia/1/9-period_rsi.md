@@ -6,11 +6,16 @@ The 9-period [Relative Strength](../r/relative_strength.md) [Index](../i/index_i
 
 RSI is calculated using the following formula:
 
-\[ RSI = 100 - \left( \frac{100}{1 + RS} \right) \]
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
 
 Where:
 
-\[ RS = \frac{\text{average [gain](../g/gain.md) over the specified period}}{\text{average loss over the specified period}} \]
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
+
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
+
+{% include indicator_chart.html id="rsi" length="9" %}
 
 In the context of the 9-period RSI, the calculation would focus on the average gains and losses over a 9-period timeframe.
 

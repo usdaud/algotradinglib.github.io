@@ -8,7 +8,11 @@
 
 [Factor models](../f/factor_models.md) are mathematical representations that describe how various factors contribute to the returns of an [asset](../a/asset.md) or a portfolio. These factors can be economic, fundamental, technical, or derived from statistical methods. The general form of a [factor](../f/factor.md) model is expressed as:
 
-\[ R_i = α_i + β_i1F_1 + β_i2F_2 +... + β_inF_n + ε_i \]
+<!-- formula-chart: factor-realized-return -->
+
+\[ R_i=\alpha_i+\sum_{j=1}^{n}\beta_{ij}F_j+\epsilon_i \]
+
+{% include formula_chart.html id="factor-realized-return" %}
 
 Where:
 - \( R_i \) is the [return](../r/return.md) of [asset](../a/asset.md) \( i \).

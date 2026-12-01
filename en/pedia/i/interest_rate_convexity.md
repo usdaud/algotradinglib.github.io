@@ -7,7 +7,9 @@
 [Convexity](../c/convexity.md) is the second [derivative](../d/derivative.md) of a [bond](../b/bond.md)'s price with respect to [interest](../i/interest.md) rates, effectively measuring the curvature of the price-[yield](../y/yield.md) relationship. While [duration](../d/duration.md) measures the first-[order](../o/order.md) sensitivity of a [bond](../b/bond.md)'s price to [interest rate](../i/interest_rate.md) changes (that is, the approximate [percentage change](../p/percentage_change.md) in the [bond](../b/bond.md)'s price for a one percentage point change in [interest](../i/interest.md) rates), [convexity](../c/convexity.md) adds a layer of precision by [accounting](../a/accounting.md) for the fact that the [duration](../d/duration.md) itself changes as [interest](../i/interest.md) rates change.
 
 Mathematically, [convexity](../c/convexity.md) is expressed as:
-\[ \text{[Convexity](../c/convexity.md)} = \frac{1}{P} \sum_{t=1}^{n} \left( \frac{C_t \cdot t (t+1)}{(1 + y)^{t+2}} \right) \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ \text{Convexity} = \frac{1}{P} \sum_{t=1}^{n} \left( \frac{C_t \cdot t\cdot (t+1)}{(1 + y)^{t+2}} \right) \]
 
 where:
 - \( P \) is the current [bond](../b/bond.md) price,
@@ -24,6 +26,8 @@ where:
 2. **[Risk Management](../r/risk_management.md)**: [Convexity](../c/convexity.md) helps in identifying and mitigating risks associated with large [interest rate](../i/interest_rate.md) movements. Algorithms that account for [convexity](../c/convexity.md) can dynamically [hedge](../h/hedge.md) portfolios more effectively, reducing potential losses from unexpected rate shifts.
 
 3. **[Arbitrage](../a/arbitrage.md) Opportunities**: Sophisticated algorithms can exploit small inconsistencies in [bond](../b/bond.md) pricing that simpler models, which might only incorporate [duration](../d/duration.md), could miss. These [arbitrage](../a/arbitrage.md) opportunities can be better identified and acted upon when [convexity](../c/convexity.md) is included in the pricing models.
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 #### Applications and Examples
 

@@ -24,17 +24,17 @@ Where:
 ### Example 1: Stock Investment
 Assume you invested $10,000 in Stock A at the beginning of the year. By the end of the year, the investment's [value](../v/value.md) increased to $12,000. The YRR can be calculated as follows:
 
-\[ YRR = \left( \frac{12000 - 10000}{10000} \right) \times 100 = \left( \frac{2000}{10000} \right) \times 100 = 20\% \]
+\[ YRR = \left( \frac{12000 - 10000}{10000} \right) \times 100\% = \left( \frac{2000}{10000} \right) \times 100\% = 20\% \]
 
 ### Example 2: Real Estate Investment
 Let’s say you purchased a property for $250,000 at the beginning of the year, and by the end of the year, its [value](../v/value.md) appreciated to $265,000. The YRR calculation would be:
 
-\[ YRR = \left( \frac{265000 - 250000}{250000} \right) \times 100 = \left( \frac{15000}{250000} \right) \times 100 = 6\% \]
+\[ YRR = \left( \frac{265000 - 250000}{250000} \right) \times 100\% = \left( \frac{15000}{250000} \right) \times 100\% = 6\% \]
 
 ### Example 3: Mutual Funds
 If an [investor](../i/investor.md) bought [shares](../s/shares.md) in a [mutual fund](../m/mutual_fund.md) worth $5,000 at the beginning of the year, and the [value](../v/value.md) at the end of the year was $5,500, the YRR would be:
 
-\[ YRR = \left( \frac{5500 - 5000}{5000} \right) \times 100 = \left( \frac{500}{5000} \right) \times 100 = 10\% \]
+\[ YRR = \left( \frac{5500 - 5000}{5000} \right) \times 100\% = \left( \frac{500}{5000} \right) \times 100\% = 10\% \]
 
 ## Factors Affecting Yearly Rate of Return
 

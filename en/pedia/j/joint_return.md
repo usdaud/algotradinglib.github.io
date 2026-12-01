@@ -49,9 +49,13 @@ The [Efficient Frontier](../e/efficient_frontier.md) is a cornerstone of Modern 
 Another relevant model that builds upon the [joint](../j/joint.md) [return](../r/return.md) concept is the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM), which describes the relationship between [systematic risk](../s/systematic_risk.md) and [expected return](../e/expected_return.md) for assets.
 
 The CAPM formula is:
+<!-- formula-chart: capm -->
 \[
 E(R_i) = R_f + \beta_i (E(R_m) - R_f)
 \]
+
+{% include formula_chart.html id="capm" %}
+
 where:
 - \(E(R_i)\) is the [expected return](../e/expected_return.md) of the [asset](../a/asset.md),
 - \(R_f\) is the [risk](../r/risk.md)-free rate,

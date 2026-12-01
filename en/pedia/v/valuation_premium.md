@@ -20,7 +20,11 @@ To calculate the [valuation](../v/valuation.md) [premium](../p/premium.md), two 
 
 DCF analysis involves [forecasting](../f/forecasting.md) the future cash flows of a company and [discounting](../d/discounting.md) them back to their [present value](../p/present_value.md) using a [discount rate](../d/discount_rate.md). The formula for DCF is:
 
-\[ \text{[Intrinsic Value](../i/intrinsic_value.md)} = \sum \left( \frac{\text{[Cash Flow](../c/cash_flow.md)}_t}{(1 + r)^t} \right) \]
+<!-- formula-chart: discounted-cash-flow-value -->
+
+\[ V=\sum_{t=1}^n\frac{CF_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" inputs='{"valuationTerminalValue":0}' %}
 
 Where:
 - \( \text{[Cash Flow](../c/cash_flow.md)}_t \) is the expected [cash flow](../c/cash_flow.md) at time \( t \).

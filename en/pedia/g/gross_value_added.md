@@ -7,7 +7,7 @@ Gross [Value Added](../v/value_added.md) (GVA) is a measure of the [value](../v/
 ### Definition
 
 GVA can be formally defined as:
-\[ GVA = GDP + Subsidies - [Taxes](../t/taxes.md) \]
+\[ \text{GVA}=\text{GDP}+\text{Product Subsidies}-\text{Product Taxes} \]
 
 Where:
 - **GDP** stands for Gross Domestic Product.

@@ -64,7 +64,9 @@ Apple consistently pays dividends to its shareholders. In 2022, it paid $14 bill
 
 The net CFF for Apple Inc. for the period can be summarized as follows:
 
-\[ \text{CFF} = \$14B (\text{debt issuance}) - \$10B (\text{debt repayment}) - \$90B (\text{[share repurchase](../s/share_repurchase.md)}) - \$14B (\text{dividends}) = -\$100B \]
+<!-- formula-inputs: {"inputs":{"D_i":14,"D_p":10,"S":90,"D_d":14}} -->
+
+\[ \mathrm{CFF}=D_i-D_p-S-D_d \]
 
 This negative CFF indicates that Apple returned substantial amounts of cash to its shareholders through dividends and [share buybacks](../s/share_buybacks.md), outpacing the cash inflows from new [debt](../d/debt.md) issuances.
 

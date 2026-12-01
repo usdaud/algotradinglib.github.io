@@ -37,7 +37,7 @@ The [profit](../p/profit.md) is calculated as:
 \[ \text{Maximum Profit} = (Higher [Strike Price](../s/strike_price.md) - Lower [Strike Price](../s/strike_price.md)) - Net Cost \]
 
 In our example, this would be:
-\[ \text{Maximum [Profit](../p/profit.md)} = ($105 - $95) - $3 = $7 \]
+\[ \text{Maximum [Profit](../p/profit.md)} = (\$105 - \$95) - \$3 = \$7 \]
 
 ### Maximum Loss
 The maximum loss is limited to the net cost of establishing the spread. In our example, the maximum loss is $3.
@@ -47,7 +47,7 @@ The [breakeven point](../b/breakeven_point.md) is the price of the [underlying a
 \[ \text{Breakeven Price} = Higher [Strike Price](../s/strike_price.md) - Net Cost \]
 
 In this example:
-\[ \text{Breakeven Price} = $105 - $3 = $102 \]
+\[ \text{Breakeven Price} = \$105 - \$3 = \$102 \]
 
 ## Advantages and Disadvantages
 

@@ -12,7 +12,7 @@ Hubbert initially applied his theory to the contiguous United States and predict
 
 The mathematical model [underlying](../u/underlying.md) Hubbert's Peak Theory relies on logistic growth functions. The logistic function, often used in population biology, can describe constrained [exponential growth](../e/exponential_growth.md). The formula is as follows:
 
-\[ P(t) = \frac{P_{max}}{1 + e^{-k(t-t_0)}} \]
+\[ P(t) = \frac{P_{max}}{1 + e^{-k\cdot(t-t_0)}} \]
 
 Where:
 - \( P(t) \) is the oil production at time \( t \),

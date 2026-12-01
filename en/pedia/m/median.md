@@ -2,6 +2,8 @@
 
 The median is a fundamental statistical measure that is extensively utilized in [finance](../f/finance.md), trading, and other quantitative analyses. It is a measure of central tendency and is particularly useful for understanding the [distribution](../d/distribution.md) of data sets, especially when they contain outliers or are skewed.
 
+{% include indicator_chart.html id="Median" %}
+
 ## Definition
 
 The median represents the middle [value](../v/value.md) in a sorted list of numbers. In other words, it is the [value](../v/value.md) that separates the higher half from the lower half of the data set. Unlike the mean, which can be significantly affected by extreme values (outliers), the median offers a more [robust](../r/robust.md) representation of the central tendency for skewed distributions.
@@ -14,12 +16,17 @@ To find the median of a data set:
 3. If \( n \) is even, the median is the average of the two middle values.
 
 Mathematically,
+<!-- formula-chart: descriptive-statistics -->
+
 \[ \text{Median} =
 \begin{cases}
  x_{(\frac{n + 1}{2})}, & \text{if } n \text{ is odd} \\
  \frac{x_{(\frac{n}{2})} + x_{(\frac{n}{2} + 1)}}{2}, & \text{if } n \text{ is even}
 \end{cases}
 \]
+
+{% include formula_chart.html id="descriptive-statistics" inputs='{"sampleObservations":[30000,35000,30000,40000,1000000],"sampleCount":5}' %}
+
 where \( x \) represents the ordered data points.
 
 ## Applications in Finance and Trading
@@ -84,6 +91,8 @@ While both the mean and median measure central tendency, they often [yield](../y
 - **Median**: The middle [value](../v/value.md) of data. Better for skewed distributions or those with outliers.
 
 For example, consider the [income](../i/income.md) data of a small group:
+<!-- formula-chart: descriptive-statistics -->
+
 \[ [30,000, 35,000, 30,000, 40,000, 1,000,000] \]
 
 - The mean [income](../i/income.md) is $227,000, driven high by the outlier (1,000,000).

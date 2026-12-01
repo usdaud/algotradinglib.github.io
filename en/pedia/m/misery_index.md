@@ -10,9 +10,7 @@ The Misery [Index](../i/index_instrument.md) was developed by [economist](../e/e
 
 The basic formula to calculate the Misery [Index](../i/index_instrument.md) is:
 
-```
-Misery [Index](../i/index_instrument.md) = [Inflation](../i/inflation.md) Rate + [Unemployment Rate](../u/unemployment_rate.md)
-```
+\[ \text{Misery Index} = \text{Inflation Rate} + \text{Unemployment Rate} \]
 
 For instance, if a country has an [inflation](../i/inflation.md) rate of 5% and an [unemployment rate](../u/unemployment_rate.md) of 7%, the Misery [Index](../i/index_instrument.md) would be:
 

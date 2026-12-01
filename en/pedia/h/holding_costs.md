@@ -32,9 +32,7 @@ Tax implications are another critical aspect of holding costs. Different jurisdi
 
 Calculating holding costs involves summing up all the individual components over the period the [asset](../a/asset.md) is held. Here is a simplified formula for calculating holding costs:
 
-```
-Holding Cost = [Interest Expense](../i/interest_expense.md) + [Opportunity Cost](../o/opportunity_cost.md) + Storage Cost + Maintenance Fees + [Currency Exchange](../c/currency_exchange.md) Costs + Tax Implications
-```
+\[ \text{Holding Cost} = \text{Interest Expense} + \text{Opportunity Cost} + \text{Storage Cost} + \text{Maintenance Fees} + \text{Currency Exchange Costs} + \text{Tax Implications} \]
 
 ### Example Calculation
 

@@ -28,7 +28,11 @@ where \(\bar{R}\) is the mean [return](../r/return.md) over the period.
 
 EWMA is a method that gives more weight to recent observations, which is useful for quickly adapting to changing [market](../m/market.md) conditions. The variance at time \(t\), denoted as \(\sigma_t^2\), is computed using:
 
-\[ \sigma_t^2 = \[lambda](../l/lambda.md) \sigma_{t-1}^2 + (1 - \[lambda](../l/lambda.md))R_t^2 \]
+<!-- formula-chart: EwmaVolatility -->
+
+\[ \sigma_t^2=\lambda\sigma_{t-1}^2+(1-\lambda)R_{t-1}^2 \]
+
+{% include indicator_chart.html id="EwmaVolatility" %}
 
 where \(\[lambda](../l/lambda.md)\) is the decay [factor](../f/factor.md), typically close to 1 (e.g., 0.94).
 
@@ -36,7 +40,11 @@ where \(\[lambda](../l/lambda.md)\) is the decay [factor](../f/factor.md), typic
 
 The GARCH model is widely used for [volatility forecasting](../v/volatility_forecasting.md). The model assumes that [volatility](../v/volatility.md) is a function of past variances and past squared returns. A simple GARCH(1,1) model is expressed as:
 
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 R_{t-1}^2 + \beta_1 \sigma_{t-1}^2 \]
+<!-- formula-chart: GarchVolatility -->
+
+\[ \sigma_t^2=\alpha_0+\alpha_1R_{t-1}^2+\beta_1\sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 where \(\alpha_0\), \(\alpha_1\), and \(\beta_1\) are parameters to be estimated.
 
@@ -44,7 +52,11 @@ where \(\alpha_0\), \(\alpha_1\), and \(\beta_1\) are parameters to be estimated
 
 These models assume that [volatility](../v/volatility.md) follows a stochastic process, often modeled using differential equations. One common approach is the [Heston model](../h/heston_model.md), which uses:
 
-\[ d\sigma_t^2 = \[kappa](../k/kappa.md) (\[theta](../t/theta.md) - \sigma_t^2) dt + \xi \sigma_t dW_t \]
+<!-- formula-chart: heston-path -->
+
+\[ dV_t=\kappa(\theta-V_t)\,dt+\xi\sqrt{V_t}\,dW_t,\qquad V_t=\sigma_t^2 \]
+
+{% include formula_chart.html id="heston-path" %}
 
 where \(\[kappa](../k/kappa.md)\), \(\[theta](../t/theta.md)\), and \(\xi\) are parameters, and \(W_t\) is a Wiener process.
 

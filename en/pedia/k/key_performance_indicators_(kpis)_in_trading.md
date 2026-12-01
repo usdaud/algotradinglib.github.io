@@ -78,7 +78,11 @@ Average [Profit](../p/profit.md) and Loss measures the mean [profit](../p/profit
 
 **Formula**:
 
-\[ Beta = \frac{[Covariance](../c/covariance.md)([Return](../r/return.md) of Portfolio, [Return](../r/return.md) of [Market](../m/market.md))}{Variance([Return](../r/return.md) of [Market](../m/market.md))} \]
+<!-- formula-chart: RollingBeta -->
+
+\[ \beta=\operatorname{Cov}(R_p,R_m)/\operatorname{Var}(R_m) \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 ## 9. Total Equity Curve
 Total [Equity](../e/equity.md) Curve plots the cumulative [profit](../p/profit.md) and loss of a [trading strategy](../t/trading_strategy.md) over time, providing a visual representation of performance.
@@ -88,7 +92,11 @@ Total [Equity](../e/equity.md) Curve plots the cumulative [profit](../p/profit.m
 
 **Formula**:
 
-\[ VaR = (Volatility of Portfolio \times Z-Score) \times \sqrt{[Holding Period](../h/holding_period.md)} \]
+<!-- formula-chart: normal-tail-risk -->
+
+\[ \mathrm{VaR}_q=\sigma\sqrt T\,\Phi^{-1}(q)-T\mu \]
+
+{% include formula_chart.html id="normal-tail-risk" inputs='{"meanReturn":0}' %}
 
 VaR provides a probable loss threshold and is essential for [risk management](../r/risk_management.md).
 

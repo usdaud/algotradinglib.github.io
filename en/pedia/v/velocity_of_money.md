@@ -6,7 +6,9 @@ The velocity of [money](../m/money.md) (VoM) is a crucial concept in [economics]
 
 Velocity of [money](../m/money.md) is defined as the frequency at which a unit of [currency](../c/currency.md) circulates within the [economy](../e/economy.md) over a specified period. The formula to calculate velocity of [money](../m/money.md) is:
 
-\[ \text{Velocity of Money} (V) = \frac{\text{Gross Domestic Product} (GDP)}{\text{[Money Supply](../m/money_supply.md)} (M)} \]
+<!-- formula-inputs: {"inputs":{"GDP":250,"M":100}} -->
+
+\[ V=\frac{\mathrm{GDP}}{M} \]
 
 Where:
 - **GDP** represents the total [value](../v/value.md) of goods and services produced over a specific time period.
@@ -18,7 +20,7 @@ An increasing velocity of [money](../m/money.md) indicates that each unit of [cu
 
 The velocity of [money](../m/money.md) is integral to several monetary theories and policies. For instance, in the [Quantity Theory of Money](../q/quantity_theory_of_money.md), the velocity of [money](../m/money.md), along with the [money supply](../m/money_supply.md) and the level of production, influences the general [price level](../p/price_level.md) in an [economy](../e/economy.md). The theory is summarized by the Fisher Equation:
 
-\[ MV = PY \]
+\[ P=\frac{M\cdot V}{Y} \]
 
 Where:
 - **M** is the [money supply](../m/money_supply.md),

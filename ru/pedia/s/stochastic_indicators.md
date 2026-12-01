@@ -10,7 +10,12 @@
 
 Стохастический осциллятор рассчитывается по следующей формуле:
 
+<!-- formula-chart: StochasticOscillator -->
+
 \[ \%K = \frac{(C - L_{n})}{(H_{n} - L_{n})} \times 100 \]
+
+{% include indicator_chart.html id="StochasticOscillator" %}
+
 
 где:
 - \( C \) — последняя цена закрытия.

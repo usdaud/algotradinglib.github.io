@@ -10,49 +10,53 @@
 
 ### Standard Deviation Method
 
-One common approach to calculate 1-Day [Volatility](../v/volatility.md) is through the [standard deviation](../s/standard_deviation.md) of daily returns over a specific period. Here's a step-by-step outline:
+Estimate daily volatility from \(n \geq 2\) daily returns. You need \(n+1\) consecutive closing prices \(P_0,\ldots,P_n\).
 
-1. **Collect Daily Price Data**: Obtain the closing prices for the chosen stock or [financial instrument](../f/financial_instrument.md) over the desired period.
+1. Compute each simple daily [return](../r/return.md).
+<!-- formula-chart: daily-volatility-sample -->
 
-2. **Compute Daily Returns**: Calculate the daily returns using the formula:
+\[
+r_t = \frac{P_t-P_{t-1}}{P_{t-1}}
+\]
 
- ```
- Daily [Return](../r/return.md) = (Today's Closing Price - Yesterday's Closing Price) / Yesterday's Closing Price
- ```
+2. Compute the [average return](../a/average_return.md).
+<!-- formula-chart: daily-volatility-sample -->
 
-3. **Calculate [Average Return](../a/average_return.md)**: Determine the mean of the daily returns.
+\[
+\bar r = \frac{1}{n}\sum_{t=1}^n r_t
+\]
 
-4. **Compute Variance**: Calculate the variance, which is the average of the squared differences from the mean.
+3. Use \(n-1\) degrees of freedom to estimate the return variance.
+<!-- formula-chart: daily-volatility-sample -->
 
-5. **[Standard Deviation](../s/standard_deviation.md)**: Take the square root of the variance to obtain the [standard deviation](../s/standard_deviation.md), which represents the 1-Day [Volatility](../v/volatility.md).
+\[
+s^2 = \frac{1}{n-1}\sum_{t=1}^n(r_t-\bar r)^2
+\]
+
+4. Take the square root to obtain the daily [volatility](../v/volatility.md). Multiply by 100 to show it as a percentage. [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm)
+<!-- formula-chart: DailySimpleVolatility -->
+
+\[
+s = \sqrt{\frac{1}{n-1}\sum_{t=1}^n(r_t-\bar r)^2}
+\]
+
+{% include indicator_chart.html id="DailySimpleVolatility" %}
 
 ### Example Calculation
 
-Assuming you have a series of daily closing prices over 5 days: 100, 102, 98, 105, 101.
+Five closing prices of 100, 102, 98, 105 and 101 give four daily returns. Each row shows the return from the previous close.
 
-1. Calculate Daily Returns:
- ```
- Day 2: (102 - 100) / 100 = 0.02 or 2%
- Day 3: (98 - 102) / 102 = -0.0392 or -3.92%
- Day 4: (105 - 98) / 98 = 0.0714 or 7.14%
- Day 5: (101 - 105) / 105 = -0.0381 or -3.81%
- ```
+| Close | Daily return |
+| ---: | ---: |
+| 100 | — |
+| 102 | 2.0000% |
+| 98 | −3.9216% |
+| 105 | 7.1429% |
+| 101 | −3.8095% |
 
-2. Find the Mean [Return](../r/return.md):
- ```
- Mean = (2% - 3.92% + 7.14% - 3.81%) / 4 = 0.85%
- ```
+Using the unrounded returns, the mean is 0.35294%, the sample variance is 0.00281378 in squared decimal returns, and daily volatility is 5.30450%.
 
-3. Calculate Variance:
- ```
- Variance = [(2% - 0.85%)^2 + (-3.92% - 0.85%)^2 + (7.14% - 0.85%)^2 + (-3.81% - 0.85%)^2] / 4
- = 0.000339
- ```
-
-4. [Standard Deviation](../s/standard_deviation.md) (1-Day [Volatility](../v/volatility.md)):
- ```
- 1-Day [Volatility](../v/volatility.md) = sqrt(0.000339) ≈ 0.0184 or 1.84%
- ```
+{% include formula_chart.html id="daily-volatility-sample" %}
 
 ## Importance in Algotrading
 
@@ -117,7 +121,7 @@ There are several [software platforms](../s/software_platforms_for_trading.md) a
 
 1. **[Noise](../n/noise.md)**: High-frequency data can contain a lot of [noise](../n/noise.md), making it challenging to extract meaningful signals.
 2. **[Market](../m/market.md) Conditions**: Sudden [market](../m/market.md) changes, such as news events, can lead to spikes in [volatility](../v/volatility.md) that may not be sustainable.
-3. **Assumption of Normality**: The [standard deviation](../s/standard_deviation.md)-based approach assumes a [normal distribution](../n/normal_distribution_in_trading.md) of returns, which may not [hold](../h/hold.md) true in all markets.
+3. **Outliers**. Squared deviations give unusually large daily returns more influence on the volatility estimate. [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm)
 
 ### Considerations
 

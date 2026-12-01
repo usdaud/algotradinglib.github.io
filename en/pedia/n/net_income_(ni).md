@@ -88,15 +88,15 @@ Using these figures:
 
 1. **[Gross Profit](../g/gross_profit.md)**:
 
- \[ \text{[Gross Profit](../g/gross_profit.md)} = \text{Total [Revenue](../r/revenue.md)} - \text{COGS} = 100 - 60 = 40 \text{ billion} \]
+ \[ \text{Gross Profit} = \text{Total Revenue} - \text{COGS} = 100 \text{ billion} - 60 \text{ billion} = 40 \text{ billion} \]
 
 2. **[Operating Income](../o/operating_income.md) (EBIT)**:
 
- \[ \text{[Operating Income](../o/operating_income.md)} = \text{[Gross Profit](../g/gross_profit.md)} - \text{Operating Expenses} = 40 - 20 = 20 \text{ billion} \]
+ \[ \text{Operating Income} = \text{Gross Profit} - \text{Operating Expenses} = 40 \text{ billion} - 20 \text{ billion} = 20 \text{ billion} \]
 
 3. **Net [Income](../i/income.md)**:
 
- \[ \text{Net Income} = \text{Operating Income} - \text{[Interest Expense](../i/interest_expense.md)} - \text{[Taxes](../t/taxes.md)} = 20 - 1 - 5 = 14 \text{ billion} \]
+ \[ \text{Net Income} = \text{Operating Income} - \text{Interest Expense} - \text{Taxes} = 20 \text{ billion} - 1 \text{ billion} - 5 \text{ billion} = 14 \text{ billion} \]
 
 Given these results, Apple demonstrates strong profitability and efficient cost management, crucial indicators for investors and analysts.
 

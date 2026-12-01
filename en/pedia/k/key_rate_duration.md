@@ -12,18 +12,13 @@ To better understand KRD, one must first be acquainted with the [yield curve](..
 
 ### Calculation
 
-Calculating KRD involves isolating each [key rate](../k/key_rate.md) on the [yield curve](../y/yield_curve.md) and measuring the [bond](../b/bond.md) price’s sensitivity to changes at that specific point. Here's a simplified version of steps involved:
-1. Select the key rates on the [yield curve](../y/yield_curve.md) (e.g., 1-year, 5-year, 10-year, 30-year).
-2. Shift one [key rate](../k/key_rate.md) up and down by 1 [basis](../b/basis.md) point (0.01%) while keeping other rates constant.
-3. Calculate the new [bond](../b/bond.md) price for each rate shift.
-4. Measure the [percentage change](../p/percentage_change.md) in the [bond](../b/bond.md) price due to the shift in that [key rate](../k/key_rate.md).
-5. The KRD for each [key rate](../k/key_rate.md) is then the [percentage change](../p/percentage_change.md) in the [bond](../b/bond.md) price divided by the [basis](../b/basis.md) point change.
+Bump the spot rate \(y_j\) at maturity \(t_j\) down and up by \(h\), holding the other nodes fixed. Interpolate the bumped rates and discount all cash flows again. \(P_0\) is the unshifted price, and \(h\) is a yield change in decimal units. [CFA Institute](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/curve-based-and-empirical-fixed-income-risk-measures)
 
-These steps have to be replicated for each [key rate](../k/key_rate.md) you are interested in. The KRD can thus be expressed as:
+<!-- formula-chart: curve-rate-sensitivity -->
 
-\[ \text{KRD}_i = \left( \frac{\[Delta](../d/delta.md) \text{Price}}{\[Delta](../d/delta.md) \text{Rate}} \right)_i \]
+\[ \operatorname{KRD}_j=\frac{P(y_j-h)-P(y_j+h)}{2hP_0} \]
 
-where \( i \) corresponds to the specific [key rate](../k/key_rate.md) under consideration.
+{% include formula_chart.html id="curve-rate-sensitivity" %}
 
 ### Application in Algo-Trading
 

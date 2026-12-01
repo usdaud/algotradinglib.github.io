@@ -10,7 +10,14 @@ Jump [risk](../r/risk.md) specifically refers to the [risk](../r/risk.md) of a s
 
 The jump-diffusion model is an extension of the [Black-Scholes model](../b/black-scholes_model.md) and is defined by the following stochastic differential equation (SDE):
 
-\[ dS_t = \mu S_t dt + \sigma S_t dW_t + J_t S_t dN_t \]
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ dS_t=S_{t-}\big[(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+(e^{Y_t}-1)\,dN_t\big],\qquad \kappa=\mathbb E[e^{Y_t}-1] \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
+
+With Poisson jump rate \(\lambda\) and log jump size \(Y_t\), the drift of the diffusion part is \(\mu-\lambda\kappa\). The parameter \(\mu\) is the expected growth rate including jumps.
+
 
 Where:
 - \( S_t \) represents the [asset](../a/asset.md) price at time \( t \).

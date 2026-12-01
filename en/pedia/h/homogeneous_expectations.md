@@ -10,7 +10,10 @@ Homogeneous expectations is an essential concept in the field of [finance](../f/
 
 The [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM) relies heavily on the assumption of homogeneous expectations. The CAPM, introduced by [William F. Sharpe](../w/william_f._sharpe.md) in 1964, seeks to explain the relationship between [systematic risk](../s/systematic_risk.md) and [expected return](../e/expected_return.md) for assets. The formula for CAPM is:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) of the [asset](../a/asset.md),

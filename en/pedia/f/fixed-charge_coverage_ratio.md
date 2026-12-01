@@ -6,7 +6,7 @@ The Fixed-Charge [Coverage Ratio](../c/coverage_ratio.md) (FCCR) is a financial 
 
 The Fixed-Charge [Coverage Ratio](../c/coverage_ratio.md) is calculated using the following formula:
 
-\[ \text{FCCR} = \frac{\text{(EBIT + Fixed Charges)}}{\text{(Fixed Charges + [Interest Expense](../i/interest_expense.md))}} \]
+\[ \text{FCCR} = \frac{(\text{EBIT}+\text{Fixed Charges})}{(\text{Fixed Charges}+\text{Interest Expense})} \]
 
 Where:
 
@@ -22,7 +22,7 @@ Consider a company with the following financials:
 
 Using the formula:
 
-\[ \text{FCCR} = \frac{($200,000 + $30,000)}{($30,000 + $20,000)} = \frac{230,000}{50,000} = 4.6 \]
+\[ \text{FCCR} = \frac{(\$200,000 + \$30,000)}{(\$30,000 + \$20,000)} = \frac{230,000}{50,000} = 4.6 \]
 
 An FCCR of 4.6 means that the company earns 4.6 times its fixed charges and [interest](../i/interest.md) expenses before [taxes](../t/taxes.md), indicating a strong capability to meet its fixed financial [obligations](../o/obligation.md).
 
@@ -72,7 +72,7 @@ Tesla's 2022 financial data is as follows (hypothetical figures for illustration
 
 Using the FCCR formula:
 
-\[ \text{FCCR} = \frac{($5,000,000,000 + $200,000,000)}{($200,000,000 + $150,000,000)} = \frac{5,200,000,000}{350,000,000} = 14.86 \]
+\[ \text{FCCR} = \frac{(\$5,000,000,000 + \$200,000,000)}{(\$200,000,000 + \$150,000,000)} = \frac{5,200,000,000}{350,000,000} \approx 14.86 \]
 
 An FCCR of 14.86 suggests that Tesla Inc. earns nearly 15 times its fixed charges and [interest](../i/interest.md) expenses before [taxes](../t/taxes.md), reflecting [robust](../r/robust.md) [financial health](../f/financial_health.md) and [operational efficiency](../o/operational_efficiency_in_trading.md).
 

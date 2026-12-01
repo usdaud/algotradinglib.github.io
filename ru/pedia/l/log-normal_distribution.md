@@ -10,7 +10,10 @@
 
 Функция плотности вероятности (PDF) логнормального распределения задается следующим образом:
 
+<!-- formula-chart: lognormal-density -->
 \[ f(x; \mu, \sigma) = \frac{1}{x\sigma\sqrt{2\pi}} \exp\left( -\frac{(\ln(x) - \mu)^2}{2\sigma^2} \right) \]
+
+{% include formula_chart.html id="lognormal-density" %}
 
 для \( x > 0 \).
 

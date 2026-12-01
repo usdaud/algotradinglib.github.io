@@ -22,13 +22,17 @@ Notional [value](../v/value.md) is essential for several reasons:
 
 For [futures contracts](../f/futures_contracts.md), the notional [value](../v/value.md) is calculated by multiplying the size of the position by the current [market price](../m/market_price.md) of the [underlying asset](../u/underlying_asset.md). For example, a [futures contract](../f/futures_contract.md) might specify the delivery of 1,000 barrels of oil. If the current price per barrel is $50, the notional [value](../v/value.md) of the contract is:
 
-\[ \text{Notional [Value](../v/value.md)} = 1,000 \text{ barrels} \times \$50/\text{barrel} = \$50,000 \]
+<!-- formula-inputs: {"inputs":{"N":1000,"p":50}} -->
+
+\[ \mathrm{Notional}=N\cdot p \]
 
 ### Options
 
 In [options](../o/options.md) trading, notional [value](../v/value.md) is derived from the number of contracts and the [market price](../m/market_price.md) of the [underlying asset](../u/underlying_asset.md). If an [investor](../i/investor.md) holds 10 call [options](../o/options.md) on a stock priced at $100 per share, each option representing 100 [shares](../s/shares.md):
 
-\[ \text{Notional Value} = 10 \text{ contracts} \times 100 \text{ [shares](../s/shares.md)/contract} \times \$100/\text{share} = \$100,000 \]
+<!-- formula-inputs: {"inputs":{"N":10,"m":100,"p":100}} -->
+
+\[ \mathrm{Notional}=N\cdot m\cdot p \]
 
 ### Swaps
 
@@ -62,7 +66,9 @@ Institutional traders and [hedge](../h/hedge.md) funds often use [derivatives](.
 
 Retail investors might encounter the concept of notional [value](../v/value.md) while trading [options](../o/options.md) and [futures](../f/futures.md). For example, a retail [trader](../t/trader.md) who buys 5 S&P 500 [futures contracts](../f/futures_contracts.md) at an [index](../i/index_instrument.md) price of 3,000 points (each point worth $50) would have a notional [value](../v/value.md) exposure of:
 
-\[ 5 \text{ contracts} \times 3,000 \text{ points} \times \$50/\text{point} = \$750,000 \]
+<!-- formula-inputs: {"inputs":{"N":5,"p":3000,"m":50}} -->
+
+\[ \mathrm{Notional}=N\cdot p\cdot m \]
 
 ### Corporate Finance
 

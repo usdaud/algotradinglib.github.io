@@ -13,12 +13,17 @@
 ### Математическое представление
 Пусть \( x_i \) — независимая переменная, \( y_i \) — зависимая переменная, а \( w_i \) — веса для \( i = 1, 2, \ldots, n \) точек данных. Взвешенная регрессия стремится найти коэффициенты \( \beta_0 \) и \( \beta_1 \) такие, чтобы:
 
-\[ \sum_{i=1}^{n} w_i (y_i - (\beta_0 + \beta_1 x_i))^2 \]
+<!-- formula-chart: weighted-linear-fit -->
+\[ \min_{\beta_0,\beta_1}\sum_{i=1}^n w_i (y_i-\beta_0-\beta_1 x_i)^2 \]
 
 было минимизировано. Нормальные уравнения для этой минимизации:
 
+<!-- formula-chart: weighted-linear-fit -->
 \[ \beta_0 \sum_{i=1}^{n} w_i + \beta_1 \sum_{i=1}^{n} w_i x_i = \sum_{i=1}^{n} w_i y_i \]
+<!-- formula-chart: weighted-linear-fit -->
 \[ \beta_0 \sum_{i=1}^{n} w_i x_i + \beta_1 \sum_{i=1}^{n} w_i x_i^2 = \sum_{i=1}^{n} w_i x_i y_i \]
+
+{% include formula_chart.html id="weighted-linear-fit" inputs='{"regressionPredictors":[[1],[2],[3],[4],[5]],"regressionObservations":[2,4.5,5,8.5,10],"regressionWeights":[1,1,2,2,1]}' %}
 
 ### Выбор весов
 Выбор правильных весов критически важен и может осуществляться на основе различных критериев, таких как:

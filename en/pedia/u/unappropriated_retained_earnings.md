@@ -10,9 +10,7 @@ To better understand unappropriated [retained earnings](../r/retained_earnings.m
 
 Unappropriated [retained earnings](../r/retained_earnings.md) can be calculated using the following formula:
 
-```
-Unappropriated [Retained Earnings](../r/retained_earnings.md) = [Retained Earnings](../r/retained_earnings.md) - Appropriated [Retained Earnings](../r/retained_earnings.md)
-```
+\[ \text{Unappropriated Retained Earnings} = \text{Retained Earnings} - \text{Appropriated Retained Earnings} \]
 
 Here, [retained earnings](../r/retained_earnings.md) represent the cumulative net [income](../i/income.md) of the company, minus dividends paid out to shareholders.
 

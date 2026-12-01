@@ -32,7 +32,7 @@ Calculating [drawdown](../d/drawdown.md) involves noting the peak [value](../v/v
 
 ### 3.3 Example Calculation
 Assume a portfolio peaks at $100,000 and later falls to $80,000.
-\[ \text{[Drawdown](../d/drawdown.md)} = \frac{100,000 - 80,000}{100,000} \times 100 = 20\% \]
+\[ \text{[Drawdown](../d/drawdown.md)} = \frac{100,000 - 80,000}{100,000} \times 100\% = 20\% \]
 
 ## 4. Significance of Drawdown Analysis
 

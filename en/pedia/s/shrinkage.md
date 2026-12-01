@@ -48,11 +48,19 @@ Consider a [portfolio optimization](../p/portfolio_optimization.md) problem wher
 - \(\hat{\Sigma}\) be the sample [covariance](../c/covariance.md) matrix.
 
 A typical shrinkage estimator for the mean can be formulated as:
-\[ \hat{\mu}_{\text{shrink}} = (1 - \[lambda](../l/lambda.md)) \hat{\mu} + \[lambda](../l/lambda.md) \mu_0 \]
+<!-- formula-chart: shrinkage-mean-example -->
+
+\[ \hat\mu_{\mathrm{shrink}}=(1-\lambda)\hat\mu+\lambda\mu_0 \]
+
+{% include formula_chart.html id="shrinkage-mean-example" model="linear-shrinkage" %}
 where \(\[lambda](../l/lambda.md)\) is the shrinkage parameter (0 ≤ \(\[lambda](../l/lambda.md)\) ≤ 1) and \(\mu_0\) is the target towards which we are shrinking, often taken as the prior mean or the grand mean of the returns.
 
 Similarly, a shrinkage estimator for the [covariance](../c/covariance.md) matrix can be formulated as:
-\[ \hat{\Sigma}_{\text{shrink}} = (1 - \[lambda](../l/lambda.md)) \hat{\Sigma} + \[lambda](../l/lambda.md) T \]
+<!-- formula-chart: shrinkage-covariance-example -->
+
+\[ \hat\Sigma_{\mathrm{shrink}}=(1-\lambda)\hat\Sigma+\lambda T \]
+
+{% include formula_chart.html id="shrinkage-covariance-example" model="linear-shrinkage" inputs='{"shrinkageEntries":"4 6\n2 0\n2 0\n9 6","shrinkageEntry":2}' %}
 where \(T\) is a target matrix, such as the identity matrix or some structured estimator of the [covariance](../c/covariance.md) matrix.
 
 ### Determining the Shrinkage Parameter

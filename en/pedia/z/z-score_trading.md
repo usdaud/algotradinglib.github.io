@@ -8,7 +8,12 @@
 
 A [Z-score](../z/z-score.md) tells you how many standard deviations an element is from the mean of the dataset. The formula for calculating the [Z-score](../z/z-score.md) of a data point is:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{(X - \mu)}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 Where:
 - \(X\) is the [value](../v/value.md),

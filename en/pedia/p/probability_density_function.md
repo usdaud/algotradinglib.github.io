@@ -1,12 +1,16 @@
 # Probability Density Function (PDF)
 
-In [probability theory](../p/probability_theory_in_trading.md) and [statistics](../s/statistics.md), a Probability Density Function (PDF) is a function that describes the likelihood of a continuous random variable taking on a particular [value](../v/value.md). The concept of PDF is a pivotal part of [statistics](../s/statistics.md) and helps in understanding the [distribution](../d/distribution.md) patterns of continuous data, which is essential in various fields, including algo-trading, [finance](../f/finance.md), and [economics](../e/economics.md).
+In [probability theory](../p/probability_theory_in_trading.md) and [statistics](../s/statistics.md), a probability density function (PDF) describes how probability is distributed across the values of a continuous random variable. Integrating the density over a range gives the probability of that range.
 
 ## Introduction to PDFs
 
 The PDF, denoted typically by \( f(x) \), provides a density rather than direct probabilities. For a continuous random variable \( X \), the probability that \( X \) falls within a particular [range](../r/range.md) of values \( [a, b] \) is given by the integral of the PDF over that [range](../r/range.md):
 
-\[ P(a \leq X \leq b) = \int_{a}^{b} f(x) \, dx \]
+<!-- formula-chart: continuous-interval-probability -->
+
+\[ P(a \leq X \leq b) = \int_{a}^{b} f(x) \, dx = F(b)-F(a),\quad a\le b \]
+
+{% include formula_chart.html id="continuous-interval-probability" %}
 
 Unlike discrete distributions where we sum probabilities, for continuous distributions, we integrate the PDF.
 
@@ -15,16 +19,25 @@ Unlike discrete distributions where we sum probabilities, for continuous distrib
 ### Non-negativity
 
 A PDF never takes a negative [value](../v/value.md):
+
+<!-- formula-chart: continuous-interval-probability -->
+
 \[ f(x) \geq 0 \text{ for all } x \]
 
 ### Normalization
 
 The total integral of the PDF over all possible values of the random variable must be equal to 1:
+
+<!-- formula-chart: continuous-interval-probability -->
+
 \[ \int_{-\infty}^{\infty} f(x) \, dx = 1 \]
 
 ### Probability from a PDF
 
 The probability that the random variable \( X \) falls within the interval \( [a, b] \) can be calculated as:
+
+<!-- formula-chart: continuous-interval-probability -->
+
 \[ P(a \leq X \leq b) = \int_{a}^{b} f(x) \, dx \]
 
 This implies that the area under the curve of the PDF over the interval \( [a, b] \) represents the probability of \( X \) falling within that interval.
@@ -35,15 +48,21 @@ This implies that the area under the curve of the PDF over the interval \( [a, b
 
 One of the most commonly used PDFs is the [normal distribution](../n/normal_distribution_in_trading.md), also known as the [Gaussian distribution](../g/gaussian_distribution.md). Its PDF is given by:
 
+<!-- formula-chart: normal-density -->
 \[ f(x | \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}} \]
 
-Where \( \mu \) is the mean and \( \sigma^2 \) is the variance. This [distribution](../d/distribution.md) is pivotal in algo-trading due to the [central limit theorem](../c/central_limit_theorem_in_trading.md), which implies that under certain conditions, the sum of many [random variables](../r/random_variables.md) [will](../w/will.md) follow a [normal distribution](../n/normal_distribution_in_trading.md).
+{% include formula_chart.html id="normal-density" %}
+
+Here \(\mu\) is the mean and \(\sigma^2\) is the variance. Under the conditions of the [central limit theorem](../c/central_limit_theorem_in_trading.md), standardized sums converge in distribution to a standard normal random variable.
 
 ### Log-normal Distribution
 
-The [log-normal distribution](../l/log-normal_distribution.md) is another important PDF in [finance](../f/finance.md). If a random variable \( X \) follows a [normal distribution](../n/normal_distribution_in_trading.md), then \( Y = e^X \) follows a [log-normal distribution](../l/log-normal_distribution.md). The PDF of a [log-normal distribution](../l/log-normal_distribution.md) is:
+The [log-normal distribution](../l/log-normal_distribution.md) is another important PDF in [finance](../f/finance.md). If a random variable \( X \) follows a [normal distribution](../n/normal_distribution_in_trading.md), then \( Y = \exp(X) \) follows a [log-normal distribution](../l/log-normal_distribution.md). The PDF of a [log-normal distribution](../l/log-normal_distribution.md) is:
 
+<!-- formula-chart: lognormal-density -->
 \[ f(y | \mu, \sigma^2) = \frac{1}{y\sigma\sqrt{2\pi}} e^{-\frac{(\ln y - \mu)^2}{2\sigma^2}} \]
+
+{% include formula_chart.html id="lognormal-density" %}
 
 This [distribution](../d/distribution.md) is useful for modeling prices of [stocks](../s/stock.md) and other financial assets, as it assumes that the [underlying](../u/underlying.md) log returns are normally distributed.
 
@@ -51,17 +70,25 @@ This [distribution](../d/distribution.md) is useful for modeling prices of [stoc
 
 The exponential [distribution](../d/distribution.md) is often used to model time intervals in algo-trading, such as the time between trades. Its PDF is given by:
 
-\[ f(x | \[lambda](../l/lambda.md)) = \[lambda](../l/lambda.md) e^{-\[lambda](../l/lambda.md) x} \]
+<!-- formula-chart: exponential-density -->
 
-Where \( \[lambda](../l/lambda.md) \) is the rate parameter. This [distribution](../d/distribution.md) is memoryless, which is useful in certain stochastic models.
+\[ f(x\mid\lambda)=\begin{cases}\lambda e^{-\lambda x}&x\ge0\\0&x<0\end{cases},\qquad \lambda>0 \]
+
+{% include formula_chart.html id="exponential-density" %}
+
+Here \(\lambda\) is the rate parameter. The exponential distribution is memoryless.
 
 ### Cauchy Distribution
 
 The Cauchy [distribution](../d/distribution.md) is a heavy-tailed [distribution](../d/distribution.md) that can model large price movements in the [market](../m/market.md). Its PDF is:
 
-\[ f(x | x_0, \[gamma](../g/gamma.md)) = \frac{1}{\pi \[gamma](../g/gamma.md) [1 + (\frac{x - x_0}{\[gamma](../g/gamma.md)})^2]} \]
+<!-- formula-chart: cauchy-density -->
 
-Where \( x_0 \) is the location parameter and \( \[gamma](../g/gamma.md) \) is the scale parameter.
+\[ f(x\mid x_0,\gamma)=\frac{1}{\pi\gamma\left[1+\left(\frac{x-x_0}{\gamma}\right)^2\right]},\qquad \gamma>0 \]
+
+{% include formula_chart.html id="cauchy-density" model="continuous-interval-probability" inputs='{"intervalFamily":"intervalCauchy"}' %}
+
+Here \(x_0\) is the location parameter and \(\gamma\) is the scale.
 
 ## Application of PDFs in Algo-trading
 
@@ -74,11 +101,14 @@ Understanding the [distribution](../d/distribution.md) of returns, volatilities,
 PDFs play a crucial role in the pricing of [options](../o/options.md) and other [derivatives](../d/derivatives.md). The famous [Black-Scholes model](../b/black-scholes_model.md) uses the [normal distribution](../n/normal_distribution_in_trading.md) to estimate the prices of [European options](../e/european_options.md).
 
 **[Black-Scholes Model](../b/black-scholes_model.md):**
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - Xe^{-rt} N(d_2) \]
 
+{% include formula_chart.html id="black-scholes-call" %}
+
 Where:
-\[ d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2)t}{\sigma \sqrt{t}} \]
-\[ d_2 = d_1 - \sigma \sqrt{t} \]
+\[ d_1 = \frac{\ln(S_0/X) + (r+\sigma^2/2) \cdot t}{\sigma \cdot \sqrt{t}} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{t} \]
 
 Here, \( N(\cdot) \) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) (CDF) of the standard [normal distribution](../n/normal_distribution_in_trading.md), which is derived from its PDF.
 

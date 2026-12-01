@@ -70,7 +70,10 @@ Accurate implementation of [inverse correlation](../i/inverse_correlation.md) st
 
 The most commonly used measure of [correlation](../c/correlation.md) is the Pearson [correlation coefficient](../c/correlation_coefficient.md). It quantifies the [linear relationship](../l/linear_relationship.md) between two variables and is computed as:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ \rho_{X,Y} = \frac{\text{Cov}(X, Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 Where:
 - \(\text{Cov}(X, Y)\) is the [covariance](../c/covariance.md) of X and Y.

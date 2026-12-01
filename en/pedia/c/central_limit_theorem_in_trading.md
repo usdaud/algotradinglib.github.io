@@ -8,9 +8,11 @@ The Central Limit Theorem (CLT) is a fundamental statistical principle that esta
 
 The CLT states that the sample mean of a sufficiently large number of independent [random variables](../r/random_variables.md), each with finite mean and variance, [will](../w/will.md) be approximately normally distributed. Mathematically, if \(X_1, X_2, \dots, X_n\) are \(n\) independent and identically distributed (i.i.d.) [random variables](../r/random_variables.md) with mean \(\mu\) and variance \(\sigma^2\):
 
-\[
-Z_n = \frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \rightarrow N(0, 1)
-\]
+<!-- formula-chart: bernoulli-central-limit -->
+
+\[ Z_n=\frac{\bar X_n-\mu}{\sigma/\sqrt n}\xrightarrow{d}N(0,1) \]
+
+{% include formula_chart.html id="bernoulli-central-limit" %}
 
 as \( n \rightarrow \infty \).
 

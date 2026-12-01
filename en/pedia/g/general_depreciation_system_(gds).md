@@ -87,7 +87,9 @@ The accelerated nature of [depreciation](../d/depreciation.md) under GDS can pro
 Suppose a [business](../b/business.md) acquires office equipment for $10,000 with a 5-year property classification under the half-year convention. Using the 200% [declining balance method](../d/declining_balance_method.md):
 
 1. **Year 1**:
-\[ \text{[Depreciation](../d/depreciation.md) [Expense](../e/expense.md)} = \$10,000 \times \left(\frac{2}{5}\right) \times \frac{1}{2} = \$2,000 \]
+<!-- formula-inputs: {"inputs":{"B":10000,"m":2,"s":0.5,"n":5}} -->
+
+\[ A=B\cdot m\cdot s/n \]
 2. **Year 2**:
 \[ \text{Remaining [Book Value](../b/book_value.md)} = \$10,000 - \$2,000 = \$8,000 \]
 \[ \text{[Depreciation](../d/depreciation.md) [Expense](../e/expense.md)} = \$8,000 \times \left(\frac{2}{5}\right) = \$3,200 \]

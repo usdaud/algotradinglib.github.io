@@ -10,13 +10,13 @@ Gross Domestic Product (GDP) is one of the most critical indicators used to gaug
 
 The formula to calculate [Nominal](../n/nominal.md) GDP is straightforward:
 
-\[ [Nominal](../n/nominal.md) GDP = \sum (P_{current} \times Q_{current}) \]
+\[ \mathrm{NGDP}=\sum_{i=1}^{n} P_i \cdot Q_i \]
 
 Where:
-- \( P_{current} \) represents the current [price level](../p/price_level.md)
-- \( Q_{current} \) represents the quantity of the output in the current period
+- \(P_i\) is the current price of domestically produced final good or service \(i\).
+- \(Q_i\) is its quantity in the current period.
 
-In essence, this equation multiplies the price of each good and service by its current level of production, then sums these values to arrive at the total [nominal](../n/nominal.md) GDP.
+The sum gives nominal GDP at current prices.
 
 ## Components of Nominal GDP
 
@@ -55,14 +55,25 @@ Investors and financial analysts closely look at [nominal](../n/nominal.md) GDP 
 
 While [nominal](../n/nominal.md) GDP is valuable, it needs to be interpreted with some caution due to its lack of adjustment for [inflation](../i/inflation.md). Real GDP adjusts for [inflation](../i/inflation.md) and provides a more accurate reflection of an [economy](../e/economy.md)'s size and how it's growing over time.
 
-\[ Real GDP = \frac{[Nominal](../n/nominal.md) GDP}{GDP \space Deflator} \times 100 \]
-\[ GDP \space Deflator = \frac{[Nominal](../n/nominal.md) GDP}{Real GDP} \times 100 \]
+<!-- formula-chart: real-gdp-growth -->
+
+\[ \text{Real GDP}=100\cdot\frac{\text{Nominal GDP}}{\text{GDP deflator}} \]
+\[ \text{GDP deflator}=100\cdot\frac{\text{Nominal GDP}}{\text{Real GDP}} \]
 
 ### Example:
-Suppose in Year 1, the [nominal](../n/nominal.md) GDP is \$500 billion, and in Year 2, it rises to \$550 billion. Without context, it appears that the [economy](../e/economy.md) has grown by 10%. However, if during this period, there's an [inflation](../i/inflation.md) rate of 5%, the real GDP growth rate would be calculated as follows:
+Suppose in Year 1, the [nominal](../n/nominal.md) GDP is \$500 billion, and in Year 2, it rises to \$550 billion. Without context, it appears that the [economy](../e/economy.md) has grown by 10%. However, take Year 1 as the reference and assume the GDP deflator rises from 100 to 105. The real GDP in Year 2 is then 523.81 billion in Year 1 prices.
 
-\[ Real \, GDP \, Growth \, = \frac{550}{1 + 0.05} \, billion = \$523.81 \, billion \]
+<!-- formula-chart: real-gdp-growth -->
+
+\[ Y_2^{\mathrm{real}}=\frac{550}{1.05}\approx 523.81 \]
+
+<!-- formula-chart: real-gdp-growth -->
+
+\[ g_{\mathrm{real}}=\frac{Y_2^{\mathrm{real}}}{Y_1^{\mathrm{real}}}-1\approx 4.76\% \]
+
 Thus, the real GDP growth would be approximately 4.76%, not 10%.
+
+{% include formula_chart.html id="real-gdp-growth" %}
 
 ## Limitations of Nominal GDP
 

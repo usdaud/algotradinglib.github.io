@@ -10,13 +10,11 @@ Duration is a vital concept in [finance](../f/finance.md) and [investing](../i/i
 ### Formula
 The [Macaulay Duration](../m/macaulay_duration.md) \(D_M\) is calculated using the formula:
 
-\[ D_M = \frac{ \sum_{t=1}^{T} \frac{C_t \cdot t}{(1+y)^t} }{ P } \]
+<!-- formula-chart: cash-flow-bond -->
 
-Where:
-- \( C_t \) = [Cash flow](../c/cash_flow.md) at time \( t \)
-- \( y \) = [Yield to maturity](../y/yield_to_maturity.md)
-- \( T \) = Total number of payments
-- \( P \) = Current [bond](../b/bond.md) price
+\[ D_{\mathrm M}=\frac{1}{P(y)}\sum_{i=1}^{n}\frac{(i/m)\cdot CF_i}{(1+y/m)^i} \]
+
+Here \(CF_i\) is the cash flow for period \(i\), including any redemption. The bond price is \(P(y)\), \(m\) is the number of payments per year, and \(y\) is the annual nominal yield as a decimal.
 
 ### Interpretation
 [Macaulay Duration](../m/macaulay_duration.md) represents the [weighted average](../w/weighted_average.md) time until a [bondholder](../b/bondholder.md) receives the [bond](../b/bond.md)'s cash flows. Bonds with longer Macaulay Durations are more sensitive to changes in [interest](../i/interest.md) rates.
@@ -29,10 +27,14 @@ Where:
 ### Formula
 The [Modified Duration](../m/modified_duration.md) \(D_{mod}\) is derived from the [Macaulay Duration](../m/macaulay_duration.md):
 
-\[ D_{mod} = \frac{D_M}{1 + \frac{y}{n}} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ D_{\mathrm{mod}}=\frac{D_{\mathrm M}}{1+y/m} \]
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 Where:
-- \( n \) = Number of [compounding](../c/compounding.md) periods per year
+- \(m\) is the number of payments per year.
 
 ### Interpretation
 [Modified Duration](../m/modified_duration.md) measures the [percentage change](../p/percentage_change.md) in a [bond](../b/bond.md)'s price for a 1% change in [yield](../y/yield.md). It is used by [bond](../b/bond.md) investors to manage [interest rate risk](../i/interest_rate_risk.md) and is directly comparable across different bonds.
@@ -45,7 +47,11 @@ Where:
 ### Formula
 [Effective Duration](../e/effective_duration.md) \(D_{eff}\) is computed using the following formula:
 
-\[ D_{eff} = \frac{P_{-} - P_{+}}{2 \cdot P_0 \cdot \[Delta](../d/delta.md) y} \]
+<!-- formula-chart: effective-bond-risk -->
+
+\[ D_{\mathrm{eff}}=\frac{P_{-}-P_{+}}{2\cdot P_0\cdot \Delta y} \]
+
+{% include formula_chart.html id="effective-bond-risk" inputs='{"bondBasePrice":100,"bondLowerYieldPrice":104,"bondHigherYieldPrice":96,"bondYieldShock":100}' %}
 
 Where:
 - \( P_{-} \) = [Bond](../b/bond.md) price if yields decrease by \( \[Delta](../d/delta.md) y \)
@@ -81,7 +87,9 @@ Duration directly quantifies how much a [bond](../b/bond.md)'s price [will](../w
 ### Convexity
 While duration provides a linear approximation of [price sensitivity](../p/price_sensitivity.md), [convexity](../c/convexity.md) accounts for the curvature in the price-[yield](../y/yield.md) relationship. Combined with duration, [convexity](../c/convexity.md) offers a more accurate prediction of [bond](../b/bond.md) price changes for larger shifts in [interest](../i/interest.md) rates.
 
-\[ C = \frac{1}{P} \sum_{t=1}^{T} \frac{C_t \cdot t(t+1)}{(1+y)^{t+2}} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ C=\frac{1}{m^2\cdot P(y)}\sum_{i=1}^{n}\frac{i\cdot(i+1)\cdot CF_i}{(1+y/m)^{i+2}} \]
 
 Where:
 - \( C \) = [Convexity](../c/convexity.md)

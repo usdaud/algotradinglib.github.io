@@ -6,9 +6,7 @@ Organic Reserve Replacement (ORR) is a critical metric within the oil and gas [i
 
 Organic Reserve Replacement quantifies the reserves added through exploration, extensions, discoveries, and improved recovery processes without the need for acquisitions. It is calculated using the following formula:
 
-```
-Organic Reserve Replacement Ratio (ORRR) = (Newly Discovered Reserves + Extensions + Enhanced Recovery) / Annual Production
-```
+\[ \text{Organic Reserve Replacement Ratio (ORRR)} = (\text{Newly Discovered Reserves} + \text{Extensions} + \text{Enhanced Recovery}) / \text{Annual Production} \]
 
 This ratio is pivotal because it provides insight into whether a company is effectively replenishing the hydrocarbons it extracts, ensuring the sustainability of its resource base. A ratio of 1 (or 100%) means that a company is replacing every barrel of oil equivalent (BOE) it produces with a new barrel. Ratios above 1 are preferred as they indicate reserve growth.
 

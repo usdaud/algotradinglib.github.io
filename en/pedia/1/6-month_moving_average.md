@@ -2,6 +2,10 @@
 
 The 6-month moving average is a widely used financial [indicator](../i/indicator.md) that helps traders and investors identify trends in a [financial instrument](../f/financial_instrument.md)'s price over a specified period. It is particularly relevant in the context of [algorithmic trading](../a/algorithmic_trading.md) (also known as algotrading), where automated systems use predetermined rules and [mathematical models](../m/mathematical_models_in_trading.md) to execute trades. This moving average smooths out daily fluctuations and provides a clearer view of the [market](../m/market.md)'s [underlying](../u/underlying.md) direction.
 
+{% include indicator_chart.html id="sma" length="6" interval="month" %}
+
+{% include indicator_chart.html id="ema" length="6" interval="month" %}
+
 ## Definition
 
 A moving average is a statistical tool used to smooth out short-term fluctuations and highlight longer-term trends or cycles. The 6-month moving average, as the name suggests, is calculated using the closing prices of a [security](../s/security.md) over the past six months. It is updated continuously by adding the most recent period's data point and dropping the oldest one.
@@ -17,6 +21,7 @@ Where:
 
 For an exponential moving average (EMA), the formula is a bit more complex as it assigns more weight to recent prices:
 
+<!-- formula-chart: ema -->
 \[ \text{EMA}_{t} = P_{t} \times \left( \frac{2}{N+1} \right) + EMA_{t-1} \times \left(1 - \left( \frac{2}{N+1} \right) \right) \]
 
 Where:

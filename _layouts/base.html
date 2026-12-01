@@ -52,11 +52,31 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
-  {% if content contains 'data-indicator-chart=' %}
+  {% if content contains 'data-indicator-chart=' or content contains 'data-formula-example=' or content contains 'data-formula-expression=' %}
   <link rel="stylesheet" href="{{ '/assets/css/indicator-chart.css' | relative_url }}">
-  <script src="https://cdn.jsdelivr.net/npm/@stocksharp/indicators@4.0.0/dist/ssindicators.js" integrity="sha384-sUjW5bS+BdAT9qn98d0Ef4NPcl+JybI1IxQZBKLBPIP+xauQM7AG7cLqyJ4V05lA" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@stocksharp/chart@2.6.3/dist/sschart.js" integrity="sha384-BBI3kOUTUXPZyB7Vk2uDN5b9qPAuEiqKZ+Uhic4w//OzdOd+ciqq0KNhb5motZMY" crossorigin="anonymous" defer></script>
+  {% endif %}
+  {% if content contains 'data-indicator-chart=' or content contains 'data-formula-example=' %}
+  {% include chart_assets.html %}
+  <script src="{{ '/assets/js/indicator-calculations.js' | relative_url }}" defer></script>
+  {% endif %}
+  {% if content contains 'data-indicator-chart=' %}
+  <script src="https://cdn.jsdelivr.net/npm/@stocksharp/chart@2.6.3/dist/sschartui.js" integrity="sha384-ZFDde3MALcXwUCom9x52X5xtOv+naGR4wA1/jlCxZX7tQV30CXlavp6aUUPVzNbG" crossorigin="anonymous" defer></script>
   <script src="{{ '/assets/js/indicator-chart.js' | relative_url }}" defer></script>
+  {% endif %}
+  {% if content contains 'data-formula-example=' %}
+  <script src="{{ '/assets/js/formula-models.js' | relative_url }}" defer></script>
+  {% endif %}
+  {% if content contains 'data-formula-example=' or content contains 'data-formula-expression=' %}
+  <script src="{{ '/assets/js/formula-chart.js' | relative_url }}" defer></script>
+  {% endif %}
+  {% if content contains 'data-formula-tex=' %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+  <script src="{{ '/assets/js/formula-math.js' | relative_url }}" defer></script>
+  {% endif %}
+  {% if content contains 'data-formula-expression=' %}
+  <script src="{{ '/assets/js/formula-expression.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/formula-experiments.js' | relative_url }}" defer></script>
   {% endif %}
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DD1JG52GX"></script>
   <script>
@@ -128,6 +148,33 @@
       {{ content }}
     {% endif %}
   </main>
+  {% if content contains 'data-indicator-chart=' or content contains 'data-formula-example=' or content contains 'data-formula-expression=' %}
+  {% if content contains 'data-formula-example=' %}
+    {% assign formula_labels_json = locale.formula_chart | jsonify %}
+  {% elsif content contains 'data-formula-expression=' %}
+    {% capture formula_labels_json %}{
+      "undefined": {{ locale.formula_chart.undefined | jsonify }},
+      "horizontal_axis": {{ locale.formula_chart.horizontal_axis | jsonify }},
+      "condition_true": {{ locale.formula_chart.condition_true | jsonify }},
+      "condition_false": {{ locale.formula_chart.condition_false | jsonify }}
+    }{% endcapture %}
+  {% endif %}
+  <template id="article-chart-labels"
+    {% if content contains 'data-indicator-chart=' %}data-chart-labels="{{ locale.indicator_chart | jsonify | escape }}"{% endif %}
+    {% if formula_labels_json %}data-formula-labels="{{ formula_labels_json | escape }}"{% endif %}></template>
+  {% endif %}
+  {% if content contains 'data-formula-expression=' %}
+  <template id="formula-expression-template">
+    <details class="formula-experiment">
+      <summary>{{ locale.formula_chart.explore | escape }}</summary>
+      {% include formula_chart.html %}
+    </details>
+  </template>
+  {% unless content contains 'data-indicator-chart=' or content contains 'data-formula-example=' %}
+  {% capture formula_assets %}{% include chart_assets.html %}{% endcapture %}
+  <template id="formula-chart-assets">{{ formula_assets | replace: ' src=', ' data-src=' }}</template>
+  {% endunless %}
+  {% endif %}
 
   <footer class="site-footer">
     <div class="shell footer-inner">

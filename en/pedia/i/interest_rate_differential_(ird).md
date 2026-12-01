@@ -42,7 +42,9 @@ IRD plays a pivotal role in several financial strategies, especially in the [for
 #### Formula
 The CIRP condition can be mathematically expressed as:
 
-\[ (1 + i_{d}) = \frac{F}{S} \times (1 + i_{f}) \]
+<!-- formula-inputs: {"inputs":{"S":1.2,"i_d":0.04,"i_f":0.02}} -->
+
+\[ F=S\cdot\frac{1+i_d}{1+i_f} \]
 
 Where:
 - \( i_{d} \) = Domestic [interest rate](../i/interest_rate.md)

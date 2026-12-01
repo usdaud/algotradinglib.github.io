@@ -26,7 +26,7 @@ There are various ways to calculate the percentage of completion, including:
 To illustrate, consider a construction company that has a $10 million contract to build a commercial building. If $6 million of costs have been incurred to date and the total estimated costs for the project are $9 million, the percentage of completion is:
 
 \[
-\text{Percentage of Completion} = \frac{6,000,000}{9,000,000} = 66.67\%
+\text{Percentage of Completion} = \frac{6,000,000}{9,000,000} \approx 66.67\%
 \]
 
 Given this percentage, the [revenue](../r/revenue.md) recognized to date would be:

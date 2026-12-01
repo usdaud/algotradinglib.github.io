@@ -8,7 +8,10 @@ Regression analysis is a sophisticated statistical method used in [algorithmic t
 
 [Linear Regression](../l/linear_regression.md) is the simplest form of regression analysis that models the relationship between a dependent variable and one or more independent variables using a linear equation. The general form of the equation is:
 
+<!-- formula-chart: multiple-linear-fit -->
 \[ Y_i = \beta_0 + \beta_1X_{i1} + \beta_2X_{i2} + \cdots + \beta_pX_{ip} + \varepsilon_i \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Here:
 
@@ -34,7 +37,11 @@ MLR is particularly useful when modeling more complex relationships, such as the
 
 Polynomial Regression models the relationship between the dependent and independent variables as an nth degree polynomial. This allows for capturing non-linear relationships.
 
+<!-- formula-chart: polynomial-regression -->
+
 \[ Y_i = \beta_0 + \beta_1X_{i1} + \beta_2X_{i1}^2 + \cdots + \beta_pX_{i1}^p + \varepsilon_i \]
+
+{% include formula_chart.html id="polynomial-regression" %}
 
 #### Application in Trading
 
@@ -44,7 +51,11 @@ Polynomial regression can be used to model more complex, non-linear relationship
 
 [Logistic Regression](../l/logistic_regression_in_trading.md) is used when the dependent variable is binary (e.g., buy/sell, up/down). It models the probability that a given input point belongs to a particular class.
 
-\[ \text{logit}(P) = \log \left( \frac{P}{1-P} \right) = \beta_0 + \beta_1X_{i1} + \beta_2X_{i2} + \cdots + \beta_pX_{ip} \]
+<!-- formula-chart: logistic-regression -->
+
+\[ \operatorname{logit}(p)=\ln\!\left(\frac{p}{1-p}\right)=\eta,\qquad \eta=\beta_0+\sum_{j=1}^{m}\beta_j\cdot x_j \]
+
+{% include formula_chart.html id="logistic-regression" %}
 
 #### Application in Trading
 
@@ -54,8 +65,15 @@ Traders use [logistic regression](../l/logistic_regression_in_trading.md) to dev
 
 Ridge and Lasso Regression are techniques used to prevent [overfitting](../o/overfitting.md) in regression models through regularization. Ridge regression adds a penalty equal to the square of the magnitude of coefficients, while Lasso adds a penalty equal to the absolute [value](../v/value.md) of the magnitude of coefficients.
 
-\[ \text{Ridge:} \quad \sum_{i=1}^n \left( y_i - \beta_0 - \sum_{j=1}^p \beta_jx_{ij} \right)^2 + \[lambda](../l/lambda.md) \sum_{j=1}^p \beta_j^2 \]
-\[ \text{Lasso:} \quad \sum_{i=1}^n \left( y_i - \beta_0 - \sum_{j=1}^p \beta_jx_{ij} \right)^2 + \[lambda](../l/lambda.md) \sum_{j=1}^p |\beta_j| \]
+<!-- formula-chart: ridge-linear-fit -->
+\[ \min_{\beta_0,\ldots,\beta_p}\left[\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j\cdot x_{ij}\right)^2+\lambda\cdot\sum_{j=1}^{p}\beta_j^2\right] \]
+
+{% include formula_chart.html id="ridge-linear-fit" %}
+
+<!-- formula-chart: lasso-linear-fit -->
+\[ \min_{\beta_0,\ldots,\beta_p}\left[\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j\cdot x_{ij}\right)^2+\lambda\cdot\sum_{j=1}^{p}|\beta_j|\right] \]
+
+{% include formula_chart.html id="lasso-linear-fit" %}
 
 #### Application in Trading
 

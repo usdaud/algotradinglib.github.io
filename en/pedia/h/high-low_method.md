@@ -49,7 +49,7 @@ Suppose a company is analyzing its [utility](../u/utility.md) costs over six mon
 **Step 2: Determine the [variable cost](../v/variable_cost.md) per unit**
 
 \[
-\text{[Variable Cost](../v/variable_cost.md) per Unit} = \frac{13,500 - 10,000}{5,000 - 2,000} = \frac{3,500}{3,000} = \$1.17
+\text{[Variable Cost](../v/variable_cost.md) per Unit} = \frac{13,500 - 10,000}{5,000 - 2,000} = \frac{3,500}{3,000} \approx \$1.17
 \]
 
 **Step 3: Calculate the total [fixed cost](../f/fixed_cost.md)**
@@ -61,9 +61,9 @@ Using the highest activity level (May):
 
 **Step 4: Formulate the cost equation**
 
-\[
-\text{Total Cost} = 7,650 + (1.17 \times \text{Units Produced})
-\]
+<!-- formula-inputs: {"inputs":{"F":7650,"v":1.17,"Q":20000}} -->
+
+\[ C=F+v\cdot Q \]
 
 ## Strengths and Limitations
 

@@ -14,7 +14,7 @@ Where:
 
 For example, if a company reports $200 million in [revenue](../r/revenue.md) for Q1 and $180 million in [revenue](../r/revenue.md) for Q4 of the previous year, the quarterly [revenue](../r/revenue.md) growth would be:
 
-\[ \left( \frac{200 - 180}{180} \right) \times 100 = 11.11\% \]
+\[ \left( \frac{200 - 180}{180} \right) \times 100\% \approx 11.11\% \]
 
 ## Importance in Financial Analysis
 

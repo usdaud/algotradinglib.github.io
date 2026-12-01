@@ -2,26 +2,25 @@
 
 Linear programming (LP) is a mathematical approach utilized for [optimization](../o/optimization.md) problems where the goal is to maximize or minimize a linear objective function subject to a set of linear constraints. Developed by George Dantzig in 1947, LP has since found widespread applications across various fields, including trading and [finance](../f/finance.md). This article delves into the application of linear programming in trading, exploring its fundamentals, methodologies, and significant utilizations.
 
-### Fundamentals of Linear Programming
+### Fundamentals of linear programming
 
-Linear programming consists of an objective function and a set of constraints:
+Choose the nonnegative decision vector \(x\) to maximize or minimize the linear objective \(c^\top x\). Each row \(a_i^\top\) of \(A\) gives one inequality with upper limit \(b_i\). Two opposite inequalities can express an equality.
 
-- **Objective Function**: A linear equation intended to be maximized or minimized, such as maximizing portfolio returns or minimizing [risk](../r/risk.md).
-- **Constraints**: A series of linear inequalities or equalities representing the restrictions or requirements that need to be met. In trading, these could include [risk](../r/risk.md) limits, [budget](../b/budget.md) constraints, and regulations.
+<!-- formula-chart: linear-program-two-variables -->
 
-A linear programming model can be generally expressed in the following form:
+\[ z=c^\top x,\qquad a_i^\top x\le b_i\ (1\leq i\leq m),\qquad x_j\ge0\ (1\leq j\leq n) \]
 
-Maximize (or Minimize):
-\[ c_1 x_1 + c_2 x_2 +... + c_n x_n \]
+The example shows the feasible range of the second decision variable at each value of the first. The best value can be finite, unbounded, or unavailable because the inequalities are inconsistent.
 
-Subject to:
-\[ a_{11} x_1 + a_{12} x_2 +... + a_{1n} x_n \le b_1 \]
-\[ a_{21} x_1 + a_{22} x_2 +... + a_{2n} x_n \le b_2 \]
-\[ \vdots \]
-\[ a_{[m1](../m/m1.md)} x_1 + a_{[m2](../m/m2.md)} x_2 +... + a_{mn} x_n \le b_m \]
-\[ x_1, x_2,..., x_n \ge 0 \]
+<!-- formula-chart: linear-program-two-variables -->
 
-Here, \( x_i \) are the decision variables, \( c_i \) are the coefficients of the objective function, \( a_{ij} \) are the coefficients for the constraints, and \( b_j \) are the right-hand side constants for the constraints.
+\[ \max(3x_1+2x_2)\quad\text{subject to}\quad x_1+x_2\le4,\quad 2x_1+x_2\le6,\quad x_2\le3,\quad x_1,x_2\ge0 \]
+
+<!-- formula-chart: linear-program-two-variables -->
+
+\[ (x_1^*,x_2^*)=(2,2),\qquad z^*=10 \]
+
+{% include formula_chart.html id="linear-program-two-variables" %}
 
 ### Application of Linear Programming in Trading
 
@@ -34,57 +33,51 @@ Linear programming can be applied in numerous ways within the trading domain, in
 
 #### Portfolio Optimization
 
-One of the primary uses of linear programming in trading is [portfolio optimization](../p/portfolio_optimization.md). The objective is to maximize the [expected return](../e/expected_return.md) while adhering to various constraints such as [risk tolerance](../r/risk_tolerance.md), [budget](../b/budget.md) limits, and regulatory requirements. A typical linear programming model for [portfolio optimization](../p/portfolio_optimization.md) can be expressed as:
+A linear allocation can maximize the weighted sum of expected returns \(R_i\) with a budget \(B\) and an additive exposure limit \(A\). The preset allocates between two assets with expected returns of 6% and 10%.
 
-Maximize:
-\[ \sum_{i=1}^{n} R_i x_i \]
+<!-- formula-chart: portfolio-linear-exposure -->
 
-Subject to:
-\[ \sum_{i=1}^{n} \sigma_{ij} x_i x_j \le \text{[Risk](../r/risk.md) Limit} \]
-\[ \sum_{i=1}^{n} x_i \le \text{[Budget](../b/budget.md) Limit} \]
-\[ x_i \ge 0 \]
+\[ \max_x\sum_i R_i x_i,\qquad \sum_i x_i\le B,\qquad \sum_i a_i x_i\le A,\qquad x_i\ge0 \]
 
-Here, \( R_i \) represents the [expected return](../e/expected_return.md) of [asset](../a/asset.md) \( i \), \( \sigma_{ij} \) represents the [covariance](../c/covariance.md) between assets \( i \) and \( j \), and \( x_i \) represents the allocation to [asset](../a/asset.md) \( i \).
+{% include formula_chart.html id="portfolio-linear-exposure" model="linear-program-two-variables" inputs='{"lpConstraints":"1 1 1\n0.3 0.8 0.5","lpObjectiveX":6,"lpObjectiveY":10,"lpSelectedX":0.6}' %}
+
+When risk is defined as portfolio return variance, the constraint is quadratic. For portfolio weights \(w\) and a covariance matrix \(\Sigma\), use the variance below. The two-asset variance example uses weights 0.6 and 0.4.
+
+<!-- formula-chart: portfolio-covariance -->
+
+\[ \operatorname{Var}(R_p)=w^\top\Sigma w=\sum_{i=1}^n\sum_{j=1}^n w_i w_j\Sigma_{ij} \]
+
+{% include formula_chart.html id="portfolio-covariance" inputs='{"weights":"0.6\n0.4","covarianceMatrix":"0.04 0.01\n0.01 0.09"}' %}
 
 #### Arbitrage Detection
 
-[Arbitrage](../a/arbitrage.md) opportunities can also be identified using linear programming. The objective is to determine a set of trades that can [yield](../y/yield.md) a [risk](../r/risk.md)-free [profit](../p/profit.md) by taking advantage of price discrepancies between different markets or financial instruments. The model for [arbitrage](../a/arbitrage.md) detection is often framed as:
+For a set of candidate trades with modeled net gains \(p_i\) per unit, choose trade sizes subject to resource and position limits. In an arbitrage model, settlement obligations and transaction costs must already be reflected in the gains and constraints.
 
-Maximize:
-\[ \sum_{i=1}^{n} p_i x_i \]
+<!-- formula-chart: trade-linear-sizes -->
 
-Subject to:
-\[ \sum_{i=1}^{n} q_{ij} x_i \le a_j \]
-\[ x_i \ge 0 \]
+\[ \max_x\sum_i p_i x_i,\qquad \sum_i q_{ji}x_i\le a_j,\qquad x_i\ge0 \]
 
-Here, \( p_i \) represents the [profit](../p/profit.md) associated with trading [asset](../a/asset.md) \( i \), and \( q_{ij} \) represents the constraints related to the trading [volume](../v/volume.md) and [asset](../a/asset.md) availability.
+{% include formula_chart.html id="trade-linear-sizes" model="linear-program-two-variables" inputs='{"lpConstraints":"1 1 5\n1 0 3\n0 1 2","lpObjectiveX":6,"lpObjectiveY":8,"lpSelectedX":3}' %}
 
 #### Risk Management
 
-Managing [risk](../r/risk.md) is a crucial aspect of trading, and linear programming provides tools to minimize various types of risks such as [market risk](../m/market_risk.md), [credit risk](../c/credit_risk.md), and [operational risk](../o/operational_risk.md). The goal is to minimize [risk](../r/risk.md) exposure while achieving a target [return](../r/return.md):
+Minimize an additive exposure score with coefficients \(s_i\) while targeting return \(R_*\). Enter the return floor as \(-\sum_i R_i x_i\le -R_*\) in the calculator.
 
-Minimize:
-\[ \sum_{i=1}^{n} \sigma_i x_i \]
+<!-- formula-chart: minimize-linear-exposure -->
 
-Subject to:
-\[ \sum_{i=1}^{n} R_i x_i \ge \text{Target [Return](../r/return.md)} \]
-\[ x_i \ge 0 \]
+\[ \min_x\sum_i s_i x_i,\qquad \sum_i R_i x_i\ge R_*,\qquad x_i\ge0 \]
 
-In this model, \( \sigma_i \) represents the [risk](../r/risk.md) associated with [asset](../a/asset.md) \( i \), and the constraints ensure that the portfolio meets the target [return](../r/return.md) and non-negativity conditions.
+{% include formula_chart.html id="minimize-linear-exposure" model="linear-program-two-variables" inputs='{"lpConstraints":"-5 -10 -10\n1 1 3\n1 0 1.2","lpObjectiveX":1,"lpObjectiveY":3,"lpSelectedX":1.2,"optimizationDirection":"minimizeObjective"}' %}
 
 #### Asset Allocation
 
-Linear programming is also used to determine the optimal allocation of resources among different assets. The objective is often to maximize [expected utility](../e/expected_utility.md) or returns, while conforming to various constraints imposed by [market](../m/market.md) conditions or investment guidelines. A typical [asset allocation](../a/asset_allocation.md) model is:
+With a constant benefit \(u_i\) per unit allocated, maximize total benefit subject to the budget and lower and upper allocation bounds. A lower bound on \(x_i\) is entered as an upper bound on \(-x_i\).
 
-Maximize:
-\[ \sum_{i=1}^{n} U_i x_i \]
+<!-- formula-chart: bounded-asset-allocation -->
 
-Subject to:
-\[ \sum_{i=1}^{n} x_i \le \text{Total Investment} \]
-\[ x_i \ge L_i \]
-\[ x_i \le U_i \]
+\[ \max_x\sum_i u_i x_i,\qquad \sum_i x_i\le B,\qquad \ell_i\le x_i\le h_i \]
 
-Here, \( U_i \) represents the [utility](../u/utility.md) or [return](../r/return.md) of [asset](../a/asset.md) \( i \), \( L_i \) represents the lower bound, and \( U_i \) represents the upper bound of the allocation to [asset](../a/asset.md) \( i \).
+{% include formula_chart.html id="bounded-asset-allocation" model="linear-program-two-variables" inputs='{"lpConstraints":"1 1 8\n-1 0 -2\n0 -1 -1\n1 0 6\n0 1 4","lpObjectiveX":4,"lpObjectiveY":7,"lpSelectedX":4}' %}
 
 ### Methodologies and Solvers
 

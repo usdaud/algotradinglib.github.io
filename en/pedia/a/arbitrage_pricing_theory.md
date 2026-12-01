@@ -14,7 +14,12 @@ In APT, [multiple](../m/multiple.md) factors are considered to affect the [retur
 
 The basic APT equation can be represented as follows:
 
+<!-- formula-chart: factor-realized-return -->
+
 \[ R_i = E(R_i) + \beta_{i1}F_1 + \beta_{i2}F_2 + \ldots + \beta_{in}F_n + \epsilon_i \]
+
+{% include formula_chart.html id="factor-realized-return" %}
+
 
 Where:
 - \( R_i \) is the [return](../r/return.md) on [asset](../a/asset.md) i.

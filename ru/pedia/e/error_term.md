@@ -14,7 +14,12 @@
 
 Статистически модель линейной регрессии может быть выражена как:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ Y = \beta_0 + \beta_1X_1 + \beta_2X_2 +... + \beta_nX_n + \epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 Здесь:
 - \(Y\) — зависимая переменная.

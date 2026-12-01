@@ -45,9 +45,9 @@ Assume company XYZ has a net [income](../i/income.md) of $10 million for the fis
 
 The plowback ratio for XYZ would be calculated as follows:
 
-\[ \text{Plowback Ratio} = \frac{10 \text{ million} - 3 \text{ million}}{10 \text{ million}} \]
-\[ \text{Plowback Ratio} = \frac{7 \text{ million}}{10 \text{ million}} \]
-\[ \text{Plowback Ratio} = 0.7 \text{ or } 70\% \]
+<!-- formula-inputs: {"inputs":{"Net Income":10000000,"Dividends Paid":3000000},"result_format":"percent"} -->
+
+\[ \text{Plowback Ratio}=\frac{\text{Net Income}-\text{Dividends Paid}}{\text{Net Income}} \]
 
 This means that XYZ retains 70% of its net [income](../i/income.md) for [reinvestment](../r/reinvestment.md) and growth purposes.
 

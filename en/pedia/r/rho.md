@@ -4,22 +4,26 @@ In the world of [financial derivatives](../f/financial_derivatives.md), especial
 
 ## Definition and Calculation of Rho
 
-Rho (ρ) is a measure of the rate of change in an option's price relative to a 1% change in the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md). Mathematically, it is expressed as:
+Rho (\(\rho\)) is the derivative of the option's value \(V\) with respect to the continuously compounded annual risk-free rate \(r\) in decimal form.
 
-\[ \rho = \frac{\partial C}{\partial r} \]
+<!-- formula-chart: option-rho -->
+\[ \rho = \frac{\partial V}{\partial r} \]
 
-Where:
-- \( \rho \) represents Rho.
-- \( \partial C \) denotes the partial [derivative](../d/derivative.md) of the option price.
-- \( \partial r \) denotes the partial [derivative](../d/derivative.md) of the [interest rate](../i/interest_rate.md).
+{% include formula_chart.html id="option-rho" %}
+
+For the price change per percentage point of the annual rate, divide the derivative by 100.
 
 For European call (C) and put (P) [options](../o/options.md), the formulas for Rho are:
 
-- For a European [call option](../c/call_option.md):
- \[ \rho_{call} = \frac{\partial C}{\partial r} = t \cdot K \cdot e^{-rt} \cdot N(d_2) \]
+For a European [call option](../c/call_option.md) without dividends,
 
-- For a European [put option](../p/put.md):
- \[ \rho_{put} = \frac{\partial P}{\partial r} = -t \cdot K \cdot e^{-rt} \cdot N(-d_2) \]
+<!-- formula-chart: option-rho -->
+\[ \rho_{\text{call}} = \frac{\partial C}{\partial r} = t \cdot K \cdot e^{-rt} \cdot N(d_2) \]
+
+For a European [put option](../p/put.md) under the same assumptions,
+
+<!-- formula-chart: option-rho -->
+\[ \rho_{\text{put}} = \frac{\partial P}{\partial r} = -t \cdot K \cdot e^{-rt} \cdot N(-d_2) \]
 
 Where:
 - \( K \) is the [strike price](../s/strike_price.md).
@@ -29,8 +33,8 @@ Where:
 
 The terms \( d_1 \) and \( d_2 \) are derived from the Black-Scholes option pricing model and are given by:
 
-\[ d_1 = \frac{\ln(\frac{S}{K}) + \left(r + \frac{\sigma^2}{2}\right)t}{\sigma\sqrt{t}} \]
-\[ d_2 = d_1 - \sigma\sqrt{t} \]
+\[ d_1 = \frac{\ln(\frac{S}{K}) + (r+\frac{\sigma^2}{2}) \cdot t}{\sigma \cdot \sqrt{t}} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{t} \]
 
 Where:
 - \( S \) is the current stock price.

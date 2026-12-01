@@ -6,30 +6,29 @@ Uncovered [Interest Rate Parity](../i/interest_rate_parity.md) (UIP) is a fundam
 
 ### Core Concept
 
-The UIP theory is based on the logic that if an [investor](../i/investor.md) were to invest in a foreign [currency](../c/currency.md)-denominated [asset](../a/asset.md), the [expected return](../e/expected_return.md) on that investment should be equivalent to the [return](../r/return.md) that could be earned in the [investor](../i/investor.md)'s [home](../h/home.md) country plus the expected change in [exchange](../e/exchange.md) rates. If UIP holds, there should be no [arbitrage opportunities](../a/arbitrage_opportunities.md) in the [foreign exchange](../f/foreign_exchange.md) [market](../m/market.md), implying that an [investor](../i/investor.md) cannot earn [risk](../r/risk.md)-free profits by borrowing in one [currency](../c/currency.md) and [investing](../i/investing.md) in another.
+With a zero currency risk premium, uncovered parity equates the expected return on a base-currency investment converted at the future spot rate to the return on a quote-currency investment.
 
-Mathematically, UIP can be expressed as:
+Quote the spot rate \(S\) and the forward rate \(F\) in units of quote currency per unit of base currency. The annual simple rates \(r_q\) and \(r_b\) belong to the quote and base currencies. The period \(\tau\) is in years.
 
-\[ E[\[Delta](../d/delta.md) S_{t+1}] = (i_t - i_t^*) \]
+<!-- formula-chart: fx-expected-spot -->
 
-Where:
-- \( E[\Delta S_{t+1}] \) is the expected change in the [exchange rate](../e/exchange_rate.md) from time \( t \) to time \( t+1 \).
-- \( i_t \) is the [interest rate](../i/interest_rate.md) in the [home](../h/home.md) country at time \( t \).
-- \( i_t^* \) is the [interest rate](../i/interest_rate.md) in the foreign country at time \( t \).
+\[ \frac{\mathbb{E}_t[S_T]}{S_t}=\frac{1+r_q\tau}{1+r_b\tau} \]
+
+<!-- formula-chart: fx-expected-spot -->
+
+\[ \mathbb{E}_t\!\left[\frac{S_T-S_t}{S_t}\right]=\frac{1+r_q\tau}{1+r_b\tau}-1 \]
+
+{% include formula_chart.html id="fx-expected-spot" %}
 
 ### Comparing Uncovered and Covered Interest Rate Parity
 
-It's essential to differentiate between Uncovered [Interest Rate Parity](../i/interest_rate_parity.md) and [Covered Interest Rate Parity](../c/covered_interest_rate_parity.md) (CIP). While UIP is based on expected changes in [exchange](../e/exchange.md) rates and involves potential [currency](../c/currency.md) [risk](../r/risk.md), CIP deals with no-[arbitrage](../a/arbitrage.md) conditions in forward markets.
+Covered parity uses the exchange rate agreed now for settlement at time \(T\). Its forward value follows from the two money-market growth factors.
 
-CIP asserts that the difference between the [spot exchange rate](../s/spot_exchange_rate.md) and the forward [exchange rate](../e/exchange_rate.md) should be equal to the [interest rate](../i/interest_rate.md) differential between two countries, thus ensuring no [arbitrage opportunities](../a/arbitrage_opportunities.md) in the presence of [forward contracts](../f/forward_contracts.md). CIP can be expressed mathematically as:
+<!-- formula-chart: fx-forward-prices -->
 
-\[ F_t = S_t \left( \frac{1+i_t}{1+i_t^*} \right) \]
+\[ F=S\cdot\frac{1+r_q\tau}{1+r_b\tau} \]
 
-Where:
-- \( F_t \) is the forward [exchange rate](../e/exchange_rate.md).
-- \( S_t \) is the [spot exchange rate](../s/spot_exchange_rate.md).
-
-Under CIP, [arbitrage opportunities](../a/arbitrage_opportunities.md) are eliminated through actions in forward markets, while UIP inherently involves exposure to [exchange rate](../e/exchange_rate.md) [risk](../r/risk.md).
+{% include formula_chart.html id="fx-forward-prices" %}
 
 ### UIP in Practice
 

@@ -63,8 +63,8 @@ Consider a [corporation](../c/corporation.md) engaged in domestic [manufacturing
 
 **QPAI Calculation**:
 \[ \text{QPAI} = \text{DPGR} - \text{COGS} - \text{Direct Expenses} - \text{Indirect and Allocable Expenses} \]
-\[ \text{QPAI} = $10,000,000 - $4,000,000 - $2,000,000 - $500,000 \]
-\[ \text{QPAI} = $3,500,000 \]
+\[ \text{QPAI} = \$10,000,000 - \$4,000,000 - \$2,000,000 - \$500,000 \]
+\[ \text{QPAI} = \$3,500,000 \]
 
 ## Implications and Uses of QPAI
 

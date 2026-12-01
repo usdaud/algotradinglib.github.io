@@ -2,6 +2,8 @@
 
 Donchian Channels, named after their creator Richard Donchian, are a type of price channel or band [indicator](../i/indicator.md) used in [technical analysis](../t/technical_analysis.md) and algotrading. Donchian Channels plot the highest high and the lowest low over a specified period, typically using historical price data of financial instruments like [stocks](../s/stock.md), commodities, or [currency](../c/currency.md) pairs. In their simplest form, Donchian Channels can help traders identify breakouts, trends, and potential [trading signals](../t/trading_signals.md).
 
+{% include indicator_chart.html id="DonchianChannels" %}
+
 ## Components of Donchian Channels
 
 Donchian Channels consist of three lines:

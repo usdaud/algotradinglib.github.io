@@ -63,14 +63,18 @@ Where \( \bar{R}_B \) is the [benchmark](../b/benchmark.md) [return](../r/return
 [Alpha](../a/alpha.md) measures the [active return](../a/active_return.md) of an [investment strategy](../i/investment_strategy.md) relative to the [market](../m/market.md). A positive [alpha](../a/alpha.md) indicates outperformance.
 
 #### Formula:
-\[ \[alpha](../a/alpha.md) = R - (R_f + \[beta](../b/beta.md) (R_M - R_f)) \]
+\[ \alpha = R - (R_f + \beta\cdot (R_M - R_f)) \]
 Where \( R \) is the strategy [return](../r/return.md), \( R_M \) is the [market](../m/market.md) [return](../r/return.md), and \( \[beta](../b/beta.md) \) is the [beta](../b/beta.md) of the investment.
 
 ### 4.2 Beta
 [Beta](../b/beta.md) measures the sensitivity of an investment’s returns relative to the [market](../m/market.md).
 
 #### Formula:
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{\text{Cov}(R_i, R_M)}{\text{Var}(R_M)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
+
 Where \( \text{Cov}(R_i, R_M) \) is the [covariance](../c/covariance.md) between the strategy [return](../r/return.md) and the [market](../m/market.md) [return](../r/return.md), and \( \text{Var}(R_M) \) is the variance of the [market](../m/market.md) [return](../r/return.md).
 
 ### 4.3 R-Squared
@@ -95,13 +99,21 @@ Several metrics provide forward-looking measures, such as [Value](../v/value.md)
 [Value](../v/value.md) at [Risk](../r/risk.md) quantifies the potential loss in [value](../v/value.md) of a portfolio over a defined period for a given [confidence interval](../c/confidence_interval.md).
 
 #### Formula:
-\[ \text{VaR} = VM(1 - \text{confidence level}) \times \sqrt{T} \times \sigma \]
+<!-- formula-chart: normal-tail-risk -->
+
+\[ \mathrm{VaR}_q=\sigma\sqrt{T}\,\Phi^{-1}(q)-T\mu \]
+
+{% include formula_chart.html id="normal-tail-risk" %}
+
+In the example, per-period returns are independent and normal with mean \(\mu\) and standard deviation \(\sigma\). Both measures are expressed as percentages of portfolio value. Here \(\Phi\) and \(\varphi\) are the standard normal distribution function and density, and \(q\) is the confidence level.
 
 #### 5.2.2 Expected Shortfall (ES)
 Expected [Shortfall](../s/shortfall.md), also known as Conditional [Value](../v/value.md) at [Risk](../r/risk.md) (CVaR), measures the average loss in [value](../v/value.md) of a portfolio given that the [Value](../v/value.md) at [Risk](../r/risk.md) threshold has been breached.
 
 #### Formula:
-\[ \text{ES} = -\frac{1}{\[alpha](../a/alpha.md)} \int_{0}^{\[alpha](../a/alpha.md)} VaR_{u} du \]
+<!-- formula-chart: normal-tail-risk -->
+
+\[ \mathrm{ES}_q=\frac{1}{1-q}\int_q^1\mathrm{VaR}_u\,du=\sigma\sqrt T\,\frac{\varphi(\Phi^{-1}(q))}{1-q}-T\mu \]
 
 ## 6. Real-World Application and Tools
 

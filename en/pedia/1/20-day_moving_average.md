@@ -2,25 +2,38 @@
 
 A 20-Day Moving Average (20-DMA) is a popular [technical analysis](../t/technical_analysis.md) tool used in the [financial markets](../f/financial_market.md) to smooth out price data over a specified period, making it easier to identify trends. The 20-DMA is simply an average of the closing prices of a [security](../s/security.md) over the past 20 days. This moving average can be applied to any type of [security](../s/security.md), including [stocks](../s/stock.md), commodities, currencies, and indices. It is widely utilized by traders and investors to help determine the direction of the current [market](../m/market.md) [trend](../t/trend.md) and to identify potential buy and sell signals.
 
+{% include indicator_chart.html id="sma" length="20" %}
+
 ## Basic Calculation
 
 The 20-Day Moving Average is calculated by adding up the closing prices of a [security](../s/security.md) for the last 20 trading days and then dividing this sum by 20. The formula can be expressed as:
 
+<!-- formula-chart: sma -->
 \[ \text{20-DMA} = \frac{P_1 + P_2 + \cdots + P_{20}}{20} \]
 
 where \( P \) represents the closing price of the [security](../s/security.md) for each of the last 20 days.
 
 For example, if the closing prices for the past 20 days are:
 
+<!-- formula-chart: moving-average-sample -->
+
 \[ 50, 52, 48, 49, 51, 53, 55, 54, 52, 50, 53, 54, 55, 56, 57, 58, 56, 57, 58, 55 \]
 
 The 20-DMA would be calculated as:
 
+<!-- formula-chart: moving-average-sample -->
+
 \[ \text{20-DMA} = \frac{50 + 52 + 48 + 49 + 51 + 53 + 55 + 54 + 52 + 50 + 53 + 54 + 55 + 56 + 57 + 58 + 56 + 57 + 58 + 55}{20} \]
 
-\[ \text{20-DMA} = \frac{1070}{20} \]
+<!-- formula-chart: moving-average-sample -->
 
-\[ \text{20-DMA} = 53.5 \]
+\[ \text{20-DMA} = \frac{1079}{20} \]
+
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{20-DMA} = 53.95 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[50,52,48,49,51,53,55,54,52,50,53,54,55,56,57,58,56,57,58,55],"sampleAverageLength":20,"sampleAverageKind":"sampleSimpleAverage","observationNumber":20}' %}
 
 ## Implementation in Trading
 

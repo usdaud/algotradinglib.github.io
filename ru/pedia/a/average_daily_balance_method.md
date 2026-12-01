@@ -13,7 +13,11 @@
 **3. Расчет среднего дневного остатка:**
 Средний дневной остаток рассчитывается как сумма ежедневных остатков, деленная на число дней в периоде. Формула:
 
+<!-- formula-chart: weighted-daily-balance -->
+
 \[ \text{ADB} = \frac{\sum_{i=1}^{n} \text{Daily Balance}_i}{n} \]
+
+{% include formula_chart.html id="weighted-daily-balance" model="weighted-observations" inputs='{"weightedValues":[500,700,600],"weightedMasses":[10,10,10],"weightedObservation":3}' %}
 
 где:
 - \( \text{ADB} \) = средний дневной остаток
@@ -44,9 +48,13 @@
 
 Сумма ежедневных остатков:
 
+<!-- formula-chart: weighted-daily-balance -->
+
 \[ (10 \text{ дней} \times \$500) + (10 \text{ дней} \times \$700) + (10 \text{ дней} \times \$600) = \$5000 + \$7000 + \$6000 = \$18000 \]
 
 Средний дневной остаток:
+
+<!-- formula-chart: weighted-daily-balance -->
 
 \[ \text{ADB} = \frac{\$18000}{30} = \$600 \]
 

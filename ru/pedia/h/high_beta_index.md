@@ -8,9 +8,11 @@
 
 Бета (β) — это числовое значение, которое измеряет колебания акции относительно изменений на общем фондовом рынке. Формула для расчета беты:
 
-\[
-\beta = \frac{\text{ковариация}(\text{акция}, \text{рынок})}{\text{дисперсия}(\text{рынок})}
-\]
+<!-- formula-chart: RollingBeta -->
+
+\[ \beta=\frac{\operatorname{Cov}(R_a,R_m)}{\operatorname{Var}(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 ### Интерпретация
 

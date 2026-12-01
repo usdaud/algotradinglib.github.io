@@ -6,7 +6,10 @@ In the realm of [finance](../f/finance.md) and investment, the [beta coefficient
 
 Before diving into low [beta](../b/beta.md) strategies, it's essential to understand what [beta](../b/beta.md) is and how it is calculated. The [beta coefficient](../b/beta_coefficient.md) is usually calculated using the following formula:
 
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 where:
 - \( \text{Cov}(R_i, R_m) \) is the [covariance](../c/covariance.md) between the returns of the [security](../s/security.md) and the returns of the [market](../m/market.md).

@@ -2,20 +2,17 @@
 
 The Stochastic [Oscillator](../o/oscillator.md) is a widely used [momentum](../m/momentum.md) [indicator](../i/indicator.md) in the field of [technical analysis](../t/technical_analysis.md) that compares a particular closing price of a [security](../s/security.md) to a [range](../r/range.md) of its prices over a certain period of time. This [oscillator](../o/oscillator.md) is specifically designed to predict [market](../m/market.md) trends and potential [reversal](../r/reversal.md) points. Developed by George C. Lane in the late 1950s, it is particularly valued for its ability to identify [overbought](../o/overbought.md) and [oversold](../o/oversold.md) conditions.
 
+{% include indicator_chart.html id="StochasticOscillator" %}
+
 ### Understanding the Stochastic Oscillator
 
-The primary principle behind the stochastic [oscillator](../o/oscillator.md) is that in an upward-trending [market](../m/market.md), prices tend to close near the high end of their recent [range](../r/range.md), and in a downward-trending [market](../m/market.md), they tend to close near the low end. The stochastic [oscillator](../o/oscillator.md) is calculated using the following formula:
+Let `C` be the current close and `Hₙ` and `Lₙ` the highest high and lowest low of the last `n` candles.
 
-\[ K% = \frac{(C - L_{n})}{(H_{n} - L_{n})} \times 100 \]
+`%K = 100 × (C − Lₙ) / (Hₙ − Lₙ)`
 
-Where:
-- \(C\) = the most recent closing price
-- \(L_{n}\) = the lowest price over the last \(n\) periods
-- \(H_{n}\) = the highest price over the last \(n\) periods
+The chart uses %K = 0 when the high and low of the window coincide. The fast stochastic combines %K with its simple moving average over `m` values.
 
-The above formulation yields the %K line, which is commonly plotted alongside the %D line, a three-period moving average of %K:
-
-\[ D% = \frac{K_{1} + K_{2} + K_{3}}{3} \]
+`%D = SMAₘ(%K)`
 
 ### Key Components
 
@@ -23,7 +20,7 @@ The stochastic [oscillator](../o/oscillator.md) chart generally consists of two 
 - **%K Line (Fast Stochastic Line)**: Reflects the [price level](../p/price_level.md) of a [security](../s/security.md) relative to the high-low [range](../r/range.md) over a specific period.
 - **%D Line (Slow Stochastic Line)**: A moving average of the %K, generally taken over three periods.
 
-These components oscillate between values of 0 and 100. The most common settings for the stochastic [oscillator](../o/oscillator.md) are 14 periods, known as %K(14, 3, 3), where 14 is the number of periods, 3 is the smoothing for %K, and the next 3 is the periods for %D.
+Both lines range from 0 to 100. The chart starts with a 14-candle %K window and a 3-candle %D average. The slow variant adds a smoothing period for %K.
 
 ### Interpretation of Stochastic Oscillator
 

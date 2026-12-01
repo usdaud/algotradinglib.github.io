@@ -32,7 +32,7 @@ Unrestricted Net Assets представляют собой часть общи�
 
 Unrestricted Net Assets составят:
 
-\[ \text{UNA} = \$500,000 - (\$150,000 + \$50,000) = \$300,000 \]
+\[ \text{UNA} = \$500\,000 - (\$150\,000 + \$50\,000) = \$300\,000 \]
 
 ## Управление Unrestricted Net Assets
 

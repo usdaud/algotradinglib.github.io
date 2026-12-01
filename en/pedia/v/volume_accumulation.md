@@ -15,7 +15,7 @@
 ### The Volume Accumulation/Distribution Line (ADL)
 
 The ADL is a running total that factors in whether traders are actively buying or selling a [security](../s/security.md). This line is created by summing volumes adjusted by a proportional relationship to the price movement:
-\[ AD = \text{Previous AD} + V \left( \frac{(C - L) - (H - C)}{H - L} \right) \]
+\[ AD = \text{Previous AD} + V\cdot \left( \frac{(C - L) - (H - C)}{H - L} \right) \]
 Where:
 * \( V \): [Volume](../v/volume.md)
 * \( C \): Closing price
@@ -71,12 +71,21 @@ The [Volume](../v/volume.md) Price [Trend](../t/trend.md) [indicator](../i/indic
 ### Chaikin Oscillator
 
 This [oscillator](../o/oscillator.md) takes the difference between the 3-day and 10-day exponential moving averages (EMAs) of the Accumulation/[Distribution](../d/distribution.md) Line:
-\[ \text{[Chaikin Oscillator](../c/chaikin_oscillator.md)} = EMA(AD, 3) - EMA(AD, 10) \]
+<!-- formula-chart: ChaikinOscillator -->
+
+\[ \mathrm{CHO}_t=\operatorname{EMA}_{n_f}(\mathrm{ADL})_t-\operatorname{EMA}_{n_s}(\mathrm{ADL})_t \]
+
+{% include indicator_chart.html id="ChaikinOscillator" %}
 
 ### On-Balance Volume (OBV)
 
 OBV is a simple cumulative total of [volume](../v/volume.md) that adds [volume](../v/volume.md) on up days and subtracts [volume](../v/volume.md) on down days:
-\[ OBV = \text{Previous OBV} + (V \text{ on up days}) - (V \text{ on down days}) \]
+<!-- formula-chart: OnBalanceVolume -->
+
+\[ \mathrm{OBV}_t=\mathrm{OBV}_{t-1}+\operatorname{sgn}(C_t-C_{t-1})\cdot V_t \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 
 ## Conclusion
 

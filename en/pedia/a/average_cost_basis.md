@@ -8,9 +8,7 @@ Investors and traders frequently deal with the challenge of calculating the [cos
 
 The formula for the Average [Cost Basis](../c/cost_basis.md) is:
 
-```
-Average [Cost Basis](../c/cost_basis.md) = (Total Cost of [Shares](../s/shares.md) Purchased) / (Total Number of [Shares](../s/shares.md) Purchased)
-```
+\[ \text{Average Cost Basis} = (\text{Total Cost of Shares Purchased}) / (\text{Total Number of Shares Purchased}) \]
 
 ## Importance in Trading
 

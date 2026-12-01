@@ -6,26 +6,37 @@ The [Holding Period](../h/holding_period.md) [Return](../r/return.md) (HPR) is a
 
 The formula to calculate [Holding Period](../h/holding_period.md) [Return](../r/return.md) is relatively straightforward and can be expressed as:
 
-\[ HPR = \frac{(End\: Value \: of \: Investment + Dividends \: or \: [Interest](../i/interest.md) \: Received - Initial \: [Value](../v/value.md) \: of \: Investment)}{Initial \: [Value](../v/value.md) \: of \: Investment} \]
+<!-- formula-chart: holding-period-return -->
+\[ R_{\mathrm{HPR}}=\frac{V_1-V_0+D}{V_0} \]
 
 Where:
-- **End [Value](../v/value.md) of Investment**: The final amount received from the investment after selling or upon [maturity](../m/maturity.md).
-- **Dividends or [Interest](../i/interest.md) Received**: Any [income](../i/income.md) received from holding the investment, such as dividends from [stocks](../s/stock.md) or [interest](../i/interest.md) from bonds.
-- **Initial [Value](../v/value.md) of Investment**: The price paid to acquire the investment originally.
+- **End [Value](../v/value.md) of Investment** \(V_1\): The final amount received from the investment after selling or upon [maturity](../m/maturity.md).
+- **Dividends or [Interest](../i/interest.md) Received** \(D\): Any [income](../i/income.md) received from holding the investment, such as dividends from [stocks](../s/stock.md) or [interest](../i/interest.md) from bonds.
+- **Initial [Value](../v/value.md) of Investment** \(V_0\): The price paid to acquire the investment originally.
 
 This formula can be alternatively written to show the [return](../r/return.md) as a percentage:
-\[ HPR\% = \left( \frac{End\: Value \: of \: Investment + Dividends \: or \: [Interest](../i/interest.md) \: Received - Initial \: [Value](../v/value.md) \: of \: Investment}{Initial \: [Value](../v/value.md) \: of \: Investment} \right) \times 100 \]
+<!-- formula-chart: holding-period-return -->
+\[ R_{\mathrm{HPR},\%}=100R_{\mathrm{HPR}} \]
+
+On BTC/USD, \(V_0=C_{t-n}\) and \(V_1=C_t\). Set the number of candles \(n\) to examine the price component of holding-period return.
+
+<!-- formula-chart: RateOfChange -->
+
+\[ R_{\mathrm{price},t}=\frac{C_t-C_{t-n}}{C_{t-n}} \]
+
+{% include indicator_chart.html id="RateOfChange" %}
 
 ### Example Scenario
 
 Consider an [investor](../i/investor.md) who purchases 100 [shares](../s/shares.md) of a stock at \$50 per share. During the [holding period](../h/holding_period.md), the stock pays a [dividend](../d/dividend.md) of \$2 per share and the end [value](../v/value.md) of the stock increases to \$60 per share. The calculation of the [Holding Period](../h/holding_period.md) [Return](../r/return.md) would be:
 
-- **Initial [Value](../v/value.md)**: $50 * 100 = \$5000
-- **Dividends Received**: $2 * 100 = \$200
-- **End [Value](../v/value.md)**: $60 * 100 = \$6000
+- **Initial [Value](../v/value.md)** \( \$50 \times 100 = \$5{,}000 \)
+- **Dividends Received** \( \$2 \times 100 = \$200 \)
+- **End [Value](../v/value.md)** \( \$60 \times 100 = \$6{,}000 \)
 
 Using the HPR formula:
-\[ HPR = \frac{(6000 + 200 - 5000)}{5000} = \frac{1200}{5000} = 0.24 = 24\% \]
+<!-- formula-chart: holding-period-return -->
+\[ R_{\mathrm{HPR}}=\frac{6000+200-5000}{5000}=24\% \]
 
 Therefore, the [Holding Period](../h/holding_period.md) [Return](../r/return.md) on this investment is 24%.
 
@@ -41,9 +52,12 @@ In [algorithmic trading](../a/algorithmic_trading.md), [holding period](../h/hol
 
 For investments held over periods longer or shorter than one year, it is often useful to [annualize](../a/annualize.md) the HPR to facilitate comparisons with other investments or benchmarks. The annualized HPR can be calculated using the formula:
 
-\[ Annualized \: HPR = (1 + HPR)^{\frac{1}{n}} - 1 \]
+<!-- formula-chart: holding-period-return -->
+\[ R_{\mathrm{annual}}=(1+R_{\mathrm{HPR}})^{1/n}-1 \]
 
 Where \( n \) is the number of years the investment was held.
+
+{% include formula_chart.html id="holding-period-return" inputs='{"returnStartValue":5000,"returnEndValue":6000,"returnIncome":200}' %}
 
 ### Companies Utilizing HPR
 

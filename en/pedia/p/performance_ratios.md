@@ -65,7 +65,11 @@ A higher [Information Ratio](../i/information_ratio.md) suggests better performa
 ## Omega Ratio
 The [Omega](../o/omega.md) Ratio evaluates the ratio of gains to losses above a threshold [return](../r/return.md) level, providing a more comprehensive view of [risk](../r/risk.md) and [return](../r/return.md).
 
-\[ \text{[Omega](../o/omega.md) Ratio} = \frac{\int_{\text{threshold}}^{\infty} [1 - F(x)]dx}{\int_{-\infty}^{\text{threshold}} F(x)dx} \]
+<!-- formula-chart: partial-performance-ratios -->
+
+\[ \Omega(\tau)=\frac{\int_\tau^\infty[1-F(x)]\,dx}{\int_{-\infty}^{\tau}F(x)\,dx}=\frac{\mathbb E[(R-\tau)_+]}{\mathbb E[(\tau-R)_+]} \]
+
+{% include formula_chart.html id="partial-performance-ratios" %}
 
 Where:
 - F(x) = [Cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of returns

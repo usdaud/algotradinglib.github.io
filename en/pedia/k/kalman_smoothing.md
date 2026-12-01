@@ -1,5 +1,9 @@
 # Kalman Smoothing
 
+{% include indicator_chart.html id="KalmanSmoothedPrice" %}
+
+{% include formula_chart.html id="linear-state-space" %}
+
 Kalman Smoothing is an advanced statistical method used in various fields, including [algorithmic trading](../a/algorithmic_trading.md). It builds upon the [Kalman Filter](../k/kalman_filter_in_trading.md), which is a recursive algorithm designed to estimate the state of a system over time. While the [Kalman Filter](../k/kalman_filter_in_trading.md) is used for real-time estimation, Kalman Smoothing provides a way to refine these estimates by considering future observations as well. This document delves deep into the methodology, applications, advantages, and limitations of Kalman Smoothing in [algorithmic trading](../a/algorithmic_trading.md).
 
 ## What is Kalman Smoothing?
@@ -11,6 +15,7 @@ Kalman Smoothing, also known as Rauch-Tung-Striebel (RTS) smoother, is a method 
 The system can be described by a set of linear stochastic difference equations:
 
 1. **State Equation**:
+ <!-- formula-chart: linear-state-space -->
  \[
  x_{k+1} = F_k \cdot x_k + B_k \cdot u_k + w_k
  \]
@@ -22,6 +27,7 @@ The system can be described by a set of linear stochastic difference equations:
  - \(w_k\) is the process [noise](../n/noise.md) (typically Gaussian with zero mean).
 
 2. **Measurement Equation**:
+ <!-- formula-chart: linear-state-space -->
  \[
  z_k = H_k \cdot x_k + v_k
  \]
@@ -39,20 +45,25 @@ Kalman Smoothing involves two key passes through the data:
 2. **Backward pass (RTS Smoother)**: This pass refines the forward estimates by incorporating future data. It calculates the smoothed state estimates by working backward through the data using the following equations:
 
  - Smoothing [gain](../g/gain.md):
+ <!-- formula-chart: KalmanSmoothedPrice -->
  \[
- G_k = P_k \cdot F_k^T \cdot P_{k+1}^{-1}
+ G_k = P_{k|k} F_k^\top (P_{k+1|k})^{-1}
  \]
- where \(P_k\) is the estimation error [covariance](../c/covariance.md).
+ Here \(P_{k|k}\) is the filtered covariance and \(P_{k+1|k}\) is the one-step predicted covariance.
 
  - Smoothed state estimate:
+ <!-- formula-chart: KalmanSmoothedPrice -->
  \[
- \hat{x}_k^s = \hat{x}_k + G_k \cdot (\hat{x}_{k+1}^s - \hat{x}_{k+1})
+ \hat{x}_{k|T} = \hat{x}_{k|k} + G_k(\hat{x}_{k+1|T} - \hat{x}_{k+1|k})
  \]
 
  - Smoothed error [covariance](../c/covariance.md):
+ <!-- formula-chart: KalmanSmoothedPrice -->
  \[
- P_k^s = P_k + G_k \cdot (P_{k+1}^s - P_{k+1}) \cdot G_k^T
+ P_{k|T} = P_{k|k} + G_k(P_{k+1|T} - P_{k+1|k})G_k^\top
  \]
+
+The backward pass starts from the filtered state and covariance at the last observation \(T\). Each smoothed estimate uses observations through \(T\). To evaluate a trading signal at \(k\), use only data available by that date.
 
 ## Applications in Algorithmic Trading
 

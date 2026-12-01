@@ -1,10 +1,14 @@
 # Coefficient of Determination
 
+{% include formula_chart.html id="multiple-linear-fit" %}
+
 The Coefficient of Determination, denoted as R² or $R^2$, is a key statistical measure that reflects the proportion of the variance for a dependent variable that's predicted from the independent variables in a regression model. This measure is widely used in the fields of [statistics](../s/statistics.md), [finance](../f/finance.md), and [econometrics](../e/econometrics_in_trading.md) to assess the quality of [predictive models](../p/predictive_models_in_trading.md). In the context of [algorithmic trading](../a/accountability.md) (also known as algo-trading or automated trading), $R^2$ plays a crucial role in evaluating the performance and reliability of [trading strategies](../t/trading_strategies.md).
 
 ## Definition and Calculation
 
 Mathematically, the Coefficient of Determination is defined as the square of the [correlation coefficient](../c/correlation_coefficient.md) between observed and predicted values of the dependent variable. It is expressed using the following formula:
+
+<!-- formula-chart: multiple-linear-fit -->
 
 \[ R^2 = 1 - \frac{SS_{res}}{SS_{tot}} \]
 

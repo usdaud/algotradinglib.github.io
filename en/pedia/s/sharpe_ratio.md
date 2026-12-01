@@ -4,16 +4,13 @@ The Sharpe Ratio is a widely used measure in [financial economics](../f/financia
 
 ## Definition and Formula
 
-The Sharpe Ratio can be formally defined by the following formula:
+Subtract the benchmark return from each corresponding portfolio return. Divide the mean of these differences by their standard deviation.
 
-\[ \text{Sharpe Ratio} = \frac{R_p - R_f}{\sigma_p} \]
+`Sharpe ratio = mean(R_portfolio − R_benchmark) / stdDev(R_portfolio − R_benchmark)`
 
-Where:
-- \( R_p \) is the [return](../r/return.md) of the portfolio or investment.
-- \( R_f \) is the [risk](../r/risk.md)-free rate, which is the [return](../r/return.md) of an investment with zero [risk](../r/risk.md), typically represented by government bonds.
-- \( \sigma_p \) is the [standard deviation](../s/standard_deviation.md) of the portfolio's [excess return](../e/excess_return.md), serving as a measure of [risk](../r/risk.md).
+The calculator takes a representative portfolio return and benchmark return for the same period, along with the standard deviation of the difference for that period. A risk-free asset can serve as the benchmark.
 
-The ratio essentially represents the amount of [excess return](../e/excess_return.md) per unit of [risk](../r/risk.md). A higher Sharpe Ratio indicates a more attractive [risk-adjusted return](../r/risk-adjusted_return.md).
+{% include formula_chart.html id="sharpe" %}
 
 ## Importance in Algorithmic Trading
 

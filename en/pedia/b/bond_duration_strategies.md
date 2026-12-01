@@ -22,7 +22,9 @@
 
 The [Macaulay duration](../m/macaulay_duration.md) \(D\) of a [bond](../b/bond.md) can be calculated using the following formula:
 
-\[ D = \frac{\sum_{t=1}^{T} \left( \frac{t \cdot C}{(1+y)^t} \right) + \frac{T \cdot M}{(1+y)^T}} {P} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ D_{\rm Mac}=\frac{\sum_{i=1}^n (i/m)CF_i(1+y/m)^{-i}}{P} \]
 
 Where:
 - \(T\) = Total number of periods until [maturity](../m/maturity.md)
@@ -35,22 +37,24 @@ Where:
 
 [Modified duration](../m/modified_duration.md) \(D_m\) can be derived from [Macaulay duration](../m/macaulay_duration.md) as follows:
 
-\[ D_m = \frac{D}{1 + \frac{y}{n}} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ D_{\rm mod}=\frac{D_{\rm Mac}}{1+y/m} \]
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 Where:
 - \(n\) = Number of [compounding](../c/compounding.md) periods per year
 
 ### Effective Duration Calculation
 
-[Effective duration](../e/effective_duration.md) \(D_e\) is calculated using a [simulation](../s/simulation_in_trading.md) approach, reflecting the [bond](../b/bond.md)’s [price sensitivity](../p/price_sensitivity.md) to parallel shifts in the [yield curve](../y/yield_curve.md):
+Reprice the same bond under parallel curve shifts of \(-h\) and \(+h\). Let \(P_-\) be the price after the downward shift, \(P_+\) the price after the upward shift, and \(P_0\) the unshifted price. Convert basis points to a decimal yield before applying the formula. [CFA Institute](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/curve-based-and-empirical-fixed-income-risk-measures)
 
-\[ D_e = \frac{P_{-} - P_{+}}{2 \cdot \[Delta](../d/delta.md) y \cdot P_0} \]
+<!-- formula-chart: effective-bond-risk -->
 
-Where:
-- \(P_{+}\) = Price of the [bond](../b/bond.md) if the [yield](../y/yield.md) decreases by \(\[Delta](../d/delta.md) y\)
-- \(P_{-}\) = Price of the [bond](../b/bond.md) if the [yield](../y/yield.md) increases by \(\[Delta](../d/delta.md) y\)
-- \(P_0\) = Initial price of the [bond](../b/bond.md)
-- \(\[Delta](../d/delta.md) y\) = Change in [yield](../y/yield.md)
+\[ D_{\rm eff}=\frac{P_--P_+}{2hP_0} \]
+
+{% include formula_chart.html id="effective-bond-risk" %}
 
 ## Application of Duration in Bond Portfolio Management
 

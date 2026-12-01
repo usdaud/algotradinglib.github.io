@@ -52,21 +52,25 @@ Consider bonds with maturities of 1 year, 2 years, and 3 years and their corresp
 - 2-year [bond](../b/bond.md) priced at $1800 with annual coupons of $100 and [face value](../f/face_value.md) $2000.
 - 3-year [bond](../b/bond.md) priced at $2600 with annual coupons of $150 and [face value](../f/face_value.md) $3000.
 
-First, compute the 1-year zero-coupon [yield](../y/yield.md):
+Use annual effective spot yields. The zero-coupon bond gives the first discount factor \(D_1\).
 
-\[
-YTM_1 = \frac{1000}{950} - 1 \approx 0.0526 \text{ or 5.26%}
-\]
+<!-- formula-chart: bootstrapped-spot-rates -->
 
-Next, derive the [2-year yield](../1/2-year_yield.md) considering both coupons and previously derived 1-year [spot rate](../s/spot_rate.md). For simplicity, assume [continuous compounding](../c/continuous_compounding.md) yields.
+\[ D_1=\frac{950}{1000}=0.95,\qquad z_1=D_1^{-1}-1\approx 5.26\% \]
 
-\[
-1800 = \frac{100}{(1+YTM_1)} + \frac{2100}{(1+YTM_2)^2}
-\]
+The second bond pays 100 after one year and 2,100 after two years, including the principal. Subtract the value of the first payment from its full price of 1,800.
 
-Solving iteratively provides \( YTM_2 \).
+<!-- formula-chart: bootstrapped-spot-rates -->
 
-Repeat the process for the 3-year [bond](../b/bond.md) to get \( YTM_3 \).
+\[ D_2=\frac{1800-100D_1}{2100}=\frac{1705}{2100}\approx 0.81190,\qquad z_2=D_2^{-1/2}-1\approx 10.98\% \]
+
+The third bond pays 150 in each of the first two years and 3,150 at maturity. Discount its first two coupons at the already known factors \(D_1\) and \(D_2\).
+
+<!-- formula-chart: bootstrapped-spot-rates -->
+
+\[ D_3=\frac{2600-150(D_1+D_2)}{3150}\approx 0.74150,\qquad z_3=D_3^{-1/3}-1\approx 10.48\% \]
+
+{% include formula_chart.html id="bootstrapped-spot-rates" %}
 
 ### Analytical Tools and Software
 

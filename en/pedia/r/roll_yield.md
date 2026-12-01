@@ -34,7 +34,7 @@ Suppose a [trader](../t/trader.md) holds a [futures contract](../f/futures_contr
 
 To roll the contract, the [trader](../t/trader.md) sells the $70 contract and buys the $75 contract. The roll [yield](../y/yield.md) here would be:
 
-\[ \text{Roll [Yield](../y/yield.md)} = \frac{75 - 70}{70} = \frac{5}{70} = 0.0714 \text{ or } 7.14\% \]
+\[ \text{Roll [Yield](../y/yield.md)} = \frac{75 - 70}{70} = \frac{5}{70} \approx 0.0714 \text{ or } 7.14\% \]
 
 Since the [market](../m/market.md) is in [contango](../c/contango.md), the roll [yield](../y/yield.md) is negative, indicating a loss on rolling the contract.
 

@@ -28,26 +28,30 @@ In the event of [default](../d/default.md), bondholders typically do not lose th
 
 ### Modeling Default Probability
 
-The Jarrow Turnbull Model formulates the [default](../d/default.md) probability as a function of the [hazard rate](../h/hazard_rate.md) process. Mathematically, if we denote the [hazard rate](../h/hazard_rate.md) by \(h_t\), the probability of [default](../d/default.md) between time \(t\) and \(t + \[Delta](../d/delta.md) t\) is approximately:
+Let \(\tau\) be the default time in years. Conditional on the issuer surviving to time \(t\), a constant risk-neutral intensity \(h\) gives the default probability over the next \(\Delta t\) years.
 
-\[ \mathbb{P}(\tau \in [t, t + \[Delta](../d/delta.md) t]) \approx h_t \[Delta](../d/delta.md) t \]
+<!-- formula-chart: constant-hazard-bond -->
 
-where \(\tau\) is the [default](../d/default.md) time.
+\[
+\mathbb{Q}(t\le\tau<t+\Delta t\mid \tau\ge t)=1-e^{-h\Delta t}\approx h\Delta t
+\]
+
+The approximation applies when \(h\Delta t\) is small.
 
 ### Valuation of Defaultable Bonds
 
-The [valuation](../v/valuation.md) of a defaultable [bond](../b/bond.md) in the Jarrow Turnbull Model involves [discounting](../d/discounting.md) the expected cash flows, considering both the [time value](../t/time_value.md) of [money](../m/money.md) and the probability of [default](../d/default.md). The price of a defaultable [bond](../b/bond.md) can be expressed as:
+In this continuous-time example, each promised payment \(C_i\) at time \(T_i\) is made if the issuer survives until then. If default occurs before the last scheduled payment at \(T=\max_i T_i\), a fixed amount \(R\) is paid immediately and only once. With constant intensity \(h\) and a constant continuously compounded risk-free rate \(r\), the price today is
 
-\[ P(t) = \mathbb{E}^Q \left[ \sum_{i} \exp\left( -\int_t^{T_i} r_u du \right) C_i \cdot 1_{\{\tau > T_i \}} + \exp\left( -\int_t^{\tau} r_u du \right) R \cdot 1_{\{t \leq \tau < T_i\}} \right] \]
+<!-- formula-chart: constant-hazard-bond -->
 
-where:
-- \(P(t)\) is the price of the [bond](../b/bond.md) at time \(t\),
-- \(\mathbb{E}^Q\) is the [risk](../r/risk.md)-[neutral](../n/neutral.md) expectation,
-- \(T_i\) are the cashflow dates,
-- \(r_u\) is the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md),
-- \(C_i\) are the cashflows,
-- \(\tau\) is the [default](../d/default.md) time,
-- \(R\) is the [recovery rate](../r/recovery_rate.md).
+\[
+P(0)=\sum_i C_i e^{-(r+h)T_i}+Rh\int_0^T e^{-(r+h)s}\,ds
+\]
+
+{% include formula_chart.html id="constant-hazard-bond" %}
+
+The first term discounts payments weighted by survival probabilities. The second integrates the discounted recovery against the default density. Other recovery conventions change the second term. [Jarrow and Turnbull (1995)](https://doi.org/10.1111/j.1540-6261.1995.tb05167.x)
+
 
 ## Applications
 

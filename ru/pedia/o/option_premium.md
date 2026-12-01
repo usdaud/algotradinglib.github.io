@@ -42,10 +42,14 @@
 
 ### Формула Блэка-Шоулза для опционов колл:
 
+<!-- formula-chart: black-scholes -->
 \[ C = S_0 N(d_1) - X e^{-rT} N(d_2) \]
+
+{% include formula_chart.html id="black-scholes" %}
 
 ### Формула Блэка-Шоулза для опционов пут:
 
+<!-- formula-chart: black-scholes -->
 \[ P = X e^{-rT} N(-d_2) - S_0 N(-d_1) \]
 
 Где:
@@ -57,9 +61,9 @@
 - \( N(d) \) представляет кумулятивную функцию распределения стандартного нормального распределения.
 - \( d_1 \) и \( d_2 \) рассчитываются следующим образом:
 
-\[ d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2)T}{\sigma \sqrt{T}} \]
+\[ d_1 = \frac{\ln(S_0/X) + (r+\sigma^2/2) \cdot T}{\sigma \cdot \sqrt{T}} \]
 
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
 
 Здесь \(\sigma\) представляет волатильность базового актива.
 

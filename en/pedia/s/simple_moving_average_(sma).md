@@ -10,7 +10,9 @@ SMA is a type of moving average that is calculated by taking the [arithmetic mea
 
 Let `Cₜ` be the closing price of candle `t` and `n` the number of candles in the window. The SMA averages the current close and the previous `n − 1` closes.
 
-`SMAₜ = (Cₜ + Cₜ₋₁ + … + Cₜ₋ₙ₊₁) / n`
+<!-- formula-chart: sma -->
+
+\[ \mathrm{SMA}_t = \frac{1}{n} \sum_{i=0}^{n-1} C_{t-i} \]
 
 The first value appears on candle `n`. For instance, a [5-day SMA](../1/5-day_sma.md) first appears on the fifth daily candle.
 

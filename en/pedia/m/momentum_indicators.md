@@ -13,6 +13,10 @@ The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument
 
 The RSI is calculated using the following formula:
 
+
+{% include indicator_chart.html id="rsi" %}
+
+<!-- formula-chart: rsi -->
 \[ RSI = 100 - \frac{100}{1 + RS} \]
 
 Where RS is the average of 'n' days' up closes divided by the average of 'n' days' down closes.
@@ -42,7 +46,12 @@ An important feature is the [histogram](../h/histogram.md), which shows the diff
 
 The [Stochastic Oscillator](../s/stochastic_oscillator.md) is a [momentum](../m/momentum.md) [indicator](../i/indicator.md) that compares a particular closing price of a [security](../s/security.md) to a [range](../r/range.md) of its prices over a certain period of time. The formula involves:
 
+<!-- formula-chart: StochasticOscillator -->
+
 \[ \%K = \left( \frac{C - L_{14}}{H_{14} - L_{14}} \right) \times 100 \]
+
+{% include indicator_chart.html id="StochasticOscillator" %}
+
 
 Where:
 - \(C\) is the most recent closing price.
@@ -61,7 +70,12 @@ Another line, known as \(\%D\), is the 3-day moving average of \(\%K\).
 
 The [Commodity](../c/commodity.md) Channel [Index](../i/index_instrument.md) (CCI) is another valuable [momentum](../m/momentum.md)-based [oscillator](../o/oscillator.md) used to spot deviations from the average price. It helps in identifying cyclical trends. The CCI calculation:
 
-\[ CCI = \frac{(\text{Typical Price} - \text{SMA})}{0.015 \times \text{Mean Deviation}} \]
+<!-- formula-chart: CommodityChannelIndex -->
+\[ \mathrm{CCI}_{n,t}=\frac{\mathrm{TP}_t-M_{n,t}}{0.015\cdot D_{n,t}} \]
+
+Here \(M_{n,t}\) is the simple mean of the last \(n\) typical prices and \(D_{n,t}\) is their mean absolute deviation from that mean. The formula requires a nonzero deviation. [CCI calculation](https://www.tradingview.com/support/solutions/43000502001-commodity-channel-index-cci/)
+
+{% include indicator_chart.html id="CommodityChannelIndex" length="20" %}
 
 Where:
 - Typical Price = (High + Low + Close) / 3

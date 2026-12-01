@@ -1,6 +1,6 @@
 # Certainty Equivalent
 
-The concept of Certainty Equivalent is central to the fields of [finance](../f/finance.md) and [economics](../e/economics.md), particularly when it comes to [decision-making under uncertainty](../d/decision-making_under_uncertainty.md). At its core, the Certainty Equivalent is the guaranteed amount of [money](../m/money.md) that an individual would consider equally desirable as a risky gamble. In other words, it is the amount of cash that a person would accept in place of taking a risky bet with a higher or possibly equivalent expected monetary [value](../v/value.md).
+The concept of Certainty Equivalent is central to the fields of [finance](../f/finance.md) and [economics](../e/economics.md), particularly when it comes to [decision-making under uncertainty](../d/decision-making_under_uncertainty.md). At its core, the Certainty Equivalent is the guaranteed amount of [money](../m/money.md) that an individual would consider equally desirable as a risky gamble. In other words, it is the amount of cash that a person would accept in place of taking a risky bet under the same preferences.
 
 The Certainty Equivalent plays a crucial role in [utility theory](../u/utility_theory_in_trading.md), [risk management](../r/risk_management.md), and [algorithmic trading](../a/accountability.md). By understanding an individual's or institution's Certainty Equivalent, one can infer their [risk](../r/risk.md) preference, which can be invaluable for creating [trading algorithms](../t/trading_algorithms.md) that align with the [investor](../i/investor.md)'s [risk tolerance](../r/risk_tolerance.md).
 
@@ -12,20 +12,30 @@ The Certainty Equivalent plays a crucial role in [utility theory](../u/utility_t
 
 If we let \( U \) represent the [utility](../u/utility.md) function, which translates financial outcomes into a measure of [utility](../u/utility.md), the Certainty Equivalent \( CE \) for a risky outcome with [expected utility](../e/expected_utility.md) \( E[U] \) can be defined as:
 
+<!-- formula-chart: expected-utility-lottery -->
 \[ U(CE) = E[U] \]
 
 This equation states that the [utility](../u/utility.md) of the Certainty Equivalent is equal to the [expected utility](../e/expected_utility.md) of the risky outcome. For instance, if an [investor](../i/investor.md) has a [utility](../u/utility.md) function \( U(x) = \sqrt{x} \) and is faced with a gamble yielding $100 with a probability of 0.5 and $400 with a probability of 0.5, then the [expected utility](../e/expected_utility.md) is:
 
+<!-- formula-chart: expected-utility-lottery -->
 \[ E[U] = 0.5 \times \sqrt{100} + 0.5 \times \sqrt{400} \]
+<!-- formula-chart: expected-utility-lottery -->
 \[ E[U] = 0.5 \times 10 + 0.5 \times 20 \]
+<!-- formula-chart: expected-utility-lottery -->
 \[ E[U] = 15 \]
 
 We then find the Certainty Equivalent \( CE \) such that:
 
+<!-- formula-chart: expected-utility-lottery -->
 \[ \sqrt{CE} = 15 \]
+<!-- formula-chart: expected-utility-lottery -->
 \[ CE = 225 \]
 
 Therefore, the [investor](../i/investor.md) would be indifferent between receiving $225 for certain and taking the gamble.
+
+In this example, the expected payoff is $250, the certainty equivalent is $225, and the risk premium is $25.
+
+{% include formula_chart.html id="expected-utility-lottery" %}
 
 ### Risk Aversion and Certainty Equivalent
 

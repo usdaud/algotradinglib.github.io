@@ -8,7 +8,10 @@
 
 At its core, [regression analysis](../r/regression_analysis.md) involves modeling the relationship between a dependent variable (target) and one or more independent variables (predictors). The simplest form is the [linear regression](../l/linear_regression.md):
 
+<!-- formula-chart: simple-linear-fit -->
 \[ Y = \beta_0 + \beta_1 X + \epsilon \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
 
 Where:
 - \( Y \) is the dependent variable (e.g., stock price),
@@ -23,7 +26,10 @@ This equation represents the [line of best fit](../l/line_of_best_fit.md), which
 
 [Multiple](../m/multiple.md) [linear regression](../l/linear_regression.md) extends the concept to include [multiple](../m/multiple.md) predictors:
 
-\[ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 +... + \beta_n X_n + \epsilon \]
+<!-- formula-chart: multiple-linear-fit -->
+\[ Y=\beta_0+\sum_{j=1}^{p}\beta_j\cdot X_j+\epsilon \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Here, [multiple](../m/multiple.md) independent variables are used to predict the dependent variable, making the model more [robust](../r/robust.md) and providing a better fit.
 
@@ -37,7 +43,10 @@ One of the primary applications of [regression analysis](../r/regression_analysi
 
 Understanding [risk](../r/risk.md) is crucial in trading. Regression models can help in estimating the [expected return](../e/expected_return.md) and the associated [risk](../r/risk.md). For instance, the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM) is a popular regression model used to assess the [expected return](../e/expected_return.md) of an [asset](../a/asset.md):
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) of the [asset](../a/asset.md),
@@ -53,7 +62,12 @@ Where:
 
 For example, simple moving averages (SMA) can be used to identify [mean reversion](../m/mean_reversion.md) opportunities:
 
+<!-- formula-chart: sma -->
+
 \[ SMA(n) = \frac{1}{n} \sum_{i=0}^{n-1} P_{t-i} \]
+
+{% include indicator_chart.html id="sma" %}
+
 
 Where \( P_{t-i} \) is the price at time \( t-i \).
 
@@ -63,7 +77,7 @@ Traders use regression models to determine the mean and assess the [statistical 
 
 Conversely, [momentum](../m/momentum.md) strategies are based on the continuation of existing trends. [Regression analysis](../r/regression_analysis.md) aids in identifying trends and predicting their continuation. By analyzing past returns, traders can estimate the likelihood of a [trend](../t/trend.md) persisting:
 
-\[ r_t = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) t + \epsilon \]
+\[ r_t = \alpha + \beta\cdot t + \epsilon \]
 
 Where \( r_t \) is the [return](../r/return.md) at time \( t \), \( \[alpha](../a/alpha.md) \) is the intercept, \( \[beta](../b/beta.md) \) represents the [trend](../t/trend.md), and \( \epsilon \) is the [error term](../e/error_term.md).
 
@@ -95,7 +109,10 @@ OLS is the most commonly used method for estimating the parameters of a [linear 
 
 Ridge regression adds a penalty term to the OLS objective function, addressing [multicollinearity](../m/multicollinearity_in_trading.md):
 
-\[ \text{Objective:} \sum_{i=1}^{n} (Y_i - \beta_0 - \beta_1 X_{1i} -... - \beta_p X_{pi})^2 + \[lambda](../l/lambda.md) \sum_{j=1}^{p} \beta_j^2 \]
+<!-- formula-chart: ridge-linear-fit -->
+\[ \min_{\beta_0,\ldots,\beta_p}\left[\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j\cdot x_{ij}\right)^2+\lambda\cdot\sum_{j=1}^{p}\beta_j^2\right] \]
+
+{% include formula_chart.html id="ridge-linear-fit" %}
 
 The penalty term (controlled by \( \[lambda](../l/lambda.md) \)) shrinks the coefficients, reducing variance but potentially introducing some bias.
 
@@ -103,7 +120,10 @@ The penalty term (controlled by \( \[lambda](../l/lambda.md) \)) shrinks the coe
 
 Lasso regression also adds a penalty term, but this time it is the sum of the absolute values of the coefficients:
 
-\[ \text{Objective:} \sum_{i=1}^{n} (Y_i - \beta_0 - \beta_1 X_{1i} -... - \beta_p X_{pi})^2 + \[lambda](../l/lambda.md) \sum_{j=1}^{p} |\beta_j| \]
+<!-- formula-chart: lasso-linear-fit -->
+\[ \min_{\beta_0,\ldots,\beta_p}\left[\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j\cdot x_{ij}\right)^2+\lambda\cdot\sum_{j=1}^{p}|\beta_j|\right] \]
+
+{% include formula_chart.html id="lasso-linear-fit" %}
 
 This penalty can shrink some coefficients to zero, performing variable selection along with regularization.
 

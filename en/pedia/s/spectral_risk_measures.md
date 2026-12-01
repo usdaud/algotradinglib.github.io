@@ -16,22 +16,27 @@ Spectral [risk measures](../r/risk_measures.md) come in as a more nuanced and fl
 
 A spectral [risk](../r/risk.md) measure is a coherent [risk](../r/risk.md) measure associated with a spectrum, represented by a function, that weights different quantiles of the [loss distribution](../l/loss_distribution.md). Mathematically, a spectral [risk](../r/risk.md) measure can be defined via the following steps:
 
-1. **Weight Function**: Define a weighting function, denoted as φ(α), where α lies in the interval [0, 1], representing the level of [risk](../r/risk.md) aversion:
+1. **Weight Function**: Let the quantile weight \(\phi(p)\) satisfy these conditions.
  - φ(α) must be non-negative.
  - φ(α) must be non-decreasing.
  - The integral over [0, 1] must equal 1:
- \[
- \int_0^1 \phi(\[alpha](../a/alpha.md)) d\[alpha](../a/alpha.md) = 1
- \]
+<!-- formula-chart: sample-spectral-risk -->
+
+\[ \phi(p)=(1+\gamma)p^\gamma,\quad\gamma\ge0,\qquad\int_0^1\phi(p)\,dp=1 \]
+
+{% include formula_chart.html id="sample-spectral-risk" %}
+
+The sum uses equally weighted observations sorted from the smallest to the largest loss. Here \(p\) is a quantile level and \(\gamma\) controls the weighting. [Acerbi’s paper](https://www.sciencedirect.com/science/article/abs/pii/S0378426602002819)
+
 
 2. **[Loss Distribution](../l/loss_distribution.md)**: Let L be a random variable representing the loss of a portfolio.
 
 3. **Quantile Function**: Denote the quantile function of L as \( q_L(α) \), which is the inverse of the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) (CDF) of L.
 
 4. **Spectral [Risk](../r/risk.md) Measure**: The spectral [risk](../r/risk.md) measure ρ associated with φ is given by:
- \[
- \[rho](../r/rho.md)(L) = \int_0^1 q_L(\[alpha](../a/alpha.md)) \, \phi(\[alpha](../a/alpha.md)) d\[alpha](../a/alpha.md)
- \]
+<!-- formula-chart: sample-spectral-risk -->
+
+\[ \rho_\phi(L)=\int_0^1 Q_L(p)\phi(p)\,dp=\sum_{i=1}^n L_{(i)}\left[\left(\frac{i}{n}\right)^{1+\gamma}-\left(\frac{i-1}{n}\right)^{1+\gamma}\right] \]
 
 Here, q_L(α) represents the quantiles of the [loss distribution](../l/loss_distribution.md), and φ(α) weights those quantiles according to the [investor](../i/investor.md)'s [risk](../r/risk.md) attitude.
 

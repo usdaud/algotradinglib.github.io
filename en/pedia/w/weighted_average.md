@@ -12,9 +12,8 @@ In essence, weighting the elements of a set allows for more sophisticated and pr
 
 The formula to calculate a [weighted](../w/weighted.md) average is relatively straightforward. It involves multiplying each element in the dataset by its corresponding weight, summing the results, and then dividing by the sum of the weights.
 
-\[
-\text{[Weighted](../w/weighted.md) Average} = \frac{\sum (x_i \cdot w_i)}{\sum w_i}
-\]
+<!-- formula-chart: weighted-observations -->
+\[ \overline x_w=\frac{\sum_{i=1}^{n}w_i x_i}{\sum_{i=1}^{n}w_i} \]
 
 Where:
 - \(x_i\) represents the individual elements in the dataset.
@@ -31,9 +30,12 @@ To provide a clearer understanding, consider a stock portfolio comprised of thre
 
 The [weighted](../w/weighted.md) [average return](../a/average_return.md) for this portfolio would be calculated as follows:
 
+<!-- formula-chart: weighted-observations -->
 \[
 \text{[Weighted](../w/weighted.md) Average} = \frac{(5\% \cdot 30\%) + (10\% \cdot 50\%) + (-2\% \cdot 20\%)}{30\% + 50\% + 20\%} = \frac{1.5\% + 5\% - 0.4\%}{1} = 6.1\%
 \]
+
+{% include formula_chart.html id="weighted-observations" %}
 
 Therefore, the portfolio’s [weighted](../w/weighted.md) [average return](../a/average_return.md) is 6.1%.
 
@@ -55,9 +57,12 @@ Consider a portfolio with three [stocks](../s/stock.md):
 
 The [weighted](../w/weighted.md) average [expected return](../e/expected_return.md) is:
 
+<!-- formula-chart: weighted-stock-returns -->
 \[
 \text{[Weighted](../w/weighted.md) [Average Return](../a/average_return.md)} = (0.3 \cdot 8\%) + (0.4 \cdot 5\%) + (0.3 \cdot 12\%) = 2.4\% + 2\% + 3.6\% = 8\%
 \]
+
+{% include formula_chart.html id="weighted-stock-returns" model="weighted-observations" inputs='{"weightedValues":[8,5,12],"weightedMasses":[30,40,30]}' %}
 
 ### Index Building
 
@@ -71,16 +76,17 @@ The S&P 500 is a [market](../m/market.md)-[value](../v/value.md)-[weighted](../w
 
 In [corporate finance](../c/corporate_finance.md), the [Weighted](../w/weighted.md) Average [Cost of Capital](../c/cost_of_capital.md) (WACC) is a calculation of a [firm](../f/firm.md)'s [cost of capital](../c/cost_of_capital.md) where each [capital](../c/capital.md) component is proportionately [weighted](../w/weighted.md). It includes all sources of [capital](../c/capital.md), such as [equity](../e/equity.md), [debt](../d/debt.md), and [preferred stock](../p/preferred_stock.md).
 
-\[
-\text{WACC} = \left( \frac{E}{E+D} \cdot Re \right) + \left( \frac{D}{E+D} \cdot Rd \cdot (1-Tc) \right)
-\]
+<!-- formula-chart: weighted-capital-cost -->
+\[ \mathrm{WACC}=\frac{E}{E+D}\,r_E+\frac{D}{E+D}\,r_D(1-T) \]
+
+{% include formula_chart.html id="weighted-capital-cost" %}
 
 Where:
 - \(E\) is the [market value of equity](../m/market_value_of_equity.md)
 - \(D\) is the [market value](../m/market_value.md) of [debt](../d/debt.md)
-- \(Re\) is the [cost of equity](../c/cost_of_equity.md)
-- \(Rd\) is the [cost of debt](../c/cost_of_debt.md)
-- \(Tc\) is the [corporate tax](../c/corporate_tax.md) rate
+- \(r_E\) is the [cost of equity](../c/cost_of_equity.md)
+- \(r_D\) is the [cost of debt](../c/cost_of_debt.md)
+- \(T\) is the [corporate tax](../c/corporate_tax.md) rate
 
 ## Applications in Algorithmic Trading
 
@@ -94,9 +100,16 @@ In [algorithmic trading](../a/algorithmic_trading.md), [weighted averages](../w/
 
 A WMA assigns weights linearly:
 
+<!-- formula-chart: WeightedMovingAverage -->
+
 \[
 \text{WMA} = \frac{(n \cdot p_1) + ((n-1) \cdot p_2) +... + (1 \cdot p_n)}{\sum_{i=1}^{n} i}
 \]
+
+The chart assigns weight 1 to the oldest close and weight n to the newest close.
+
+{% include indicator_chart.html id="WeightedMovingAverage" %}
+
 
 Where:
 - \(n\) is the number of periods
@@ -104,17 +117,13 @@ Where:
 
 ### Risk Management
 
-[Weighted averages](../w/weighted_averages_in_trading.md) can be essential in [risk management](../r/risk_management.md) strategies. Calculating a [weighted](../w/weighted.md) average of [Value](../v/value.md)-at-[Risk](../r/risk.md) (VaR) for different assets in a portfolio helps in understanding the total [risk](../r/risk.md) exposure more accurately.
+For two assets with jointly normal, zero-mean returns, individual loss VaRs for the same confidence level and horizon aggregate using the correlation \(\rho_{AB}\). The weights obey \(w_A+w_B=1\).
 
-#### Example: Portfolio VaR
+<!-- formula-chart: two-asset-centered-var -->
 
-Consider a portfolio of two assets, A and B, with weights \(W_A\) and \(W_B\), and VaR values of \(VaR_A\) and \(VaR_B\):
+\[ \mathrm{VaR}_p=\sqrt{\left(w_A\mathrm{VaR}_A\right)^2+\left(w_B\mathrm{VaR}_B\right)^2+2\rho_{AB}w_Aw_B\mathrm{VaR}_A\mathrm{VaR}_B} \]
 
-\[
-\text{Portfolio VaR} = \sqrt{(W_A \cdot VaR_A)^2 + (W_B \cdot VaR_B)^2 + 2 \cdot W_A \cdot W_B \cdot \text{Cov}(A, B)}
-\]
-
-Where Cov(A, B) is the [covariance](../c/covariance.md) between the returns of assets A and B.
+{% include formula_chart.html id="two-asset-centered-var" %}
 
 ## Advantages
 

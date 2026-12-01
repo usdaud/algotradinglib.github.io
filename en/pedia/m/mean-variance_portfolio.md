@@ -6,19 +6,21 @@ Mean-variance portfolio theory, introduced by [Harry Markowitz](../h/harry_marko
 
 1. **[Expected Return](../e/expected_return.md)**: The mean [return](../r/return.md) of an [asset](../a/asset.md) or portfolio based on historical data or analyst forecasts. If \( r_i \) represents the [return](../r/return.md) of [asset](../a/asset.md) \( i \), and \( p_i \) the probability of such [return](../r/return.md), the [expected return](../e/expected_return.md) \( E(R) \) is calculated as:
 
- \[
- E(R) = \sum_{i} p_i \cdot r_i
- \]
+<!-- formula-chart: discrete-outcome-distribution -->
+\[ E(R) = \sum_{i} p_i \cdot r_i \]
 
 2. **Variance and [Covariance](../c/covariance.md)**: Variance measures the [dispersion](../d/dispersion.md) of returns around their mean, representing [risk](../r/risk.md). For two assets, the [covariance](../c/covariance.md) indicates how their returns move together, and it's crucial for portfolio [risk](../r/risk.md) calculation. Mathematically:
 
- \[
- \text{Var}(R) = \sigma^2 = \sum_{i} p_i (r_i - E(R))^2
- \]
+<!-- formula-chart: discrete-outcome-distribution -->
+\[ \operatorname{Var}(R)=\sum_i p_i\cdot(r_i-\mathbb E[R])^2 \]
 
- \[
- \text{Cov}(R_A, R_B) = \sum_{i} p_i (r_A - E(R_A))(r_B - E(R_B))
- \]
+{% include formula_chart.html id="discrete-outcome-distribution" inputs='{"outcomeValues":[-0.12,0.02,0.16],"outcomeWeights":[0.2,0.5,0.3]}' %}
+
+<!-- formula-chart: scenario-return-moments -->
+
+\[ \operatorname{Cov}(R_A,R_B)=\sum_i p_i(r_{A,i}-\mu_A)(r_{B,i}-\mu_B) \]
+
+{% include formula_chart.html id="scenario-return-moments" %}
 
 3. **Portfolio [Expected Return](../e/expected_return.md) and Variance**: For a portfolio consisting of \( n \) assets, the [expected return](../e/expected_return.md) is the [weighted](../w/weighted.md) sum of the individual expected returns:
 
@@ -28,9 +30,12 @@ Mean-variance portfolio theory, introduced by [Harry Markowitz](../h/harry_marko
 
  The variance of the portfolio, which takes into account the covariances between [asset](../a/asset.md) returns, is:
 
+<!-- formula-chart: portfolio-covariance -->
  \[
  \sigma_p^2 = \sum_{i=1}^n \sum_{j=1}^n w_i w_j \text{Cov}(R_i, R_j)
  \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
  Where \( w_i \) indicates the weight of [asset](../a/asset.md) \( i \) in the portfolio.
 

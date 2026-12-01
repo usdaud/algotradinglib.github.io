@@ -2,23 +2,17 @@
 
 Average True [Range](../r/range.md) (ATR) is a [technical analysis](../t/technical_analysis.md) [indicator](../i/indicator.md) designed to measure [market](../m/market.md) [volatility](../v/volatility.md). J. Welles Wilder, the founder of ATR, introduced it in his 1978 book "New Concepts in Technical [Trading Systems](../t/trading_systems.md)." ATR does not provide an indication of price direction like many other indicators, but rather the degree of price movement, making it a useful tool for traders to gauge [market](../m/market.md) [volatility](../v/volatility.md) and potential price fluctuation.
 
+{% include indicator_chart.html id="AverageTrueRange" %}
+
 ### How ATR is Calculated
 
-The ATR is based on a series of true [range](../r/range.md) values, which are computed from the following three components:
+The true range uses the current high `H`, current low `L` and previous closing price `C_previous`.
 
-1. Current high less the current low
-2. Absolute [value](../v/value.md) of the current high less the previous close
-3. Absolute [value](../v/value.md) of the current low less the previous close
+`TR = max(H − L, |H − C_previous|, |L − C_previous|)`
 
-The true [range](../r/range.md) (TR) is the greatest of these three values. The formula for calculating true [range](../r/range.md) is:
+Initialize Wilder's ATR with the average of the first `n` true ranges. Each subsequent candle updates that average with a smoothing factor of `1 / n`. The chart starts at `n = 14`.
 
-\[ TR = \max\left(High - Low, \left|High - Previous\ Close\right|, \left|Low - Previous\ Close\right|\right) \]
-
-The Average True [Range](../r/range.md) (ATR) is then derived as an exponential moving average (EMA) of these true [range](../r/range.md) values over a designated period, typically 14 days as per Wilder's original recommendation. The ATR formula is given by:
-
-\[ ATR = EMA_{n}(TR) \]
-
-Where \( n \) is the period for the moving average.
+`ATR = ((n − 1) × ATR_previous + TR) / n`
 
 ### Interpretation of ATR
 

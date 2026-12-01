@@ -28,9 +28,11 @@ In financial terms, [momentum](../m/momentum.md) refers to the rate of accelerat
 
 5. **[Momentum](../m/momentum.md) [Indicator](../i/indicator.md)**:
  This simple [indicator](../i/indicator.md) measures the change in price over a specific length of time. It is calculated as:
- \[
- [Momentum](../m/momentum.md) = Current\ Price - Price\ n\ periods\ ago
- \]
+<!-- formula-chart: Momentum -->
+
+\[ M_t=C_t-C_{t-n} \]
+
+{% include indicator_chart.html id="Momentum" %}
  This can help determine the strength of a [trend](../t/trend.md) and possible [reversal](../r/reversal.md) points.
 
 -----------------------------

@@ -18,11 +18,19 @@ Mathematically, [path-dependent options](../p/path-dependent_options.md) can be 
 
 For example, in the case of Asian [options](../o/options.md), the average price \( \bar{S} \) of the [underlying asset](../u/underlying_asset.md) \( S \) over time period \( T \) can be expressed as:
 
-\[ \bar{S} = \frac{1}{N} \sum_{i=1}^{N} S(t_i) \]
+<!-- formula-chart: sma -->
+
+\[ \overline S_t=\frac{1}{N}\sum_{i=0}^{N-1}S_{t-i} \]
+
+{% include indicator_chart.html id="sma" %}
 
 Where \( N \) represents the number of observation points. The [value](../v/value.md) of an Asian [call option](../c/call_option.md) can then be derived as:
 
-\[ \text{Payoff} = \max(\bar{S} - K, 0) \]
+<!-- formula-chart: AsianCallPayoffs -->
+
+\[ \mathrm{Payoff}_t=\max(\overline S_t-K,0) \]
+
+{% include indicator_chart.html id="AsianCallPayoffs" %}
 
 Where \( K \) is the [strike price](../s/strike_price.md).
 

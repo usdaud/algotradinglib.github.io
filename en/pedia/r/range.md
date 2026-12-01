@@ -6,9 +6,7 @@ In [finance](../f/finance.md) and trading, the term "range" holds significant im
 
 At its most basic, the range is calculated as:
 
-```
-Range = High Price - Low Price
-```
+\[ \text{Range} = \text{High Price} - \text{Low Price} \]
 
 For instance, if a stock had a high price of $150 and a low price of $130 during a trading day, its range for that day would be $20.
 

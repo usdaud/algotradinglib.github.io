@@ -8,15 +8,11 @@ The Degree of Financial [Leverage](../l/leverage.md) (DFL) is a financial metric
 
 DFL measures the [percentage change](../p/percentage_change.md) in EPS that results from a [percentage change](../p/percentage_change.md) in EBIT. The formula for calculating the Degree of Financial [Leverage](../l/leverage.md) is:
 
-```
-DFL = [Percentage Change](../p/percentage_change.md) in EPS / [Percentage Change](../p/percentage_change.md) in EBIT
-```
+\[ DFL = \text{Percentage Change in EPS} / \text{Percentage Change in EBIT} \]
 
 Alternatively, it can also be calculated using:
 
-```
-DFL = EBIT / (EBIT - [Interest Expense](../i/interest_expense.md))
-```
+\[ DFL = EBIT / (EBIT - \text{Interest Expense}) \]
 
 Where:
 - **EBIT** is the [earnings](../e/earnings.md) before [interest](../i/interest.md) and [taxes](../t/taxes.md).

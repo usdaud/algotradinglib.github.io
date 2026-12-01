@@ -29,7 +29,8 @@ Personal loans which might be used for [debt consolidation](../d/debt_consolidat
 ### Calculating Monthly Payments
 The fixed monthly [payment](../p/payment.md) for an amortized [loan](../l/loan.md) is calculated using the formula:
 
-\[ M = \frac{P[r(1+r)^n]}{[(1+r)^n - 1]} \]
+<!-- formula-chart: loan-amortization -->
+\[ M=\begin{cases}P/n,& r=0\\ \frac{P\cdot r}{1-(1+r)^{-n}},&r>0\end{cases} \]
 
 Where:
 - \( M \) is the total monthly [mortgage](../m/mortgage.md) [payment](../p/payment.md).
@@ -41,16 +42,16 @@ Where:
 Assume you have a 30-year [mortgage](../m/mortgage.md) of $200,000 with an annual [interest rate](../i/interest_rate.md) of 5%.
 
 1. Convert the annual rate to a monthly rate:
-\[ r = \frac{5\%}{12} = 0.004167 \]
+\[ r = \frac{5\%}{12} \approx 0.004167 \]
 
 2. Calculate the number of payments:
 \[ n = 30 \text{ years} \times 12 \text{ months/year} = 360 \text{ payments} \]
 
 3. Apply the formula:
-\[ M = \frac{200000[0.004167(1+0.004167)^{360}]}{[(1+0.004167)^{360} - 1]} \]
-\[ M = \frac{200000[0.004167(4.4674)]}{[4.4674 - 1]} \]
-\[ M = \frac{200000[0.0186]}{3.4674} \]
-\[ M = \frac{3720}{3.4674} \approx 1073.64 \text{ dollars} \]
+<!-- formula-chart: loan-amortization -->
+\[ M=\frac{200\,000\cdot(0.05/12)}{1-(1+0.05/12)^{-360}}\approx1\,073.64 \]
+
+{% include formula_chart.html id="loan-amortization" %}
 
 ### Amortization Schedule Example
 Using Excel or other financial calculators, you can build an [amortization schedule](../a/amortization.md) table, which [will](../w/will.md) show how each [payment](../p/payment.md) is split between [interest](../i/interest.md) and [principal](../p/principal.md), the remaining balance after each [payment](../p/payment.md), and the cumulative [interest](../i/interest.md) paid.

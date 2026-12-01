@@ -4,7 +4,7 @@ In the context of [statistics](../s/statistics.md), [finance](../f/finance.md), 
 
 ## Definition
 
-The Standard Error (SE) is the [standard deviation](../s/standard_deviation.md) of the [sampling distribution](../s/sampling_distribution.md) of a statistic, most commonly the mean. It quantifies the precision of the estimate of the population mean. The formula for the standard error of the mean (SEM) for a sample is given by:
+The Standard Error (SE) is the [standard deviation](../s/standard_deviation.md) of the [sampling distribution](../s/sampling_distribution.md) of a statistic, most commonly the mean. It quantifies the precision of the estimate of the population mean. For independent observations with a common variance, the sample estimate of the standard error of the mean is:
 
 \[ \text{SEM} = \frac{s}{\sqrt{n}} \]
 
@@ -18,11 +18,11 @@ When evaluating [trading strategies](../t/trading_strategies.md), it's essential
 
 ### 2. Risk Assessment
 
-Financial institutions and individual traders utilize standard error in the computation of [risk metrics](../r/risk_metrics.md) like the [Sharpe ratio](../s/sharpe_ratio.md). The [Sharpe ratio](../s/sharpe_ratio.md) is the measure of [risk](../r/risk.md)-adjusted performance, and it relies on the standard error to assess the consistency of returns.
+The [Sharpe ratio](../s/sharpe_ratio.md) measures excess return per unit of return volatility when the risk-free rate is fixed. Standard errors quantify the sampling uncertainty of estimated returns and ratios.
 
 \[ \text{[Sharpe Ratio](../s/sharpe_ratio.md)} = \frac{\bar{X} - R_f}{\sigma} \]
 
-where \( \bar{X} \) is the mean [return](../r/return.md) of the portfolio, \( R_f \) is the [risk](../r/risk.md)-free rate, and \( \sigma \) is the [standard deviation](../s/standard_deviation.md) of the portfolio's [return](../r/return.md). A lower standard error implies more precise [Sharpe ratio](../s/sharpe_ratio.md) calculations.
+Here \( \bar{X} \) is the mean [return](../r/return.md) of the portfolio, \( R_f \) is the [risk](../r/risk.md)-free rate, and \( \sigma \) is the [standard deviation](../s/standard_deviation.md) of the portfolio's [return](../r/return.md).
 
 ### 3. Hypothesis Testing
 
@@ -62,23 +62,24 @@ Suppose you have a sample data set of trading returns as follows: 2%, 3%, 5%, 7%
 
 1. Calculate the mean [return](../r/return.md):
 
-\[ \bar{X} = \frac{2 + 3 + 5 + 7 + 9}{5} = 5.2\% \]
+\[ \bar{X} = \frac{2\% + 3\% + 5\% + 7\% + 9\%}{5} = 5.2\% \]
 
 2. Compute the [standard deviation](../s/standard_deviation.md) (s) of the data set:
 
-\[ s = \sqrt{\frac{(2-5.2)^2 + (3-5.2)^2 + (5-5.2)^2 + (7-5.2)^2 + (9-5.2)^2}{5-1}} = 2.71\% \]
+<!-- formula-inputs: {"inputs":{"n":5},"series":{"X":[0.02,0.03,0.05,0.07,0.09]},"result_format":"percent"} -->
+\[ s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}\left(X_i - \frac{\sum_{j=1}^{n} X_j}{n}\right)^2} \]
+
+The sample variance is 0.00082 in squared decimal units. Its square root is approximately 2.86%.
 
 3. Calculate the standard error of the mean (SEM):
 
-\[ \text{SEM} = \frac{2.71}{\sqrt{5}} = 1.21\% \]
+\[ \text{SEM} = \frac{s}{\sqrt{n}} = \frac{\sqrt{0.00082}}{\sqrt{5}} \approx 1.28\% \]
 
 ### Advanced Example
 
-For a more advanced financial context, consider a trading algorithm that predicts the price changes of stock over a period of time. By using a [rolling window analysis](../r/rolling_window_analysis.md), you can calculate the standard error of the predicted returns versus actual returns to gauge the accuracy of your model.
+To measure forecast accuracy over a [rolling window](../r/rolling_window_analysis.md), compare observed returns \(A_i\) with predicted returns \(P_i\). The root mean squared error (RMSE) is measured in the same units as returns.
 
-\[ \text{Rolling Window [Factor](../f/factor.md)} = \sqrt{\frac{1}{n-1}\sum_{i=1}^n(R_{actual,i} - R_{predicted,i})^2} \]
-
-Here you'll use the calculated standard error to adjust your algorithm's parameters dynamically, optimizing the strategy for lower variance and higher accuracy.
+\[ \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^n(A_i - P_i)^2} \]
 
 ## Real-World Applications
 

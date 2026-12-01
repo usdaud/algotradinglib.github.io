@@ -6,15 +6,19 @@ The [Hurst Exponent](../h/hurst_exponent.md), named after the British hydrologis
 
 The [Hurst Exponent](../h/hurst_exponent.md) `H` is a number between 0 and 1. It serves as an [indicator](../i/indicator.md) of the inherent predictability of a [time series](../t/time_series.md), representing the tendency for a [time series](../t/time_series.md) to either regress to the mean (mean-reverting) or to cluster in a [trend](../t/trend.md) (persistent behavior). Specifically:
 
-- **H = 0.5:** The [time series](../t/time_series.md) is a [Geometric Brownian Motion](../g/geometric_brownian_motion.md) (a random walk), suggesting no long-term [correlation](../c/correlation.md).
+- **H = 0.5:** Brownian motion has this scaling exponent. A sample estimate near 0.5 can occur for several kinds of processes.
 - **0 < H < 0.5:** The [time series](../t/time_series.md) exhibits anti-persistent behavior, meaning that high values are likely to be followed by low values and vice versa (mean-reverting).
 - **0.5 < H < 1:** The [time series](../t/time_series.md) shows persistent behavior, indicating that high values are followed by high values and low values are followed by low values (trending behavior).
 
 Mathematically, the [Hurst Exponent](../h/hurst_exponent.md) can be estimated using R/S analysis (Rescaled [Range](../r/range.md) Analysis):
 
-\[ E(R/S) \sim (T/2)^H \]
+<!-- formula-chart: RollingHurstExponent -->
 
-where \( R \) is the [range](../r/range.md) of cumulative deviations from the mean of the [time series](../t/time_series.md), \( S \) is the [standard deviation](../s/standard_deviation.md), and \( T \) is the length of the [time series](../t/time_series.md).
+\[ \log\left(\overline{R/S}(n)\right)\approx a+H\log n \]
+
+{% include indicator_chart.html id="RollingHurstExponent" %}
+
+For each block, \(R\) is the range of cumulative deviations from its mean and \(S\) is the standard deviation. Average \(R/S\) across blocks of length \(n\) and fit the slope across block sizes. Each point uses a new window of daily log returns. [Bank of England study](https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-paper/2013/the-fractal-market-hypothesis-and-its-implications-for-the-stability-of-financial-markets#page=21)
 
 ## Calculation Methods
 

@@ -23,7 +23,12 @@
 
 Математически информационный коэффициент представляет собой коэффициент корреляции Пирсона между прогнозируемой доходностью (\(P\)) и фактической доходностью (\(A\)). Формула для расчёта IC:
 
-\[ IC = \frac{\text{Cov}(P, A)}{\sigma_P \sigma_A} \]
+<!-- formula-chart: information-coefficient-sample -->
+\[ \operatorname{IC}=\frac{\operatorname{Cov}(P,A)}{\sigma_P\sigma_A} \]
+
+В каждой строке примера указаны прогнозная и фактическая доходности для одного наблюдения. Использованы пять пар из расчёта ниже.
+
+{% include formula_chart.html id="information-coefficient-sample" model="paired-sample-statistics" inputs='{"pairedObservations":[[0.02,0.025],[0.015,0.02],[0.03,0.027],[0.01,0.012],[0.025,0.022]]}' %}
 
 Где:
 - \( \text{Cov}(P, A) \) — ковариация между прогнозируемой доходностью \(P\) и фактической доходностью \(A\).
@@ -48,37 +53,50 @@
 
 1. **Расчёт среднего значения прогнозируемой и фактической доходности:**
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \bar{P} = \frac{0.02 + 0.015 + 0.03 + 0.01 + 0.025}{5} = 0.02 \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \bar{A} = \frac{0.025 + 0.02 + 0.027 + 0.012 + 0.022}{5} = 0.0212 \]
 
 2. **Расчёт ковариации:**
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \text{Cov}(P, A) = \frac{\sum_{i=1}^{5} (P_i - \bar{P})(A_i - \bar{A})}{n-1} \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \text{Cov}(P, A) = \frac{(0.02 - 0.02)(0.025 - 0.0212) + (0.015 - 0.02)(0.02 - 0.0212) + (0.03 - 0.02)(0.027 - 0.0212) + (0.01 - 0.02)(0.012 - 0.0212) + (0.025 - 0.02)(0.022 - 0.0212)}{4} \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \text{Cov}(P, A) = \frac{0 + (-0.005 \times -0.0012) + 0.01 \times 0.0058 + (-0.01 \times -0.0092) + 0.005 \times 0.0008}{4} \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \text{Cov}(P, A) = \frac{0 + 0.000006 + 0.000058 + 0.000092 + 0.000004}{4} = 0.00004 \]
 
 3. **Расчёт стандартных отклонений:**
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \sigma_P = \sqrt{\frac{\sum_{i=1}^{5} (P_i - \bar{P})^2}{n-1}} \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \sigma_P = \sqrt{\frac{(0 + 0.005^2 + 0.01^2 + (-0.01)^2 + 0.005^2)}{4}} \]
 
-\[ \sigma_P = \sqrt{\frac{0 + 0.000025 + 0.0001 + 0.0001 + 0.000025}{4}} = \sqrt{0.0000625} = 0.0079 \]
+<!-- formula-chart: information-coefficient-sample -->
+\[ \sigma_P = \sqrt{\frac{0 + 0.000025 + 0.0001 + 0.0001 + 0.000025}{4}} = \sqrt{0.0000625} \approx 0.0079 \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \sigma_A = \sqrt{\frac{\sum_{i=1}^{5} (A_i - \bar{A})^2}{n-1}} \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \sigma_A = \sqrt{\frac{(0.025 - 0.0212)^2 + (0.02 - 0.0212)^2 + (0.027 - 0.0212)^2 + (0.012 - 0.0212)^2 + (0.022 - 0.0212)^2}{4}} \]
 
-\[ \sigma_A = \sqrt{\frac{0.00001444 + 0.00000144 + 0.00003364 + 0.00008464 + 0.00000064}{4}} = \sqrt{0.00003375} = 0.0058 \]
+<!-- formula-chart: information-coefficient-sample -->
+\[ \sigma_A = \sqrt{\frac{0.00001444 + 0.00000144 + 0.00003364 + 0.00008464 + 0.00000064}{4}} = \sqrt{0.0000337} \approx 0.0058 \]
 
 4. **Расчёт информационного коэффициента:**
 
-\[ IC = \frac{\text{Cov}(P, A)}{\sigma_P \sigma_A} = \frac{0.00004}{0.0079 \times 0.0058} = \frac{0.00004}{0.00004582} \approx 0.87 \]
+<!-- formula-chart: information-coefficient-sample -->
+\[ IC = \frac{\text{Cov}(P, A)}{\sigma_P \sigma_A} = \frac{0.00004}{\sqrt{0.0000625} \cdot \sqrt{0.0000337}} \approx 0.87 \]
 
 ## Интерпретация информационного коэффициента
 

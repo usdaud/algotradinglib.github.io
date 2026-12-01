@@ -31,7 +31,7 @@ First, we calculate the working [capital](../c/capital.md):
 \[ \text{Working [Capital](../c/capital.md)} = 3,000,000 - 1,500,000 = 1,500,000 \]
 
 Then, calculate the ROWC:
-\[ \text{ROWC} = \frac{1,000,000}{1,500,000} = 0.67 \text{ or } 67\% \]
+\[ \text{ROWC} = \frac{1,000,000}{1,500,000} \approx 0.67 \text{ or } 67\% \]
 
 This indicates that for every dollar of working [capital](../c/capital.md), Company A generates \$0.67 in [operating income](../o/operating_income.md).
 

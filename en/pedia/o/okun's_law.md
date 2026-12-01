@@ -8,13 +8,15 @@ Arthur Okun, a prominent macroeconomist and former chairman of the Council of Ec
 ### The Empirical Relationship
 The simplest form of Okun's Law can be captured by the following linear equation:
 
-\[ \[Delta](../d/delta.md) Y = k - c \[Delta](../d/delta.md) U \]
+<!-- formula-inputs: {"inputs":{"k":3,"c":2,"U_t":5.5,"U_t-1":5}} -->
+
+\[ g=k-c\cdot(U_t-U_{t-1}) \]
 
 Where:
-- \( \[Delta](../d/delta.md) Y \) is the change in actual output (GDP).
-- \( \[Delta](../d/delta.md) U \) is the change in the [unemployment rate](../u/unemployment_rate.md).
-- \( k \) is a constant that represents the average growth rate of GDP when the [unemployment rate](../u/unemployment_rate.md) is stable.
-- \( c \) is the Okun coefficient, which usually ranges between 2 and 3 for the U.S. [economy](../e/economy.md), meaning that for every 1% increase in the [unemployment rate](../u/unemployment_rate.md), GDP falls by about 2%-3%.
+- \(g\) is real GDP growth in percent.
+- \(U_{t-1}\) and \(U_t\) are successive unemployment rates in percent. Their difference is in percentage points.
+- \(k\) is estimated GDP growth at a constant unemployment rate.
+- \(c\) is the estimated decrease in GDP growth, in percentage points, per percentage point increase in unemployment.
 
 ### Variations of Okun's Law
 There are different variations of Okun’s Law, including the difference version, the gap version, and the dynamic version.
@@ -22,31 +24,35 @@ There are different variations of Okun’s Law, including the difference version
 #### Difference Version
 The difference version relates the change in the [unemployment rate](../u/unemployment_rate.md) to the growth rate of real GDP:
 
-\[ U_t - U_{t-1} = -\[beta](../b/beta.md) (g_t - \bar{g}) \]
+<!-- formula-inputs: {"inputs":{"U_t-1":6,"β":0.4,"g_t":3.5,"g_0":2.8}} -->
+
+\[ U_t=U_{t-1}-\beta\cdot(g_t-g_0) \]
 
 Where:
 - \( U_t \) is the [unemployment rate](../u/unemployment_rate.md) in period \( t \).
 - \( U_{t-1} \) is the [unemployment rate](../u/unemployment_rate.md) in the previous period.
 - \( \[beta](../b/beta.md) \) is the Okun coefficient.
 - \( g_t \) is the growth rate of real GDP in period \( t \).
-- \( \bar{g} \) is the average growth rate of potential GDP.
+- \(g_0\) is the estimated growth rate consistent with stable unemployment.
 
 #### Gap Version
 The gap version relates the [unemployment](../u/unemployment.md) gap (the difference between the actual [unemployment rate](../u/unemployment_rate.md) and the natural rate of [unemployment](../u/unemployment.md)) to the [output gap](../o/output_gap.md) (the difference between actual and potential GDP):
 
-\[ Y_t - Y^*_t = -c (U_t - U^*_t) \]
+<!-- formula-inputs: {"inputs":{"c":2,"U":6,"U_0":4.5}} -->
+
+\[ g_Y=-c\cdot(U-U_0) \]
 
 Where:
-- \( Y_t \) is actual output in period \( t \).
-- \( Y^*_t \) is potential output in period \( t \).
+- \(g_Y\) is the output gap, measured as a percentage of potential output.
 - \( c \) is the Okun coefficient.
-- \( U_t \) is the actual [unemployment rate](../u/unemployment_rate.md) in period \( t \).
-- \( U^*_t \) is the natural rate of [unemployment](../u/unemployment.md).
+- \(U\) is the actual unemployment rate and \(U_0\) is the natural unemployment rate, both entered in percent.
 
 #### Dynamic Version
 The dynamic version includes [lagged variables](../l/lagged_variables_in_trading.md) to account for the possibility that changes in [unemployment](../u/unemployment.md) may affect GDP with a delay:
 
-\[ \[Delta](../d/delta.md) Y_t = k - c \[Delta](../d/delta.md) U_t + \[gamma](../g/gamma.md) \[Delta](../d/delta.md) U_{t-1} \]
+<!-- formula-inputs: {"inputs":{"k":2.5,"c":1.5,"γ":0.3,"U_t":5.5,"U_t-1":5.1,"U_t-2":5}} -->
+
+\[ g_t=k-c\cdot(U_t-U_{t-1})+\gamma\cdot(U_{t-1}-U_{t-2}) \]
 
 Where:
 - \( \[gamma](../g/gamma.md) \) represents the effect of lagged [unemployment](../u/unemployment.md) changes.

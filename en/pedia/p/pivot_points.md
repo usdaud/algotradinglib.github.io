@@ -4,28 +4,29 @@ Pivot Points are widely used [technical analysis](../t/technical_analysis.md) to
 
 ## Calculating Pivot Points
 
-### The Standard Pivot Point Calculation
-The most commonly used formula for pivot points is the standard method, often referred to as the Classic or Floor pivot points. The primary [pivot point](../p/pivot_point.md) (P) is calculated as the average of the high (H), low (L), and closing (C) prices from the previous trading day.
+Let \(H\), \(L\), \(C\) and \(O\) be the previous candle’s high, low, close and open. The levels apply to the next candle. Switch between daily and weekly candles to change the period used by the calculation.
 
-\[ P = \frac{H + L + C}{3} \]
+The central pivot is the average of the high, low and close. The first three support and resistance pairs follow from the central pivot and the range \(D=H-L\).
 
-Using this primary [pivot point](../p/pivot_point.md) (P), traders can calculate [support and resistance](../s/support_and_resistance.md) levels:
+<!-- formula-chart: PivotPoints -->
 
-- **First Level of Resistance (R1)**: \( R1 = (2 \times P) - L \)
-- **First Level of Support (S1)**: \( S1 = (2 \times P) - H \)
-- **Second Level of Resistance (R2)**: \( R2 = P + (H - L) \)
-- **Second Level of Support (S2)**: \( S2 = P - (H - L) \)
-- **Third Level of Resistance (R3)**: \( R3 = H + 2 \times (P - L) \)
-- **Third Level of Support (S3)**: \( S3 = L - 2 \times (H - P) \)
+\[
+P=\frac{H+L+C}{3}
+\]
 
-### Alternate Calculations
-Beyond the classic pivot points, there are several other methods for calculating these levels, including:
+<!-- formula-chart: PivotPoints -->
 
-- **Camarilla Pivot Points**: These are based on the idea that prices tend to revert to the mean.
-- **Woodie’s Pivot Points**: Emphasizes the closing price of the previous period, weighting it more heavily.
-- **Fibonacci Pivot Points**: Incorporate [Fibonacci retracement](../f/fibonacci_retracement.md) levels to identify potential [support and resistance](../s/support_and_resistance.md) areas.
+\[
+\begin{aligned}
+R_1 &= 2P-L & S_1 &= 2P-H \\
+R_2 &= P+D & S_2 &= P-D \\
+R_3 &= H+2(P-L) & S_3 &= L-2(H-P)
+\end{aligned}
+\]
 
-Each method has its unique formula but generally aims to provide similar insights into [market](../m/market.md) [support and resistance](../s/support_and_resistance.md) levels.
+{% include indicator_chart.html id="PivotPoints" %}
+
+The calculation and charts for the Fibonacci, Woodie, Camarilla and DeMark variants are covered in [Pivot Point Strategies](../p/pivot_point_strategies.md).
 
 ## Practical Applications in Algorithmic Trading
 

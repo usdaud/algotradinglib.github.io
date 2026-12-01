@@ -9,26 +9,40 @@ The least squares criterion can be formally defined in the context of [linear re
 
 The goal is to fit a linear model \( y = \beta_0 + \beta_1 x + \epsilon \), where \( \beta_0 \) is the intercept, \( \beta_1 \) is the slope, and \( \epsilon \) is the [error term](../e/error_term.md). The least squares criterion seeks to find the values of \( \beta_0 \) and \( \beta_1 \) that minimize the sum of the squared residuals, which are the differences between the observed values \( y_i \) and the predicted values \( \hat{y}_i \):
 
+<!-- formula-chart: simple-linear-fit -->
 \[ \hat{y}_i = \beta_0 + \beta_1 x_i \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
 
 The residuals are \( e_i = y_i - \hat{y}_i \). Therefore, the least squares criterion can be represented as:
 
+<!-- formula-chart: simple-linear-fit -->
 \[ S(\beta_0, \beta_1) = \sum_{i=1}^{n} (y_i - (\beta_0 + \beta_1 x_i))^2 \]
+
+
 
 The objective is to find \( \beta_0 \) and \( \beta_1 \) such that \( S(\beta_0, \beta_1) \) is minimized.
 
 ### Solution
 To minimize \( S(\beta_0, \beta_1) \), we take the partial [derivatives](../d/derivatives.md) with respect to \( \beta_0 \) and \( \beta_1 \) and set them to zero:
 
+<!-- formula-chart: simple-linear-fit -->
 \[ \frac{\partial S}{\partial \beta_0} = -2\sum_{i=1}^{n} (y_i - \beta_0 - \beta_1 x_i) = 0 \]
 
+<!-- formula-chart: simple-linear-fit -->
 \[ \frac{\partial S}{\partial \beta_1} = -2\sum_{i=1}^{n} x_i (y_i - \beta_0 - \beta_1 x_i) = 0 \]
+
+
 
 Solving these equations simultaneously yields the least squares estimates for \( \beta_0 \) and \( \beta_1 \):
 
-\[ \hat{\beta_1} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2} \]
+<!-- formula-chart: simple-linear-fit -->
+\[ \hat{\beta}_1 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2} \]
 
-\[ \hat{\beta_0} = \bar{y} - \hat{\beta_1} \bar{x} \]
+<!-- formula-chart: simple-linear-fit -->
+\[ \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x} \]
+
+
 
 where \( \bar{x} \) and \( \bar{y} \) are the sample means of the independent and dependent variables, respectively.
 

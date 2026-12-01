@@ -39,7 +39,10 @@ Forward-looking MRPs are calculated using analysts' forecasts for corporate [ear
 
 MRP plays a foundational role in the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM), which is used to determine the required [rate of return](../r/rate_of_return.md) on an [asset](../a/asset.md). The CAPM formula is:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i \times (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) on the [asset](../a/asset.md).

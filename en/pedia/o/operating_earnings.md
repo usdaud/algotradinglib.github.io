@@ -56,7 +56,7 @@ First, calculate the [gross profit](../g/gross_profit.md):
 
 Then, sum up all the operating expenses:
 
-\[ \text{Total Operating Expenses} = \text{SG&A} + \text{[Depreciation](../d/depreciation.md) and Amortization} + \text{R&D} = 200,000 + 50,000 + 100,000 = 350,000 \]
+\[ \text{Total Operating Expenses} = \text{SG\&A} + \text{[Depreciation](../d/depreciation.md) and Amortization} + \text{R\&D} = 200,000 + 50,000 + 100,000 = 350,000 \]
 
 Finally, subtract the total operating expenses from the [gross profit](../g/gross_profit.md) to get the [operating income](../o/operating_income.md):
 

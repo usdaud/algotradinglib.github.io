@@ -61,7 +61,7 @@ For investors, particularly those focused on [fundamental analysis](../f/fundame
 
 For instance, General Electric's [long-term debt](../l/long-term_debt.md) to [capitalization](../c/capitalization.md) ratio can provide insights into its financial strategy over time:
 
-\[ \text{GE Financials} \]
+**GE Financials**
 
 Investors can review General Electric’s latest [financial statements](../f/financial_statements.md) and ratio calculations in their filings.
 [

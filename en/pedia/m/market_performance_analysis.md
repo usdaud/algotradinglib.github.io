@@ -36,7 +36,11 @@ The [Sortino Ratio](../s/sortino_ratio.md) is a variation of the [Sharpe Ratio](
 ### 6. Maximum Drawdown
 Maximum [Drawdown](../d/drawdown.md) (MDD) is the largest observed loss from a peak to a [trough](../t/trough.md) of a trading portfolio, before a new peak is attained.
 
-\[ \text{MDD} = \max_{(t \in [0,T])} (1 - \min_{(u \in [0,t])} \frac{V(u)}{V(t)}) \]
+<!-- formula-chart: RollingMaximumDrawdown -->
+
+\[ \mathrm{MDD}=\max_{1\le t\le n}\left(1-\frac{V_t}{\max_{1\le u\le t}V_u}\right) \]
+
+{% include indicator_chart.html id="RollingMaximumDrawdown" %}
 
 ### 7. Win Rate
 The Win Rate or Success Rate measures the proportion of trades that resulted in [profit](../p/profit.md).

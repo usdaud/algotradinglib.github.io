@@ -20,34 +20,53 @@ Support vectors are the critical elements of the dataset that lie closest to the
 
 ## Mathematical Representation
 
-The SVC decision function can be mathematically represented as:
-\[ f(x) = w \cdot x + b \]
-where:
-- \(w\) is the weight vector,
-- \(x\) is the input feature vector,
-- \(b\) is the bias term.
+For labeled training pairs \((x_i,y_i)\), the feature vector is \(x_i\) and the class is \(y_i\in\{-1,+1\}\). Predict the class from the sign of \(f(x)\). The decision boundary is where \(f(x)=0\).
 
-The [optimization](../o/optimization.md) problem for SVC aims to minimize the following objective function:
-\[ \min \frac{1}{2} \|w\|^2 \]
-subject to:
-\[ y_i (w \cdot x_i + b) \geq 1 \]
+<!-- formula-chart: linear-svc -->
 
-Here, \(y_i\) are the labels indicating the class of \(x_i\) (either +1 or -1).
+\[ f(x)=w^\top x+b,\qquad \hat y=\operatorname{sign} f(x) \]
+
+For separable data, the hard-margin fit minimizes the squared norm subject to each observation lying on the correct side of its margin. The distance between \(f(x)=-1\) and \(f(x)=1\) is \(2/\lVert w\rVert\).
+
+<!-- formula-chart: linear-svc -->
+
+\[ \min_{w,b}\frac12\lVert w\rVert^2,\qquad y_i f(x_i)\geq 1\quad(1\leq i\leq n) \]
+
+<!-- formula-chart: linear-svc -->
+
+\[ \operatorname{width}=\frac{2}{\lVert w\rVert} \]
+
+The soft-margin fit penalizes shortfalls in the signed score \(y_i f(x_i)\). The coefficient \(C\) controls the cost of these hinge losses. The calculator fits the one-predictor case in either mode.
+
+<!-- formula-chart: linear-svc -->
+
+\[ \min_{w,b}\left[\frac12\lVert w\rVert^2+C\sum_{i=1}^n\max(0,1-y_i f(x_i))\right] \]
+
+{% include formula_chart.html id="linear-svc" %}
 
 ## Kernels in SVC
 
-One of the powerful features of SVC is its ability to [handle](../h/handle.md) non-linearly separable data using kernel functions. Kernels implicitly map the input features into higher-dimensional spaces where a linear separation is possible. Commonly used kernel functions include:
+A kernel evaluates an inner product in a feature space using the original inputs. The calculator varies a coordinate of one of two editable vectors.
 
-- **Linear Kernel**:
- \[ K(x_i, x_j) = x_i \cdot x_j \]
+<!-- formula-chart: svm-kernels -->
 
-- **Polynomial Kernel**:
- \[ K(x_i, x_j) = (\[gamma](../g/gamma.md) x_i \cdot x_j + r)^d \]
- where \(\[gamma](../g/gamma.md)\), \(r\), and \(d\) are parameters.
+\[ K_{\mathrm{lin}}(x,z)=x^\top z \]
 
-- **Radial [Basis](../b/basis.md) Function (RBF) Kernel**:
- \[ K(x_i, x_j) = \exp(-\[gamma](../g/gamma.md) \| x_i - x_j \|^2) \]
- where \(\[gamma](../g/gamma.md)\) is a parameter.
+<!-- formula-chart: svm-kernels -->
+
+\[ K_{\mathrm{poly}}(x,z)=(\gamma x^\top z+c)^d \]
+
+<!-- formula-chart: svm-kernels -->
+
+\[ K_{\mathrm{RBF}}(x,z)=\exp(-\gamma\lVert x-z\rVert^2) \]
+
+<!-- formula-chart: svm-kernels -->
+
+\[ K_{\mathrm{sigmoid}}(x,z)=\tanh(\gamma x^\top z+c) \]
+
+Use \(\gamma\geq0\) for Gaussian similarity and a positive integer \(d\) for the polynomial. The sigmoid similarity is positive semidefinite only for some choices of data and parameters.
+
+{% include formula_chart.html id="svm-kernels" %}
 
 ## SVC in Algorithmic Trading
 

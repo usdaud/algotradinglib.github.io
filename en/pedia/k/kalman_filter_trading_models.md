@@ -2,6 +2,12 @@
 
 [Kalman Filter](../k/kalman_filter_in_trading.md) is a widely used algorithm in various fields like robotics, aerospace, navigation, and [economics](../e/economics.md). In the context of trading and [financial markets](../f/financial_market.md), the [Kalman Filter](../k/kalman_filter_in_trading.md) offers significant advantages for estimation and prediction of dynamic systems. [Kalman Filter](../k/kalman_filter_in_trading.md) [Trading Models](../t/trading_models.md) [leverage](../l/leverage.md) the mathematical foundation of the [Kalman Filter](../k/kalman_filter_in_trading.md) to create [predictive models](../p/predictive_models_in_trading.md) for trading [stocks](../s/stock.md), commodities, forex, and other financial instruments. This article [will](../w/will.md) provide an in-depth exploration of [Kalman Filter](../k/kalman_filter_in_trading.md) [Trading Models](../t/trading_models.md), covering their mathematical framework, application in trading, and practical implementation examples.
 
+{% include indicator_chart.html id="KalmanPrice" %}
+
+{% include formula_chart.html id="linear-state-space" %}
+
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 ## Introduction to the Kalman Filter
 
 The [Kalman Filter](../k/kalman_filter_in_trading.md), named after Rudolf E. Kalman, is an algorithm that uses a series of measurements observed over time, containing statistical [noise](../n/noise.md) and other inaccuracies, and produces estimates of unknown variables that tend to be more precise than those based on a single measurement alone. The algorithm operates recursively on streams of noisy input data to produce a statistically optimal estimate of the [underlying](../u/underlying.md) system's state.
@@ -11,6 +17,7 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md), named after Rudolf E. Kal
 The [Kalman Filter](../k/kalman_filter_in_trading.md) is based on linear dynamic systems discretized in the time domain. The system is modeled on a Markov process governed by the following state-space equations:
 
 1. **State Equation**:
+ <!-- formula-chart: linear-state-space -->
  \[
  x_{k+1} = A x_k + B u_k + w_k
  \]
@@ -22,6 +29,7 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md) is based on linear dynamic
  - \(w_k\) = process [noise](../n/noise.md) vector, assumed to be normally distributed with mean zero and [covariance](../c/covariance.md) \(Q\)
 
 2. **Measurement Equation**:
+ <!-- formula-chart: linear-state-space -->
  \[
  z_k = H x_k + v_k
  \]
@@ -36,32 +44,39 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md) algorithm involves two ste
 
 1. **Predict**:
  - Prior State Estimate:
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \hat{x}_{k|k-1} = A \hat{x}_{k-1|k-1} + B u_k
  \]
  - Prior [Covariance](../c/covariance.md) Estimate:
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  P_{k|k-1} = A P_{k-1|k-1} A^T + Q
  \]
 
 2. **Update**:
  - Innovation or Measurement Residual:
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  y_k = z_k - H \hat{x}_{k|k-1}
  \]
  - Innovation [Covariance](../c/covariance.md):
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  S_k = H P_{k|k-1} H^T + R
  \]
  - Optimal [Kalman Gain](../k/kalman_gain_in_trading.md):
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  K_k = P_{k|k-1} H^T S_k^{-1}
  \]
  - Updated State Estimate:
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k y_k
  \]
  - Updated [Covariance](../c/covariance.md) Estimate:
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  P_{k|k} = (I - K_k H) P_{k|k-1}
  \]
@@ -130,9 +145,9 @@ Several tools and libraries facilitate the implementation of [Kalman Filter](../
 The following example demonstrates a simple implementation of a [Kalman Filter](../k/kalman_filter_in_trading.md) for trading in Python using the `filterpy` library.
 
 ```python
-[import](../i/import.md) numpy as np
-[import](../i/import.md) matplotlib.pyplot as plt
-from filterpy.kalman [import](../i/import.md) KalmanFilter
+import numpy as np
+import matplotlib.pyplot as plt
+from filterpy.kalman import KalmanFilter
 
 # Generate synthetic price data
 np.random.seed(42)
@@ -144,10 +159,10 @@ observed_price = true_price + np.random.normal(0, 1, n_timesteps)
 kf = KalmanFilter(dim_x=2, dim_z=1)
 kf.F = np.array([[1, 1], [0, 1]])  # State transition matrix
 kf.H = np.array([[1, 0]])          # Measurement matrix
-kf.R = np.array([[1]])             # Measurement noise [covariance](../c/covariance.md)
-kf.Q = np.eye(2) * 0.0001          # Process [noise](../n/noise.md) [covariance](../c/covariance.md)
+kf.R = np.array([[1]])             # Measurement noise covariance
+kf.Q = np.eye(2) * 0.0001          # Process noise covariance
 kf.x = np.array([[0], [0]])        # Initial state estimate
-kf.P = np.eye(2) * 1000            # Initial [covariance](../c/covariance.md) estimate
+kf.P = np.eye(2) * 1000            # Initial covariance estimate
 
 # Apply Kalman Filter
 filtered_price = []

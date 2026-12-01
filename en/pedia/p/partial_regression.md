@@ -8,7 +8,12 @@ The core idea behind partial regression is to partition the variance in the depe
 
 Let’s consider the [multiple](../m/multiple.md) regression model:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ Y = \beta_0 + \beta_1X_1 + \beta_2X_2 + \cdots + \beta_kX_k + \epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 where \( Y \) is the dependent variable, \( X_1, X_2, \ldots, X_k \) are the independent variables, \( \beta_0 \) is the intercept, \( \beta_1, \beta_2, \ldots, \beta_k \) are the coefficients, and \( \epsilon \) is the [error term](../e/error_term.md).
 
@@ -48,23 +53,31 @@ Let's consider a hypothetical scenario in [algorithmic trading](../a/algorithmic
 2. **Initial Regression**:
  Regress the stock price on all independent variables except the [inflation](../i/inflation.md) rate:
 
- \[ \text{Stock Price} = \alpha + \beta_1\text{[Interest Rate](../i/interest_rate.md)} + \beta_2\text{GDP Growth} + \beta_3\text{[Unemployment](../u/unemployment.md)} + \epsilon \]
+<!-- formula-chart: partial-regression-fit -->
+
+\[ \text{Stock Price} = \alpha + \beta_1\cdot\text{Interest Rate} + \beta_2\cdot\text{GDP Growth} + \beta_3\cdot\text{Unemployment} + \epsilon \]
 
  Obtain the residuals \( \hat{\text{Stock Price}}_{(\sim \text{[Inflation](../i/inflation.md) Rate})} \).
 
 3. **Secondary Regression**:
  Regress the [inflation](../i/inflation.md) rate on the other independent variables:
 
- \[ \text{Inflation Rate} = \gamma_1 + \gamma_2\text{[Interest Rate](../i/interest_rate.md)} + \gamma_3\text{GDP Growth} + \gamma_4\text{[Unemployment](../u/unemployment.md)} + \nu \]
+<!-- formula-chart: partial-regression-fit -->
+
+\[ \text{Inflation Rate} = \gamma_1 + \gamma_2\cdot\text{Interest Rate} + \gamma_3\cdot\text{GDP Growth} + \gamma_4\cdot\text{Unemployment} + \nu \]
 
  Obtain the residuals \( \hat{\text{[Inflation](../i/inflation.md) Rate}}_{(\sim \text{[Interest Rate](../i/interest_rate.md)}, \text{GDP Growth}, \text{[Unemployment](../u/unemployment.md)})} \).
 
 4. **Final Regression**:
- Regress the residuals \( \hat{\text{Stock Price}}_{(\sim \text{[Inflation](../i/inflation.md) Rate})} \) on the residuals \( \hat{\text{[Inflation](../i/inflation.md) Rate}}_{(\sim \text{[Interest Rate](../i/interest_rate.md)}, \text{GDP Growth}, \text{[Unemployment](../u/unemployment.md)})} \):
+ Regress the residual stock price \(\tilde y\) on the residual inflation rate \(\tilde x\). Both residuals come from regressions with an intercept and the same three controls: interest rates, GDP growth and unemployment.
 
- \[ \hat{\text{Stock Price}}_{(\sim \text{Inflation Rate})} = \delta_1 + \delta_2\hat{\text{Inflation Rate}}_{(\sim \text{[Interest Rate](../i/interest_rate.md)}, \text{GDP Growth}, \text{[Unemployment](../u/unemployment.md)})} + \epsilon \]
+<!-- formula-chart: partial-regression-fit -->
 
- The coefficient \( \delta_2 \) [will](../w/will.md) provide the partial effect of the [inflation](../i/inflation.md) rate on the stock price, controlling for the [interest rate](../i/interest_rate.md), GDP growth, and [unemployment rate](../u/unemployment_rate.md).
+\[ \tilde y_i=\hat b\tilde x_i+e_i,\qquad \hat b=\frac{\sum_i\tilde x_i\tilde y_i}{\sum_i\tilde x_i^2} \]
+
+{% include formula_chart.html id="partial-regression-fit" %}
+
+The slope equals the coefficient on inflation in the full regression with those controls. [MIT econometrics notes](https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/c62d33e015c910b0d126bcc9344cf2c5_MIT14_382S17_lec1.pdf)
 
 ### Software Implementation
 

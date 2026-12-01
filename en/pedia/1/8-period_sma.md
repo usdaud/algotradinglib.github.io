@@ -2,10 +2,13 @@
 
 The 8-period Simple Moving Average (SMA) is a popular and widely-used technical [indicator](../i/indicator.md) in the field of financial [market](../m/market.md) analysis, particularly in algotrading. This technical tool helps traders identify the direction of a price [trend](../t/trend.md) and potential [reversal](../r/reversal.md) points. An 8-period SMA calculates the average of an [asset](../a/asset.md)'s price over the last eight periods, smoothing out price data to provide a clearer view of the [underlying](../u/underlying.md) [trend](../t/trend.md).
 
+{% include indicator_chart.html id="sma" length="8" %}
+
 ## Calculating the 8-Period SMA
 
 The calculation of the 8-period SMA is straightforward. The formula involves summing up the closing prices of the [asset](../a/asset.md) over the past eight periods and then dividing this sum by eight. Here’s the formula in mathematical terms:
 
+<!-- formula-chart: sma -->
 \[
 SMA_{8} = \frac{P_1 + P_2 + P_3 + P_4 + P_5 + P_6 + P_7 + P_8}{8}
 \]

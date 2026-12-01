@@ -34,7 +34,7 @@ Suppose an [investor](../i/investor.md) holds a [10-year bond](../1/10-year_bond
 
 If the current [bond](../b/bond.md) price is $950 (calculated from the [present value](../p/present_value.md) of future cash flows), and due to the roll-down effect and pricing at the 9-year [yield](../y/yield.md), the [bond](../b/bond.md) price appreciates to $960:
 
-\[ \text{Roll-Down [Return](../r/return.md)} \approx \frac{960 - 950}{950} = 0.0105 \text{ or } 1.05\% \]
+\[ \text{Roll-Down [Return](../r/return.md)} \approx \frac{960 - 950}{950} \approx 0.0105 \text{ or } 1.05\% \]
 
 ## Applications in Financial Markets
 

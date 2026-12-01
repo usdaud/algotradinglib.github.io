@@ -6,12 +6,15 @@ The 4-hour [Relative Strength](../r/relative_strength.md) [Index](../i/index_ins
 [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md) (RSI) is one of the most popular [technical indicators](../t/technical_indicators.md) used by traders. Developed by J. Welles Wilder, it was first introduced in his 1978 book "New Concepts in Technical [Trading Systems](../t/trading_systems.md)." RSI measures the magnitude of recent price changes to evaluate [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions in the price of a stock or other [asset](../a/asset.md).
 
 The formula for calculating RSI is:
+<!-- formula-chart: rsi -->
 \[
 RSI = 100 - \frac{100}{1 + RS}
 \]
-where \( RS \) ([Relative Strength](../r/relative_strength.md)) is the average of \( n \) days' up closes divided by the average of \( n \) days' down closes.
+where \( RS \) ([Relative Strength](../r/relative_strength.md)) is the average upward change divided by the average absolute downward change over \( n \) periods.
 
 When applied to a [4-hour chart](../1/4-hour_chart.md), RSI uses the price data from each 4-hour interval to compute this ratio. This offers a unique blend of short-term and mid-term [technical analysis](../t/technical_analysis.md) and is favored for its ability to catch prevailing trends and potential [reversal](../r/reversal.md) points.
+
+{% include indicator_chart.html id="rsi" length="14" interval="4h" %}
 
 ## Calculation
 For a 4-hour RSI, RS ([Relative Strength](../r/relative_strength.md)) is usually calculated using 14 periods by [default](../d/default.md), though this can be adjusted based on the [trader](../t/trader.md)’s preference.
@@ -24,17 +27,17 @@ For a 4-hour RSI, RS ([Relative Strength](../r/relative_strength.md)) is usually
 5. **Compute RSI:** Apply the RSI formula to convert RS to an [index](../i/index_instrument.md) that ranges from 0 to 100.
 
 ### Example
-1. **Collect 4-Hour Price Data:** Assume closing prices for the past 14 four-hour intervals are [45, 47, 48, 50, 49, 51, 52, 51, 53, 54, 56, 57, 58, 59].
+1. **Collect 4-Hour Price Data:** Starting from a closing price of 44, the next 14 four-hour closes are [45, 47, 48, 50, 49, 51, 52, 51, 53, 54, 56, 57, 58, 59].
 2. **Calculate Gains and Losses:**
- - Gains (positive changes): [2, 1, 2, 3, 2, 1, 2, 3, 2, 1]
- - Losses (negative changes, treated as 0 since there are no losses in this example): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ - The 14 changes are [1, 2, 1, 2, −1, 2, 1, −1, 2, 1, 2, 1, 1, 1].
+ - The gains sum to 17. The two losses are 1 each, for a total of 2.
 3. **Average Gains and Losses:**
- - Average [Gain](../g/gain.md): \((2 + 1 + 2 + 3 + 2 + 1 + 2 + 3 + 2 + 1) / 14 = 1.42\)
- - Average Loss: \((0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0) / 14 = 0\)
+ - Average [Gain](../g/gain.md) \(G = \frac{17}{14}\).
+ - Average loss \(L = \frac{2}{14}\).
 4. **Calculate RS:**
- - \( RS = \frac{Average [Gain](../g/gain.md)}{Average Loss} = \frac{1.42}{0} \,(\text{undefined, but practically infinite}) \)
+ - \( RS = \frac{G}{L} = \frac{17/14}{2/14} = 8.5 \).
 5. **Compute RSI:**
- - \( RSI = 100 - \frac{100}{1 + \infty} = 100 \) (Strong bullish signal)
+ - \( RSI = 100 - \frac{100}{1 + \mathrm{RS}} = 100 - \frac{100}{1 + 8.5} \approx 89.47 \).
 
 ## Application in Algorithmic Trading
 The 4-hour RSI plays a crucial role in [algorithmic trading](../a/algorithmic_trading.md), which involves automated, pre-programmed trading instructions to execute orders. These algorithms can utilize 4-hour RSI values to make real-time trading decisions, ensuring quick reaction times to fluctuating [market](../m/market.md) conditions.

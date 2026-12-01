@@ -17,7 +17,10 @@ Raw [Beta](../b/beta.md) specifically refers to the unadjusted [Beta](../b/beta.
 
 Raw [Beta](../b/beta.md) is typically calculated using [regression analysis](../r/regression_analysis.md), where the returns of an [asset](../a/asset.md) are regressed against the returns of a [benchmark](../b/benchmark.md) [index](../i/index_instrument.md) over a certain period. The common mathematical formula for [Beta](../b/beta.md) is:
 
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Where:
 - \( R_i \) denotes the [return](../r/return.md) of the [asset](../a/asset.md).

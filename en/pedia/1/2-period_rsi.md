@@ -6,10 +6,14 @@ The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument
 
 Before diving into the specifics of the 2-period RSI, it's crucial to comprehend the [basis](../b/basis.md) of the traditional RSI. The RSI calculates a ratio of the upward movements to the total absolute size of all price movements within a specific time period:
 
-```
-RS = (Average [Gain](../g/gain.md) over N periods) / (Average Loss over N periods)
-RSI = 100 - [100 / (1 + RS)]
-```
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
+
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
+
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
+
+{% include indicator_chart.html id="rsi" length="2" %}
 
 In these formulas, "RS" refers to the [Relative Strength](../r/relative_strength.md), "Average [Gain](../g/gain.md)" is the mean of all gains during the selected period, and "Average Loss" is the mean of all losses during the chosen period.
 
@@ -30,16 +34,14 @@ Here's how to compute it:
 
 ### Example Calculation
 
-If a [trader](../t/trader.md) is looking at a stock price for the last three days:
+The initial RSI uses 2 price changes \(d_i\) from 3 closing prices. Closing prices in the example are 52, 51, 53.
 
-- Day 1: Price goes from $50 to $52 ([Gain](../g/gain.md) = $2)
-- Day 2: Price goes from $52 to $51 (Loss = $1)
-- Day 3: Price goes from $51 to $53 ([Gain](../g/gain.md) = $2)
+<!-- formula-inputs: {"inputs":{"n":2},"series":{"d":[-1,2]}} -->
+\[ RSI_{0} = 100 \cdot \frac{\sum_{i=1}^{n} \max(d_i, 0)}{\sum_{i=1}^{n} |d_i|} \]
 
-Average [Gain](../g/gain.md) = (2 + 2) / 2 = 2\
-Average Loss = 1 / 2 = 0.5\
-RS = 2 / 0.5 = 4\
-RSI = 100 - [100 / (1 + 4)] = 100 - 20 = 80
+The price changes are \(-1, 2\). Gains total 2 and the magnitudes of losses total 1. The mean gain is \(2/2\) and the mean loss is \(1/2\).
+
+Substitution gives \(RSI_{0} = 100 \cdot \frac{2}{2 + 1} \approx 66.67\).
 
 ## Trading with 2-Period RSI
 

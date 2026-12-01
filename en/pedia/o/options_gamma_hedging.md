@@ -49,7 +49,7 @@ To fully grasp the concept of [Gamma Hedging](../g/gamma_hedging.md), it is esse
 
 ### Practical Example:
 
-Suppose a [trader](../t/trader.md) has a portfolio with [multiple](../m/multiple.md) [options](../o/options.md) positions. The portfolio shows a net [gamma](../g/gamma.md) of 0.05 and a net [delta](../d/delta.md) of -0.2. If the [underlying asset](../u/underlying_asset.md) is trading at $100, a $1 increase in the [asset](../a/asset.md) price would increase the portfolio [delta](../d/delta.md) by \(0.05 \times $1 = 0.05\). The portfolio [delta](../d/delta.md) would then change to \( -0.2 + 0.05 = -0.15 \).
+Suppose a [trader](../t/trader.md) has a portfolio with [multiple](../m/multiple.md) [options](../o/options.md) positions. The portfolio shows a net [gamma](../g/gamma.md) of 0.05 and a net [delta](../d/delta.md) of -0.2. If the [underlying asset](../u/underlying_asset.md) is trading at $100, a $1 increase in the [asset](../a/asset.md) price would increase the portfolio [delta](../d/delta.md) by \(0.05 \times \$1 = 0.05\). The portfolio [delta](../d/delta.md) would then change to \( -0.2 + 0.05 = -0.15 \).
 
 To [hedge](../h/hedge.md) this change, the [trader](../t/trader.md) must adjust the portfolio by buying or selling the [underlying asset](../u/underlying_asset.md). For a [delta](../d/delta.md)-[neutral](../n/neutral.md) position, the [trader](../t/trader.md) might buy enough of the [underlying asset](../u/underlying_asset.md) to [offset](../o/offset.md) the [delta](../d/delta.md) change.
 

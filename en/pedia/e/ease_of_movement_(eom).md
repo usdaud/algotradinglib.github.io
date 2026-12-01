@@ -2,6 +2,8 @@
 
 Ease of Movement is a volume based indicator that measures how easily price moves with respect to volume. It combines price range and volume to identify when price advances or declines with little resistance.
 
+{% include indicator_chart.html id="EaseOfMovement" %}
+
 ## Formula
 Distance Moved = ((High + Low) / 2) - ((Prior High + Prior Low) / 2)
 Box Ratio = Volume / (High - Low)

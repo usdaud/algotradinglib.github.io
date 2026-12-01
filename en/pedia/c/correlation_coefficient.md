@@ -16,7 +16,10 @@ The [correlation](../c/correlation.md) coefficient ranges between -1 and 1, wher
 
 Pearson's [correlation](../c/correlation.md) coefficient is the most common measure of [correlation](../c/correlation.md). It assesses the [linear relationship](../l/linear_relationship.md) between two continuous variables. The formula for Pearson's [correlation](../c/correlation.md) coefficient (r) is:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ r = \frac{ \sum_{i=1}^{n} (X_i - \overline{X})(Y_i - \overline{Y}) }{ \sqrt{ \sum_{i=1}^{n} (X_i - \overline{X})^2 } \sqrt{\sum_{i=1}^{n} (Y_i - \overline{Y})^2 } } \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 Where \(X_i\) and \(Y_i\) are the individual sample points and \(\overline{X}\) and \(\overline{Y}\) are the means of the respective variables.
 
@@ -24,7 +27,12 @@ Where \(X_i\) and \(Y_i\) are the individual sample points and \(\overline{X}\) 
 
 Spearman's rank [correlation](../c/correlation.md) is used for non-parametric data. It assesses how well the relationship between two variables can be described using a monotonic function. It is computed as follows:
 
-\[ \[rho](../r/rho.md) = 1 - \frac{6 \sum d_i^2}{n(n^2-1)} \]
+The rank-difference shortcut uses \(d_i\), the difference within each pair, and requires both samples to have distinct values. With ties, compute Pearson correlation on average ranks. [NIST rank correlation](https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/rankcorr.htm)
+
+<!-- formula-chart: RollingReturnSpearman -->
+\[ \rho_s=1-\frac{6\sum_{i=1}^{n} d_i^2}{n(n^2-1)} \]
+
+{% include indicator_chart.html id="RollingReturnSpearman" %}
 
 Where \(d_i\) is the difference between the ranks of corresponding variables.
 
@@ -32,7 +40,7 @@ Where \(d_i\) is the difference between the ranks of corresponding variables.
 
 Kendall's Tau is another non-parametric measure of [correlation](../c/correlation.md). It measures the ordinal association between two measured quantities. It is defined as:
 
-\[ \tau = \frac{ (n_c - n_d) }{ \frac{1}{2}n(n-1) } \]
+\[ \tau = \frac{ (n_c - n_d) }{ \frac{1}{2}n\cdot(n-1) } \]
 
 Where \(n_c\) is the number of concordant pairs and \(n_d\) is the number of discordant pairs.
 

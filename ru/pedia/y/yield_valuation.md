@@ -36,7 +36,11 @@
 
 Формула DCF:
 
+<!-- formula-chart: discounted-cash-flow-value -->
+
 \[ \text{DCF} = \sum \frac{CF_t}{(1 + r)^t} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" %}
 
 Где \( CF_t \) — денежный поток в момент времени \( t \), а \( r \) — ставка дисконтирования.
 

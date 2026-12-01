@@ -34,9 +34,9 @@ The perpetual growth rate should be conservative, typically aligned with the lon
 
 The Exit [Multiple](../m/multiple.md) Method involves applying a [multiple](../m/multiple.md) to the company’s financial metrics such as EBITDA, EBIT, or [revenue](../r/revenue.md) at the end of the forecast period. The formula is:
 
-\[
-TV = Metric_{n} \times [Multiple](../m/multiple.md)
-\]
+<!-- formula-inputs: {"inputs":{"M":8,"X_n":125}} -->
+
+\[ \mathrm{TV}=M\cdot X_n \]
 
 - \( Metric_{n} \): Financial metric (e.g., EBITDA) of the last forecast period.
 - \( [Multiple](../m/multiple.md) \): [Valuation](../v/valuation.md) [multiple](../m/multiple.md), typically derived from comparable companies or [industry](../i/industry.md) standards.

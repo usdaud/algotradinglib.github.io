@@ -6,7 +6,8 @@ The Internal [Rate of Return](../r/rate_of_return.md) (IRR) is a financial metri
 
 Mathematically, the IRR is defined as the [discount rate](../d/discount_rate.md) (\( r \)) that solves the following NPV equation:
 
-\[ NPV = \sum_{t=0}^{n} \frac{C_t}{(1+r)^t} = 0 \]
+<!-- formula-chart: periodic-irr -->
+\[ \operatorname{NPV}(r)=\sum_{t=0}^{n}\frac{C_t}{(1+r)^t} \]
 
 where:
 - \( n \) is the total number of periods over which the investment spans.
@@ -54,7 +55,7 @@ In the context of loans, the IRR represents the cost of borrowing. Financial ins
 
 1. **[Multiple](../m/multiple.md) IRRs**: For investments with unconventional cash flows ([multiple](../m/multiple.md) alternating positive and negative cash flows), the IRR equation can produce [multiple](../m/multiple.md) rates, complicating the decision-making process.
 2. **Scale Insensitivity**: IRR does not account for the scale of the investment, potentially leading to misleading comparisons between projects of different sizes.
-3. **[Reinvestment](../r/reinvestment.md) Assumption**: It implicitly assumes that interim cash flows are reinvested at the same rate, which may not be realistic.
+3. **[Reinvestment](../r/reinvestment.md) Assumption**: Interpreting the IRR as growth of a terminal balance requires interim receipts to earn that rate.
 
 ## Practical Examples
 
@@ -70,20 +71,23 @@ Consider an investment project with the following cash flows:
 
 To find the IRR, we solve:
 
-\[ 0 = -1000 + \frac{200}{(1+r)^1} + \frac{300}{(1+r)^2} + \frac{500}{(1+r)^3} + \frac{700}{(1+r)^4} \]
+<!-- formula-chart: periodic-irr -->
+\[ 0=-1000+\frac{200}{1+r}+\frac{300}{(1+r)^2}+\frac{500}{(1+r)^3}+\frac{700}{(1+r)^4} \]
 
-Using a financial calculator or software, the IRR can be determined to be approximately 14.49%.
+{% include formula_chart.html id="periodic-irr" %}
+
+Using a financial calculator or software, the IRR can be determined to be approximately 20.08%.
 
 ### Example 2: Complex Cash Flows
 
-For a more complex project with mixed cash flows:
+An outflow of $100 at time zero, an inflow of $230 after one period, and an outflow of $132 after two periods give two internal rates of return.
 
-- \( C_0 \): -$5,000
-- \( C_1 \): $2,000
-- \( C_2 \): -$1,000
-- \( C_3 \): $4,000
+<!-- formula-chart: irr-multiple -->
+\[ 0=-100+\frac{230}{1+r}-\frac{132}{(1+r)^2} \]
 
-Here, the IRR calculation may [yield](../y/yield.md) two different rates, illustrating the [issue](../i/issue.md) of [multiple](../m/multiple.md) IRRs. This requires further analysis to ensure the appropriate rate is used for decision-making.
+The NPV is zero at 10% and 20% per period.
+
+{% include formula_chart.html id="irr-multiple" model="periodic-irr" inputs='{"cashFlows":[-100,230,-132]}' %}
 
 ## Advanced Considerations
 
@@ -93,11 +97,12 @@ The Modified Internal [Rate of Return](../r/rate_of_return.md) (MIRR) addresses 
 
 ### Continuous Compounding IRR
 
-For projects with cash flows that occur continuously, the IRR can be adjusted for [continuous compounding](../c/continuous_compounding.md) by solving:
+With continuous compounding, a cash flow \(C_t\) at time \(t\) has discount factor \(e^{-rt}\). The formula below uses discrete cash-flow dates and a continuously compounded rate. For the first example, this convention gives approximately 18.30% per period.
 
-\[ 0 = \sum_{t=0}^{n} C_t e^{-rt} \]
+<!-- formula-chart: continuous-irr -->
+\[ 0=\sum_{t=0}^{n}C_t\cdot e^{-r\cdot t} \]
 
-where \( e \) is the base of the natural logarithm.
+{% include formula_chart.html id="continuous-irr" %}
 
 ## Conclusion
 

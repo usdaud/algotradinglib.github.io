@@ -6,9 +6,7 @@ The [Present Value](../p/present_value.md) [Interest](../i/interest.md) [Factor]
 
 In its simplest form, PVIF is calculated using the formula:
 
-```
-PVIF = 1 / (1 + r)^n
-```
+\[ PVIF = 1 / (1 + r)^n \]
 
 where:
 - `r` is the [discount rate](../d/discount_rate.md) (or [interest rate](../i/interest_rate.md))
@@ -115,9 +113,7 @@ These tables are particularly useful for quick calculations without the need for
 
 While PVIF determines the [present value](../p/present_value.md) of future cash flows, the Future [Value](../v/value.md) [Interest](../i/interest.md) [Factor](../f/factor.md) (FVIF) is used to calculate the future [value](../v/value.md) of a present amount of [money](../m/money.md). The formula for FVIF is:
 
-```
-FVIF = (1 + r)^n
-```
+\[ FVIF = (1 + r)^n \]
 
 Both metrics are inversely related — PVIF discounts future values to the present, while FVIF projects present values into the future.
 

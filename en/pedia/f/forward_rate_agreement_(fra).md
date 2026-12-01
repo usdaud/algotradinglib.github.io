@@ -15,11 +15,11 @@ FRAs involve two key dates: the [trade](../t/trade.md) date, which is the date t
 
 ## Calculation of Payments
 
-The [payment](../p/payment.md) for an FRA is determined based on the difference between the agreed-upon contract rate and the [reference rate](../r/reference_rate.md) at the time of settlement. The notional [principal](../p/principal.md) is used to set the scale of the [transaction](../t/transaction.md), but it is not itself exchanged. The [payment](../p/payment.md) formula for an FRA can be described as follows:
+For the party receiving floating and paying fixed, let \(N\) be the notional, \(R\) the reset rate, \(K\) the contract rate, and \(\tau\) the day-count year fraction. The usual start-of-period payment discounts the difference in interest due at the end of the rate period.
 
-\[ \text{Payment} = \frac{\text{Notional Principal} \times (\text{[Reference Rate](../r/reference_rate.md)} - \text{Contract Rate}) \times (\text{Days} / 360)}{1 + \text{[Reference Rate](../r/reference_rate.md)} \times (\text{Days} / 360)} \]
+<!-- formula-chart: fra-settlement -->
 
-Where "Days" refers to the length of the rate period in days.
+\[ A_{\mathrm{start}}=\frac{N\cdot(R-K)\cdot\tau}{1+R\tau} \]
 
 ## Uses of FRAs
 
@@ -37,9 +37,13 @@ Because FRAs are [derivative](../d/derivative.md) instruments, they can also be 
 
 ## Example
 
-Consider a company, ABC Corp, which plans to borrow $1 million in three months’ time for a period of six months. The current three-month SOFR is 1.5%, but ABC Corp fears that rates [will](../w/will.md) increase by the time they borrow. They enter into an FRA with a [bank](../b/bank.md) to lock in a rate of 1.75%.
+A company plans to borrow $1,000,000 in three months for a 180-day rate period. It pays a fixed rate of 1.75% under the FRA and receives the floating reset rate of 2%. Under actual/360 the interest difference at the end is $1,250. Its discounted payment at the start of the rate period is about $1,237.62.
 
-If after three months, the actual three-month SOFR is 2%, the [bank](../b/bank.md) [will](../w/will.md) compensate ABC Corp for the higher borrowing cost according to the formula provided earlier. Conversely, if the SOFR had decreased to, say, 1.3%, ABC Corp would make a [payment](../p/payment.md) to the [bank](../b/bank.md).
+<!-- formula-chart: fra-settlement -->
+
+\[ A_{\mathrm{end}}=N\cdot(R-K)\cdot\tau \]
+
+{% include formula_chart.html id="fra-settlement" inputs='{"fraPrincipal":1000000,"fraContractRate":1.75,"fraResetRate":2,"fraDays":180,"fraBasis":360}' %}
 
 ## Advantages of FRAs
 

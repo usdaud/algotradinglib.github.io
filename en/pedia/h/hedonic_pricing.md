@@ -30,7 +30,13 @@ Hedonic pricing is also significant in [environmental economics](../e/environmen
 
 The general form of the hedonic pricing model can be expressed as:
 
-\[ P = f(X_1, X_2,..., X_n) \]
+<!-- formula-chart: multiple-linear-fit -->
+
+\[ P_i=b_0+\sum_{j=1}^k b_j X_{ij}+\epsilon_i \]
+
+{% include formula_chart.html id="multiple-linear-fit" inputs='{"regressionPredictors":"70 2\n110 3\n80 3\n100 4\n145 4\n95 2","regressionObservations":"295\n440\n345\n405\n540\n398"}' %}
+
+The example uses floor area in square meters and number of rooms as predictors, with illustrative prices in thousands.
 
 Where \( P \) represents the price of the good, and \( X_1, X_2,..., X_n \) represent the different attributes of the good. The function \( f \) is typically linear but can also be non-linear, depending on the nature of the relationship between the price and its attributes.
 

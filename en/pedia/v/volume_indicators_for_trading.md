@@ -12,7 +12,12 @@
 
 The OBV is calculated by adding the [volume](../v/volume.md) on up days (when the price closes higher than the previous close) and subtracting the [volume](../v/volume.md) on down days (when the price closes lower than the previous close).
 
-\[ OBV_{today} = OBV_{yesterday} \pm Volume_{today} \]
+<!-- formula-chart: OnBalanceVolume -->
+
+\[ \mathrm{OBV}_t=\mathrm{OBV}_{t-1}+\operatorname{sgn}(C_t-C_{t-1})\cdot V_t \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 
 - If the closing price is higher than the previous close, add the day’s [volume](../v/volume.md) to the previous OBV.
 - If the closing price is lower than the previous close, subtract the day’s [volume](../v/volume.md) from the previous OBV.
@@ -43,7 +48,11 @@ The OBV calculation would be:
 
 The VPT is calculated by adding the [volume](../v/volume.md) for the day, adjusted by the [percentage change](../p/percentage_change.md) in the closing price from the previous day to the current day.
 
-\[ VPT = VPT_{previous} + [Volume](../v/volume.md) \times \frac{(Close_{today} - Close_{yesterday})}{Close_{yesterday}} \]
+<!-- formula-chart: PriceVolumeTrend -->
+
+\[ \mathrm{VPT}_t=\mathrm{VPT}_{t-1}+V_t\left(\frac{C_t}{C_{t-1}}-1\right) \]
+
+{% include indicator_chart.html id="PriceVolumeTrend" %}
 
 ### Application
 
@@ -75,7 +84,11 @@ The A/D Line is calculated using the [Money Flow](../m/money_flow.md) [Multiplie
 
 \[ Money \ Flow \ Volume = Money \ Flow \ [Multiplier](../m/multiplier.md) \times [Volume](../v/volume.md) \]
 
-\[ A/D \ Line = A/D \ Line_{previous} + Money \ Flow \ [Volume](../v/volume.md) \]
+<!-- formula-chart: AccumulationDistributionLine -->
+
+\[ \mathrm{ADL}_t=\mathrm{ADL}_{t-1}+m_tV_t,\qquad m_t=\frac{2C_t-H_t-L_t}{H_t-L_t} \]
+
+{% include indicator_chart.html id="AccumulationDistributionLine" %}
 
 ### Application
 
@@ -111,7 +124,11 @@ Calculations:
 
 CMF is calculated using the [Money Flow](../m/money_flow.md) [Multiplier](../m/multiplier.md) and the sum of the [Money Flow](../m/money_flow.md) [Volume](../v/volume.md) over a given period (typically 21 days).
 
-\[ CMF = \frac{\sum (Money \ Flow \ [Multiplier](../m/multiplier.md) \times [Volume](../v/volume.md))}{\sum [Volume](../v/volume.md)} \]
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF}_t=\frac{\sum_{i=t-n+1}^{t}m_i V_i}{\sum_{i=t-n+1}^{t}V_i} \]
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 ### Application
 
@@ -146,7 +163,13 @@ For a 3-day CMF:
 
 VWAP is calculated by taking the cumulative total of price-[volume](../v/volume.md) (PV) divided by the cumulative [volume](../v/volume.md) over the same period.
 
-\[ VWAP = \frac{\sum (Price \times [Volume](../v/volume.md))}{\sum [Volume](../v/volume.md)} \]
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Here \(s\) is the start of the session. For exact trade VWAP, each price is a trade price and each volume is the corresponding trade size. The candle example uses the typical price (high + low + close) / 3. [VWAP calculation](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
 
 ### Application
 
@@ -169,7 +192,11 @@ Calculations:
 - Cumulative PV: $50,000 + $78,000 + $61,200 = $189,200
 - Cumulative [Volume](../v/volume.md): 1000 + 1500 + 1200 = 3700
 
-\[ VWAP = \frac{189,200}{3700} = 51.135 \]
+<!-- formula-chart: vwap-sample -->
+
+\[\mathrm{VWAP}=\frac{189\,200}{3700}\approx 51.135\]
+
+{% include formula_chart.html id="vwap-sample" inputs='{"vwapTrades":[[50,1000],[52,1500],[51,1200]],"vwapPeriod":3}' %}
 
 ## 6. Klinger Oscillator
 
@@ -179,11 +206,15 @@ The **[Klinger Oscillator](../k/klinger_oscillator.md)** is a [volume](../v/volu
 
 The [Klinger Oscillator](../k/klinger_oscillator.md) uses a combination of the high-low price [range](../r/range.md), [volume](../v/volume.md), and a series of exponential moving averages (EMA) to identify the short-term and long-term trends.
 
-\[ KO = (EMA_{34} \ of \ V) - (EMA_{55} \ of \ V) \]
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{KVO}_t=\operatorname{EMA}_{34}(\mathrm{VF})_t-\operatorname{EMA}_{55}(\mathrm{VF})_t \]
 
-Where V is the [volume](../v/volume.md) force:
+\(V_t\) is candle volume, \(\mathrm{DM}_t=H_t-L_t\) is its range, and \(\mathrm{CM}_t\) is the cumulative range. \(T_t\) follows the change in \(H_t+L_t+C_t\), keeping its previous value on ties. [Volume force definition](../k/klinger_volume_oscillator.md)
 
-\[ [Volume](../v/volume.md) \ Force \ (V) = (2 \times \ (Close - Low - (High - Close))) \times [Volume](../v/volume.md) \]
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{VF}_t=100\cdot V_t\cdot\left|2\cdot\frac{\mathrm{DM}_t}{\mathrm{CM}_t}-1\right|\cdot T_t \]
+
+{% include indicator_chart.html id="KlingerRangeVolume" %}
 
 ### Application
 

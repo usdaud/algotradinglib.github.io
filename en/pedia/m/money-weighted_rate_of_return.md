@@ -18,21 +18,13 @@ The [Money](../m/money.md)-[Weighted](../w/weighted.md) [Rate of Return](../r/ra
 
 ## Calculation of Money-Weighted Rate of Return
 
-To calculate the MWRR, the following steps are generally undertaken:
+Use the investor’s perspective. Contributions, including the initial investment, are negative. Withdrawals and distributions paid to the investor are positive. Treat the remaining portfolio value on the measurement date as a final receipt. Income retained in the portfolio is already included in that value.
 
-1. **List All Cash Flows:** Identify and list all cash flows associated with the investment over the given period. Cash inflows (deposits) are considered positive, while cash outflows (withdrawals) are considered negative.
+Let \(C_i\) be the signed cash flow after \(d_i\) days. The annual effective return \(r\) is a rate that makes the net present value zero. The formula uses actual days divided by 365.
 
-2. **Determine the Time Periods:** Specify the timing of each [cash flow](../c/cash_flow.md). This involves noting the exact dates of each contribution and [withdrawal](../w/withdrawal.md).
+<!-- formula-chart: dated-money-weighted-return -->
 
-3. **Formula Application:** Apply the IRR formula, which is based on solving for the [discount rate](../d/discount_rate.md) (r) in the following equation:
-
- \[
- \sum_{t=0}^{N} \frac{C_t}{(1 + r)^{t}} = 0
- \]
-
- Here, \(C_t\) represents the [cash flow](../c/cash_flow.md) at time t, r is the IRR (MWRR), and N is the total number of periods.
-
-Given that solving the IRR may involve iterative [numerical methods](../n/numerical_methods_in_trading.md), financial calculators, spreadsheet software like Microsoft Excel, or specialized financial software are often used.
+\[ 0=\operatorname{NPV}(r)=\sum_{i=0}^n C_i(1+r)^{-d_i/365} \]
 
 ## Example
 
@@ -43,13 +35,15 @@ Consider an investment scenario involving the following cash flows:
 - [Withdrawal](../w/withdrawal.md) of $1,500 on January 1, 2022.
 - Ending portfolio [value](../v/value.md) of $12,500 on December 31, 2022.
 
-We need to solve for r (MWRR):
+For these dates the elapsed days are 0, 181, 365 and 729. The contributions are 10,000 and 2,000, the withdrawal is 1,500, and the ending portfolio value is 12,500.
 
-\[
-2000 \times (1 + r)^{-1.5} - 1500 \times (1 + r)^{-1} + 12500 \times (1 + r)^{-2} - 10000 = 0
-\]
+<!-- formula-chart: dated-money-weighted-return -->
 
-The solution of this equation would give us the MWRR.
+\[ 0=-10000-2000(1+r)^{-181/365}+1500(1+r)^{-1}+12500(1+r)^{-729/365} \]
+
+The annual effective money-weighted return in this example is approximately 8.92%. Different cash-flow schedules can give several roots or no root.
+
+{% include formula_chart.html id="dated-money-weighted-return" %}
 
 ## Importance and Applications of MWRR
 

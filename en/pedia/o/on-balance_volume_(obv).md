@@ -3,6 +3,8 @@
 ## Introduction
 On-Balance [Volume](../v/volume.md) (OBV) is a [technical analysis](../t/technical_analysis.md) [indicator](../i/indicator.md) that forecasts the price movement of assets by measuring the buying and selling pressure. The OBV was developed by Joe Granville and introduced in his 1963 book "Granville's New Key to [Stock Market](../s/stock_market.md) Profits." It has since become a widely utilized tool among traders to identify trends and predict price movements in [financial markets](../f/financial_market.md).
 
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 ## Definition of OBV
 The On-Balance [Volume](../v/volume.md) [indicator](../i/indicator.md) accumulates [volume](../v/volume.md) data and adds or subtracts the daily [volume](../v/volume.md) depending on the closing price movement. If the closing price of a stock or [commodity](../c/commodity.md) increases, the [volume](../v/volume.md) for that day is added to the cumulative OBV. Conversely, if the closing price decreases, the [volume](../v/volume.md) for that day is subtracted. This accumulation delivers a running total of trading [volume](../v/volume.md) that provides insights into the [underlying](../u/underlying.md) strength of price movements.
 

@@ -10,7 +10,7 @@ Robert Shiller, along with John Campbell, introduced the concept of the CAPE rat
 
 The CAPE ratio is calculated using the following formula:
 
-\[ \text{CAPE Ratio} = \frac{\text{Current Price of the S&P 500 Index}}{\text{average real [earnings](../e/earnings.md) of the S&P 500 companies over the past 10 years}} \]
+\[ \text{CAPE Ratio} = \frac{\text{Current S\&P 500 index level}}{\text{Average S\&P 500 index earnings over 10 years, in today's dollars}} \]
 
 Here, "real [earnings](../e/earnings.md)" refer to [earnings](../e/earnings.md) adjusted for [inflation](../i/inflation.md), typically using the Consumer Price [Index](../i/index_instrument.md) (CPI).
 

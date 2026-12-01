@@ -34,9 +34,11 @@ Quantitative Performance Measurement (QPM) is a systematic approach to assessing
 
 #### 6. Information Ratio
 - The **[Information Ratio](../i/information_ratio.md)** measures the [excess return](../e/excess_return.md) of a portfolio relative to a [benchmark](../b/benchmark.md), adjusted for the [volatility](../v/volatility.md) of those returns. It is calculated as:
- \[
- \text{[Information Ratio](../i/information_ratio.md)} = \frac{R_p - R_b}{\sigma_{p-b}}
- \]
+<!-- formula-chart: RollingInformationRatio -->
+
+\[ a_i=R_{p,i}-R_{b,i},\qquad \mathrm{IR}=\frac{\bar a}{\sqrt{\frac{1}{n-1}\sum_{i=1}^n(a_i-\bar a)^2}} \]
+
+{% include indicator_chart.html id="RollingInformationRatio" %}
  where \( R_p \) is the [return](../r/return.md) of the portfolio, \( R_b \) is the [return](../r/return.md) of the [benchmark](../b/benchmark.md), and \( \sigma_{p-b} \) is the [standard deviation](../s/standard_deviation.md) of the [excess return](../e/excess_return.md).
 
 ### Methodologies

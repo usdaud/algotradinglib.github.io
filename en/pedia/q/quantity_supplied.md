@@ -28,7 +28,11 @@ Changes in factors other than the price of the good can shift the [supply curve]
 
 The quantity supplied can be represented mathematically using a [supply](../s/supply.md) function:
 
-\[ Q_s = f(P, I, T, N, E) \]
+<!-- formula-chart: linear-market-equilibrium -->
+
+\[ Q_s(P)=\max(0,a_s+b_s P),\qquad b_s>0 \]
+
+{% include formula_chart.html id="linear-market-equilibrium" %}
 
 where:
 

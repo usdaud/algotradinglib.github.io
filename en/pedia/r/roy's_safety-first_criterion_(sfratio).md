@@ -87,7 +87,7 @@ For Portfolio A:
 
 For Portfolio B:
 \[
-\text{SFRatio}_B = \frac{E(R_B) - R_L}{\sigma_B} = \frac{0.12 - 0.05}{0.15} = 0.47
+\text{SFRatio}_B = \frac{E(R_B) - R_L}{\sigma_B} = \frac{0.12 - 0.05}{0.15} \approx 0.47
 \]
 
 Despite Portfolio B having a higher [standard deviation](../s/standard_deviation.md), it also has a higher [expected return](../e/expected_return.md) relative to the [investor](../i/investor.md)'s threshold, resulting in a higher SFRatio. Thus, according to Roy's Safety-First Criterion, Portfolio B is the preferred choice.

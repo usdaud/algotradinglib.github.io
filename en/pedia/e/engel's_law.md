@@ -16,7 +16,11 @@ Engel's Law can be mathematically represented using Engel curves, which plot the
 
 If \( E_f \) represents expenditure on food and \( Y \) represents total [household income](../h/household_income.md), Engel's Law can be expressed as:
 
-\[ \frac{E_f}{Y} \rightarrow \text{decreases as} \; Y \rightarrow \infty \]
+<!-- formula-inputs: {"inputs":{"A":100,"b":0.12,"Y":2000},"result_format":"percent"} -->
+
+\[ s_f=\frac{A+b\cdot Y}{Y} \]
+
+For example, if food expenditure is \(A+bY\) with \(A>0\) and \(b\ge0\), its share \(s_f\) falls toward \(b\) as income \(Y\) grows.
 
 ## Implications of Engel's Law
 

@@ -31,11 +31,20 @@
 
 Учитывая вероятностное пространство (Ω, F, P) с фильтрацией { F_t }_{t ≥ 0}, пусть W_t - броуновское движение при P. Предположим, что существует процесс θ_t (адаптированный и достаточно интегрируемый) такой, что динамика W_t при P задается:
 
-dW_t = dW_t^Q + θ_t dt
+<!-- formula-chart: risk-neutral-measure-example -->
+
+\[ dW_t^{\mathbb{Q}}=dW_t+\theta_t\,dt \]
+
+{% include formula_chart.html id="risk-neutral-measure-example" %}
+
+При постоянном дрейфе и положительной волатильности \(\theta=(\mu-r)/\sigma\). В примере показана плотность \(W_T\) при обеих мерах и вычисляется отношение правдоподобия \(e^{-\theta W_T-\theta^2T/2}\). При \(\mathbb Q\) сдвинутая величина \(W_T^{\mathbb Q}=W_T+\theta T\) имеет нулевое среднее.
+
 
 Тогда W_t^Q - это броуновское движение при новой мере Q, где
 
-d Q / d P = exp(-∫_0^T θ_s dW_s - 1/2 ∫_0^T θ_s^2 ds)
+<!-- formula-chart: risk-neutral-measure-example -->
+
+\[ \left.\frac{d\mathbb{Q}}{d\mathbb{P}}\right|_{\mathcal{F}_T}=\exp\!\left(-\int_0^T\theta_s\,dW_s-\frac{1}{2}\int_0^T\theta_s^2\,ds\right) \]
 
 Этот экспоненциальный член известен как производная Радона-Никодима, которая перевешивает вероятностную меру P к Q.
 
@@ -43,7 +52,9 @@ d Q / d P = exp(-∫_0^T θ_s dW_s - 1/2 ∫_0^T θ_s^2 ds)
 
 Чтобы обеспечить, что дисконтированная цена актива e^{-rt} S_t является мартингалом при нейтральной к риску мере Q, проверяют:
 
-E^Q[S_T | F_t] = e^{r(T-t)} S_t
+<!-- formula-chart: risk-neutral-measure-example -->
+
+\[ \mathbb E^{\mathbb Q}[S_T\mid\mathcal F_t]=e^{r(T-t)}S_t \]
 
 Это свойство обеспечивает, что нет возможностей арбитража - существенное условие для любой согласованной финансовой модели.
 
@@ -57,11 +68,17 @@ E^Q[S_T | F_t] = e^{r(T-t)} S_t
 
 Предположим, цена акции S_t следует геометрическому броуновскому движению при реальной мере P:
 
-dS_t = μ S_t dt + σ S_t dW_t
+<!-- formula-chart: geometric-brownian-motion -->
+
+\[ dS_t=\mu S_t\,dt+\sigma S_t\,dW_t \]
+
+{% include formula_chart.html id="geometric-brownian-motion" %}
 
 Применяя теорему Джирсанова при нейтральной к риску мере Q динамика цены акции становится:
 
-dS_t = r S_t dt + σ S_t dW_t^Q
+<!-- formula-chart: risk-neutral-measure-example -->
+
+\[ dS_t=rS_t\,dt+\sigma S_t\,dW_t^{\mathbb Q} \]
 
 Здесь r - безрисковая ставка, а W_t^Q - броуновское движение при Q. Эта форма позволяет оценивать производные, обеспечивая, чтобы дрейфовый член был безрисковой ставкой r.
 

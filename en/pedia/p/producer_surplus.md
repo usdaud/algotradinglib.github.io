@@ -6,11 +6,13 @@ Producer [surplus](../s/surplus.md) is a fundamental concept in [economics](../e
 
 Producer [surplus](../s/surplus.md) is defined as the area above the [supply curve](../s/supply_curve.md) and below the [market price](../m/market_price.md) level, up to the quantity sold. It is mathematically represented as:
 
-\[ \text{Producer [Surplus](../s/surplus.md)} = \sum (P - C) \]
+<!-- formula-chart: linear-market-surplus -->
+
+\[ \operatorname{PS}=\sum_{i=1}^{Q}(P-MC_i) \]
 
 Where:
 - \(P\) is the [market price](../m/market_price.md).
-- \(C\) is the cost of production, which is essentially the minimum price the producer would accept.
+- \(MC_i\) is the marginal cost of the \(i\)th unit sold.
 
 The [supply curve](../s/supply_curve.md) reflects the different quantities that producers are willing to [supply](../s/supply.md) at various price points, inclusive of their [production costs](../p/production_costs.md). Therefore, the distance between points on this curve and the actual [market price](../m/market_price.md) determines the extent of the producer [surplus](../s/surplus.md).
 
@@ -18,7 +20,9 @@ The [supply curve](../s/supply_curve.md) reflects the different quantities that 
 
 Consider a farmer who is willing to sell apples at $1 per apple (covering all costs and desired minimal [profit](../p/profit.md)). If the [market price](../m/market_price.md) for apples is $3 each, the producer [surplus](../s/surplus.md) for each apple sold is $2. If the farmer sells 100 apples, the total producer [surplus](../s/surplus.md) is:
 
-\[ 100 \text{ apples} \times \$2/\text{apple} = \$200 \]
+<!-- formula-chart: linear-market-surplus -->
+
+\[ \operatorname{PS}=100(3-1)=200\,\mathrm{USD} \]
 
 The producer [surplus](../s/surplus.md) can therefore be graphically represented as the area above the [supply curve](../s/supply_curve.md) (which starts at $1 per apple) and below the $3 [price level](../p/price_level.md), over the [range](../r/range.md) of 100 apples.
 
@@ -36,13 +40,19 @@ The producer [surplus](../s/surplus.md) can be visually understood using a [supp
 
 To quantify producer [surplus](../s/surplus.md) more rigorously, economists use calculus when dealing with continuous functions:
 
-\[ \text{Producer [Surplus](../s/surplus.md)} = \int_{0}^{Q} (P - S(q)) \, dq \]
+<!-- formula-chart: linear-market-surplus -->
+
+\[ \operatorname{PS}=\int_0^Q[P-S(q)]\,dq=(P-S_0)Q-\tfrac12 bQ^2,\qquad S(q)=S_0+bq \]
 
 Where:
 - \( Q \) is the [equilibrium quantity](../e/equilibrium_quantity.md).
 - \( S(q) \) is the [supply](../s/supply.md) function.
 
 This integral provides the exact [surplus](../s/surplus.md) considering all incremental units supplied, [offering](../o/offering.md) a precise measure over a [range](../r/range.md) of production levels and corresponding prices.
+
+Each \(MC_i\) is the marginal cost of a unit sold. The calculator integrates a linear inverse supply curve with price intercept \(S_0\) and slope \(b\). The apple example uses a horizontal supply schedule at 1 USD.
+
+{% include formula_chart.html id="linear-market-surplus" inputs='{"surplusSide":"surplusProducer","surplusIntercept":1,"surplusSlope":0,"marketPrice":3,"surplusQuantity":100}' %}
 
 ## Factors Influencing Producer Surplus
 

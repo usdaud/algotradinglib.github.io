@@ -9,7 +9,12 @@
 Простое скользящее среднее (SMA) - это одна из самых простых форм скользящих средних. Оно рассчитывается путем суммирования цен за определенный период, а затем деления на этот период.
 
 **Формула**:
+<!-- formula-chart: sma -->
+
 \[ \text{SMA}_n = \frac{P_1 + P_2 +... + P_n}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 
 Где \( P \) представляет цену в данный момент времени, а \( n \) - временной период.
 
@@ -18,25 +23,38 @@
 Экспоненциальное скользящее среднее (EMA) - это тип скользящего среднего, который придает больший вес последним ценам. Это делает его более чувствительным к новой информации по сравнению с SMA.
 
 **Формула**:
-\ \text{EMA}_t = P_t \cdot \[alpha + \text{EMA}_{t-1} \cdot (1 - \alpha) \]
+<!-- formula-chart: ema -->
 
-Где \( \alpha \) - сглаживающий фактор, рассчитываемый как:
-\ \[alpha = \frac{2}{n+1} \]
+\[ \mathrm{EMA}_t=\alpha P_t+(1-\alpha)\mathrm{EMA}_{t-1},\qquad\alpha=\frac{2}{n+1} \]
 
+{% include indicator_chart.html id="ema" %}
+
+\(P_t\) — цена закрытия, \(n\) — период сглаживания.
 ### Взвешенное скользящее среднее (WMA)
 
 Взвешенное скользящее среднее (WMA) присваивает разный вес каждой ценовой точке в периоде. Самая последняя цена получает наибольший вес, а веса уменьшаются линейным образом.
 
 **Формула**:
+<!-- formula-chart: WeightedMovingAverage -->
+
 \[ \text{WMA} = \frac{n \cdot P_1 + (n-1) \cdot P_2 +... + 1 \cdot P_n}{\sum_{i=1}^n i} \]
+
+На графике вес самой ранней цены закрытия равен 1, а самой поздней — n.
+
+{% include indicator_chart.html id="WeightedMovingAverage" %}
+
 
 ### Схождение-расхождение скользящих средних (MACD)
 
 Хотя MACD не является скользящим средним per se, он получается из разницы между 26-периодной EMA и 12-периодной EMA. Линия MACD затем сравнивается с 9-периодной EMA самой себя для генерации сигналов покупки и продажи.
 
 **Формула**:
-\[ \text{MACD} = \text{EMA}_{12} - \text{EMA}_{26} \]
-\[ \text{Сигнальная линия} = \text{EMA}_{9}(\text{MACD}) \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 ## Применение в торговых стратегиях
 

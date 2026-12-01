@@ -28,7 +28,11 @@
 
 Предложенное количество может быть представлено математически с помощью функции предложения:
 
-\[ Q_s = f(P, I, T, N, E) \]
+<!-- formula-chart: linear-market-equilibrium -->
+
+\[ Q_s(P)=\max(0,a_s+b_s P),\qquad b_s>0 \]
+
+{% include formula_chart.html id="linear-market-equilibrium" %}
 
 где:
 

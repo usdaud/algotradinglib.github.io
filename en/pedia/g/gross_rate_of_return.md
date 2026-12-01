@@ -6,9 +6,7 @@ The Gross [Rate of Return](../r/rate_of_return.md) (GGR) is a fundamental financ
 
 The Gross [Rate of Return](../r/rate_of_return.md) is calculated using the following formula:
 
-```
-GGR = [(Ending [Value](../v/value.md) of Investment - Beginning [Value](../v/value.md) of Investment) + Dividends Received] / Beginning [Value](../v/value.md) of Investment
-```
+\[ GGR = [(\text{Ending Value of Investment} - \text{Beginning Value of Investment}) + \text{Dividends Received}] / \text{Beginning Value of Investment} \]
 
 Where:
 - *Ending [Value](../v/value.md) of Investment* is the [value](../v/value.md) of the investment at the end of the period.

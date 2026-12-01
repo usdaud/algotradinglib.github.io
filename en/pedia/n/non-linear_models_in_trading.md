@@ -15,7 +15,11 @@ Non-[linear models in trading](../l/linear_models_in_trading.md) refer to mathem
 Polynomial regression extends [linear regression](../l/linear_regression.md) by adding extra polynomial terms to the model. Instead of being limited to a straight line, polynomial regression can fit a curve through the data points.
 
 **Mathematical Representation**:
+<!-- formula-chart: polynomial-regression -->
+
 \[ y = \beta_0 + \beta_1 x + \beta_2 x^2 + \beta_3 x^3 + \cdots + \beta_n x^n \]
+
+{% include formula_chart.html id="polynomial-regression" %}
 Where \( y \) is the dependent variable and \( x \) is the independent variable.
 
 ### 2. Support Vector Machines (SVM)

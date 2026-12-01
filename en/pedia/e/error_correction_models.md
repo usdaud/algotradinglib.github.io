@@ -16,7 +16,14 @@ ECMs are grounded in the theory of cointegration, which posits that even if indi
 
 The basic ECM can be represented as follows for two cointegrated variables \(Y_t\) and \(X_t\):
 
-\[ \Delta Y_t = \[alpha](../a/alpha.md) (Y_{t-1} - \[beta](../b/beta.md) X_{t-1}) + \sum_{i=1}^{p} \gamma_i \[Delta](../d/delta.md) Y_{t-i} + \sum_{j=1}^{q} \delta_j \[Delta](../d/delta.md) X_{t-j} + \epsilon_t \]
+<!-- formula-chart: ErrorCorrectionForecast -->
+
+\[ \Delta Y_t=a+\alpha(Y_{t-1}-c-\beta X_{t-1})+\sum_{i=1}^p\gamma_i\Delta Y_{t-i}+\sum_{j=1}^q\delta_j\Delta X_{t-j}+\epsilon_t \]
+
+{% include indicator_chart.html id="ErrorCorrectionForecast" %}
+
+The intercepts \(a\) and \(c\) account for a drift in the change equation and an offset in the long-run relationship, respectively. The chart displays the conditional forecast with the next error set to zero. The long-run relationship should be tested for the series under study.
+
 
 Where:
 - \( \[Delta](../d/delta.md) \) denotes the first difference operator.

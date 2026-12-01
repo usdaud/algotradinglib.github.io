@@ -20,7 +20,9 @@ The [value](../v/value.md) of MPC ranges between 0 and 1. An MPC of 0 implies th
 
 MPC is a critical element in the Keynesian [consumption function](../c/consumption_function.md), which posits that total consumption (C) is a function of total [disposable income](../d/disposable_income.md) (Y). The [consumption function](../c/consumption_function.md) is often expressed as:
 
-\[ C = a + bY \]
+<!-- formula-inputs: {"inputs":{"a":5000,"b":0.75,"Y":40000}} -->
+
+\[ C=a+b\cdot Y \]
 
 Where:
 - \(a\) = [Autonomous consumption](../a/autonomous_consumption.md) (consumption when [income](../i/income.md) is zero)
@@ -90,7 +92,7 @@ Suppose an individual receives a bonus of $1,000 and decides to spend $800 and s
 
 Consider an [economy](../e/economy.md) where aggregate consumption increases by $5 million when [disposable income](../d/disposable_income.md) rises by $7 million:
 
-\[ \text{MPC} = \frac{5,000,000}{7,000,000} = 0.714 \]
+\[ \text{MPC} = \frac{5,000,000}{7,000,000} \approx 0.714 \]
 
 With an MPC of 0.714, the spending [multiplier](../m/multiplier.md) would be:
 

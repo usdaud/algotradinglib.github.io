@@ -1,5 +1,11 @@
 # Kalman Trend Filtering
 
+{% include indicator_chart.html id="KalmanPrice" %}
+
+{% include formula_chart.html id="linear-state-space" %}
+
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 Kalman [trend](../t/trend.md) filtering, also known as the [Kalman filter](../k/kalman_filter_in_trading.md), is an advanced algorithm widely used in [algorithmic trading](../a/algorithmic_trading.md) for filtering, predicting, and smoothing time-series data. Developed by Rudolf E. Kálmán in the 1960s, the [Kalman filter](../k/kalman_filter_in_trading.md) has found applications in different fields such as [finance](../f/finance.md), robotics, control systems, and [signal processing](../s/signal_processing_in_trading.md). In the context of [algorithmic trading](../a/algorithmic_trading.md), it plays a pivotal role in analyzing and projecting price trends, thus aiding in making more informed trading decisions. This article provides an extensive overview of Kalman [trend](../t/trend.md) filtering, its principles, and its implementation in the realms of [financial markets](../f/financial_market.md).
 
 ### Principle of the Kalman Filter
@@ -18,6 +24,7 @@ The [Kalman filter](../k/kalman_filter_in_trading.md) operates under the assumpt
 Consider the dynamic system represented by the following state-space model:
 
 - **State Equation**:
+ <!-- formula-chart: linear-state-space -->
  \[
  x_{k} = A \cdot x_{k-1} + B \cdot u_{k} + w_{k}
  \]
@@ -29,6 +36,7 @@ Consider the dynamic system represented by the following state-space model:
  - \( w_k \) is the process [noise](../n/noise.md), assumed to be Gaussian with zero mean and [covariance](../c/covariance.md) \( Q \).
 
 - **Measurement Equation**:
+ <!-- formula-chart: linear-state-space -->
  \[
  z_{k} = H \cdot x_{k} + v_{k}
  \]
@@ -41,26 +49,31 @@ The [Kalman filter](../k/kalman_filter_in_trading.md) performs the following rec
 
 1. **Prediction**:
  - Predict the state:
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \hat{x}_{k|k-1} = A \cdot \hat{x}_{k-1|k-1} + B \cdot u_{k}
  \]
  - Predict the error [covariance](../c/covariance.md):
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  P_{k|k-1} = A \cdot P_{k-1|k-1} \cdot A^T + Q
  \]
 
 2. **Update**:
  - Compute the [Kalman Gain](../k/kalman_gain_in_trading.md):
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  K_{k} = P_{k|k-1} \cdot H^T \cdot (H \cdot P_{k|k-1} \cdot H^T + R)^{-1}
  \]
  - Update the state estimate:
+ <!-- formula-chart: kalman-measurement-step -->
  \[
- \hat{x}_{k|k-1} = \hat{x}_{k|k-1} + K_{k} \cdot (z_{k} - H \cdot \hat{x}_{k|k-1})
+ \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_{k} \cdot (z_{k} - H \cdot \hat{x}_{k|k-1})
  \]
  - Update the error [covariance](../c/covariance.md):
+ <!-- formula-chart: kalman-measurement-step -->
  \[
- P_{k|k-1} = (I - K_{k} \cdot H) \cdot P_{k|k-1}
+ P_{k|k} = (I - K_{k} \cdot H) \cdot P_{k|k-1}
  \]
 
 ### Application in Algorithmic Trading
@@ -72,33 +85,42 @@ In [algorithmic trading](../a/algorithmic_trading.md), the [Kalman filter](../k/
 One of the primary applications is estimating the [underlying](../u/underlying.md) [trend](../t/trend.md) of an [asset](../a/asset.md)'s price. Traders model the price series as follows:
 
 - **State Equation**:
+ <!-- formula-chart: linear-price-random-walk -->
  \[
  x_{k} = x_{k-1} + w_{k}
  \]
 - **Measurement Equation**:
+ <!-- formula-chart: linear-price-random-walk -->
  \[
  z_{k} = x_{k} + v_{k}
  \]
 
 Here, \( x_k \) represents the true price, while \( z_k \) represents the observed price. The [Kalman filter](../k/kalman_filter_in_trading.md) helps in estimating \( x_k \), providing a [trend](../t/trend.md) component that is less influenced by [noise](../n/noise.md).
 
+{% include formula_chart.html id="linear-price-random-walk" model="linear-state-space" inputs='{"kalmanState":[100],"kalmanTransition":[[1]],"kalmanControl":[0],"kalmanObservation":[[1]],"stateSpaceProcessNoise":[0.5],"stateSpaceObservationNoise":[2]}' %}
+
 #### Volatility Estimation
 
 [Volatility](../v/volatility.md) is a critical parameter in [trading strategies](../t/trading_strategies.md), influencing [risk management](../r/risk_management.md) and [position sizing](../p/position_sizing.md). The [Kalman filter](../k/kalman_filter_in_trading.md) can model stochastic [volatility](../v/volatility.md) by extending the state-space model to include an additional state variable representing [volatility](../v/volatility.md).
 
 - **State Equation for [Volatility](../v/volatility.md)**:
+ <!-- formula-chart: linear-volatility-random-walk -->
  \[
  \sigma_{k} = \sigma_{k-1} + w_{k}
  \]
 
 The filtered [volatility](../v/volatility.md) estimates can then be used to construct dynamic [trading strategies](../t/trading_strategies.md) that adapt to changing [market](../m/market.md) conditions.
 
+This additive volatility equation is a local approximation. A Gaussian disturbance can produce a negative state. A model for log-volatility maintains positivity after exponentiation.
+
+{% include formula_chart.html id="linear-volatility-random-walk" model="linear-state-space" inputs='{"kalmanState":[0.03],"kalmanTransition":[[1]],"kalmanControl":[0],"kalmanObservation":[[1]],"stateSpaceProcessNoise":[0.005],"stateSpaceObservationNoise":[0]}' %}
+
 ### Practical Implementation
 
 Implementing the [Kalman filter](../k/kalman_filter_in_trading.md) in a trading system involves several steps, including model definition, parameter estimation, and real-time computation. Python, with its scientific computing libraries such as NumPy and SciPy, is a popular choice for implementing the [Kalman filter](../k/kalman_filter_in_trading.md). Here is a simplified example in Python:
 
 ```python
-[import](../i/import.md) numpy as np
+import numpy as np
 
 class KalmanFilter:
     def __init__(self, A, B, H, Q, R, P, x):
@@ -113,7 +135,7 @@ class KalmanFilter:
     def predict(self, u=0):
         self.x = np.dot(self.A, self.x) + np.dot(self.B, u)
         self.P = np.dot(np.dot(self.A, self.P), self.A.T) + self.Q
-        [return](../r/return.md) self.x
+        return self.x
 
     def update(self, z):
         S = np.dot(self.H, np.dot(self.P, self.H.T)) + self.R
@@ -122,7 +144,7 @@ class KalmanFilter:
         self.x = self.x + np.dot(K, y)
         I = np.eye(self.H.shape[1])
         self.P = np.dot(I - np.dot(K, self.H), self.P)
-        [return](../r/return.md) self.x
+        return self.x
 
 # Parameters initialization
 A = np.array([[1]])

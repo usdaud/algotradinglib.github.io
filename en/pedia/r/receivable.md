@@ -75,9 +75,7 @@ Companies must account for the possibility that some receivables [will](../w/wil
 [Days Sales Outstanding](../d/days_sales_outstanding.md) (DSO) measures the average number of days that a company takes to collect [payment](../p/payment.md) after a [sale](../s/sale.md). This metric provides insight into the [efficiency](../e/efficiency.md) of the company’s collections process and its customers' [payment](../p/payment.md) habits.
 
 Formula:
-```
-DSO = (Accounts Receivable / Total [Credit](../c/credit.md) Sales) * Number of Days
-```
+\[ DSO = (\text{Accounts Receivable} / \text{Total Credit Sales}) \cdot \text{Number of Days} \]
 
 A lower DSO indicates that a company is efficient at collecting its receivables, while a higher DSO can indicate potential [liquidity](../l/liquidity.md) problems or inefficiencies in the collections process.
 

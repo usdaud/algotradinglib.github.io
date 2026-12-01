@@ -26,7 +26,17 @@ Before diving into [put-call parity](../p/put-call_parity.md), it is essential t
 
 The [put-call parity](../p/put-call_parity.md) relationship can be expressed mathematically as follows:
 
-\[ C - P = S - K e^{-r(T-t)} \]
+With a continuously compounded rate, \(\tau=T-t\) is time to expiry in years. For a stock without dividends, the relation is as follows.
+
+<!-- formula-chart: put-call-parity -->
+\[ C-P=S-K\cdot e^{-r\tau} \]
+
+For known dividends paid before expiry, \(D_0\) is the present value of those dividends per share. [Stoll’s put–call parity paper](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1969.tb01694.x)
+
+<!-- formula-chart: put-call-parity -->
+\[ C-P=S-D_0-K\cdot e^{-r\tau} \]
+
+{% include formula_chart.html id="put-call-parity" %}
 
 Where:
 - \( C \) = Price of the European [call option](../c/call_option.md)
@@ -86,27 +96,15 @@ Let’s consider a practical example to illustrate how [put-call parity](../p/pu
 - Time to expiration (\( T-t \)): 1 year
 - Price of the European [call option](../c/call_option.md) (\( C \)): $10
 
-Using the [put-call parity](../p/put-call_parity.md) formula:
+The present value of the strike in dollars
 
-\[ C - P = S - K e^{-r(T-t)} \]
+<!-- formula-chart: put-call-parity -->
+\[ B=105\cdot e^{-0.05}\approx 99.87909 \]
 
-\[ 10 - P = 100 - 105 e^{-0.05 \cdot 1} \]
+Substituting that value gives a put premium of about $9.88 per share.
 
-Calculate the [present value](../p/present_value.md) of the [strike price](../s/strike_price.md):
-
-\[ 105 e^{-0.05} ≈ 105 e^{-0.05} ≈ 105 \cdot 0.9512 ≈ 99.88 \]
-
-[Substitute](../s/substitute.md) back into the equation:
-
-\[ 10 - P = 100 - 99.88 \]
-
-\[ 10 - P = 0.12 \]
-
-\[ P = 10 - 0.12 \]
-
-\[ P = 9.88 \]
-
-Thus, the price of the European [put option](../p/put.md) should be $9.88 to satisfy the [put-call parity](../p/put-call_parity.md) relationship.
+<!-- formula-chart: put-call-parity -->
+\[ P=10-100+105\cdot e^{-0.05}\approx 9.87909 \]
 
 #### Conclusion
 

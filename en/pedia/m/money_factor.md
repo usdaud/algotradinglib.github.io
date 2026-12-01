@@ -44,9 +44,7 @@ Each lease [payment](../p/payment.md) comprises mainly three components:
 
 Given the [money](../m/money.md) [factor](../f/factor.md), the formula to calculate the total monthly [payment](../p/payment.md) would be detailed as follows:
 
-```
-Monthly [Payment](../p/payment.md) = [Depreciation](../d/depreciation.md) [Fee](../f/fee.md) + [Finance](../f/finance.md) [Fee](../f/fee.md) + ([Depreciation](../d/depreciation.md) [Fee](../f/fee.md) + [Finance](../f/finance.md) [Fee](../f/fee.md)) * [Sales Tax](../s/sales_tax.md) Rate
-```
+\[ \text{Monthly Payment} = \text{Depreciation Fee} + \text{Finance Fee} + (\text{Depreciation Fee} + \text{Finance Fee}) \cdot \text{Sales Tax Rate} \]
 
 Where:
 - **[Depreciation](../d/depreciation.md) [Fee](../f/fee.md)** is calculated as:

@@ -4,24 +4,27 @@ Statistical significance is a critical concept in statistical [hypothesis testin
 
 ## Concept and Definition
 
-Statistical significance refers to the probability that the relationship observed in the data is not due to chance. When researchers conduct hypothesis tests, they aim to assess the likelihood that their results could have occurred under the [null hypothesis](../n/null_hypothesis.md) — which typically posits no effect or no difference. Statistical significance is usually measured by the p-[value](../v/value.md), which quantifies the evidence against the [null hypothesis](../n/null_hypothesis.md). A lower p-[value](../v/value.md) suggests stronger evidence that the observed effect is real and not a product of random [noise](../n/noise.md).
+A result is statistically significant at level \(\alpha\) when the test procedure rejects the null hypothesis at that threshold. A p-value measures how extreme the observed test statistic is under the assumptions of that null hypothesis. [American Statistical Association statement on p-values](https://doi.org/10.1080/00031305.2016.1154108)
 
 ## P-Value
 
-The p-[value](../v/value.md) is a crucial measure in determining statistical significance. It represents the probability of obtaining results at least as extreme as those observed, under the assumption that the [null hypothesis](../n/null_hypothesis.md) is true. Lower p-values suggest that the observed data is more inconsistent with the [null hypothesis](../n/null_hypothesis.md). Traditionally, a p-[value](../v/value.md) threshold of 0.05 is considered significant, meaning there's only a 5% chance the results are due to random variation.
+For an upper-tail test, \(T\) is the test statistic and \(t\) is its observed value.
 
-**Formula:**
+<!-- formula-chart: normal-test-p-value -->
+\[ p=P(T\geq t\mid H_0) \]
 
-Given `H0` ([null hypothesis](../n/null_hypothesis.md)) and `Ha` (alternate hypothesis), the p-[value](../v/value.md) is calculated from a test statistic, deriving its [distribution](../d/distribution.md) under `H0`.
+For a normal null distribution, \(\Phi\) is its cumulative distribution function and \(z\) is the observed standard score.
 
-- **Test Statistic (T)**: Can vary (e.g., t-score, [z-score](../z/z-score.md), etc., depending on the test applied)
-- **[Distribution](../d/distribution.md)**: Corresponding to the [null hypothesis](../n/null_hypothesis.md)
+<!-- formula-chart: normal-test-p-value -->
+\[ p_{\mathrm{upper}}=1-\Phi(z) \]
 
-```math
-p\text{-[value](../v/value.md)} = P(T \geq t \mid H0)
-```
+<!-- formula-chart: normal-test-p-value -->
+\[ p_{\mathrm{lower}}=\Phi(z) \]
 
-Where `t` is the observed test statistic.
+<!-- formula-chart: normal-test-p-value -->
+\[ p_{\mathrm{two}}=2\cdot\Phi(-|z|) \]
+
+{% include formula_chart.html id="normal-test-p-value" %}
 
 ## Hypothesis Testing
 
@@ -52,14 +55,12 @@ In trading, financial analysts frequently employ [hypothesis testing](../h/hypot
 
 [Backtesting](../b/backtesting.md) involves testing a [trading strategy](../t/trading_strategy.md) on historical data to see how it would have performed. Statistical significance helps determine if the strategy's past performance is likely due to skill rather than luck.
 
-- **Sharp Ratio**: Measures [risk-adjusted return](../r/risk-adjusted_return.md).
-- **t-Statistic**: Often used in measuring the significance of the [Sharpe ratio](../s/sharpe_ratio.md).
+For \(n\) independent normal excess returns with sample mean \(\bar d\) and sample standard deviation \(s_d\), the unannualized sample Sharpe ratio is \(S=\bar d/s_d\). The statistic for testing a zero mean has a Student \(t\) distribution with \(n-1\) degrees of freedom under the null hypothesis.
 
-```math
-t = \frac{S}{\sigma} \times \sqrt{n}
-```
+<!-- formula-inputs: {"inputs":{"S":0.25,"n":64}} -->
+\[ t=S\cdot\sqrt{n} \]
 
-Where `S` is the [Sharpe ratio](../s/sharpe_ratio.md), `σ` is the [standard deviation](../s/standard_deviation.md), and `n` is the number of data points.
+[Sharpe’s discussion of the t-statistic](https://web.stanford.edu/~wfsharpe/art/sr/SR.htm)
 
 ### Stock Price Predictions
 
@@ -83,9 +84,8 @@ When conducting [multiple](../m/multiple.md) hypothesis tests, the chance of fin
 
 A common method to address this problem is the Bonferroni [correction](../c/correction.md), which involves adjusting the significance level by the number of hypotheses tested.
 
-```math
-\alpha_{adjusted} = \frac{\[alpha](../a/alpha.md)}{n}
-```
+<!-- formula-inputs: {"inputs":{"α":0.05,"n":10},"result_format":"percent"} -->
+\[ \alpha_{\mathrm{adjusted}}=\frac{\alpha}{n} \]
 
 Where `n` is the number of tests conducted.
 

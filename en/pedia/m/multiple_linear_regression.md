@@ -8,7 +8,10 @@
 
 The general form of the [multiple](../m/multiple.md) [linear regression](../l/linear_regression.md) equation is:
 
+<!-- formula-chart: multiple-linear-fit -->
 \[ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_n X_n + \epsilon \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Where:
 - \( Y \) is the dependent variable.

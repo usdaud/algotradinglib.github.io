@@ -20,7 +20,11 @@ A mathematical representation of the Zero-Lag Filter typically involves:
 ### Moving Average Zero-Lag Filter
 
 To understand how the Zero-Lag Filter corrects for lag, consider the moving average filter. A simple moving average takes the mean of a subset of past prices:
-\[ MA_t = \frac{1}{n} \sum_{i=0}^{n-1} P_{t-i} \]
+<!-- formula-chart: CompensatedMovingAverage -->
+
+\[ M_t=\frac{1}{n}\sum_{i=0}^{n-1}P_{t-i} \]
+
+{% include indicator_chart.html id="CompensatedMovingAverage" %}
 
 The Zero-Lag version, however, incorporates a compensation [factor](../f/factor.md) for this delay. This can be achieved by adjusting the weights of the average dynamically.
 
@@ -36,19 +40,23 @@ The implementation of a Zero-Lag Filter requires knowledge of programming and al
  1. Add the latest price to the buffer.
  2. Compute the normal moving average (MA).
  3. Apply a [correction](../c/correction.md) [delta](../d/delta.md) to account for the lag:
- \[ ZeroLag_{t} = MA_{t} + (MA_{t} - MA_{t-1}) \]
+<!-- formula-chart: CompensatedMovingAverage -->
+
+\[ Z_t=M_t+\ell(M_t-M_{t-1}) \]
+
+The multiplier \(\ell\) is measured in candles. Setting it to \((n-1)/2\) cancels the lag of this moving average on a linear price trend. The example starts with \(\ell=1\).
+
 
 ### Example Code in Python
 
 Here’s a basic implementation in Python:
 
 ```python
-def zero_lag_filter(prices, length):
-    zlf = []
-    ma = [sum(prices[i-length:i])/length for i in [range](../r/range.md)(length, len(prices)+1)]
-    for i in [range](../r/range.md)(1, len(ma)):
-        zlf.append(ma[i] + (ma[i] - ma[i-1]))
-    [return](../r/return.md) zlf
+def zero_lag_filter(prices, length, lead=1):
+    if length < 1:
+        raise ValueError('length must be positive')
+    averages = [sum(prices[i-length:i]) / length for i in range(length, len(prices) + 1)]
+    return [current + lead * (current - previous) for previous, current in zip(averages, averages[1:])]
 ```
 [Note](../n/note.md): This example assumes `prices` is a list of price data points and `length` is the period of the historical prices used for the moving average.
 

@@ -6,7 +6,13 @@
 
 [Williams %R](../w/williams_%r.md) is designed to measure the level of the closing price in relation to the high and low of a given look-back period, typically 14 days. The calculation yields a [value](../v/value.md) that ranges between -100 and 0:
 
-\[ \%R = \frac{\text{Highest High} - \text{Close Price}}{\text{Highest High} - \text{Lowest Low}} \times -100 \]
+<!-- formula-chart: WilliamsR -->
+
+\[ \%R=-100\frac{H_n-C_t}{H_n-L_n} \]
+
+{% include indicator_chart.html id="WilliamsR" length="14" %}
+
+Here \(H_n\) and \(L_n\) are the highest high and lowest low over the latest \(n\) candles, and \(C_t\) is the current close.
 
 Where:
 - Highest High = the highest price in the look-back period

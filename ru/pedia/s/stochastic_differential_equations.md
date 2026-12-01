@@ -19,9 +19,9 @@
 
 СДУ обычно принимает форму:
 
-$$
-dX_t = \mu(X_t, t)dt + \sigma(X_t, t)dW_t
-$$
+<!-- formula-chart: geometric-sde-path -->
+
+\[ dX_t=a(X_t,t)\,dt+b(X_t,t)\,dW_t \]
 
 где \(X_t\) — неизвестный стохастический процесс, \(\mu\) — член дрейфа, \(\sigma\) — член диффузии, а \(W_t\) представляет винеровский процесс.
 
@@ -42,9 +42,9 @@ $$
 
 Фундаментальный результат в стохастическом исчислении, лемма Ито, предоставляет правило для дифференцирования функций стохастических процессов. Для функции \(f(X_t, t)\) лемма Ито утверждает:
 
-$$
-df(X_t, t) = \left(\frac{\partial f}{\partial t} + \mu \frac{\partial f}{\partial x} + \frac{1}{2} \sigma^2 \frac{\partial^2 f}{\partial x^2}\right)dt + \sigma \frac{\partial f}{\partial x} dW_t
-$$
+<!-- formula-chart: geometric-sde-path -->
+
+\[ df(X_t,t)=\left(f_t+a f_x+\tfrac12 b^2 f_{xx}\right)dt+b f_x\,dW_t \]
 
 ## Применения СДУ
 
@@ -52,9 +52,12 @@ $$
 
 СДУ играют критическую роль в математических финансах, особенно в моделировании цен активов и производных инструментов. Модель Блэка-Шоулза, например, является СДУ, представляющим эволюцию цен акций. Для \(S_t\), цены акции в момент времени \(t\):
 
+<!-- formula-chart: geometric-brownian-motion -->
 $$
 dS_t = \mu S_t dt + \sigma S_t dW_t
 $$
+
+{% include formula_chart.html id="geometric-brownian-motion" %}
 
 Здесь \(\mu\) — скорость дрейфа акции (ожидаемая доходность), а \(\sigma\) — волатильность (стандартное отклонение доходности).
 
@@ -78,9 +81,9 @@ $$
 
 Расширение метода Эйлера для ОДУ, метод Эйлера-Маруямы аппроксимирует решения СДУ через дискретные временные шаги:
 
-$$
-X_{t+dt} \approx X_t + \mu(X_t, t)dt + \sigma(X_t, t)\Delta W_t
-$$
+<!-- formula-chart: geometric-sde-path -->
+
+\[ X_{n+1}=X_n+a(X_n,t_n)h+b(X_n,t_n)\Delta W_n,\qquad \Delta W_n=W_{t_{n+1}}-W_{t_n} \]
 
 где \(\Delta W_t\) представляет приращения винеровского процесса на дискретных временных интервалах \(dt\).
 
@@ -88,9 +91,19 @@ $$
 
 Улучшение метода Эйлера-Маруямы, метод Мильштейна включает члены более высокого порядка для лучшей точности:
 
-$$
-X_{t+dt} \approx X_t + \mu(X_t, t)dt + \sigma(X_t, t)\Delta W_t + \frac{1}{2} \sigma(X_t, t) \frac{\partial \sigma}{\partial x}(X_t, t)((\Delta W_t)^2 - dt)
-$$
+<!-- formula-chart: geometric-sde-path -->
+
+\[ X_{n+1}=X_n+a_n h+b_n\Delta W_n+\tfrac12 b_n\,\partial_x b(X_n,t_n)\left[(\Delta W_n)^2-h\right] \]
+
+Пусть \(h=t_{n+1}-t_n\), а \(b_n=b(X_n,t_n)\). В формуле Милштейна используется производная \(b\) по состоянию и одно броуновское движение.
+
+В примере коэффициенты выбраны для геометрического броуновского движения. Точное решение и приближения Эйлера и Милштейна используют одну броуновскую траекторию. [Higham (2001)](https://doi.org/10.1137/S0036144500378302)
+
+<!-- formula-chart: geometric-sde-path -->
+
+\[ S_t=S_0\exp!\left[(\mu-\tfrac12\sigma^2)t+\sigma W_t\right] \]
+
+{% include formula_chart.html id="geometric-sde-path" %}
 
 ### Методы Рунге-Кутты
 

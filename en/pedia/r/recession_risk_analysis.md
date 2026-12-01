@@ -51,6 +51,14 @@ Econometric models combine economic theory, mathematics, and statistical methods
 - **Probit and Logit Models**: Used for binary outcomes, such as the occurrence of a [recession](../r/recession.md).
 - **Vector Autoregression (VAR) Models**: Capture the linear interdependencies among [multiple](../m/multiple.md) [time series](../t/time_series.md) data.
 
+In a probit model, the conditional event probability is the standard normal cumulative distribution evaluated at the linear predictor. The calculator uses illustrative coefficients.
+
+<!-- formula-chart: probit-regression -->
+
+\[ P(Y=1\mid x)=\Phi(\eta),\qquad \eta=\beta_0+\sum_{j=1}^{m}\beta_j\cdot x_j \]
+
+{% include formula_chart.html id="probit-regression" inputs='{"factorIntercept":-0.3,"factorPredictors":[[-0.7,0.5]],"factorIncluded":1}' %}
+
 ### 3. Scenario Analysis
 
 [Scenario analysis](../s/scenario_analysis.md) involves creating different economic scenarios to assess potential impacts on the [economy](../e/economy.md). Analysts may create scenarios like:

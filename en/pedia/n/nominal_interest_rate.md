@@ -53,7 +53,7 @@ If [inflation](../i/inflation.md) for that year is 2%, the [real interest rate](
 ### Example 2: Mortgage Loan
 A homeowner takes a 20-year [mortgage](../m/mortgage.md) [loan](../l/loan.md) of $200,000 at a [nominal](../n/nominal.md) [interest rate](../i/interest_rate.md) of 5%. The monthly [payment](../p/payment.md) can be calculated using the formula for annuities:
 
-\[ M = P \frac{r(1+r)^n}{(1+r)^n - 1} \]
+\[ M = P \frac{r\cdot(1+r)^n}{(1+r)^n - 1} \]
 
 Where:
 - \( M \) = monthly [payment](../p/payment.md)

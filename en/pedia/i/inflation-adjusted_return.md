@@ -24,7 +24,7 @@ Where:
 
 Imagine you have an investment that provided a [nominal](../n/nominal.md) [return](../r/return.md) of 7% over the year, and the [inflation](../i/inflation.md) rate for the same period was 2.5%. The [inflation](../i/inflation.md)-adjusted [return](../r/return.md) can be calculated as follows:
 
-\[ \text{Real [Return](../r/return.md)} = \left( \frac{1 + 0.07}{1 + 0.025} \right) - 1 \approx \left( \frac{1.07}{1.025} \right) - 1 = 0.0439 \text{ or } 4.39\% \]
+\[ \text{Real [Return](../r/return.md)} = \left( \frac{1 + 0.07}{1 + 0.025} \right) - 1 \approx \left( \frac{1.07}{1.025} \right) - 1 \approx 0.0439 \text{ or } 4.39\% \]
 
 Therefore, the real [return](../r/return.md) on the investment, after [accounting](../a/accounting.md) for [inflation](../i/inflation.md), is approximately 4.39%.
 

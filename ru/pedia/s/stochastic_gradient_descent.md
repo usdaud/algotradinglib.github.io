@@ -10,6 +10,7 @@
 1. **Целевая функция:** Предположим, у нас есть целевая функция \( f(\theta) \), которую нам нужно минимизировать.
 2. **Начальные параметры:** Начинаем с начальных параметров \(\theta_0\).
 3. **Правило обновления:** Итеративно обновляем параметры, используя правило:
+ <!-- formula-chart: gradient-optimization -->
  \[
  \theta_{t+1} = \theta_t - \eta \cdot \nabla f(\theta_t)
  \]
@@ -18,6 +19,7 @@
 ### Стохастический градиентный спуск
 
 Стохастический градиентный спуск можно рассматривать как вариацию градиентного спуска. В то время как стандартный градиентный спуск вычисляет градиент, используя весь набор данных, SGD использует только один или несколько случайно выбранных точек данных. Поэтому он называется "стохастическим" или "случайным". Вот модифицированное правило обновления для SGD:
+<!-- formula-chart: gradient-optimization -->
 \[
 \theta_{t+1} = \theta_t - \eta \cdot \nabla f(\theta_t; x_i)
 \]
@@ -33,6 +35,7 @@
 ### Мини-пакетный градиентный спуск
 
 Компромиссом между стандартным градиентным спуском и стохастическим градиентным спуском является мини-пакетный градиентный спуск, где градиент вычисляется с использованием небольшого мини-пакета точек данных:
+<!-- formula-chart: gradient-optimization -->
 \[
 \theta_{t+1} = \theta_t - \eta \cdot \nabla f(\theta_t; X_b)
 \]
@@ -41,9 +44,11 @@
 ### Моментум
 
 Моментум — это усовершенствование стандартного SGD, которое помогает ускорить сходимость и сгладить путь оптимизации:
+<!-- formula-chart: gradient-optimization -->
 \[
 v_{t+1} = \beta v_t + \eta \cdot \nabla f(\theta_t)
 \]
+<!-- formula-chart: gradient-optimization -->
 \[
 \theta_{t+1} = \theta_t - v_{t+1}
 \]
@@ -52,9 +57,11 @@ v_{t+1} = \beta v_t + \eta \cdot \nabla f(\theta_t)
 ### Ускоренный градиент Нестерова (NAG)
 
 NAG строится на основе моментума, заглядывая вперед:
+<!-- formula-chart: gradient-optimization -->
 \[
 v_{t+1} = \beta v_t + \eta \cdot \nabla f(\theta_t - \beta v_t)
 \]
+<!-- formula-chart: gradient-optimization -->
 \[
 \theta_{t+1} = \theta_t - v_{t+1}
 \]
@@ -62,29 +69,47 @@ v_{t+1} = \beta v_t + \eta \cdot \nabla f(\theta_t - \beta v_t)
 ### Методы адаптивной скорости обучения
 
 - **AdaGrad:** Адаптирует скорость обучения для каждого параметра:
+ <!-- formula-chart: gradient-optimization -->
  \[
- \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{G_{t,ii} + \epsilon}} \cdot \nabla f(\theta_t)
+ G_{t+1,ii}=G_{t,ii}+g_{t,i}^2,\qquad \theta_{t+1,i}=\theta_{t,i}-\frac{\eta\,g_{t,i}}{\sqrt{G_{t+1,ii}+\epsilon}}
  \]
  где \(G_t\) — накопленная сумма квадратов прошлых градиентов.
 
 - **RMSProp:** Похож на AdaGrad, но использует экспоненциальное скользящее среднее:
+ <!-- formula-chart: gradient-optimization -->
  \[
- G_{t+1,ii} = \gamma G_{t,ii} + (1-\gamma) (\nabla f(\theta_t))^2
+ G_{t+1,ii}=\gamma G_{t,ii}+(1-\gamma)g_{t,i}^2
  \]
+ <!-- formula-chart: gradient-optimization -->
  \[
- \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{G_{t+1,ii} + \epsilon}} \cdot \nabla f(\theta_t)
+ \theta_{t+1,i}=\theta_{t,i}-\frac{\eta\,g_{t,i}}{\sqrt{G_{t+1,ii}+\epsilon}}
  \]
 
 - **Adam:** Объединяет лучшее из AdaGrad и RMSProp:
+ <!-- formula-chart: gradient-optimization -->
  \[
  m_{t+1} = \beta_1 m_t + (1 - \beta_1) \nabla f(\theta_t)
  \]
+ <!-- formula-chart: gradient-optimization -->
  \[
  v_{t+1} = \beta_2 v_t + (1 - \beta_2) (\nabla f(\theta_t))^2
  \]
+ <!-- formula-chart: gradient-optimization -->
  \[
- \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\hat{v}_{t+1} + \epsilon}}
+ \theta_{t+1}=\theta_t-\eta\,\frac{\widehat m_{t+1}}{\sqrt{\widehat v_{t+1}}+\epsilon}
  \]
+
+<!-- formula-chart: gradient-optimization -->
+
+\[ \widehat m_{t+1}=\frac{m_{t+1}}{1-\beta_1^{t+1}},\qquad \widehat v_{t+1}=\frac{v_{t+1}}{1-\beta_2^{t+1}} \]
+
+Здесь \(g_{t,i}\) — компонента градиента по координате \(i\), а накопленные величины начинают с нуля. Adam корректирует начальное смещение обоих моментов. В примере с одним параметром минимум полной квадратичной ошибки достигается в среднем по выборке.
+
+<!-- formula-chart: gradient-optimization -->
+
+\[ f(\theta)=\frac{1}{2n}\sum_{i=1}^{n}(\theta-y_i)^2,\qquad \theta^*=\frac1n\sum_{i=1}^{n}y_i \]
+
+{% include formula_chart.html id="gradient-optimization" %}
 
 ## Применения в алгоритмической торговле
 
@@ -97,17 +122,21 @@ SGD играет важную роль в калибровке прогност�
 ### Оптимизация торговой стратегии
 
 Используя SGD, можно оптимизировать торговые стратегии путем минимизации функции потерь, связанной с торговыми правилами:
+<!-- formula-chart: penalized-position-loss -->
 \[
-L(\theta) = -R(\theta) + \lambda ||\theta||^2
+L(\theta) = -R(\theta) + \lambda \lVert\theta\rVert^2
 \]
 где \(R(\theta)\) — функция доходности, зависящая от параметров стратегии \(\theta\).
 
 ### Управление рисками
 
 SGD также может применяться для улучшения моделей управления рисками путем минимизации ожидаемых потерь из-за рисков:
+<!-- formula-chart: penalized-position-loss -->
 \[
 \text{Risk}(\theta) = \mathbb{E}[L(\theta)]
 \]
+
+{% include formula_chart.html id="penalized-position-loss" %}
 
 ## Практические реализации
 
@@ -149,10 +178,11 @@ model.fit(X_train, y_train, epochs=50, batch_size=32)
 ### Пример реализации на Python с PyTorch
 
 ```python
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.optim as optim
-from torch.autograd import Variable
+from torch.utils.data import DataLoader, TensorDataset
 
 # Генерация фиктивного набора данных
 X_train = np.random.rand(1000, 20).astype(np.float32)
@@ -180,24 +210,21 @@ model = Net()
 criterion = nn.BCELoss()
 optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
 
-# Цикл обучения
+loader = DataLoader(TensorDataset(X_train, y_train), batch_size=32, shuffle=True)
+model.train()
 for epoch in range(50):
-    inputs = Variable(X_train)
-    labels = Variable(y_train)
+    total_loss = 0.0
+    for inputs, labels in loader:
+        optimizer.zero_grad()
+        loss = criterion(model(inputs), labels)
+        loss.backward()
+        optimizer.step()
+        total_loss += loss.item() * inputs.shape[0]
+    print(f"Epoch {epoch + 1}/50, training loss: {total_loss / len(loader.dataset):.4f}")
 
-    optimizer.zero_grad()
-
-    outputs = model(inputs)
-    loss = criterion(outputs, labels)
-
-    loss.backward()
-    optimizer.step()
-
-    print(f"Epoch {epoch+1}/50, Loss: {loss.item()}")
-
-# Пример вывода для проверки
-validation_output = model(Variable(X_train)).detach().numpy()
-print(validation_output[:10])
+model.eval()
+with torch.no_grad():
+    print(model(X_train[:10]).numpy())
 ```
 
 ## Заключение

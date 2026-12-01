@@ -11,7 +11,13 @@ The NYSE Composite [Index](../i/index_instrument.md) uses a [market](../m/market
 ### Formula
 The formula for the NYSE Composite [Index](../i/index_instrument.md) is as follows:
 
-\[ \text{Index Level} = \left( \frac{\sum(\text{[Market](../m/market.md) Cap of All Components})}{\text{Divisor}} \right) \]
+<!-- formula-chart: divisor-weighted-index -->
+
+\[ \mathrm{NYA}=\frac{\sum_{i=1}^{n}P_i q_i}{D} \]
+
+{% include formula_chart.html id="divisor-weighted-index" %}
+
+Enter adjusted index shares in the second column. The calculator starts with illustrative prices and factors. [Index methodology](https://www.nyse.com/indices/rules)
 
 ### Market Cap Calculation
 - **[Market Capitalization](../m/market_capitalization.md)**: It is calculated as the share price multiplied by the number of outstanding [shares](../s/shares.md) for each company.

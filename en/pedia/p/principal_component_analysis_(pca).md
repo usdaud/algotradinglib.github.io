@@ -53,23 +53,21 @@ PCA is integrated into many [quantitative trading](../q/quantitative_trading.md)
 
 ## Mathematical Representation
 
-Given a dataset matrix `X` where each row represents different observations and each column represents different features:
-1. **Standardization:**
- - Compute the mean `μ` and [standard deviation](../s/standard_deviation.md) `σ` for each feature.
- - Form a standardized dataset `Z` by subtracting the mean and dividing by the [standard deviation](../s/standard_deviation.md): `Z = (X - μ) / σ`
+Each row of \(X\) is an observation. Set \(Z\) to the centered data, or divide each centered column by its sample standard deviation for standardized PCA. The eigenvectors \(v_j\) have unit length. Order them by decreasing \(\lambda_j\) and retain the first \(k\) as the columns of \(P_k\). [PCA reference](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html)
 
-2. **[Covariance](../c/covariance.md) Matrix `C`:**
- - `C = (Z^T Z) / (n - 1)`, where `n` is the number of observations and `Z^T` is the transpose of `Z`.
+<!-- formula-chart: principal-components-sample -->
 
-3. **Eigen Decomposition:**
- - Solving for the eigenvalues (`λ`) and eigenvectors (`v`): `Cv = λv`
+\[ C=\frac{Z^\top Z}{n-1} \]
 
-4. **Choosing [Principal Components](../p/principal_components_in_trading.md):**
- - Select `k` [principal components](../p/principal_components_in_trading.md) that retain the majority of the variance.
- - Form the `k` selected eigenvectors into a projection matrix `P`.
+<!-- formula-chart: principal-components-sample -->
 
-5. **Transformation:**
- - Transform the data into the new component subspace: `Y = Z P`
+\[ Cv_j=\lambda_j v_j \]
+
+<!-- formula-chart: principal-components-sample -->
+
+\[ Y=ZP_k,\qquad s_j=\frac{\lambda_j}{\sum_\ell\lambda_\ell} \]
+
+{% include formula_chart.html id="principal-components-sample" %}
 
 ## Visualization of PCA
 Visualizing the results of PCA helps in understanding the transformed data. Two of the most common methods are:

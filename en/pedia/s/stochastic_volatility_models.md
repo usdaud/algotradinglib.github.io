@@ -25,7 +25,12 @@ Stochastic [Volatility models](../v/volatility_models.md) play an essential role
 
 #### Heston Model
 The [Heston Model](../h/heston_model.md) (1993) is one of the most widely used SV models. It assumes that the variance of the [asset](../a/asset.md) returns follows a CIR (Cox-Ingersoll-Ross) process:
-\[ dv_t = \[kappa](../k/kappa.md) (\[theta](../t/theta.md) - v_t) dt + \sigma \sqrt{v_t} dW_t \]
+
+<!-- formula-chart: heston-path -->
+\[ dv_t = \kappa (\theta - v_t) dt + \sigma \sqrt{v_t} dW_t \]
+
+{% include formula_chart.html id="heston-path" %}
+
 where:
 - \( v_t \): Variance of the [asset](../a/asset.md) [return](../r/return.md) at time \( t \).
 - \( \[kappa](../k/kappa.md) \): Speed of [mean reversion](../m/mean_reversion.md).
@@ -37,7 +42,10 @@ The [Heston model](../h/heston_model.md) allows for a closed-form solution for [
 
 #### GARCH Models
 Generalized Autoregressive Conditional [Heteroskedasticity](../h/heteroskedasticity.md) (GARCH) models, introduced by Bollerslev (1986), extend the ARCH model by allowing [volatility](../v/volatility.md) to be dependent on past variances:
-\[ \sigma_t^2 = \omega + \[alpha](../a/alpha.md) \epsilon_{t-1}^2 + \[beta](../b/beta.md) \sigma_{t-1}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \omega + \alpha\cdot \epsilon_{t-1}^2 + \beta\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 where:
 - \( \[omega](../o/omega.md), \[alpha](../a/alpha.md), \[beta](../b/beta.md) \): Model parameters.
 - \( \epsilon_{t-1} \): Previous period's [error term](../e/error_term.md).
@@ -46,7 +54,11 @@ VAR and [GARCH models](../g/garch_models.md) have been pivotal in econometric mo
 
 #### SABR Model
 The Stochastic [Alpha](../a/alpha.md), [Beta](../b/beta.md), [Rho](../r/rho.md) (SABR) model, developed by Hagan et al. (2002), is used extensively for [interest rate](../i/interest_rate.md) [derivatives](../d/derivatives.md) and other financial instruments:
-\[ d\sigma_t = \nu \sigma_t^d W_t \]
+<!-- formula-chart: lognormal-volatility-factor -->
+
+\[ d\sigma_t=\nu\sigma_t\,dW_t,\qquad \sigma_t=\sigma_0 e^{-\nu^2t/2+\nu W_t} \]
+
+{% include formula_chart.html id="lognormal-volatility-factor" %}
 where:
 - \( \sigma_t \): Stochastic [volatility](../v/volatility.md).
 - \( \nu \): [Volatility](../v/volatility.md) of [volatility](../v/volatility.md).

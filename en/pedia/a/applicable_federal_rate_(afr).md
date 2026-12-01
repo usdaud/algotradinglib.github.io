@@ -49,7 +49,7 @@ For charitable remainder trusts and other similar entities, AFR is used to [valu
 If a [lender](../l/lender.md) provides a $50,000 [loan](../l/loan.md) to a borrower with a term of 5 years, the applicable AFR for mid-term loans should be applied. For example, if the mid-term AFR is 1.5%, the calculated [interest](../i/interest.md) would be:
 
 \[
-$50,000 \times 1.5\% = $750 \text{ per year of [interest](../i/interest.md)}
+\$50,000 \times 1.5\% = \$750 \text{ per year of [interest](../i/interest.md)}
 \]
 
 ## Legal Implications and Compliance

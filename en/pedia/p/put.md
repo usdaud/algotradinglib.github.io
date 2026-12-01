@@ -35,7 +35,7 @@ If at expiration the stock price falls to $90, the put option holder can [exerci
 
 If the stock price remains above $95, the option expires worthless, and the loss is the [premium](../p/premium.md) paid:
 
-\[ \text{Loss} = 2 \]
+\(\text{Loss} = 2\)
 
 ## Strategies Involving Put Options
 
@@ -75,7 +75,10 @@ The [Black-Scholes model](../b/black-scholes_model.md) is a mathematical model u
 
 The Black-Scholes formula for a put option is:
 
+<!-- formula-chart: black-scholes-put -->
 \[ P = Xe^{-rt}N(-d_2) - S_0N(-d_1) \]
+
+{% include formula_chart.html id="black-scholes-put" %}
 
 Where:
 - \( P \) = Put option price
@@ -86,8 +89,8 @@ Where:
 - \( N() \) = [Cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md)
 - \( d_1 \) and \( d_2 \) are calculated as follows:
 
-\[ d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2)t}{\sigma\sqrt{t}} \]
-\[ d_2 = d_1 - \sigma\sqrt{t} \]
+\[ d_1 = \frac{\ln(S_0/X) + (r+\sigma^2/2) \cdot t}{\sigma \cdot \sqrt{t}} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{t} \]
 
 ### Factors Influencing Put Option Prices
 

@@ -10,7 +10,11 @@ The Year-to-Date (YTD) [return](../r/return.md) refers to the [financial perform
 ### Calculation
 To calculate [YTD return](../y/ytd_return_calculation.md), the following formula is used:
 
-\[ YTD \, [Return](../r/return.md) = \frac{(Current \, [Value](../v/value.md) \, - \, [Value](../v/value.md) \, at \, Beginning \, of \, Year)}{[Value](../v/value.md) \, at \, Beginning \, of \, Year} \times 100 \]
+<!-- formula-chart: ytd-holding-return -->
+
+\[ \mathrm{YTD}=\frac{V_t-V_0}{V_0} \]
+
+{% include formula_chart.html id="ytd-holding-return" model="holding-period-return" inputs='{"returnStartValue":100000,"returnEndValue":120000,"returnIncome":0,"returnYears":0.5}' %}
 
 Where:
 - `Current [Value](../v/value.md)` is the [market value](../m/market_value.md) of the investment as of the current date.
@@ -18,7 +22,9 @@ Where:
 
 For example, if the [value](../v/value.md) of an investment was \$100,000 at the start of the year and is now valued at \$120,000, the [YTD return](../y/ytd_return_calculation.md) is calculated as:
 
-\[ YTD \, [Return](../r/return.md) = \frac{(120,000 \, - \, 100,000)}{100,000} \times 100 = 20\% \]
+<!-- formula-chart: ytd-holding-return -->
+
+\[ \mathrm{YTD}=\frac{120000-100000}{100000}=20\% \]
 
 ## Importance of YTD Return in Algorithmic Trading
 

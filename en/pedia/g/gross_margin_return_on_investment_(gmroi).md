@@ -59,7 +59,7 @@ Imagine a retail store with the following data for a fiscal year:
 
 ### Step 3: Compute GMROI
 
-\[ \text{GMROI} = \frac{200,000}{60,000} = 3.33 \]
+\[ \text{GMROI} = \frac{200,000}{60,000} \approx 3.33 \]
 
 This GMROI of 3.33 indicates that for every dollar invested in [inventory](../i/inventory.md), the retail store generates $3.33 in [gross margin](../g/gross_margin.md).
 

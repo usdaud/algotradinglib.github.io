@@ -4,105 +4,101 @@
 
 ## Calculation of Pivot Points
 
-### Basic Pivot Point (P)
+Let \(H\), \(L\), \(C\) and \(O\) be the previous candle’s high, low, close and open. The levels apply to the next candle. Switch between daily and weekly candles to change the period used by the calculation.
 
-The central [Pivot Point](../p/pivot_point.md) (P) is calculated using the following formula:
+The central pivot is the average of the high, low and close. The first three support and resistance pairs follow from the central pivot and the range \(D=H-L\).
 
-\[ P = \frac{(High_{previous} + Low_{previous} + Close_{previous})}{3} \]
+<!-- formula-chart: PivotPoints -->
 
-Where:
-- \( High_{previous} \) is the highest price of the previous trading day.
-- \( Low_{previous} \) is the lowest price of the previous trading day.
-- \( Close_{previous} \) is the closing price of the previous trading day.
+\[
+P=\frac{H+L+C}{3}
+\]
 
-### Support and Resistance Levels
+<!-- formula-chart: PivotPoints -->
 
-Once the central [Pivot Point](../p/pivot_point.md) (P) is determined, additional [support and resistance](../s/support_and_resistance.md) levels can be calculated as follows:
+\[
+\begin{aligned}
+R_1 &= 2P-L & S_1 &= 2P-H \\
+R_2 &= P+D & S_2 &= P-D \\
+R_3 &= H+2(P-L) & S_3 &= L-2(H-P)
+\end{aligned}
+\]
 
-#### First Level of Resistance (R1) and Support (S1)
-
-\[ R1 = (2 \times P) - Low_{previous} \]
-\[ S1 = (2 \times P) - High_{previous} \]
-
-#### Second Level of Resistance (R2) and Support (S2)
-
-\[ R2 = P + (High_{previous} - Low_{previous}) \]
-\[ S2 = P - (High_{previous} - Low_{previous}) \]
-
-#### Third Level of Resistance (R3) and Support (S3)
-
-\[ R3 = High_{previous} + 2 \times (P - Low_{previous}) \]
-\[ S3 = Low_{previous} - 2 \times (High_{previous} - P) \]
+{% include indicator_chart.html id="PivotPoints" %}
 
 ## Types of Pivot Points
 
-### Standard Pivot Points
-Standard [Pivot Points](../p/pivot_points.md), as described above, use the previous trading day's high, low, and close values. They are the most commonly used type of [Pivot Points](../p/pivot_points.md).
+### Traditional Pivot Points
+
+The first chart plots the traditional levels.
 
 ### Fibonacci Pivot Points
-Fibonacci [Pivot Points](../p/pivot_points.md) incorporate [Fibonacci retracement](../f/fibonacci_retracement.md) and extension levels into the calculation of [support and resistance](../s/support_and_resistance.md) levels:
 
-#### Pivot Point (P)
+Use the same central pivot and multiply the previous range \(D\) by the Fibonacci ratios shown below.
 
-\[ P = \frac{(High_{previous} + Low_{previous} + Close_{previous})}{3} \]
+<!-- formula-chart: FibonacciPivotPoints -->
 
-#### Support and Resistance Levels
-
-\[ R1 = P + 0.382 \times (High_{previous} - Low_{previous}) \]
-\[ R2 = P + 0.618 \times (High_{previous} - Low_{previous}) \]
-\[ R3 = P + (High_{previous} - Low_{previous}) \]
-
-\[ S1 = P - 0.382 \times (High_{previous} - Low_{previous}) \]
-\[ S2 = P - 0.618 \times (High_{previous} - Low_{previous}) \]
-\[ S3 = P - (High_{previous} - Low_{previous}) \]
-
-### Woodie's Pivot Points
-Woodie's [Pivot Points](../p/pivot_points.md) give more weight to the closing price of the previous trading period:
-
-#### Pivot Point (P)
-
-\[ P = \frac{(High_{current} + Low_{current} + 2 \times Close_{previous})}{4} \]
-
-#### Support and Resistance Levels
-
-\[ R1 = 2 \times P - Low_{current} \]
-\[ S1 = 2 \times P - High_{current} \]
-\[ R2 = P + (High_{current} - Low_{current}) \]
-\[ S2 = P - (High_{current} - Low_{current}) \]
-
-### Camarilla Pivot Points
-Camarilla [Pivot Points](../p/pivot_points.md) were developed by Nick Stott in the late 1980s and use closing prices and a series of multipliers to calculate [support and resistance](../s/support_and_resistance.md) levels:
-
-\[ R1 = Close_{previous} + (High_{previous} - Low_{previous}) \times 1.1 \times \frac{1}{20} \]
-\[ R2 = Close_{previous} + (High_{previous} - Low_{previous}) \times 1.1 \times \frac{2}{20} \]
-\[ R3 = Close_{previous} + (High_{previous} - Low_{previous}) \times 1.1 \times \frac{3}{20} \]
-\[ R4 = Close_{previous} + (High_{previous} - Low_{previous}) \times 1.1 \times \frac{4}{20} \]
-
-\[ S1 = Close_{previous} - (High_{previous} - Low_{previous}) \times 1.1 \times \frac{1}{20} \]
-\[ S2 = Close_{previous} - (High_{previous} - Low_{previous}) \times 1.1 \times \frac{2}{20} \]
-\[ S3 = Close_{previous} - (High_{previous} - Low_{previous}) \times 1.1 \times \frac{3}{20} \]
-\[ S4 = Close_{previous} - (High_{previous} - Low_{previous}) \times 1.1 \times \frac{4}{20} \]
-
-### DeMark's Pivot Points
-DeMark's [Pivot Points](../p/pivot_points.md), named after Tom DeMark, use a different approach to calculate the central [Pivot Points](../p/pivot_points.md):
-
-#### X Value Definition Based on Close
-
-\[ X = \begin{cases}
-High_{previous} + Low_{previous} + 2 \times Close_{previous}, & \text{if Close_{previous} < Open_{previous}} \\
-High_{previous} + 2 \times Low_{previous} + Close_{previous}, & \text{if Close_{previous} > Open_{previous}} \\
-2 \times (High_{previous} + Low_{previous}), & \text{if Close_{previous} = Open_{previous}}
-\end{cases}
+\[
+\begin{gathered}
+P=\frac{H+L+C}{3},\qquad (a_1,a_2,a_3)=(0.382,\,0.618,\,1) \\
+R_i=P+a_iD,\qquad S_i=P-a_iD
+\end{gathered}
 \]
 
-#### Central Pivot Point (P)
+{% include indicator_chart.html id="FibonacciPivotPoints" %}
 
-\[ P = X / 4 \]
+### Woodie's Pivot Points
 
-#### Support and Resistance Levels
+Woodie gives twice the weight to the current candle’s open \(O_t\). The support and resistance levels still use the previous candle’s high and low.
 
-\[ R1 = X / 2 - Low_{previous} \]
-\[ S1 = X / 2 - High_{previous} \]
+<!-- formula-chart: WoodiePivotPoints -->
+
+\[
+\begin{gathered}
+P=\frac{H+L+2O_t}{4} \\
+\begin{aligned}
+R_1 &= 2P-L & S_1 &= 2P-H \\
+R_2 &= P+D & S_2 &= P-D
+\end{aligned}
+\end{gathered}
+\]
+
+{% include indicator_chart.html id="WoodiePivotPoints" %}
+
+### Camarilla Pivot Points
+
+The four pairs of Camarilla levels extend from the previous close \(C\). The denominators \(d_i\) determine the distance of each pair from that close.
+
+<!-- formula-chart: CamarillaPivotPoints -->
+
+\[
+\begin{gathered}
+(d_1,d_2,d_3,d_4)=(12,\,6,\,4,\,2) \\
+R_i=C+\frac{1.1D}{d_i},\qquad S_i=C-\frac{1.1D}{d_i}
+\end{gathered}
+\]
+
+{% include indicator_chart.html id="CamarillaPivotPoints" %}
+
+### DeMark's Pivot Points
+
+DeMark changes the pivot weights based on the previous candle’s direction, determined by comparing its close with its open.
+
+<!-- formula-chart: DeMarkPivotPoints -->
+
+\[
+X=\begin{cases}
+H+2L+C & C<O \\
+2H+L+C & C>O \\
+H+L+2C & C=O
+\end{cases},
+\qquad
+P=\frac{X}{4},\quad R_1=\frac{X}{2}-L,\quad S_1=\frac{X}{2}-H
+\]
+
+{% include indicator_chart.html id="DeMarkPivotPoints" %}
+
+[TradingView pivot formulas](https://www.tradingview.com/support/solutions/43000521824-pivot-points-standard/)
 
 ## Implementing Pivot Point Strategies in Algorithmic Trading
 
@@ -140,40 +136,34 @@ Combining [Pivot Points](../p/pivot_points.md) with other [technical indicators]
 Below is a basic example of a Python algorithm using [Pivot Points](../p/pivot_points.md) and the `pandas` and `numpy` libraries:
 
 ```python
-[import](../i/import.md) pandas as pd
-[import](../i/import.md) numpy as np
+import pandas as pd
 
-def calculate_pivot_points(df):
-    df['P'] = (df['High'] + df['Low'] + df['Close']) / 3
-    df['R1'] = (2 * df['P']) - df['Low']
-    df['S1'] = (2 * df['P']) - df['High']
-    df['R2'] = df['P'] + (df['High'] - df['Low'])
-    df['S2'] = df['P'] - (df['High'] - df['Low'])
-    df['R3'] = df['High'] + 2 * (df['P'] - df['Low'])
-    df['S3'] = df['Low'] - 2 * (df['High'] - df['P'])
-    [return](../r/return.md) df
+def calculate_pivots(data):
+    high = data["High"].shift()
+    low = data["Low"].shift()
+    close = data["Close"].shift()
+    pivot = (high + low + close) / 3
+    spread = high - low
+    return data.assign(
+        P=pivot,
+        R1=2 * pivot - low,
+        S1=2 * pivot - high,
+        R2=pivot + spread,
+        S2=pivot - spread,
+        R3=high + 2 * (pivot - low),
+        S3=low - 2 * (high - pivot),
+    )
 
-def trading_signal(df):
-    conditions = [
-        (df['Close'] < df['S1']),
-        (df['Close'] > df['R1'])
-    ]
-    choices = ['Sell', 'Buy']
-    df['Signal'] = np.select(conditions, choices, [default](../d/default.md)='[Hold](../h/hold.md)')
-    [return](../r/return.md) df
-
-# Sample DataFrame
-data = {
-    'Date': pd.date_range(start='2023-01-01', periods=5, freq='D'),
-    'High': [150, 155, 160, 165, 170],
-    'Low': [140, 142, 145, 148, 150],
-    'Close': [147, 150, 155, 160, 165]
-}
-df = pd.DataFrame(data)
-df = calculate_pivot_points(df)
-df = trading_signal(df)
-
-print(df)
+data = pd.DataFrame({
+    "High": [150, 155, 160, 165, 170],
+    "Low": [140, 142, 145, 148, 150],
+    "Close": [147, 150, 155, 160, 165],
+})
+levels = calculate_pivots(data)
+levels["Signal"] = "Hold"
+levels.loc[levels["Close"] > levels["R1"], "Signal"] = "Buy"
+levels.loc[levels["Close"] < levels["S1"], "Signal"] = "Sell"
+print(levels[["P", "R1", "S1", "Signal"]])
 ```
 
 ## Popular Tools and Platforms for Pivot Point Strategies

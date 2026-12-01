@@ -27,18 +27,28 @@ There are several methods to construct the Line of Best Fit, but the most common
 1. **Calculate the Means**:
  Compute the mean of the independent variable (\( x \)) and the dependent variable (\( y \)).
 
- \[ \bar{x} = \frac{\sum x_i}{n} \]
- \[ \bar{y} = \frac{\sum y_i}{n} \]
+<!-- formula-chart: simple-linear-fit -->
+
+\[ \bar{x} = \frac{\sum x_i}{n} \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
+<!-- formula-chart: simple-linear-fit -->
+
+\[ \bar{y} = \frac{\sum y_i}{n} \]
 
 2. **Calculate the Slope (\( m \))**:
  Use the following formula to calculate the slope of the line:
 
- \[ m = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2} \]
+<!-- formula-chart: simple-linear-fit -->
+
+\[ m = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2} \]
 
 3. **Calculate the Y-Intercept (\( b \))**:
  [Substitute](../s/substitute.md) the means and the slope into the equation for the y-intercept:
 
- \[ b = \bar{y} - m\bar{x} \]
+<!-- formula-chart: simple-linear-fit -->
+
+\[ b = \bar{y} - m\cdot\bar{x} \]
 
 4. **Construct the Equation**:
  Combine the slope and y-intercept to form the [linear regression](../l/linear_regression.md) equation.
@@ -66,7 +76,11 @@ Understanding the relationship between different financial metrics, such as [ris
 
 While the Line of Best Fit typically refers to [linear regression](../l/linear_regression.md), [financial markets](../f/financial_market.md) are often non-linear. In such cases, polynomial regression can provide a more accurate model. Polynomial regression extends the idea of a linear model to accommodate curves and higher-degree relationships. It is represented as:
 
-\[ y = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0 \]
+<!-- formula-chart: polynomial-regression -->
+
+\[ y=\sum_{j=0}^n a_j x^j \]
+
+{% include formula_chart.html id="polynomial-regression" %}
 
 Where \( n \) is the degree of the polynomial, and \( a_i \) are the coefficients.
 

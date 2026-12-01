@@ -20,7 +20,11 @@ The [income approach](../i/income_approach.md) calculates GDP by adding up all i
 
 ### Production (Output) Approach
 The production approach calculates GDP by adding the [value added](../v/value_added.md) at each stage of production. It avoids double-counting by considering only the [value](../v/value.md)-added at each stage of production. The formula is:
-\[ \text{GDP} = \sum (\text{[Value](../v/value.md) of Output} - \text{[Value](../v/value.md) of Intermediate Consumption}) \]
+<!-- formula-inputs: {"inputs":{"n":4},"series":{"Q":[200,340,235,125],"C":[70,140,80,35]}} -->
+
+\[ Y=\sum_{i=1}^n(Q_i-C_i) \]
+
+In the simplified production account, \(Q_i\) and \(C_i\) are output and intermediate consumption at the same reference prices. Add net taxes on products separately when moving from basic to market prices.
 
 ## Adjusting for Inflation: The GDP Deflator
 

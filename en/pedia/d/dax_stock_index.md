@@ -25,7 +25,13 @@ The DAX is a performance [index](../i/index_instrument.md), meaning it is calcul
 
 The [index](../i/index_instrument.md) is calculated using the Laspeyres formula, which is a [weighted](../w/weighted.md) [arithmetic mean](../a/arithmetic_mean.md) formula. The formula takes into account the current prices, the base, and the fixed component weights.
 
-$$ \text{[Index](../i/index_instrument.md)} = \left( \frac{\sum (P_t \cdot Q_0)}{\sum (P_0 \cdot Q_0)} \right) \times 1000 $$
+<!-- formula-chart: divisor-weighted-index -->
+
+\[ \mathrm{DAX}=\frac{\sum_{i=1}^{n}P_i q_i}{D} \]
+
+{% include formula_chart.html id="divisor-weighted-index" %}
+
+Index shares combine the applicable share count, free-float and capping factors. The calculator starts with illustrative prices and factors. [Index methodology](https://www.stoxx.com/documents/stoxxnet/Documents/News/2025/November/DAX_Equity_Calculation_Guide_5348316618.pdf)
 
 Where:
 - \( P_t \): Price of the component at time \( t \)

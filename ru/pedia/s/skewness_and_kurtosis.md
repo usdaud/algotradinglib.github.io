@@ -16,7 +16,14 @@
 
 Формула для асимметрии (γ):
 
+<!-- formula-chart: sample-shape -->
+
 \[ \gamma = \frac{n}{(n-1)(n-2)} \sum \left( \frac{x_i - \bar{x}}{s} \right)^3 \]
+
+График использует введённые наблюдения как эмпирическое распределение. Для скорректированного эксцесса \(G_2\) величина \(s\) — выборочное стандартное отклонение со знаменателем \(n-1\). [Справочник NIST](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 где:
 - \( n \) — количество наблюдений,
@@ -47,7 +54,11 @@
 
 Формула для эксцесса (κ):
 
-\[ \kappa = \frac{n(n + 1)}{(n - 1)(n - 2)(n - 3)} \sum \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n - 1)^2}{(n - 2)(n - 3)} \]
+<!-- formula-chart: sample-shape -->
+
+\[
+G_2 = \frac{n(n + 1)}{(n - 1)(n - 2)(n - 3)} \sum \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n - 1)^2}{(n - 2)(n - 3)}
+\]
 
 где:
 - \( n \) — количество наблюдений,

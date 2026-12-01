@@ -10,34 +10,35 @@ Average [return](../r/return.md) is a fundamental concept in [finance](../f/fina
 
 The arithmetic average [return](../r/return.md) is the most straightforward calculation of average returns. It is computed by summing up the individual returns and then dividing by the number of periods. Formally, for a set of \( n \) returns \( R_1, R_2, \ldots, R_n \):
 
-\[
- \text{Arithmetic Average [Return](../r/return.md)} = \frac{1}{n} \sum_{i=1}^{n} R_i
-\]
+<!-- formula-chart: period-return-summary -->
+
+\[ \bar r=\frac{1}{n}\sum_{i=1}^n R_i \]
 
 This type of average is best used in short-term analysis where [compounding](../c/compounding.md) effects are minimal. It provides a simple estimate of performance over [multiple](../m/multiple.md) periods and is often used in [backtesting trading strategies](../b/backtesting_trading_strategies.md).
 
 ### Geometric Average Return
 
-The geometric average [return](../r/return.md), also known as the compounded annual growth rate (CAGR), is more suitable for long-term performance evaluation. It accounts for the effects of [compounding](../c/compounding.md) over [multiple](../m/multiple.md) periods. The formula for \( n \) returns \( R_1, R_2, \ldots, R_n \) is:
+The geometric average is the constant rate for equal-length periods that gives the same compounded result. For annual periods it is the CAGR. Enter returns of at least −100%.
 
-\[
- \text{Geometric Average [Return](../r/return.md)} = \left( \prod_{i=1}^{n} (1 + R_i) \right)^\frac{1}{n} - 1
-\]
+<!-- formula-chart: period-return-summary -->
 
-This method is more accurate for assessing the performance sustainability of an [asset](../a/asset.md) or strategy over time as it smooths out [volatility](../v/volatility.md) and highlights [growth trends](../g/growth_trends_in_trading.md).
+\[ r_{\rm geom}=\left(\prod_{i=1}^n (1+R_i)\right)^{1/n}-1 \]
+
+{% include formula_chart.html id="period-return-summary" %}
+
+The gap between these averages depends on how much the period returns vary, even when the arithmetic average stays the same.
 
 ### Modified Dietz Method
 
 The [Modified Dietz method](../m/modified_dietz_method.md) is an approximation approach that incorporates external cash flows. It’s particularly useful in scenarios where a portfolio experiences significant cash inflows or outflows. The formula is:
 
-\[
- \text{Modified Dietz [Return](../r/return.md)} = \frac{EMV - BMV - C}{BMV + wC}
-\]
+<!-- formula-chart: modified-dietz-return -->
 
-- \( EMV \) is the ending [market value](../m/market_value.md).
-- \( BMV \) is the beginning [market value](../m/market_value.md).
-- \( C \) is the net external [cash flow](../c/cash_flow.md).
-- \( w \) is the weighting [factor](../f/factor.md) calculated as the fraction of the period the [cash flow](../c/cash_flow.md) is present.
+\[ R_{\rm MD}=\frac{V_{\rm end}-V_{\rm start}-\sum_i C_i}{V_{\rm start}+\sum_i w_i C_i},\qquad w_i=\frac{D-d_i}{D} \]
+
+{% include formula_chart.html id="modified-dietz-return" %}
+
+Here \(V_{\rm start}\) and \(V_{\rm end}\) are portfolio values and \(C_i\) is the external flow at the end of day \(d_i\) in a \(D\)-day period. Contributions are positive and withdrawals are negative. [GIPS Standards Handbook for Firms](https://www.gipsstandards.org/wp-content/uploads/2021/04/gips-standards-handbook-firms.pdf#page=110)
 
 ## Applications in Algorithmic Trading
 
@@ -63,16 +64,13 @@ where \( R_p \) is the average [return](../r/return.md) of the portfolio, \( R_f
 
 ### Portfolio Optimization
 
-In modern portfolio theory, average returns are central to constructing an optimal portfolio. The [mean-variance optimization](../m/mean-variance_optimization.md) technique uses expected returns (geometric average) and [covariance](../c/covariance.md) of [asset](../a/asset.md) returns to maximize returns for a given level of [risk](../r/risk.md).
+For a fully invested long-only portfolio, let the vector of expected single-period returns be \(\mu\) and their covariance matrix be \(\Sigma\). The return reward \(\eta\) determines the tradeoff with variance.
 
-\[
- \text{[Optimization](../o/optimization.md) Objective:} \quad \max_w \left( w^T \mu - \[lambda](../l/lambda.md) w^T \Sigma w \right)
-\]
+<!-- formula-chart: long-only-mean-variance -->
 
-- \( w \) is the weights vector.
-- \( \mu \) is the mean returns vector.
-- \( \Sigma \) is the [covariance](../c/covariance.md) matrix of returns.
-- \( \[lambda](../l/lambda.md) \) is the [risk](../r/risk.md)-aversion coefficient.
+\[ \min_{w_i\ge 0,\ \sum_i w_i=1} \bigl(\tfrac12 w^\top\Sigma w-\eta\,w^\top\mu\bigr), \quad \eta\ge0 \]
+
+{% include formula_chart.html id="long-only-mean-variance" %}
 
 ## Major Institutions and Platforms
 

@@ -6,11 +6,16 @@ The 10-Day [Relative Strength](../r/relative_strength.md) [Index](../i/index_ins
 
 The RSI is calculated using the following formula:
 
-\[ \text{RSI} = 100 - \frac{100}{1 + RS} \]
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
 
 where:
 
-\[ RS = \frac{\text{Average [Gain](../g/gain.md)}}{\text{Average Loss}} \]
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
+
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
+
+{% include indicator_chart.html id="rsi" length="10" %}
 
 For a 10-Day RSI:
 

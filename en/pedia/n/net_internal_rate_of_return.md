@@ -1,27 +1,17 @@
 # Net Internal Rate of Return
 
-The Net Internal [Rate of Return](../r/rate_of_return.md) (NIRR) is a financial metric used to evaluate the profitability of an investment or project. It is the [rate of return](../r/rate_of_return.md) that makes the net [present value](../p/present_value.md) (NPV) of all cash flows, both inflows and outflows, from an investment equal to zero. Unlike the simple Internal [Rate of Return](../r/rate_of_return.md) (IRR), which considers only the cash inflows, the NIRR also takes into account the initial and subsequent cash outflows, making it a more comprehensive measure for evaluating investment performance.
+Net internal rate of return measures the return to investors after the fees and carried interest reflected in their net cash flows. It uses the timing and amounts of contributions, distributions and any ending net asset value included at the measurement date.
 
 ## Formula and Calculation
 
-The formula for calculating the NIRR is similar to that of the IRR but with a focus on [net cash](../n/net_cash.md) flows:
+For equal periods, \(C_t\) is the investor’s net cash flow and \(r\) is the rate per period. Initial and later contributions are negative, distributions are positive, and any terminal net asset value is added to the last cash flow. Net IRR is a rate at which this NPV equals zero.
 
-\[ NPV = \sum \frac{CF_t}{(1 + NIRR)^t} = 0 \]
+<!-- formula-chart: periodic-irr -->
+\[ \operatorname{NPV}(r)=\sum_{t=0}^{n}\frac{C_t}{(1+r)^t} \]
 
-Where:
-- \( CF_t \) represents the net [cash flow](../c/cash_flow.md) at time t.
-- \( NIRR \) is the Net Internal [Rate of Return](../r/rate_of_return.md).
-- \( t \) is the time period.
+Net and gross IRR use the same root calculation on different cash-flow series. Use actual dates and the chosen day-count convention when the periods are irregular. [ILPA performance reporting definitions](https://ilpa.org/wp-content/uploads/2025/04/ILPA-Performance-Template-Definitions-Granular-Methodology-v1.1.pdf#page=8)
 
-To find the NIRR, one must solve for the [discount rate](../d/discount_rate.md) (\(NIRR\)) that makes the NPV equal to zero. This typically involves iterative methods or financial calculators as there is no explicit solution.
-
-## Comparison with IRR
-
-### Key Differences
-
-- **Inclusion of Outflows**: NIRR includes both inflows and outflows of cash, whereas IRR typically considers only inflows after the initial investment.
-- **Realistic Assumptions**: NIRR provides a more realistic measure, especially for projects with fluctuating cash flows that might include additional investments or costs.
-- **Complexity**: NIRR is often more complex to calculate as it requires detailed tracking of all cash flows over time.
+## Uses and limitations of net IRR
 
 ### Advantages
 
@@ -31,7 +21,7 @@ To find the NIRR, one must solve for the [discount rate](../d/discount_rate.md) 
 
 ### Disadvantages
 
-- **Complexity**: More complicated to calculate compared to IRR, requiring advanced financial knowledge and tools.
+- **Cash-flow classification** — the result depends on which fees, expenses and carried interest are included and on their dates.
 - **Data Requirements**: Necessitates detailed and accurate financial records of all cash flows.
 
 ## Practical Applications
@@ -61,9 +51,12 @@ Consider a project with the following cash flows:
 
 To calculate the NIRR, we would find the [discount rate](../d/discount_rate.md) that sets the NPV of these cash flows to zero.
 
-\[ 0 = \frac{-100,000}{(1 + NIRR)^0} + \frac{30,000}{(1 + NIRR)^1} + \frac{40,000}{(1 + NIRR)^2} + \frac{50,000}{(1 + NIRR)^3} + \frac{-20,000}{(1 + NIRR)^4} + \frac{70,000}{(1 + NIRR)^5} \]
+<!-- formula-chart: periodic-irr -->
+\[ 0=-100\,000+\frac{30\,000}{1+r}+\frac{40\,000}{(1+r)^2}+\frac{50\,000}{(1+r)^3}-\frac{20\,000}{(1+r)^4}+\frac{70\,000}{(1+r)^5} \]
 
-Using financial software or iterative methods, assume we find an NIRR of approximately 10%.
+Treating the listed amounts as net cash flows and each period as one year gives a net IRR of approximately 20.09% per year.
+
+{% include formula_chart.html id="periodic-irr" inputs='{"cashFlows":[-100000,30000,40000,50000,-20000,70000]}' %}
 
 ## Conclusion
 

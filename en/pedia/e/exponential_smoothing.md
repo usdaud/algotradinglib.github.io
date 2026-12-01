@@ -12,53 +12,83 @@ There are several types of exponential smoothing methods, each expanding on the 
 
 ### 1. Simple Exponential Smoothing (SES)
 
-Simple Exponential Smoothing is suitable for [time series](../t/time_series.md) data that do not exhibit trends or [seasonality](../s/seasonality.md). The smoothed statistic \(s_t\) at time \(t\) is given by:
+Let \(y_t\) be the observation and \(\ell_t\) the smoothed level at time \(t\). Simple exponential smoothing gives more weight to recent observations as \(\alpha\) increases. The forecast \(h\) periods ahead equals the current level.
 
-\[ s_t = \[alpha](../a/alpha.md) y_t + (1 - \[alpha](../a/alpha.md)) s_{t-1} \]
+<!-- formula-chart: SimpleExponentialSmoothing -->
 
-where:
-- \( 0 < \[alpha](../a/alpha.md) < 1 \) is the smoothing parameter.
-- \( y_t \) is the actual observation at time \(t\).
-- \( s_{t-1} \) is the smoothed statistic at the previous time period.
+\[ \ell_t=\alpha y_t+(1-\alpha)\ell_{t-1} \]
 
-The smoothing parameter \(\[alpha](../a/alpha.md)\) determines the rate at which the influence of past observations decreases. A higher \(\[alpha](../a/alpha.md)\) gives more weight to recent observations.
+<!-- formula-chart: SimpleExponentialSmoothing -->
 
-### 2. Holt’s Linear Trend Model
+\[ \hat{y}_{t+h|t}=\ell_t \]
 
-When the data exhibits a [trend](../t/trend.md), Simple Exponential Smoothing is extended to Holt’s Linear [Trend](../t/trend.md) Model, which includes [trend](../t/trend.md) modification in the smoothing process. This model introduces two equations:
+{% include indicator_chart.html id="SimpleExponentialSmoothing" %}
 
-\[ s_t = \[alpha](../a/alpha.md) y_t + (1 - \[alpha](../a/alpha.md)) (s_{t-1} + b_{t-1}) \]
+### 2. Holt’s linear trend model
 
-\[ b_t = \[beta](../b/beta.md) (s_t - s_{t-1}) + (1 - \[beta](../b/beta.md)) b_{t-1} \]
+Holt’s model estimates a level and a slope \(b_t\) per period. The level update combines the current observation and the previous one-step forecast. The slope is smoothed with weight \(\beta\).
 
-where:
-- \(\[beta](../b/beta.md)\) is the [trend](../t/trend.md) smoothing parameter.
-- \(b_t\) is the [trend](../t/trend.md) estimate at time \(t\).
+<!-- formula-chart: HoltLinearTrend -->
 
-### 3. Holt-Winters Seasonal Model
+\[ \ell_t=\alpha y_t+(1-\alpha)(\ell_{t-1}+b_{t-1}) \]
 
-To accommodate seasonal variances as well as trends, Holt-Winters Seasonal Model extends Holt’s model by adding a [seasonality](../s/seasonality.md) component. The model can be expressed either as additive or multiplicative, depending on the nature of the seasonal effect.
+<!-- formula-chart: HoltLinearTrend -->
 
-**Additive Model:**
+\[ b_t=\beta(\ell_t-\ell_{t-1})+(1-\beta)b_{t-1} \]
 
-\[ s_t = \[alpha](../a/alpha.md) (y_t - c_{t-m}) + (1 - \[alpha](../a/alpha.md)) (s_{t-1} + b_{t-1}) \]
+<!-- formula-chart: HoltLinearTrend -->
 
-\[ b_t = \[beta](../b/beta.md) (s_t - s_{t-1}) + (1 - \[beta](../b/beta.md)) b_{t-1} \]
+\[ \hat{y}_{t+h|t}=\ell_t+hb_t \]
 
-\[ c_t = \[gamma](../g/gamma.md) (y_t - s_t) + (1 - \[gamma](../g/gamma.md)) c_{t-m} \]
+{% include indicator_chart.html id="HoltLinearTrend" %}
 
-**Multiplicative Model:**
+### 3. Holt–Winters seasonal models
 
-\[ s_t = \[alpha](../a/alpha.md) \frac{y_t}{c_{t-m}} + (1 - \[alpha](../a/alpha.md)) (s_{t-1} + b_{t-1}) \]
+The seasonal effect \(c_t\) recurs every \(m\) observations. A forecast uses the most recently estimated effect for the target season, \(c_{t+h-m(k+1)}\) with \(k=\lfloor(h-1)/m\rfloor\). The seasonal update here uses the updated level \(\ell_t\) and weight \(\gamma\).
 
-\[ b_t = \[beta](../b/beta.md) (s_t - s_{t-1}) + (1 - \[beta](../b/beta.md)) b_{t-1} \]
+#### Additive seasonality
 
-\[ c_t = \[gamma](../g/gamma.md) \frac{y_t}{s_t} + (1 - \[gamma](../g/gamma.md)) c_{t-m} \]
+Use additive seasonality for effects measured in the same units as the observation, such as a similar absolute increase each cycle.
 
-where:
-- \(\[gamma](../g/gamma.md)\) is the seasonal smoothing parameter.
-- \(c_t\) is the seasonal component.
-- \(m\) is the number of observations in a seasonal cycle.
+<!-- formula-chart: HoltWintersAdditive -->
+
+\[ \ell_t=\alpha(y_t-c_{t-m})+(1-\alpha)(\ell_{t-1}+b_{t-1}) \]
+
+<!-- formula-chart: HoltWintersAdditive -->
+
+\[ b_t=\beta(\ell_t-\ell_{t-1})+(1-\beta)b_{t-1} \]
+
+<!-- formula-chart: HoltWintersAdditive -->
+
+\[ c_t=\gamma(y_t-\ell_t)+(1-\gamma)c_{t-m} \]
+
+<!-- formula-chart: HoltWintersAdditive -->
+
+\[ \hat{y}_{t+h|t}=\ell_t+hb_t+c_{t+h-m(k+1)} \]
+
+{% include indicator_chart.html id="HoltWintersAdditive" %}
+
+#### Multiplicative seasonality
+
+Use multiplicative seasonality for positive levels when the effect scales with the level, such as a similar percentage increase each cycle.
+
+<!-- formula-chart: HoltWinters -->
+
+\[ \ell_t=\alpha\frac{y_t}{c_{t-m}}+(1-\alpha)(\ell_{t-1}+b_{t-1}) \]
+
+<!-- formula-chart: HoltWinters -->
+
+\[ b_t=\beta(\ell_t-\ell_{t-1})+(1-\beta)b_{t-1} \]
+
+<!-- formula-chart: HoltWinters -->
+
+\[ c_t=\gamma\frac{y_t}{\ell_t}+(1-\gamma)c_{t-m} \]
+
+<!-- formula-chart: HoltWinters -->
+
+\[ \hat{y}_{t+h|t}=(\ell_t+hb_t)c_{t+h-m(k+1)} \]
+
+{% include indicator_chart.html id="HoltWinters" %}
 
 ## Advantages of Exponential Smoothing
 
@@ -80,7 +110,7 @@ where:
  - The method primarily handles a single [time series](../t/time_series.md) and does not account for multivariate data.
 
 2. **Smoothing Parameter Selection**:
- - Choosing the correct smoothing parameters (\(\[alpha](../a/alpha.md)\), \(\[beta](../b/beta.md)\), \(\[gamma](../g/gamma.md)\)) can be challenging and may require [optimization](../o/optimization.md) techniques.
+ - Choosing the correct smoothing parameters (\(\alpha\), \(\beta\), \(\gamma\)) can be challenging and may require [optimization](../o/optimization.md) techniques.
 
 3. **Assumption on Linearity**:
  - Assumes linear trends and [seasonality](../s/seasonality.md) effects, which might not always [hold](../h/hold.md) in real-world data.

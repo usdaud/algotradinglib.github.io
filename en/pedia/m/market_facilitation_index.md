@@ -2,6 +2,8 @@
 
 The Market Facilitation Index (MFI) is an indicator created by Bill Williams that compares price movement to volume. It aims to show how efficiently the market moves for each unit of volume traded. A higher value suggests price is moving more per unit of volume, while a lower value suggests less progress for the same volume.
 
+{% include indicator_chart.html id="MarketFacilitationIndex" %}
+
 ## Formula
 MFI = (High - Low) / Volume
 

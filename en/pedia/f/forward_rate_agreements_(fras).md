@@ -24,21 +24,27 @@ Key components include:
 
 #### Calculation of Payments
 
-The [payment](../p/payment.md) exchanged at settlement is calculated as:
+The interest difference for a floating-rate receiver is \(A_{\mathrm{end}}\). Settlement at the start of the interest period uses its present value. Use the actual number of days and the contract’s day-count basis to compute \(\tau\).
 
-\[ \text{Settlement Amount} = \frac{(\text{Floating Rate} - \text{Fixed Rate}) \times \text{Notional [Principal](../p/principal.md)} \times \text{Days}}{360 \text{ or } 365} \]
+Write \(N\) for notional principal, \(R\) for the reset rate and \(K\) for the fixed rate. Express both rates as decimals.
 
-Where:
-- The floating rate is the rate observed on the fixing date.
-- The fixed rate is agreed upon at contract initiation.
-- The notional [principal](../p/principal.md) is the agreed-upon hypothetical amount.
-- Days represent the number of days in the contract period.
+<!-- formula-chart: fra-settlement -->
+
+\[ A_{\mathrm{end}}=N\cdot(R-K)\cdot\tau \]
+
+<!-- formula-chart: fra-settlement -->
+
+\[ A_{\mathrm{start}}=\frac{N\cdot(R-K)\cdot\tau}{1+R\tau} \]
 
 #### Examples of FRAs
 
-**Example 1:** A company anticipates borrowing USD 5 million in 3 months for 6 months and fears an increase in [interest](../i/interest.md) rates. It enters into a 3x9 FRA at a fixed rate of 2.5%. If the actual [market](../m/market.md) rate in 3 months is 3%, the company receives the difference:
+The 3×9 FRA has a $5,000,000 notional, a 2.5% fixed rate and a 3% reset rate. The 180-day period uses actual/360. The $12,500 interest difference at the end of the period has a settlement value of about $12,315.27 at its start.
 
-\[ (\text{3%} - \text{2.5%}) \times 5,000,000 \times \frac{180}{360} = USD 12,500 \]
+<!-- formula-chart: fra-settlement -->
+
+\[ A_{\mathrm{start}}=\frac{5\,000\,000\cdot(0.03-0.025)\cdot(180/360)}{1+0.03\cdot(180/360)}\approx12\,315.27 \]
+
+{% include formula_chart.html id="fra-settlement" %}
 
 **Example 2:** An [investor](../i/investor.md) has an upcoming cash inflow and seeks to lock in a [return](../r/return.md) on a future investment. They enter an FRA to receive a fixed rate and pay the floating rate. If the floating rate remains below the fixed rate at settlement, the [investor](../i/investor.md) nets a [gain](../g/gain.md).
 

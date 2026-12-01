@@ -12,7 +12,7 @@ The 3-year [average return](../a/average_return.md) is a financial metric that s
 
 The formula for calculating the 3-Year [Average Return](../a/average_return.md) is straightforward:
 
-\[ \text{3-Year [Average Return](../a/average_return.md)} = \left( \frac{\left((1 + R_1) \times (1 + R_2) \times (1 + R_3)\right)^{\frac{1}{3}} - 1}{1} \right) \times 100 \]
+\[ \text{3-Year [Average Return](../a/average_return.md)} = \left((1 + R_1) \times (1 + R_2) \times (1 + R_3)\right)^{\frac{1}{3}} - 1 \]
 
 Where \( R_1 \), \( R_2 \), and \( R_3 \) are the returns for each of the three years, expressed as decimals.
 
@@ -22,7 +22,7 @@ Example:
 - Year 2 [Return](../r/return.md): 7% (0.07)
 - Year 3 [Return](../r/return.md): 12% (0.12)
 
-\[ \text{3-Year [Average Return](../a/average_return.md)} = \left( \frac{(1.10 \times 1.07 \times 1.12)^{\frac{1}{3}} - 1}{1} \right) \times 100 = \left( \frac{1.33884^{\frac{1}{3}} - 1}{1} \right) \times 100 \approx 9.68\% \]
+\[ \text{3-Year [Average Return](../a/average_return.md)} = \left((1 + 0.10) \times (1 + 0.07) \times (1 + 0.12)\right)^{\frac{1}{3}} - 1 = 1.31824^{\frac{1}{3}} - 1 \approx 9.65\% \]
 
 ### Application in Algorithmic Trading
 

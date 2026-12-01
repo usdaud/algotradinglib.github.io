@@ -10,7 +10,11 @@
 
 Смешанные ставки обычно рассчитываются по формуле средневзвешенного значения. Формула учитывает как значения различных компонентов, так и их соответствующие веса. Основная формула для смешанной скорости (R):
 
+<!-- formula-chart: blended-rate -->
+
 \[ R = \frac{\sum (r_i \times w_i)}{\sum w_i} \]
+
+{% include formula_chart.html id="blended-rate" model="weighted-observations" inputs='{"weightedValues":[5,7],"weightedMasses":[1000,2000],"weightedObservation":2}' %}
 
 Где:
 - \( r_i \) представляет отдельные скорости.
@@ -24,7 +28,25 @@
 
 Смешанную ставку можно рассчитать следующим образом:
 
-\[ R = \frac{(5\% \times 1000) + (7\% \times 2000)}{1000 + 2000} \] \[ R = \frac{(0,05 \times 1000) + (0,07 \times 2000)}{3000} \] \[ R = \frac{50 + 140}{3000} \] \[ R = \frac{190}{3000} \] \[ R = 0,0633 \text{ или } 6,33\% \]
+<!-- formula-chart: blended-rate -->
+
+\[ R = \frac{(5\% \times 1000) + (7\% \times 2000)}{1000 + 2000} \]
+
+<!-- formula-chart: blended-rate -->
+
+\[ R = \frac{(0,05 \times 1000) + (0,07 \times 2000)}{3000} \]
+
+<!-- formula-chart: blended-rate -->
+
+\[ R = \frac{50 + 140}{3000} \]
+
+<!-- formula-chart: blended-rate -->
+
+\[ R = \frac{190}{3000} \]
+
+<!-- formula-chart: blended-rate -->
+
+\[ R\approx 0{,}0633 \approx 6{,}33\% \]
 
 ## Применение на финансовых рынках
 

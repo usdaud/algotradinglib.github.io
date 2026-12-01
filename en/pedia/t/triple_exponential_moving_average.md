@@ -2,6 +2,8 @@
 
 The Triple Exponential Moving Average (TEMA) is a complex [technical analysis](../t/technical_analysis.md) tool used in [financial markets](../f/financial_market.md) for smoothing price data and identifying trends with reduced lag compared to traditional moving averages. Developed by Patrick Mulloy in 1994, TEMA is designed to address the lagging [issue](../i/issue.md) prevalent in Simple Moving Averages (SMA) and Exponential Moving Averages (EMA) by incorporating [multiple](../m/multiple.md) EMA calculations into a single [indicator](../i/indicator.md).
 
+{% include indicator_chart.html id="TripleExponentialMovingAverage" %}
+
 #### Understanding Moving Averages
 
 Before diving into TEMA, it's essential to understand the basics of moving averages:

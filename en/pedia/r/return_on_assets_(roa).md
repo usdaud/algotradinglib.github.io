@@ -80,7 +80,7 @@ Financial Services Inc. operates in the banking sector, featuring different [ass
 - **Year 3**:
  - Net [Income](../i/income.md): $85 million
  - Total Assets: $1.2 billion
- - ROA: \( \frac{85,000,000}{1,200,000,000} = 0.0708 \, \text{or} \, 7.08\% \)
+ - ROA: \( \frac{85,000,000}{1,200,000,000} \approx 0.0708 \, \text{or} \, 7.08\% \)
 
 Financial Services Inc. illustrates how ROA can fluctuate due to changes in net [income](../i/income.md) and [asset](../a/asset.md) [acquisition](../a/acquisition.md), [offering](../o/offering.md) insights into the company's operational dynamics.
 

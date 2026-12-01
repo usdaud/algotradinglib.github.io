@@ -1,12 +1,17 @@
 # Unit Root Hypothesis
 
+{% include indicator_chart.html id="PriceDifferences" %}
+
 The Unit Root Hypothesis is a concept in [time series analysis](../t/time_series_analysis.md) that has profound implications for [econometrics](../e/econometrics_in_trading.md), especially in the analysis of financial data and [time series forecasting](../t/time_series_forecasting.md). It proposes that a [time series](../t/time_series.md) possessing a unit root is non-stationary but can be transformed into a stationary series by differencing. Understanding and testing for unit roots is crucial in developing [robust](../r/robust.md) [trading algorithms](../t/trading_algorithms.md) and making accurate forecasts in [algorithmic trading](../a/algorithmic_trading.md) (or algo-trading).
 
 ## Definition of Unit Root
 
 A unit root in a [time series](../t/time_series.md) refers to a characteristic where the [value](../v/value.md) at a previous time period has a persistent, stochastic influence on the [value](../v/value.md) at the current period. Mathematically, a [time series](../t/time_series.md) \(Y_t\) can be described as having a unit root if it can be modeled as follows:
 
-\[ Y_t = \[rho](../r/rho.md) Y_{t-1} + \epsilon_t \]
+<!-- formula-chart: ar1-sample-path -->
+\[ y_t=c+\rho y_{t-1}+\varepsilon_t \]
+
+{% include formula_chart.html id="ar1-sample-path" %}
 
 where:
 - \( | \[rho](../r/rho.md) | = 1 \)
@@ -29,7 +34,19 @@ Several statistical tests have been developed to identify the presence of unit r
 
 The ADF test is an extension of the Dickey-Fuller test. It aims to test the [null hypothesis](../n/null_hypothesis.md) that a unit root is present:
 
-\[ \Delta Y_t = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) t + \[gamma](../g/gamma.md) Y_{t-1} + \delta_1 \[Delta](../d/delta.md) Y_{t-1} + \delta_2 \[Delta](../d/delta.md) Y_{t-2} +... + \delta_p \[Delta](../d/delta.md) Y_{t-p} + \epsilon_t \]
+<!-- formula-chart: adf-unit-root-test -->
+\[ \Delta y_t=d_t+\gamma y_{t-1}+\sum_{i=1}^{p}\delta_i\Delta y_{t-i}+\varepsilon_t \]
+
+Choose the deterministic term \(d_t\). It can be zero, a constant or a constant plus a linear trend. A lag order of zero gives the Dickey–Fuller regression. The test has a unit root as its null hypothesis.
+
+{% include formula_chart.html id="adf-unit-root-test" %}
+
+<!-- formula-chart: RollingAdfTest -->
+
+\[ \tau_{\mathrm{ADF}}=\frac{\widehat\gamma}{\operatorname{SE}(\widehat\gamma)},\qquad H_0:\gamma=0 \]
+
+
+{% include indicator_chart.html id="RollingAdfTest" %}
 
 where \(\[Delta](../d/delta.md)\) is the difference operator, \(t\) is the time [trend](../t/trend.md), and \(\[alpha](../a/alpha.md)\), \(\[beta](../b/beta.md)\), \(\[gamma](../g/gamma.md)\), \(\delta_1,..., \delta_p\) are parameters.
 
@@ -41,7 +58,19 @@ The Phillips-Perron (PP) test is another approach to testing for a unit root. Un
 
 The KPSS test differs in that it tests the [null hypothesis](../n/null_hypothesis.md) of stationarity against the alternative hypothesis of a unit root presence:
 
-\[ Y_t = \[beta](../b/beta.md) t + \mu_t + \epsilon_t \]
+<!-- formula-chart: kpss-stationarity-test -->
+\[ \operatorname{KPSS}=\frac{\sum_{t=1}^{n}S_t^2}{n^2\widehat s^2},\qquad S_t=\sum_{j=1}^{t}\widehat e_j \]
+
+The residuals \(\widehat e_t\) come from removing a level or trend. The estimated long-run variance \(\widehat s^2\) uses Bartlett weights. KPSS takes level or trend stationarity as its null, depending on the selected deterministic terms.
+
+{% include formula_chart.html id="kpss-stationarity-test" %}
+
+<!-- formula-chart: RollingKpssTest -->
+
+\[ \operatorname{KPSS}=\frac{\sum_{t=1}^{n}S_t^2}{n^2\widehat s^2},\qquad S_t=\sum_{j=1}^{t}\widehat e_j \]
+
+
+{% include indicator_chart.html id="RollingKpssTest" %}
 
 where \(\mu_t\) is a random walk with a disturbance term, and \(\[beta](../b/beta.md) t\) is the deterministic [trend](../t/trend.md).
 
@@ -56,7 +85,9 @@ Non-stationary series can lead to the false belief that there is a long-term rel
 ### 2. **Differencing for Stationarity**
 
 Differencing transforms a non-stationary series into a stationary one:
-\[ \[Delta](../d/delta.md) Y_t = Y_t - Y_{t-1} \]
+<!-- formula-chart: PriceDifferences -->
+
+\[ \Delta Y_t = Y_t - Y_{t-1} \]
 
 This transformation is vital for models like ARIMA (AutoRegressive Integrated Moving Average).
 

@@ -10,7 +10,10 @@ William Forsyth Sharpe was born on June 16, 1934, in Boston, Massachusetts. He r
 
 One of Sharpe's most significant contributions to the field of [finance](../f/finance.md) is the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM), which he developed alongside John Lintner, Jack Treynor, and Jan Mossin in the 1960s. CAPM provides a theoretical framework for understanding the relationship between the [expected return](../e/expected_return.md) of an [asset](../a/asset.md) and its [risk](../r/risk.md), measured by [beta](../b/beta.md). The CAPM formula is given by:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) of the [asset](../a/asset.md).
@@ -30,7 +33,14 @@ In [algorithmic trading](../a/algorithmic_trading.md), CAPM serves as a cornerst
 
 In addition to CAPM, Sharpe also contributed significantly to the development of the [Arbitrage Pricing Theory](../a/arbitrage_pricing_theory.md) (APT), which he introduced as an alternative to CAPM. APT expands on CAPM by considering [multiple](../m/multiple.md) sources of [risk](../r/risk.md) and their corresponding premiums. The APT model can be expressed as:
 
+<!-- formula-chart: apt-expected-return -->
+
 \[ E(R_i) = R_f + \beta_{i1} \lambda_1 + \beta_{i2} \lambda_2 + \cdots + \beta_{ik} \lambda_k \]
+
+Enter the risk-free rate as the base and each factor’s expected premium on its own row. [Ross’s paper](https://jacobslevycenter.wharton.upenn.edu/wp-content/uploads/2016/10/The-Arbitrage-Theory-of-Capital-Asset-Pricing.pdf)
+
+{% include formula_chart.html id="apt-expected-return" model="factor-expected-return" inputs='{"factorBaseReturn":3,"factorPremia":[[1.2,4],[-0.5,2]],"factorIncluded":2}' %}
+
 
 where:
 - \( \beta_{ij} \) represents the sensitivity of the [asset](../a/asset.md) \( i \) to [factor](../f/factor.md) \( j \).

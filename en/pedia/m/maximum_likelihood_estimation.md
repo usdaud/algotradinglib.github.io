@@ -6,7 +6,14 @@ Maximum Likelihood Estimation (MLE) is a fundamental method in [statistics](../s
 
 In the context of MLE, the likelihood function is central. Suppose we have a statistical model with parameters **θ** and a set of observations **X**. The likelihood function L(θ; X) is a function of θ given the data:
 
-\[ L(θ; X) = P(X | θ) \]
+<!-- formula-chart: normal-sample-likelihood -->
+
+\[ L(\theta;\mathbf x)=f_\theta(\mathbf x) \]
+
+{% include formula_chart.html id="normal-sample-likelihood" %}
+
+For continuous observations, \(f_\theta\) is the joint density evaluated at the sample. The normal example compares candidate means at the selected standard deviation. A constant sample makes the likelihood unbounded as that deviation approaches zero.
+
 
 Here, P(X | θ) is the probability of observing the data X given the parameters θ. MLE attempts to maximize this function with respect to θ.
 
@@ -14,7 +21,9 @@ Here, P(X | θ) is the probability of observing the data X given the parameters 
 
 Imagine we have a dataset of stock returns and we want to estimate the mean and variance of these returns assuming they follow a [normal distribution](../n/normal_distribution_in_trading.md). Denote these parameters as μ (mean) and σ² (variance). The likelihood function for the [normal distribution](../n/normal_distribution_in_trading.md) is given by:
 
-\[ L(μ, σ^2; X) = \prod_{i=1}^{n} \frac{1}{\sqrt{2πσ^2}} e^{-\frac{(X_i - μ)^2}{2σ^2}} \]
+<!-- formula-chart: normal-sample-likelihood -->
+
+\[ L(\mu,\sigma^2;\mathbf x)=\prod_{i=1}^n\frac{1}{\sigma\sqrt{2\pi}}\exp\left(-\frac{(x_i-\mu)^2}{2\sigma^2}\right) \]
 
 Maximizing this function with respect to μ and σ² gives us the MLE estimates for these parameters.
 
@@ -32,7 +41,9 @@ Based on the chosen model, formulate the likelihood function. This function shou
 
 Because the likelihood function often involves products of probabilities, it can be more convenient to work with the natural logarithm of the likelihood function. The log-likelihood function, l(θ; X), is given by:
 
-\[ l(θ; X) = \ln L(θ; X) \]
+<!-- formula-chart: normal-sample-likelihood -->
+
+\[ \ell(\theta;\mathbf x)=\ln L(\theta;\mathbf x) \]
 
 ### 4. Maximize the Log-Likelihood
 

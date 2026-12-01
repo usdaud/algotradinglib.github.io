@@ -12,7 +12,10 @@
 
 Гамма (Γ) является второй производной цены опциона по цене базового актива. Математически:
 
+<!-- formula-chart: option-gamma -->
 \[ \Gamma = \frac{\partial^2 V}{\partial S^2} \]
+
+{% include formula_chart.html id="option-gamma" %}
 
 где \( V \) — цена опциона, а \( S \) — цена базового актива.
 

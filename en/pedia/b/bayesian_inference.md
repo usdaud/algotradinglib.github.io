@@ -6,7 +6,10 @@ Bayesian inference is a statistical method employed to update the probability fo
 
 [Bayes' Theorem](../b/baye's_theorem.md) describes the probability of an event, based on prior knowledge of conditions that might be related to the event. The formula for [Bayes' Theorem](../b/baye's_theorem.md) is:
 
+<!-- formula-chart: bayes -->
 \[ P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)} \]
+
+{% include formula_chart.html id="bayes" %}
 
 Where:
 - \( P(A|B) \) is the [posterior probability](../p/posterior_probability.md): the probability of hypothesis A given the data B.

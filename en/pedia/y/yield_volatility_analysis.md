@@ -45,7 +45,11 @@ Where:
 ### EWMA (Exponentially Weighted Moving Average)
 The EWMA method calculates [yield volatility](../y/yield_volatility.md) by applying exponentially decreasing weights to past [yield](../y/yield.md) returns. The formula is:
 
-\[ \sigma_t^2 = \[lambda](../l/lambda.md) \sigma_{t-1}^2 + (1 - \[lambda](../l/lambda.md)) r_{t-1}^2 \]
+<!-- formula-chart: EwmaVolatility -->
+
+\[ \sigma_t^2 = \lambda \sigma_{t-1}^2 + (1 - \lambda) r_{t-1}^2 \]
+
+{% include indicator_chart.html id="EwmaVolatility" %}
 
 Where:
 - \( \sigma_t^2 \) is the EWMA [volatility](../v/volatility.md) at time \( t \)

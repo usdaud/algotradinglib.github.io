@@ -35,7 +35,11 @@ Logarithmic scales assist in setting price targets based on [technical analysis]
 ### Mathematical Basis
 The formula for determining the position of a price point on a logarithmic scale can be given by:
 
-\[ \text{Log Position} = \log(P) \]
+<!-- formula-chart: LogClose -->
+
+\[ \text{Log Position}=\ln(P),\qquad P>0 \]
+
+{% include indicator_chart.html id="LogClose" %}
 
 where \( \log \) is typically the natural logarithm and \( P \) represents the [price level](../p/price_level.md). This transformation allows for equidistant spacing for equal percentage changes.
 

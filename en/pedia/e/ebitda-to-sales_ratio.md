@@ -23,7 +23,7 @@ To calculate the EBITDA-to-Sales Ratio, follow these steps:
 
 **Example:**
 If a company’s EBITDA is $2 million and its total sales are $10 million,
-\[ \text{EBITDA-to-Sales Ratio} = \left(\frac{2,000,000}{10,000,000}\right) \times 100 = 20\% \]
+\[ \text{EBITDA-to-Sales Ratio} = \left(\frac{2,000,000}{10,000,000}\right) \times 100\% = 20\% \]
 
 A ratio of 20% suggests that the company generates 20 cents in EBITDA for every dollar of sales [revenue](../r/revenue.md).
 

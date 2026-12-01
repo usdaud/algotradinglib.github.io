@@ -34,9 +34,11 @@ The Variance-[Covariance](../c/covariance.md) Method, also known as the [delta](
 #### Correlation
 [Correlation](../c/correlation.md) is a standardized measure of the relationship between two variables and is calculated by normalizing [covariance](../c/covariance.md) by the product of the standard deviations of the two variables.
 
-\[
-\rho_{xy} = \frac{\sigma_{xy}}{\sigma_x \sigma_y}
-\]
+<!-- formula-chart: paired-sample-statistics -->
+
+\[ \rho_{xy} = \frac{\sigma_{xy}}{\sigma_x \sigma_y} \]
+
+{% include formula_chart.html id="paired-sample-statistics" %}
 
 where:
 - \( \rho_{xy} \) is the [correlation](../c/correlation.md) between \( x \) and \( y \).
@@ -64,29 +66,34 @@ where:
 
 2. **[Covariance](../c/covariance.md) Matrix**: Compile these [covariance](../c/covariance.md) values into a symmetric matrix known as the [Covariance](../c/covariance.md) Matrix (\( \Sigma \)).
 
- \[
- \Sigma =
+<!-- formula-chart: sample-covariance-matrix -->
+
+\[ \Sigma =
  \begin{bmatrix}
  \sigma_{11} & \sigma_{12} & \cdots & \sigma_{1n} \\
  \sigma_{21} & \sigma_{22} & \cdots & \sigma_{2n} \\
  \vdots & \vdots & \ddots & \vdots \\
  \sigma_{n1} & \sigma_{n2} & \cdots & \sigma_{nn}
- \end{bmatrix}
- \]
+ \end{bmatrix} \]
+
+{% include formula_chart.html id="sample-covariance-matrix" %}
 
 #### Step 3: Portfolio Variance and VaR Calculation
 
 1. **Portfolio Weights**: Define \( w \) as the vector of portfolio weights \( w_i \).
 
- \[
- w = \begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_n \end{bmatrix}
- \]
+<!-- formula-chart: portfolio-covariance -->
+
+\[ w = \begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_n \end{bmatrix} \]
 
 2. **[Portfolio Variance](../p/portfolio_variance.md) (\( \sigma_p^2 \))**: Compute the [portfolio variance](../p/portfolio_variance.md) using the following matrix operation:
 
+<!-- formula-chart: portfolio-covariance -->
  \[
  \sigma_p^2 = w^\top \Sigma w
  \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 3. **[Standard Deviation](../s/standard_deviation.md) and VaR**: Calculate the portfolio [standard deviation](../s/standard_deviation.md) (\( \sigma_p \)) and use it to estimate VaR.
 

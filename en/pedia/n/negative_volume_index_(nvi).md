@@ -2,6 +2,8 @@
 
 The Negative [Volume](../v/volume.md) [Index](../i/index_instrument.md) (NVI) is a [technical analysis](../t/technical_analysis.md) tool used by traders to identify and evaluate price trends and changes within [financial markets](../f/financial_market.md). It was developed by Paul L. Dysart in the 1930s and later popularized by Norman Fosback in his 1976 book, "[Stock Market](../s/stock_market.md) Logic."
 
+{% include indicator_chart.html id="NegativeVolumeIndex" %}
+
 ## Understanding NVI
 
 NVI is based on the idea that the most significant price movements occur on days when the trading [volume](../v/volume.md) decreases compared to the previous day's trading [volume](../v/volume.md). This concept operates under the assumption that the "[smart money](../s/smart_money.md)" (institutional investors and knowledgeable traders) primarily operates when the [volume](../v/volume.md) is low, accumulating or distributing positions discreetly without drawing too much attention from the broader [market](../m/market.md).
@@ -10,21 +12,13 @@ In contrast, days with high trading volumes are believed to be dominated by the 
 
 ## Calculation of NVI
 
-The calculation of the NVI is relatively straightforward. It starts with an initial [value](../v/value.md), generally set to 1,000, and adjusts based on the daily [percentage change](../p/percentage_change.md) in the [asset](../a/asset.md)'s price when the [volume](../v/volume.md) decreases compared to the previous day’s [volume](../v/volume.md). If the day's [volume](../v/volume.md) is higher than the previous day’s [volume](../v/volume.md), the NVI [value](../v/value.md) remains [unchanged](../u/unchanged.md).
+Start at 1,000 on the first candle and apply the closing-price return on candles with strictly lower volume than the preceding candle. Equal or higher volume leaves the index at its previous value.
 
-The formula for NVI when there is a decrease in [volume](../v/volume.md) is as follows:
+<!-- formula-chart: NegativeVolumeIndex -->
 
-\[ \text{NVI}_t = \text{NVI}_{t-1} + \left( \frac{\text{Close}_t - \text{Close}_{t-1}}{\text{Close}_{t-1}} \times \text{NVI}_{t-1} \right) \]
+\[ \mathrm{NVI}_t=\begin{cases}\mathrm{NVI}_{t-1}\cdot\frac{C_t}{C_{t-1}},&V_t<V_{t-1}\\ \mathrm{NVI}_{t-1},&V_t\ge V_{t-1}\end{cases} \]
 
-Where:
-- \( \text{NVI}_t \) is the NVI [value](../v/value.md) at time t,
-- \( \text{NVI}_{t-1} \) is the NVI [value](../v/value.md) for the previous period,
-- \( \text{Close}_t \) is the closing price of the current period,
-- \( \text{Close}_{t-1} \) is the closing price of the previous period.
-
-If the trading [volume](../v/volume.md) for the current period is greater than the trading [volume](../v/volume.md) for the previous period, then:
-
-\[ \text{NVI}_t = \text{NVI}_{t-1} \]
+Here \(C_t\) and \(V_t\) are closing price and volume for candle \(t\).
 
 ## Interpreting NVI
 

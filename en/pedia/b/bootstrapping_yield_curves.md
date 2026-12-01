@@ -26,25 +26,31 @@ The first step involves collecting [market](../m/market.md) prices of various fi
 - Bonds (10-year, 30-year)
 
 #### 2. Calculating Zero-Coupon Rates
-Next, the bootstrapping process starts with the shortest [maturity](../m/maturity.md) instrument and works its way up to the longest [maturity](../m/maturity.md) instrument. Let's use a simplified example to illustrate:
-
-- Start with the shortest term [security](../s/security.md), e.g., a 1-month T-bill, to calculate its implied [yield](../y/yield.md). This [yield](../y/yield.md) becomes the first point on the zero-coupon [yield curve](../y/yield_curve.md).
-
-- Moving to the next [security](../s/security.md), suppose we have a 3-month T-bill. We know the 1-month zero-coupon [yield](../y/yield.md). We can use this [yield](../y/yield.md) to strip out the 1-month [yield](../y/yield.md) component from the 3-month T-bill's price to obtain the [yield](../y/yield.md) for the 3-month period.
-
-This iterative process continues, stripping known yields from previous maturities to deduce the zero-coupon yields for subsequent maturities.
+Start with the shortest maturity. A Treasury bill with one payment gives its discount factor directly from the ratio of price to face value. When a longer bond pays coupons at earlier dates, subtract the present value of those coupons before solving for the discount factor at maturity.
 
 #### 3. Mathematical Representation of Bootstrapping
 
-For a [security](../s/security.md) with a [cash flow](../c/cash_flow.md) at time \(T\), the price \(P(T)\) can be represented as:
-\[ P(T) = \frac{C(T)}{(1 + z(T))^T} \]
+Let \(D(T)\) be the discount factor at maturity \(T\) in years and \(z(T)\) the annual effective spot yield. A zero-coupon bond pays only face value \(F\) at \(T\).
 
-Where:
-- \(P(T)\) is the current price of the [security](../s/security.md).
-- \(C(T)\) is the [cash flow](../c/cash_flow.md) at time \(T\).
-- \(z(T)\) is the zero-coupon [yield](../y/yield.md) for [maturity](../m/maturity.md) \(T\).
+<!-- formula-chart: spot-curve-discounting -->
 
-Given the price and [cash flow](../c/cash_flow.md) of the [security](../s/security.md), we solve for \(z(T)\) iteratively, using known \(z(t)\) values for previously determined shorter maturities.
+\[ D(T)=(1+z(T))^{-T},\qquad P_{\mathrm{zero}}(T)=F D(T) \]
+
+{% include formula_chart.html id="spot-curve-discounting" %}
+
+For the bond maturing on payment date \(T_j\), use the full price \(P_j\), face value \(F_j\) and equal coupon \(c_j\) per payment. All bonds in this example use the same payment dates up to their respective maturities.
+
+<!-- formula-chart: bootstrapped-spot-rates -->
+
+\[ D(T_j)=\frac{P_j-c_j\sum_{i=1}^{j-1}D(T_i)}{F_j+c_j} \]
+
+<!-- formula-chart: bootstrapped-spot-rates -->
+
+\[ z(T_j)=D(T_j)^{-1/T_j}-1,\qquad z_{\mathrm{cont}}(T_j)=-\frac{\log D(T_j)}{T_j} \]
+
+The sum uses discount factors already known from the shorter bonds. With \(m\) payments per year in the calculator, \(T_j=j/m\). Select a payment period to see the discount factor and spot yields under both compounding conventions.
+
+{% include formula_chart.html id="bootstrapped-spot-rates" %}
 
 ### Practical Application
 
@@ -58,38 +64,24 @@ Various programming languages and financial libraries can perform bootstrapping.
 - **R**: Packages such as `RQuantLib` [offer](../o/offer.md) similar capabilities.
 - **Excel**: For smaller datasets and manual implementations, using Excel with built-in financial functions can be practical.
 
-#### Python Example with QuantLib
+#### Python example
 
-Here's a simplified Python code snippet using [QuantLib](../q/quantlib.md):
+This example uses the calculator’s three bonds with annual payments, at one, two and three years.
 
 ```python
-[import](../i/import.md) [QuantLib](../q/quantlib.md) as ql
+from math import expm1, log
 
-# Define the calendar and the day count convention
-calendar = ql.UnitedStates()
-day_count = ql.ActualActual()
+quotes = [(1000, 0, 950), (2000, 5, 1800), (3000, 5, 2600)]
+discount_sum = 0.0
 
-# Market data: maturities and price quotes for the instruments
-maturities = [ql.Date(15, 1, 2022), ql.Date(15, 1, 2023), ql.Date(15, 1, 2024)]
-prices = [100.0, 98.0, 96.5] # example prices
-
-# Create the instruments
-instruments = []
-for [maturity](../m/maturity.md), price in zip(maturities, prices):
-    [quote](../q/quote.md) = ql.SimpleQuote(price)
-    [handle](../h/handle.md) = ql.QuoteHandle([quote](../q/quote.md))
-    instrument = ql.DepositRateHelper([handle](../h/handle.md), ql.Period(6, ql.Months), 2, calendar, ql.ModifiedFollowing, False, day_count)
-    instruments.append(instrument)
-
-# Construct the yield curve using piecewise bootstrapping
-settlement_date = ql.Date(15, 9, 2021)
-yield_curve = ql.PiecewiseYieldCurve<ql.ZeroYield, ql.Linear>(settlement_date, instruments, day_count)
-
-# Extract and print the zero rates
-for [maturity](../m/maturity.md) in maturities:
-    zero_rate = yield_curve.zeroRate([maturity](../m/maturity.md), day_count, ql.Continuous).rate()
-    print(f"Zero rate for [maturity](../m/maturity.md) {[maturity](../m/maturity.md)} is {zero_rate:.4%}")
-
+for years, (face, annual_coupon_percent, full_price) in enumerate(quotes, start=1):
+    coupon = face * annual_coupon_percent / 100
+    discount = (full_price - coupon * discount_sum) / (face + coupon)
+    if discount <= 0:
+        raise ValueError("The price implies a nonpositive discount factor")
+    spot_yield = expm1(-log(discount) / years)
+    print(f"{years}: {discount:.6f}, {spot_yield:.4%}")
+    discount_sum += discount
 ```
 
 ### Challenges and Considerations

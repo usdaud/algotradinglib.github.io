@@ -10,7 +10,11 @@ The Ichimoku Kinko Hyo system, which includes the Kijun-Sen, was developed by Go
 
 The Kijun-Sen is calculated as the average of the highest high and the lowest low over the past 26 periods. The formula is as follows:
 
-\[ \text{Kijun-Sen} = \frac{( \text{Highest High} + \text{Lowest Low} )}{2} \quad\text{for the past 26 periods} \]
+<!-- formula-chart: Ichimoku -->
+
+\[ \mathrm{Kijun}_t=\frac{\max_{0\le i<n}H_{t-i}+\min_{0\le i<n}L_{t-i}}2,\qquad n=26\text{ by default} \]
+
+{% include indicator_chart.html id="Ichimoku" %}
 
 Where:
 - Highest High is the highest price over the past 26 periods.
@@ -20,7 +24,9 @@ Where:
 
 For instance, if the highest high over the last 26 periods is $120 and the lowest low is $100, the Kijun-Sen is calculated as:
 
-\[ \text{Kijun-Sen} = \frac{120 + 100}{2} = 110 \]
+<!-- formula-chart: Ichimoku -->
+
+\[ \mathrm{Kijun}_t=\frac{\max_{0\le i<n}H_{t-i}+\min_{0\le i<n}L_{t-i}}2,\qquad n=26\text{ by default} \]
 
 This [value](../v/value.md) is then plotted on the Ichimoku chart and serves as a dynamic support or resistance level, providing a reference point for traders.
 

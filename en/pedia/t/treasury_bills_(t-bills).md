@@ -47,7 +47,7 @@ The [yield](../y/yield.md) of T-Bills can be calculated using the following form
 
 For instance, if an [investor](../i/investor.md) purchases a 26-week T-Bill with a [face value](../f/face_value.md) of $1,000 for $980, the [yield](../y/yield.md) would be:
 
-\[ \text{[Yield](../y/yield.md)} = \left( \frac{1000 - 980}{980} \right) \times \left( \frac{365}{182} \right) \approx 4.04\% \]
+\[ \text{[Yield](../y/yield.md)} = \left( \frac{1000 - 980}{980} \right) \times \left( \frac{365}{182} \right) \approx 4.09\% \]
 
 ## Benefits of Investing in T-Bills
 

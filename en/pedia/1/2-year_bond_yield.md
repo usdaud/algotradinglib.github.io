@@ -14,7 +14,7 @@ The [bond](../b/bond.md)’s [yield](../y/yield.md) can be calculated using the 
 
 For example, if a 2-year [bond](../b/bond.md) has a [face value](../f/face_value.md) of $1,000, pays a $50 coupon annually, and is currently priced at $950, the [yield to maturity](../y/yield_to_maturity.md) (YTM) would be:
 
-\[ \text{YTM} = \frac{\$50}{\$950} = 0.0526 \text{ or } 5.26\% \]
+\[ \text{YTM} = \frac{\$50}{\$950} \approx 0.0526 \text{ or } 5.26\% \]
 
 ### Factors Influencing 2-Year Bond Yield
 

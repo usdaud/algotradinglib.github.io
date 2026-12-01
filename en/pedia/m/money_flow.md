@@ -24,13 +24,26 @@ Developed by Marc Chaikin, the Chaikin [Money](../m/money.md) Flow (CMF) [indica
 
 #### Calculation of CMF:
 
-\[ \text{CMF} = \frac{\sum_{i=1}^{n} \frac{(C_i - L_i) - (H_i - C_i)}{H_i - L_i} \times V_i}{\sum_{i=1}^{n} V_i} \]
+\[
+\mathrm{MFV}_i = \begin{cases}
+V_i \times \frac{(C_i-L_i) - (H_i-C_i)}{H_i-L_i}, & H_i>L_i \\
+0, & H_i=L_i
+\end{cases}
+\]
+
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF} = \frac{\sum_{i=1}^{n} \mathrm{MFV}_i}{\sum_{i=1}^{n} V_i} \]
 
 Where:
 - \( C_i \) = Closing price
 - \( H_i \) = High price
 - \( L_i \) = Low price
 - \( V_i \) = [Volume](../v/volume.md)
+
+The chart starts with 20 candles. CMF is defined for windows with positive total volume.
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 Positive CMF values indicate accumulation (buying pressure), while negative values indicate [distribution](../d/distribution.md) (selling pressure).
 
@@ -41,16 +54,32 @@ The [Money](../m/money.md) Flow [Index](../i/index_instrument.md) (MFI) is a [mo
 #### Calculation of MFI:
 
 1. Calculate the Typical Price (TP):
+<!-- formula-chart: MoneyFlowTotals -->
+
 \[ \text{TP} = \frac{H + L + C}{3} \]
 
+{% include indicator_chart.html id="MoneyFlowTotals" %}
+
 2. Calculate the Raw [Money](../m/money.md) Flow (RMF):
-\[ \text{RMF} = TP \times \text{[Volume](../v/volume.md)} \]
+<!-- formula-chart: MoneyFlowTotals -->
+
+\[ \mathrm{RMF}_t=\mathrm{TP}_t\cdot V_t \]
+
+Here \(P_t\) and \(N_t\) are sums of raw flow over candles with rising and falling typical prices. Both sums are nonnegative.
 
 3. Determine [Money](../m/money.md) Flow Ratio (MFR):
-\[ \text{MFR} = \frac{\sum \text{Positive RMF}}{\sum \text{Negative RMF}} \]
+<!-- formula-chart: MoneyFlowRatio -->
+
+\[ \mathrm{MFR}_t=P_t/N_t,\qquad N_t>0 \]
+
+{% include indicator_chart.html id="MoneyFlowRatio" %}
 
 4. Calculate MFI:
-\[ \text{MFI} = 100 - \left( \frac{100}{1 + \text{MFR}} \right) \]
+<!-- formula-chart: MoneyFlowIndex -->
+
+\[ \mathrm{MFI}_t=100\frac{P_t}{P_t+N_t},\qquad P_t+N_t>0 \]
+
+{% include indicator_chart.html id="MoneyFlowIndex" %}
 
 An MFI [value](../v/value.md) above 80 typically indicates an [overbought](../o/overbought.md) condition, while a [value](../v/value.md) below 20 indicates an [oversold](../o/oversold.md) condition.
 
@@ -61,9 +90,16 @@ The On-Balance [Volume](../v/volume.md) (OBV) [indicator](../i/indicator.md), de
 #### Calculation of OBV:
 
 1. If the closing price is higher than the previous close:
+<!-- formula-chart: OnBalanceVolume -->
+
 \[ \text{OBV} = \text{Previous OBV} + \text{[Volume](../v/volume.md)} \]
 
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
+
 2. If the closing price is lower than the previous close:
+<!-- formula-chart: OnBalanceVolume -->
+
 \[ \text{OBV} = \text{Previous OBV} - \text{[Volume](../v/volume.md)} \]
 
 3. If the closing price is [unchanged](../u/unchanged.md):

@@ -15,7 +15,10 @@ The likelihood is the probability of observing the new evidence given that a spe
 
 [Bayes' Theorem](../b/baye's_theorem.md) is mathematically expressed as:
 
-\[ P(H|E) = \frac{P(E|H) \cdot P(H)}{P(E)} \]
+<!-- formula-chart: bayes -->
+\[ P(H\mid E)=\frac{P(E\mid H)\cdot P(H)}{P(E)} \]
+
+{% include formula_chart.html id="bayes" %}
 
 where:
 - \( P(H|E) \) is the [posterior probability](../p/posterior_probability.md) of the hypothesis \( H \) given evidence \( E \).

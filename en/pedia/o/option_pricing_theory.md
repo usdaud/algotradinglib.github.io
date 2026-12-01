@@ -30,9 +30,13 @@ Implied [volatility](../v/volatility.md) represents the [market](../m/market.md)
 
 ### Black-Scholes Model
 The [Black-Scholes Model](../b/black-scholes_model.md) (BSM) is one of the most well-known and widely-used models for pricing European-style [options](../o/options.md). It was developed by Fischer Black, Myron Scholes, and Robert Merton in the early 1970s. The BSM formula for a European [call option](../c/call_option.md) is:
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - K e^{-rT} N(d_2) \]
-\[ d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma\sqrt{T}} \]
-\[ d_2 = d_1 - \sigma\sqrt{T} \]
+
+{% include formula_chart.html id="black-scholes-call" %}
+
+\[ d_1 = \frac{\ln(S_0/K) + (r+\sigma^2/2) \cdot T}{\sigma \cdot \sqrt{T}} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
 - \( S_0 \) is the current price of the [underlying asset](../u/underlying_asset.md).
 - \( K \) is the [strike price](../s/strike_price.md).
 - \( r \) is the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md).

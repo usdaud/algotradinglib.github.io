@@ -37,7 +37,7 @@ Consider a hypothetical company with the following financial data:
 
 \[ \text{Average Shareholders' [Equity](../e/equity.md)} = \frac{1,000,000 + 1,200,000}{2} = 1,100,000 \]
 
-\[ \text{ROAE} = \left( \frac{200,000}{1,100,000} \right) \times 100 = 18.18\% \]
+\[ \text{ROAE} = \left( \frac{200,000}{1,100,000} \right) \times 100\% \approx 18.18\% \]
 
 This means that the company generated an 18.18% [return](../r/return.md) on the average [equity](../e/equity.md) over the year.
 

@@ -2,6 +2,8 @@
 
 The zigzag indicator is a chart tool that filters out small price moves to highlight significant swings. It connects pivot highs and lows based on a chosen percentage or point threshold.
 
+{% include indicator_chart.html id="ZigZag" %}
+
 ## How it works
 - Set a minimum price change threshold, such as 5 percent.
 - The indicator ignores moves smaller than the threshold.

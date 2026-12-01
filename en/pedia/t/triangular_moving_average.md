@@ -1,6 +1,8 @@
 # Triangular Moving Average (TMA)
 
-The Triangular Moving Average (TMA) is a unique form of a moving average that applies a double-smoothing process to price data. This [technical analysis](../t/technical_analysis.md) tool is widely used by traders to smooth out price fluctuations and better identify trends. Unlike simple and exponential moving averages, the TMA reduces the lag effect inherent in these metrics by averaging the average values themselves, producing a more refined depiction of the [trend](../t/trend.md).
+The Triangular Moving Average (TMA) is a unique form of a moving average that applies a double-smoothing process to price data. This [technical analysis](../t/technical_analysis.md) tool is widely used by traders to smooth out price fluctuations and better identify trends.
+
+{% include indicator_chart.html id="TriangularMovingAverage" %}
 
 ## Objective and Concept
 
@@ -8,10 +10,14 @@ The primary objective of the Triangular Moving Average is to smooth price data t
 
 ## Calculation
 
+{% include indicator_chart.html id="sma" length="10" %}
+
 The calculation of the Triangular Moving Average involves several steps. First, you calculate the moving average over a specified period. Then, you calculate a moving average of that moving average. Let's break this down:
 
 1. **First-level Moving Average (FLMA):**
  The first step is to calculate a simple moving average (SMA) of the [time series](../t/time_series.md) data over a specified period, `N`. This can be denoted as:
+ <!-- formula-chart: sma -->
+
  \[
  FLMA_t = \frac{1}{N} \sum_{i=0}^{N-1} P_{t-i}
  \]
@@ -19,6 +25,8 @@ The calculation of the Triangular Moving Average involves several steps. First, 
 
 2. **Second-level Moving Average (SLMA):**
  Next, we calculate the simple moving average of the first-level moving averages over the same period. This can be expressed as:
+ <!-- formula-chart: TriangularMovingAverage -->
+
  \[
  SLMA_t = \frac{1}{N} \sum_{i=0}^{N-1} FLMA_{t-i}
  \]
@@ -33,30 +41,19 @@ Implementation of the TMA in trading platforms can significantly vary, but most 
 
 Here is an example of how you might calculate the TMA using Python:
 
-```python
-[import](../i/import.md) numpy as np
-[import](../i/import.md) pandas as pd
+~~~python
+import pandas as pd
 
-def moving_average(data, window_size):
-    [return](../r/return.md) data.rolling(window=window_size).mean()
+def triangular_moving_average(prices, period):
+    return prices.rolling(period).mean().rolling(period).mean()
 
-def triangular_moving_average(data, period):
-    first_ma = moving_average(data, period)
-    second_ma = moving_average(first_ma, period)
-    [return](../r/return.md) second_ma
-
-# Example usage
-data = pd.Series([your_time_series_data_here])  # Replace with your data
-period = 10
-tma = triangular_moving_average(data, period)
-print(tma)
-```
-
-In this example, `your_time_series_data_here` should be replaced with actual price data.
+prices = pd.Series([10, 12, 11, 15, 13, 14, 16])
+print(triangular_moving_average(prices, period=3))
+~~~
 
 ## Comparisons with Other Moving Averages
 
-One of the main benefits of the TMA is its reduced lag, which is a common [issue](../i/issue.md) with Simple Moving Averages (SMA). While the Exponential Moving Average (EMA) also aims to reduce lag by weighting recent prices more heavily, the TMA's double-smoothing process can produce an even more reliable signal by focusing on the central values. Here are some key differences:
+With period \(N\) for each pass, the final average uses \(2N-1\) closes with weights \(1,2,\ldots,N,\ldots,2,1\). The average age of the weighted candles is \(N-1\) periods.
 
 - **SMA** provides [equal weight](../e/equal_weight.md) to all prices within the given period.
 - **EMA** gives more weight to the latest prices.
@@ -80,7 +77,7 @@ Another common application is to use TMAs to filter out false price movements or
 
 While the Triangular Moving Average has its strengths, it also has some limitations:
 
-- **Lag:** Despite reduced lag compared to SMAs, there's still an inherent lag because it's based on historical prices.
+- **Lag:** With the same period per pass, the TMA responds more slowly than a single SMA.
 - **Responsiveness:** In very volatile markets, the TMA might smooth out too much, causing traders to miss quick-moving opportunities.
 - **Complexity:** The calculation is more complex than SMAs and EMAs, which might be a downside for those looking for simpler indicators.
 

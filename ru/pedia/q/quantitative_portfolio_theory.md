@@ -27,7 +27,10 @@
 
 #### CAPM
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Где:
 - \( R_f \) — безрисковая ставка
@@ -37,7 +40,13 @@
 
 #### Трехфакторная модель Фамы-Френча
 
-\ R_i = R_f + \[beta (R_m - R_f) + s \cdot \text{SMB} + h \cdot \text{HML} + \epsilon \]
+\ R_i = R_f +
+
+<!-- formula-chart: factor-linear-prediction -->
+
+\[ R_p-R_f=\alpha+\beta_m(R_m-R_f)+s\,\mathrm{SMB}+h\,\mathrm{HML}+\epsilon_p \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
 
 Где:
 - \( R_i \) — доходность актива \(i\)

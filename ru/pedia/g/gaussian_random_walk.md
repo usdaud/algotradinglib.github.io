@@ -11,7 +11,13 @@
 2. \( X_t = X_{t-1} + \epsilon_t \), где \( \epsilon_t \) — независимые одинаково распределённые нормальные случайные величины
 
 Формально:
-\[ X_t = X_{t-1} + \epsilon_t, \quad \epsilon_t \sim N(\mu, \sigma^2) \]
+<!-- formula-chart: ar1-sample-path -->
+
+\[ X_t=X_{t-1}+\epsilon_t,\qquad \epsilon_t\overset{\rm iid}{\sim}\mathcal N(\mu,\sigma^2) \]
+
+{% include formula_chart.html id="ar1-sample-path" inputs='{"arPathCoefficient":1,"arPathIntercept":0,"arPathShocks":[1,-0.3,0.8,-0.7,0.4,0.3,-0.2,0.9],"arPathTime":8}' %}
+
+Первый график строит блуждание по введённым приращениям. Второй оценивает среднее и выборочную дисперсию на тех же начальных приращениях. Обе выборки можно менять.
 
 Здесь \( N(\mu, \sigma^2) \) представляет нормальное распределение со средним \( \mu \) и дисперсией \( \sigma^2 \).
 
@@ -47,8 +53,14 @@
 
 Точная оценка параметров \( \mu \) и \( \sigma \) по историческим данным критически важна для реализации моделей, основанных на гауссовских случайных блужданиях. Часто используются такие техники, как метод максимального правдоподобия (MLE).
 
-\[ \hat{\mu} = \frac{1}{n}\sum_{t=1}^n \Delta X_t \]
-\[ \hat{\sigma}^2 = \frac{1}{n-1}\sum_{t=1}^n (\Delta X_t - \hat{\mu})^2 \]
+<!-- formula-chart: descriptive-statistics -->
+
+\[ \hat\mu=\frac{1}{n}\sum_{t=1}^n\Delta X_t \]
+<!-- formula-chart: descriptive-statistics -->
+
+\[ \hat\sigma^2=\frac{1}{n-1}\sum_{t=1}^n(\Delta X_t-\hat\mu)^2 \]
+
+{% include formula_chart.html id="descriptive-statistics" inputs='{"sampleObservations":[1,-0.3,0.8,-0.7,0.4,0.3,-0.2,0.9],"sampleCount":8}' %}
 
 #### Ограничения
 

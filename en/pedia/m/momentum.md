@@ -2,6 +2,8 @@
 
 Momentum is a widely-used concept in both trading and [finance](../f/finance.md), often governed by [mathematical models](../m/mathematical_models_in_trading.md) and algorithms. It can be defined as the rate of acceleration of a [security](../s/security.md)'s price or [volume](../v/volume.md). Momentum traders and investors look to [capitalize](../c/capitalize.md) on upward trends or downward trends in a stock or other [security](../s/security.md), much like surfers ride the waves in the ocean. Essentially, momentum can be a powerful tool for generating [robust](../r/robust.md) returns and minimizing [risk](../r/risk.md) by following the [market](../m/market.md)'s ongoing direction. This article delves deeply into the concept, mechanisms, and implementations of momentum in various trading and financial contexts, particularly focusing on [algorithmic trading](../a/algorithmic_trading.md) and fintech.
 
+{% include indicator_chart.html id="Momentum" %}
+
 ## What is Momentum?
 
 In the [financial markets](../f/financial_market.md), momentum refers to the tendency of securities to continue moving in a given direction. This could mean an upward (bullish) or downward (bearish) direction over a specific period. Momentum is typically measured over periods ranging from a few hours to several months, depending on the [trader](../t/trader.md)'s strategy and the [financial instrument](../f/financial_instrument.md) involved. The basic premise is that securities that have shown strong performance (upward momentum) tend to continue to [outperform](../o/outperform.md), and those that have shown poor performance (downward momentum) tend to continue to [underperform](../u/underperform.md), over short to intermediate time horizons.

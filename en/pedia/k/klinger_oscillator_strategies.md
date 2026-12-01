@@ -6,25 +6,20 @@ The [Klinger Oscillator](../k/klinger_oscillator.md) is a [technical analysis](.
 
 The [Klinger Oscillator](../k/klinger_oscillator.md) is a two-line [indicator](../i/indicator.md) consisting of a [Klinger Volume Oscillator](../k/klinger_volume_oscillator.md) (KVO) line and a signal line. It combines price movements with [volume](../v/volume.md) data to model the flow of [money](../m/money.md) into and out of a [security](../s/security.md). The main components of the [Klinger Oscillator](../k/klinger_oscillator.md) include:
 
-- **KVO Line:** This line is calculated based on the difference between buying and selling volumes over a specific period.
+- **KVO Line:** Difference between the two EMAs of volume force.
 - **Signal Line:** This is a moving average of the KVO line, often set to a shorter period to increase sensitivity.
 
 ### Calculation
 
-The calculation of the [Klinger Oscillator](../k/klinger_oscillator.md) involves several steps:
+The oscillator is the difference between two EMAs of volume force. Its signal line is the 13-period EMA of the oscillator. [Volume force definition](../k/klinger_volume_oscillator.md)
 
-1. **Initial [Volume](../v/volume.md) Calculation:**
- - Calculate the **[Volume](../v/volume.md) Force (VF)**: This is done by multiplying the [volume](../v/volume.md) by the price change (current price minus previous price).
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{KVO}_t=\operatorname{EMA}_{34}(\mathrm{VF})_t-\operatorname{EMA}_{55}(\mathrm{VF})_t \]
 
-2. **[Volume](../v/volume.md) [Trend](../t/trend.md) Calculation:**
- - Determine the **[Trend](../t/trend.md) Direction** based on the relationship between the current closing price and a moving average price over a certain period.
- - Calculate the **Cumulative [Volume](../v/volume.md) Force (CVF)**: This is an [aggregation](../a/aggregation.md) of VF over time, adjusted for [trend](../t/trend.md) direction.
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{Signal}_t=\operatorname{EMA}_{13}(\mathrm{KVO})_t \]
 
-3. **[Klinger Volume Oscillator](../k/klinger_volume_oscillator.md) (KVO):**
- - Finally, the KVO is obtained by applying an exponential moving average (EMA) to the CVF over two different periods (typically 34 and 55 periods).
-
-4. **Signal Line:**
- - Apply an EMA to the KVO to get the signal line, usually with a shorter period setting like 13 periods.
+{% include indicator_chart.html id="KlingerRangeVolume" %}
 
 ## 2. Interpreting the Klinger Oscillator
 

@@ -38,7 +38,7 @@ Where:
 
 Assume you are considering purchasing a zero coupon [bond](../b/bond.md) with a [face value](../f/face_value.md) of $1,000, 10 years to [maturity](../m/maturity.md), and an annual [yield to maturity](../y/yield_to_maturity.md) of 5%. The price can be calculated as follows:
 
-\[ P = \frac{1000}{(1 + 0.05)^{10}} = \frac{1000}{(1.6289)} = \$613.91 \]
+\[ P = \frac{1000}{(1 + 0.05)^{10}} \approx \$613.91 \]
 
 ### Determining Yield to Maturity
 
@@ -48,7 +48,7 @@ The [yield to maturity](../y/yield_to_maturity.md) (YTM) of a zero coupon [bond]
 
 If the current [market price](../m/market_price.md) of a zero coupon [bond](../b/bond.md) with a [face value](../f/face_value.md) of $1,000 and 10 years to [maturity](../m/maturity.md) is $600, the YTM would be calculated as follows:
 
-\[ r = \left( \frac{1000}{600} \right)^{\frac{1}{10}} - 1 = 1.6667^{0.1} - 1 \approx 0.0517 \text{ or } 5.17\% \]
+\[ r = \left( \frac{1000}{600} \right)^{\frac{1}{10}} - 1 \approx 5.24\% \]
 
 ### Advantages of Zero Coupon Bonds
 

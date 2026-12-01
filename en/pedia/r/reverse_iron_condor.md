@@ -39,28 +39,18 @@ Suppose the [underlying asset](../u/underlying_asset.md) is currently trading at
 
 ## Profit and Loss Potential
 
-The [profit](../p/profit.md) and loss (P&L) potential of the Reverse [Iron Condor](../i/iron_condor.md) is best understood by examining its payoff diagram. The payoff diagram typically reveals a 'V' shape, reflecting the strategy’s potential for [profit](../p/profit.md) with significant upward or downward movement in the [underlying asset](../u/underlying_asset.md).
+Let \(K_1<K_2\le K_3<K_4\) be the strikes in increasing order. Buy the put at \(K_2\) and the call at \(K_3\), and sell the put at \(K_1\) and call at \(K_4\). All four options share an expiration. Let \(D\) be the total premium paid minus the premium received, per share.
 
-### Maximum Profit
+<!-- formula-chart: reverse-iron-condor -->
 
-Maximum [profit](../p/profit.md) occurs when the [underlying asset](../u/underlying_asset.md) price moves significantly either above the highest [strike price](../s/strike_price.md) or below the lowest [strike price](../s/strike_price.md). The formula for maximum [profit](../p/profit.md) is:
+\[ \begin{aligned}
+\Pi(S_T)&=\min((K_2-S_T)_+,K_2-K_1)+\min((S_T-K_3)_+,K_4-K_3)-D,\
+L_{\max}&=D,\qquad \Pi_{\max}=\max(K_2-K_1,K_4-K_3)-D.
+\end{aligned} \]
 
-\[ \text{Maximum Profit} = \text{[Net Premium](../n/net_premium.md) Received} - \text{Cost to Enter the Position} \]
+{% include formula_chart.html id="reverse-iron-condor" %}
 
-### Maximum Loss
-
-Maximum loss occurs if the price of the [underlying asset](../u/underlying_asset.md) remains between the middle two strike prices at expiration. The formula for maximum loss is:
-
-\[ \text{Maximum Loss} = \text{Difference Between Strike Prices} - \text{[Net Premium](../n/net_premium.md) Received} \]
-
-### Breakeven Points
-
-The breakeven points for the Reverse [Iron Condor](../i/iron_condor.md) strategy can be calculated as follows:
-
-1. **Upper [Breakeven Point](../b/breakeven_point.md):**
- \[ \text{Upper Breakeven} = \text{Higher Call Strike} + \text{[Net Premium](../n/net_premium.md) Received} \]
-2. **Lower [Breakeven Point](../b/breakeven_point.md):**
- \[ \text{Lower Breakeven} = \text{Lower Put Strike} - \text{[Net Premium](../n/net_premium.md) Received} \]
+Loss is greatest between the inner strikes, where it equals the net debit. The largest possible profit is the wider spread width minus the debit. When the corresponding spread is wide enough, breakevens are \(K_2-D\) and \(K_3+D\).
 
 ## Advantages of Reverse Iron Condor
 
@@ -88,22 +78,9 @@ Let's consider an example scenario to illustrate the Reverse [Iron Condor](../i/
 - Buy 1 [Put Option](../p/put.md) with a [strike price](../s/strike_price.md) of $95 ([premium](../p/premium.md) of $3)
 - Sell 1 [Put Option](../p/put.md) with a [strike price](../s/strike_price.md) of $90 ([premium](../p/premium.md) of $1)
 
-### Net Premium Received:
-\[ \text{[Net Premium](../n/net_premium.md)} = (1 - 2) + (1 - 3) = -3 \]
+### Example outcome
 
-### Maximum Profit:
-If the price moves significantly above $110 or below $90 at expiration, the [trader](../t/trader.md) would realize a [profit](../p/profit.md), calculated as:
-\[ \text{Maximum Profit} = $5 (Difference Between Strike Prices) - $3 ([Net Premium](../n/net_premium.md)) = $2 \]
-
-### Maximum Loss:
-If the price remains between $95 and $105, the [trader](../t/trader.md) would incur a loss, calculated as:
-\[ \text{Maximum Loss} = $5 (Difference Between Strike Prices) - $3 ([Net Premium](../n/net_premium.md)) = $2 \]
-
-### Breakeven Points:
-- **Upper Breakeven:** $\text{Higher Call Strike} + \text{[Net Premium](../n/net_premium.md) Received} = 110 + 3 = $113$
-- **Lower Breakeven:** $\text{Lower Put Strike} - \text{[Net Premium](../n/net_premium.md) Received} = 95 - 3 = $92$
-
-In this scenario, the [trader](../t/trader.md) [will](../w/will.md) [profit](../p/profit.md) if Stock XYZ moves above $113 or below $92 by the [expiration date](../e/expiration_date.md).
+The initial debit is $3 per share. Both spreads have a width of $5, giving a maximum profit of $2 per share beyond the outer strikes. The maximum loss of $3 applies between $95 and $105. The two breakevens are $92 and $108. The calculator above uses these inputs. [Options Industry Council strategy guide](https://www.optionseducation.org/strategies/all-strategies/long-iron-condor)
 
 ## Risk Management Considerations
 

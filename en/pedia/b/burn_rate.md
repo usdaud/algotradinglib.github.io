@@ -41,12 +41,12 @@ Suppose a [startup](../s/startup.md) has monthly operational expenses of $50,000
 
 - **Gross Burn Rate:**
  \[
- \text{Gross Burn Rate} = \frac{$50,000}{1} = $50,000 \text{ per month}
+ \text{Gross Burn Rate} = \frac{\$50,000}{1} = \$50,000 \text{ per month}
  \]
 
 - **Net Burn Rate:**
  \[
- \text{Net Burn Rate} = \frac{$50,000 - $20,000}{1} = $30,000 \text{ per month}
+ \text{Net Burn Rate} = \frac{\$50,000 - \$20,000}{1} = \$30,000 \text{ per month}
  \]
 
 ## Factors Affecting Burn Rate

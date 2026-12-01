@@ -1,5 +1,7 @@
 # Attribution Analysis
 
+{% include formula_chart.html id="factor-realized-return" %}
+
 Attribution analysis is a sophisticated method used in the field of [finance](../f/finance.md) to systematically track and evaluate the performance of an investment portfolio. It helps investors understand the impact of different factors, such as investment decisions and [market](../m/market.md) movements, on the performance. This technique decomposes the [excess return](../e/excess_return.md) of the portfolio over a [benchmark](../b/benchmark.md) into various components, allowing for a detailed examination of where [value](../v/value.md) is being added or lost. To effectively delve into this topic, we [will](../w/will.md) cover the following areas: the theory behind attribution analysis, types of attribution analysis, [performance metrics](../p/performance_metrics.md), models used, and real-world applications.
 
 ## Theory Behind Attribution Analysis
@@ -8,7 +10,9 @@ Attribution analysis is fundamentally rooted in the theory of [portfolio managem
 
 The basic model for [return attribution](../r/return_attribution.md) can be formulated as follows:
 
-\[ \text{[Excess Return](../e/excess_return.md)} = \text{Portfolio [Return](../r/return.md)} - \text{[Benchmark](../b/benchmark.md) [Return](../r/return.md)} \]
+<!-- formula-chart: portfolio-return-attribution -->
+
+\[ \text{Excess Return} = \text{Portfolio Return} - \text{Benchmark Return} \]
 
 [Excess return](../e/excess_return.md) can be further decomposed into several factors depending on the type of attribution analysis being conducted. This process involves evaluating [multiple](../m/multiple.md) influences such as [asset allocation](../a/asset_allocation.md), [security selection](../s/security_selection.md), [market timing](../m/market_timing.md), and [sector rotation](../s/sector_rotation.md).
 
@@ -21,7 +25,14 @@ One of the most widely used frameworks for attribution analysis is the Brinson-F
 1. **[Asset Allocation](../a/asset_allocation.md)**: Measures the impact of the decision to allocate resources to various [asset](../a/asset.md) classes differently from the [benchmark](../b/benchmark.md).
 2. **[Security Selection](../s/security_selection.md)**: Measures the success or failure of picking individual securities within each [asset class](../a/asset_class.md) compared to the [benchmark](../b/benchmark.md).
 
-\[ R_i = \sum_j (w_{ij} - w_{bj})(r_{bj} - r_b) + \sum_j w_{bj}(r_{ij} - r_{bj}) + \sum_j (w_{ij} - w_{bj})(r_{ij} - r_{bj}) \]
+<!-- formula-chart: portfolio-return-attribution -->
+
+\[ R_p-R_b=\sum_j (w_{pj}-w_{bj})(r_{bj}-R_b)+\sum_j w_{bj}(r_{pj}-r_{bj})+\sum_j (w_{pj}-w_{bj})(r_{pj}-r_{bj}) \]
+
+{% include formula_chart.html id="portfolio-return-attribution" %}
+
+The sums give allocation, selection and interaction for one period. The two weight columns are each normalized to one. \(R_b\) is the overall benchmark return, and the index \(j\) identifies a sector or other group.
+
 
 Where:
 - \( R_i \) is the [excess return](../e/excess_return.md)
@@ -39,6 +50,8 @@ This type places emphasis on understanding the impact of different macroeconomic
 2. **Size and [Value](../v/value.md) Factors**: Matters like small-cap vs. large-cap and [value](../v/value.md) vs. [growth stocks](../g/growth_stocks.md).
 3. **Sector-Specific Factors**: Impact of being [overweight](../o/overweight.md) or [underweight](../u/underweight.md) in specific economic sectors.
 
+<!-- formula-chart: factor-realized-return -->
+
 \[ R_{pt} = \alpha_p + \beta_1 F_{1t} + \beta_2 F_{2t} +... + \epsilon_t \]
 
 Where:
@@ -54,7 +67,7 @@ Where:
 
 [Alpha](../a/alpha.md) measures the [excess return](../e/excess_return.md) of the portfolio relative to the [benchmark](../b/benchmark.md), attributed to the manager's performance.
 
-\[ \[alpha](../a/alpha.md) = R_p - \left[ R_f + \[beta](../b/beta.md) (R_m - R_f) \right] \]
+\[ \alpha = R_p - \left[ R_f + \beta\cdot (R_m - R_f) \right] \]
 
 Where:
 - \(R_p \) is portfolio [return](../r/return.md)

@@ -2,11 +2,14 @@
 
 The [Oscillator](../o/oscillator.md) of a Moving Average (OsMA) is a [technical analysis](../t/technical_analysis.md) tool used primarily in the field of financial [market](../m/market.md) trading to understand the [momentum](../m/momentum.md) and direction of a [market](../m/market.md) [trend](../t/trend.md). It helps traders and analysts identify periods when a [market](../m/market.md) is [overbought](../o/overbought.md) or [oversold](../o/oversold.md), signaling potential entry and exit points in trades. The OsMA is derived from the Moving Average Convergence [Divergence](../d/divergence.md) (MACD) [indicator](../i/indicator.md), providing additional insights into [market](../m/market.md) conditions.
 
+{% include indicator_chart.html id="OscillatorOfMovingAverage" %}
+
 ## What is OsMA?
 
 The OsMA is essentially the difference between the MACD and its signal line. This means it is calculated as:
 
-\[ \text{OsMA} = \text{MACD} - \text{Signal Line} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{OsMA}_t = \mathrm{MACD}_t-\mathrm{Signal}_t \]
 
 Where:
 - **MACD** is the difference between a 12-period Exponential Moving Average (EMA) and a 26-period EMA.
@@ -19,17 +22,24 @@ The OsMA essentially quantifies the spread between these two components (the MAC
 To compute the OsMA, follow these steps:
 
 1. **Calculate the MACD Line**:
- \[ \text{MACD Line} = \text{EMA}_{12} - \text{EMA}_{26} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
 
 2. **Calculate the Signal Line**:
- \[ \text{Signal Line} = \text{EMA}_{9} \text{ of the MACD Line} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 3. **Calculate the OsMA**:
  \[ \text{OsMA} = \text{MACD Line} - \text{Signal Line} \]
 
 These calculations require understanding of Exponential Moving Averages (EMA). An EMA is calculated as:
 
-\[ \text{EMA}_t = \left( \frac{Price_t - EMA_{t-1}}{N + 1} \right) + EMA_{t-1} \]
+<!-- formula-chart: ExponentialMovingAverage -->
+\[ \operatorname{EMA}_{n,t} = \operatorname{EMA}_{n,t-1}+\frac{2}{n+1}\cdot(C_t-\operatorname{EMA}_{n,t-1}) \]
+
+{% include indicator_chart.html id="ExponentialMovingAverage" length="12" %}
 
 Where:
 - \( Price_t \) is the closing price at time \( t \)

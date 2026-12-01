@@ -18,9 +18,7 @@ The formula to calculate TERP is designed to provide an estimated price of the s
 
 The formula for TERP is:
 
-```
-TERP = [(Number of Existing Shares * [Market Price](../m/market_price.md)) + (Number of New [Shares](../s/shares.md) * Subscription Price)] / (Number of Existing [Shares](../s/shares.md) + Number of New [Shares](../s/shares.md))
-```
+\[ TERP = [(\text{Number of Existing Shares} \cdot \text{Market Price}) + (\text{Number of New Shares} \cdot \text{Subscription Price})] / (\text{Number of Existing Shares} + \text{Number of New Shares}) \]
 
 Let's break down these variables:
 

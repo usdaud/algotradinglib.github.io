@@ -28,7 +28,10 @@ Several mathematical formulas can calculate the [correlation coefficient](../c/c
 
 Pearson's [correlation coefficient](../c/correlation_coefficient.md) (denoted as \( \[rho](../r/rho.md) \) or \( r \)) measures the [linear relationship](../l/linear_relationship.md) between two variables. It is calculated using the following formula:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ r = \frac{\sum{(x_i - \overline{x})(y_i - \overline{y})}}{\sqrt{\sum{(x_i - \overline{x})^2}\sum{(y_i - \overline{y})^2}}} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 where:
 - \( x_i \) and \( y_i \) are the individual data points of variables X and Y.
@@ -38,7 +41,17 @@ where:
 
 Spearman's rank [correlation coefficient](../c/correlation_coefficient.md) (denoted as \( \rho_s \) or \( r_s \)) measures the rank correlation between two variables. It is especially useful for non-linear relationships. The formula consists of the [covariance](../c/covariance.md) of the rank variables divided by the product of their standard deviations.
 
-\[ r_s = 1 - \frac{6 \sum d_i^2}{n(n^2 - 1)} \]
+<!-- formula-chart: spearman-rank -->
+\[ \rho_s=\operatorname{Corr}\left(\operatorname{rank}(X),\operatorname{rank}(Y)\right) \]
+
+{% include formula_chart.html id="spearman-rank" %}
+
+The rank-difference shortcut uses \(d_i\), the difference within each pair, and requires both samples to have distinct values. With ties, compute Pearson correlation on average ranks. [NIST rank correlation](https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/rankcorr.htm)
+
+<!-- formula-chart: RollingReturnSpearman -->
+\[ \rho_s=1-\frac{6\sum_{i=1}^{n} d_i^2}{n(n^2-1)} \]
+
+{% include indicator_chart.html id="RollingReturnSpearman" %}
 
 where:
 - \( d_i \) is the difference between the ranks of corresponding variables.

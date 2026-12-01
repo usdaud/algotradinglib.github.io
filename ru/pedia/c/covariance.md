@@ -6,7 +6,10 @@
 
 Ковариация математически определяется как:
 
+<!-- formula-chart: RollingReturnCovariance -->
 \[ \text{Cov}(X, Y) = \frac{\sum_{i=1}^{n} (X_i - \bar{X})(Y_i - \bar{Y})}{n-1} \]
+
+{% include indicator_chart.html id="RollingReturnCovariance" %}
 
 Где:
 
@@ -25,12 +28,17 @@
 ## Математические свойства
 
 1. **Симметрия:**
+ <!-- formula-chart: covariance-transformation -->
  \[ \text{Cov}(X, Y) = \text{Cov}(Y, X) \]
 
 2. **Линейность по каждому аргументу:**
  Для любых констант \(a\) и \(b\):
- \[ \text{Cov}(aX, bY) = ab \cdot \text{Cov}(X, Y) \]
- \[ \text{Cov}(X + a, Y + b) = \text{Cov}(X, Y) \]
+ <!-- formula-chart: covariance-transformation -->
+ \[ \operatorname{Cov}(aX,bY)=ab\,\operatorname{Cov}(X,Y) \]
+ <!-- formula-chart: covariance-transformation -->
+ \[ \operatorname{Cov}(X+c,Y+d)=\operatorname{Cov}(X,Y) \]
+
+{% include formula_chart.html id="covariance-transformation" %}
 
 3. **Единицы измерения:** Ковариация имеет единицы \(X\) умноженные на \(Y\). В отличие от коэффициента корреляции, она не имеет стандартизированной шкалы от -1 до 1.
 
@@ -40,9 +48,20 @@
 
 В теории портфеля, особенно в рамках эффективной границы Марковица, ковариация имеет ключевое значение для построения оптимального портфеля. Анализируя ковариации между доходностями различных активов, трейдеры могут минимизировать риск портфеля для заданного уровня ожидаемой доходности. Матрица ковариации, которая содержит ковариации между каждой парой активов в портфеле, используется для расчета дисперсии портфеля:
 
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \text{Cov}(R_i, R_j) \]
 
+{% include formula_chart.html id="portfolio-covariance" %}
+
 Где \( w_i \) — это вес \( i \)-го актива в портфеле, а \( R_i \) — доходность \( i \)-го актива.
+
+В примере с двумя активами задайте волатильности в процентах, а ковариацию — в квадратах долей единицы. Все три параметра относятся к одному интервалу доходности. Ковариация лежит в пределах от \(-\sigma_A\sigma_B\) до \(+\sigma_A\sigma_B\).
+
+<!-- formula-chart: portfolio-variance -->
+
+\[ \sigma_p^2 = w_A^2 \sigma_A^2 + (1-w_A)^2 \sigma_B^2 + 2 w_A (1-w_A) \sigma_{AB} \]
+
+{% include formula_chart.html id="portfolio-variance" %}
 
 ### Управление рисками
 

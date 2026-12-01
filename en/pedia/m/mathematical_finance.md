@@ -8,9 +8,11 @@ Mathematical [finance](../f/finance.md), also known as [quantitative finance](..
 The [Black-Scholes model](../b/black-scholes_model.md) is one of the most famous [mathematical models](../m/mathematical_models_in_trading.md) for pricing [options](../o/options.md) and other financial [derivatives](../d/derivatives.md). It provides a theoretical estimate of the price of European-style [options](../o/options.md) and is based on several assumptions including constant [volatility](../v/volatility.md) and the [log-normal distribution](../l/log-normal_distribution.md) of stock prices.
 
 #### The Black-Scholes Formula
-\[
-C(S, t) = S_0N(d_1) - Xe^{-rt}N(d_2)
-\]
+<!-- formula-chart: black-scholes-call -->
+
+\[ C=S_0\Phi(d_1)-Ke^{-r\tau}\Phi(d_2),\qquad \tau=T-t \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 Where:
 - \(d_1 = \frac{\ln(\frac{S_0}{X}) + (r + \frac{\sigma^2}{2})t}{\sigma\sqrt{t}}\)
 - \(d_2 = d_1 - \sigma\sqrt{t}\)
@@ -25,9 +27,11 @@ Where:
 The [binomial option pricing model](../b/binomial_option_pricing_model.md) is another discrete-time model for pricing [options](../o/options.md). Unlike the [Black-Scholes model](../b/black-scholes_model.md), it uses a simple tree of possible future stock prices constructed iteratively. This model is particularly useful for American [options](../o/options.md) where the holder has the right to [exercise](../e/exercise.md) the option at any time before expiration.
 
 #### The Binomial Formula
-\[
-C = \frac{1}{(1+r)^t} \left[ pC_u + (1-p)C_d \right]
-\]
+<!-- formula-chart: binomial-options -->
+
+\[ C=e^{-r\Delta t}\,[pC_u+(1-p)C_d],\qquad p=\frac{e^{r\Delta t}-d}{u-d} \]
+
+{% include formula_chart.html id="binomial-options" %}
 Where:
 - \(p = \frac{e^{r\[Delta](../d/delta.md) t} - d}{u - d}\)
 - \(u\) is the [factor](../f/factor.md) by which the price increases
@@ -37,50 +41,53 @@ Where:
 ## 2. Risk Management
 
 ### 2.1 Value at Risk (VaR)
-[Value](../v/value.md) at [Risk](../r/risk.md) is a statistical technique used to measure the [risk](../r/risk.md) of loss on a portfolio. This measure estimates the potential loss in [value](../v/value.md) of a portfolio over a defined period for a given [confidence interval](../c/confidence_interval.md).
 
-#### VaR Formula
-\[
-\text{VaR} = \Phi^{-1}(1 - \[alpha](../a/alpha.md)) \cdot \sigma_P \cdot \sqrt{T}
-\]
-Where:
-- \(\Phi^{-1}\) is the inverse of the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md)
-- \(\[alpha](../a/alpha.md)\) is the confidence level
-- \(\sigma_P\) is the portfolio's [standard deviation](../s/standard_deviation.md)
-- \(T\) is the [time horizon](../t/time_horizon.md)
+For this parametric example \(L_T\) is minus the sum of \(T\) independent equal-period returns. With normal returns of mean \(\mu\) and standard deviation \(\sigma\), the loss quantile at confidence level \(\alpha\) is
+
+<!-- formula-chart: normal-tail-risk -->
+
+\[ \operatorname{VaR}_\alpha(L_T)=-T\mu+\sqrt T\,\sigma\Phi^{-1}(\alpha) \]
+
+{% include formula_chart.html id="normal-tail-risk" %}
 
 ### 2.2 Conditional Value at Risk (CVaR)
-Conditional [Value](../v/value.md) at [Risk](../r/risk.md), also known as Expected [Shortfall](../s/shortfall.md), is a [risk](../r/risk.md) measure that provides an average of losses that occur beyond the VaR threshold. It is considered to be a more coherent measure of [risk](../r/risk.md) compared to VaR.
+Expected shortfall averages the worst \(1-\alpha\) fraction of losses. For a discrete loss distribution, the calculation may include part of the probability at the VaR threshold.
 
 #### CVaR Formula
-\[
-\text{CVaR} = \mathbb{E}[L | L \geq \text{VaR}]
-\]
-Where:
-- \(L\) is the [loss distribution](../l/loss_distribution.md)
-- \(\mathbb{E}[\cdot]\) denotes the [expected value](../e/expected_value.md)
+<!-- formula-chart: HistoricalTailRisk -->
+
+\[ \operatorname{ES}_{\alpha}(L)=\frac{1}{1-\alpha}\int_{\alpha}^1 \operatorname{VaR}_{u}(L)\,du \]
+
+{% include indicator_chart.html id="HistoricalTailRisk" %}
+
+Here \(L\) is the portfolio loss and \(\operatorname{VaR}_u(L)\) is its quantile of order \(u\).
 
 ## 3. Portfolio Optimization
 
 ### 3.1 Mean-Variance Optimization
 Introduced by [Harry Markowitz](../h/harry_markowitz.md) in 1952, [Mean-Variance Optimization](../m/mean-variance_optimization.md) is a quantitative tool used to construct portfolios that maximize [return](../r/return.md) for a given level of [risk](../r/risk.md). The [efficient frontier](../e/efficient_frontier.md) represents the set of optimal portfolios.
 
-#### Mean-Variance Optimization Formula
-\[
-\frac{\text{E}[R_P] - R_f}{\sigma_P}
-\]
-Where:
-- \(E[R_P]\) is the [expected return](../e/expected_return.md) of the portfolio
-- \(R_f\) is the [risk](../r/risk.md)-free rate
-- \(\sigma_P\) is the [standard deviation](../s/standard_deviation.md) of portfolio [return](../r/return.md)
+#### Tangency portfolio example
+
+The illustration finds a fully invested long-only portfolio that maximizes the Sharpe ratio. Let \(\mu\) be expected returns, \(\Sigma\) their covariance matrix, and \(r_f\) the risk-free rate for the same period.
+
+<!-- formula-chart: long-only-tangency -->
+
+\[ \max_{w_i\ge0,\;\sum_i w_i=1}\frac{w^\top\mu-r_f}{\sqrt{w^\top\Sigma w}} \]
+
+{% include formula_chart.html id="long-only-tangency" %}
 
 ### 3.2 Capital Asset Pricing Model (CAPM)
 CAPM is a model used to determine the theoretical [expected return](../e/expected_return.md) on an [asset](../a/asset.md) based on its [systematic risk](../s/systematic_risk.md). It is widely used to price risky securities and to calculate the [cost of capital](../c/cost_of_capital.md).
 
 #### CAPM Formula
+<!-- formula-chart: capm -->
 \[
 E[R_i] = R_f + \beta_i (E[R_m] - R_f)
 \]
+
+{% include formula_chart.html id="capm" %}
+
 Where:
 - \(E[R_i]\) is the [expected return](../e/expected_return.md) of the [asset](../a/asset.md)
 - \(R_f\) is the [risk](../r/risk.md)-free rate
@@ -93,9 +100,11 @@ Where:
 ARIMA models are used to understand and predict future points in a [time series](../t/time_series.md). They are particularly suited to datasets with trends and are characterized by parameters p, d, and q.
 
 #### ARIMA Model
-\[
-ARIMA(p, d, q)
-\]
+<!-- formula-chart: ArimaForecast -->
+
+\[ \mathrm{ARIMA}(p,d,q) \]
+
+{% include indicator_chart.html id="ArimaForecast" %}
 Where:
 - \(p\) is the number of lag observations included in the model
 - \(d\) is the degree of differencing
@@ -105,9 +114,10 @@ Where:
 [GARCH models](../g/garch_models.md) are used to estimate the [volatility](../v/volatility.md) of returns in [financial markets](../f/financial_market.md). The model captures the time-varying [volatility](../v/volatility.md) by including past variances and past errors.
 
 #### GARCH Model
-\[
-\sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2
-\]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \alpha_0 + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 Where:
 - \(\sigma_t^2\) is the conditional variance
 - \(\alpha_0\), \(\alpha_1\), \(\beta_1\) are the coefficients
@@ -116,27 +126,32 @@ Where:
 ## 5. Stochastic Calculus
 
 ### 5.1 Itô's Lemma
-Itô's Lemma is a fundamental result in [stochastic calculus](../s/stochastic_calculus.md), which is used to determine the differential of a function of a stochastic process. It is particularly useful for option pricing.
 
-#### Itô's Lemma
-If \(X_t\) is a function of a stochastic process \(Y_t\), then:
-\[
-dX_t = \left( \frac{\partial X}{\partial t} + \frac{\partial X}{\partial Y} \mu_t + \frac{1}{2} \frac{\partial^2 X}{\partial Y^2} \sigma_t^2 \right) dt + \frac{\partial X}{\partial Y} \sigma_t dW_t
-\]
-Where:
-- \(\mu_t\) and \(\sigma_t\) are the drift and [volatility](../v/volatility.md)
-- \(dW_t\) is the Wiener process
+Let the process satisfy the stochastic differential equation below. For a function with one time derivative and two spatial derivatives, Itô’s formula gives its differential.
+
+<!-- formula-chart: geometric-sde-path -->
+
+\[ dX_t=a(X_t,t)\,dt+b(X_t,t)\,dW_t \]
+
+<!-- formula-chart: geometric-sde-path -->
+
+\[ df(X_t,t)=\left(f_t+a f_x+\tfrac12 b^2 f_{xx}\right)dt+b f_x\,dW_t \]
+
+Taking \(f(x)=\ln x\) for the positive price process \(S_t\) gives the following log-price equation. The term \(-\sigma^2/2\) changes the drift of the logarithm.
+
+<!-- formula-chart: geometric-sde-path -->
+
+\[ d\ln S_t=(\mu-\tfrac12\sigma^2)\,dt+\sigma\,dW_t \]
+
+{% include formula_chart.html id="geometric-sde-path" %}
 
 ### 5.2 Martingales
-A martingale is a stochastic process that represents a fair game, where the conditional expectation of the next [value](../v/value.md), given all previous values, is equal to the [present value](../p/present_value.md).
 
-#### Martingale Definition
-\[
-\mathbb{E}[X_{t+1} | \mathcal{F}_t] = X_t
-\]
-Where:
-- \(\mathcal{F}_t\) is the filtration or information up to time \(t\)
-- \(X_t\) is the [value](../v/value.md) of the process at time \(t\)
+A martingale has conditional expected future value equal to its current value. Brownian motion in the chart is one example, since its future increments are independent of the past and have zero mean.
+
+<!-- formula-chart: geometric-sde-path -->
+
+\[ \mathbb E[W_{t+h}\mid\mathcal F_t]=W_t,\qquad h\ge0 \]
 
 ## 6. Computational Methods
 

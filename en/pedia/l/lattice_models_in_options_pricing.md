@@ -8,27 +8,25 @@ The binomial [options](../o/options.md) pricing model, introduced by John Cox, S
 
 ### Model Construction
 
-In a binomial model, the price of the [underlying asset](../u/underlying_asset.md) can either move up or down by specific factors, `u` (up [factor](../f/factor.md)) and `d` (down [factor](../f/factor.md)), over each discrete time step, `Δt`. The probabilities of these movements are `p` (probability of an upward move) and `(1-p)` (probability of a downward move).
+Divide the time to maturity \(T\) into \(N\) equal steps. Each node branches to two stock prices by multiplying its current price by \(u\) or \(d\). The factors depend on volatility \(\sigma\).
 
-The factors `u` and `d` can be determined based on the [volatility](../v/volatility.md) `σ` and the length of the time step `Δt`:
+<!-- formula-chart: lattice-options -->
 
-\[ u = e^{σ \sqrt{Δt}} \]
-\[ d = e^{-σ \sqrt{Δt}} \]
+\[ \Delta t=T/N,\qquad u=e^{\sigma\sqrt{\Delta t}},\qquad d=u^{-1} \]
 
-The probability `p` of an upward movement in a [risk](../r/risk.md)-[neutral](../n/neutral.md) world is given by:
+The continuously compounded risk-free rate \(r\) and dividend yield \(q\) determine the risk-neutral growth factor. For positive volatility the growth factor must lie strictly between \(d\) and \(u\).
 
-\[ p = \frac{e^{rΔt} - d}{u - d} \]
+<!-- formula-chart: lattice-options -->
 
-Where `r` is the [risk](../r/risk.md)-free rate.
+\[ p_u=\frac{e^{(r-q)\Delta t}-d}{u-d},\qquad p_d=1-p_u \]
 
 ### Valuation Process
 
-1. **Lattice Construction**: Start by creating a multi-period tree where each node represents a possible price of the [underlying asset](../u/underlying_asset.md) at a specific time.
-2. **Option [Value](../v/value.md) Calculation**: Work backwards from the terminal nodes ([maturity](../m/maturity.md)) of the tree to calculate the [value](../v/value.md) of the option at each node.
-3. **Payoff at [Maturity](../m/maturity.md)**: The [value](../v/value.md) at each terminal node is the payoff from the option (e.g., for a [call option](../c/call_option.md), \( \max(S_T - K, 0) \), where \( S_T \) is the [underlying asset](../u/underlying_asset.md) price at [maturity](../m/maturity.md) and \( K \) is the [strike price](../s/strike_price.md)).
-4. **Discounted [Expected Value](../e/expected_value.md)**: The [value](../v/value.md) at each preceding node is the discounted expected option [value](../v/value.md), considering the probabilities of moving to adjacent nodes in the next period.
+Index nodes by time step \(i\) and number of up moves \(j\). At maturity use the payoff \(g(S)\), which is \(\max(S-K,0)\) for a call or \(\max(K-S,0)\) for a put. Then apply discounted expectation at each earlier node.
 
-\[ V_i = e^{-rΔt} [p V_{i+1} + (1-p) V_{i-1}] \]
+<!-- formula-chart: lattice-options -->
+
+\[ V_{i,j}=e^{-r\Delta t}\bigl(p_uV_{i+1,j+1}+p_dV_{i+1,j}\bigr) \]
 
 ### Advantages and Disadvantages
 
@@ -42,41 +40,27 @@ Where `r` is the [risk](../r/risk.md)-free rate.
 
 ## Trinomial Model
 
-The trinomial [options](../o/options.md) pricing model is an extension of the binomial model that considers three possible price movements: up, down, and [unchanged](../u/unchanged.md). This model offers more accuracy and stability compared to the binomial model, particularly when dealing with large time steps.
+A recombining trinomial step can be built by grouping two half-length Cox–Ross–Rubinstein steps. The price goes up after two up moves, goes down after two down moves, and returns to the same level after one move of each kind.
 
-### Model Construction
+<!-- formula-chart: lattice-options -->
 
-In a trinomial model, the price of the [underlying asset](../u/underlying_asset.md) can move up by a [factor](../f/factor.md) `u`, down by a [factor](../f/factor.md) `d`, or remain [unchanged](../u/unchanged.md) by a [factor](../f/factor.md) `m` (usually set to 1).
+\[ h=\Delta t/2,\qquad u=e^{\sigma\sqrt{2\Delta t}},\qquad m=1,\qquad d=u^{-1} \]
 
-\[ u = e^{σ \sqrt{2Δt}} \]
-\[ d = e^{-σ \sqrt{2Δt}} \]
-\[ m = 1 \]
+<!-- formula-chart: lattice-options -->
 
-The [risk-neutral probabilities](../r/risk-neutral_probabilities.md) `p_u`, `p_d`, and `p_m` for up, down, and [unchanged](../u/unchanged.md) movements, respectively, are defined as:
+\[ p_h=\frac{e^{(r-q)h}-e^{-\sigma\sqrt{h}}}{e^{\sigma\sqrt{h}}-e^{-\sigma\sqrt{h}}},\qquad(p_u,p_m,p_d)=\bigl(p_h^2,2p_h(1-p_h),(1-p_h)^2\bigr) \]
 
-\[ p_u = \frac{1}{2} \left( \frac{λ^2 + λ}{2} + λ + 1 \right) \]
-\[ p_d = \frac{1}{2} \left( \frac{λ^2 + λ}{2} - λ \right) \]
-\[ p_m = 1 - p_u - p_d \]
+Index a node by time step \(i\) and its displacement \(j\) from the initial stock price. The middle branch retains \(j\). American exercise is evaluated at the dates of the full steps.
 
-where \( λ = \frac{rΔt}{σ\sqrt{2Δt}} \).
+<!-- formula-chart: lattice-options -->
 
-### Trinomial Tree Valuation
+\[ V_{i,j}=e^{-r\Delta t}\bigl(p_uV_{i+1,j+1}+p_mV_{i+1,j}+p_dV_{i+1,j-1}\bigr) \]
 
-1. **Build the Tree**: Create a trinomial tree over the option's life.
-2. **Compute Payoffs**: Determine the payoff at each final node.
-3. **Backward Induction**: Move backwards from [maturity](../m/maturity.md) to the present, computing the discounted expected option [value](../v/value.md) at each step.
-
-\[ V_i = e^{-rΔt} [p_u V_{i+1,u} + p_m V_{i,m} + p_d V_{i+1,d}] \]
+{% include formula_chart.html id="lattice-options" %}
 
 ### Pros and Cons
 
-**Pros:**
-- **Reduced Error**: By including an additional price state, the model provides a closer approximation to continuous processes.
-- **Stability**: More stable and accurate compared to the binomial model, especially in approximating high [volatility](../v/volatility.md).
-
-**Cons:**
-- **Complexity**: More complex to implement and visualize compared to the binomial model.
-- **Computational [Expense](../e/expense.md)**: Slightly more computationally demanding due to the additional state.
+This construction gives the same European option price as a binomial tree with twice as many steps. For American options it checks exercise on the full-step dates. Each full step has three branches, and the recombining tree still grows only linearly in the number of nodes per date.
 
 ## Extensions to Lattice Models
 
@@ -88,12 +72,13 @@ Both the binomial and trinomial models require proper calibration of [volatility
 
 Lattice models are particularly well-suited for valuing American [options](../o/options.md), which can be exercised at any time before [maturity](../m/maturity.md). The algorithm checks at each node whether [early exercise](../e/early_exercise.md) yields a higher [value](../v/value.md) than holding the option.
 
+<!-- formula-chart: lattice-options -->
+
+\[ V^{\mathrm{Am}}_{i,j}=\max\bigl(g(S_{i,j}),e^{-r\Delta t}\mathbf E^{\mathbb Q}[V_{i+1}^{\mathrm{Am}}\mid S_{i,j}]\bigr) \]
+
 ### Dividend-Paying Stocks
 
-Adjustments can be made to lattice models to incorporate dividends. For discrete dividends, the [underlying](../u/underlying.md) stock price is reduced by the [dividend](../d/dividend.md) amount at the [ex-dividend](../e/ex-dividend.md) date. For continuous dividends, the stock price evolution [factor](../f/factor.md) accounts for the [dividend yield](../d/dividend_yield.md) `δ`.
-
-\[ u = e^{(σ - δ) \sqrt{Δt}} \]
-\[ d = e^{-(σ + δ) \sqrt{Δt}} \]
+For a continuous dividend yield \(q\), use the branch probabilities above with the growth rate \(r-q\). Discount option cash flows at \(r\). A fixed cash dividend instead requires adjusting the stock price at its ex-dividend date.
 
 ## Practical Applications and Software
 

@@ -25,7 +25,7 @@ The delinquency rate can be calculated in various ways depending on the specific
 ### Example Calculation:
 Consider a [bank](../b/bank.md) with 10,000 loans in its portfolio. If 500 of these loans are [delinquent](../d/delinquent.md), the delinquency rate would be:
 
-\[ \text{Delinquency Rate} = \left( \frac{500}{10000} \right) \times 100 = 5\% \]
+\[ \text{Delinquency Rate} = \left( \frac{500}{10000} \right) \times 100\% = 5\% \]
 
 ## Factors Affecting Delinquency Rates
 

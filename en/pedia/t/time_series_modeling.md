@@ -25,7 +25,7 @@ ARIMA is one of the most popular models for [time series forecasting](../t/time_
 - **Moving Average (MA)**: A model that uses the dependency between an observation and a residual error from a moving average model applied to lagged observations.
 
 The ARIMA model can be defined as:
-\[ ARIMA(p,d,q) \]
+\(ARIMA(p,d,q)\)
 where:
 - \( p \) is the number of lag observations in the model (AR part).
 - \( d \) is the number of times that the raw observations are differenced (I part).
@@ -34,7 +34,7 @@ where:
 ### Seasonal ARIMA (SARIMA)
 
 SARIMA extends ARIMA to support [seasonality](../s/seasonality.md):
-\[ SARIMA(p,d,q)(P,D,Q)_s \]
+\(SARIMA(p,d,q)(P,D,Q)_s\)
 where:
 - \( P \), \( D \), and \( Q \) are the seasonal counterparts of AR, I, and MA.
 - \( s \) is the periodicity of the [seasonality](../s/seasonality.md).

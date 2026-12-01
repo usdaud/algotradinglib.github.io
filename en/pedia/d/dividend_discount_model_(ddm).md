@@ -8,7 +8,10 @@ At its core, DDM is built upon the [present value](../p/present_value.md) formul
 
 The basic DDM formula is articulated as:
 
-\[ P_0 = \frac{D_1}{(1 + r)^1} + \frac{D_2}{(1 + r)^2} + \ldots + \frac{D_n}{(1 + r)^n} \]
+<!-- formula-chart: finite-dividend-stream -->
+\[ P_0=\sum_{t=1}^{n}\frac{D_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="finite-dividend-stream" model="discounted-cash-flow-value" inputs='{"valuationCashFlows":[1,1.2,1.5,1.8,2]}' %}
 
 Where:
 - \( P_0 \) = [Present value](../p/present_value.md) of the stock
@@ -21,7 +24,8 @@ Where:
 
 The most widely recognized form of DDM is the [Gordon Growth Model](../g/gordon_growth_model.md) (GGM), which assumes that dividends [will](../w/will.md) grow at a constant rate \( g \). This simplifies the basic DDM formula, particularly for mature companies with stable [dividend](../d/dividend.md) [growth rates](../g/growth_rates_in_trading.md).
 
-\[ P_0 = \frac{D_0 \cdot (1 + g)}{r - g} = \frac{D_1}{r - g} \]
+<!-- formula-chart: constant-dividend-growth -->
+\[ P_0=\frac{D_0(1+g)}{r-g}=\frac{D_1}{r-g},\quad r>g \]
 
 Where:
 - \( D_0 \) = Most recent [dividend](../d/dividend.md) paid
@@ -33,7 +37,10 @@ Where:
 
 The Multi-Stage DDM is beneficial for valuing companies that do not fit the assumption of constant [dividend](../d/dividend.md) growth. Companies often experience different growth phases: initial high growth, transition, and then steady-state growth. The Multi-Stage DDM accommodates these varying [growth rates](../g/growth_rates_in_trading.md) in distinct phases:
 
-\[ P_0 = \sum_{t=1}^{T} \frac{D_t}{(1+r)^t} + \frac{P_T}{(1+r)^T} \]
+<!-- formula-chart: dividend-stream-and-sale -->
+\[ P_0=\sum_{t=1}^{T}\frac{D_t}{(1+r)^t}+\frac{P_T}{(1+r)^T} \]
+
+{% include formula_chart.html id="dividend-stream-and-sale" model="discounted-cash-flow-value" inputs='{"valuationCashFlows":[2,2.2,2.4,2.6,2.8],"valuationTerminalValue":50,"discountRate":8}' %}
 
 Where:
 - \( T \) = Time when the growth rate stabilizes
@@ -43,7 +50,8 @@ Where:
 
 The H-Model is a hybrid that assumes a high initial growth rate that linearly declines to a stable long-term growth rate. This model is particularly useful for firms transitioning from high growth to a more mature phase.
 
-\[ P_0 = \frac{D_0 \cdot (1+g_L)}{r - g_L} + \frac{D_0 \cdot H \cdot (g_S - g_L)}{r - g_L} \]
+<!-- formula-chart: h-model-value -->
+\[ P_0=\frac{D_0(1+g_L)}{r-g_L}+\frac{D_0H(g_S-g_L)}{r-g_L} \]
 
 Where:
 - \( g_L \) = Long-term growth rate
@@ -80,18 +88,21 @@ Algorithmic traders [leverage](../l/leverage.md) financial models like the DDM w
 
 Johnson & Johnson is a suitable candidate for applying the [Gordon Growth Model](../g/gordon_growth_model.md) due to its consistent [dividend](../d/dividend.md) [payment](../p/payment.md) history and predictable growth patterns. Analysts could use J&J’s historical [dividend](../d/dividend.md) data and estimated [growth rates](../g/growth_rates_in_trading.md) to determine the current [intrinsic value](../i/intrinsic_value.md) using DDM.
 
-GGM Application on J&J’s Stock:
+Illustrative assumptions for J&J
 - Recent [Dividend](../d/dividend.md) (\( D_0 \)): $4.04
 - Growth Rate (\( g \)): 5%
 - Required [Rate of Return](../r/rate_of_return.md) (\( r \)): 7%
 
-\[ P_0 = \frac{4.04 \cdot (1 + 0.05)}{0.07 - 0.05} = \frac{4.242}{0.02} = \$212.1 \]
+<!-- formula-chart: constant-dividend-growth -->
+\[ P_0=\frac{4.04(1+0.05)}{0.07-0.05}=\$212.10 \]
+
+{% include formula_chart.html id="constant-dividend-growth" model="dividend-growth-value" inputs='{"dividendLastPaid":4.04,"dividendStableGrowth":5,"dividendHighGrowthYears":0,"dividendDiscountRate":7}' %}
 
 ### Procter & Gamble (P&G)
 
 Procter & Gamble can be assessed using the Multi-Stage DDM given its transitional growth phases. Early higher [dividend](../d/dividend.md) [growth rates](../g/growth_rates_in_trading.md) followed by stabilization make P&G an ideal candidate.
 
-Multi-Stage DDM for P&G:
+Illustrative assumptions for P&G
 - [Dividend](../d/dividend.md) (\( D_0 \)): $3.16
 - High Growth Period (next 5 years): 6%
 - Long-Term Growth Rate: 3%
@@ -99,7 +110,10 @@ Multi-Stage DDM for P&G:
 
 1. High-growth Phase: First 5 years
 
-\[ \sum_{t=1}^{5} \frac{D_t}{(1+r)^t} + \frac{D_5 \cdot (1+g_{L})}{(r - g_{L}) \cdot (1+r)^5} \]
+<!-- formula-chart: dividend-growth-value -->
+\[ P_0=\sum_{t=1}^5\frac{D_t}{(1+r)^t}+\frac{D_5(1+g_L)}{(r-g_L)(1+r)^5},\qquad D_t=3.16(1.06)^t \]
+
+{% include formula_chart.html id="dividend-growth-value" %}
 
 ### H-Model Application
 
@@ -110,7 +124,10 @@ Consider a tech company initially experiencing rapid growth which is expected to
 - Required [Rate of Return](../r/rate_of_return.md): 9%
 - Transition Half-life (\( H \)): 3 years
 
+<!-- formula-chart: h-model-value -->
 \[ P_0 = \frac{1.50 \cdot (1+0.03)}{0.09 - 0.03} + \frac{1.50 \cdot 3 \cdot (0.10 - 0.03)}{0.09 - 0.03} \]
+
+{% include formula_chart.html id="h-model-value" model="dividend-growth-value" inputs='{"dividendValuationMethod":"dividendHModel","dividendLastPaid":1.5,"dividendInitialGrowth":10,"dividendStableGrowth":3,"dividendHighGrowthYears":6,"dividendDiscountRate":9}' %}
 
 ## Advanced Topics and Considerations
 

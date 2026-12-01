@@ -8,7 +8,11 @@
 
 Mathematically, WAL is calculated as:
 
+<!-- formula-chart: principal-weighted-life -->
+
 \[ \text{WAL} = \sum \left( \frac{P_t \times t}{P_{\text{total}}} \right) \]
+
+{% include formula_chart.html id="principal-weighted-life" model="weighted-observations" inputs='{"weightedValues":[1,2,3,4],"weightedMasses":[1000,2000,3000,4000],"weightedObservation":4}' %}
 
 where:
 - \( P_t \) is the [principal](../p/principal.md) [repayment](../r/repayment.md) in period \( t \),
@@ -51,15 +55,21 @@ Assign each [principal](../p/principal.md) [payment](../p/payment.md) to a speci
 ### Step 3: Calculate the Period Weights
 Multiply each [principal](../p/principal.md) [payment](../p/payment.md) by the time period in which it is received. This provides the [weighted](../w/weighted.md) [value](../v/value.md) of each [payment](../p/payment.md).
 
-\[ \text{[Weighted](../w/weighted.md) [Value](../v/value.md)} = P_t \times t \]
+<!-- formula-chart: principal-weighted-life -->
+
+\[ \text{Weighted Value} = P_t \times t \]
 
 ### Step 4: Sum the Weighted Values
 Sum the [weighted](../w/weighted.md) values of all the payments.
 
-\[ \text{Sum of [Weighted](../w/weighted.md) Values} = \sum (P_t \times t) \]
+<!-- formula-chart: principal-weighted-life -->
+
+\[ \text{Sum of Weighted Values} = \sum (P_t \times t) \]
 
 ### Step 5: Divide by Total Principal
 Divide the sum of the [weighted](../w/weighted.md) values by the total [principal](../p/principal.md) amount outstanding.
+
+<!-- formula-chart: principal-weighted-life -->
 
 \[ \text{WAL} = \frac{\sum (P_t \times t)}{P_{\text{total}}} \]
 
@@ -78,13 +88,25 @@ Suppose an MBS has the following scheduled [principal](../p/principal.md) repaym
 2. **Assign Time Periods**:
  - Periods: 1, 2, 3, 4 months
 3. **Calculate Period Weights**:
- - [Weighted](../w/weighted.md) [Value](../v/value.md): \[ (1,000 \times 1) + (2,000 \times 2) + (3,000 \times 3) + (4,000 \times 4) \]
- - [Weighted](../w/weighted.md) [Value](../v/value.md): \[ 1,000 + 4,000 + 9,000 + 16,000 = 30,000 \]
+ - [Weighted](../w/weighted.md) [Value](../v/value.md):
+
+<!-- formula-chart: principal-weighted-life -->
+
+\[ (1,000 \times 1) + (2,000 \times 2) + (3,000 \times 3) + (4,000 \times 4) \]
+ - [Weighted](../w/weighted.md) [Value](../v/value.md):
+
+<!-- formula-chart: principal-weighted-life -->
+
+\[ 1,000 + 4,000 + 9,000 + 16,000 = 30,000 \]
 4. **Sum [Weighted](../w/weighted.md) Values**:
  - Sum of [Weighted](../w/weighted.md) Values: $30,000
 5. **Divide by Total [Principal](../p/principal.md)**:
  - Total [Principal](../p/principal.md): $10,000
- - WAL: \[ \frac{30,000}{10,000} = 3 \] months.
+ - WAL:
+
+<!-- formula-chart: principal-weighted-life -->
+
+\[ \frac{30,000}{10,000} = 3 \] months.
 
 Thus, the WAL of the MBS is 3 months.
 

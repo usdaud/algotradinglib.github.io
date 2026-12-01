@@ -2,6 +2,8 @@
 
 The Aroon [Oscillator](../o/oscillator.md) is a popular technical [indicator](../i/indicator.md) used in stock trading and financial [market](../m/market.md) analysis. Developed by Tushar Chande in 1995, the Aroon [Oscillator](../o/oscillator.md) is designed to measure the strength and direction of a [trend](../t/trend.md). The term "Aroon" is derived from the Sanskrit word for "Dawn," symbolizing the beginning of a new [trend](../t/trend.md) or the end of an existing one. The Aroon [Oscillator](../o/oscillator.md) combines two separate indicators—Aroon Up and Aroon Down—to give traders a comprehensive view of the [market](../m/market.md)’s [momentum](../m/momentum.md).
 
+{% include indicator_chart.html id="AroonOscillator" %}
+
 ## The Components of the Aroon Oscillator
 
 The Aroon [Oscillator](../o/oscillator.md) itself is derived from two Aroon indicators:
@@ -11,7 +13,10 @@ The Aroon [Oscillator](../o/oscillator.md) itself is derived from two Aroon indi
 
 Both indicators oscillate between 0 and 100. The Aroon [Oscillator](../o/oscillator.md) is calculated by subtracting the Aroon Down [value](../v/value.md) from the Aroon Up [value](../v/value.md):
 
-\[ \text{Aroon [Oscillator](../o/oscillator.md)} = \text{Aroon Up} - \text{Aroon Down} \]
+<!-- formula-chart: AroonOscillator -->
+
+\[ \mathrm{AroonOsc}=\mathrm{Aroon}_{\mathrm{up}}-\mathrm{Aroon}_{\mathrm{down}} \]
+
 
 The resulting [value](../v/value.md) of the Aroon [Oscillator](../o/oscillator.md) also oscillates between -100 and 100, providing a metric to gauge the strength and direction of a [trend](../t/trend.md).
 
@@ -19,24 +24,36 @@ The resulting [value](../v/value.md) of the Aroon [Oscillator](../o/oscillator.m
 
 To understand how the Aroon [Oscillator](../o/oscillator.md) works, it's vital to break down the calculations that underpin it:
 
-### Aroon Up and Aroon Down
+### Aroon Up / Aroon Down
 
-- **Aroon Up Calculation**:
- \[ \text{Aroon Up} = \left( \frac{n - \text{periods since highest high}}{n} \right) \times 100 \]
- where \( n \) is the number of periods.
+Here \(n\) is the maximum age of an extreme. Search the current candle and the preceding \(n\) candles.
 
-- **Aroon Down Calculation**:
- \[ \text{Aroon Down} = \left( \frac{n - \text{periods since lowest low}}{n} \right) \times 100 \]
+{% include indicator_chart.html id="Aroon" %}
+
+<!-- formula-chart: Aroon -->
+
+\[ \mathrm{Aroon}_{\mathrm{up}}=100\cdot\frac{n-h}{n} \]
+
+<!-- formula-chart: Aroon -->
+
+\[ \mathrm{Aroon}_{\mathrm{down}}=100\cdot\frac{n-l}{n} \]
+
+The variables \(h\) and \(l\) are the ages of the latest highest high and lowest low.
 
 ### Aroon Oscillator Calculation
 
 Once the Aroon Up and Aroon Down values are established, they are combined into the Aroon [Oscillator](../o/oscillator.md):
 
-\[ \text{Aroon [Oscillator](../o/oscillator.md)} = \text{Aroon Up} - \text{Aroon Down} \]
+<!-- formula-chart: AroonOscillator -->
+
+\[ \mathrm{AroonOsc}=\mathrm{Aroon}_{\mathrm{up}}-\mathrm{Aroon}_{\mathrm{down}} \]
+
 
 For example, if the Aroon Up [value](../v/value.md) is 70 and the Aroon Down [value](../v/value.md) is 30, the Aroon [Oscillator](../o/oscillator.md) [will](../w/will.md) be:
 
-\[ \text{Aroon [Oscillator](../o/oscillator.md)} = 70 - 30 = 40 \]
+<!-- formula-inputs: {"inputs":{"U":70,"D":30}} -->
+
+\[ \mathrm{AroonOsc}=U-D \]
 
 ## Interpretation of the Aroon Oscillator
 

@@ -26,7 +26,11 @@ WACR агрегирует кредитные рейтинги отдельных
  Сумма взвешенных рейтингов масштабируется по сумме весов для получения WACR.
 
 Формула WACR может быть представлена следующим образом:
-\[ \text{WACR} = \sum \left( \text{Кредитный рейтинг}\, Security_i \times \text{Вес}_i \right) \]
+<!-- formula-chart: weighted-credit-score -->
+
+\[ \mathrm{WACR}=\frac{\sum_{i=1}^{n}w_i c_i}{\sum_{i=1}^{n}w_i} \]
+
+{% include formula_chart.html id="weighted-credit-score" model="weighted-observations" inputs='{"weightedValues":[5,6,8],"weightedMasses":[50,30,20],"weightedObservation":3}' %}
 где \( \sum \text{Вес}_i = 1 \).
 
 ### Пример расчёта

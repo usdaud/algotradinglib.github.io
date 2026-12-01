@@ -8,13 +8,17 @@ A unit root in a [time series](../t/time_series.md) refers to a characteristic w
 
 Mathematically, a [time series](../t/time_series.md) \( y_t \) is said to have a unit root if it can be expressed as:
 
+<!-- formula-chart: ar1-sample-path -->
 \[ y_t = y_{t-1} + \epsilon_t \]
 
 where \( \epsilon_t \) is a [white noise](../w/white_noise_in_trading.md) [error term](../e/error_term.md) with mean zero and constant variance.
 
 In a more general form, an autoregressive process of [order](../o/order.md) one, AR(1), is given by:
 
-\[ y_t = \[rho](../r/rho.md) y_{t-1} + \epsilon_t \]
+<!-- formula-chart: ar1-sample-path -->
+\[ y_t=c+\rho y_{t-1}+\varepsilon_t \]
+
+{% include formula_chart.html id="ar1-sample-path" %}
 
 If \( \[rho](../r/rho.md) = 1 \), the series has a unit root and is non-stationary.
 
@@ -37,7 +41,19 @@ The Augmented Dickey-Fuller test extends the Dickey-Fuller test to account for h
 
 The ADF test involves estimating the following regression:
 
-\[ \Delta y_t = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) t + \[gamma](../g/gamma.md) y_{t-1} + \sum_{i=1}^{p} \delta_i \[Delta](../d/delta.md) y_{t-i} + \epsilon_t \]
+<!-- formula-chart: adf-unit-root-test -->
+\[ \Delta y_t=d_t+\gamma y_{t-1}+\sum_{i=1}^{p}\delta_i\Delta y_{t-i}+\varepsilon_t \]
+
+Choose the deterministic term \(d_t\). It can be zero, a constant or a constant plus a linear trend. A lag order of zero gives the Dickey–Fuller regression. The test has a unit root as its null hypothesis.
+
+{% include formula_chart.html id="adf-unit-root-test" %}
+
+<!-- formula-chart: RollingAdfTest -->
+
+\[ \tau_{\mathrm{ADF}}=\frac{\widehat\gamma}{\operatorname{SE}(\widehat\gamma)},\qquad H_0:\gamma=0 \]
+
+
+{% include indicator_chart.html id="RollingAdfTest" %}
 
 where \( \[Delta](../d/delta.md) y_t \) is the first difference of \( y_t \), \( t \) is the time [trend](../t/trend.md), and \( p \) is the number of lagged difference terms.
 
@@ -45,30 +61,57 @@ The [null hypothesis](../n/null_hypothesis.md) (\( H_0 \)) is that there is a un
 
 ### 2. Phillips-Perron (PP) Test
 
-The Phillips-Perron test is another tool for testing the [unit root hypothesis](../u/unit_root_hypothesis.md). Unlike the ADF test, the PP test accounts for serial [correlation](../c/correlation.md) and [heteroskedasticity](../h/heteroskedasticity.md) in the error terms without adding lagged difference terms. It modifies the Dickey-Fuller test [statistics](../s/statistics.md) to account for these issues.
+The Phillips–Perron test starts from a Dickey–Fuller regression of the change in the series on its previous level. The deterministic term \(d_t\) can be zero, an intercept or an intercept and a linear trend. The null is a unit root.
 
-The test essentially adjusts the t-statistic of the \(\[gamma](../g/gamma.md)\) coefficient in the Dickey-Fuller regression.
+<!-- formula-chart: pp-unit-root-test -->
+
+\[ \Delta y_t=d_t+\gamma y_{t-1}+e_t,\qquad H_0:\gamma=0 \]
+
+<!-- formula-chart: pp-unit-root-test -->
+
+\[ Z_\tau=\sqrt{\frac{\widehat c_0}{\widehat\lambda^2}}\,\tau-\frac{\widehat\lambda^2-\widehat c_0}{2\sqrt{\widehat\lambda^2}}\frac{n\,\operatorname{SE}(\widehat\gamma)}{s},\qquad \tau=\frac{\widehat\gamma}{\operatorname{SE}(\widehat\gamma)} \]
+
+<!-- formula-chart: pp-unit-root-test -->
+
+\[ \widehat c_j=\frac{1}{n}\sum_{t=j+1}^{n}\widehat e_t\widehat e_{t-j},\qquad \widehat\lambda^2=\widehat c_0+2\sum_{j=1}^{L}\left(1-\frac{j}{L+1}\right)\widehat c_j \]
+
+The correction uses the regression residuals \(\widehat e_t\). Here \(n\) is the number of observations in the regression, \(s\) is the residual standard error and \(L\) is the number of lags in the Bartlett estimate. A statistic below the MacKinnon critical value rejects the unit-root null. [Phillips–Perron reference implementation](https://bashtage.github.io/arch/_modules/arch/unitroot/unitroot.html#PhillipsPerron)
+
+{% include formula_chart.html id="pp-unit-root-test" %}
+
+{% include indicator_chart.html id="RollingPpTest" %}
 
 ### 3. KPSS Test
 
-In contrast to the ADF and PP tests, the Kwiatkowski-Phillips-Schmidt-Shin (KPSS) test has stationarity as the [null hypothesis](../n/null_hypothesis.md) (\( H_0 \)) and a unit root as the alternative hypothesis (\( H_1 \)).
+Remove an intercept or a linear trend from the series and form the cumulative sums \(S_t\) of the residuals \(\widehat e_t\). The estimated long-run variance \(\widehat s^2\) uses Bartlett weights. The selected stationarity null is rejected when the statistic is above the critical value.
 
-The KPSS test involves estimating the following regression:
+<!-- formula-chart: kpss-stationarity-test -->
 
-\[ y_t = \beta_0 + \beta_1 t + u_t + \epsilon_t \]
+\[ \operatorname{KPSS}=\frac{\sum_{t=1}^{n}S_t^2}{n^2\widehat s^2},\qquad S_t=\sum_{j=1}^{t}\widehat e_j \]
 
-where \( u_t \) is a random walk: \( u_t = u_{t-1} + v_t \) with \( v_t \sim iid(0, \sigma^2) \). The test statistic is based on the residuals from this regression.
+{% include formula_chart.html id="kpss-stationarity-test" %}
+
+{% include indicator_chart.html id="RollingKpssTest" %}
 
 ### 4. Zivot-Andrews Test
 
-The Zivot-Andrews test is used to detect a unit root in the presence of [structural breaks](../s/structural_breaks_in_trading.md). [Structural breaks](../s/structural_breaks_in_trading.md) could be in intercept, slope, or both, and failing to account for these breaks can lead to wrong conclusions about the presence of a unit root.
+The Zivot–Andrews test searches for a single unknown structural break under the trend-stationary alternative. The auxiliary regressions include an intercept and a linear time trend.
 
-The test estimates the following models:
+<!-- formula-chart: zivot-andrews-test -->
 
-- Intercept break: \[ \Delta y_t = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) t + \[gamma](../g/gamma.md) y_{t-1} + \[theta](../t/theta.md) D_t + \[delta](../d/delta.md) d_{t-1} + \sum_{i=1}^{k} c_i \[Delta](../d/delta.md) y_{t-i} + \epsilon_t \]
-- [Trend](../t/trend.md) break: \[ \Delta y_t = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) t + \[gamma](../g/gamma.md) y_{t-1} + \eta D_t + \[theta](../t/theta.md) DT_t + \sum_{i=1}^{k} c_i \[Delta](../d/delta.md) y_{t-i} + \epsilon_t \]
+\[ \Delta y_t=\alpha+\beta t+\theta D_t(b)+\psi H_t(b)+\gamma y_{t-1}+\sum_{i=1}^{p}\delta_i\Delta y_{t-i}+e_t \]
 
-where \( D_t \) is a shift dummy variable, and \( DT_t \) represents a shift in the [trend](../t/trend.md).
+<!-- formula-chart: zivot-andrews-test -->
+
+\[ D_t(b)=\mathbf{1}\{t>b\},\qquad H_t(b)=\max(0,t-b) \]
+
+<!-- formula-chart: zivot-andrews-test -->
+
+\[ Z_{\mathrm{ZA}}=\min_{b\in\mathcal B}\frac{\widehat\gamma_b}{\operatorname{SE}(\widehat\gamma_b)} \]
+
+The one-based position \(b\) is the last observation before the shift. The level model uses \(D_t\), the slope model uses \(H_t\), and the combined model uses both. The level and combined models scan positions from the lower trimming boundary plus one through the upper boundary. The slope-only model shifts both boundaries one observation earlier to match the reference convention. The chart holds the lag order \(p\) fixed, finds the minimum t-statistic and compares it to the simulated critical values for that model. [Zivot–Andrews reference implementation](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.zivot_andrews.html)
+
+{% include formula_chart.html id="zivot-andrews-test" %}
 
 ### 5. Ng-Perron Test
 

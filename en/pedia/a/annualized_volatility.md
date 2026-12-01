@@ -6,8 +6,15 @@ Annualized volatility is a standardized measure of price variability expressed a
 1. Compute the standard deviation of returns over a chosen period.
 2. Multiply by the square root of the number of periods in a year.
 
-For example, if daily volatility is sigma_d, annualized volatility is:
-Annualized Volatility = sigma_d * sqrt(252)
+Let \(\sigma_d\) be daily volatility and \(D\) the number of observations per year. The square-root scaling uses comparable daily variances and uncorrelated returns.
+
+<!-- formula-chart: HistoricalVolatility -->
+
+\[ \sigma_{\mathrm{annual}} = \sigma_d \times \sqrt{D} \]
+
+The BTC/USD chart uses daily log returns, a 30-return window and 365 daily observations per year. You can change the window and annualization factor.
+
+{% include indicator_chart.html id="HistoricalVolatility" %}
 
 ## Realized vs Implied
 - Realized volatility uses historical returns.

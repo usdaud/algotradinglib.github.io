@@ -15,10 +15,12 @@ There are various types of [compounding](../c/compounding.md) based on the frequ
 
 In general, the formula for compounded [interest](../i/interest.md) is given by:
 
-\[ A = P \left(1 + \frac{r}{n}\right)^{nt} \]
+<!-- formula-chart: compound-interest -->
+
+\[ A=P\left(1+\frac{r}{n}\right)^{n\cdot t} \]
 
 Where:
-- \( A \) is the amount of [money](../m/money.md) accumulated after n years, including [interest](../i/interest.md).
+- \( A \) is the amount accumulated after \( t \) years, including [interest](../i/interest.md).
 - \( P \) is the [principal](../p/principal.md) amount (the initial sum of [money](../m/money.md)).
 - \( r \) is the annual [interest rate](../i/interest_rate.md) (decimal).
 - \( n \) is the number of times that [interest](../i/interest.md) is compounded per year.
@@ -26,15 +28,19 @@ Where:
 
 ## The Concept of Continuous Compounding
 
-Continuous [compounding](../c/compounding.md) takes the idea of [compounding](../c/compounding.md) to its theoretical limit. Instead of [compounding](../c/compounding.md) [interest](../i/interest.md) at regular intervals, it compounds [interest](../i/interest.md) an infinite number of times per period. The [interest rate](../i/interest_rate.md) effectively becomes a continuous function, leading to a smoother and often more beneficial [interest](../i/interest.md) accumulation.
+Continuous [compounding](../c/compounding.md) is the limit of periodic compounding as \( n \) increases with the nominal annual rate \( r \) held fixed.
 
 Mathematically, continuous [compounding](../c/compounding.md) can be expressed using the exponential function. The formula for continuous [compounding](../c/compounding.md) is:
 
-\[ A = Pe^{rt} \]
+<!-- formula-chart: compound-interest -->
+
+\[ A=P e^{r\cdot t} \]
 
 Where:
 - \( e \) is Euler's number (approximately equal to 2.71828), a fundamental constant in mathematics.
 - All other variables \( P, r, t \) retain their previously defined meanings.
+
+{% include formula_chart.html id="compound-interest" inputs='{"principal":1000,"nominalRate":5,"compoundsPerYear":1,"growthYears":3}' %}
 
 This formula shows that the amount \( A \) after time \( t \) is the [principal](../p/principal.md) \( P \) multiplied by the exponential function \( e \) raised to the power of the product of the [interest rate](../i/interest_rate.md) \( r \) and the time \( t \).
 
@@ -54,15 +60,11 @@ Several key financial theories and models assume or utilize continuous [compound
 
 ### Example Calculation
 
-Consider an example where you invest $1,000 at an annual [interest rate](../i/interest_rate.md) of 5% for 3 years with continuous [compounding](../c/compounding.md):
+With a principal of $1,000, a 5% annual rate and three years, continuous compounding gives about $1,161.83.
 
-Using the formula \( A = Pe^{rt} \):
-\[ A = 1000 \times e^{0.05 \times 3} \]
-\[ A = 1000 \times e^{0.15} \]
-\[ A ≈ 1000 \times 1.1618342 \]
-\[ A ≈ 1161.83 \]
+<!-- formula-chart: compound-interest -->
 
-Therefore, the investment would grow to approximately $1,161.83 in 3 years with continuous [compounding](../c/compounding.md).
+\[ A=1\,000\cdot e^{0.05\cdot3}\approx1\,161.83 \]
 
 ## Advantages and Disadvantages
 
@@ -82,30 +84,14 @@ Continuous [compounding](../c/compounding.md) has several advantages and disadva
 
 To understand the impact of continuous [compounding](../c/compounding.md), it's useful to compare it with discrete [compounding](../c/compounding.md). Consider an investment with the same parameters as before ($1,000 at 5% annual [interest](../i/interest.md) for 3 years) but compounded annually, semi-annually, and quarterly:
 
-### Annual Compounding
-\[ A = 1000 \left(1 + \frac{0.05}{1}\right)^{1 \times 3} \]
-\[ A = 1000 \left(1.05\right)^{3} \]
-\[ A = 1000 \times 1.157625 \]
-\[ A = 1157.63 \]
+| Compounding frequency | Balance after three years |
+| --- | ---: |
+| Annual | $1,157.63 |
+| Semiannual | $1,159.69 |
+| Quarterly | $1,160.75 |
+| Continuous | $1,161.83 |
 
-### Semi-Annual Compounding
-\[ A = 1000 \left(1 + \frac{0.05}{2}\right)^{2 \times 3} \]
-\[ A = 1000 \left(1.025\right)^{6} \]
-\[ A ≈ 1000 \times 1.159691 \]
-\[ A ≈ 1159.69 \]
-
-### Quarterly Compounding
-\[ A = 1000 \left(1 + \frac{0.05}{4}\right)^{4 \times 3} \]
-\[ A = 1000 \left(1.0125\right)^{12} \]
-\[ A ≈ 1000 \times 1.160755 \]
-\[ A ≈ 1160.76 \]
-
-### Continuous Compounding
-\[ A = 1000 \times e^{0.15} \]
-\[ A ≈ 1000 \times 1.1618342 \]
-\[ A ≈ 1161.83 \]
-
-As shown, continuous [compounding](../c/compounding.md) results in the highest accumulated [value](../v/value.md), demonstrating its potential advantage over other [compounding](../c/compounding.md) frequencies.
+Set the number of compounding periods in the calculator to 1, 2 or 4 to reproduce the corresponding balances.
 
 ## Software and Tools
 

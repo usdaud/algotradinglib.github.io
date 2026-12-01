@@ -24,7 +24,10 @@ A crucial concept in [time series analysis](../t/time_series_analysis.md) is sta
 ### Autoregressive Models (AR)
 
 In an autoregressive model, the future [value](../v/value.md) of a variable is assumed to be a linear function of several previous values of the same variable. The autoregressive model of [order](../o/order.md) `p` (AR(P)) can be represented as:
-\[ Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \ldots + \phi_p Y_{t-p} + \epsilon_t \]
+<!-- formula-chart: AutoregressiveForecast -->
+\[Y_t=c+\sum_{i=1}^{p}\phi_i Y_{t-i}+\epsilon_t\]
+
+{% include indicator_chart.html id="AutoregressiveForecast" %}
 
 Where:
 - \( Y_t \) is the variable at time \( t \)
@@ -34,7 +37,8 @@ Where:
 ### Moving Average Models (MA)
 
 The moving average model uses past forecast errors in a regression-like model. An MA model of [order](../o/order.md) `q` (MA(Q)) is represented as:
-\[ Y_t = \mu + \epsilon_t + \theta_1 \epsilon_{t-1} + \theta_2 \epsilon_{t-2} + \ldots + \theta_q \epsilon_{t-q} \]
+<!-- formula-chart: ArimaForecast -->
+\[Y_t=\mu+\epsilon_t+\sum_{j=1}^{q}\theta_j\epsilon_{t-j}\]
 
 Where:
 - \( Y_t \) is the variable at time \( t \)
@@ -50,7 +54,12 @@ Combining AR and MA models, ARIMA is a more generalized model. An ARIMA model is
 - `q`: size of the moving average window ([order](../o/order.md) of moving average)
 
 The general ARIMA model is represented as:
-\[ Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \ldots + \phi_p Y_{t-p} + \epsilon_t + \theta_1 \epsilon_{t-1} + \theta_2 \epsilon_{t-2} + \ldots + \theta_q \epsilon_{t-q} \]
+<!-- formula-chart: ArimaForecast -->
+\[Z_t=c+\sum_{i=1}^{p}\phi_i Z_{t-i}+\sum_{j=1}^{q}\theta_j\epsilon_{t-j}+\epsilon_t\]
+
+Here \(Z_t\) is the series after \(d\) differences and \(c\) is the intercept. The chart shows one-day-ahead closing prices. To explore the pure MA model, clear the AR coefficients and set \(d=0\).
+
+{% include indicator_chart.html id="ArimaForecast" %}
 
 ### Seasonal ARIMA (SARIMA)
 
@@ -68,12 +77,10 @@ In many [financial time series](../f/financial_time_series.md), seasonal effects
 Generalized Autoregressive Conditional [Heteroskedasticity](../h/heteroskedasticity.md) (GARCH) models are used mainly for modeling [time series](../t/time_series.md) data with [volatility clustering](../v/volatility_clustering.md), common in [financial markets](../f/financial_market.md).
 
 A simple GARCH(1,1) model can be written as:
-\[
-\begin{aligned}
- & Y_t = \sigma_t \epsilon_t \\
- & \sigma_t^2 = \alpha_0 + \alpha_1 Y_{t-1}^2 + \[beta](../b/beta.md)\sigma_{t-1}^2
-\end{aligned}
-\]
+<!-- formula-chart: GarchVolatility -->
+\[ h_t=\omega+\alpha\varepsilon_{t-1}^2+\beta h_{t-1},\qquad\varepsilon_t=\sqrt{h_t}\,z_t \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 Where:
 - \( Y_t \) is the [return](../r/return.md) at time \( t \)

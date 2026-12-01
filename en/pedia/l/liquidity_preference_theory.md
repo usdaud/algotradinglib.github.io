@@ -14,7 +14,9 @@ Keynes outlined three primary motives for holding [liquid](../l/liquid.md) asset
 ### Liquidity Preference Function
 
 The summarized [demand](../d/demand.md) for [money](../m/money.md) under [liquidity](../l/liquidity.md) preference can be represented as:
-\[ L = f(Y, i) \]
+<!-- formula-chart: linear-money-demand -->
+
+\[ L(Y,i)=\max\{0,aY-bi\} \]
 Where:
 - \( L \) is the [liquidity](../l/liquidity.md) preference or the [demand](../d/demand.md) for [money](../m/money.md).
 - \( Y \) represents the [real income](../r/real_income.md) level.
@@ -31,14 +33,24 @@ The [equilibrium](../e/equilibrium.md) [interest rate](../i/interest_rate.md) is
 ### Mathematical Representation
 
 For more precision, the [liquidity](../l/liquidity.md) preference can be expressed mathematically:
-\[ M_d = P \cdot L(Y, i) \]
+<!-- formula-chart: linear-money-demand -->
+
+\[ M_d=P L(Y,i) \]
 Where:
 - \( M_d \) is the [nominal](../n/nominal.md) [demand](../d/demand.md) for [money](../m/money.md).
 - \( P \) is the [price level](../p/price_level.md).
 
 The [equilibrium](../e/equilibrium.md) condition in the [money market](../m/money_market.md) thus is
-\[ M_s = M_d \]
-\[ M_s = P \cdot L(Y, i) \]
+<!-- formula-chart: linear-money-demand -->
+
+\[ M_s=M_d \]
+<!-- formula-chart: linear-money-demand -->
+
+\[ i^*=\frac{aY-M_s/P}{b} \]
+
+The example uses positive nominal supply \(M_s\), price level \(P\), real output \(Y\), and a rate \(i\) expressed in percent. The slope \(b>0\) is real money demand per percentage point of interest.
+
+{% include formula_chart.html id="linear-money-demand" %}
 
 ## Implications for Monetary Policy
 

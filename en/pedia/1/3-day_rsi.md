@@ -6,11 +6,14 @@ The 3-Day [Relative Strength](../r/relative_strength.md) [Index](../i/index_inst
 
 The RSI is calculated using the following formula:
 
-```
-RSI = 100 - (100 / (1 + RS))
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
 
-Where RS ([Relative Strength](../r/relative_strength.md)) = Average [Gain](../g/gain.md) of last N periods / Average Loss of last N periods
-```
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
+
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
+
+{% include indicator_chart.html id="rsi" length="3" %}
 
 For the 3-Day RSI, N is set to 3. Here’s a step-by-step calculation breakdown:
 

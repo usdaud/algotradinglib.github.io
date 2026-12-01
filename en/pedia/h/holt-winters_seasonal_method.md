@@ -12,33 +12,24 @@ The Holt-Winters method extends basic [exponential smoothing](../e/exponential_s
 
 ### Formulas
 
-The Holt-Winters Seasonal Method can be summarized by the following three equations:
+These are the multiplicative equations for positive observations. \(Y_t\) is the observation at \(t\), \(L_t\) is the deseasonalized level, \(T_t\) is the trend per observation, and \(S_t\) is the seasonal factor. A season lasts \(m\) observations. Each smoothing parameter \(\alpha,\beta,\gamma\) ranges from 0 to 1.
 
-1. **Level Equation:**
- ```math
- L_t = α * (Y_t / S_{t-m}) + (1 - α) * (L_{t-1} + T_{t-1})
- ```
- Where:
- - \(L_t\) is the estimated level at time `t`.
- - \(Y_t\) is the observed [value](../v/value.md) at time `t`.
- - \(S_{t-m}\) is the seasonal component at `t`, lagged by `m` periods.
- - \(α\) is the smoothing parameter for the level, typically between 0 and 1.
+#### Level
 
-2. **[Trend](../t/trend.md) Equation:**
- ```math
- T_t = β * (L_t - L_{t-1}) + (1 - β) * T_{t-1}
- ```
- Where:
- - \(T_t\) is the estimated [trend](../t/trend.md) at time `t`.
- - \(β\) is the [trend](../t/trend.md) smoothing parameter, typically between 0 and 1.
+<!-- formula-chart: HoltWinters -->
+\[ L_t=\alpha\cdot\frac{Y_t}{S_{t-m}}+(1-\alpha)\cdot(L_{t-1}+T_{t-1}) \]
 
-3. **[Seasonality](../s/seasonality.md) Equation:**
- ```math
- S_t = γ * (Y_t / L_t) + (1 - γ) * S_{t-m}
- ```
- Where:
- - \(S_t\) is the estimated seasonal component at time `t`.
- - \(γ\) is the seasonal smoothing parameter, typically between 0 and 1.
+#### Trend
+
+<!-- formula-chart: HoltWinters -->
+\[ T_t=\beta\cdot(L_t-L_{t-1})+(1-\beta)\cdot T_{t-1} \]
+
+#### Seasonal factor
+
+<!-- formula-chart: HoltWinters -->
+\[ S_t=\gamma\cdot\frac{Y_t}{L_t}+(1-\gamma)\cdot S_{t-m} \]
+
+{% include indicator_chart.html id="HoltWinters" %}
 
 ### Variants
 
@@ -91,10 +82,11 @@ Several software packages and programming languages provide built-in functions t
 
 4. **[Forecasting](../f/forecasting.md):**
  - Generate forecasts using the following formula:
- ```math
- F_{t+k} = (L_t + kT_t) * S_{t+k-m}
- ```
- Where \(F_{t+k}\) is the forecast for `k` periods ahead from time `t`.
+
+<!-- formula-chart: HoltWinters -->
+\[ F_{t+k}=(L_t+k\cdot T_t)\cdot S_{t+k-m\lceil k/m\rceil} \]
+
+For horizon \(k\geq1\), the seasonal factor is taken from the latest observed occurrence of the target season.
 
 ### Advantages and Limitations
 

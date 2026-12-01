@@ -20,7 +20,11 @@ In [personal finance](../p/personal_finance_in_trading.md), residual [income](..
 In [investment analysis](../i/investment_analysis.md), residual [income](../i/income.md) can be used to evaluate the [intrinsic value](../i/intrinsic_value.md) of a stock. The residual [income](../i/income.md) model (RIM), also known as the residual [income](../i/income.md) [valuation](../v/valuation.md), helps in determining whether a stock is [overvalued](../o/overvalued.md) or [undervalued](../u/undervalued.md) based on the residual [income](../i/income.md) a company is expected to generate.
 
 The model can be represented as follows:
-\[ V = BV + \sum_{t=1}^{\infty} \frac{RI_t}{(1 + r)^t} \]
+<!-- formula-chart: residual-income-valuation -->
+
+\[ V_0=B_0+\sum_{t=1}^n\frac{RI_t}{(1+r)^t}+\frac{TV_{RI,n}}{(1+r)^n} \]
+
+{% include formula_chart.html id="residual-income-valuation" %}
 where:
 - \( V \) = [Intrinsic value](../i/intrinsic_value.md) of the stock
 - \( BV \) = [Book value](../b/book_value.md) of [equity](../e/equity.md)

@@ -81,7 +81,11 @@ Using the arc [elasticity](../e/elasticity.md) formula:
 
 \[ E_{arc} = -0.2857 \div 0.4 \]
 
-\[ E_{arc} = -0.714 \]
+<!-- formula-inputs: {"inputs":{"Q_1":200,"Q_2":150,"P_1":10,"P_2":15}} -->
+
+\[ E_a=\frac{(Q_2-Q_1)/(Q_1+Q_2)}{(P_2-P_1)/(P_1+P_2)} \]
+
+Use the same two endpoints for quantity and price.
 
 This negative [value](../v/value.md) indicates that the [demand](../d/demand.md) decreases as price increases, which is typically expected. The magnitude of 0.714 suggests that the [demand](../d/demand.md) is somewhat inelastic, as the [value](../v/value.md) is less than 1.
 

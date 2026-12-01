@@ -6,19 +6,21 @@
 
 1. **Ожидаемая доходность**: Средняя доходность актива или портфеля на основе исторических данных или прогнозов аналитиков. Если \( r_i \) представляет доходность актива \( i \), а \( p_i \) вероятность такой доходности, то ожидаемая доходность \( E(R) \) рассчитывается как:
 
- \[
- E(R) = \sum_{i} p_i \cdot r_i
- \]
+<!-- formula-chart: discrete-outcome-distribution -->
+\[ E(R) = \sum_{i} p_i \cdot r_i \]
 
 2. **Дисперсия и ковариация**: Дисперсия измеряет разброс доходностей вокруг их среднего значения, представляя риск. Для двух активов ковариация показывает, как их доходности движутся вместе, и она критически важна для расчета риска портфеля. Математически:
 
- \[
- \text{Var}(R) = \sigma^2 = \sum_{i} p_i (r_i - E(R))^2
- \]
+<!-- formula-chart: discrete-outcome-distribution -->
+\[ \operatorname{Var}(R)=\sum_i p_i\cdot(r_i-\mathbb E[R])^2 \]
 
- \[
- \text{Cov}(R_A, R_B) = \sum_{i} p_i (r_A - E(R_A))(r_B - E(R_B))
- \]
+{% include formula_chart.html id="discrete-outcome-distribution" inputs='{"outcomeValues":[-0.12,0.02,0.16],"outcomeWeights":[0.2,0.5,0.3]}' %}
+
+<!-- formula-chart: scenario-return-moments -->
+
+\[ \operatorname{Cov}(R_A,R_B)=\sum_i p_i(r_{A,i}-\mu_A)(r_{B,i}-\mu_B) \]
+
+{% include formula_chart.html id="scenario-return-moments" %}
 
 3. **Ожидаемая доходность и дисперсия портфеля**: Для портфеля, состоящего из \( n \) активов, ожидаемая доходность является взвешенной суммой индивидуальных ожидаемых доходностей:
 
@@ -28,9 +30,12 @@
 
  Дисперсия портфеля, которая учитывает ковариации между доходностями активов, составляет:
 
+<!-- formula-chart: portfolio-covariance -->
  \[
  \sigma_p^2 = \sum_{i=1}^n \sum_{j=1}^n w_i w_j \text{Cov}(R_i, R_j)
  \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
  Где \( w_i \) обозначает вес актива \( i \) в портфеле.
 

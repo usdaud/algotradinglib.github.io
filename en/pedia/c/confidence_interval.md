@@ -50,33 +50,41 @@ Many [algorithmic trading strategies](../a/algorithmic_trading_strategies.md) in
 
 ### Risk Assessment
 
-In [risk](../r/risk.md) assessment, particularly [Value](../v/value.md) at [Risk](../r/risk.md) (VaR) calculations, [confidence intervals](../c/confidence_intervals.md) are used to estimate the potential loss in an investment portfolio. A 99% confidence interval for VaR, for instance, would indicate that there is a 1% chance that the loss [will](../w/will.md) exceed the upper bound of the interval in a given time period.
+In risk assessment, [Value at Risk](../v/value_at_risk_(var).md) at the 99% level is the estimated loss threshold with a model exceedance probability of 1% over the chosen horizon. A confidence interval around the estimated VaR quantifies uncertainty in that threshold.
 
 ## Examples and Case Studies
 
 ### Example 1: Trading Strategy Backtest
 
-Suppose a [trader](../t/trader.md) backtests a [momentum trading](../m/momentum_trading.md) strategy on historical stock data. The average daily [return](../r/return.md) is found to be 0.1% with a [standard deviation](../s/standard_deviation.md) of 1%. With 252 trading days in a year, the [standard error](../s/standard_error.md) of the mean daily [return](../r/return.md) is:
-\[ SE = \frac{s}{\sqrt{n}} = \frac{1}{\sqrt{252}} \approx 0.063 \% \]
+Suppose 252 daily returns from a [momentum trading](../m/momentum_trading.md) backtest have a sample mean of 0.1% and a sample standard deviation of 1%. Assuming independent observations gives this estimated standard error.
 
-For a [95% confidence interval](../1/95%_confidence_interval.md), the critical [value](../v/value.md) (Z) is 1.96:
-\[ \text{CI} = 0.1 \pm (1.96 \times 0.063) \]
-\[ \text{CI} = 0.1 \pm 0.123 \]
-\[ \text{CI} = [-0.023\%, 0.223\%] \]
+<!-- formula-chart: mean-z-interval-backtest -->
 
-This confidence interval implies that there is a 95% chance that the true mean daily [return](../r/return.md) lies between -0.023% and 0.223%.
+\[ SE = \frac{s}{\sqrt{n}} = \frac{1\%}{\sqrt{252}} \approx 0.063\% \]
+
+Using the large-sample normal critical value \(z=1.96\), the approximate 95% interval runs from \(-0.023\%\) to \(0.223\%\) after rounding. Under the model assumptions, about 95% of intervals constructed this way over repeated samples would contain the population mean.
+
+<!-- formula-chart: mean-z-interval-backtest -->
+
+\[ \mathrm{CI}\approx\bar x\pm z_{0.975}\cdot\frac{s}{\sqrt{n}} \]
+
+{% include formula_chart.html id="mean-z-interval-backtest" model="mean-z-interval" inputs='{"meanEstimate":0.1,"meanDeviation":1,"meanSampleCount":252}' %}
 
 ### Example 2: Portfolio Optimization
 
-A [portfolio manager](../p/portfolio_manager.md) wants to optimize a portfolio of [stocks](../s/stock.md), aiming for a target [return](../r/return.md) of 8% per annum. Using historical data, the mean [annual return](../a/annual_return.md) is estimated to be 8% with a [standard deviation](../s/standard_deviation.md) of 12%. For a 90% confidence interval, and assuming 10 years of data:
-\[ SE = \frac{s}{\sqrt{n}} = \frac{12}{\sqrt{10}} = 3.8 \%\]
+Suppose ten independent, approximately normal annual portfolio returns have a sample mean of 8% and a sample standard deviation of 12%. These values give the estimated standard error.
 
-Using the Z [value](../v/value.md) of 1.65 for a 90% confidence level:
-\[ \text{CI} = 8 \pm (1.65 \times 3.8) \]
-\[ \text{CI} = 8 \pm 6.27 \]
-\[ \text{CI} = [1.73\%, 14.27\%] \]
+<!-- formula-chart: mean-t-interval -->
 
-This interval suggests that the true mean [annual return](../a/annual_return.md) could be as low as 1.73% or as high as 14.27%, providing valuable information for [risk](../r/risk.md) assessment.
+\[ SE = \frac{s}{\sqrt{n}} = \frac{12\%}{\sqrt{10}} \approx 3.79\% \]
+
+The two-sided 90% Student's \(t\) interval uses a critical value \(q\) of approximately 1.833 for nine degrees of freedom. Its endpoints are approximately 1.04% and 14.96%. In the calculator, use the critical value for the selected sample size and confidence level. [NIST table of Student's t critical values](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm)
+
+<!-- formula-chart: mean-t-interval -->
+
+\[ \mathrm{CI}_t=\bar x\pm t_{1-\alpha/2,n-1}\cdot\frac{s}{\sqrt{n}} \]
+
+{% include formula_chart.html id="mean-t-interval" inputs='{"meanEstimate":8,"meanDeviation":12,"meanSampleCount":10,"meanConfidence":90}' %}
 
 ## Challenges and Limitations
 

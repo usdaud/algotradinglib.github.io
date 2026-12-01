@@ -19,9 +19,11 @@
 
 3. **Вычисление осциллятора Макклеллана**: Наконец, вычтите 39-дневную EMA из 19-дневной EMA.
 
- \[
- \text{Осциллятор Макклеллана} = \text{EMA}_{19}(\text{Дневная ширина}) - \text{EMA}_{39}(\text{Дневная ширина})
- \]
+<!-- formula-chart: mcclellan-breadth-oscillator -->
+
+\[ M_t=\mathrm{EMA}_{19}(B)_t-\mathrm{EMA}_{39}(B)_t,\qquad B_t=A_t-D_t \]
+
+{% include formula_chart.html id="mcclellan-breadth-oscillator" %}
 
 ### Пример расчета
 

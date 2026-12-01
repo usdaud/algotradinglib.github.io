@@ -2,26 +2,38 @@
 
 The [Commodity](../c/commodity.md) Channel [Index](../i/index_instrument.md) (CCI) is a versatile [technical analysis](../t/technical_analysis.md) [indicator](../i/indicator.md) introduced by Donald Lambert in 1980. Originally developed to identify cyclical trends in commodities markets, it has since been adapted to a variety of financial instruments including [stocks](../s/stock.md), indices, and currencies. This [indicator](../i/indicator.md) helps traders identify [overbought](../o/overbought.md) and [oversold](../o/oversold.md) conditions, potential buy and sell signals, and divergences that may indicate potential [market](../m/market.md) reversals.
 
+{% include indicator_chart.html id="CommodityChannelIndex" length="20" %}
+
 ## Basics of CCI
 
 The CCI measures the current [price level](../p/price_level.md) relative to an average [price level](../p/price_level.md) over a given period of time. The formula Lambert developed is as follows:
 
-\[ CCI = \frac{(Typical\ Price - SMA\ of\ Typical\ Price)}{0.015 * Mean\ Deviation} \]
+<!-- formula-chart: CommodityChannelIndex -->
+\[ \mathrm{CCI}_{n,t}=\frac{\mathrm{TP}_t-M_{n,t}}{0.015\cdot D_{n,t}} \]
+
+Here \(M_{n,t}\) is the simple mean of the last \(n\) typical prices and \(D_{n,t}\) is their mean absolute deviation from that mean. The formula requires a nonzero deviation. [CCI calculation](https://www.tradingview.com/support/solutions/43000502001-commodity-channel-index-cci/)
 
 Here’s a breakdown of each component in the formula:
 
 - **Typical Price (TP):** The average of the high, low, and closing prices for a given period.
 
-\[ TP = \frac{(High + Low + Close)}{3} \]
+<!-- formula-chart: TypicalPrice -->
+\[ \mathrm{TP}_t=\frac{H_t+L_t+C_t}{3} \]
+
+{% include indicator_chart.html id="TypicalPrice" %}
 
 - **Simple Moving Average (SMA):** The average of the typical prices over a specified period.
 - **Mean Deviation:** The average of the absolute deviations of each typical price from the SMA.
+
+<!-- formula-chart: CommodityChannelIndex -->
+\[ D_{n,t}=\frac{1}{n}\sum_{j=0}^{n-1}\left|\mathrm{TP}_{t-j}-M_{n,t}\right| \]
+
 
 The constant 0.015 is included to ensure that approximately 70-80% of CCI values fall between -100 and +100.
 
 ## Interpreting CCI Values
 
-The CCI is typically plotted on a scale ranging from +100 to -100. Here’s what different ranges of values could indicate:
+The CCI can extend above +100 or below −100. These values mark common reference levels. Here’s what different ranges of values could indicate:
 
 - **Above +100:** The [asset](../a/asset.md) may be [overbought](../o/overbought.md) and could be due for a price [correction](../c/correction.md). Traders might consider selling opportunities.
 - **Below -100:** The [asset](../a/asset.md) may be [oversold](../o/oversold.md) and could be due for a price [rally](../r/rally.md). Traders might consider buying opportunities.

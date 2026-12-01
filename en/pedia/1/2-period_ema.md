@@ -2,48 +2,23 @@
 
 The 2-Period Exponential Moving Average (EMA) is a type of moving average used in [technical analysis](../t/technical_analysis.md) to smooth out price data and identify trends more accurately by giving more weight to the most recent data points. Unlike the simple moving average (SMA), the EMA reacts more significantly to recent price changes, making it particularly useful for traders who want to capture short-term [market](../m/market.md) movements.
 
+{% include indicator_chart.html id="ema" length="2" %}
+
 ## Calculation of 2-Period EMA
-The formula for calculating the 2-Period EMA is relatively straightforward but requires an initial setup.
 
-### Step-by-Step Calculation
-1. **Calculate the Simple Moving Average (SMA)** for the first two data points. This serves as the starting EMA [value](../v/value.md).
- \[
- SMA = \frac{P_1 + P_2}{2}
- \]
- where \(P_1\) and \(P_2\) are the closing prices of the first two periods.
+The first EMA is the SMA of the first \(N\) closing prices. Each new close \(P_t\) moves the previous EMA toward that close by a fraction \(\alpha\).
 
-2. **Calculate the [Multiplier](../m/multiplier.md)**: The weighting [multiplier](../m/multiplier.md) for the 2-Period EMA is calculated as follows:
- \[
- \text{[Multiplier](../m/multiplier.md)} = \frac{2}{n + 1}
- \]
- For a 2-Period EMA:
- \[
- \text{[Multiplier](../m/multiplier.md)} = \frac{2}{2 + 1} = \frac{2}{3} \approx 0.6667
- \]
+<!-- formula-chart: moving-average-sample -->
 
-3. **Calculate Subsequent EMA Values**: Using the [multiplier](../m/multiplier.md) and the most recent closing price, the subsequent EMA values can be calculated:
- \[
- \text{EMA}_t = (\text{Close}_t - \text{EMA}_{t-1}) \times \text{[Multiplier](../m/multiplier.md)} + \text{EMA}_{t-1}
- \]
- Where:
- \[
- \text{EMA}_t \text{ is the current period's EMA}
- \]
- \[
- \text{Close}_t \text{ is the current period's closing price}
- \]
- \[
- \text{EMA}_{t-1} \text{ is the previous period's EMA}
- \]
+\[ \mathrm{EMA}_N=\frac1N\sum_{i=1}^N P_i,\qquad \alpha=\frac2{N+1}\qquad \alpha|_{N=2}=\frac23 \]
 
-### Example Calculation
-Consider the closing prices over five days: 1, 2, 3, 4, and 5.
+<!-- formula-chart: moving-average-sample -->
 
-1. **Day 1**: Closing Price = 1 (no EMA yet)
-2. **Day 2**: Closing Price = 2, SMA = (1+2)/2 = 1.5 (initial EMA)
-3. **Day 3**: Closing Price = 3, EMA = (3 - 1.5) \* 0.6667 + 1.5 = 2.5
-4. **Day 4**: Closing Price = 4, EMA = (4 - 2.5) \* 0.6667 + 2.5 = 3.5
-5. **Day 5**: Closing Price = 5, EMA = (5 - 3.5) \* 0.6667 + 3.5 = 4.5
+\[ \mathrm{EMA}_t=\alpha P_t+(1-\alpha)\mathrm{EMA}_{t-1} \]
+
+With closing prices 1, 2, 3, 4 and 5, the series starts at the second close. The averages are 1.5, 2.5, 3.5 and 4.5.
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[1,2,3,4,5],"sampleAverageLength":2,"sampleAverageKind":"sampleExponentialAverage","observationNumber":5}' %}
 
 ## Applications of 2-Period EMA
 In practice, the 2-Period EMA is versatile and can be applied in various [trading strategies](../t/trading_strategies.md), particularly in [short-term trading](../s/short-term_trading.md) and [scalping](../s/scalping.md).

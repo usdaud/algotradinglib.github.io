@@ -13,24 +13,42 @@ The Merton Model utilizes the principles of [option pricing theory](../o/option_
 5. **[Firm](../f/firm.md)’s [Equity](../e/equity.md)**: Treated as a European-style [call option](../c/call_option.md) on the [firm](../f/firm.md)'s assets with a [strike price](../s/strike_price.md) equivalent to the [debt](../d/debt.md)'s [face value](../f/face_value.md).
 
 ### Mathematical Formulation
-Given these assumptions, the Merton Model defines the [firm](../f/firm.md)'s [equity](../e/equity.md) [value](../v/value.md) as:
-\[ E = A_0 \cdot N(d_1) - e^{-rT} \cdot D \cdot N(d_2) \]
-Where:
-- \(E\) is the [market value](../m/market_value.md) of the [firm](../f/firm.md)’s [equity](../e/equity.md).
-- \(A_0\) is the current [value](../v/value.md) of the [firm](../f/firm.md)'s assets.
-- \(D\) is the [face value](../f/face_value.md) of the [firm](../f/firm.md)'s [debt](../d/debt.md).
-- \(r\) is the [risk](../r/risk.md)-free rate.
-- \(T\) is the time to [maturity](../m/maturity.md) of the [debt](../d/debt.md).
-- \(N(.)\) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md).
 
-The terms \(d_1\) and \(d_2\) are calculated as:
-\[ d_1 = \frac{1}{\sigma \sqrt{T}} \left( \ln \left( \frac{A_0}{D} \right) + \left( r + \frac{\sigma^2}{2} \right) T \right) \]
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
-where \( \sigma \) represents the [volatility](../v/volatility.md) of the [firm](../f/firm.md)'s assets.
+Let \(A_0\) be current asset value, \(D\) the face value of the single zero-coupon debt issue, and \(T\) the years to maturity. The model assumes no payouts before maturity. Let \(r\) be the continuously compounded risk-free rate, \(\sigma\) annualized asset volatility, and \(\Phi\) the standard normal cumulative distribution function.
 
-### Default Probability
-The model also allows for the calculation of the probability that the [firm](../f/firm.md) [will](../w/will.md) [default](../d/default.md) on its [debt](../d/debt.md):
-\[ P(\text{[default](../d/default.md)}) = 1 - N(d_2) \]
+<!-- formula-chart: merton-credit -->
+
+\[ d_1=\frac{\log(A_0/D)+(r+\sigma^2/2)T}{\sigma\sqrt T},\qquad d_2=d_1-\sigma\sqrt T \]
+
+Shareholders receive \(\max(A_T-D,0)\) at maturity and lenders receive \(\min(A_T,D)\). Their present values \(E_0\) and \(B_0\) sum to current asset value.
+
+<!-- formula-chart: merton-credit -->
+
+\[ E_0=A_0\Phi(d_1)-D e^{-rT}\Phi(d_2) \]
+
+<!-- formula-chart: merton-credit -->
+
+\[ B_0=A_0-E_0=A_0\Phi(-d_1)+D e^{-rT}\Phi(d_2) \]
+
+### Default probability and spread
+
+Default occurs at maturity when \(A_T<D\). The probability used for pricing is under the risk-neutral measure \(\mathbb{Q}\). With a physical asset drift \(\mu\), the probability under \(\mathbb{P}\) uses the same standardized distance with \(r\) replaced by \(\mu\).
+
+<!-- formula-chart: merton-credit -->
+
+\[ \mathbb Q(A_T<D)=\Phi(-d_2) \]
+
+<!-- formula-chart: merton-credit -->
+
+\[ d_{2,\mathbb P}=\frac{\log(A_0/D)+(\mu-\sigma^2/2)T}{\sigma\sqrt T},\qquad \mathbb P(A_T<D)=\Phi(-d_{2,\mathbb P}) \]
+
+The yield spread is the continuously compounded yield on risky zero-coupon debt minus the risk-free rate. At zero volatility the chart uses the deterministic payoff.
+
+<!-- formula-chart: merton-credit -->
+
+\[ s=-\frac{1}{T}\log\left(\frac{B_0}{D e^{-rT}}\right) \]
+
+{% include formula_chart.html id="merton-credit" %}
 
 ### Applications
 1. **[Credit Risk](../c/credit_risk.md) Modeling**: Helps financial institutions quantify the [credit risk](../c/credit_risk.md) associated with corporate [debt](../d/debt.md).

@@ -55,7 +55,7 @@ For example, if a company has the following ratios:
 
 The overall [liquidity ratio](../l/liquidity_ratio.md) would be:
 \[
-\text{Overall [Liquidity Ratio](../l/liquidity_ratio.md)} = \frac{2.5 + 1.8 + 1.2}{3} = 1.83
+\text{Overall [Liquidity Ratio](../l/liquidity_ratio.md)} = \frac{2.5 + 1.8 + 1.2}{3} \approx 1.83
 \]
 
 It's important to [note](../n/note.md) that this is a simplified method. Some analysts may weigh the ratios differently based on the company's [industry](../i/industry.md) or specific circumstances.

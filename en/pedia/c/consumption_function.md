@@ -27,6 +27,8 @@ The most basic form of the consumption function assumes a [linear relationship](
 
 The marginal propensity to consume is assumed to be stable over time. This simplification allows economists to predict consumer behavior more accurately without [accounting](../a/accounting.md) for frequent changes in consumption patterns.
 
+This example uses one end-of-period income and consumption payment per row. With initial net wealth \(W\), a constant per-period return \(r\), and zero terminal wealth, present-value resources divided by the annuity factor give constant consumption \(C\).
+
 ### 3. **Short-Term Focus**
 
 Keynesian consumption function typically focuses on short-term economic trends and assumes that [income](../i/income.md) is the primary determinant of consumption. Other factors like [interest](../i/interest.md) rates, [wealth](../w/wealth.md), and future [income](../i/income.md) expectations are either ignored or considered secondary.
@@ -71,7 +73,9 @@ Although the basic linear consumption function offers a useful starting point, r
 
 Proposed by [Milton Friedman](../m/milton_friedman.md), the [Permanent Income Hypothesis](../p/permanent_income_hypothesis.md) (PIH) suggests that consumers base their consumption decisions not just on current [income](../i/income.md) but on their longer-term [income](../i/income.md) expectations. According to this model, temporary changes in [income](../i/income.md) have less impact on consumption than permanent changes.
 
-\[C = \[alpha](../a/alpha.md)(Y_p)\]
+<!-- formula-inputs: {"inputs":{"α":0.8,"Y_p":50000}} -->
+
+\[ C=\alpha\cdot Y_p \]
 
 Here, \(Y_p\) stands for permanent [income](../i/income.md).
 
@@ -79,13 +83,19 @@ Here, \(Y_p\) stands for permanent [income](../i/income.md).
 
 Franco Modigliani’s Life-Cycle Hypothesis (LCH) posits that individuals plan their consumption and savings over their lifetime. This model considers the stages of an individual’s life, acknowledging that people might save during their working years and dissave during retirement.
 
-\[C = \frac{W_t + R_{t+1}Y_{t+1} +... + R_{T}Y_{T}} {T}\]
+<!-- formula-chart: life-cycle-consumption -->
+
+\[ C=\frac{W+\sum_{i=1}^{n}Y_i(1+r)^{-i}}{\sum_{i=1}^{n}(1+r)^{-i}} \]
+
+{% include formula_chart.html id="life-cycle-consumption" %}
 
 ### 3. **Wealth Effects**
 
 Modern adaptations often include [wealth](../w/wealth.md) variables to account for the impact of assets such as [real estate](../r/real_estate.md) and [stocks](../s/stock.md) on consumption. These models suggest that an increase in [wealth](../w/wealth.md) can lead to higher consumption levels, independent of current [income](../i/income.md).
 
-\[C = a + bY + cW\]
+<!-- formula-inputs: {"inputs":{"a":5000,"b":0.7,"Y":50000,"c":0.03,"W":100000}} -->
+
+\[ C=a+b\cdot Y+c\cdot W \]
 
 where \(W\) stands for [wealth](../w/wealth.md).
 

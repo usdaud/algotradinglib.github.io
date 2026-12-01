@@ -20,9 +20,8 @@
 
 Формула для расчёта простой взвешенной доходности:
 
-\[
-R_w = \sum (w_i \times r_i)
-\]
+<!-- formula-chart: portfolio-weighted-mean -->
+\[ R_w=\sum_{i=1}^n w_i r_i,\qquad \sum_{i=1}^n w_i=1 \]
 
 Где:
 - \(R_w\) — взвешенная доходность.
@@ -38,9 +37,12 @@ R_w = \sum (w_i \times r_i)
 
 Взвешенная доходность составит:
 
+<!-- formula-chart: portfolio-weighted-mean -->
 \[
 R_w = (0.40 \times 0.05) + (0.30 \times 0.10) + (0.30 \times 0.07) = 0.02 + 0.03 + 0.021 = 0.071 \text{ или } 7.1\%
 \]
+
+{% include formula_chart.html id="portfolio-weighted-mean" model="weighted-observations" inputs='{"weightedValues":[5,10,7],"weightedMasses":[40,30,30]}' %}
 
 ### Доходность, взвешенная по стоимости
 
@@ -48,9 +50,8 @@ R_w = (0.40 \times 0.05) + (0.30 \times 0.10) + (0.30 \times 0.07) = 0.02 + 0.03
 
 ### Формула
 
-\[
-R_{vw} = \frac{\sum (MV_i \times r_i)}{\sum MV_i}
-\]
+<!-- formula-chart: market-value-weighted-return -->
+\[ R_{vw}=\frac{\sum_{i=1}^n \mathrm{MV}_i r_i}{\sum_{i=1}^n \mathrm{MV}_i} \]
 
 Где:
 - \(MV_i\) — рыночная стоимость i-го актива.
@@ -65,6 +66,7 @@ R_{vw} = \frac{\sum (MV_i \times r_i)}{\sum MV_i}
 
 Доходность, взвешенная по стоимости, рассчитывается как:
 
+<!-- formula-chart: market-value-weighted-return -->
 \[
 R_{vw} = \frac{(150,000 \times 0.05) + (250,000 \times 0.10) + (100,000 \times 0.07)}{150,000 + 250,000 + 100,000}
 = \frac{7,500 + 25,000 + 7,000}{500,000}
@@ -72,12 +74,15 @@ R_{vw} = \frac{(150,000 \times 0.05) + (250,000 \times 0.10) + (100,000 \times 0
 = 0.079 \text{ или } 7.9\%
 \]
 
+{% include formula_chart.html id="market-value-weighted-return" model="weighted-observations" inputs='{"weightedValues":[5,10,7],"weightedMasses":[150000,250000,100000]}' %}
+
 ### Доходность, взвешенная по времени
 
 Доходность, взвешенная по времени, корректируется с учётом эффекта денежных потоков в портфель и из него. Этот метод особенно полезен для оценки эффективности портфельного управляющего.
 
 ### Формула
 
+<!-- formula-chart: linked-subperiod-returns -->
 \[
 R_{tw} = \prod_{i=1}^{n} (1 + r_i) - 1
 \]
@@ -94,12 +99,15 @@ R_{tw} = \prod_{i=1}^{n} (1 + r_i) - 1
 
 Доходность, взвешенная по времени, рассчитывается как:
 
+<!-- formula-chart: linked-subperiod-returns -->
 \[
 R_{tw} = (1 + 0.02) \times (1 + 0.03) \times (1 - 0.01) - 1
 = 1.02 \times 1.03 \times 0.99 - 1
-= 1.0431 - 1
-= 0.0431 \text{ или } 4.31\%
+= 1.040094 - 1
+= 0.040094 \approx 4.01\%
 \]
+
+{% include formula_chart.html id="linked-subperiod-returns" inputs='{"subperiodReturnList":[2,3,-1]}' %}
 
 ## Инструменты и программное обеспечение для расчёта взвешенной доходности
 
@@ -134,9 +142,8 @@ R_{tw} = (1 + 0.02) \times (1 + 0.03) \times (1 - 0.01) - 1
 
 Одна из наиболее часто используемых метрик, коэффициент Шарпа, корректирует доходность путём вычитания безрисковой ставки и деления на стандартное отклонение доходности.
 
-\[
-Sharpe \, Ratio = \frac{R_p - R_f}{\sigma_p}
-\]
+<!-- formula-chart: sample-performance-ratios -->
+\[ \operatorname{Sharpe}=\frac{\overline R_p-R_f}{s(R_p-R_f)} \]
 
 Где:
 - \(R_p\) — доходность портфеля.
@@ -147,12 +154,13 @@ Sharpe \, Ratio = \frac{R_p - R_f}{\sigma_p}
 
 Коэффициент Сортино — это вариация, которая фокусируется на нисходящем риске, а не на общей волатильности.
 
-\[
-Sortino \, Ratio = \frac{R_p - R_f}{\sigma_{p,down}}
-\]
+<!-- formula-chart: sample-performance-ratios -->
+\[ \operatorname{Sortino}=\frac{\overline R_p-T}{\sqrt{\frac1n\sum_{t=1}^n \min(0,R_{p,t}-T)^2}} \]
+
+{% include formula_chart.html id="sample-performance-ratios" %}
 
 Где:
-- \(\sigma_{p,down}\) — стандартное отклонение отрицательной доходности.
+Здесь \(T\) — целевая доходность, а знаменатель рассчитывается по всем \(n\) наблюдениям.
 
 ### Техники оптимизации
 
@@ -162,17 +170,17 @@ Sortino \, Ratio = \frac{R_p - R_f}{\sigma_{p,down}}
 
 ### Формула
 
-Цель состоит в максимизации доходности портфеля при заданном уровне портфельного риска, \( \sigma_p \):
+Расчёт минимизирует дисперсию портфеля при заданной минимальной доходности и неотрицательных весах.
 
-\[
-\text{Минимизировать } \sigma_p^2 = \sum_{i}\sum_{j} w_i w_j \sigma_{i,j}
-\]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \min_{\mathbf w}\ \sigma_p^2=\min_{\mathbf w}\ \sum_{i=1}^n\sum_{j=1}^n w_i w_j \sigma_{ij} \]
 
 При условии:
 
-\[
-R_p = \sum_i w_i R_i \quad \text{и} \quad \sum_i w_i = 1
-\]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \sum_{i=1}^n w_i R_i\ge R_p^{\mathrm{target}},\qquad \sum_{i=1}^n w_i=1,\qquad w_i\ge0 \]
+
+{% include formula_chart.html id="long-only-efficient-frontier" %}
 
 Где:
 - \(w_i\) — вес i-го актива.

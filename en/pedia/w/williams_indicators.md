@@ -12,7 +12,11 @@ Williams Indicators are a set of [technical analysis](../t/technical_analysis.md
 
 The [Williams %R](../w/williams_%r.md) is calculated using the following formula:
 
-\[ \text{Williams } \%R = \frac{\text{Highest High} - \text{Close}}{\text{Highest High} - \text{Lowest Low}} \times -100 \]
+<!-- formula-chart: WilliamsR -->
+
+\[ \%R_t=-100\,\frac{H_{n,t}-C_t}{H_{n,t}-L_{n,t}} \]
+
+{% include indicator_chart.html id="WilliamsR" %}
 
 Where:
 - **Highest High**: The highest price over a specified period.
@@ -62,11 +66,18 @@ The [Williams Accumulation/Distribution](../w/williams_accumulation_distribution
 
 The [indicator](../i/indicator.md) is calculated by taking the following steps:
 
-\[ A/D = \text{Previous A/D} + \[Delta](../d/delta.md) P \times V \]
+<!-- formula-chart: WilliamsAccumulationDistribution -->
 
-Where:
-- \(\[Delta](../d/delta.md) P = \text{(Close - [Open](../o/open.md))/(High - Low)}\)
-- **V**: [Volume](../v/volume.md) for the period.
+\[ \mathrm{WAD}_t=\mathrm{WAD}_{t-1}+
+\begin{cases}
+ C_t-\min(L_t,C_{t-1}),& C_t>C_{t-1}\\
+ C_t-\max(H_t,C_{t-1}),& C_t<C_{t-1}\\
+ 0,& C_t=C_{t-1}
+\end{cases} \]
+
+{% include indicator_chart.html id="WilliamsAccumulationDistribution" %}
+
+The increment uses the current high \(H_t\), low \(L_t\), and close \(C_t\) along with the previous close. The running sum starts at zero before the first price comparison.
 
 ### Interpretation
 

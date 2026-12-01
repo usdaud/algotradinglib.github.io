@@ -40,25 +40,31 @@ The most straightforward calculation utilizes the beginning and ending [inventor
 
 For more granularity, businesses might use monthly figures:
 
-\[
-\text{Monthly Average [Inventory](../i/inventory.md)} = \frac{\sum (\text{Beginning [Inventory](../i/inventory.md)}_{\text{monthly}} + \text{Ending [Inventory](../i/inventory.md)}_{\text{monthly}})}{\text{Number of Months}}
-\]
+<!-- formula-inputs: {"inputs":{"n":3},"series":{"B":[100,120,130],"E":[120,130,110]}} -->
+
+\[ \mathrm{AI}=\frac{1}{2n}\sum_{i=1}^{n}(B_i+E_i) \]
+
+For each month, \(B_i\) is its opening inventory and \(E_i\) is its closing inventory. Average the two balances for each month, then give each month equal weight.
 
 ### Periodic Average Inventory
 
 In some cases, companies may prefer a periodic approach where [inventory](../i/inventory.md) values are averaged at regular intervals (e.g., weekly, daily):
 
-\[
-\text{Periodic Average [Inventory](../i/inventory.md)} = \frac{\sum \text{[Inventory](../i/inventory.md) Values at Regular Intervals}}{\text{Number of Intervals}}
-\]
+<!-- formula-chart: periodic-inventory -->
+
+\[ \mathrm{AI}=\frac{1}{n}\sum_{i=1}^{n}I_i \]
+
+{% include formula_chart.html id="periodic-inventory" model="descriptive-statistics" inputs='{"sampleObservations":"100\n110\n130\n120","sampleCount":4}' %}
 
 ### Weighted Average Inventory
 
 This method considers the [inventory](../i/inventory.md) levels during various periods and assigns different weights based on the relevance or occurrence of those periods:
 
-\[
-\text{[Weighted Average](../w/weighted_average.md) [Inventory](../i/inventory.md)} = \sum \left( \text{[Inventory](../i/inventory.md) Level} \times \text{Weighting [Factor](../f/factor.md)} \right)
-\]
+<!-- formula-chart: weighted-inventory -->
+
+\[ \mathrm{AI}=\frac{\sum_{i=1}^{n}w_i I_i}{\sum_{i=1}^{n}w_i},\quad w_i\ge 0,\quad \sum_iw_i>0 \]
+
+{% include formula_chart.html id="weighted-inventory" model="weighted-observations" inputs='{"weightedValues":"100\n110\n130\n120","weightedMasses":"1\n2\n3\n4"}' %}
 
 ## Implications for Algorithmic Trading
 

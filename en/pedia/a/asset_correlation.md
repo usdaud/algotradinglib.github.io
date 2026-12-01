@@ -18,7 +18,10 @@ A zero [correlation](../c/correlation.md) indicates that there is no discernible
 ### Pearson Correlation Coefficient
 The most common measure of [correlation](../c/correlation.md) is the Pearson [correlation coefficient](../c/correlation_coefficient.md), denoted as "r". It is calculated using the formula:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ r = \frac{\text{Cov}(X,Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 Where:
 - \(\text{Cov}(X,Y)\) is the [covariance](../c/covariance.md) of the two variables.

@@ -19,7 +19,11 @@ One common use is analyzing historical stock prices or indices to identify long-
 ### Investigating Power Laws
 
 Many phenomena in [finance](../f/finance.md) follow power laws, where the probability of an event is inversely proportional to some power of its size. For example, it has been observed that the [distribution](../d/distribution.md) of stock returns, trading [volume](../v/volume.md), and financial [market](../m/market.md) crashes often follow power laws. Log-log plots are a powerful tool in identifying these relationships, as a power law \( y = ax^k \) becomes linear when plotted on a log-log scale:
-\[ \log(y) = \log(a) + k \log(x) \]
+<!-- formula-inputs: {"inputs":{"a":2,"k":1.5,"x":3}} -->
+
+\[ z=\ln(a)+k\cdot\ln(x) \]
+
+For \(y=ax^k\), the result \(z=\ln y\) is linear in \(\ln x\), with slope \(k\) and intercept \(\ln a\).
 
 This linear appearance makes it simpler to determine the exponent \(k\) and the coefficient \(a\) by fitting a straight line to the log-transformed data.
 

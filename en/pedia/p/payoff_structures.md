@@ -57,7 +57,11 @@ Swaps are [derivative](../d/derivative.md) contracts in which parties [exchange]
 
 An [interest rate swap](../i/interest_rate_swap.md) may involve exchanging a [fixed interest rate](../f/fixed_interest_rate.md) for a floating rate (e.g., LIBOR). The payoff depends on the differences between fixed and floating rates applied to the notional amount.
 
-\[ \text{Payoff} = \left( \sum \text{Floating Rate Payments} - \sum \text{Fixed Rate Payments} \right) \]
+<!-- formula-inputs: {"inputs":{"n":4},"series":{"R":[5.2,5.5,5.7,5.9],"F":[5.5,5.5,5.5,5.5]}} -->
+
+\[ G=\sum_{i=1}^n(R_i-F_i) \]
+
+The example receives the floating payment \(R_i\) and pays the fixed amount \(F_i\) on each date. The result is the undiscounted sum.
 
 ## Non-Linear Payoff Structures
 

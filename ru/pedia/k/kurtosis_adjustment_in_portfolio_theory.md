@@ -19,7 +19,11 @@
 
 Формула для дисперсии портфеля:
 
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \sigma_{ij} \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
+
 Где:
 - \(\sigma_p^2\) - дисперсия портфеля,
 - \(w_i\) и \(w_j\) - веса активов \(i\) и \(j\) в портфеле,

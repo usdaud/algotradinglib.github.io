@@ -25,50 +25,52 @@ Proper [position sizing](../p/position_sizing.md) is crucial to managing [risk](
 
 ### Calculation and Interpretation
 
-1. **Mean (µ)**: The mean is the average [value](../v/value.md) of a set of numbers and is calculated as:
+For a normal distribution with known \(\mu\) and \(\sigma\), the model probability within three standard deviations is about 99.73%.
 
- \[
- \mu = \frac{1}{N} \sum_{i=1}^{N} x_i
- \]
+<!-- formula-chart: normal-sigma-range -->
 
- where \(N\) is the number of data points and \(x_i\) is the [value](../v/value.md) of the \(i\)-th data point.
+\[ P(\mu-3\sigma\le X\le\mu+3\sigma)=2\Phi(3)-1\approx99.73\% \]
 
-2. **[Standard Deviation](../s/standard_deviation.md) (σ)**: The [standard deviation](../s/standard_deviation.md) measures how spread out the numbers in a data set are and is calculated as:
+{% include formula_chart.html id="normal-sigma-range" inputs='{"distributionCenter":0,"distributionSpread":1,"sigmaDistance":3}' %}
 
- \[
- \sigma = \sqrt{\frac{1}{N-1} \sum_{i=1}^{N} (x_i - \mu)^2}
- \]
+The sample interval uses the mean of the observed returns and the standard deviation with denominator \(n-1\).
 
-3. **3-Sigma [Range](../r/range.md)**: The [range](../r/range.md) of values within three standard deviations from the mean is given by:
+<!-- formula-chart: sample-sigma-range -->
 
- \[
- [\mu - 3\sigma, \mu + 3\sigma]
- \]
+\[ \bar r=\frac{1}{n}\sum_{i=1}^{n}r_i \]
 
-### Example in Python
+<!-- formula-chart: sample-sigma-range -->
 
-Here is a simple Python code snippet to demonstrate the calculation of the 3-Sigma Rule on a sample dataset:
+\[ s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(r_i-\bar r)^2} \]
 
-```python
-[import](../i/import.md) numpy as np
+<!-- formula-chart: sample-sigma-range -->
 
-# Sample data (e.g., daily returns of a stock)
-data = [0.001, 0.002, -0.003, 0.004, -0.002, 0.0015, -0.0015, 0.0025, -0.0035, 0.002]
+\[ [\bar r-k s,\,\bar r+k s],\qquad k=3 \]
 
-# Calculate mean
-mean = np.mean(data)
+{% include formula_chart.html id="sample-sigma-range" %}
 
-# Calculate standard deviation
-std_dev = np.std(data, ddof=1)
+On historical BTC/USD data, the range for day \(t\) is computed from the \(n\) preceding consecutive daily returns.
 
-# Calculate 3-sigma range
-lower_bound = mean - 3 * std_dev
-upper_bound = mean + 3 * std_dev
+<!-- formula-chart: RollingReturnSigmaBands -->
 
-print("Mean:", mean)
-print("[Standard Deviation](../s/standard_deviation.md):", std_dev)
-print("3-Sigma [Range](../r/range.md):", (lower_bound, upper_bound))
-```
+\[ [\bar r_{t-1}-k s_{t-1},\,\bar r_{t-1}+k s_{t-1}] \]
+
+{% include indicator_chart.html id="RollingReturnSigmaBands" %}
+
+### Python example
+
+~~~python
+import numpy as np
+
+returns = np.array([0.001, 0.002, -0.003, 0.004, -0.002, 0.0015, -0.0015, 0.0025, -0.0035, 0.002])
+center = np.mean(returns)
+deviation = np.std(returns, ddof=1)
+lower, upper = center - 3 * deviation, center + 3 * deviation
+
+print('Sample mean', center)
+print('Sample standard deviation', deviation)
+print('Three-standard-deviation range', (lower, upper))
+~~~
 
 ### Criticisms and Limitations
 

@@ -8,9 +8,7 @@ The [Premium](../p/premium.md) is the amount of [money](../m/money.md) an indivi
 
 Here's a simple formula to understand the relationship:
 
-```
-Earned [Premium](../p/premium.md) = Total [Premium](../p/premium.md) * (Number of Days Coverage Was Provided / Total Number of Days in the Period)
-```
+\[ \text{Earned Premium} = \text{Total Premium} \cdot (\text{Number of Days Coverage Was Provided} / \text{Total Number of Days in the Period}) \]
 
 For example, if an annual [premium](../p/premium.md) of $1,200 is paid upfront and six months have elapsed, then the earned [premium](../p/premium.md) would be:
 
@@ -126,15 +124,11 @@ To illustrate the concept of earned [premium](../p/premium.md), let's consider a
 
 Using the formula for earned [premium](../p/premium.md):
 
-```
-Earned [Premium](../p/premium.md) = Total [Premium](../p/premium.md) * (Number of Days Coverage Was Provided / Total Number of Days in the Period)
-```
+\[ \text{Earned Premium} = \text{Total Premium} \cdot (\text{Number of Days Coverage Was Provided} / \text{Total Number of Days in the Period}) \]
 
 For mid-year calculation (180 days out of 365 days):
 
-```
-Earned [Premium](../p/premium.md) = $1,200 * (180/365) = $591.78
-```
+\[ \text{Earned Premium} = \$1,200 \cdot  (180/365) \approx \$591.78 \]
 
 This means that by June 30, 2023, [Alpha](../a/alpha.md) Insure has 'earned' $591.78 of the $1,200 [premium](../p/premium.md). The remaining $608.22 represents the [unearned premium](../u/unearned_premium.md), which [will](../w/will.md) be earned over the second half of the year.
 

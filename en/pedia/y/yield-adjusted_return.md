@@ -39,7 +39,7 @@ For investments in foreign securities, [exchange rate](../e/exchange_rate.md) fl
 ### Example 1: Bond Yield Adjustment for Taxes
 
 Suppose you [hold](../h/hold.md) a [municipal bond](../m/municipal_bond.md) that yields 4% and your [tax rate](../t/tax_rate.md) is 25%. The [tax-equivalent yield](../t/tax-equivalent_yield.md) (TEY) can be calculated as follows:
-\[ TEY = \frac{4\%}{1 - 0.25} = 5.33\% \]
+\[ TEY = \frac{4\%}{1 - 0.25} \approx 5.33\% \]
 This adjustment tells you that from a tax-adjusted perspective, the [municipal bond](../m/municipal_bond.md) is equivalent to a taxable [bond](../b/bond.md) yielding 5.33%.
 
 ### Example 2: Inflation-Adjusted Yield

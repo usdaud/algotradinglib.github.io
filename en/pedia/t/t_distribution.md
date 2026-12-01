@@ -30,7 +30,11 @@ In [hypothesis testing](../h/hypothesis_testing.md), the T [Distribution](../d/d
 ### Confidence Intervals
 The T [Distribution](../d/distribution.md) is essential in constructing [confidence intervals](../c/confidence_intervals.md) for the mean of a population when the sample size is small and the population [standard deviation](../s/standard_deviation.md) is unknown. The formula for a [confidence interval](../c/confidence_interval.md) using the T [Distribution](../d/distribution.md) is:
 
-\[ \bar{x} \pm t_{(\[alpha](../a/alpha.md)/2, n-1)} \left( \frac{s}{\sqrt{n}} \right) \]
+<!-- formula-chart: mean-t-interval -->
+
+\[ \bar x\pm t_{1-\alpha/2,\, n-1}\frac{s}{\sqrt n} \]
+
+{% include formula_chart.html id="mean-t-interval" %}
 
 where \( \bar{x} \) is the sample mean, \( t_{(\[alpha](../a/alpha.md)/2, n-1)} \) is the critical [value](../v/value.md) from the T [Distribution](../d/distribution.md) with \( n-1 \) [degrees of freedom](../d/degrees_of_freedom.md), \( s \) is the sample [standard deviation](../s/standard_deviation.md), and \( n \) is the sample size.
 

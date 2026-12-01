@@ -10,7 +10,9 @@ The origins of the Law of Diminishing Marginal [Productivity](../p/productivity.
 
 ### 1. Marginal Product
 The marginal product of a [factor](../f/factor.md) of production is the additional output that is produced by using one more unit of that [factor](../f/factor.md), keeping other factors [unchanged](../u/unchanged.md). It can be expressed mathematically as:
-\[ MP = \frac{\[Delta](../d/delta.md) Q}{\[Delta](../d/delta.md) L} \]
+<!-- formula-inputs: {"inputs":{"Q_0":170,"Q_1":202,"L_0":10,"L_1":12}} -->
+
+\[ \mathrm{MP}=\frac{Q_1-Q_0}{L_1-L_0} \]
 where \( MP \) is the marginal product, \( \[Delta](../d/delta.md) Q \) is the change in total output, and \( \[Delta](../d/delta.md) L \) is the change in the quantity of the [factor](../f/factor.md) (e.g., labor).
 
 ### 2. Diminishing Marginal Product
@@ -18,7 +20,11 @@ The principle of diminishing marginal [productivity](../p/productivity.md) impli
 
 ### 3. Production Functions
 In the context of production functions, the law is often illustrated using mathematical representations. A production function might be represented as:
-\[ Q = f(L, K) \]
+<!-- formula-chart: cobb-douglas-production -->
+
+\[ Q=AK^\alpha L^\beta \]
+
+{% include formula_chart.html id="cobb-douglas-production" %}
 where \( Q \) is the total output, \( L \) is labor, and \( K \) is [capital](../c/capital.md). As \( L \) increases, holding \( K \) constant, the output \( Q \) [will](../w/will.md) initially increase at an increasing rate, then at a decreasing rate, and eventually may decline.
 
 ## Graphical Representation

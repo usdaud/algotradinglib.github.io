@@ -33,65 +33,42 @@ Utilization represents the fraction of time that the servers are busy. It is giv
 
 ## Queuing Models
 
-Various queuing models exist depending on specific attributes such as the number of servers, the nature of arrival and service processes, and system capacity.
+### M/M/1 and M/M/c
 
-### The M/M/1 Queue
+For Poisson arrivals at rate \(\lambda\) and \(c\) identical exponential servers of rate \(\mu\), write \(a=\lambda/\mu\) and \(\rho=a/c\). The following steady-state formulas require \(\rho<1\). \(P_0\) is the probability of an empty system and \(P_W\) the probability that an arrival waits.
 
-The M/M/1 queue is the simplest, single-server model featuring:
+<!-- formula-chart: multiserver-queue -->
 
-- **M**: Markovian (Poisson) arrival process with rate λ
-- **M**: Markovian service process with rate μ
-- **1**: A single server
+\[ \begin{aligned}
+P_0^{-1}&=\sum_{k=0}^{c-1}\frac{a^k}{k!}+\frac{a^c}{c!(1-\rho)},&
+P_W&=\frac{P_0a^c}{c!(1-\rho)},\
+L&=a+\frac{P_W\rho}{1-\rho},&
+W&=\frac{1}{\mu}+\frac{P_W}{c\mu-\lambda}.
+\end{aligned} \]
 
-**Key Metrics**:
-- **Average number of customers in the system (L)**:
- \[
- L = \frac{λ}{μ - λ}
- \]
+{% include formula_chart.html id="multiserver-queue" %}
 
-- **Average time a [customer](../c/customer.md) spends in the system (W)**:
- \[
- W = \frac{1}{μ - λ}
- \]
+Here \(L\) is the expected number in the system, including currently served customers, and \(W\) is the mean time from arrival to departure. With \(c=1\) they reduce to \(L=\lambda/(\mu-\lambda)\) and \(W=1/(\mu-\lambda)\).
 
-### The M/M/c Queue
+### M/G/1
 
-The M/M/c model extends the M/M/1 queue to [multiple](../m/multiple.md) servers (c). This is more realistic for financial systems with several trading channels or call centers in banks.
+With one server and a general service time \(S\) of mean \(1/\mu\), the Pollaczek–Khinchine formula uses its second moment. Here \(\rho=\lambda/\mu<1\).
 
-**Key Metrics**:
-- **Probability that all servers are idle (P0)**:
- \[
- P0 = \left(\sum_{k=0}^{c-1} \frac{(λ/μ)^k}{k!} + \frac{(λ/μ)^c}{c!(1 - ρ)}\right)^{-1}
- \]
-- **Average number of customers in the system (L)**:
- \[
- L = \frac{(λ/μ)^c λ/μ}{c!(1-ρ)^2} P0 + \frac{λ}{μ}
- \]
+<!-- formula-chart: general-service-queue -->
 
-- **Average time a [customer](../c/customer.md) spends in the system (W)**:
- \[
- W = \frac{L}{λ}
- \]
+\[ W=\frac1\mu+\frac{\lambda\mathbb E[S^2]}{2(1-\rho)},\qquad \mathbb E[S^2]=\operatorname{Var}(S)+\mu^{-2} \]
 
-### The M/G/1 Queue
+{% include formula_chart.html id="general-service-queue" %}
 
-The M/G/1 queue generalizes the service time to any [distribution](../d/distribution.md) (G) with a single server.
+### Finite M/M/1/K
 
-**Key Metrics**:
-- **Average time a [customer](../c/customer.md) spends in the system (W)**:
- \[
- W = \frac{1}{μ} + \frac{λ \cdot Variance}{2(1 - ρ)μ^2}
- \]
+With room for \(K\) customers in total, including the customer in service, finite capacity permits any nonnegative arrival rate. For \(\rho=\lambda/\mu\), each state has a normalized geometric weight and new arrivals are blocked with probability \(p_K\).
 
-### Finite Queues (M/M/1/K)
+<!-- formula-chart: limited-queue -->
 
-For systems with limited capacity (K), the M/M/1/K queue model applies. Here, the metrics are adjusted to reflect the bounded queue length.
+\[ p_k=\frac{\rho^k}{\sum_{j=0}^{K}\rho^j},\quad k=0,\ldots,K,\qquad P_{\mathrm{block}}=p_K \]
 
-**Key Metrics**:
-- **Probability of system being full (PK)**:
- \[
- Pk = \frac{(λ/μ)^k P0}{k!}
- \]
+{% include formula_chart.html id="limited-queue" %}
 
 ## Application of Queuing Theory in Finance and Trading
 

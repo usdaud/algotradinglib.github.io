@@ -8,14 +8,19 @@ The [K-Ratio](../k/k-ratio_in_trading.md) is a performance metric used primarily
 
 The formula for the [K-Ratio](../k/k-ratio_in_trading.md) typically involves the following steps:
 
-1. **Calculate the [Equity](../e/equity.md) Curve**: This is the cumulative [profit](../p/profit.md) or loss of the [trading strategy](../t/trading_strategy.md) over a series of trades or time periods.
-2. **Log-Transform the [Equity](../e/equity.md) Curve**: Taking the logarithm of the [equity](../e/equity.md) curve smoothers it and enables the calculation of its linear fit.
-3. **Calculate the [Linear Regression](../l/linear_regression.md)**: Perform a [linear regression](../l/linear_regression.md) on the log-transformed [equity](../e/equity.md) curve to get the slope and the [standard error](../s/standard_error.md) of the regression.
-4. **Compute the [K-Ratio](../k/k-ratio_in_trading.md)**: The [K-Ratio](../k/k-ratio_in_trading.md) is generally defined as the slope divided by the [standard error](../s/standard_error.md) of the regression.
+1. **Build the equity curve.** Start with positive capital and update it using the compounded returns of the strategy.
 
- \[
- [K-Ratio](../k/k-ratio_in_trading.md) = \frac{\text{Slope of Log-Transformed [Equity](../e/equity.md) Curve}}{\text{[Standard Error](../s/standard_error.md) of Regression}}
- \]
+2. **Transform equity.** Take the natural logarithm of equity relative to the first observation.
+
+3. **Fit the trend.** Regress the log of positive equity on the observation number.
+
+4. **Compute the raw K-ratio.** Divide the slope by its standard error.
+
+<!-- formula-chart: equity-trend-ratio -->
+
+\[ K_{\mathrm{raw}}=\frac{b}{\operatorname{SE}(b)} \]
+
+{% include formula_chart.html id="equity-trend-ratio" %}
 
 ### The Importance of the K-Ratio
 - **Consistency**: One of the primary advantages of using the [K-Ratio](../k/k-ratio_in_trading.md) is that it emphasizes the consistency of returns. A [trading strategy](../t/trading_strategy.md) with a high [K-Ratio](../k/k-ratio_in_trading.md) is not only profitable but also achieves this [profit](../p/profit.md) in a steady, reliable manner.
@@ -26,32 +31,45 @@ The formula for the [K-Ratio](../k/k-ratio_in_trading.md) typically involves the
 In [algorithmic trading](../a/algorithmic_trading.md), the [K-Ratio](../k/k-ratio_in_trading.md) can be used in several ways to enhance [trading strategies](../t/trading_strategies.md):
 
 1. **Strategy Development**: During the strategy development phase, quantitative analysts use the [K-Ratio](../k/k-ratio_in_trading.md) to identify promising strategies that not only [offer](../o/offer.md) high returns but also maintain consistency.
+
 2. **[Optimization](../o/optimization.md)**: Once a strategy is developed, it can be optimized using the [K-Ratio](../k/k-ratio_in_trading.md) as a guiding metric. Parameters within the trading algorithm can be adjusted to maximize the [K-Ratio](../k/k-ratio_in_trading.md), leading to a more stable and consistent [equity](../e/equity.md) curve.
+
 3. **Performance Monitoring**: In live trading, the [K-Ratio](../k/k-ratio_in_trading.md) can be monitored in real-time to assess the ongoing performance of the [trading strategies](../t/trading_strategies.md). A declining [K-Ratio](../k/k-ratio_in_trading.md) might signal the need for reevaluation or adjustment of the strategy.
+
 4. **[Risk](../r/risk.md) Assessment**: [Risk](../r/risk.md) managers use the [K-Ratio](../k/k-ratio_in_trading.md) to evaluate the [risk](../r/risk.md)-adjusted performance of trading desks or individual traders, ensuring that not only are they profitable, but they are doing so consistently and with acceptable levels of [risk](../r/risk.md).
 
 ### Calculation Details
 The calculation of the [K-Ratio](../k/k-ratio_in_trading.md) involves several detailed steps, which are crucial for its accurate representation. Here is a more in-depth examination of these steps:
 
 1. **[Equity](../e/equity.md) Curve Generation**: Build the [equity](../e/equity.md) curve from the strategy's performance data. This should be a [time series](../t/time_series.md) of cumulative profits and losses.
+
 2. **Log Transformation**: Apply a logarithmic transformation to the [equity](../e/equity.md) curve. The transformation helps to stabilize the variance and manage the wide [range](../r/range.md) of values typically seen in trading profits.
- \[
- \text{Log-Transformed [Equity](../e/equity.md)} = \log(\text{[Equity](../e/equity.md)})
- \]
+
+<!-- formula-chart: equity-trend-ratio -->
+
+\[ y_i=\ln(E_i/E_1) \]
+
 3. **[Linear Regression](../l/linear_regression.md)**: Perform a [linear regression](../l/linear_regression.md) on the log-transformed [equity](../e/equity.md) curve. Use the time component as the independent variable and the log-transformed [equity](../e/equity.md) values as the dependent variable.
- \[
- \log(Y) = a + bX
- \]
+
+<!-- formula-chart: equity-trend-ratio -->
+
+\[ \widehat{y}_i=a+b x_i,\qquad x_i=i-1 \]
+
  where \(a\) is the intercept and \(b\) is the slope of the regression line.
-4. **[Standard Error](../s/standard_error.md) Calculation**: Calculate the [standard error](../s/standard_error.md) of the regression, which measures the [dispersion](../d/dispersion.md) of the data points around the regression line.
- \[
- \text{[Standard Error](../s/standard_error.md)} = \sqrt{\frac{1}{n-2} \sum (y_i - \hat{y_i})^2}
- \]
- where \(n\) is the number of data points, \(y_i\) are the actual data points, and \(\hat{y_i}\) are the predicted values from the regression.
-5. **[K-Ratio](../k/k-ratio_in_trading.md) Computation**: Finally, compute the [K-Ratio](../k/k-ratio_in_trading.md) by dividing the slope of the regression by the [standard error](../s/standard_error.md).
- \[
- [K-Ratio](../k/k-ratio_in_trading.md) = \frac{b}{\text{[Standard Error](../s/standard_error.md)}}
- \]
+
+4. **Standard error of the slope.** Divide the residual standard deviation by the square root of the centered sum of squares of the observation numbers.
+
+<!-- formula-chart: equity-trend-ratio -->
+
+\[ s=\sqrt{\frac{\sum_{i=1}^{n}(y_i-\widehat{y}_i)^2}{n-2}},\qquad \operatorname{SE}(b)=\frac{s}{\sqrt{\sum_{i=1}^{n}(x_i-\bar x)^2}} \]
+
+ Here \(y_i\) is observed log equity at period \(i\), and \(\widehat y_i\) is the fitted value.
+
+5. **Adjusted K-ratio.** In Kestner's 2013 version, \(m\) is the number of observations per year and \(n\) is the number in the fitted series. [Kestner (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2230949)
+
+<!-- formula-chart: equity-trend-ratio -->
+
+\[ K_{2013}=K_{\mathrm{raw}}\frac{\sqrt m}{n} \]
 
 ### Tools and Software for K-Ratio Optimization
 Several tools and [software platforms](../s/software_platforms_for_trading.md) can assist traders in calculating and optimizing the [K-Ratio](../k/k-ratio_in_trading.md):

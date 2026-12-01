@@ -18,74 +18,57 @@ Chi-Square tests are particularly useful for [hypothesis testing](../h/hypothesi
 
 ### 2. **Kolmogorov-Smirnov Test**
 
-The Kolmogorov-Smirnov test is used to compare a sample with a reference [probability distribution](../p/probability_distribution.md), or to compare two samples. It is particularly useful for checking the goodness-of-fit for cumulative distributions.
+For ordered values \(Y_{(1)},\ldots,Y_{(n)}\), compare both sides of the empirical CDF at each value to a specified continuous reference CDF \(F\). The largest vertical gap is the Kolmogorov–Smirnov statistic. [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35g.htm)
 
-#### Formula:
-\[ D_n = \sup_x |F_n(x) - F(x)| \]
-Where:
-- \( D_n \) = Test statistic
-- \( F_n(x) \) = Empirical [distribution](../d/distribution.md) function
-- \( F(x) \) = [Cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the reference [distribution](../d/distribution.md)
+<!-- formula-chart: normal-fit-statistics -->
 
-In algo [trading models](../t/trading_models.md), the KS test can validate the [distribution](../d/distribution.md) assumptions of price returns or other financial metrics.
+\[ D_n=\max_{1\le i\le n}\left\{\frac{i}{n}-F(Y_{(i)}),\ F(Y_{(i)})-\frac{i-1}{n}\right\} \]
 
 ### 3. **Anderson-Darling Test**
 
-The Anderson-Darling test is a statistical test of whether a given sample of data is drawn from a given [probability distribution](../p/probability_distribution.md). It gives more weight to the tails than the Kolmogorov-Smirnov test.
+<!-- formula-chart: normal-fit-statistics -->
 
-#### Formula:
-\[ A^2 = -n - \frac{1}{n} \sum_{i=1}^n (2i - 1) \left[ \ln F(Y_i) + \ln(1 - F(Y_{n+1-i})) \right] \]
+\[ A^2=-n-\frac1n\sum_{i=1}^n(2i-1)\left[\ln F(Y_{(i)})+\ln\bigl(1-F(Y_{(n+1-i)})\bigr)\right] \]
 
-In financial algorithms, where [tail risk](../t/tail_risk.md) (extreme events in the [market](../m/market.md)) is of significant concern, the Anderson-Darling test may be particularly appropriate.
+The Anderson–Darling statistic upweights discrepancies in the tails. The example uses a normal reference law with specified mean and standard deviation. Its output shows the two statistics. Critical values depend on the reference distribution and how its parameters were obtained. [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35e.htm)
+
+{% include formula_chart.html id="normal-fit-statistics" %}
 
 ### 4. **Hansen’s Test**
 
-Hansen’s test is used for overidentifying restrictions in a model. It helps in the context of Generalized Method of Moments (GMM) estimation to test the overall fit of the model.
+Let \(\bar g(\widehat\theta)\) contain \(m\) sample mean moments at the fit, \(\widehat S\) estimate their long-run covariance, and \(k\) be the number of estimated parameters. Under the standard efficient GMM assumptions and valid overidentifying restrictions, \(J\) converges to a chi-square distribution with \(m-k\) degrees of freedom. [Hansen's original paper](https://larspeterhansen.org/wp-content/uploads/2016/11/Hansen-econometrica-GMM.pdf)
 
-#### Formula:
-\[ \chi^2 = S'W^{-1}S \]
-Where:
-- \( S \) = Vector of sample moment conditions
-- \( W \) = Weight matrix
+<!-- formula-chart: hansen-overidentification-test -->
 
-Algo traders can use Hansen’s test to verify the assumptions and constraints incorporated in their models, ensuring correctness in parameter estimations.
+\[ J=n\,\bar g(\widehat\theta)^\top\widehat S^{-1}\bar g(\widehat\theta),\qquad \mathrm{df}=m-k \]
+
+{% include formula_chart.html id="hansen-overidentification-test" %}
 
 ### 5. **Bayesian Information Criterion (BIC)**
 
-BIC is a criterion for model selection among a finite set of models. It is based on the likelihood function and penalizes the complexity of the model.
+<!-- formula-chart: fit-information-criteria -->
 
-#### Formula:
-\[ BIC = -2 \log L + k \log n \]
-Where:
-- \( L \) = Likelihood of the model
-- \( k \) = Number of parameters
-- \( n \) = Number of data points
-
-BIC helps in selecting the most parsimonious model and avoids [overfitting](../o/overfitting.md), which is crucial in the [trading strategies](../t/trading_strategies.md) that need to generalize well to unseen data.
+\[ \operatorname{BIC}=-2\ell+k\ln n \]
 
 ### 6. **Akaike Information Criterion (AIC)**
 
-AIC is another measure for model selection that balances the [trade](../t/trade.md)-off between the goodness-of-fit and the complexity of the model.
+<!-- formula-chart: fit-information-criteria -->
 
-#### Formula:
-\[ AIC = 2k - 2 \log L \]
-Where:
-- \( k \) = Number of parameters
-- \( L \) = Maximum [value](../v/value.md) of the likelihood function for the model
+\[ \operatorname{AIC}=-2\ell+2k \]
 
-In algo trading, AIC can guide the selection of the most efficient model to predict [market](../m/market.md) movements without [overfitting](../o/overfitting.md).
+Here \(\ell\) is the maximized natural log likelihood, \(k\) counts fitted parameters, and \(n\) is the sample size. Lower values are preferred when comparing models fitted to the same data. [Akaike](https://doi.org/10.1109/TAC.1974.1100705) · [Schwarz](https://doi.org/10.1214/aos/1176344136)
+
+{% include formula_chart.html id="fit-information-criteria" %}
 
 ### 7. **R-Squared**
 
-[R-Squared](../r/r-squared_in_trading.md) (R²) is a statistical measure that represents the proportion of the variance for a dependent variable that's explained by an independent variable or variables in a regression model.
+With an intercept, the coefficient of determination measures the proportion of sample variation explained by the fitted regression. The residual and total sums of squares use the same observations. Held-out observations measure predictive performance.
 
-#### Formula:
-\[ R^2 = 1 - \frac{SS_{res}}{SS_{tot}} \]
-Where:
-- \( SS_{res} \) = [Sum of squares](../s/sum_of_squares.md) of residuals
-- \( SS_{tot} \) = Total [sum of squares](../s/sum_of_squares.md)
+<!-- formula-chart: multiple-linear-fit -->
 
-High R² values indicate that the model explains a large portion of the variance in the dependent variable, which, in trading, implies that the model has a strong predictive power.
+\[ R^2=1-\frac{\operatorname{SS}_{\rm res}}{\operatorname{SS}_{\rm tot}} \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 ## Practical Applications in Algo Trading
 

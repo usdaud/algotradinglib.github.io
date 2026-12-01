@@ -35,7 +35,11 @@ Fixed Ratio [position sizing](../p/position_sizing.md) focuses on increasing the
 The [Kelly Criterion](../k/kelly_criterion.md) is a mathematical formula used to determine the optimal size of a series of bets to maximize logarithmic growth of [capital](../c/capital.md) over time. Originally developed for gambling, it has since been adopted by traders.
 
 ### Formula:
+<!-- formula-chart: kelly-binary -->
 \[ f^* = \frac{bp - q}{b} \]
+
+{% include formula_chart.html id="kelly-binary" %}
+
 Where:
 - \( f^* \) is the fraction of the current bankroll to wager.
 - \( b \) is the odds received on the wager (in trading, this is the reward-to-[risk](../r/risk.md) ratio).
@@ -71,10 +75,17 @@ Where:
 
 Optimal f is a [position sizing](../p/position_sizing.md) method developed by Ralph Vince, which aims to maximize growth by determining the fraction of [capital](../c/capital.md) to [risk](../r/risk.md) on each [trade](../t/trade.md).
 
-### Calculation:
-1. Calculate the Largest Losing [Trade](../t/trade.md) (LLT) and Largest Winning [Trade](../t/trade.md) (LWT).
-2. Use the formula: \[ R = \frac{(1 + LWT)}{(-LLT)} \]
-3. Compute the optimal fraction, where Optimal \[ f = 1 - \left(\frac{1}{R+1}\right) \]
+### Calculation
+
+Let \(P_i\) be the profit or loss per unit of the \(i\)-th trade and \(L>0\) the absolute size of the largest loss in the sample. Rebalance each position to risk a fraction \(f\) of current capital on a loss of size \(L\).
+
+<!-- formula-chart: optimal-fraction-sample -->
+
+\[ \mathrm{HPR}_i(f)=1+f P_i/L,\qquad \mathrm{TWR}(f)=\prod_{i=1}^{n}\mathrm{HPR}_i(f),\qquad f^*=\underset{0\le f\le 1}{\arg\max}\;\mathrm{TWR}(f) \]
+
+{% include formula_chart.html id="optimal-fraction-sample" %}
+
+The calculator maximizes the sum of log holding-period returns. It assumes fractional position sizes and uses only the entered trades. A larger loss outside the sample can exceed the chosen fraction of wealth. [Vince’s optimal-f method](https://www.wiley.com/en-us/shop/general-finance-investments/the-mathematics-of-money-management-risk-analysis-techniques-for-traders-p-9780471547389)
 
 ### Advantages:
 - Can maximize growth rate.

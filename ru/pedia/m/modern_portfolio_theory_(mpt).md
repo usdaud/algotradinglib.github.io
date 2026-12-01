@@ -44,7 +44,10 @@ SML представляет собой ожидаемую доходность 
 
 Общая дисперсия портфеля \( \sigma_p^2 \) равна:
 
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \sigma_{ij} \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 Где: - \( \sigma_{ij} \) — ковариация доходности между активом \( i \) и \( j \).
 
@@ -52,7 +55,11 @@ SML представляет собой ожидаемую доходность 
 
 Ковариация \( \sigma_{ij} \) измеряет, как два актива движутся вместе:
 
+<!-- formula-chart: covariance-from-correlation -->
+
 \[ \sigma_{ij} = \rho_{ij} \sigma_i \sigma_j \]
+
+{% include formula_chart.html id="covariance-from-correlation" %}
 
 Где: - \( \rho_{ij} \) — коэффициент корреляции между доходность активов \( i \) и \( j \). - \( \sigma_i \) и \( \sigma_j \) — стандартные отклонения активов \( i \) и \( j \).
 

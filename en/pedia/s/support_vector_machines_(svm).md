@@ -10,24 +10,33 @@ The fundamental idea behind SVM is to find the best separating hyperplane that d
 
 ### Mathematical Formulation
 
-Given a set of training data points of the form:
-\[ (x_1, y_1), (x_2, y_2), \ldots, (x_n, y_n) \]
-Where \( x_i \) is a vector representing the input features and \( y_i \) is the class label.
+For labeled training pairs \((x_i,y_i)\), the feature vector is \(x_i\) and the class is \(y_i\in\{-1,+1\}\). Predict the class from the sign of \(f(x)\). The decision boundary is where \(f(x)=0\).
 
-The SVM algorithm finds a hyperplane defined by:
-\[ w \cdot x - b = 0 \]
-Where \( w \) is the weight vector, \( x \) is the input vector, and \( b \) is the bias term.
+<!-- formula-chart: linear-svc -->
 
-The objective is to maximize the [margin](../m/margin.md), which is given by:
-\[ \text{[Margin](../m/margin.md)} = \frac{2}{||w||} \]
-This leads to a quadratic [optimization](../o/optimization.md) problem with constraints:
-\[ \text{minimize} \quad \frac{1}{2} ||w||^2 \]
-Subject to:
-\[ y_i (w \cdot x_i - b) \geq 1 \]
+\[ f(x)=w^\top x+b,\qquad \hat y=\operatorname{sign} f(x) \]
+
+For separable data, the hard-margin fit minimizes the squared norm subject to each observation lying on the correct side of its margin. The distance between \(f(x)=-1\) and \(f(x)=1\) is \(2/\lVert w\rVert\).
+
+<!-- formula-chart: linear-svc -->
+
+\[ \min_{w,b}\frac12\lVert w\rVert^2,\qquad y_i f(x_i)\geq 1\quad(1\leq i\leq n) \]
+
+<!-- formula-chart: linear-svc -->
+
+\[ \operatorname{width}=\frac{2}{\lVert w\rVert} \]
+
+The soft-margin fit penalizes shortfalls in the signed score \(y_i f(x_i)\). The coefficient \(C\) controls the cost of these hinge losses. The calculator fits the one-predictor case in either mode.
+
+<!-- formula-chart: linear-svc -->
+
+\[ \min_{w,b}\left[\frac12\lVert w\rVert^2+C\sum_{i=1}^n\max(0,1-y_i f(x_i))\right] \]
+
+{% include formula_chart.html id="linear-svc" %}
 
 ### Support Vectors
 
-The data points that are closest to the hyperplane are termed support vectors. These points are critical as they define the position and orientation of the hyperplane. If a point is outside the [margin](../m/margin.md), it is not a support vector and does not influence the model.
+Support vectors are the training observations with nonzero coefficients in the dual solution. In a hard-margin fit they lie on the margin. In a soft-margin fit they may also lie inside the margin or on the wrong side of the boundary.
 
 ## Types of SVM
 
@@ -41,24 +50,43 @@ When data is not linearly separable, SVM can still be used through the applicati
 
 #### Common Kernel Functions
 
-1. **Polynomial Kernel**:
-\[ K(x_i, x_j) = (x_i \cdot x_j + c)^d \]
-2. **Radial [Basis](../b/basis.md) Function (RBF) Kernel / Gaussian Kernel**:
-\[ K(x_i, x_j) = \exp(-\[gamma](../g/gamma.md) ||x_i - x_j||^2) \]
-3. **Sigmoid Kernel**:
-\[ K(x_i, x_j) = \tanh(\[alpha](../a/alpha.md) x_i \cdot x_j + c) \]
+A kernel evaluates an inner product in a feature space using the original inputs. The calculator varies a coordinate of one of two editable vectors.
+
+<!-- formula-chart: svm-kernels -->
+
+\[ K_{\mathrm{lin}}(x,z)=x^\top z \]
+
+<!-- formula-chart: svm-kernels -->
+
+\[ K_{\mathrm{poly}}(x,z)=(\gamma x^\top z+c)^d \]
+
+<!-- formula-chart: svm-kernels -->
+
+\[ K_{\mathrm{RBF}}(x,z)=\exp(-\gamma\lVert x-z\rVert^2) \]
+
+<!-- formula-chart: svm-kernels -->
+
+\[ K_{\mathrm{sigmoid}}(x,z)=\tanh(\gamma x^\top z+c) \]
+
+Use \(\gamma\geq0\) for Gaussian similarity and a positive integer \(d\) for the polynomial. The sigmoid similarity is positive semidefinite only for some choices of data and parameters.
+
+{% include formula_chart.html id="svm-kernels" %}
 
 ### SVM for Regression (SVR)
 
-[Support Vector Regression](../s/support_vector_regression.md) (SVR) is an extension of SVM for regression tasks. SVR aims to find a function that deviates from the actual observed targets by a [value](../v/value.md) no greater than a specified [margin](../m/margin.md). The goal is to ensure that the predicted [value](../v/value.md) lies within a certain distance from the actual [value](../v/value.md), defined by a threshold parameter \( \epsilon \).
+[Support vector regression](../s/support_vector_regression.md) fits continuous responses. The linear example uses one predictor \(x\) and an \(\epsilon\)-tube around its fitted line.
 
-#### Formulation
+An error of magnitude at most \(\epsilon\) contributes zero loss. Errors beyond the tube contribute their excess magnitude. The penalty \(C\) balances this sum against the norm of the weights.
 
-SVR attempts to minimize the following loss function:
-\[ \frac{1}{2} ||w||^2 + C \sum_{i=1}^n L_{\epsilon}(y_i, f(x_i)) \]
+<!-- formula-chart: linear-epsilon-svr -->
 
-Where \( L_{\epsilon} \) is the epsilon-insensitive loss function:
-\[ L_{\epsilon}(y, f(x)) = \max(0, |y - f(x)| - \epsilon) \]
+\[ L_\epsilon(y,f(x))=\max(0,|y-f(x)|-\epsilon) \]
+
+<!-- formula-chart: linear-epsilon-svr -->
+
+\[ \min_{w,b}\left[\frac12\lVert w\rVert^2+C\sum_{i=1}^n L_\epsilon(y_i,f(x_i))\right] \]
+
+{% include formula_chart.html id="linear-epsilon-svr" %}
 
 ### SVM for Outlier Detection
 
@@ -78,12 +106,12 @@ One-Class SVM, an extension of SVM, is particularly useful for outlier detection
 Here is a simple example of implementing a linear SVM using `scikit-learn`:
 
 ```python
-from sklearn [import](../i/import.md) svm
-from sklearn.datasets [import](../i/import.md) make_classification
-from sklearn.model_selection [import](../i/import.md) train_test_split
+from sklearn import svm
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
 
 # Generate a random dataset
-X, y = make_classification(n_samples=100, n_features=2, n_classes=2, random_state=42)
+X, y = make_classification(n_samples=100, n_features=2, n_redundant=0, n_classes=2, random_state=42)
 
 # Split the dataset into training and testing sets
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)

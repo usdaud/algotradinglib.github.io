@@ -26,7 +26,9 @@ For instance, consider a government that decides to [finance](../f/finance.md) a
 
 The Ricardian Equivalence can be presented mathematically in simple models. Suppose the government's [budget](../b/budget.md) constraint can be written as:
 
-\[ G_t + rB_{t-1} = T_t + \[Delta](../d/delta.md) B_t \]
+<!-- formula-inputs: {"inputs":{"B_t-1":1200,"r":0.035,"G_t":115,"T_t":100}} -->
+
+\[ B_t=B_{t-1}\cdot(1+r)+G_t-T_t \]
 
 where:
 - \( G_t \) is the government expenditure in period \( t \),

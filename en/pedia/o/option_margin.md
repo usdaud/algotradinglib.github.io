@@ -45,21 +45,12 @@ For [naked option writing](../n/naked_option_writing.md), the [margin](../m/marg
 
 ### Example Calculation for Uncovered Call Options
 
-If an [investor](../i/investor.md) writes a naked [call option](../c/call_option.md) with the same parameters ([strike price](../s/strike_price.md) of $100, [premium](../p/premium.md) of $5), the [margin](../m/margin.md) requirement calculation may involve several steps. A common formula used by brokerage firms is:
+For one uncovered equity call under Cboe's strategy-based schedule, \(M\) is the margin requirement, \(Q\) the contract multiplier, \(C\) the option premium per share, \(S\) the stock price, and \(K\) the strike. Use the received premium for the initial calculation and the current option value for maintenance. [Cboe’s margin schedule](https://www.cboe.com/markets/us/options/margin/strategy-based-margin)
 
-\[ Margin Requirement = (Premium Received + (20\% \times [Underlying](../u/underlying.md) Price) - (Out-of-the-[Money](../m/money.md) Amount)) \times 100 \]
+<!-- formula-inputs: {"inputs":{"Q":100,"C":5,"S":95,"K":100}} -->
+\[ M = Q\cdot\left(C + \max(0.20\cdot S-\max(K-S,0),0.10\cdot S)\right) \]
 
-If the [underlying](../u/underlying.md) stock is trading at $95:
-
-\[ [Margin](../m/margin.md) Requirement = (5 + (0.20 \times 95) - (100 - 95)) \times 100 \]
-
-\[ = (5 + 19 - 5) \times 100 \]
-
-\[ = 19 \times 100 \]
-
-\[ = \$1,900 \]
-
-Therefore, the [investor](../i/investor.md) needs to maintain a [margin](../m/margin.md) of $1,900 for selling one naked [call option](../c/call_option.md).
+With a $100 strike, $5 premium, $95 stock price and 100 shares per contract, the out-of-the-money amount is $5 per share. The larger of the two amounts is $14 per share. Adding the premium and multiplying by 100 gives an initial requirement of $1,900.
 
 ### Covered Option Writing
 
@@ -71,7 +62,9 @@ For covered calls, the [investor](../i/investor.md) already owns the [underlying
 
 Assume the [investor](../i/investor.md) owns 100 [shares](../s/shares.md) of Company XYZ, and each share is worth $100. The [investor](../i/investor.md) writes a [covered call](../c/covered_call.md) option with a [strike price](../s/strike_price.md) of $105 and receives a $3 [premium](../p/premium.md) per share. Since it's a [covered call](../c/covered_call.md), the [margin](../m/margin.md) requirement is satisfied by the ownership of the [shares](../s/shares.md).
 
-\[ Value of [Shares](../s/shares.md) Held = 100 \times \$100 = \$10,000 \]
+<!-- formula-inputs: {"inputs":{"N":100,"P":100}} -->
+
+\[ V=N\cdot P \]
 
 Since the [investor](../i/investor.md) is covered by the stock ownership, no additional [margin](../m/margin.md) is typically required other than the [premium](../p/premium.md) received.
 

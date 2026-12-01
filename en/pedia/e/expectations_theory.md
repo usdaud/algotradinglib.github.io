@@ -14,7 +14,11 @@ The mathematical underpinning of Expectations Theory can be elucidated using sim
 
 Mathematically, this can be expressed as:
 
-\[ i_t^n = \frac{1}{n} (i_t + E[i_t+1] + E[i_t+2] +... + E[i_t+n-1]) \]
+<!-- formula-chart: mean-forward-expectations -->
+
+\[ i_t^{(n)}\approx\frac1n\sum_{j=0}^{n-1}\mathbb E_t[i_{t+j}^{(1)}] \]
+
+{% include formula_chart.html id="mean-forward-expectations" model="descriptive-statistics" inputs='{"sampleObservations":"3.5\n3.75\n4\n4\n4.2","sampleCount":5}' %}
 
 This equation suggests that the long-term rate is an algebraic average of the current short-term rate and expected future short-term rates. The theory can be extended to various maturities, leading to a [yield curve](../y/yard.md) which is a graphical representation of [interest](../i/interest.md) rates across different maturities.
 

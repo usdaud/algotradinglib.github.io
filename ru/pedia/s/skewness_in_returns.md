@@ -6,7 +6,14 @@
 
 **Асимметрия** может быть математически определена как:
 
+<!-- formula-chart: sample-shape -->
+
 \[ \text{Skewness} = \frac{\mathbb{E}\left[(R - \mu)^3\right]}{\sigma^3} \]
+
+График использует введённые наблюдения как эмпирическое распределение. Для скорректированного эксцесса \(G_2\) величина \(s\) — выборочное стандартное отклонение со знаменателем \(n-1\). [Справочник NIST](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 где:
 - \( R \) — доходность.

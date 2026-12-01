@@ -5,9 +5,9 @@
 ## Components of EBITDA
 
 1. **[Earnings](../e/earnings.md) Before [Interest](../i/interest.md) and [Taxes](../t/taxes.md) (EBIT)**: This is the starting point of EBITDA. It reflects the [earnings](../e/earnings.md) from operations, before deducing [interest](../i/interest.md) and tax expenses. It is calculated as:
- \[
- EBIT = [Revenue](../r/revenue.md) - Operating Expenses (excluding [interest](../i/interest.md) and [taxes](../t/taxes.md))
- \]
+ <!-- formula-inputs: {"inputs":{"R":2000000,"O":1500000}} -->
+
+\[ \mathrm{EBIT}=R-O \]
 
 2. **[Depreciation](../d/depreciation.md)**: This reflects the reduction in [value](../v/value.md) of tangible fixed assets like machinery and equipment due to wear and tear over time.
 

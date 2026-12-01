@@ -13,23 +13,65 @@ ADX рассчитывается на основе скользящего сре
 
 ### Расчет ADX
 
-1. **Рассчитать True Range (TR)**: TR для каждого периода — максимальное из:
- - текущий High минус текущий Low
- - абсолютное значение текущего High минус предыдущий Close
- - абсолютное значение текущего Low минус предыдущий Close
+Обозначим максимум, минимум и закрытие свечи через \(H_t\), \(L_t\) и \(C_t\). Для каждой свечи с известным предыдущим закрытием вычислите истинный диапазон и изменения экстремумов вверх и вниз.
 
-2. **Рассчитать направленное движение (+DM и -DM)**:
- - +DM = текущий High минус предыдущий High, если это значение больше, чем текущий Low минус предыдущий Low. Иначе +DM = 0.
- - -DM = предыдущий Low минус текущий Low, если это значение больше, чем текущий High минус предыдущий High. Иначе -DM = 0.
+<!-- formula-chart: DirectionalIndex -->
 
-3. **Сгладить TR, +DM и -DM** обычно за 14 периодов.
+\[
+\begin{aligned}
+\mathrm{TR}_t &= \max(H_t-L_t,\lvert H_t-C_{t-1}\rvert,\lvert L_t-C_{t-1}\rvert) \\
+u_t &= H_t-H_{t-1} \\
+d_t &= L_{t-1}-L_t
+\end{aligned}
+\]
 
-4. **Рассчитать +DI и -DI**: разделить сглаженные +DM и -DM на сглаженный TR.
+В направленное движение входит только большее положительное изменение. Если изменения равны, обе компоненты равны нулю.
 
-5. **Рассчитать Directional Movement Index (DX)**:
- - DX = ABS(+DI - -DI) / (+DI + -DI) * 100
+<!-- formula-chart: DirectionalIndex -->
 
-6. **Рассчитать ADX**: сгладить DX, обычно 14-периодной скользящей средней.
+\[
+\mathrm{DM}^+_t=\begin{cases}u_t&u_t>\max(0,d_t)\\0&\text{иначе}\end{cases},
+\qquad
+\mathrm{DM}^-_t=\begin{cases}d_t&d_t>\max(0,u_t)\\0&\text{иначе}\end{cases}
+\]
+
+Примените сглаживание Уайлдера к каждому ряду \(X=\mathrm{TR},\mathrm{DM}^+,\mathrm{DM}^-\). Начните с суммы первых \(n-1\) значений и применяйте рекурсию с \(n\)-го значения. Обычный период — 14 свечей.
+
+<!-- formula-chart: DirectionalIndex -->
+
+\[
+S_t(X)=S_{t-1}(X)-\frac{S_{t-1}(X)}{n}+X_t
+\]
+
+Разделите каждое сглаженное направленное движение на сглаженный истинный диапазон. При нулевом диапазоне оба индекса \(\mathrm{DI}^+\) и \(\mathrm{DI}^-\) принимают за ноль.
+
+<!-- formula-chart: DirectionalIndex -->
+
+\[
+\mathrm{DI}^+_t=100\cdot\frac{S_t(\mathrm{DM}^+)}{S_t(\mathrm{TR})},
+\qquad
+\mathrm{DI}^-_t=100\cdot\frac{S_t(\mathrm{DM}^-)}{S_t(\mathrm{TR})}
+\]
+
+Вычислите DX по двум безразмерным индексам. Если их сумма равна нулю, используйте предыдущее значение DX. Начальное значение в этом случае равно нулю.
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{DX}_t=100\cdot\frac{\lvert\mathrm{DI}^+_t-\mathrm{DI}^-_t\rvert}{\mathrm{DI}^+_t+\mathrm{DI}^-_t}
+\]
+
+Первое значение ADX — среднее первых \(n\) значений DX. Последующие значения рассчитываются по формуле сглаживания Уайлдера. [Формула ADX в TA-Lib](https://ta-lib.org/functions/adx.html)
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{ADX}_t=\frac{(n-1)\cdot\mathrm{ADX}_{t-1}+\mathrm{DX}_t}{n}
+\]
+
+{% include indicator_chart.html id="DirectionalIndex" %}
+
+{% include indicator_chart.html id="AverageDirectionalIndex" %}
 
 ### Интерпретация ADX
 
@@ -57,50 +99,17 @@ ADX рассчитывается на основе скользящего сре
 
 ### Пример на Python
 
-Ниже — упрощенная реализация расчета ADX на Python с использованием `pandas`:
+В примере используются `numpy` и `TA-Lib`. При периоде два первое значение ADX появляется на четвёртой свече.
 
 ```python
-import pandas as pd
+import numpy as np
+import talib
 
-def calculate_adx(data, period=14):
-    # Calculate True Range (TR)
-    data['ATR'] = data['High'] - data['Low']
-    data['ATR_1'] = abs(data['High'] - data['Close'].shift(1))
-    data['ATR_2'] = abs(data['Low'] - data['Close'].shift(1))
-    data['TrueRange'] = data[['ATR', 'ATR_1', 'ATR_2']].max(axis=1)
-    
-    # Calculate +DM and -DM
-    data['+DM'] = data['High'].diff()
-    data['-DM'] = data['Low'].diff()
-    data['+DM'] = data['+DM'].apply(lambda x: x if x > 0 else 0)
-    data['-DM'] = data['-DM'].apply(lambda x: abs(x) if x < 0 else 0)
-    
-    # Smooth the True Range and Directional Movement
-    data['smoothed_TR'] = data['TrueRange'].rolling(window=period).mean()
-    data['smoothed_+DM'] = data['+DM'].rolling(window=period).mean()
-    data['smoothed_-DM'] = data['-DM'].rolling(window=period).mean()
-    
-    # Calculate +DI and -DI
-    data['+DI'] = 100 * (data['smoothed_+DM'] / data['smoothed_TR'])
-    data['-DI'] = 100 * (data['smoothed_-DM'] / data['smoothed_TR'])
-    
-    # Calculate DX
-    data['DX'] = (abs(data['+DI'] - data['-DI']) / (data['+DI'] + data['-DI'])) * 100
-    
-    # Calculate ADX
-    data['ADX'] = data['DX'].rolling(window=period).mean()
-    
-    return data['ADX']
-
-# Example Data
-data = pd.DataFrame{
-    'High': [1.20, 1.25, 1.30, 1.35, 1.40],
-    'Low': [1.10, 1.15, 1.18, 1.20, 1.25],
-    'Close': [1.15, 1.20, 1.25, 1.32, 1.35]
-})
-
-adx_values = calculate_adx(data)
-print(adx_values)
+high = np.array([1.20, 1.25, 1.30, 1.35, 1.40])
+low = np.array([1.10, 1.15, 1.18, 1.20, 1.25])
+close = np.array([1.15, 1.20, 1.25, 1.32, 1.35])
+adx = talib.ADX(high, low, close, timeperiod=2)
+print(adx[np.isfinite(adx)])
 ```
 
 ## Популярные инструменты и платформы с поддержкой ADX

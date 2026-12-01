@@ -6,30 +6,30 @@ The Herfindahl-Hirschman [Index](../i/index_instrument.md) (HHI) is a statistica
 
 The HHI is calculated by summing the squares of the [market](../m/market.md) [shares](../s/shares.md) of all firms within the [industry](../i/industry.md). The formula is expressed as:
 
-\[
-HHI = \sum_{i=1}^{N} (MS_i)^2
-\]
+<!-- formula-chart: market-concentration -->
 
-Where \( MS_i \) is the [market share](../m/market_share.md) of the \( i^{th} \) [firm](../f/firm.md) expressed as a percentage, and \( N \) is the total number of firms in the [market](../m/market.md).
+\[ \mathrm{HHI}=\sum_{i=1}^{N}s_i^2 \]
+
+Where \( s_i \) is the [market share](../m/market_share.md) of the \( i^{th} \) [firm](../f/firm.md) expressed as a percentage, and \( N \) is the total number of firms in the [market](../m/market.md).
 
 For example, if an [industry](../i/industry.md) comprises four firms with [market](../m/market.md) [shares](../s/shares.md) of 40%, 30%, 20%, and 10%, the HHI would be calculated as follows:
-\[
-HHI = 40^2 + 30^2 + 20^2 + 10^2 = 1600 + 900 + 400 + 100 = 3000
-\]
+<!-- formula-chart: market-concentration -->
 
-The HHI can [range](../r/range.md) from close to 0 to 10,000. A higher HHI indicates a higher level of [market](../m/market.md) concentration and thus less competition, whereas a lower HHI points to a more competitive [market](../m/market.md).
+\[ \mathrm{HHI}=40^2+30^2+20^2+10^2=3000 \]
+
+{% include formula_chart.html id="market-concentration" %}
+
+The HHI rises as market share becomes more concentrated and reaches 10,000 in a one-firm market.
 
 ## Interpretation of HHI
 
-The U.S. Department of Justice (DOJ) and the Federal [Trade](../t/trade.md) [Commission](../c/commission.md) (FTC) provide guidelines on how to interpret the HHI for [antitrust](../a/antitrust.md) concerns:
+Under the U.S. agencies’ 2023 Merger Guidelines, an HHI above 1,800 indicates high concentration. A merger that leaves the HHI above 1,800 and raises it by more than 100 points triggers a rebuttable presumption. The guidelines also specify a test for a merged firm with a market share above 30% coupled with an HHI increase above 100 points. [U.S. Merger Guidelines, section 2.1](https://www.justice.gov/atr/merger-guidelines/applying-merger-guidelines/guideline-1)
 
-- **HHI below 1,500**: A [market](../m/market.md) is considered to be unconcentrated.
-- **HHI between 1,500 and 2,500**: A [market](../m/market.md) is considered to be moderately concentrated.
-- **HHI above 2,500**: A [market](../m/market.md) is considered to be highly concentrated.
+A complete merger of firms with shares \(s_a\) and \(s_b\) increases HHI by \(2s_as_b\) if all other shares stay fixed. When the first two firms in the example merge, HHI rises by 2,400 points to 5,400. Set the transfer to 100% to reproduce the full merger.
 
-Significant changes in the HHI can also flag [antitrust](../a/antitrust.md) issues. For instance:
-- An increase of more than 200 points in a moderately concentrated [market](../m/market.md) may raise concerns.
-- A [merger](../m/merger.md) that pushes an HHI above 2,500 or causes a substantial rise above this threshold is likely to be scrutinized for potential anti-competitive effects.
+<!-- formula-chart: market-concentration -->
+
+\[ \Delta\mathrm{HHI}=(s_a+s_b)^2-s_a^2-s_b^2=2\cdot s_a\cdot s_b \]
 
 ## Applications of HHI
 

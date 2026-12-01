@@ -2,16 +2,28 @@
 
 The Information Ratio (IR) is a key performance metric in [portfolio management](../p/portfolio_management.md) and trading, particularly within the realm of [algorithmic trading](../a/algorithmic_trading.md). This ratio measures the [risk-adjusted return](../r/risk-adjusted_return.md) of an [investment strategy](../i/investment_strategy.md), often used to evaluate the [efficiency](../e/efficiency.md) of a [portfolio manager](../p/portfolio_manager.md) or the performance of an [algorithmic trading](../a/algorithmic_trading.md) strategy. The formula for calculating the Information Ratio is:
 
-\[ IR = \frac{R_p - R_b}{\sigma_p - \sigma_b} \]
+<!-- formula-chart: paired-active-returns -->
 
-where:
+\[ \mathrm{IR}=\frac{\overline a}{s_a},\qquad a_t=R_{p,t}-R_{b,t} \]
 
-- \( R_p \) represents the portfolio [return](../r/return.md),
-- \( R_b \) represents the [benchmark](../b/benchmark.md) [return](../r/return.md),
-- \( \sigma_p \) stands for the [standard deviation](../s/standard_deviation.md) of the portfolio's [excess return](../e/excess_return.md),
-- \( \sigma_b \) is the [standard deviation](../s/standard_deviation.md) of the [benchmark](../b/benchmark.md)'s [return](../r/return.md), and
 
-The Information Ratio thus gauges the [return](../r/return.md) per unit of [risk](../r/risk.md) taken relative to the [benchmark](../b/benchmark.md).
+The active return is the difference between portfolio and benchmark returns in the same period. Tracking error is the sample standard deviation of those differences.
+
+<!-- formula-chart: paired-active-returns -->
+
+\[ s_a=\sqrt{\frac{1}{n-1}\sum_{t=1}^n(a_t-\overline a)^2},\qquad a_t=R_{p,t}-R_{b,t} \]
+
+
+{% include formula_chart.html id="paired-active-returns" %}
+
+The historical chart below uses a moving sample on matching days.
+
+<!-- formula-chart: RollingInformationRatio -->
+
+\[ \mathrm{IR}=\frac{\overline a}{s_a},\qquad a_t=R_{p,t}-R_{b,t} \]
+
+
+{% include indicator_chart.html id="RollingInformationRatio" %}
 
 ### Components of the Information Ratio
 
@@ -27,7 +39,7 @@ The Information Ratio thus gauges the [return](../r/return.md) per unit of [risk
  - Calculated as the difference between the portfolio [return](../r/return.md) and the [benchmark](../b/benchmark.md) [return](../r/return.md) (\( R_p - R_b \)).
  - This indicates how much the portfolio outperforms or underperforms against the [benchmark](../b/benchmark.md).
 
-4. **[Standard Deviation](../s/standard_deviation.md) of [Excess Return](../e/excess_return.md) (\( \sigma_p - \sigma_b \))**:
+4. **[Standard Deviation](../s/standard_deviation.md) of [Excess Return](../e/excess_return.md) (\( s_a \))**:
  - This measures the [volatility](../v/volatility.md) of the excess returns, providing insight into the consistency of the portfolio's performance relative to the [benchmark](../b/benchmark.md).
 
 ### Interpretation of Information Ratio

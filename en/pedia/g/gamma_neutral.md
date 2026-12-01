@@ -8,7 +8,10 @@
 
 [Gamma](../g/gamma.md) (Γ) is one of the second-[order](../o/order.md) [Greeks](../g/greeks.md), and it measures the rate of change of [delta](../d/delta.md) (Δ) with respect to the price of the [underlying asset](../u/underlying_asset.md). Mathematically, [gamma](../g/gamma.md) is expressed as:
 
+<!-- formula-chart: option-gamma -->
 \[ \Gamma = \frac{\partial \[Delta](../d/delta.md)}{\partial S} \]
+
+{% include formula_chart.html id="option-gamma" %}
 
 where:
 - \( \[Gamma](../g/gamma.md) \) ([gamma](../g/gamma.md)) is the sensitivity of [delta](../d/delta.md) to changes in the [underlying](../u/underlying.md) price.

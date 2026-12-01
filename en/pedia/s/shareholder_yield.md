@@ -17,7 +17,7 @@
 
 To calculate [shareholder](../s/shareholder.md) [yield](../y/yield.md), you consider the contributions from dividends, buybacks, and [debt](../d/debt.md) repayments relative to the company’s [market capitalization](../m/market_capitalization.md). Here’s a simple formula:
 
-\[ \text{Shareholder Yield} = \left( \frac{\text{Total Dividends Paid} + \text{Net [Share Buybacks](../s/share_buybacks.md)} + \text{[Debt](../d/debt.md) Repayments}}{\text{[Market Capitalization](../m/market_capitalization.md)}} \right) \times 100 \]
+\[ \text{Shareholder Yield} = \frac{\text{Total Dividends Paid} + \text{Net Share Buybacks} + \text{Debt Repayments}}{\text{Market Capitalization}} \]
 
 ### Example Calculation
 
@@ -29,7 +29,7 @@ Imagine Company XYZ has the following financials:
 
 Using the formula, the [Shareholder](../s/shareholder.md) [Yield](../y/yield.md) would be:
 
-\[ \text{[Shareholder](../s/shareholder.md) [Yield](../y/yield.md)} = \left( \frac{\$50M + \$30M + \$20M}{\$1B} \right) \times 100 = 10\% \]
+\[ \text{Shareholder Yield} = \frac{\$50M + \$30M + \$20M}{\$1B} = 10\% \]
 
 ## Why Shareholder Yield Matters
 

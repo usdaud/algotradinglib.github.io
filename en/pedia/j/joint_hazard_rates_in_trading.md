@@ -4,29 +4,35 @@ In the domain of financial trading, particularly within high-frequency trading (
 
 ## The Concept of Hazard Rates
 
-A [hazard rate](../h/hazard_rate.md), also known as the failure rate or force of mortality, is a measure used in survival analysis to describe the instantaneous rate at which events occur, given no prior occurrence. Formally, the [hazard rate](../h/hazard_rate.md) \( \[lambda](../l/lambda.md)(t) \) at time \( t \) can be defined as:
+For a continuous time \(T\) to an event, the hazard is the instantaneous event rate conditional on survival. A single-name example lets you vary the baseline shape and scale.
 
-\[ \[lambda](../l/lambda.md)(t) = \lim_{\[Delta](../d/delta.md) t \to 0} \frac{P[t \leq T < t + \[Delta](../d/delta.md) t | T \geq t]}{\[Delta](../d/delta.md) t} = \frac{f(t)}{S(t)}, \]
+<!-- formula-chart: weibull-survival -->
 
-where:
-- \( f(t) \) is the [probability density function](../p/probability_density_function.md) of the event time \( T \).
-- \( S(t) \) is the survival function, representing the probability that the event has not occurred by time \( t \).
+\[ h(t)=\lim_{\varepsilon\downarrow0}\frac{\Pr(t\le T<t+\varepsilon\mid T\ge t)}{\varepsilon}=\frac{f(t)}{S(t)} \]
 
-In trading, hazard rates are used to model the probability of discrete [market](../m/market.md) events, such as [order](../o/order.md) arrivals, [order](../o/order.md) cancellations, or price changes.
+{% include formula_chart.html id="weibull-survival" %}
 
 ## Joint Hazard Rates
 
-[Joint](../j/joint.md) hazard rates extend this concept by considering the dependency between [multiple](../m/multiple.md) assets or events. Instead of evaluating the [hazard rate](../h/hazard_rate.md) of a single event in isolation, [joint](../j/joint.md) hazard rates analyze the likelihood that more than one event occurs simultaneously or in a dependent manner.
+In the Marshall–Olkin model, independent exponential clocks trigger an individual event for A, an individual event for B, and a shared shock affecting both. Their rates are \(\lambda_A,\lambda_B,\lambda_C\). Each time to event is the earlier of its own clock and the shared clock.
 
-For two events \( A \) and \( B \) with random times of occurrence \( T_A \) and \( T_B \), the [joint](../j/joint.md) [hazard rate](../h/hazard_rate.md) \( \lambda_{AB}(t) \) can be expressed as:
+<!-- formula-chart: shared-shock-survival -->
 
-\[ \lambda_{AB}(t) = \lim_{\[Delta](../d/delta.md) t \to 0} \frac{P[t \leq T_A < t + \[Delta](../d/delta.md) t, t \leq T_B < t + \[Delta](../d/delta.md) t | T_A \geq t, T_B \geq t]}{\[Delta](../d/delta.md) t}. \]
+\[ S_{AB}(t_A,t_B)=e^{-\lambda_A t_A-\lambda_B t_B-\lambda_C\max(t_A,t_B)} \]
 
-If the events \( A \) and \( B \) are independent, their [joint](../j/joint.md) [hazard rate](../h/hazard_rate.md) would be the product of their individual hazard rates:
+<!-- formula-chart: shared-shock-survival -->
 
-\[ \lambda_{AB}(t) = \lambda_A(t) \cdot \lambda_B(t). \]
+\[ \Pr(T_A\le t_A,T_B\le t_B)=1-S_A(t_A)-S_B(t_B)+S_{AB}(t_A,t_B) \]
 
-However, in [financial markets](../f/financial_market.md), events are rarely independent, necessitating more complex models.
+To exceed both horizons, each individual clock must exceed its own horizon and the shared clock must exceed the later horizon. On the diagonal this gives the survival of the first event. A simultaneous event over an infinitesimal interval has first-order probability \(\lambda_C\varepsilon\) conditional on both surviving. When \(\lambda_C=0\), the probability of both events in that interval has order \(\varepsilon^2\).
+
+<!-- formula-chart: shared-shock-survival -->
+
+\[ h_{\min(T_A,T_B)}=\lambda_A+\lambda_B+\lambda_C \]
+
+<!-- formula-chart: shared-shock-survival -->
+
+\[ \lim_{\varepsilon\downarrow0}\frac{\Pr(T_A\in[t,t+\varepsilon),\ T_B\in[t,t+\varepsilon)\mid\min(T_A,T_B)\ge t)}{\varepsilon}=\lambda_C \]
 
 ## Applications in Trading
 
@@ -46,9 +52,15 @@ High-frequency traders employ [joint](../j/joint.md) hazard rates to preemptivel
 
 ### 1. Copulas
 
-Copulas are a powerful tool in capturing the dependence structure between [multiple](../m/multiple.md) variables. They enable the modeling of [joint](../j/joint.md) [distribution](../d/distribution.md) functions while isolating marginal distributions. The copula-based model for [joint](../j/joint.md) hazard rates involves the specification of a copula function \( C \) that binds the marginal hazard rates:
+A survival copula combines the marginal survival probabilities. For positive marginal rates, the Marshall–Olkin survival copula below gives the same joint probability as the shared-shock formula. [Marshall and Olkin](https://doi.org/10.1080/01621459.1967.10482885)
 
-\[ \lambda_{AB}(t) = C(\lambda_A(t), \lambda_B(t)). \]
+<!-- formula-chart: shared-shock-survival -->
+
+\[ S_{AB}(t_A,t_B)=\overline C(S_A(t_A),S_B(t_B)),\quad
+\overline C(u,v)=uv\min(u^{-\alpha},v^{-\beta}),\quad
+\alpha=\frac{\lambda_C}{\lambda_A+\lambda_C},\ \beta=\frac{\lambda_C}{\lambda_B+\lambda_C} \]
+
+{% include formula_chart.html id="shared-shock-survival" %}
 
 ### 2. Multivariate Survival Models
 

@@ -10,7 +10,11 @@ Hedonic regression seeks to determine the implicit prices of individual attribut
 
 The [hedonic pricing](../h/hedonic_pricing.md) model can be represented mathematically as follows:
 
-\[ P_i = \[alpha](../a/alpha.md) + \beta_1X_{1i} + \beta_2X_{2i} +... + \beta_kX_{ki} + \epsilon_i \]
+<!-- formula-chart: factor-linear-prediction -->
+
+\[ P_i=\alpha+\sum_{j=1}^k\beta_j X_{ji}+\epsilon_i \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
 
 Where:
 
@@ -83,7 +87,9 @@ While traditional [linear regression](../l/linear_regression.md) is a common sta
 
 To address non-linear relationships, polynomial regressions or log-transformed variables can be used. For instance, the log-linear model can be represented as:
 
-\[ \ln(P_i) = \[alpha](../a/alpha.md) + \beta_1X_{1i} + \beta_2X_{2i} +... + \beta_kX_{ki} + \epsilon_i \]
+<!-- formula-chart: factor-linear-prediction -->
+
+\[ \ln(P_i)=\alpha+\sum_{j=1}^k\beta_j X_{ji}+\epsilon_i \]
 
 This transformation can stabilize variance and make the relationship between variables more linear.
 

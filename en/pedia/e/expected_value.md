@@ -12,27 +12,38 @@ In mathematical terms, the expected [value](../v/value.md) is a measure of the c
 
 For a discrete random variable \(X\) with possible outcomes \(x_1, x_2, \ldots, x_n\) and corresponding probabilities \(P(X = x_1), P(X = x_2), \ldots, P(X = x_n)\), the expected [value](../v/value.md) is given by:
 
+<!-- formula-chart: discrete-outcome-distribution -->
 \[ E(X) = \sum_{i=1}^{n} x_i \cdot P(X = x_i) \]
+
+{% include formula_chart.html id="discrete-outcome-distribution" %}
 
 ### Continuous Random Variables
 
 For a continuous random variable \(X\) with probability density function \(f(x)\), the expected [value](../v/value.md) is calculated as:
 
+<!-- formula-chart: normal-expected-value -->
 \[ E(X) = \int_{-\infty}^{\infty} x \cdot f(x) \, dx \]
+
+{% include formula_chart.html id="normal-expected-value" %}
 
 ### Properties
 
 1. **Linearity**: The expected [value](../v/value.md) operator is linear, meaning that for any [random variables](../r/random_variables.md) \(X\) and \(Y\), and constants \(a\) and \(b\):
 
+<!-- formula-chart: expectation-properties -->
 \[ E(aX + bY) = aE(X) + bE(Y) \]
 
 2. **Additivity**: For any two [random variables](../r/random_variables.md) \(X\) and \(Y\):
 
+<!-- formula-chart: expectation-properties -->
 \[ E(X + Y) = E(X) + E(Y) \]
 
 3. **Independence**: If \(X\) and \(Y\) are independent [random variables](../r/random_variables.md), then:
 
+<!-- formula-chart: expectation-properties -->
 \[ E(XY) = E(X)E(Y) \]
+
+{% include formula_chart.html id="expectation-properties" %}
 
 ## Importance in Algorithmic Trading
 
@@ -49,7 +60,7 @@ Consider a dice game where you win $10 if you roll a 4, and lose $5 otherwise. L
 
 The expected [value](../v/value.md) \(E(X)\) can be calculated as:
 
-\[ E(X) = 10 \cdot \frac{1}{6} + (-5) \cdot \frac{5}{6} = 10 \cdot 0.1667 + (-5) \cdot 0.8333 = 1.667 - 4.167 = -2.5 \]
+\[ E(X) = p \cdot x_1 + (1-p) \cdot x_2 = \frac{1}{6} \cdot 10 + \left(1-\frac{1}{6}\right) \cdot (-5) = -2.5 \]
 
 This indicates that, on average, you would lose $2.50 per game if you played this dice game indefinitely.
 
@@ -57,6 +68,7 @@ This indicates that, on average, you would lose $2.50 per game if you played thi
 
 Assume the [return](../r/return.md) of a particular stock follows a [normal distribution](../n/normal_distribution_in_trading.md) with a mean ([expected return](../e/expected_return.md)) of 8% and a [standard deviation](../s/standard_deviation.md) of 5%. To find the [expected return](../e/expected_return.md) (\(E(R)\)), you simply acknowledge the mean of the [distribution](../d/distribution.md), which is already given as 8%.
 
+<!-- formula-chart: normal-expected-value -->
 \[ E(R) = 8\% \]
 
 This means that, on average, you can expect an 8% [return](../r/return.md) on the stock.
@@ -94,11 +106,15 @@ Assume you have a [trading strategy](../t/trading_strategy.md) that was backtest
 
 The expected [value](../v/value.md) \(E(R)\) can be calculated as:
 
+<!-- formula-chart: expected-return-scenarios -->
 \[ E(R) = 0.4 \cdot 5\% + 0.3 \cdot 10\% + 0.3 \cdot (-3\%) \]
 \[ E(R) = 2\% + 3\% - 0.9\% \]
+<!-- formula-chart: expected-return-scenarios -->
 \[ E(R) = 4.1\% \]
 
 This suggests that, on average, the [trading strategy](../t/trading_strategy.md) would generate a 4.1% [return](../r/return.md) under the simulated conditions.
+
+{% include formula_chart.html id="expected-return-scenarios" model="discrete-outcome-distribution" inputs='{"outcomeValues":[5,10,-3],"outcomeWeights":[40,30,30]}' %}
 
 ## Applications in Risk Management
 

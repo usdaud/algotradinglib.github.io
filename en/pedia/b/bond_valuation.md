@@ -23,7 +23,13 @@ Cash flows from a [bond](../b/bond.md) include all the payments an [investor](..
 
 The [present value](../p/present_value.md) is a fundamental concept in [bond](../b/bond.md) [valuation](../v/valuation.md). The idea is that the [value](../v/value.md) of [money](../m/money.md) in the future is less than it is today due to its earning potential. In [bond](../b/bond.md) [valuation](../v/valuation.md), each of the [bond](../b/bond.md)'s future cash flows is discounted back to the present using the [discount rate](../d/discount_rate.md).
 
-\[ PV = \sum \frac{C}{(1 + r)^t} + \frac{F}{(1 + r)^n} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ P=\sum_{i=1}^n\frac{CF_i}{(1+y/m)^i} \]
+
+{% include formula_chart.html id="cash-flow-bond" %}
+
+Let \(m\) be payments per year and \(y\) the nominal annual yield. The last payment includes the face value.
 
 Where:
 - \( PV \) is the [present value](../p/present_value.md) (price) of the [bond](../b/bond.md).

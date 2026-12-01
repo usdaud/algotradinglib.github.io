@@ -15,9 +15,7 @@ Gross [leverage](../l/leverage.md) plays a vital role in several aspects of [alg
 
 Gross [leverage](../l/leverage.md) is calculated using the following formula:
 
-```
-Gross [Leverage](../l/leverage.md) = (Total Long Positions + Total Short Positions) / [Equity](../e/equity.md)
-```
+\[ \text{Gross Leverage} = (\text{Total Long Positions} + \left|\text{Total Short Positions}\right|) / \text{Equity} \]
 
 For example, if a [trader](../t/trader.md) has $200,000 in long positions, $100,000 in short positions, and $100,000 in [equity](../e/equity.md), the gross [leverage](../l/leverage.md) would be:
 

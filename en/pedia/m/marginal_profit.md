@@ -4,35 +4,25 @@ Marginal [profit](../p/profit.md) is a fundamental concept in [economics](../e/e
 
 ## Definition
 
-Marginal [profit](../p/profit.md) is defined mathematically as the difference between the marginal [revenue](../r/revenue.md) (MR) and the marginal cost (MC) of producing one additional unit of a good. In formula terms, it can be expressed as:
+Let \(R(Q)\) be revenue and \(C(Q)\) be cost at output \(Q\). When the output rises from \(Q_0\) to \(Q_1\), divide the change in each total by \(Q_1-Q_0\). The difference is the change in profit per extra unit of output. For differentiable curves these ratios approach marginal revenue and marginal cost as the increment shrinks.
 
-\[ \text{Marginal Profit} (MP) = \text{Marginal [Revenue](../r/revenue.md)} (MR) - \text{Marginal Cost} (MC) \]
+<!-- formula-chart: incremental-profit -->
 
-### Marginal Revenue
+\[ \operatorname{MR}=\frac{R(Q_1)-R(Q_0)}{Q_1-Q_0},\qquad\operatorname{MC}=\frac{C(Q_1)-C(Q_0)}{Q_1-Q_0} \]
 
-Marginal [revenue](../r/revenue.md) is the additional [revenue](../r/revenue.md) obtained by selling one more unit of a product. It is an essential measure for businesses to understand how much they can [gain](../g/gain.md) in [revenue](../r/revenue.md) by increasing production and sales. It is calculated by taking the change in total [revenue](../r/revenue.md) divided by the change in quantity sold:
+<!-- formula-chart: incremental-profit -->
 
-\[ \text{MR} = \frac{\Delta \text{Total [Revenue](../r/revenue.md)}}{\[Delta](../d/delta.md) \text{Quantity}} \]
+\[ \frac{\Delta\Pi}{\Delta Q}=\operatorname{MR}-\operatorname{MC} \]
 
-### Marginal Cost
+### Worked example
 
-Marginal cost, on the other hand, is the additional cost incurred from producing one more unit of a product. This includes costs like materials, labor, and any other costs directly associated with the production:
+At 100 units, revenue is 1,500 and costs are 1,000. At 101 units, revenue is 1,520 and costs are 1,010. The additional unit increases profit by 10.
 
-\[ \text{MC} = \frac{\[Delta](../d/delta.md) \text{Total Cost}}{\[Delta](../d/delta.md) \text{Quantity}} \]
+<!-- formula-chart: incremental-profit -->
 
-### Example Calculation
+\[ \frac{\Delta\Pi}{\Delta Q}=\frac{1520-1500}{101-100}-\frac{1010-1000}{101-100}=10 \]
 
-Suppose a company produces and sells widgets. If the company increases production from 100 units to 101 units and the total cost increases from $1,000 to $1,010, the marginal cost for the additional unit is:
-
-\[ \text{MC} = \frac{\$1,010 - \$1,000}{101 - 100} = \$10 \]
-
-If the total [revenue](../r/revenue.md) increases from $1,500 to $1,520 by selling the additional unit, the marginal [revenue](../r/revenue.md) is:
-
-\[ \text{MR} = \frac{\$1,520 - \$1,500}{101 - 100} = \$20 \]
-
-The marginal [profit](../p/profit.md) for producing one more unit would then be:
-
-\[ \text{MP} = MR - MC = \$20 - \$10 = \$10 \]
+{% include formula_chart.html id="incremental-profit" %}
 
 ## Importance in Decision-Making
 

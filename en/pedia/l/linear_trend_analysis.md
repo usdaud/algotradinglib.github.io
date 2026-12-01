@@ -10,7 +10,13 @@ In [finance](../f/finance.md), a [trend](../t/trend.md) refers to the general di
 
 A linear [trend](../t/trend.md) assumes that the price of an [asset](../a/asset.md) moves in a straight line when plotted on a graph over time. Mathematically, this can be represented by a linear equation:
 
-\[ y = mx + c \]
+<!-- formula-chart: LinearReg -->
+
+\[ \widehat y_i=c+mx_i \]
+
+The historical overlay fits a line to the selected number of closes and plots the fitted value at the last candle of each window. The example below fits all the entered X and Y pairs.
+
+{% include indicator_chart.html id="LinearReg" %}
 
 where:
 - \( y \) is the price of the [asset](../a/asset.md).
@@ -32,18 +38,20 @@ In [algorithmic trading](../a/algorithmic_trading.md), strategies are often base
 
 3. **Calculating the [Trend](../t/trend.md) Line**:
  - **[Least Squares Method](../l/least_squares_method.md)**: This is the most common method to fit a [trend](../t/trend.md) line. It minimizes the sum of the squares of the vertical distances (residuals) between the observed prices and the [trend](../t/trend.md) line.
- \[
- S = \sum_{i=1}^{n} (y_i - (mx_i + c))^2
- \]
+<!-- formula-chart: simple-linear-fit -->
+
+\[ S(c,m)=\sum_{i=1}^n (y_i-c-mx_i)^2 \]
  where \( y_i \) and \( x_i \) are the actual prices and their corresponding time instances, respectively.
 
  - **Parameter Estimation**: The slope \( m \) and the intercept \( c \) are calculated using the following formulas:
- \[
- m = \frac{n(\sum{xy}) - (\sum{x})(\sum{y})}{n(\sum{x^2}) - (\sum{x})^2}
- \]
- \[
- c = \frac{\sum{y} - m(\sum{x})}{n}
- \]
+<!-- formula-chart: simple-linear-fit -->
+
+\[ m=\frac{\sum_{i=1}^n (x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n (x_i-\bar x)^2} \]
+<!-- formula-chart: simple-linear-fit -->
+
+\[ c=\bar y-m\bar x \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
 
 4. **Analysis and Interpretation**: Once the [trend](../t/trend.md) line is established, it can be used to interpret the direction and rate of price changes. A steep slope indicates a strong [trend](../t/trend.md), while a gentle slope indicates a weak [trend](../t/trend.md).
 

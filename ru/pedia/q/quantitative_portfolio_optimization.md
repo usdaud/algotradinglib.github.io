@@ -22,11 +22,16 @@
 
 #### Математическая формулировка
 Минимизировать:
-\[ \sigma_p^2 = \mathbf{w}^T \mathbf{\Sigma} \mathbf{w} \]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \min_{\mathbf w}\ \mathbf w^\top\Sigma\mathbf w \]
 
 При ограничениях:
-\[ \mathbf{w}^T \mathbf{r} = R \]
-\[ \mathbf{w}^T \mathbf{1} = 1 \]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \mathbf w^\top\mathbf r\ge R \]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \mathbf 1^\top\mathbf w=1,\qquad\mathbf w\ge0 \]
+
+{% include formula_chart.html id="long-only-efficient-frontier" %}
 
 где:
 - \( \mathbf{w} \) — вектор весов активов
@@ -41,7 +46,10 @@
 CAPM предполагает, что ожидаемая доходность портфеля может быть определена по соотношению между безрисковой ставкой, бетой портфеля и ожидаемой рыночной доходностью.
 
 Формула:
+<!-- formula-chart: capm -->
 \[ \text{E}(R_i) = R_f + \beta_i (\text{E}(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 где:
 - \( \text{E}(R_i) \) — ожидаемая доходность инвестиций

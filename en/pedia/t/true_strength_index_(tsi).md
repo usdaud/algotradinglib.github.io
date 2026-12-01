@@ -2,32 +2,37 @@
 
 The True Strength [Index](../i/index_instrument.md) (TSI) is a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) developed by William Blau. It measures the strength of a [financial instrument](../f/financial_instrument.md) by using double smoothing to minimize long-term trends and provide a clearer indication of price changes and potential shifts in [market](../m/market.md) [momentum](../m/momentum.md).
 
+{% include indicator_chart.html id="TrueStrengthIndex" %}
+
 ## Understanding the True Strength Index
 
 The TSI takes into account the price difference between successive bars, often referred to as the price change or [delta](../d/delta.md), and smooths it using a pair of exponential moving averages (EMAs). This double EMA smoothing approach helps filter out the [noise](../n/noise.md) and identify more significant trends or shifts in [momentum](../m/momentum.md). The TSI oscillates between positive and negative values and can be interpreted in ways similar to other [momentum oscillators](../m/momentum_oscillators.md) like the [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md) (RSI).
 
 ## Formula
 
-The TSI is calculated with the following formula:
+Smooth the close-to-close change and its absolute value independently. Each EMA starts with the mean of its first complete window.
 
-1. **Price Change (`[delta](../d/delta.md)`)**:
- \( \[Delta](../d/delta.md) = \text{Close} - \text{Close}_{prev} \)
+<!-- formula-chart: TrueStrengthIndex -->
 
-2. **Smoothed Price Change (`[Delta](../d/delta.md)`)**:
- \( \text{Smoothed} \[Delta](../d/delta.md) = EMA(EMA(\[Delta](../d/delta.md), r), s) \)
+\[ \Delta_t=C_t-C_{t-1} \]
 
-3. **Absolute Price Change (`absDelta`)**:
- \( abs\[Delta](../d/delta.md) = |\[Delta](../d/delta.md)| \)
+<!-- formula-chart: TrueStrengthIndex -->
 
-4. **Smoothed Absolute Price Change (`absDelta`)**:
- \( \text{Smoothed} abs\[Delta](../d/delta.md) = EMA(EMA(abs\[Delta](../d/delta.md), r), s) \)
+\[ M_t=\operatorname{EMA}_{s}(\operatorname{EMA}_{r}(\Delta))_t \]
 
-5. **True Strength [Index](../i/index_instrument.md)**:
- \( TSI = \frac{Smoothed \[Delta](../d/delta.md)}{Smoothed abs\[Delta](../d/delta.md)} \times 100 \)
+<!-- formula-chart: TrueStrengthIndex -->
 
-Where:
-- `EMA` is the Exponential Moving Average
-- `r` and `s` are the periods for the first and second EMA smoothings, respectively
+\[ A_t=\operatorname{EMA}_{s}(\operatorname{EMA}_{r}(|\Delta|))_t \]
+
+<!-- formula-chart: TrueStrengthIndex -->
+
+\[ \mathrm{TSI}_t=100\cdot\frac{M_t}{A_t} \]
+
+<!-- formula-chart: TrueStrengthIndex -->
+
+\[ \mathrm{Signal}_t=\operatorname{EMA}_{q}(\mathrm{TSI})_t \]
+
+The defaults are \(r=25\), \(s=13\) and \(q=7\). The chart shows zero when the smoothed absolute change is zero.
 
 ## Interpretation
 

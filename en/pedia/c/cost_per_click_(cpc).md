@@ -29,9 +29,7 @@ When you run a CPC campaign, you generally follow these steps:
 ### CPC Calculation
 CPC is calculated as the total cost of clicks divided by the total number of clicks:
 
-```
-CPC = Total Cost / Total Clicks
-```
+\[ CPC = \text{Total Cost} / \text{Total Clicks} \]
 
 ### Factors Affecting CPC
 Several factors can influence the CPC of a given ad campaign:

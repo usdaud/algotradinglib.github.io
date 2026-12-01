@@ -28,7 +28,10 @@ A stochastic process is a collection of [random variables](../r/random_variables
 
 GBM is a stochastic process where the logarithm of the variable (e.g., stock price) follows a Brownian motion with drift. It's the foundation of the Black-Scholes option pricing model.
 
+<!-- formula-chart: geometric-brownian-motion -->
 \[ dS_t = \mu S_t dt + \sigma S_t dW_t \]
+
+{% include formula_chart.html id="geometric-brownian-motion" %}
 
 - \( S_t \): Stock price at time \( t \)
 - \( \mu \): Drift coefficient
@@ -39,7 +42,10 @@ GBM is a stochastic process where the logarithm of the variable (e.g., stock pri
 
 [Mean reversion](../m/mean_reversion.md) models assume that prices [will](../w/will.md) revert to a long-term mean. The Ornstein-Uhlenbeck process is a common example.
 
+<!-- formula-chart: ornstein-uhlenbeck -->
 \[ dX_t = \[theta](../t/theta.md) (\mu - X_t) dt + \sigma dW_t \]
+
+{% include formula_chart.html id="ornstein-uhlenbeck" %}
 
 - \( X_t \): Process [value](../v/value.md) at time \( t \)
 - \( \[theta](../t/theta.md) \): Speed of [mean reversion](../m/mean_reversion.md)
@@ -51,7 +57,11 @@ GBM is a stochastic process where the logarithm of the variable (e.g., stock pri
 
 Jump-diffusion models incorporate sudden jumps in [asset](../a/asset.md) prices, in addition to the continuous-path movements modeled by Brownian motion. The [Merton model](../m/merton_model.md) is a notable example.
 
-\[ dS_t = \mu S_t dt + \sigma S_t dW_t + J_t S_t dN_t \]
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ \frac{dS_t}{S_{t^-}}=(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+(Y_t-1)\,dN_t,\qquad\kappa=\mathbb E[Y_t-1] \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
 
 - \( J_t \): Jump size
 - \( N_t \): [Poisson process](../p/poisson_process_in_trading.md) representing the number of jumps

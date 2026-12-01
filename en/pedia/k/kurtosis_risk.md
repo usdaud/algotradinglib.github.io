@@ -6,7 +6,14 @@
 
 [Kurtosis](../k/kurtosis.md) is a statistical measure used to describe the [distribution](../d/distribution.md) of data points in terms of peaks and tails. It is the fourth standardized moment and is expressed as:
 
+<!-- formula-chart: sample-shape -->
+
 \[ \text{[Kurtosis](../k/kurtosis.md)} = \frac{E[(X - \mu)^4]}{\sigma^4} \]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 Where:
 - \( X \) represents the data points.

@@ -23,8 +23,10 @@ To illustrate the concept, let's consider a practical example:
 - They secure $2 million from a [venture capital](../v/venture_capital.md) [firm](../f/firm.md) for their next phase of growth.
 
 ### Calculation:
-\[ \text{Post-money [Valuation](../v/valuation.md)} = \$10,000,000 (\text{pre-[money](../m/money.md)}) + \$2,000,000 (\text{new investment}) \]
-\[ \text{Post-money [Valuation](../v/valuation.md)} = \$12,000,000 \]
+<!-- formula-inputs: {"inputs":{"V_0":10000000,"I":2000000}} -->
+
+\[ V_1=V_0+I \]
+\(\text{Post-money Valuation} = \$12,000,000\)
 
 In this example, the post-[money](../m/money.md) [valuation](../v/valuation.md) of TechInnovators is $12 million. This calculated [value](../v/value.md) implies the total worth of the company immediately after the investment has been made.
 
@@ -36,7 +38,7 @@ Understanding the post-[money](../m/money.md) [valuation](../v/valuation.md) is 
 Once the post-[money](../m/money.md) [valuation](../v/valuation.md) is known, investors can determine their ownership percentage in the company. Using the example above, if the [venture capital](../v/venture_capital.md) [firm](../f/firm.md) invests $2 million in a company valued at $12 million post-[money](../m/money.md), it [will](../w/will.md) secure:
 
 \[ \text{Ownership Percentage} = \left( \frac{\$2,000,000}{\$12,000,000} \right) \times 100 \]
-\[ \text{Ownership Percentage} = 16.67\% \]
+\(\text{Ownership Percentage} = 16.67\%\)
 
 This calculation is essential for both investors and company founders to understand the [dilution](../d/dilution.md) of ownership and maintain [transparency](../t/transparency.md).
 

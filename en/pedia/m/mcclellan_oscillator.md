@@ -11,17 +11,21 @@ The McClellan [Oscillator](../o/oscillator.md) is a [technical analysis](../t/te
 The McClellan [Oscillator](../o/oscillator.md) is calculated in three main steps:
 1. **Determine the Daily Breadth**: First, calculate the daily difference between advancing [stocks](../s/stock.md) ([stocks](../s/stock.md) that closed higher than the previous day's close) and declining [stocks](../s/stock.md) ([stocks](../s/stock.md) that closed lower than the previous day's close).
 
- \[
- \text{Daily Breadth} = \text{Number of Advancing Issues} - \text{Number of Declining Issues}
- \]
+<!-- formula-chart: market-breadth-oscillator -->
+
+\[ B_t=A_t-D_t,\qquad B^{\rm adj}_t=1000\,\frac{A_t-D_t}{A_t+D_t} \]
 
 2. **Compute the EMA of Daily Breadth**: Next, compute two exponential moving averages of this Daily Breadth number. The standard periods used are 19 days and 39 days.
 
 3. **Compute the McClellan [Oscillator](../o/oscillator.md)**: Finally, subtract the 39-day EMA from the 19-day EMA.
 
- \[
- \text{McClellan [Oscillator](../o/oscillator.md)} = \text{EMA}_{19}(\text{Daily Breadth}) - \text{EMA}_{39}(\text{Daily Breadth})
- \]
+<!-- formula-chart: market-breadth-oscillator -->
+
+\[ M_t=\operatorname{EMA}_{n_f}(B)_t-\operatorname{EMA}_{n_s}(B)_t,\qquad (n_f,n_s)=(19,39) \]
+
+The chart offers the raw difference and its ratio-adjusted form. It uses the first full window to seed each EMA. [McClellan Financial](https://www.mcoscillator.com/learning_center/kb/mcclellan_oscillator/Calculating_the_McClellan_Oscillator/)
+
+{% include formula_chart.html id="market-breadth-oscillator" %}
 
 ### Example Calculation
 

@@ -31,9 +31,13 @@
 
 Предварительный расчет DTI будет следующим:
 
-\[ \text{Front-End DTI} = \left( \frac{1,200 + 300 + 100 + 50}{6,000} \right) \times 100 \]
-\[ \text{Front-End DTI} = \left( \frac{1,650}{6,000} \right) \times 100 \]
-\[ \text{Front-End DTI} = 27,5\% \]
+<!-- formula-inputs: {"inputs":{"M":1200,"T":300,"I":100,"F":50,"Y":6000},"result_format":"percent"} -->
+
+\[ r=(M+T+I+F)/Y \]
+<!-- formula-inputs: {"inputs":{"H":1650,"Y":6000},"result_format":"percent"} -->
+
+\[ r=H/Y \]
+\(\text{Front-End DTI} = 27,5\%\)
 
 ## Пороги внешнего DTI
 

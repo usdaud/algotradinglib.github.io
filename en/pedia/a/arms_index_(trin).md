@@ -43,7 +43,7 @@ Consider a trading day with the following data:
 
 Applying the TRIN formula:
 
-\[ \text{TRIN} = \frac{(1200 / 800)}{(300M / 200M)} = \frac{1.5}{1.5} = 1.0 \]
+\[ \text{TRIN} = \frac{(1200 / 800)}{(300\text{ million} / 200\text{ million})} = \frac{1.5}{1.5} = 1.0 \]
 
 In this scenario, the TRIN [value](../v/value.md) of 1.0 suggests a balanced sentiment in the [market](../m/market.md) for that particular day.
 

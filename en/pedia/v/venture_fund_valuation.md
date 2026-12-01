@@ -31,7 +31,11 @@ TVPI includes the RVPI and Distributed to Paid-in-[Capital](../c/capital.md) (DP
 
 ### 1. Discounted Cash Flow (DCF)
 DCF analysis involves projecting future cash flows and [discounting](../d/discounting.md) them back to their [present value](../p/present_value.md) using a [discount rate](../d/discount_rate.md). The formula for calculating DCF is:
-\[ \text{DCF} = \sum{ \frac{CF_{t}}{(1 + r)^t} } \]
+<!-- formula-chart: discounted-cash-flow-value -->
+
+\[ V=\sum_{t=1}^{n}\frac{CF_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" inputs='{"valuationTerminalValue":0}' %}
 Where \(CF_t\) represents cash flows at time \(t\), and \(r\) stands for the [discount rate](../d/discount_rate.md).
 
 ### 2. Comparable Company Analysis (CCA)

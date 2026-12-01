@@ -35,17 +35,25 @@ Several techniques and instruments can be used to [hedge](../h/hedge.md) [delta]
 
 #### Example
 
-Consider you [hold](../h/hold.md) a [call option](../c/call_option.md) with a [delta](../d/delta.md) of 0.6 and 100 [shares](../s/shares.md) of the [underlying](../u/underlying.md) stock. The portfolio's [delta](../d/delta.md) can be calculated as:
+Start with 100 shares and 10 call contracts. Each contract covers one share in this example. Its delta per option unit is 0.6.
 
-\[ \text{Total Delta} = \Delta_{\text{call}} \times \text{Number of [Options](../o/options.md)} + \Delta_{\text{stock}} \times \text{Number of [Shares](../s/shares.md)} \]
+<!-- formula-chart: option-book-greeks -->
 
-If you have 10 call [options](../o/options.md):
+\[ \Delta_{\mathrm{portfolio}}=N_{\mathrm{shares}}+\sum_{i=1}^n q_i m_i\Delta_i \]
 
-\[ \text{Total [Delta](../d/delta.md)} = 0.6 \times 10 + 1 \times 100 = 6 + 100 = 106 \]
+{% include formula_chart.html id="option-book-greeks" inputs='{"optionBook":"1 96.97961146822595 1 10 1","optionStockShares":100,"interest":0}' %}
 
-To achieve a [delta](../d/delta.md)-[neutral](../n/neutral.md) position, you would need to short 106 [shares](../s/shares.md) of the stock:
+The options contribute six shares of delta.
 
-\[ \text{To [hedge](../h/hedge.md): } -106 = 0.6 \times 10 + 1 \times (100 - 106) \]
+<!-- formula-chart: option-book-greeks -->
+
+\[ \Delta_{\mathrm{before}}=0.6\cdot10+100=106 \]
+
+Selling 106 shares takes the stock position from +100 to −6 shares and brings total delta to zero.
+
+<!-- formula-chart: option-book-greeks -->
+
+\[ \Delta_{\mathrm{after}}=0.6\cdot10+100-106=0 \]
 
 ## Practical Implementation
 

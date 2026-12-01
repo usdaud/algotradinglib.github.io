@@ -13,22 +13,24 @@
  Identify the individual returns of each [asset](../a/asset.md) within the portfolio over a given time period.
 2. **Calculate Mean [Return](../r/return.md):**
  Compute the [average return](../a/average_return.md) of the portfolio.
- \[
- \text{Mean [Return](../r/return.md)} = \frac{1}{N}\sum_{i=1}^{N} R_i
- \]
+<!-- formula-chart: return-dispersion-example -->
+
+\[ \text{Mean Return} = \frac{1}{N}\sum_{i=1}^{N} R_i \]
+
+{% include formula_chart.html id="return-dispersion-example" model="descriptive-statistics" inputs='{"sampleObservations":"0.10\n0.05\n0.15","sampleCount":3}' %}
  where \( R_i \) is the [return](../r/return.md) of [asset](../a/asset.md) \( i \) and \( N \) is the total number of assets.
 3. **Deviation from Mean:**
  Determine the deviation of each [asset](../a/asset.md)'s [return](../r/return.md) from the mean [return](../r/return.md).
 4. **Variance Calculation:**
  Calculate the variance of these deviations.
- \[
- \text{Variance} = \frac{1}{N}\sum_{i=1}^{N} (R_i - \text{Mean [Return](../r/return.md)})^2
- \]
+<!-- formula-chart: return-dispersion-example -->
+
+\[ \text{Variance} = \frac{1}{N}\sum_{i=1}^{N} (R_i - \text{Mean Return})^2 \]
 5. **[Standard Deviation](../s/standard_deviation.md):**
  The square root of the variance gives the [standard deviation](../s/standard_deviation.md) (which is often referred to as [return](../r/return.md) [dispersion](../d/dispersion.md)).
- \[
- \text{[Return](../r/return.md) [Dispersion](../d/dispersion.md)} = \sqrt{ \frac{1}{N} \sum_{i=1}^{N} (R_i - \text{Mean [Return](../r/return.md)})^2 }
- \]
+<!-- formula-chart: return-dispersion-example -->
+
+\[ \text{Return Dispersion} = \sqrt{ \frac{1}{N} \sum_{i=1}^{N} (R_i - \text{Mean Return})^2 } \]
 
 ### 3. Importance in Portfolio Management
 [Return](../r/return.md) [dispersion](../d/dispersion.md) analysis plays a critical role in understanding the [risk](../r/risk.md) and [return](../r/return.md) characteristics of a portfolio. High [dispersion](../d/dispersion.md) implies greater [variability](../v/variability.md) among individual [asset](../a/asset.md) returns, indicating higher potential [risk](../r/risk.md).
@@ -39,29 +41,34 @@
 - **[Portfolio Optimization](../p/portfolio_optimization.md):** Algorithms can optimize portfolio allocations by minimizing [return](../r/return.md) [dispersion](../d/dispersion.md) to achieve a more stable [return](../r/return.md) profile.
 
 ## Practical Example
-Consider a portfolio with three assets having returns of 10%, 5%, and 15%. The steps for calculating [return](../r/return.md) [dispersion](../d/dispersion.md) would be as follows:
+Consider three assets with returns of 10%, 5%, and 15%. Treat these assets as the population for this example. The calculator takes returns in decimal form.
 
 1. **Mean [Return](../r/return.md):**
- \[
- \text{Mean [Return](../r/return.md)} = \frac{10 + 5 + 15}{3} = 10\%
- \]
+<!-- formula-chart: return-dispersion-example -->
+
+\[ \text{Mean Return} = \frac{10\% + 5\% + 15\%}{3} = 10\% \]
 2. **Deviations from Mean:**
- \[
- 10\% - 10\% = 0\%
- \]
- \[
- 5\% - 10\% = -5\%
- \]
- \[
- 15\% - 10\% = 5\%
- \]
+<!-- formula-chart: return-dispersion-example -->
+
+\[ 10\% - 10\% = 0\% \]
+<!-- formula-chart: return-dispersion-example -->
+
+\[ 5\% - 10\% = -5\% \]
+<!-- formula-chart: return-dispersion-example -->
+
+\[ 15\% - 10\% = 5\% \]
 3. **Variance:**
- \[
- \text{Variance} = \frac{1}{3} [(0\%)^2 + (-5\%)^2 + (5\%)^2] = \frac{1}{3} [0 + 25 + 25] = \frac{50}{3} = \approx 16.67
- \]
+<!-- formula-chart: return-dispersion-example -->
+
+\[ \text{Variance} = \frac{(0\%)^2 + (-5\%)^2 + (5\%)^2}{3}
+ = \frac{1}{600} \approx 0.001667 \]
 4. **[Return](../r/return.md) [Dispersion](../d/dispersion.md):**
+ The standard deviation is the square root of the variance. The full sample gives approximately 4.08%.
+
+ <!-- formula-inputs: {"inputs":{"n":3},"series":{"R":[0.10,0.05,0.15]},"result_format":"percent"} -->
  \[
- \text{[Standard Deviation](../s/standard_deviation.md)} = \sqrt{16.67} \approx 4.08\%
+ \text{[Standard Deviation](../s/standard_deviation.md)} =
+ \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(R_i-\frac{\sum_{j=1}^{n}R_j}{n}\right)^2}
  \]
 
 ## Tools and Companies

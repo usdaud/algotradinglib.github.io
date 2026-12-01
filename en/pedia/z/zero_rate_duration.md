@@ -19,7 +19,9 @@ The Zero-Coupon [Yield Curve](../y/yield_curve.md) (Zero Curve) specifically ref
 ## Present Value and Discounting
 
 [Present value](../p/present_value.md) (PV) is the current worth of future cash flows given a specific [discount rate](../d/discount_rate.md). For zero-coupon bonds, [present value](../p/present_value.md) calculations are straightforward since there are no intermediate cash flows. The formula is:
-\[ \text{PV} = \frac{\text{[Face Value](../f/face_value.md)}}{(1 + r)^t} \]
+<!-- formula-chart: curve-rate-sensitivity -->
+
+\[ PV_i=\frac{CF_i}{(1+y(t_i))^{t_i}} \]
 where \( r \) is the zero rate for [maturity](../m/maturity.md) \( t \).
 
 These calculations are pivotal for constructing the zero curve since they enable the conversion of future cash values into present terms using different zero rates.
@@ -28,21 +30,21 @@ These calculations are pivotal for constructing the zero curve since they enable
 
 [Duration](../d/duration.md) measures the sensitivity of a [bond](../b/bond.md)'s price to changes in [interest](../i/interest.md) rates and serves as a critical [risk management](../r/risk_management.md) tool. [Macaulay Duration](../m/macaulay_duration.md) is the [weighted average](../w/weighted_average.md) time to receive the [bond](../b/bond.md)'s cash flows. For zero-coupon bonds, the [duration](../d/duration.md) is simply the [bond](../b/bond.md)'s time to [maturity](../m/maturity.md).
 
-\[ \text{[Duration](../d/duration.md)} = \frac{\sum_{t=1}^n t \cdot PV(CF_t)}{ \text{[Bond](../b/bond.md) Price}} \]
+<!-- formula-chart: curve-rate-sensitivity -->
+
+\[ \bar t=\frac{\sum_i t_i\,PV_i}{P},\qquad PV_i=CF_iD(t_i) \]
 For zero-coupon bonds, it simplifies to:
-\[ \text{[Duration](../d/duration.md)} = \text{Time to [Maturity](../m/maturity.md)} \]
+<!-- formula-chart: curve-rate-sensitivity -->
+
+\[ \bar t=T\qquad\text{for a single payment at }T \]
 
 ## Zero Rate Duration
 
-Zero Rate [Duration](../d/duration.md) is the [duration](../d/duration.md) calculated explicitly using zero-coupon rates (spot rates) derived from the zero curve. Unlike other measures that may take into account the [yield to maturity](../y/yield_to_maturity.md) or coupon payments, Zero Rate [Duration](../d/duration.md) provides a more precise gauge of [interest rate risk](../i/interest_rate_risk.md) based on pure [discount](../d/discount.md) rates.
+Shift each effective annual spot yield by the same decimal amount. \(D_{\rm par}\) is the negative first derivative of price divided by price. The weighted payment time above equals maturity for a zero-coupon bond. At an annual effective yield \(y(T)\), the bond's parallel-shift duration is \(T/(1+y(T))\). [CFA Institute](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/curve-based-and-empirical-fixed-income-risk-measures)
 
-### Calculation Method
+<!-- formula-chart: curve-rate-sensitivity -->
 
-To calculate Zero Rate [Duration](../d/duration.md), follow these steps:
-
-1. **Construct the Zero-Coupon [Yield Curve](../y/yield_curve.md)**: Using [market](../m/market.md) data, bootstrapping methods, or polynomial fitting, derive the zero rates for a set of maturities.
-2. **Determine [Present Value](../p/present_value.md) (PV)**: Calculate the [present value](../p/present_value.md) of each future [cash flow](../c/cash_flow.md) using the zero rates.
-3. **Compute [Duration](../d/duration.md)**: Apply the standard [duration](../d/duration.md) formula using these present values. For zero-coupon instruments, this simplifies to the time to [maturity](../m/maturity.md).
+\[ D_{\rm par}=\frac{1}{P}\sum_i\frac{t_i\,PV_i}{1+y(t_i)} \]
 
 ### Example Calculation
 
@@ -52,9 +54,13 @@ Suppose we have the following zero rates derived from the [market](../m/market.m
 - 3-year zero rate: 4%
 
 For a [zero-coupon bond](../z/zero-coupon_bond.md) maturing in 3 years with a [face value](../f/face_value.md) of $1000, the price would be:
-\[ \text{PV} = \frac{1000}{(1 + 0.04)^3} \approx 888.49 \]
+<!-- formula-chart: curve-rate-sensitivity -->
 
-In this scenario, the Zero Rate [Duration](../d/duration.md) is simply the time to [maturity](../m/maturity.md), which is 3 years.
+\[ P=\frac{1000}{(1+0.04)^3}\approx889.00 \]
+
+{% include formula_chart.html id="curve-rate-sensitivity" inputs='{"curveNodes":[[1,3],[2,3.5],[3,4]],"curveCashFlows":[[3,1000]],"curveRiskKnot":3}' %}
+
+The weighted payment time is 3 years. The annual-effective parallel duration is about 2.8846 years.
 
 ## Practical Use in Algorithmic Trading
 
@@ -69,7 +75,9 @@ Zero Rate [Duration](../d/duration.md) has several practical applications in [al
 ### Convexity
 
 [Convexity](../c/convexity.md) measures the sensitivity of the [duration](../d/duration.md) of a [bond](../b/bond.md) to changes in [interest](../i/interest.md) rates. It provides a second-[order](../o/order.md) approximation for [bond](../b/bond.md) price movements and is especially relevant for large [interest rate](../i/interest_rate.md) changes. For zero-coupon bonds, [convexity](../c/convexity.md) is higher compared to similar [maturity](../m/maturity.md) coupon bonds since the [cash flow](../c/cash_flow.md) is concentrated at a single point in time. The formula for [convexity](../c/convexity.md) is:
-\[ \text{[Convexity](../c/convexity.md)} = \frac{1}{\text{Price}} \cdot \sum_{t=1}^n \frac{PV(CF_t) \cdot t \cdot (t + 1)}{(1 + r)^{t + 2}} \]
+<!-- formula-chart: curve-rate-sensitivity -->
+
+\[ \operatorname{Conv}_{\rm par}=\frac{1}{P}\sum_i\frac{t_i(t_i+1)\,PV_i}{(1+y(t_i))^2} \]
 
 ### Immunization Strategies
 

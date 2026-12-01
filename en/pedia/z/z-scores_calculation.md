@@ -10,7 +10,12 @@ A [Z-score](../z/z-score.md), also known as a standard score, quantifies the num
 
 The mathematical formula for calculating a [Z-score](../z/z-score.md) is:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{X - \mu}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 Where:
 - \( X \) is the [value](../v/value.md) of the data point,
@@ -29,11 +34,15 @@ To calculate [Z-scores](../z/z-scores_in_trading.md) for financial data, follow 
 
 2. **Calculate Mean**: Determine the mean (\( \mu \)) of the dataset. The mean is the average [value](../v/value.md) and can be found using the formula:
 
+<!-- formula-chart: z-score-sample -->
+
 \[ \mu = \frac{\sum X}{N} \]
 
  where \( \sum X \) is the sum of all data points, and \( N \) is the number of data points.
 
 3. **Calculate [Standard Deviation](../s/standard_deviation.md)**: Compute the [standard deviation](../s/standard_deviation.md) (\( \sigma \)) of the dataset, which measures the [dispersion](../d/dispersion.md) of the dataset relative to the mean. The formula for [standard deviation](../s/standard_deviation.md) is:
+
+<!-- formula-chart: z-score-sample -->
 
 \[ \sigma = \sqrt{\frac{\sum (X - \mu)^2}{N}} \]
 
@@ -46,33 +55,41 @@ Assume we have the closing prices of a stock for 10 days as follows: [101, 102, 
 #### Step-by-Step Calculation
 
 1. **Calculate Mean**:
+<!-- formula-chart: z-score-sample -->
+
 \[ \mu = \frac{101 + 102 + 103 + 100 + 98 + 105 + 107 + 95 + 96 + 99}{10} = 100.6 \]
 
 2. **Calculate [Standard Deviation](../s/standard_deviation.md)**:
+<!-- formula-chart: z-score-sample -->
+
 \[
-\begin{align*}
-\sigma &= \sqrt{\frac{(101-100.6)^2 + (102-100.6)^2 + (103-100.6)^2 + (100-100.6)^2 + (98-100.6)^2 + (105-100.6)^2 + (107-100.6)^2 + (95-100.6)^2 + (96-100.6)^2 + (99-100.6)^2}{10}} \\
-&= \sqrt{\frac{0.16 + 1.96 + 5.76 + 0.36 + 6.76 + 19.36 + 41.76 + 31.36 + 21.16 + 2.56}{10}} \\
-&= \sqrt{\frac{131.2}{10}} \\
-&= 3.623 \\
-\end{align*}
+\sigma = \sqrt{\frac{130.4}{10}} = \sqrt{13.04} \approx 3.61109
+
  \]
 
 3. **Compute [Z-Score](../z/z-score.md) for each data point**:
+<!-- formula-inputs: {"inputs":{"x":107,"μ":100.6,"σ":3.6110940170535573}} -->
+\[ Z(x) = \frac{x-\mu}{\sigma} \]
+
+<!-- formula-chart: z-score-sample -->
+
 \[
 \begin{align*}
-Z_1 &= \frac{101 - 100.6}{3.623} = 0.11 \\
-Z_2 &= \frac{102 - 100.6}{3.623} = 0.38 \\
-Z_3 &= \frac{103 - 100.6}{3.623} = 0.66 \\
-Z_4 &= \frac{100 - 100.6}{3.623} = -0.17 \\
-Z_5 &= \frac{98 - 100.6}{3.623} = -0.72 \\
-Z_6 &= \frac{105 - 100.6}{3.623} = 1.21 \\
-Z_7 &= \frac{107 - 100.6}{3.623} = 1.77 \\
-Z_8 &= \frac{95 - 100.6}{3.623} = -1.54 \\
-Z_9 &= \frac{96 - 100.6}{3.623} = -1.27 \\
-Z_{10} &= \frac{99 - 100.6}{3.623} = -0.44 \\
+Z_1 &= \frac{101 - 100.6}{\sqrt{13.04}} \approx 0.11 \\
+Z_2 &= \frac{102 - 100.6}{\sqrt{13.04}} \approx 0.39 \\
+Z_3 &= \frac{103 - 100.6}{\sqrt{13.04}} \approx 0.66 \\
+Z_4 &= \frac{100 - 100.6}{\sqrt{13.04}} \approx -0.17 \\
+Z_5 &= \frac{98 - 100.6}{\sqrt{13.04}} \approx -0.72 \\
+Z_6 &= \frac{105 - 100.6}{\sqrt{13.04}} \approx 1.22 \\
+Z_7 &= \frac{107 - 100.6}{\sqrt{13.04}} \approx 1.77 \\
+Z_8 &= \frac{95 - 100.6}{\sqrt{13.04}} \approx -1.55 \\
+Z_9 &= \frac{96 - 100.6}{\sqrt{13.04}} \approx -1.27 \\
+Z_{10} &= \frac{99 - 100.6}{\sqrt{13.04}} \approx -0.44 \\
 \end{align*}
  \]
+
+{% include formula_chart.html id="z-score-sample" %}
+
 
 ### Application in Trading Strategies
 
@@ -94,17 +111,17 @@ Several trading platforms and [software tools](../s/software_tools_for_trading.m
 
 - **Python (Pandas and NumPy libraries)**: Popular among data analysts and algo traders due to flexibility and powerful data manipulation capabilities. For instance:
  ```python
- [import](../i/import.md) pandas as pd
- [import](../i/import.md) numpy as np
+ import pandas as pd
+ import numpy as np
 
  # Assume df is a DataFrame with a 'price' column
- df['z_score'] = (df['price'] - df['price'].mean()) / df['price'].std()
+ df['z_score'] = (df['price'] - df['price'].mean()) / df['price'].std(ddof=0)
  ```
 - **R (quantmod package)**: Widely used in [quantitative finance](../q/quantitative_finance.md) for [time series analysis](../t/time_series_analysis.md) and trading:
  ```R
  library(quantmod)
  prices <- c(101, 102, 103, 100, 98, 105, 107, 95, 96, 99)
- z_scores <- scale(prices)
+ z_scores <- (prices - mean(prices)) / sqrt(mean((prices - mean(prices))^2))
  ```
 - **Excel**: Basic [Z-score](../z/z-score.md) calculations can be performed using simple formulas:
  ```excel

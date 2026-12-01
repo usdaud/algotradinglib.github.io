@@ -12,7 +12,9 @@ Autonomous expenditure consists of expenditures that do not vary with the level 
 4. **Net Exports (NX):** Although influenced by global [economic conditions](../e/economic_conditions.md), certain [export](../e/export.md) and [import](../i/import.md) levels are considered autonomous, such as essential goods and longstanding [trade](../t/trade.md) agreements.
 
 Mathematically, autonomous expenditure can be represented by:
-\[ E = Ca + I + G + (X - M) \]
+<!-- formula-inputs: {"inputs":{"C_a":90,"I":22,"G":41,"X":14,"M":18}} -->
+
+\[ E=C_a+I+G+X-M \]
 Where:
 - \( Ca \) = [Autonomous Consumption](../a/autonomous_consumption.md)
 - \( I \) = Investment

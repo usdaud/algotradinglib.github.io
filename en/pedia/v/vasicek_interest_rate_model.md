@@ -6,7 +6,10 @@ The Vasicek model, named after Oldřich Vašíček, is a type of one-[factor](..
 
 The Vasicek model assumes that [interest](../i/interest.md) rates follow a mean-reverting stochastic process. The primary equation governing the Vasicek model is as follows:
 
+<!-- formula-chart: ornstein-uhlenbeck -->
 \[ dr_t = \[alpha](../a/alpha.md) (\[beta](../b/beta.md) - r_t)dt + \sigma dW_t \]
+
+{% include formula_chart.html id="ornstein-uhlenbeck" inputs='{"initialValue":5,"longRunLevel":4,"meanReversion":0.5,"noiseScale":1}' %}
 
 Where:
 - \( r_t \) is the instantaneous short rate at time \( t \).
@@ -24,15 +27,23 @@ Where:
 
 ### Bond Pricing
 
-To price zero-coupon bonds within the Vasicek framework, one can derive the price \( P(t,T) \) of a [bond](../b/bond.md) at time \( t \) maturing at time \( T \):
+The zero-coupon bond price \(P(t,T)\) is quoted per unit of face value. In the following formulas, \(\tau=T-t\) is the time to maturity, \(r_t\) and \(\beta\) are rates in decimal form, and \(\alpha,\beta,\sigma\) are risk-neutral parameters. [Vasicek's original term-structure paper, equations 27 and 28](https://doi.org/10.1016/0304-405X%2877%2990016-2)
 
+<!-- formula-chart: vasicek-bond -->
 \[ P(t,T) = A(t,T) \cdot \exp(-B(t,T) \cdot r_t) \]
 
+\[ B = \begin{cases} \tau & \text{if } \alpha = 0 \\ \dfrac{1-\exp(-\alpha \cdot \tau)}{\alpha} & \text{otherwise} \end{cases} \]
 
-\[ A(t,T) = \exp \left( (B(t,T)-T+t)( \[alpha](../a/alpha.md) \[beta](../b/beta.md) - \frac{\sigma^2}{2\[alpha](../a/alpha.md)^2} ) - \frac{\sigma^2}{4\[alpha](../a/alpha.md)} B^2(t,T) \right) \]
+For positive \(\alpha\), \(A\) is computed from \(B\) and the other model parameters.
 
+\[ A = \exp\left((B-\tau) \cdot \left(\beta - \frac{\sigma^2}{2 \cdot \alpha^2}\right) - \frac{\sigma^2 \cdot B^2}{4 \cdot \alpha}\right) \]
 
-\[ B(t,T) = \frac{1 - e^{-\[alpha](../a/alpha.md) (T-t)}}{\[alpha](../a/alpha.md)} \]
+At \(\alpha=0\), the short rate follows Brownian motion with zero drift and the price formula has this limit.
+
+<!-- formula-chart: vasicek-bond -->
+\[ P(t,T) = \exp\left(-r_t \cdot \tau + \frac{\sigma^2 \cdot \tau^3}{6}\right) \]
+
+{% include formula_chart.html id="vasicek-bond" %}
 
 ### Interest Rate Options
 
@@ -64,13 +75,22 @@ To overcome its limitations, several extensions and alternative models have been
 
 The CIR model improves upon the Vasicek model by ensuring non-negative [interest](../i/interest.md) rates. It uses a mean-reverting square root process to describe the evolution of [interest](../i/interest.md) rates:
 
-\[ dr_t = \[alpha](../a/alpha.md) (\[beta](../b/beta.md) - r_t) dt + \sigma \sqrt{r_t} dW_t \]
+<!-- formula-chart: cir-short-rate -->
+\[ dr_t = \alpha (\beta - r_t) dt + \sigma \sqrt{r_t} dW_t \]
+
+{% include formula_chart.html id="cir-short-rate" %}
 
 ### Hull-White Model
 
 The [Hull-White model](../h/hull-white_model.md) generalizes the Vasicek model by allowing time-dependent parameters:
 
-\[ dr_t = (\theta(t) - \[alpha](../a/alpha.md) r_t) dt + \sigma dW_t \]
+<!-- formula-chart: hull-white-rate -->
+
+\[ dr_t = (\theta(t) - \alpha r_t) dt + \sigma dW_t \]
+
+The chart lets the drift intercept vary by year. Enter one volatility value to use the same \(\sigma\) throughout.
+
+{% include formula_chart.html id="hull-white-rate" inputs='{"hwVolatility":[1]}' %}
 
 Where \( \[theta](../t/theta.md)(t) \) is a deterministic function of time, ensuring a better fit to current [market](../m/market.md) conditions and term structure.
 

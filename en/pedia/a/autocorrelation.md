@@ -4,11 +4,16 @@ Autocorrelation, also known as serial [correlation](../c/correlation.md), refers
 
 ### Understanding Autocorrelation
 
-Autocorrelation measures the similarity between observations as a function of the time lag between them. If a [time series](../t/time_series.md) is positively autocorrelated, past values are likely to be followed by future values of similar magnitude, while a negatively autocorrelated [time series](../t/time_series.md) [will](../w/will.md) tend to revert to a mean. Mathematically, autocorrelation can be expressed as:
+The lag-\(k\) autocorrelation measures the linear association between observations \(k\) steps apart in an equally spaced series. The sample estimate below uses the overall mean \(\bar Y\) in both factors and the full sum of squared deviations in the denominator.
 
-\[ R(\tau) = \frac{\sum_{t=1}^{N-\tau} (Y_t - \overline{Y})(Y_{t+\tau} - \overline{Y})}{\sum_{t=1}^{N} (Y_t - \overline{Y})^2} \]
+<!-- formula-chart: RollingAutocorrelation -->
+\[ R(k)=\frac{\sum_{t=1}^{N-k}(Y_t-\bar{Y})\cdot(Y_{t+k}-\bar{Y})}{\sum_{t=1}^{N}(Y_t-\bar{Y})^2} \]
 
-where \( R(\tau) \) is the autocorrelation function at lag \( \tau \), \( Y_t \) is the [value](../v/value.md) of the [time series](../t/time_series.md) at time \( t \), \( \overline{Y} \) is the mean of the [time series](../t/time_series.md), and \( N \) is the number of observations.
+[Sample definition in the NIST handbook](https://itl.nist.gov/div898/handbook/eda/section3/eda35c.htm)
+
+{% include indicator_chart.html id="RollingAutocorrelation" %}
+
+{% include formula_chart.html id="sample-autocorrelation" %}
 
 ### Applications in Trading
 
@@ -26,15 +31,21 @@ Autocorrelation is widely used in [algorithmic trading](../a/algorithmic_trading
 
 Autocorrelation can be computed using various statistical and programming tools, such as Python, R, and specialized trading platforms. Here is an example of how to calculate autocorrelation using Python’s pandas library:
 
-``` python
-[import](../i/import.md) pandas as pd
+```python
+def sample_autocorrelation(values, lag):
+    if not 0 <= lag < len(values):
+        raise ValueError("Lag must be within the series")
+    centered = values - values.mean()
+    denominator = centered @ centered
+    if denominator == 0:
+        return float("nan")
+    return (centered[:len(centered) - lag] @ centered[lag:]) / denominator
 
-# Assuming 'data' is a pandas DataFrame with a time series in 'price' column
-autocorrelation = data['price'].autocorr(lag=1)
-print(f"Autocorrelation at lag 1: {autocorrelation}")
+values = data["price"].to_numpy(dtype=float)
+autocorrelation = sample_autocorrelation(values, lag=1)
 ```
 
-In this example, the `autocorr` method of a pandas Series is used to compute the autocorrelation at a specified lag.
+The function uses the full-series mean and denominator in the formula above.
 
 ### Challenges and Limitations
 

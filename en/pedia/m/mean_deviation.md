@@ -2,6 +2,8 @@
 
 Mean deviation is a measure of variability defined as the average absolute deviation from the mean. It is used to describe dispersion in a data series.
 
+{% include indicator_chart.html id="MeanDeviation" %}
+
 ## Formula
 Mean Deviation = (1/n) * sum(|x_i - mean|)
 

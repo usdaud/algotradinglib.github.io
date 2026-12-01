@@ -51,7 +51,10 @@ Where:
 
 The portfolio’s total variance \( \sigma_p^2 \) is:
 
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \sigma_{ij} \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 Where:
 - \( \sigma_{ij} \) is the [covariance](../c/covariance.md) of the returns between [asset](../a/asset.md) \( i \) and \( j \).
@@ -60,7 +63,11 @@ Where:
 
 [Covariance](../c/covariance.md) \( \sigma_{ij} \) measures how two assets move together:
 
+<!-- formula-chart: covariance-from-correlation -->
+
 \[ \sigma_{ij} = \rho_{ij} \sigma_i \sigma_j \]
+
+{% include formula_chart.html id="covariance-from-correlation" %}
 
 Where:
 - \( \rho_{ij} \) is the [correlation coefficient](../c/correlation_coefficient.md) between the returns of assets \( i \) and \( j \).

@@ -8,25 +8,19 @@ Quarter over Quarter (Q/Q) is a metric for evaluating the change in a particular
 
 ### Calculation
 
-Q/Q growth rate can be calculated using the following formula:
+Let \(X_t\) be a metric for quarter \(t\). Compare it with the immediately preceding fiscal quarter. Percent change requires a nonzero comparison value. A positive comparison base makes the sign track the direction of the absolute change.
 
-$$
-Q/Q Growth (\%) = \left( \frac{Current Quarter [Value](../v/value.md) - Previous Quarter [Value](../v/value.md)}{Previous Quarter [Value](../v/value.md)} \right) \times 100
-$$
+<!-- formula-chart: quarter-change -->
 
-Where:
-- *Current Quarter [Value](../v/value.md)* is the [value](../v/value.md) of the metric in the most recent fiscal quarter.
-- *Previous Quarter [Value](../v/value.md)* is the [value](../v/value.md) of the metric in the fiscal quarter immediately preceding the current quarter.
+\[ \Delta X_t=X_t-X_{t-1},\qquad g_t=\frac{X_t-X_{t-1}}{X_{t-1}} \]
 
-### Example
+For revenue of 5 million in Q1 and 6 million in Q2, the increase is 1 million, equivalent to 20%.
 
-If a company reported revenues of $5 million in Q1 and $6 million in Q2, the Q/Q growth rate in [revenue](../r/revenue.md) would be calculated as follows:
+<!-- formula-chart: quarter-change -->
 
-$$
-Q/Q Growth (\%) = \left( \frac{6,000,000 - 5,000,000}{5,000,000} \right) \times 100 = 20\%
-$$
+\[ g_2=\frac{6-5}{5}=20\% \]
 
-This indicates a 20% increase in [revenue](../r/revenue.md) from the first quarter to the second quarter.
+{% include formula_chart.html id="quarter-change" %}
 
 ## Significance of Q/Q
 
@@ -74,50 +68,31 @@ Incorporating Q/Q metrics into [risk management](../r/risk_management.md) models
 
 ### Example of Algorithm
 
-Here’s a simple pseudocode example of an algorithm that buys [stocks](../s/stock.md) with a consistent Q/Q [revenue](../r/revenue.md) growth rate above 10% and sells them if the growth rate drops below 5%:
+This Python example computes the latest change from a sequence of consecutive quarterly revenue figures.
 
 ```python
-def trading_algorithm(company_data):
-    for company in company_data:
-        qoq_growth = calculate_qoq_growth(company.[revenue](../r/revenue.md))
-        
-        if qoq_growth >= 10%:
-            execute_trade('BUY', company)
-        elif qoq_growth < 5%:
-            execute_trade('SELL', company)
+def quarter_over_quarter(revenue):
+    if len(revenue) < 2 or revenue[-2] == 0:
+        return None
+    previous, current = revenue[-2:]
+    return 100 * (current - previous) / previous
 
-def calculate_qoq_growth([revenue](../r/revenue.md)):
-    current_qtr = [revenue](../r/revenue.md)[-1]
-    previous_qtr = [revenue](../r/revenue.md)[-2]
-    growth = ((current_qtr - previous_qtr) / previous_qtr) * 100
-    [return](../r/return.md) growth
+print(quarter_over_quarter([5, 6]))
 ```
 
-## Real-World Example
+## Three-quarter example
 
-Let’s explore a real-world example to solidify our understanding. Tesla, Inc. ([NASDAQ](../n/nasdaq.md): TSLA), an electric vehicle company, reports its quarterly [earnings](../e/earnings.md) and financials.
+Take three illustrative quarterly revenues of 18.76, 19.96 and 21.45 billion. Select a quarter on the chart to inspect its comparison.
 
-### Tesla’s Q/Q Revenue Growth
+<!-- formula-chart: three-quarter-growth-example -->
 
-Suppose Tesla reported the following [revenue](../r/revenue.md) for the recent quarters:
-- Q1: $18.76 billion
-- Q2: $19.96 billion
-- Q3: $21.45 billion
+\[ g_2=\frac{19.96-18.76}{18.76}\approx6.40\% \]
 
-Calculating the Q/Q [growth rates](../g/growth_rates_in_trading.md):
-- Q2 over Q1:
- $$
- Q/Q Growth (\%) = \left( \frac{19.96-18.76}{18.76} \right) \times 100 = 6.39\%
- $$
+<!-- formula-chart: three-quarter-growth-example -->
 
-- Q3 over Q2:
- $$
- Q/Q Growth (\%) = \left( \frac{21.45-19.96}{19.96} \right) \times 100 = 7.46\%
- $$
+\[ g_3=\frac{21.45-19.96}{19.96}\approx7.46\% \]
 
-These [growth rates](../g/growth_rates_in_trading.md) indicate a positive upward [trend](../t/trend.md) in Tesla’s [revenue](../r/revenue.md), suggesting strong [financial health](../f/financial_health.md) and possibly influencing positive [investor](../i/investor.md) sentiment.
-
-./i/investor_relations.md) page.
+{% include formula_chart.html id="three-quarter-growth-example" model="quarter-change" inputs='{"quarterObservations":[18.76,19.96,21.45],"quarterPosition":3,"quarterLag":1}' %}
 
 ## Limitations of Q/Q Analysis
 

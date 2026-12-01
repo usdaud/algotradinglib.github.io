@@ -12,7 +12,10 @@ The Equivalent Annual Annuity (EAA) approach is a method used in [capital budget
 
 Net [Present Value](../p/present_value.md) is a fundamental concept in [capital budgeting](../c/capital_budgeting.md). It represents the difference between the [present value](../p/present_value.md) of cash inflows and outflows over a period of time. The formula for NPV is:
 
-\[ \text{NPV} = \sum \frac{C_t}{(1 + r)^t} \]
+<!-- formula-chart: periodic-irr -->
+\[ \operatorname{NPV}=\sum_{t=0}^{n}\frac{C_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="periodic-irr" %}
 
 Where:
 - \( C_t \) = [Cash flow](../c/cash_flow.md) at time \( t \)
@@ -27,7 +30,8 @@ An annuity is a financial product that provides a series of payments made at equ
 
 The EAA aims to convert the NPV of a project into an equivalent annual [cash flow](../c/cash_flow.md). This is achieved by treating the NPV as the [present value of an annuity](../p/present_value_of_an_annuity.md) and solving for the annual [payment](../p/payment.md). The formula to calculate EAA is:
 
-\[ EAA = \frac{NPV \times r}{1 - (1 + r)^{-n}} \]
+<!-- formula-chart: equivalent-annual-annuity -->
+\[ \operatorname{EAA}=\frac{\operatorname{NPV}}{AF(r,n)},\quad AF(r,n)=\sum_{t=1}^{n}(1+r)^{-t} \]
 
 Where:
 - \( NPV \) = Net [Present Value](../p/present_value.md) of the project
@@ -48,10 +52,16 @@ Consider two projects, A and B, with the following details:
 First, calculate the EAA for both projects.
 
 For Project A:
-\[ EAA_A = \frac{50000 \times 0.10}{1 - (1 + 0.10)^{-5}} \approx 13,189.31 \]
+<!-- formula-chart: equivalent-annual-annuity -->
+\[ EAA_A = \frac{50000 \times 0.10}{1 - (1 + 0.10)^{-5}} \approx 13\,189.87 \]
 
 For Project B:
-\[ EAA_B = \frac{60000 \times 0.10}{1 - (1 + 0.10)^{-7}} \approx 11,054.63 \]
+<!-- formula-chart: equivalent-annual-annuity -->
+\[ EAA_B = \frac{60000 \times 0.10}{1 - (1 + 0.10)^{-7}} \approx 12\,324.33 \]
+
+When the discount rate is zero, the equivalent annuity is the present value divided by the number of years.
+
+{% include formula_chart.html id="equivalent-annual-annuity" %}
 
 Based on EAA, Project A should be preferred as it provides a higher equivalent annual [cash flow](../c/cash_flow.md).
 

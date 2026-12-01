@@ -4,16 +4,21 @@ Covered [Interest Rate Parity](../i/interest_rate_parity.md) (CIRP) is a fundame
 
 ## Theoretical Foundation of CIRP
 
-The basic idea of CIRP can be formalized as follows:
-\[ F = S \times \left( \frac{1 + i_d}{1 + i_f} \right) \]
+Quote the spot rate \(S\) and the forward rate \(F\) in units of quote currency per unit of base currency. The annual simple rates \(r_q\) and \(r_b\) belong to the quote and base currencies. The period \(\tau\) is in years.
 
-Where:
-- \( F \) is the forward [exchange rate](../e/exchange_rate.md).
-- \( S \) is the [spot exchange rate](../s/spot_exchange_rate.md).
-- \( i_d \) is the domestic [interest rate](../i/interest_rate.md).
-- \( i_f \) is the foreign [interest rate](../i/interest_rate.md).
+<!-- formula-chart: fx-forward-prices -->
 
-This formula essentially denotes that the ratio of the spot to the [forward rate](../f/forward_rate.md) is determined by the ratio of the domestic and foreign [interest](../i/interest.md) rates. If these rates do not align as per CIRP, arbitrageurs [will](../w/will.md) step in to exploit the discrepancies, thereby pushing the rates back towards [parity](../p/parity.md).
+\[ F=S\cdot\frac{1+r_q\tau}{1+r_b\tau} \]
+
+With annual effective rates, compound each currency’s rate over the full term. With continuously compounded rates, apply the exponential to the rate difference.
+
+<!-- formula-chart: fx-forward-prices -->
+
+\[ F_{\mathrm{annual}}=S\left(\frac{1+r_q}{1+r_b}\right)^\tau \]
+
+<!-- formula-chart: fx-forward-prices -->
+
+\[ F_{\mathrm{continuous}}=S e^{(r_q-r_b)\cdot\tau} \]
 
 ## No Arbitrage Condition
 
@@ -56,18 +61,13 @@ Understanding CIRP also aids in grasping how [exchange](../e/exchange.md) rates 
 
 ## Example Calculation
 
-Consider the following example with hypothetical numbers:
-- [Spot Exchange Rate](../s/spot_exchange_rate.md) (\( S \)): 1.20 USD/EUR
-- Domestic [Interest Rate](../i/interest_rate.md) (\( i_d \)): 2% per annum
-- Foreign [Interest Rate](../i/interest_rate.md) (\( i_f \)): 1% per annum
+One euro costs $1.20 at spot. The annual USD rate is 2%, the annual EUR rate is 1%, and the term is one year. Covered parity gives a forward rate of approximately 1.21188 USD per EUR.
 
-Using the CIRP formula:
-\[ F = 1.20 \times \left( \frac{1 + 0.02}{1 + 0.01} \right) \]
-\[ F = 1.20 \times \left( \frac{1.02}{1.01} \right) \]
-\[ F ≈ 1.20 \times 1.0099 \]
-\[ F ≈ 1.21188 \]
+<!-- formula-chart: fx-forward-prices -->
 
-Thus, the forward [exchange rate](../e/exchange_rate.md) should be approximately 1.21188 USD/EUR. If the actual [forward rate](../f/forward_rate.md) diverges significantly from this [value](../v/value.md) (after adjusting for [transaction costs](../t/transaction_costs.md)), it could indicate potential [arbitrage opportunities](../a/arbitrage_opportunities.md).
+\[ F=1.20\cdot\frac{1.02}{1.01}\approx1.21188 \]
+
+{% include formula_chart.html id="fx-forward-prices" %}
 
 ## Conclusion
 

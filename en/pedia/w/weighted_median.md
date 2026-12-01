@@ -12,7 +12,11 @@ Formally, given a set of values \(x_1, x_2,..., x_n\) and corresponding non-nega
 2. The sum of weights for values greater than \(x_m\) is less than or equal to half the total weight.
 
 Mathematically, it can be expressed as:
+<!-- formula-chart: weighted-median-sample -->
+
 \[ \sum_{x_i < x_m} w_i \leq \frac{W}{2} \quad \text{and} \quad \sum_{x_i > x_m} w_i \leq \frac{W}{2} \]
+
+{% include formula_chart.html id="weighted-median-sample" %}
 where \(W = \sum_{i=1}^{n} w_i\) is the total weight of all data points.
 
 ## Calculation

@@ -22,7 +22,7 @@ Where:
 ### Example
 Consider an [investor](../i/investor.md) who bought [shares](../s/shares.md) of a company at the beginning of the year at $50 per share, and the stock price at year-end is $60. During the year, the company paid $2 in dividends per share. The TSR would be calculated as follows:
 
-\[ \text{TSR} = \left( \frac{60 - 50 + 2}{50} \right) \times 100 = 24\% \]
+\[ \text{TSR} = \left( \frac{60 - 50 + 2}{50} \right) \times 100\% = 24\% \]
 
 The 24% TSR indicates that the [total return](../t/total_return.md) to the [shareholder](../s/shareholder.md), including both [capital](../c/capital.md) gains and dividends, is 24%.
 

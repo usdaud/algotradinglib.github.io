@@ -10,7 +10,11 @@ In the domain of [finance](../f/finance.md) and trading, the term “average lif
 
 The average life of a [bond](../b/bond.md) can be computed through the following formula:
 
-\[ \text{Average Life} = \frac{\sum (\text{[Cash Flow](../c/cash_flow.md)} \times \text{Time})}{\sum (\text{[Cash Flow](../c/cash_flow.md)})} \]
+<!-- formula-chart: cash-flow-weighted-life -->
+
+\[ \mathrm{WAL}=\frac{\sum_{i=1}^{n}P_i t_i}{\sum_{i=1}^{n}P_i} \]
+
+{% include formula_chart.html id="cash-flow-weighted-life" model="weighted-observations" inputs='{"weightedValues":[1,2,3,4],"weightedMasses":[1000,2000,3000,4000],"weightedObservation":4}' %}
 
 Here:
 - **[Cash Flow](../c/cash_flow.md)** represents the [principal](../p/principal.md) repayments.

@@ -6,7 +6,7 @@ The Texas Ratio is a financial metric used to evaluate the health of a [bank](..
 
 The Texas Ratio is calculated using a [bank](../b/bank.md)'s non-performing assets (NPAs) and the resources available to cover those losses, primarily tangible [equity](../e/equity.md) and [loan](../l/loan.md) loss reserves. The formula is as follows:
 
-\[ \text{Texas Ratio} = \frac{\text{Non-performing Assets} (NPAs)}{\text{Tangible [Equity](../e/equity.md)} + \text{[Loan](../l/loan.md) Loss Reserves}} \]
+\[ \text{Texas Ratio} = \frac{\text{Non-performing Assets}}{\text{Tangible [Equity](../e/equity.md)} + \text{[Loan](../l/loan.md) Loss Reserves}} \]
 
 ### Components of the Texas Ratio
 
@@ -70,7 +70,7 @@ Consider the financial data for XYZ [Bank](../b/bank.md):
 
 Using the Texas Ratio formula:
 
-\[ \text{Texas Ratio} = \frac{\$500 \, \text{million}}{\$300 \, \text{million} + \$200 \, \text{million}} = \frac{\$500 \, \text{million}}{\$500 \, \text{million}} = 1 \text{ (or 100%)} \]
+\[ \text{Texas Ratio} = \frac{\$500 \, \text{million}}{\$300 \, \text{million} + \$200 \, \text{million}} = \frac{\$500 \, \text{million}}{\$500 \, \text{million}} = 100\% \]
 
 In this example, XYZ [Bank](../b/bank.md) has a Texas Ratio of 1 (or 100%), indicating that the [bank](../b/bank.md)'s non-performing assets are exactly covered by its tangible [equity](../e/equity.md) and [loan](../l/loan.md) loss reserves. This signals a precarious financial standing where the [bank](../b/bank.md) has just enough resources to cover potential losses from its NPAs.
 

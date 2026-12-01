@@ -13,7 +13,7 @@
 
 For example, if an [investor](../i/investor.md) purchased a stock at $50 per share and the current annual [dividend](../d/dividend.md) paid by the company is $5 per share, the YOC would be:
 
-\[ \text{YOC} = \frac{5}{50} \times 100 = 10\% \]
+\[ \text{YOC} = \frac{5}{50} \times 100\% = 10\% \]
 
 This represents a 10% [yield](../y/yield.md) on the initial investment, indicating how effectively the investment has generated [income](../i/income.md) over time.
 

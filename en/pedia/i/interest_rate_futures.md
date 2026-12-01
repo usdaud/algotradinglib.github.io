@@ -38,7 +38,7 @@ The pricing of [interest rate](../i/interest_rate.md) [futures contracts](../f/f
 
 The theoretical [futures](../f/futures.md) price, \(F\), can be calculated using the following formula:
 
-\[ F = P(1 + i) \]
+\[ F = P\cdot(1 + i) \]
 
 Where:
 - \(P\) is the [spot price](../s/spot_price.md) of the [underlying asset](../u/underlying_asset.md).

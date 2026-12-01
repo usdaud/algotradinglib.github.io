@@ -21,17 +21,27 @@ Where:
 
 Variance measures the [dispersion](../d/dispersion.md) of returns around the mean [return](../r/return.md). For a single [asset](../a/asset.md), the variance \( \sigma_i^2 \) is represented as:
 
-\[ \sigma_i^2 = E[(R_i - E(R_i))^2] \]
+<!-- formula-chart: scenario-return-moments -->
+
+\[ \sigma_i^2=\sum_s p_s(r_{i,s}-\mu_i)^2 \]
+
+{% include formula_chart.html id="scenario-return-moments" %}
 
 In a portfolio of [multiple](../m/multiple.md) assets, the [risk](../r/risk.md) (variance of the portfolio returns) is determined not only by the variances of individual assets but also by the covariances between returns of the assets. [Covariance](../c/covariance.md) measures how two assets move in relation to each other. For assets \(i\) and \(j\), the [covariance](../c/covariance.md) \( \text{Cov}(R_i, R_j) \) is:
 
-\[ \text{Cov}(R_i, R_j) = E[(R_i - E(R_i))(R_j - E(R_j))] \]
+<!-- formula-chart: scenario-return-moments -->
+
+\[ \operatorname{Cov}(R_i,R_j)=\sum_s p_s(r_{i,s}-\mu_i)(r_{j,s}-\mu_j) \]
 
 ### Portfolio Risk (Variance)
 
 The variance of a portfolio, \( \sigma_p^2 \), made up of \(n\) assets is given by:
 
-\[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \text{Cov}(R_i, R_j) \]
+<!-- formula-chart: scenario-return-moments -->
+
+\[ \operatorname{Cov}(R_i,R_j)=\sum_s p_s(r_{i,s}-\mu_i)(r_{j,s}-\mu_j) \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 If \( i = j \), then \(\text{Cov}(R_i, R_i) = \sigma_i^2 \). This equation shows that the portfolio [risk](../r/risk.md) depends on the weights of the assets, their individual variances, and the covariances between each pair of assets.
 

@@ -2,15 +2,16 @@
 
 The 10-Day Simple Moving Average (SMA) is one of the most commonly used [technical indicators](../t/technical_indicators.md) in the field of [algorithmic trading](../a/algorithmic_trading.md). The SMA is a statistical measure that represents the average price of a [security](../s/security.md) over a specific number of periods. The 10-Day SMA calculates this average over 10 trading days, making it a short-term [indicator](../i/indicator.md) that can help traders identify trends and potential buy or sell signals.
 
+{% include indicator_chart.html id="sma" length="10" %}
+
 ## Definition and Calculation
 
 ### Simple Moving Average
 
 A Simple Moving Average is calculated by adding up the prices of a [security](../s/security.md) over a specific number of periods and then dividing the sum by the number of periods. Mathematically, it can be expressed as:
 
-```
-SMA = (P1 + P2 + P3 + ... + Pn) / n
-```
+<!-- formula-chart: sma -->
+\[ \mathrm{SMA}_n = \frac{1}{n}\sum_{i=1}^{n}P_i \]
 
 Here, \( P1, P2,..., Pn \) are the prices of the [security](../s/security.md) over the designated periods, and \( n \) is the number of periods.
 
@@ -18,9 +19,8 @@ Here, \( P1, P2,..., Pn \) are the prices of the [security](../s/security.md) ov
 
 When applying this concept to a 10-Day period, the formula becomes:
 
-```
-10-Day SMA = (P1 + P2 + P3 + ... + P10) / 10
-```
+<!-- formula-chart: sma -->
+\[ \mathrm{SMA}_{10} = \frac{1}{10}\sum_{i=1}^{10}P_i \]
 
 This means that you take the closing prices of the last 10 trading days, sum them up, and then divide by 10 to get the average.
 
@@ -55,11 +55,8 @@ To illustrate how the 10-Day SMA might be used in practice, consider a stock tra
 
 To calculate the 10-Day SMA:
 
-```
-10-Day SMA = (100 + 102 + 101 + 103 + 105 + 107 + 106 + 108 + 109 + 110) / 10 
-           = 1051 / 10 
-           = 105.1
-```
+<!-- formula-inputs: {"inputs":{"n":10},"series":{"P":[100,102,101,103,105,107,106,108,109,110]}} -->
+\[ \mathrm{SMA} = \frac{1}{n}\sum_{i=1}^{n} P_i \]
 
 So, the 10-Day SMA for this period is $105.1.
 

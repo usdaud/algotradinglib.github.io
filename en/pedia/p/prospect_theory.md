@@ -12,14 +12,17 @@ The [value](../v/value.md) function is central to Prospect Theory and it describ
 - **Diminishing Sensitivity**: The [value](../v/value.md) function is concave for gains and convex for losses. This means that the marginal [value](../v/value.md) of gains decreases with size, and similarly, the marginal disutility of losses decreases with size.
 
 Mathematically, the [value](../v/value.md) function \(v\) can be represented as:
+<!-- formula-chart: prospect-value -->
+
 \[ v(x) = \begin{cases}
- (x - \[lambda](../l/lambda.md))^\[alpha](../a/alpha.md) & \text{if } x \geq \[lambda](../l/lambda.md) \\
- -\[kappa](../k/kappa.md) (\[lambda](../l/lambda.md) - x)^\[beta](../b/beta.md) & \text{if } x < \[lambda](../l/lambda.md)
- \end{cases}
-\]
+ (x - r)^\alpha & \text{if } x \geq r \\
+ -\kappa (r - x)^\beta & \text{if } x < r
+ \end{cases} \]
+
+{% include formula_chart.html id="prospect-value" %}
 Where:
 - \(x\) is the outcome.
-- \(\[lambda](../l/lambda.md)\) is the reference point.
+- \(r\) is the reference point.
 - \(\[alpha](../a/alpha.md)\) and \(\[beta](../b/beta.md)\) are parameters reflecting diminishing sensitivity.
 - \(\[kappa](../k/kappa.md)\) reflects [loss aversion](../l/loss_aversion.md).
 

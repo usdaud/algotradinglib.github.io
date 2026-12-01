@@ -40,7 +40,11 @@
 
 Valuing [loan](../l/loan.md) stock involves considering the [present value](../p/present_value.md) of future [interest](../i/interest.md) payments and the [principal](../p/principal.md) amount to be received at [maturity](../m/maturity.md). The [discount rate](../d/discount_rate.md) used in this calculation is typically the [market](../m/market.md) [interest rate](../i/interest_rate.md) for similar [loan](../l/loan.md) [stocks](../s/stock.md). Here's a simplified formula:
 
-\[ PV ([Loan](../l/loan.md) Stock) = \sum \left( \frac{C_i}{(1 + r)^i} \right) + \frac{F}{(1 + r)^n} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ PV (Loan Stock) = \sum \left( \frac{C_i}{(1 + r)^i} \right) + \frac{F}{(1 + r)^n} \]
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 Where:
 - \(C_i\) = Coupon [payment](../p/payment.md) in period i

@@ -57,11 +57,11 @@ Imagine a technology company, TechCorp, with the following financial details:
 
 The average daily operating expenses would be:
 
-\[ \text{Average Daily Operating Expenses} = \frac{150,000,000}{365} \approx \$410,958 \]
+\[ \text{Average Daily Operating Expenses} = \frac{150,000,000}{365} \approx \$410,959 \]
 
 Using the DIR formula:
 
-\[ \text{DIR} = \frac{50,000,000}{410,958} \approx 121.7 \text{ days} \]
+\[ \text{DIR} = \frac{50,000,000}{410,959} \approx 121.7 \text{ days} \]
 
 TechCorp has a DIR of approximately 122 days, meaning it can cover its operating expenses for about 122 days using its [liquid](../l/liquid.md) assets, assuming no additional [revenue](../r/revenue.md) during this period.
 

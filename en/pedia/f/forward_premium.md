@@ -1,16 +1,21 @@
 # Forward Premium
 
-Forward [premium](../p/premium.md) refers to the condition in the forex ([foreign exchange](../f/foreign_exchange.md)) [market](../m/market.md), where the forward [exchange rate](../e/exchange_rate.md) is higher than the [spot exchange rate](../s/spot_exchange_rate.md). This situation indicates that the [currency](../c/currency.md) in question is expected to appreciate in the future. The concept is an essential part of understanding the mechanisms of [currency](../c/currency.md) markets, [risk management](../r/risk_management.md), and the expectations of [market](../m/market.md) participants regarding future [currency](../c/currency.md) [value](../v/value.md). Below, we delve into this topic in further detail.
+The forward premium is positive when the forward exchange rate exceeds the spot rate for the same quote convention. In the examples, both rates are quote-currency units per unit of base currency.
 
 ## Understanding Forward Premium
 
-A forward [premium](../p/premium.md) occurs when you agree to buy or sell a [currency](../c/currency.md) at a specified future date and the [forward rate](../f/forward_rate.md) is higher than the current [spot rate](../s/spot_rate.md). The difference between the [forward rate](../f/forward_rate.md) and the [spot rate](../s/spot_rate.md) reflects expectations about future [currency](../c/currency.md) movements.
+In covered interest parity, the basis in borrowing and lending rates can explain the price difference. Predictions about the later spot rate require additional assumptions.
 
 ### Calculation of Forward Premium
 
 The forward [premium](../p/premium.md) can be calculated using the formula:
 
-\[ \text{Forward [Premium](../p/premium.md)} = \left( \frac{F - S}{S} \right) \times \frac{360}{n} \times 100\% \]
+<!-- formula-chart: fx-forward-premium -->
+
+\[ p_{\rm ann}=\left(\frac{F}{S}-1\right)\frac{B}{n},\quad B\in\{360,365\} \]
+
+
+{% include formula_chart.html id="fx-forward-premium" %}
 
 Where:
 - \( F \) = Forward [exchange rate](../e/exchange_rate.md)
@@ -21,17 +26,14 @@ In essence, this formula helps to [annualize](../a/annualize.md) the forward [pr
 
 ### Interest Rate Parity
 
-Forward premiums are closely related to the concept of [Interest Rate Parity](../i/interest_rate_parity.md) (IRP), which posits that the difference in [interest](../i/interest.md) rates between two countries [will](../w/will.md) be equal to the difference between the forward and spot [exchange](../e/exchange.md) rates. Specifically, the IRP condition is given by:
+For borrowing and lending at simple annual rates, set the time to maturity to \(\tau\) years. In this quote convention \(r_q\) is the quote-currency rate and \(r_b\) is the base-currency rate.
 
-\[ \frac{1 + r_d}{1 + r_f} = \frac{F}{S} \]
+<!-- formula-chart: fx-forward-prices -->
 
-Here:
-- \( r_d \) = Domestic [interest rate](../i/interest_rate.md)
-- \( r_f \) = Foreign [interest rate](../i/interest_rate.md)
-- \( F \) = Forward [exchange rate](../e/exchange_rate.md)
-- \( S \) = [Spot exchange rate](../s/spot_exchange_rate.md)
+\[ F=S\frac{1+r_q\tau}{1+r_b\tau} \]
 
-[Interest rate parity](../i/interest_rate_parity.md) is a foundational principle that ensures there is no [arbitrage](../a/arbitrage.md) opportunity in the [currency](../c/currency.md) markets.
+
+{% include formula_chart.html id="fx-forward-prices" inputs='{"fxYears":0.25}' %}
 
 ## Practical Applications
 
@@ -51,7 +53,7 @@ The [carry trade](../c/carry_trade.md) strategy involves borrowing in a [currenc
 
 ### Currency Markets
 
-In the real world, major currencies like the USD, EUR, JPY, and GBP often exhibit forward premiums or discounts based on prevailing [interest rate](../i/interest_rate.md) differentials and [market](../m/market.md) expectations. For example, if U.S. [interest](../i/interest.md) rates are significantly higher than Japanese rates, the USD might [trade](../t/trade.md) at a forward [premium](../p/premium.md) against the JPY.
+With JPY per USD as the quote and a higher USD funding rate than the JPY rate, covered interest parity implies a discount on USD for delivery at the chosen maturity.
 
 ### Emerging Markets
 

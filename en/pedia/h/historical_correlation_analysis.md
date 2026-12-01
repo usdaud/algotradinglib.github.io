@@ -26,7 +26,10 @@ In [algorithmic trading](../a/algorithmic_trading.md), understanding and leverag
 
 The Pearson [correlation coefficient](../c/correlation_coefficient.md) (\( \[rho](../r/rho.md) \)) is the most widely used measure of [correlation](../c/correlation.md). It is calculated as:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ \rho_{X,Y} = \frac{\text{Cov}(X,Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 where \( \text{Cov}(X,Y) \) is the [covariance](../c/covariance.md) of variables \( X \) and \( Y \), and \( \sigma_X \) and \( \sigma_Y \) are the standard deviations of \( X \) and \( Y \) respectively.
 
@@ -34,7 +37,12 @@ where \( \text{Cov}(X,Y) \) is the [covariance](../c/covariance.md) of variables
 
 Spearman’s rank [correlation coefficient](../c/correlation_coefficient.md) assesses how well the relationship between two variables can be described using a monotonic function. It is useful for non-linear relationships. The coefficient is calculated as:
 
-\[ \[rho](../r/rho.md) = 1 - \frac{6 \sum d_i^2}{n(n^2-1)} \]
+The rank-difference shortcut uses \(d_i\), the difference within each pair, and requires both samples to have distinct values. With ties, compute Pearson correlation on average ranks. [NIST rank correlation](https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/rankcorr.htm)
+
+<!-- formula-chart: RollingReturnSpearman -->
+\[ \rho_s=1-\frac{6\sum_{i=1}^{n} d_i^2}{n(n^2-1)} \]
+
+{% include indicator_chart.html id="RollingReturnSpearman" %}
 
 where \( d_i \) is the difference between the ranks of corresponding variables and \( n \) is the number of observations.
 

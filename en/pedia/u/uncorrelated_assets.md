@@ -36,7 +36,10 @@ Cryptocurrencies like [Bitcoin](../b/bitcoin.md) and [Ethereum](../e/ethereum_.m
 
 The Pearson [correlation coefficient](../c/correlation_coefficient.md) (PCC) is one of the most common measures used to determine the [linear relationship](../l/linear_relationship.md) between two sets of data. It is calculated by dividing the [covariance](../c/covariance.md) of the two variables by the product of their standard deviations. The formula is:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ \[rho](../r/rho.md) = \frac{\text{cov}(X, Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 where \(\[rho](../r/rho.md)\) is the Pearson [correlation coefficient](../c/correlation_coefficient.md), \(\text{cov}(X, Y)\) is the [covariance](../c/covariance.md) between assets X and Y, and \(\sigma_X\) and \(\sigma_Y\) are the standard deviations of X and Y, respectively.
 

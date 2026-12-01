@@ -26,7 +26,11 @@ In the context of a pool of loans, especially those that are securitized, WART o
 
 The WART is calculated by multiplying the remaining term of each [asset](../a/asset.md) by its weight in the portfolio and then summing these values. The formula is:
 
+<!-- formula-chart: weighted-remaining-term -->
+
 \[ \text{WART} = \frac{\sum (w_i \times t_i)}{\sum w_i} \]
+
+{% include formula_chart.html id="weighted-remaining-term" model="weighted-observations" inputs='{"weightedValues":[5,8,3],"weightedMasses":[100000,50000,150000],"weightedObservation":3}' %}
 
 Where:
 
@@ -49,11 +53,19 @@ The weights of the bonds based on their face values are as follows:
 
 Applying the WART formula:
 
+<!-- formula-chart: weighted-remaining-term -->
+
 \[ \text{WART} = \frac{(100,000 \times 5) + (50,000 \times 8) + (150,000 \times 3)}{100,000 + 50,000 + 150,000} \]
+
+<!-- formula-chart: weighted-remaining-term -->
 
 \[ \text{WART} = \frac{500,000 + 400,000 + 450,000}{300,000} \]
 
+<!-- formula-chart: weighted-remaining-term -->
+
 \[ \text{WART} = \frac{1,350,000}{300,000} \]
+
+<!-- formula-chart: weighted-remaining-term -->
 
 \[ \text{WART} = 4.5 \, \text{years} \]
 

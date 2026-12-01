@@ -52,9 +52,10 @@
 
 Модель GARCH(1,1), предложенная Боллерслевым, выражается как:
 
-\[
-\sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2
-\]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \alpha_0 + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 Где:
 - \(\sigma_t^2\) = прогнозируемая дисперсия в момент времени \( t \)
@@ -71,13 +72,13 @@
 
 Модель Хестона определяется следующими стохастическими дифференциальными уравнениями:
 
-\[
-dS_t = \mu S_t dt + \sqrt{V_t} S_t dW_t^S
-\]
+<!-- formula-chart: heston-path -->
+\[ dS_t = \mu S_t dt + \sqrt{V_t} S_t dW_t^S \]
 
-\[
-dV_t = \kappa (\theta - V_t) dt + \sigma \sqrt{V_t} dW_t^V
-\]
+<!-- formula-chart: heston-path -->
+\[ dV_t = \kappa (\theta - V_t) dt + \sigma \sqrt{V_t} dW_t^V \]
+
+{% include formula_chart.html id="heston-path" %}
 
 Где:
 - \(S_t\) = цена актива в момент времени \( t \)

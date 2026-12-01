@@ -6,9 +6,13 @@ Within the domain of [finance](../f/finance.md) and, more specifically, [algorit
 
 To comprehend the significance of [weighted](../w/weighted.md) [beta](../b/beta.md), it is essential first to understand conventional [beta](../b/beta.md). Here is a quick overview:
 - **Standard [Beta](../b/beta.md) Calculation:** [Beta](../b/beta.md) is calculated through a [regression analysis](../r/regression_analysis.md) comparing the returns of the [security](../s/security.md) to the returns of the [market](../m/market.md). Mathematically, it is the [covariance](../c/covariance.md) of the [security](../s/security.md)'s returns and the [market](../m/market.md)'s returns divided by the variance of the [market](../m/market.md)'s returns.
+<!-- formula-chart: RollingBeta -->
  \[
  \[beta](../b/beta.md) = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)}
  \]
+
+{% include indicator_chart.html id="RollingBeta" %}
+
  Where:
  - \( R_i \) = [Return](../r/return.md) on the individual [security](../s/security.md)
  - \( R_m \) = [Return](../r/return.md) on the [market](../m/market.md)

@@ -6,7 +6,7 @@ In the context of [financial planning](../f/financial_planning.md) and retiremen
 
 The YMPE is the maximum amount of [earnings](../e/earnings.md) on which CPP/QPP contributions are based during a calendar year. It is set annually by the Canadian government and it represents the threshold [earnings](../e/earnings.md) up to which an employee and employer must make CPP contributions. [Earnings](../e/earnings.md) above this amount are not subject to CPP contributions.
 
-For example, if the YMPE for a given year is CAD 61,600, any annual salary or wages above this amount [will](../w/will.md) not incur additional CPP contributions.
+The YMPE caps the first tier of CPP contributions. For example, the first-tier ceiling in 2021 was CAD 61,600.
 
 ## Calculation of YMPE
 
@@ -27,25 +27,22 @@ Both employees and employers make contributions to the CPP based on the [earning
 - Contributions on the first $3,500 of [earnings](../e/earnings.md) are exempt.
 - Contributions are calculated on [earnings](../e/earnings.md) between the basic [exemption](../e/exemption.md) ($3,500) and the YMPE.
 
-For employees earning above the YMPE, contributions for any amount beyond this threshold are not required, effectively capping the yearly contribution amount from both employees and employers.
+Contributions under the first ceiling stop at the YMPE. Since 2024, CPP2 contributions apply to earnings between the YMPE and the additional ceiling (YAMPE). [Canada Revenue Agency contribution tables](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums.html)
 
 ### Self-employed Individuals
 
-Self-employed individuals are required to contribute both the employee and employer portions, making their CPP contribution rate 11.90% of their pensionable [earnings](../e/earnings.md) up to the YMPE.
+Self-employed individuals pay both portions. In 2023 the combined rate was 11.90% of contributory earnings after the basic exemption and up to the YMPE.
 
 ### Example
 
-If an employee’s annual salary is CAD 70,000 in a year when the YMPE is CAD 61,600, then:
+Take an employee with CAD 70,000 of annual pensionable pay in 2023, when the YMPE was CAD 66,600, the basic exemption was CAD 3,500 and the contribution rate was 5.95% each for the employee and employer.
 
-- CPP contributions would be applicable only up to CAD 61,600.
-- Both the employee and the employer would contribute 5.95% on these [earnings](../e/earnings.md).
+In the calculation, \(G\) is annual pensionable pay, \(M\) is the YMPE, \(E\) is the basic exemption and \(r\) is the contribution rate expressed as a decimal.
 
-Thus, the total annual CPP contribution from the employee would be:
-\[
-5.95\% \times (61,600 - 3,500) = 5.95\% \times 58,100 = 3,457.95
-\]
+<!-- formula-inputs: {"inputs":{"G":70000,"M":66600,"E":3500,"r":0.0595}} -->
+\[ C(G) = r \cdot \max(0, \min(G,M) - E) \]
 
-Similarly, the employer would also contribute CAD 3,457.95, bringing the total CPP contribution (by both employee and employer) to CAD 6,915.90.
+Both the employee and employer contribute \(5.95\% \cdot (66\,600 - 3\,500) = 3\,754.45\) Canadian dollars. The combined contribution is CAD 7,508.90.
 
 ## Relevance to Retirement Planning
 

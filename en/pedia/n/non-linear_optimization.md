@@ -22,7 +22,14 @@ In [algorithmic trading](../a/algorithmic_trading.md), non-linear [optimization]
 
 An objective function in non-linear [optimization](../o/optimization.md) might take the form:
 
-\[ f(x) \]
+<!-- formula-chart: constrained-quadratic -->
+
+\[ f(x)=\frac{1}{2}(x-a)^2 \]
+
+{% include formula_chart.html id="constrained-quadratic" %}
+
+This example minimizes a quadratic with \(g(x)=x-b\le 0\) and an optional equality \(h(x)=x-c=0\). The multipliers show how each residual enters the Lagrangian. An equality value above the upper bound leaves the feasible set empty.
+
 
 where \( f(x) \) could, for example, represent the [Sharpe Ratio](../s/sharpe_ratio.md) of a portfolio, the [total return](../t/total_return.md), or another performance metric subject to [optimization](../o/optimization.md).
 
@@ -30,7 +37,11 @@ where \( f(x) \) could, for example, represent the [Sharpe Ratio](../s/sharpe_ra
 
 Constraints in non-linear [optimization](../o/optimization.md) could be represented as:
 
+<!-- formula-chart: constrained-quadratic -->
+
 \[ g_i(x) \leq 0 \]
+<!-- formula-chart: constrained-quadratic -->
+
 \[ h_j(x) = 0 \]
 
 where \( g_i(x) \) are inequality constraints, and \( h_j(x) \) are equality constraints.
@@ -39,7 +50,9 @@ where \( g_i(x) \) are inequality constraints, and \( h_j(x) \) are equality con
 
 The Lagrangian for a constrained [optimization](../o/optimization.md) problem is given by:
 
-\[ \mathcal{L}(x, \[lambda](../l/lambda.md), \mu) = f(x) + \sum_i \lambda_i g_i(x) + \sum_j \mu_j h_j(x) \]
+<!-- formula-chart: constrained-quadratic -->
+
+\[ \mathcal{L}(x, \lambda, \mu) = f(x) + \sum_i \lambda_i g_i(x) + \sum_j \mu_j h_j(x) \]
 
 where \( \[lambda](../l/lambda.md) \) and \( \mu \) are the Lagrange multipliers.
 
@@ -91,7 +104,11 @@ Several tools and libraries are available to perform non-linear [optimization](.
 
 Consider a [portfolio optimization](../p/portfolio_optimization.md) problem where the objective is to maximize the [Sharpe Ratio](../s/sharpe_ratio.md), which is a non-linear function of the portfolio returns and [risk](../r/risk.md). The [optimization](../o/optimization.md) model could be defined as:
 
-\[ \max_{\[omega](../o/omega.md)} \frac{\mu^T \[omega](../o/omega.md) - r_f}{\sqrt{\[omega](../o/omega.md)^T \Sigma \[omega](../o/omega.md)}} \]
+<!-- formula-chart: long-only-tangency -->
+
+\[ \max_{\omega} \frac{\mu^T \omega - r_f}{\sqrt{\omega^T \Sigma \omega}} \]
+
+{% include formula_chart.html id="long-only-tangency" %}
 
 where:
 - \( \mu \) is the vector of expected returns,

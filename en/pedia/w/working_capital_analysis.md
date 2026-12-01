@@ -36,9 +36,7 @@ The working [capital](../c/capital.md) cycle (also known as the cash conversion 
 
 The formula for the working [capital](../c/capital.md) cycle is:
 
-```
-Working [Capital](../c/capital.md) Cycle = [Inventory](../i/inventory.md) Period + Receivables Period - Payables Period
-```
+\[ \text{Working Capital Cycle} = \text{Inventory Period} + \text{Receivables Period} - \text{Payables Period} \]
 
 A shorter cycle indicates better [liquidity](../l/liquidity.md) and [operational efficiency](../o/operational_efficiency_in_trading.md).
 

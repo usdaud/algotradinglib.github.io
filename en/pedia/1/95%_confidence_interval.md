@@ -8,11 +8,13 @@ A 95% [confidence interval](../c/confidence_interval.md) (CI) is a statistical c
 
 The [confidence interval](../c/confidence_interval.md) is typically expressed in the form:
 
-\[ \bar{X} \pm Z_{\[alpha](../a/alpha.md)/2} \left( \frac{\sigma}{\sqrt{n}} \right) \]
+<!-- formula-chart: mean-z-interval -->
+
+\[ \mathrm{CI}_z=\bar x\pm z_{1-\alpha/2}\cdot\frac{\sigma}{\sqrt{n}} \]
 
 where:
 - \(\bar{X}\) is the sample mean
-- \(Z_{\[alpha](../a/alpha.md)/2}\) is the [Z-value](../z/z-value_in_trading.md) from the standard [normal distribution](../n/normal_distribution_in_trading.md) corresponding to the desired confidence level (for 95%, it is 1.96)
+- \(z_{1-\alpha/2}\) is the [Z-value](../z/z-value_in_trading.md) from the standard [normal distribution](../n/normal_distribution_in_trading.md) corresponding to the desired confidence level (for 95%, it is 1.96)
 - \(\sigma\) is the [standard deviation](../s/standard_deviation.md) of the population
 - \(n\) is the sample size
 
@@ -48,19 +50,23 @@ To calculate a 95% [confidence interval](../c/confidence_interval.md) for the po
 
 1. **Calculate the Sample Mean (\(\bar{X}\))**: Sum all the observations and divide by the number of observations.
 
-2. **Determine the Population [Standard Deviation](../s/standard_deviation.md) (\(\sigma\))**: If this is not known, it [will](../w/will.md) have to be estimated from the sample.
+2. Use the known population standard deviation \(\sigma\). For unknown \(\sigma\), use a Student interval with the sample standard deviation.
 
-3. **Find the [Z-value](../z/z-value_in_trading.md) (\(Z_{\[alpha](../a/alpha.md)/2}\))**: For a 95% [confidence interval](../c/confidence_interval.md), the [Z-value](../z/z-value_in_trading.md) is 1.96.
+3. **Find the [Z-value](../z/z-value_in_trading.md) (\(z_{1-\alpha/2}\))**: For a 95% [confidence interval](../c/confidence_interval.md), the [Z-value](../z/z-value_in_trading.md) is 1.96.
 
 4. **Compute the [Margin](../m/margin.md) of Error (ME)**:
- \[ ME = Z_{\[alpha](../a/alpha.md)/2} \left( \frac{\sigma}{\sqrt{n}} \right) \]
+ <!-- formula-chart: mean-z-interval -->
+
+ \[ \mathrm{ME}=z_{1-\alpha/2}\cdot\frac{\sigma}{\sqrt{n}} \]
 
 5. **Determine the [Confidence Interval](../c/confidence_interval.md)**:
- \[ \text{CI} = \bar{X} \pm ME \]
+ <!-- formula-chart: mean-z-interval -->
+
+ \[ \mathrm{CI}=\bar x\pm\mathrm{ME} \]
 
 ### Example Calculation
 
-Suppose an algorithmic [trader](../t/trader.md) wants to estimate the average daily [return](../r/return.md) of a particular stock. Based on a sample of 50 trading days, the sample mean (\(\bar{X}\)) is 0.0012, and the population [standard deviation](../s/standard_deviation.md) (\(\sigma\)) is estimated to be 0.002.
+Suppose an algorithmic [trader](../t/trader.md) wants to estimate the average daily [return](../r/return.md) of a particular stock. Based on a sample of 50 trading days, the sample mean (\(\bar{X}\)) is 0.0012, and the population [standard deviation](../s/standard_deviation.md) (\(\sigma\)) is taken as known from the model and equals 0.002.
 
 1. **Sample Mean (\(\bar{X}\))**: 0.0012
 
@@ -71,13 +77,21 @@ Suppose an algorithmic [trader](../t/trader.md) wants to estimate the average da
 4. **Sample Size (n)**: 50
 
 5. **[Margin](../m/margin.md) of Error (ME)**:
- \[ ME = 1.96 \left( \frac{0.002}{\sqrt{50}} \right) = 1.96 \left( 0.000283 \right) \approx 0.000555 \]
+ <!-- formula-chart: mean-z-interval -->
+
+ \[ \mathrm{ME}\approx1.96\cdot\frac{0.002}{\sqrt{50}}\approx0.000554 \]
 
 6. **95% [Confidence Interval](../c/confidence_interval.md)**:
- \[ CI = 0.0012 \pm 0.000555 \]
- \[ CI = (0.000645, 0.001755) \]
+ <!-- formula-chart: mean-z-interval -->
 
-Thus, the [trader](../t/trader.md) can be 95% confident that the true average daily [return](../r/return.md) of the stock lies between 0.000645 and 0.001755.
+ \[ \mathrm{CI}\approx0.0012\pm0.000554 \]
+ <!-- formula-chart: mean-z-interval -->
+
+ \[ \mathrm{CI}\approx[0.000646,\,0.001754] \]
+
+Thus, the [trader](../t/trader.md) can be 95% confident that the true average daily [return](../r/return.md) of the stock lies between 0.000646 and 0.001754.
+
+{% include formula_chart.html id="mean-z-interval" inputs='{"meanEstimate":0.0012,"meanDeviation":0.002,"meanSampleCount":50}' %}
 
 ## Real-World Example
 

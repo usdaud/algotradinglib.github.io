@@ -13,63 +13,43 @@ Formally, Zero-One Integer Programming problems can be described as follows:
 
 ### Mathematical Formulation
 
-The general form of a Zero-One Integer Programming problem can be written as:
+Choose \(x_j=1\) to include item \(j\) and \(x_j=0\) to leave it out. Optimize the linear objective \(c^\top x\) under the constraints \(Ax\le b\). The example below has a budget and one additional additive exposure limit.
 
-\[ \text{maximize or minimize } \sum_{j=1}^n c_j x_j \]
+<!-- formula-chart: binary-resource-allocation -->
 
-Subject to:
-
-\[ \sum_{j=1}^n a_{ij} x_j \leq b_i \quad \text{for } i \in \{1, 2, \ldots, m\} \]
-
-\[ x_j \in \{0, 1\} \quad \text{for } j \in \{1, 2, \ldots, n\} \]
-
-Where:
-- \( c_j \) are the coefficients of the objective function.
-- \( a_{ij} \) are the coefficients of the constraints.
-- \( b_i \) are the right-hand side constants of the constraints.
-- \( x_j \) are the binary variables.
+\[ z=\sum_{j=1}^n c_j x_j,\qquad \sum_{j=1}^n a_{ij}x_j\le b_i\ (1\leq i\leq m),\qquad x_j\in\{0,1\} \]
 
 ## Applications
 
 ### Portfolio Optimization
 
-In [finance](../f/finance.md), Zero-One Integer Programming can be applied to the problem of [portfolio optimization](../p/portfolio_optimization.md). In this context, the objective is to select a subset of assets such that the [expected return](../e/expected_return.md) is maximized while adhering to [risk](../r/risk.md) and [budget](../b/budget.md) constraints.
+For each candidate holding let \(r_j\) be its expected payoff, \(k_j\) its cost and \(e_j\) its contribution to an additive exposure score. The constraints keep cost within \(B\) and exposure within \(E\).
 
-For example, consider a scenario where there are \( n \) assets, and the decision is whether to include each [asset](../a/asset.md) in the portfolio (\( x_i = 1 \)) or not (\( x_i = 0 \)). The objective function could maximize [return](../r/return.md):
+<!-- formula-chart: binary-resource-allocation -->
 
-\[ \text{maximize } \sum_{j=1}^n r_j x_j \]
+\[ \max_x\sum_j r_j x_j,\qquad \sum_j k_j x_j\le B,\qquad \sum_j e_j x_j\le E,\qquad x_j\in\{0,1\} \]
 
-Subject to:
-
-\[ \sum_{j=1}^n \sigma_{ij} x_j \leq R_i \quad \text{for all [risk](../r/risk.md) constraints } i \]
-
-\[ \sum_{j=1}^n c_j x_j \leq B \quad (\text{[budget](../b/budget.md) constraint}) \]
-
-Where \( r_j \) is the [expected return](../e/expected_return.md) of [asset](../a/asset.md) \( j \), \( \sigma_{ij} \) is the [risk](../r/risk.md) associated with [asset](../a/asset.md) \( j \), and \( B \) is the [budget](../b/budget.md) limit.
+{% include formula_chart.html id="binary-resource-allocation" %}
 
 ### Capital Budgeting
 
-Another financial application is [capital budgeting](../c/capital_budgeting.md), where a [firm](../f/firm.md) needs to decide which projects to undertake given a [budget](../b/budget.md) constraint. Each project can either be selected or not, which naturally aligns with binary decision variables.
+Select projects to maximize their combined net present value \(v_j\) under a capital budget \(C\). In this example only project costs \(k_j\) use the budget. Each exposure entry is zero.
 
-\[ \text{maximize } \sum_{j=1}^n v_j x_j \]
+<!-- formula-chart: binary-capital-budget-example -->
 
-Subject to:
+\[ \max_x\sum_j v_jx_j,\qquad \sum_j k_jx_j\le C,\qquad x_j\in\{0,1\} \]
 
-\[ \sum_{j=1}^n k_j x_j \leq C \]
-
-Where \( v_j \) is the net [present value](../p/present_value.md) (NPV) of project \( j \), \( k_j \) is the [capital](../c/capital.md) required for project \( j \), and \( C \) is the [capital](../c/capital.md) [budget](../b/budget.md).
+{% include formula_chart.html id="binary-capital-budget-example" model="binary-resource-allocation" inputs='{"binaryItems":"12 6 0\n10 5 0\n7 4 0\n6 3 0","binaryBudget":10,"binaryExposureLimit":0}' %}
 
 ### Knapsack Problem
 
-The knapsack problem is a classic example often used to demonstrate Zero-One Integer Programming. It entails selecting a subset of items that maximizes the total [value](../v/value.md) while observing a weight constraint.
+Select items with values \(v_j\) and weights \(w_j\). Enter the carrying capacity \(W\) as the budget and keep all exposure entries at zero.
 
-\[ \text{maximize } \sum_{j=1}^n v_j x_j \]
+<!-- formula-chart: binary-knapsack-example -->
 
-Subject to:
+\[ \max_x\sum_j v_j x_j,\qquad \sum_j w_j x_j\le W,\qquad x_j\in\{0,1\} \]
 
-\[ \sum_{j=1}^n w_j x_j \leq W \]
-
-Where \( v_j \) is the [value](../v/value.md) of item \( j \), \( w_j \) is the weight of item \( j \), and \( W \) is the weight capacity of the knapsack.
+{% include formula_chart.html id="binary-knapsack-example" model="binary-resource-allocation" inputs='{"binaryItems":"12 6 0\n10 5 0\n8 4 0\n5 3 0","binaryBudget":9,"binaryExposureLimit":0}' %}
 
 ## Solution Techniques
 

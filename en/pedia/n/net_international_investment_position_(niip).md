@@ -19,9 +19,7 @@ NIIP is defined as the difference between the [value](../v/value.md) of a countr
 
 The NIIP is represented mathematically as:
 
-```
-NIIP = External Financial Assets - External Financial Liabilities
-```
+\[ NIIP = \text{External Financial Assets} - \text{External Financial Liabilities} \]
 A positive NIIP indicates that a country is a net [lender](../l/lender.md) to the rest of the world, while a negative NIIP suggests that it is a net borrower.
 
 ## Importance of NIIP

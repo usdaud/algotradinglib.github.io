@@ -19,7 +19,13 @@ The risks include [market](../m/market.md) [volatility](../v/volatility.md) and 
 The calculation of maintenance [margin](../m/margin.md) can differ between brokers and the types of securities. The key formulas and terms include:
 
 1. **Maintenance [Margin](../m/margin.md) Formula**:
-\[ \text{Maintenance Margin} = \text{Minimum Equity} = \text{Current [Market Value](../m/market_value.md) of Securities} \times (1 - \text{Maintenance [Margin](../m/margin.md) Requirement}) \]
+<!-- formula-chart: long-position-margin -->
+
+\[ E_{\min}=mV,\qquad E=V-D,\qquad A=\max(0,E_{\min}-E) \]
+
+{% include formula_chart.html id="long-position-margin" inputs='{"marginPositionValue":8000,"marginDebit":5000,"marginMaintenance":25}' %}
+
+For a long position, \(m\) is the maintenance fraction, \(V\) the market value and \(D\) the debit balance. The cash amount \(A\) assumes the deposit directly reduces the debit balance.
 
 2. **[Equity](../e/equity.md) (Account [Value](../v/value.md))**:
 \[ \text{Equity} = \text{Current Value of Securities} - \text{[Principal](../p/principal.md) [Loan](../l/loan.md) Balance} \]

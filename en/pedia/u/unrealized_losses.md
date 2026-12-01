@@ -18,7 +18,7 @@ To calculate an [unrealized loss](../u/unrealized_loss.md), the current [market 
 
 Assume an [investor](../i/investor.md) purchases 100 [shares](../s/shares.md) of a company at $50 per share. After six months, the [market price](../m/market_price.md) of the stock has fallen to $40 per share. The [unrealized loss](../u/unrealized_loss.md) would be calculated as:
 
-\[ \text{[Unrealized Loss](../u/unrealized_loss.md)} = 100 \times ($50 - $40) = $1,000 \]
+\[ \text{[Unrealized Loss](../u/unrealized_loss.md)} = 100 \times (\$50 - \$40) = \$1,000 \]
 
 The [investor](../i/investor.md) sees a $1,000 loss in the portfolio [value](../v/value.md), but no real financial loss is incurred until the [asset](../a/asset.md) is sold.
 

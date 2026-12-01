@@ -12,10 +12,10 @@ Popularized by [Harry Markowitz](../h/harry_markowitz.md) in 1952, the [Mean-Var
  - **[Expected Return](../e/expected_return.md) (μ)**: The [weighted average](../w/weighted_average.md) of the individual [asset](../a/asset.md) returns.
  - **[Covariance](../c/covariance.md) Matrix (Σ)**: Represents the variance and [covariance](../c/covariance.md) between [asset](../a/asset.md) returns.
  - **[Optimization](../o/optimization.md)**: Solve for weights (w) that minimize the [portfolio variance](../p/portfolio_variance.md), subject to the constraint that the sum of the weights equals one.
- \[
- \text{Minimize } w^T \Sigma w \\
- \text{Subject to } w^T \mathbf{1} = 1
- \]
+ <!-- formula-chart: long-only-efficient-frontier -->
+ \[ \begin{aligned} \min_{\mathbf w}\quad &\mathbf w^\top\Sigma\mathbf w \\ \text{s.t.}\quad &\mathbf w^\top\boldsymbol\mu\ge\mu_p,\quad \mathbf 1^\top\mathbf w=1,\quad \mathbf w\ge0.\end{aligned} \]
+
+{% include formula_chart.html id="long-only-efficient-frontier" %}
 
 2. **Advantages**:
  - Provides a clear, quantitative framework for [risk](../r/risk.md) and [return](../r/return.md).
@@ -31,9 +31,13 @@ The [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM) extends the MVO 
 
 1. **Mathematical Framework**:
  - **[Expected Return](../e/expected_return.md) (E[Ri])**: Determined by the risk-free rate plus the product of the asset's beta and the [market risk premium](../m/market_risk_premium.md).
+<!-- formula-chart: capm -->
  \[
  E[R_i] = R_f + \beta_i (E[R_m] - R_f)
  \]
+
+{% include formula_chart.html id="capm" %}
+
  where \( R_f \) is the [risk](../r/risk.md)-free rate, \( \beta_i \) is the [beta](../b/beta.md) of the [asset](../a/asset.md), and \( E[R_m] \) is the expected [market](../m/market.md) [return](../r/return.md).
 
 2. **Advantages**:
@@ -52,10 +56,12 @@ The [Black-Litterman Model](../b/black-litterman_model.md), introduced by Fische
  - **[Market](../m/market.md) [Equilibrium](../e/equilibrium.md)**: Initial expected returns are derived from the [equilibrium](../e/equilibrium.md) [market](../m/market.md).
  - **[Investor](../i/investor.md) Views**: Incorporate subjective views on specific [asset](../a/asset.md) returns.
  - **Blending**: Combine [market](../m/market.md) [equilibrium](../e/equilibrium.md) returns and [investor](../i/investor.md) views using the Black-Litterman formula to adjust expected returns.
- \[
- \Pi = \[lambda](../l/lambda.md) \Sigma \mathbf{w}_{\text{[market](../m/market.md)}}
- \]
- where \( \Pi \) is the [equilibrium](../e/equilibrium.md) [excess return](../e/excess_return.md), \( \[lambda](../l/lambda.md) \) is the [risk](../r/risk.md) aversion coefficient, and \( \mathbf{w}_{\text{[market](../m/market.md)}} \) is the [market capitalization](../m/market_capitalization.md) weights.
+ <!-- formula-chart: black-litterman-returns -->
+ \[ \boldsymbol\Pi=\delta\Sigma\mathbf w_{\mathrm{market}} \]
+
+{% include formula_chart.html id="black-litterman-returns" %}
+
+The covariance matrix \(\Sigma\) and market weights \(\mathbf w_{\mathrm{market}}\) give the equilibrium excess returns \(\boldsymbol\Pi\) at a risk aversion of \(\delta\).
 
 2. **Advantages**:
  - Produces more stable and realistic portfolio allocations.
@@ -71,10 +77,12 @@ The [Risk Parity](../r/risk_parity.md) model aims to allocate portfolio weights 
 
 1. **Mathematical Framework**:
  - **Equal [Risk](../r/risk.md) Contribution (ERC)**: Calculate the portfolio weights that equalize the contribution to total portfolio [risk](../r/risk.md).
- \[
- \text{Minimize } \sum_{i=1}^{N} \left(\frac{w_i \cdot \sigma_i}{\Sigma_{j=1}^{N} w_j \cdot \sigma_j}\right)^2
- \]
- where \( \sigma_i \) is the [standard deviation](../s/standard_deviation.md) of the [asset](../a/asset.md) returns.
+ <!-- formula-chart: risk-budget-portfolio -->
+ \[ \frac{w_i(\Sigma\mathbf w)_i}{\mathbf w^\top\Sigma\mathbf w}=b_i,\qquad b_i=\frac{1}{N},\quad i=1,\ldots,N \]
+
+{% include formula_chart.html id="risk-budget-portfolio" %}
+
+The numerator is the contribution of asset \(i\) to portfolio variance. It includes the asset’s covariances with every other position.
 
 2. **Advantages**:
  - Focuses on [risk](../r/risk.md) [diversification](../d/diversification.md), which can lead to more [robust](../r/robust.md) portfolios in volatile markets.
@@ -90,10 +98,10 @@ The Minimum Variance Portfolio (MVP) seeks to construct a portfolio with the low
 
 1. **Mathematical Framework**:
  - **Minimize Variance**: Find the portfolio weights that minimize the portfolio's variance.
- \[
- \text{Minimize } w^T \Sigma w \\
- \text{Subject to } w^T \mathbf{1} = 1
- \]
+ <!-- formula-chart: global-minimum-variance -->
+ \[ \min_{\mathbf w\ge0,\ \mathbf 1^\top\mathbf w=1}\ \mathbf w^\top\Sigma\mathbf w \]
+
+{% include formula_chart.html id="global-minimum-variance" model="long-only-mean-variance" inputs='{"allocationReturnReward":0}' %}
 
 2. **Advantages**:
  - Simple and purely focuses on [risk](../r/risk.md) minimization.
@@ -109,9 +117,7 @@ The Equal-Weighting model is the simplest form of portfolio allocation, where an
 
 1. **Mathematical Framework**:
  - **Equal Weights**: Allocate the same weight to each [asset](../a/asset.md) in the portfolio.
- \[
- w_i = \frac{1}{N} \; \text{for all } i
- \]
+ \[ w_i=\frac{1}{N} \]
 
 2. **Advantages**:
  - Simple to implement and understand.

@@ -8,7 +8,12 @@ Jensen's Measure aims to quantify the [abnormal return](../a/abnormal_return.md)
 
 In formulaic terms, [Jensen's Alpha](../j/jensen's_alpha.md) is calculated as follows:
 
+<!-- formula-chart: capm-alpha -->
+
 \[ \alpha_P = R_P - [ R_F + \beta_P (R_M - R_F) ] \]
+
+{% include formula_chart.html id="capm-alpha" inputs='{"riskFreeReturn":3,"marketReturn":10,"beta":1.2,"actualAssetReturn":12}' %}
+
 
 Where:
 - \( \alpha_P \) represents [Jensen's Alpha](../j/jensen's_alpha.md).
@@ -23,7 +28,12 @@ The outcome, [Jensen's Alpha](../j/jensen's_alpha.md) (\( \alpha_P \)), reflects
 
 To understand Jensen's Measure fully, it's essential to grasp the basics of CAPM. CAPM postulates that the [expected return](../e/expected_return.md) of a portfolio can be derived as the sum of the [risk](../r/risk.md)-free rate and the product of the portfolio's [beta](../b/beta.md) and the [market risk premium](../m/market_risk_premium.md). Mathematically:
 
+<!-- formula-chart: capm -->
+
 \[ E(R_P) = R_F + \beta_P (E(R_M) - R_F) \]
+
+{% include formula_chart.html id="capm" inputs='{"riskFreeReturn":3,"marketReturn":10,"beta":1.2}' %}
+
 
 Under CAPM, the only way to achieve higher expected returns is by assuming higher risks (as denoted by [beta](../b/beta.md)). Thus, [Jensen's Alpha](../j/jensen's_alpha.md), as the difference between actual and expected returns, provides a metric of superior management performance unaccounted for by [market risk](../m/market_risk.md).
 
@@ -38,10 +48,20 @@ To illustrate the calculation of [Jensen's Alpha](../j/jensen's_alpha.md), consi
 
 Applying the data to our formula:
 
+<!-- formula-chart: capm-alpha -->
+
 \[ \alpha_P = 12\% - [ 3\% + 1.2 (10\% - 3\%) ] \]
+<!-- formula-chart: capm-alpha -->
+
 \[ \alpha_P = 12\% - [ 3\% + 1.2 \times 7\% ] \]
+<!-- formula-chart: capm-alpha -->
+
 \[ \alpha_P = 12\% - [ 3\% + 8.4\% ] \]
+<!-- formula-chart: capm-alpha -->
+
 \[ \alpha_P = 12\% - 11.4\% \]
+<!-- formula-chart: capm-alpha -->
+
 \[ \alpha_P = 0.6\% \]
 
 In this case, the portfolio outperforms expectations by 0.6%, indicating positive [Jensen's Alpha](../j/jensen's_alpha.md) and suggesting effective [portfolio management](../p/par.md).

@@ -29,9 +29,11 @@ Where:
 
 [Yield spread](../y/yield_spread.md) refers to the difference in yields between two different bonds or types of [debt](../d/debt.md) instruments. Typically, these comparisons are made between bonds of similar [maturity](../m/maturity.md) but differing [credit](../c/credit.md) quality. [Yield](../y/yield.md) [spreads](../s/spreads.md) are particularly important in the analysis of [bond](../b/bond.md) [market dynamics](../m/market_dynamics.md) and [risk](../r/risk.md) assessment.
 
-\[
-[Yield Spread](../y/yield_spread.md) = Yield_A - Yield_B
-\]
+<!-- formula-inputs: {"inputs":{"y_A":5.25,"y_B":4.25}} -->
+
+\[ s=y_A-y_B \]
+
+Yields entered in percent give the spread in percentage points.
 
 ## Yield Basis and Risk Assessment
 

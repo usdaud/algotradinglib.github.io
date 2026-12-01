@@ -33,8 +33,10 @@ Suppose a company has:
 
 The [underlying](../u/underlying.md) [profit](../p/profit.md) calculation would be:
 
-\[ \text{Underlying Profit} = \$200\text{M (Net Income)} + \$50\text{M ([Restructuring](../r/restructuring.md) Costs)} - \$20\text{M ([Asset](../a/asset.md) [Sale](../s/sale.md) Gains)} \]
-\[ \text{[Underlying](../u/underlying.md) [Profit](../p/profit.md)} = \$230\text{M} \]
+<!-- formula-inputs: {"inputs":{"N":200,"C":50,"G":20}} -->
+
+\[ \mathrm{UP}=N+C-G \]
+\(\mathrm{UP}=230\text{ million}\)
 
 This simplified example illustrates the basic process, though in practice, the calculations can be more complex due to various factors influencing non-recurring items.
 

@@ -6,7 +6,10 @@ Kelly optimal bet sizing, also known simply as the [Kelly criterion](../k/kelly_
 ## The Kelly Criterion Formula
 
 The basic formula for the [Kelly Criterion](../k/kelly_criterion.md) can be expressed as:
+<!-- formula-chart: kelly-binary -->
 \[ f^* = \frac{bp - q}{b} \]
+
+{% include formula_chart.html id="kelly-binary" inputs='{"winMultiple":2}' %}
 
 Where:
 - \( f^* \) is the fraction of the current bankroll to wager.
@@ -48,14 +51,13 @@ To mitigate some of the disadvantages, traders sometimes use a Fractional Kelly 
 Let’s consider a simple hypothetical trading scenario:
 
 - **Probability of Winning (p)**: 0.6
-- **Payoff Ratio (b)**: 2 (i.e., if $1 is bet, $2 is won)
+- **Net payoff ratio \(b\)** equals 2. Each dollar wagered earns two dollars of profit on a win.
 - **Probability of Losing (q)**: 0.4
 
 Using the Kelly formula:
-\[ f^* = \frac{(2)(0.6) - 0.4}{2} \]
-\[ f^* = \frac{1.2 - 0.4}{2} \]
-\[ f^* = \frac{0.8}{2} \]
-\[ f^* = 0.4 \]
+<!-- formula-chart: kelly-binary -->
+
+\[ f^*=\frac{2\cdot0.60-0.40}{2}=40\% \]
 
 So, the optimal bet size would be 40% of the current bankroll.
 
@@ -66,7 +68,8 @@ Below is a simple Python implementation of the [Kelly Criterion](../k/kelly_crit
 ```python
 def kelly_criterion(win_probability, payoff_ratio):
     loss_probability = 1 - win_probability
-    [return](../r/return.md) (payoff_ratio * win_probability - loss_probability) / payoff_ratio
+    fraction = (payoff_ratio * win_probability - loss_probability) / payoff_ratio
+    return max(0.0, fraction)
 
 # Example parameters
 win_probability = 0.6

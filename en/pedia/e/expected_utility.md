@@ -16,7 +16,12 @@ When outcomes are uncertain, probabilities come into play. Probabilities quantif
 
 Expected [utility theory](../u/utility_theory_in_trading.md) formalizes the decision-making process under [uncertainty](../u/uncertainty_in_trading.md). The expected [utility](../u/utility.md) \( E(U) \) of a random variable \( X \), representing different outcomes with corresponding probabilities, is given by:
 
+<!-- formula-chart: discrete-outcome-distribution -->
 \[ E(U) = \sum_{i} P_i \cdot U(X_i) \]
+
+Enter the utilities \(U(X_i)\) as the outcome values and \(P_i\) as their weights.
+
+{% include formula_chart.html id="discrete-outcome-distribution" %}
 
 Where:
 
@@ -100,10 +105,16 @@ An individual faces a lottery with two possible outcomes:
 
 Assuming the individual's [utility](../u/utility.md) function is \( U(x) = \sqrt{x} \), the expected [utility](../u/utility.md) is calculated as follows:
 
+<!-- formula-chart: utility-square-root-example -->
 \[ E(U) = 0.5 \cdot U(100) + 0.5 \cdot U(0) \]
+<!-- formula-chart: utility-square-root-example -->
 \[ E(U) = 0.5 \cdot \sqrt{100} + 0.5 \cdot \sqrt{0} \]
+<!-- formula-chart: utility-square-root-example -->
 \[ E(U) = 0.5 \cdot 10 + 0.5 \cdot 0 \]
+<!-- formula-chart: utility-square-root-example -->
 \[ E(U) = 5 \]
+
+{% include formula_chart.html id="utility-square-root-example" model="expected-utility-lottery" inputs='{"utilityKind":"utilitySquareRoot","utilityPayoffs":[100,0],"utilityOutcomeWeights":[1,1],"utilityGuaranteedWealth":25}' %}
 
 ### Example 2: Investment Decision
 
@@ -115,15 +126,22 @@ An [investor](../i/investor.md) is considering two investment [options](../o/opt
 Assuming the [investor](../i/investor.md)'s [utility](../u/utility.md) function is \( U(x) = \ln(x) \):
 
 **Investment A:**
-\[ U(10,000) = \ln(10,000) \approx 9.21 \]
+<!-- formula-chart: utility-log-example -->
+\[ U(10000) = \ln(10000) \approx 9.21034 \]
 
 **Investment B:**
-\[ E(U) = 0.5 \cdot U(20,000) + 0.5 \cdot U(5,000) \]
-\[ E(U) = 0.5 \cdot \ln(20,000) + 0.5 \cdot \ln(5,000) \]
-\[ E(U) = 0.5 \cdot 9.90 + 0.5 \cdot 8.52 \]
-\[ E(U) = 9.21 \]
+<!-- formula-chart: utility-log-example -->
+\[ E[U(X_B)] = 0.5 \cdot U(20000) + 0.5 \cdot U(5000) \]
+<!-- formula-chart: utility-log-example -->
+\[ E[U(X_B)] = 0.5 \cdot \ln(20000) + 0.5 \cdot \ln(5000) \]
+<!-- formula-chart: utility-log-example -->
+\[ E[U(X_B)] = \ln\sqrt{20000\cdot 5000} = \ln(10000) \]
+<!-- formula-chart: utility-log-example -->
+\[ E[U(X_B)] \approx 9.21034 \]
 
 The [investor](../i/investor.md) is indifferent between the two investments since the expected [utility](../u/utility.md) is the same.
+
+{% include formula_chart.html id="utility-log-example" model="expected-utility-lottery" inputs='{"utilityKind":"utilityLogarithm","utilityPayoffs":[20000,5000],"utilityOutcomeWeights":[1,1],"utilityGuaranteedWealth":10000}' %}
 
 ## Practical Use Cases
 

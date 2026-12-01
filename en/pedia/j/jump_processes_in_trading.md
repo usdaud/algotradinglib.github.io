@@ -21,29 +21,50 @@ Here we discuss some common types of jump processes used in trading:
 A [Poisson process](../p/poisson_process_in_trading.md) is one of the simplest types of jump processes. It models events that occur randomly and independently over time, at a constant average rate. For example, if we are modeling the number of trades executed on a [trading platform](../t/trading_platform.md), a [Poisson process](../p/poisson_process_in_trading.md) might be an appropriate choice.
 
 Mathematically, a [Poisson process](../p/poisson_process_in_trading.md) \(N(t)\) with rate \(\[lambda](../l/lambda.md)\) has increments that follow a [Poisson distribution](../p/poisson_distribution_in_trading.md):
-\[ P(N(t+s) - N(s) = k) = \frac{(\[lambda](../l/lambda.md) t)^k e^{-\[lambda](../l/lambda.md) t}}{k!} \]
+<!-- formula-chart: poisson-distribution -->
+
+\[ P(N(s+t)-N(s)=k)=\frac{(\lambda t)^k e^{-\lambda t}}{k!} \]
+
+{% include formula_chart.html id="poisson-distribution" %}
 
 ### Compound Poisson Process
-A Compound [Poisson process](../p/poisson_process_in_trading.md) extends the [Poisson process](../p/poisson_process_in_trading.md) by allowing the jumps to have random magnitudes. This is more suitable for [financial asset](../f/financial_asset.md) prices, where not only the timing but also the magnitude of jumps is relevant.
 
-If \(N(t)\) is a [Poisson process](../p/poisson_process_in_trading.md) and \(J_i\) are iid [random variables](../r/random_variables.md) representing jump sizes, then a Compound [Poisson process](../p/poisson_process_in_trading.md) \(X(t)\) can be written as:
-\[ X(t) = \sum_{i=1}^{N(t)} J_i \]
+A compound Poisson process adds jump sizes \(Y_i\) that are independent of the count and of one another. For the example their log returns are normal with mean \(m_J\) and variance \(s_J^2\). The mean and variance below follow by conditioning on the count \(N(t)\).
+
+<!-- formula-chart: compound-poisson-path -->
+
+\[ X(t)=\sum_{i=1}^{N(t)}Y_i,\qquad\mathbf E[X(t)]=\lambda t\,m_J,\qquad\operatorname{Var}(X(t))=\lambda t\,(m_J^2+s_J^2) \]
+
+{% include formula_chart.html id="compound-poisson-path" %}
 
 ### Merton’s Jump-Diffusion Model
-One of the most well-known jump processes in [finance](../f/finance.md) is Merton’s jump-diffusion model. This model combines a standard [geometric Brownian motion](../g/geometric_brownian_motion.md) with a Compound [Poisson process](../p/poisson_process_in_trading.md) to account for both continuous and jump-like movements in [asset](../a/asset.md) prices. The dynamics of the [asset](../a/asset.md) price \(S(t)\) under this model are given by:
-\[ dS(t) = \mu S(t) dt + \sigma S(t) dW(t) + S(t) dJ(t) \]
-where \(dW(t)\) is the Brownian motion term, and \(dJ(t)\) captures the jumps.
 
-In this model, \(J(t)\) is often modeled as a Compound [Poisson process](../p/poisson_process_in_trading.md):
-\[ J(t) = \sum_{i=1}^{N(t)} (\exp(Z_i) - 1) \]
-where \(Z_i\) are normally distributed with mean \(\mu_J\) and [standard deviation](../s/standard_deviation.md) \(\sigma_J\).
+Merton’s model adds Brownian motion to the stock's proportional jump process. With mean total drift \(\mu\), the continuous drift is reduced by the expected jump return \(\lambda\kappa\). The left limit \(S_{t^-}\) is the stock price just before the change.
+
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ \frac{dS_t}{S_{t^-}}=(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+dJ_t \]
+
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ J_t=\sum_{i=1}^{N_t}(e^{Y_i}-1),\qquad\kappa=e^{m_J+s_J^2/2}-1 \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
 
 ### Variance Gamma Process
-The Variance [Gamma](../g/gamma.md) process is another popular jump process that allows for both finite and infinite activity jumps. This process provides more flexibility in capturing the [kurtosis](../k/kurtosis.md) and [skewness](../s/skewness.md) observed in empirical [return](../r/return.md) distributions.
 
-The Variance [Gamma](../g/gamma.md) process \(X(t)\) can be represented as a Brownian motion with drift, subordinated by a [gamma](../g/gamma.md) process \(G(t)\):
-\[ X(t) = \[theta](../t/theta.md) G(t) + \sigma W(G(t)) \]
-where \(G(t)\) is a [gamma](../g/gamma.md) process that models the jump times.
+The variance gamma process has infinitely many small jumps in a finite interval. A gamma process \(G\), independent of the Brownian motion \(W\), supplies the elapsed operational time. It has mean \(t\) and variance \(\nu t\). Conditional on that time the increment is normal with drift \(\theta\) per unit of operational time and volatility \(\sigma\). [Madan, Carr and Chang](https://engineering.nyu.edu/sites/default/files/2018-09/CarrEuropeanFinReview1998.pdf)
+
+<!-- formula-chart: variance-gamma-path -->
+
+\[ X(t)=\theta G(t)+\sigma W(G(t)),\qquad G(t)\sim\operatorname{Gamma}(t/\nu,\text{scale }\nu) \]
+
+<!-- formula-chart: variance-gamma-path -->
+
+\[ \mathbf E[X(t)]=\theta t,\qquad\operatorname{Var}(X(t))=(\sigma^2+\theta^2\nu)t \]
+
+{% include formula_chart.html id="variance-gamma-path" %}
+
 
 ------------------------------------------
 Jump processes find wide applications in trading and [finance](../f/finance.md). They are particularly useful in areas like [derivative](../d/derivative.md) pricing, [risk management](../r/risk_management.md), and high-frequency trading.

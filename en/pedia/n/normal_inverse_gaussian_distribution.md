@@ -4,39 +4,29 @@ The Normal Inverse Gaussian (NIG) [distribution](../d/distribution.md) is a cont
 
 ## Mathematical Definition
 
-A random variable \(X\) is said to follow a Normal Inverse [Gaussian distribution](../g/gaussian_distribution.md) if its [probability density function](../p/probability_density_function.md) (PDF) can be expressed as:
+Let \(\gamma=\sqrt{\alpha^2-\beta^2}\) and \(d(x)=\sqrt{\delta^2+(x-\mu)^2}\), with \(\alpha>|\beta|\) and \(\delta>0\). In the probability density, \(K_1\) is the modified Bessel function of the second kind. The density plot also reports the mean, variance, skewness and excess kurtosis.
 
-\[ f(x; \[alpha](../a/alpha.md), \[beta](../b/beta.md), \[delta](../d/delta.md), \mu) = \frac{\[alpha](../a/alpha.md) \[delta](../d/delta.md) K_1(\[alpha](../a/alpha.md) \sqrt{\[delta](../d/delta.md)^2 + (x - \mu)^2})}{\pi \sqrt{\[delta](../d/delta.md)^2 + (x - \mu)^2}} \exp(\[delta](../d/delta.md) \sqrt{\[alpha](../a/alpha.md)^2 - \[beta](../b/beta.md)^2} + \[beta](../b/beta.md) (x - \mu)), \]
+<!-- formula-chart: nig-density -->
 
-where \( K_1 \) is the modified Bessel function of the second kind with an [index](../i/index_instrument.md) of 1, and the parameters \(\[alpha](../a/alpha.md), \[beta](../b/beta.md), \[delta](../d/delta.md), \mu \) must satisfy the condition \( \[alpha](../a/alpha.md) > |\[beta](../b/beta.md)| \).
+\[ f(x)=\frac{\alpha\delta K_1(\alpha d(x))}{\pi d(x)}\exp[\delta\gamma+\beta(x-\mu)] \]
 
-- \( \[alpha](../a/alpha.md) \): Shape parameter that determines the steepness and [kurtosis](../k/kurtosis.md) of the [distribution](../d/distribution.md).
-- \( \[beta](../b/beta.md) \): Asymmetry parameter; when \( \[beta](../b/beta.md) = 0 \), the [distribution](../d/distribution.md) is symmetric.
-- \( \[delta](../d/delta.md) \): Scale parameter that affects the spread of the [distribution](../d/distribution.md).
-- \( \mu \): Location parameter that shifts the [distribution](../d/distribution.md) along the x-axis.
-
-## Properties
+{% include formula_chart.html id="nig-density" %}
 
 ### Moments
 
-The NIG [distribution](../d/distribution.md) has well-defined moments, provided by the following equations:
+<!-- formula-chart: nig-density -->
 
-- **Mean**: \( \mathbb{E}[X] = \mu + \delta \frac{\beta}{\sqrt{\[alpha](../a/alpha.md)^2 - \[beta](../b/beta.md)^2}} \)
-- **Variance**: \( \text{Var}(X) = \[delta](../d/delta.md) \frac{\[alpha](../a/alpha.md)^2}{(\[alpha](../a/alpha.md)^2 - \[beta](../b/beta.md)^2)^{3/2}} \)
-- **[Skewness](../s/skewness.md)**: \( \text{[Skewness](../s/skewness.md)}(X) = 3\[beta](../b/beta.md) / \[alpha](../a/alpha.md) \sqrt{\[delta](../d/delta.md) / \[alpha](../a/alpha.md) (\[alpha](../a/alpha.md)^2 - \[beta](../b/beta.md)^2)} \)
-- **[Kurtosis](../k/kurtosis.md)**: \( \text{[Kurtosis](../k/kurtosis.md)}(X) = 3(1 + 4\frac{\[beta](../b/beta.md)^2}{\[alpha](../a/alpha.md)^2}) / (\[delta](../d/delta.md) / \[alpha](../a/alpha.md) (\[alpha](../a/alpha.md)^2 - \[beta](../b/beta.md)^2)) + 3 \)
+\[ \mathbb E[X]=\mu+\frac{\delta\beta}{\gamma},\qquad \operatorname{Var}(X)=\frac{\delta\alpha^2}{\gamma^3},\qquad \operatorname{Skew}(X)=\frac{3\beta}{\alpha\sqrt{\delta\gamma}},\qquad \operatorname{Kurt}_{\mathrm{excess}}(X)=\frac{3(1+4\beta^2/\alpha^2)}{\delta\gamma} \]
 
-### Characteristic Function
+### Characteristic function
 
-The characteristic function of a NIG-distributed random variable is given by:
+<!-- formula-chart: nig-characteristic -->
 
-\[ \phi_X(t) = \exp \left(i \mu t + \delta \left( \sqrt{\[alpha](../a/alpha.md)^2 - \[beta](../b/beta.md)^2} - \sqrt{\[alpha](../a/alpha.md)^2 - (\[beta](../b/beta.md) + it)^2} \right) \right) \]
+\[ \varphi_X(u)=\exp\big[i\mu u+\delta(\gamma-\sqrt{\alpha^2-(\beta+iu)^2})\big] \]
 
-### Relationship with Other Distributions
+{% include formula_chart.html id="nig-characteristic" %}
 
-- **[Normal Distribution](../n/normal_distribution_in_trading.md)**: The NIG [distribution](../d/distribution.md) becomes a [normal distribution](../n/normal_distribution_in_trading.md) in the special case where \(\[delta](../d/delta.md) \to \infty\) and \(\[alpha](../a/alpha.md) = \[gamma](../g/gamma.md)^2\).
-- **Inverse [Gaussian Distribution](../g/gaussian_distribution.md)**: When \(\[beta](../b/beta.md) = 0\), the [distribution](../d/distribution.md) simplifies to an Inverse [Gaussian distribution](../g/gaussian_distribution.md).
-- **Generalized Hyperbolic [Distribution](../d/distribution.md)**: The NIG [distribution](../d/distribution.md) is a special case of the generalized hyperbolic [distribution](../d/distribution.md).
+The complex square root uses its principal branch. A symmetric NIG law has \(\beta=0\); it is still a normal variance mixture with an inverse Gaussian mixing variable. [NIST integral representation of \(K_1\)](https://dlmf.nist.gov/10.32.E9)
 
 ## Applications in Finance
 

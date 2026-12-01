@@ -14,7 +14,9 @@ The formula for calculating the periodic [interest rate](../i/interest_rate.md) 
 
 For example, if the annual [interest rate](../i/interest_rate.md) is 8% and [interest](../i/interest.md) is compounded quarterly:
 
-\[ \text{Periodic [Interest Rate](../i/interest_rate.md)} = \frac{8\%}{4} = 2\% \text{ per quarter} \]
+<!-- formula-inputs: {"inputs":{"r_a":8,"m":4},"result_format":"percent"} -->
+
+\[ r_p=\frac{r_a}{100\cdot m} \]
 
 ### Applications in Finance
 

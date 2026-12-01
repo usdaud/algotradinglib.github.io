@@ -8,9 +8,9 @@ Effective [duration](../d/duration.md), also known as "option-adjusted [duration
 
 **Formula for Effective [Duration](../d/duration.md):**
 
-\[
-\text{Effective [Duration](../d/duration.md)} = \frac{P_{-} - P_{+}}{2 \times P_{0} \times \[Delta](../d/delta.md) y}
-\]
+<!-- formula-chart: effective-bond-risk -->
+
+\[ D_{\mathrm{eff}}=\frac{P_{-}-P_{+}}{2\cdot P_0\cdot \Delta y} \]
 
 Where:
 - \( P_{-} \) = Price of the [bond](../b/bond.md) if yields decrease by \(\[Delta](../d/delta.md) y\)
@@ -44,9 +44,11 @@ Where:
 - Change in [yield](../y/yield.md) (Δy): 0.005 (0.5%)
 
 #### Calculation:
-\[
-\text{Effective [Duration](../d/duration.md)} = \frac{1050 - 950}{2 \times 1000 \times 0.005} = \frac{100}{10} = 10
-\]
+<!-- formula-chart: effective-bond-risk -->
+
+\[ D_{\mathrm{eff}}=\frac{1050-950}{2\cdot1000\cdot0.005}=10 \]
+
+{% include formula_chart.html id="effective-bond-risk" inputs='{"bondBasePrice":1000,"bondLowerYieldPrice":1050,"bondHigherYieldPrice":950,"bondYieldShock":50}' %}
 
 Thus, the effective [duration](../d/duration.md) of this [bond](../b/bond.md) is 10 years.
 

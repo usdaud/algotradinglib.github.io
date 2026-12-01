@@ -22,7 +22,9 @@ By examining the [short interest](../s/short_interest.md) of a stock, investors 
 
 The [Short Interest Ratio](../s/short_interest_ratio.md) (SIR) is calculated as follows:
 
-\[ \text{[Short Interest Ratio](../s/short_interest_ratio.md)} (SIR) = \frac{\text{[Short Interest](../s/short_interest.md)}}{\text{Average Daily Trading [Volume](../v/volume.md)}} \]
+<!-- formula-inputs: {"inputs":{"S":4000000,"V":1000000}} -->
+
+\[ \mathrm{SIR}=S/V \]
 
 1. **[Short Interest](../s/short_interest.md):** As mentioned, this is the total number of [shares](../s/shares.md) sold short.
 2. **Average Daily Trading [Volume](../v/volume.md):** This is the average number of [shares](../s/shares.md) traded per day over a recent time period, usually 30 days.

@@ -10,7 +10,13 @@ The Nikkei 225 was established on May 16, 1949, by Nihon Keizai Shimbun (Japan E
 
 Unlike [market](../m/market.md)-cap [weighted](../w/weighted.md) indexes such as the S&P 500, the Nikkei 225 is a [price-weighted index](../p/price-weighted_index.md). This means its level is calculated based on the stock prices of its constituent companies rather than their [market capitalization](../m/market_capitalization.md). The formula used is similar to that of the DJIA:
 
-\[ \text{Nikkei 225 Level} = \frac{\sum \text{Prices of 225 Constituents}}{\text{Divisor}} \]
+<!-- formula-chart: divisor-weighted-index -->
+
+\[ \mathrm{Nikkei~225}=\frac{\sum_{i=1}^{n}P_i a_i}{D} \]
+
+{% include formula_chart.html id="divisor-weighted-index" inputs='{"indexConstituents":[[1000,1],[2500,0.7],[5000,0.4]],"indexDivisor":100}' %}
+
+In this price-weighted index, the multiplier is the price adjustment factor. The calculator starts with illustrative prices and factors. [Index methodology](https://indexes.nikkei.co.jp/nkave/archives/file/nikkei_stock_average_guidebook_en.pdf)
 
 The divisor is adjusted periodically to reflect stock splits, dividends, and other corporate actions, ensuring the continuity and accuracy of the [index](../i/index_instrument.md) over time.
 

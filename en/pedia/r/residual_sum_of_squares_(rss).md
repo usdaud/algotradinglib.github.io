@@ -27,7 +27,11 @@ RSS is a crucial metric in [regression analysis](../r/regression_analysis.md) fo
 
 In the context of OLS regression, the objective is to find the regression coefficients (\( \[beta](../b/beta.md) \)) that minimize the RSS:
 
-\[ \text{RSS}(\[beta](../b/beta.md)) = \sum_{i=1}^{n} (y_i - x_i'\[beta](../b/beta.md))^2 \]
+<!-- formula-chart: multiple-linear-fit -->
+
+\[ \mathrm{RSS}(\beta_0,\boldsymbol\beta)=\sum_{i=1}^n(y_i-\beta_0-x_i^\top\boldsymbol\beta)^2 \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Where:
 - \( x_i \) are the independent variables.
@@ -53,7 +57,9 @@ Both AIC and BIC introduce a penalty term for the number of parameters, discoura
 
 While RSS is predominantly used in [linear models](../l/linear_models_in_trading.md), it can also be applied to nonlinear models. In such cases, the nonlinear function replaces the linear prediction:
 
-\[ \text{RSS} = \sum_{i=1}^{n} (y_i - f(x_i; \[theta](../t/theta.md)))^2 \]
+<!-- formula-chart: multiple-linear-fit -->
+
+\[ \mathrm{RSS}=\sum_{i=1}^n (y_i-\hat y_i)^2,\qquad \hat y_i=b_0+\sum_{j=1}^p b_jx_{ij} \]
 
 Where \( f(x_i; \[theta](../t/theta.md)) \) is the nonlinear function parameterized by \( \[theta](../t/theta.md) \).
 

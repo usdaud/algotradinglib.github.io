@@ -22,11 +22,16 @@ The [efficient frontier](../e/efficient_frontier.md) represents the set of portf
 
 #### Mathematical Formulation
 Minimize:
-\[ \sigma_p^2 = \mathbf{w}^T \mathbf{\Sigma} \mathbf{w} \]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \min_{\mathbf w}\ \mathbf w^\top\Sigma\mathbf w \]
 
 Subject to:
-\[ \mathbf{w}^T \mathbf{r} = R \]
-\[ \mathbf{w}^T \mathbf{1} = 1 \]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \mathbf w^\top\mathbf r\ge R \]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \mathbf 1^\top\mathbf w=1,\qquad\mathbf w\ge0 \]
+
+{% include formula_chart.html id="long-only-efficient-frontier" %}
 
 where:
 - \( \mathbf{w} \) is a vector of [asset](../a/asset.md) weights
@@ -41,7 +46,10 @@ The [Black-Litterman Model](../b/black-litterman_model.md) adjusts the [mean-var
 The CAPM suggests that the [expected return](../e/expected_return.md) on a portfolio can be determined by the relationship between the [risk](../r/risk.md)-free rate, the portfolio [beta](../b/beta.md), and the expected [market](../m/market.md) [return](../r/return.md).
 
 The formula is:
+<!-- formula-chart: capm -->
 \[ \text{E}(R_i) = R_f + \beta_i (\text{E}(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 where:
 - \( \text{E}(R_i) \) is the [expected return](../e/expected_return.md) of the investment

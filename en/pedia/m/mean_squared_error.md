@@ -5,9 +5,8 @@ Mean Squared Error (MSE) is a standard way to measure the error of a quantitativ
 ### Definition
 MSE is defined as the average of the squared differences between predicted and actual values. Mathematically, for a set of observations \((y_1, y_2,..., y_n)\) and corresponding predictions \((\hat{y}_1, \hat{y}_2,..., \hat{y}_n)\), the MSE is given by:
 
-\[
-\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
-\]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE}=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2 \]
 
 ### Components
 1. **Actual Values (\(y_i\))**: These are the true values from your dataset.
@@ -41,18 +40,14 @@ Let's consider a simple example where we are trying to predict the closing price
 | Day 5 | 104 | 106 |
 
 To calculate MSE:
-\[
-\text{MSE} = \frac{1}{5} \left[(100-95)^2 + (102-99)^2 + (101-100)^2 + (103-102)^2 + (104-106)^2\right]
-\]
-\[
-\text{MSE} = \frac{1}{5} \left[25 + 9 + 1 + 1 + 4\right]
-\]
-\[
-\text{MSE} = \frac{1}{5} \left[40\right]
-\]
-\[
-\text{MSE} = 8
-\]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE} = \frac{1}{5} \left[(100-95)^2 + (102-99)^2 + (101-100)^2 + (103-102)^2 + (104-106)^2\right] \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE} = \frac{1}{5} \left[25 + 9 + 1 + 1 + 4\right] \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE} = \frac{1}{5} \left[40\right] \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE} = 8 \]
 
 Therefore, the MSE for this simple example is 8.
 
@@ -65,15 +60,15 @@ In [machine learning](../m/machine_learning.md), MSE is commonly used as a loss 
 Although MSE is a widely-used metric, it is not the only one. Some other common evaluation metrics include:
 
 1. **Mean Absolute Error (MAE)**:
- \[
- \text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|
- \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|y_i-\hat y_i\right| \]
  MAE is less sensitive to large errors compared to MSE.
 
 2. **Root Mean Squared Error (RMSE)**:
- \[
- \text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}
- \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2} \]
+
+{% include formula_chart.html id="forecast-errors" %}
  RMSE is the square root of MSE and is in the same unit as the original data.
 
 3. **[R-squared](../r/r-squared_in_trading.md) (\(R^2\))**:

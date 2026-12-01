@@ -10,7 +10,7 @@ The churn rate is generally calculated as the number of customers lost during a 
 
 For example, if a company had 1,000 customers at the start of the month and lost 50 customers by the end of the month, the churn rate would be:
 
-\[ \text{Churn Rate} = \left( \frac{50}{1000} \right) \times 100 = 5\% \]
+\[ \text{Churn Rate} = \left( \frac{50}{1000} \right) \times 100\% = 5\% \]
 
 ## Significance of Churn Rate
 

@@ -2,10 +2,14 @@
 
 The [Volume](../v/volume.md) Price [Trend](../t/trend.md) (VPT) [indicator](../i/indicator.md) is a [technical analysis](../t/technical_analysis.md) tool that combines both price and [volume](../v/volume.md) to gauge the buying and selling pressure of a given [security](../s/security.md). VPT is often used by traders and investors to identify [market](../m/market.md) trends and potential [reversal](../r/reversal.md) points, making it a valuable component of a [trading strategy](../t/trading_strategy.md). This [indicator](../i/indicator.md) is particularly useful in confirming trends and analyzing the strength of price movements, which can help in decision-making for entry and exit points in trades.
 
+{% include indicator_chart.html id="PriceVolumeTrend" %}
+
 ## Calculation of VPT
 The VPT is computed cumulatively by adding a percentage of the change in price, multiplied by [volume](../v/volume.md), to the previous day's VPT [value](../v/value.md). The formula is given by:
 
-\[ \text{VPT} = \text{Previous VPT} + (\text{Current [Volume](../v/volume.md)} \times (\text{Current Price} - \text{Previous Price}) / \text{Previous Price}) \]
+<!-- formula-chart: PriceVolumeTrend -->
+
+\[ \mathrm{VPT}_t=\mathrm{VPT}_{t-1}+V_t\cdot\frac{C_t-C_{t-1}}{C_{t-1}} \]
 
 Here, each term:
 - **Previous VPT**: The [value](../v/value.md) of the [Volume](../v/volume.md) Price [Trend](../t/trend.md) [indicator](../i/indicator.md) from the previous trading day.
@@ -19,11 +23,13 @@ Let's assume the following:
 - Current Price = $50
 - Previous Price = $48
 
-Using the formula:
-\[ \text{VPT} = 10000 + (500000 \times \frac{(50 - 48)}{48}) \]
-\[ \text{VPT} = 10000 + (500000 \times 0.0417) \]
-\[ \text{VPT} = 10000 + 20833.33 \]
-\[ \text{VPT} = 30833.33 \]
+With these inputs the previous close is $48 and the price change is exactly \(2/48\).
+
+<!-- formula-inputs: {"inputs":{"P_0":10000,"V":500000,"C":50,"C_0":48}} -->
+
+\[ P=P_0+V\cdot\frac{C-C_0}{C_0} \]
+
+Here \(P_0\) is the previous VPT, \(V\) is current volume, and \(C_0\) and \(C\) are the previous and current closing prices. The updated VPT is about 30,833.33.
 
 ## Applications of VPT
 The VPT [indicator](../i/indicator.md) can be applied in various scenarios to provide valuable insights into [market](../m/market.md) behavior.

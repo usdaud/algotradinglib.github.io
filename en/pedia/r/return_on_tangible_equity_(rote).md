@@ -47,7 +47,7 @@ JPMorgan Chase & Co. is one of the largest financial institutions in the world, 
 #### ROTE Analysis
 In their [financial statements](../f/financial_statements.md), JPMorgan Chase reports both net [income](../i/income.md) and tangible common [equity](../e/equity.md), making it easier to calculate and analyze their ROTE. For instance, in 2022, their reported net [income](../i/income.md) was approximately $48 billion, and their tangible common [equity](../e/equity.md) was around $200 billion. Thus, their ROTE can be calculated as follows:
 
-\[ ROTE = \frac{48\ billion}{200\ billion} \times 100 = 24\% \]
+\[ ROTE = \frac{48\ billion}{200\ billion} = 24\% \]
 
 This indicates that JPMorgan Chase generated a 24% [return](../r/return.md) on its tangible [equity](../e/equity.md), showcasing its ability to generate substantial [income](../i/income.md) from its [tangible assets](../t/tangible_asset.md).
 

@@ -2,30 +2,27 @@
 
 The Relative Vigor [Index](../i/index_instrument.md) (RVI) is a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) that measures the conviction of a recent price move and the likelihood that it [will](../w/will.md) continue. The RVI is predicated on the premise that prices tend to close higher during an [uptrend](../u/uptrend.md) and lower during a [downtrend](../d/downtrend.md). Similar in construction to the [Stochastic Oscillator](../s/stochastic_oscillator.md) and [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md) (RSI), the RVI is a more complex calculation that emphasizes "vigor" or enthusiasm and uses a smoothed normalized method. By comparing the closing price of a [security](../s/security.md) to its trading [range](../r/range.md), it offers insights into the [underlying](../u/underlying.md) strength or weakness of a [trend](../t/trend.md).
 
+{% include indicator_chart.html id="RelativeVigorIndex" %}
+
 ## Calculation
 
-The Relative Vigor [Index](../i/index_instrument.md) primarily uses the closing price relative to the [open](../o/open.md), high, and low prices of each period to calculate the [value](../v/value.md). The exact formula for RVI involves [multiple](../m/multiple.md) steps:
+Let \(O_t,H_t,L_t,C_t\) be the open, high, low and close. Apply the same symmetric four-candle weighting to the candle body and range.
 
-1. **Calculate the Close-[Open](../o/open.md) Differences:**
- \( RVI\_numerator = (Close - [Open](../o/open.md)) \)
+<!-- formula-chart: RelativeVigorIndex -->
 
-2. **Calculate the High-Low Differences:**
- \( RVI\_denominator = (High - Low) \)
+\[ W_t(x)=\frac{x_t+2x_{t-1}+2x_{t-2}+x_{t-3}}{6} \]
 
-3. **Smooth the Results Using a Moving Average:**
- Usually, a simple moving average (SMA) of 10 periods is applied to both the numerator and denominator to smooth the data.
+Average the smoothed bodies and ranges separately over \(n\) candles, then divide. The chart starts at \(n=10\). Windows with zero average range have no defined RVI.
 
-4. **Compute RVI Values:**
- The final RVI [value](../v/value.md) is the ratio of the smoothed numerator to the smoothed denominator.
+<!-- formula-chart: RelativeVigorIndex -->
 
- \[
- RVI = \frac{SMA(RVI\_numerator, n)}{SMA(RVI\_denominator, n)}
- \]
+\[ \mathrm{RVI}_t=\frac{\sum_{i=0}^{n-1}W_{t-i}(C-O)}{\sum_{i=0}^{n-1}W_{t-i}(H-L)} \]
 
-5. **Signal Line:**
- Similar to the MACD, a signal line is created by computing an additional moving average (usually a 4-period SMA) of the RVI for further validation.
+The signal line applies the same four-candle weighting to RVI itself.
 
-The RVI oscillates around a zero line and typically ranges between -1 and +1. The zero line serves as a midpoint to identify shifts in [momentum](../m/momentum.md).
+<!-- formula-chart: RelativeVigorIndex -->
+
+\[ \mathrm{Signal}_t=W_t(\mathrm{RVI}) \]
 
 ## Interpretation
 
@@ -62,38 +59,27 @@ While RVI can be a useful tool in [technical analysis](../t/technical_analysis.m
 
 Here is a practical implementation of RVI in Python using the `pandas` and `numpy` libraries:
 
-```python
-[import](../i/import.md) pandas as pd
-[import](../i/import.md) numpy as np
+~~~python
+import pandas as pd
 
-def relative_vigor_index(df, period=10, signal_period=4):
-    # Calculate the Close-[Open](../o/open.md) and High-Low differences
-    df['CO_Diff'] = df['Close'] - df['[Open](../o/open.md)']
-    df['HL_Diff'] = df['High'] - df['Low']
+def weighted_four(series):
+    return (series + 2 * series.shift(1) + 2 * series.shift(2) + series.shift(3)) / 6
 
-    # Smooth the results using a Simple Moving Average
-    df['SMA_CO'] = df['CO_Diff'].rolling(window=period).mean()
-    df['SMA_HL'] = df['HL_Diff'].rolling(window=period).mean()
+def relative_vigor_index(candles, period=10):
+    body = weighted_four(candles['Close'] - candles['Open'])
+    span = weighted_four(candles['High'] - candles['Low'])
+    average_range = span.rolling(period).mean()
+    rvi = body.rolling(period).mean() / average_range.where(average_range > 0)
+    return pd.DataFrame({'RVI': rvi, 'Signal': weighted_four(rvi)})
 
-    # Compute the RVI
-    df['RVI'] = df['SMA_CO'] / df['SMA_HL']
-
-    # Calculate the Signal Line
-    df['Signal_Line'] = df['RVI'].rolling(window=signal_period).mean()
-
-    [return](../r/return.md) df[['RVI', 'Signal_Line']]
-
-# Example usage
-data = pd.DataFrame{
-    '[Open](../o/open.md)': [...],
-    'High': [...],
-    'Low': [...],
-    'Close': [...]
+candles = pd.DataFrame({
+    'Open': [10, 11, 10, 12, 11, 10, 11, 12],
+    'High': [12, 13, 12, 13, 13, 12, 13, 14],
+    'Low': [9, 10, 9, 10, 9, 9, 10, 11],
+    'Close': [11, 12, 11, 11, 10, 11, 12, 13],
 })
-
-rvi_df = relative_vigor_index(data)
-print(rvi_df.tail())
-```
+print(relative_vigor_index(candles, period=2).dropna())
+~~~
 
 ## Application in Algorithmic Trading
 

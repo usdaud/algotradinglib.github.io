@@ -6,7 +6,11 @@
 
 [Weighted Average](../w/weighted_average.md) [Maturity](../m/maturity.md) is defined as the average time until all the securities in a portfolio mature, [weighted](../w/weighted.md) by the [value](../v/value.md) of each [security](../s/security.md). The formula for calculating WAM is straightforward and can be expressed as:
 
+<!-- formula-chart: weighted-maturity -->
+
 \[ \text{WAM} = \sum_{i=1}^{n} \left( \frac{V_i}{V} \times M_i \right) \]
+
+{% include formula_chart.html id="weighted-maturity" model="weighted-observations" inputs='{"weightedValues":[2,1,3],"weightedMasses":[1000000,500000,1500000],"weightedObservation":3}' %}
 
 Where:
 - \( n \) is the total number of securities in the portfolio.
@@ -56,13 +60,21 @@ The total [value](../v/value.md) of the portfolio (\( V \)) is $3,000,000.
 
 Using the WAM formula:
 
+<!-- formula-chart: weighted-maturity -->
+
 \[ \text{WAM} = \left( \frac{1,000,000}{3,000,000} \times 2 \right) + \left( \frac{500,000}{3,000,000} \times 1 \right) + \left( \frac{1,500,000}{3,000,000} \times 3 \right) \]
 
-\[ \text{WAM} = \left( 0.333 \times 2 \right) + \left( 0.167 \times 1 \right) + \left( 0.5 \times 3 \right) \]
+<!-- formula-chart: weighted-maturity -->
 
-\[ \text{WAM} = 0.666 + 0.167 + 1.5 \]
+\[ \text{WAM}\approx \left( 0.333 \times 2 \right) + \left( 0.167 \times 1 \right) + \left( 0.5 \times 3 \right) \]
 
-\[ \text{WAM} = 2.333 \text{ years} \]
+<!-- formula-chart: weighted-maturity -->
+
+\[ \text{WAM}\approx 0.666 + 0.167 + 1.5 \]
+
+<!-- formula-chart: weighted-maturity -->
+
+\[ \text{WAM}\approx 2.333 \text{ years} \]
 
 Therefore, the [Weighted Average](../w/weighted_average.md) [Maturity](../m/maturity.md) of this portfolio is approximately 2.33 years.
 

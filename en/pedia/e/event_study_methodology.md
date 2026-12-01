@@ -34,7 +34,11 @@ The estimation window is a period before the event window used to estimate the n
 
 Abnormal returns are the differences between the actual returns and the expected (normal) returns. These returns indicate how much of the price movement can be attributed to the event rather than general [market](../m/market.md) fluctuations.
 
-\[ AR_{it} = R_{it} - E(R_{it}) \]
+<!-- formula-chart: cumulative-abnormal-returns -->
+
+\[ AR_{it}=R_{it}-\mathbb E[R_{it}] \]
+
+{% include formula_chart.html id="cumulative-abnormal-returns" %}
 
 Where:
 - \( AR_{it} \): [Abnormal return](../a/abnormal_return.md) for [security](../s/security.md) \( i \) at time \( t \)
@@ -45,7 +49,9 @@ Where:
 
 Cumulative abnormal returns (CAR) are calculated by aggregating the abnormal returns over the event window. This [aggregation](../a/aggregation.md) assesses the total impact of the event over the period.
 
-\[ CAR_{i} = \sum_{t=−N}^{T} AR_{it} \]
+<!-- formula-chart: cumulative-abnormal-returns -->
+
+\[ \mathrm{CAR}_i(t)=\sum_{j=-N}^{t}AR_{ij} \]
 
 Where:
 - \( CAR_{i} \): Cumulative [abnormal return](../a/abnormal_return.md) for [security](../s/security.md) \( i \)

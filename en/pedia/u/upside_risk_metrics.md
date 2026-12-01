@@ -31,9 +31,8 @@ In the realm of [algorithmic trading](../a/algorithmic_trading.md), [risk](../r/
 4. **Calmar Ratio**
  - **Definition**: The Calmar Ratio measures the [risk-adjusted return](../r/risk-adjusted_return.md) of an [investment strategy](../i/investment_strategy.md) by comparing the annualized [return](../r/return.md) to the maximum [drawdown](../d/drawdown.md).
  - **Formula**:
- ```
- Calmar Ratio = Annualized [Return](../r/return.md) / Maximum [Drawdown](../d/drawdown.md)
- ```
+ <!-- formula-inputs: {"inputs":{"Annualized Compound Return":0.15,"Maximum Drawdown":0.25}} -->
+ \[ \text{Calmar Ratio} = \frac{\text{Annualized Compound Return}}{\text{Maximum Drawdown}} \]
  - **Usage**: While often used to assess [risk](../r/risk.md) via [drawdown](../d/drawdown.md), a higher Calmar Ratio can imply better exploitation of [upside](../u/upside.md) [market](../m/market.md) movements, providing insights into the strategy’s bullish performance.
 
 ### Significance of Upside Risk Metrics

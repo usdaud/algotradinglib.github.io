@@ -8,25 +8,17 @@ Accelerated [depreciation](../d/depreciation.md) departs from traditional straig
 
 ### Common Methods of Accelerated Depreciation
 
-1. **Double Declining Balance (DDB) Method**:
- - The DDB method is one of the most commonly used forms. It applies a [depreciation](../d/depreciation.md) rate that is twice that of the straight-line rate. This results in a higher [depreciation](../d/depreciation.md) [expense](../e/expense.md) in the early years, which gradually decreases over the [asset](../a/asset.md)'s [useful life](../u/useful_life.md).
- - Formula:
- \[
- \text{Annual [Depreciation](../d/depreciation.md) [Expense](../e/expense.md)} = \frac{2}{\text{[Useful Life](../u/useful_life.md)}} \times \text{[Book Value](../b/book_value.md) at Beginning of Year}
- \]
+Let \(C\) be cost, \(R\) residual value, \(n\) useful life in years and \(B_{t-1}\) book value at the start of year \(t\). With double declining balance, expense is capped at \(B_{t-1}-R\), the remaining depreciable amount. The optional straight-line switch uses the larger of the declining-balance expense and the remaining depreciable amount divided by remaining years. [Microsoft’s DDB formula](https://support.microsoft.com/en-us/excel/functions/ddb-function)
 
-2. **Sum of the Years' Digits (SYD) Method**:
- - The SYD method calculates [depreciation](../d/depreciation.md) based on the sum of the [asset](../a/asset.md)'s [useful life](../u/useful_life.md) years. For example, if an [asset](../a/asset.md) has a [useful life](../u/useful_life.md) of 5 years, the sum of the years' digits would be 1+2+3+4+5 = 15. Each year’s [depreciation](../d/depreciation.md) is then determined by a fraction in which the numerator is the remaining life in years, and the denominator is the sum of the years' digits.
- - Formula:
- \[
- \text{Annual [Depreciation](../d/depreciation.md) [Expense](../e/expense.md)} = \frac{\text{Remaining [Useful Life](../u/useful_life.md)}}{\text{Sum of the Years' Digits}} \times \text{Depreciable Amount}
- \]
+<!-- formula-chart: accelerated-depreciation-schedule -->
 
-3. **Accelerated Cost Recovery System (ACRS)**:
- - ACRS is a system defined by the IRS for tax reporting and allows for rapid recovery of costs through accelerated [depreciation](../d/depreciation.md) in the early years.
+\[ D_t^{\rm DDB}=\min\left(\frac2n B_{t-1},B_{t-1}-R\right),\qquad B_t=B_{t-1}-D_t \]
 
-4. **Modified Accelerated Cost Recovery System (MACRS)**:
- - MACRS, which succeeded ACRS, is currently used in the United States for tax purposes. It provides specific schedules and recovery periods for different classifications of assets.
+Sum-of-years digits applies a declining fraction to the original depreciable amount \(C-R\). Year-end book value subtracts the year's expense. Tax depreciation systems use their own recovery periods and conventions.
+
+<!-- formula-chart: sum-of-years-depreciation-example -->
+
+\[ D_t^{\rm SYD}=(C-R)\frac{n-t+1}{n(n+1)/2} \]
 
 ### Applications of Accelerated Depreciation
 
@@ -82,64 +74,21 @@ Several prominent [algorithmic trading](../a/accountability.md) firms utilize ac
 
 ## Examples and Calculations
 
-### Example of Double Declining Balance Method
+A computer system costs 100,000, has a five-year useful life and a residual value of 10,000. The pure declining-balance schedule uses 40% of the opening balance and the residual floor.
 
-Consider a company that purchases a computer system for [algorithmic trading](../a/accountability.md) at a cost of $100,000 with an expected [useful life](../u/useful_life.md) of 5 years and a [salvage value](../s/salvage_value.md) of $10,000.
+<!-- formula-chart: accelerated-depreciation-schedule -->
 
-1. Calculate the straight-line [depreciation](../d/depreciation.md) rate:
- \[
- \text{Straight-Line Rate} = \frac{1}{5} = 20\%
- \]
-2. Double the rate for the DDB method:
- \[
- \text{DDB Rate} = 2 \times 20\% = 40\%
- \]
-3. Apply the DDB method over the [useful life](../u/useful_life.md):
+\[ D_1=40000,\quad D_2=24000,\quad D_3=14400,\quad B_3=21600 \]
 
- - **Year 1**:
- \[
- \text{[Depreciation](../d/depreciation.md) [Expense](../e/expense.md)} = 40\% \times \$100,000 = \$40,000
- \]
- \[
- \text{[Book Value](../b/book_value.md) at End of Year 1} = \$100,000 - \$40,000 = \$60,000
- \]
- - **Year 2**:
- \[
- \text{[Depreciation](../d/depreciation.md) [Expense](../e/expense.md)} = 40\% \times \$60,000 = \$24,000
- \]
- \[
- \text{[Book Value](../b/book_value.md) at End of Year 2} = \$60,000 - \$24,000 = \$36,000
- \]
- - **Year 3**:
- \[
- \text{[Depreciation](../d/depreciation.md) [Expense](../e/expense.md)} = 40\% \times \$36,000 = \$14,400
- \]
- \[
- \text{[Book Value](../b/book_value.md) at End of Year 3} = \$36,000 - \$14,400 = \$21,600
- \]
+{% include formula_chart.html id="accelerated-depreciation-schedule" %}
 
-### Example of Sum of the Years' Digits Method
+The sum-of-years example uses the same cost and useful life with zero residual value. The first three annual expenses are 33,333.33, 26,666.67 and 20,000.
 
-Consider the same [asset](../a/asset.md) with a cost of $100,000, a [useful life](../u/useful_life.md) of 5 years, and zero [salvage value](../s/salvage_value.md).
+<!-- formula-chart: sum-of-years-depreciation-example -->
 
-1. Calculate the sum of the years' digits:
- \[
- \text{Sum of Years' Digits} = 1 + 2 + 3 + 4 + 5 = 15
- \]
-2. Calculate the yearly [depreciation](../d/depreciation.md):
+\[ D_t=100000\,(6-t)/15\qquad(1\le t\le5) \]
 
- - **Year 1**:
- \[
- \text{[Depreciation](../d/depreciation.md) [Expense](../e/expense.md)} = \frac{5}{15} \times \$100,000 = \$33,333.33
- \]
- - **Year 2**:
- \[
- \text{[Depreciation](../d/depreciation.md) [Expense](../e/expense.md)} = \frac{4}{15} \times \$100,000 = \$26,666.67
- \]
- - **Year 3**:
- \[
- \text{[Depreciation](../d/depreciation.md) [Expense](../e/expense.md)} = \frac{3}{15} \times \$100,000 = \$20,000
- \]
+{% include formula_chart.html id="sum-of-years-depreciation-example" model="accelerated-depreciation-schedule" inputs='{"depreciationResidual":0,"depreciationMethod":"depreciationDigits"}' %}
 
 ## Conclusion
 

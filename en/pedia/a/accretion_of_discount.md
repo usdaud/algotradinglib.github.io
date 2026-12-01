@@ -44,9 +44,7 @@ The straight-line method is simpler and involves evenly spreading the [discount]
 
 **Formula:**
 
-```
-Annual [Accretion](../a/accretion.md) = Total [Discount](../d/discount.md) / Number of Periods
-```
+\[ \text{Annual Accretion} = \text{Total Discount} / \text{Number of Periods} \]
 
 For example, if the [bond discount](../b/bond_discount.md) is $100, and the [bond](../b/bond.md) has 5 years until [maturity](../m/maturity.md):
 

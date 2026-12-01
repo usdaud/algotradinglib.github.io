@@ -7,27 +7,45 @@
 ### 1. Money Flow (MF)
 [Money Flow](../m/money_flow.md) refers to the [capital](../c/capital.md) flowing into or out of a specific [asset](../a/asset.md). It can be calculated for any time frame (e.g., daily, weekly) depending on the [trader](../t/trader.md)'s strategy. The formula for [Money Flow](../m/money_flow.md) is:
 
-\[ \text{[Money Flow](../m/money_flow.md)} = \text{Typical Price} \times \text{[Volume](../v/volume.md)} \]
+<!-- formula-chart: MoneyFlowTotals -->
+
+\[ \mathrm{RMF}_t=\mathrm{TP}_t\cdot V_t \]
+
+{% include indicator_chart.html id="MoneyFlowTotals" %}
 
 Where,
-\[ \text{Typical Price} = \frac{\text{High} + \text{Low} + \text{Close}}{3} \]
+<!-- formula-chart: MoneyFlowTotals -->
+
+\[ \mathrm{TP}_t=(H_t+L_t+C_t)/3 \]
 
 ### 2. Positive and Negative Money Flow
 Positive [Money Flow](../m/money_flow.md) occurs when the typical price is higher than the previous period's typical price. Conversely, Negative [Money Flow](../m/money_flow.md) occurs when the typical price is lower than the previous period's typical price.
 
-\[ \text{Positive [Money Flow](../m/money_flow.md)} = \sum (\text{Typical Price} \times \text{[Volume](../v/volume.md)}) \, \text{for all the days when Typical Price is higher than the previous day} \]
+<!-- formula-chart: MoneyFlowTotals -->
 
-\[ \text{Negative [Money Flow](../m/money_flow.md)} = \sum (\text{Typical Price} \times \text{[Volume](../v/volume.md)}) \, \text{for all the days when Typical Price is lower than the previous day} \]
+\[ P_t=\sum_{i=t-n+1}^{t}\mathrm{RMF}_i\mathbf 1_{\{\mathrm{TP}_i>\mathrm{TP}_{i-1}\}} \]
+
+<!-- formula-chart: MoneyFlowTotals -->
+
+\[ N_t=\sum_{i=t-n+1}^{t}\mathrm{RMF}_i\mathbf 1_{\{\mathrm{TP}_i<\mathrm{TP}_{i-1}\}} \]
 
 ### 3. Money Flow Ratio (MFR)
 The [Money Flow](../m/money_flow.md) Ratio is calculated by dividing the sum of the positive [money](../m/money.md) flows over a certain period by the sum of the negative [money](../m/money.md) flows over the same period.
 
-\[ \text{[Money Flow](../m/money_flow.md) Ratio} = \frac{\text{Positive [Money Flow](../m/money_flow.md)}}{\text{Negative [Money Flow](../m/money_flow.md)}} \]
+<!-- formula-chart: MoneyFlowRatio -->
+
+\[ \mathrm{MFR}_t=P_t/N_t,\qquad N_t>0 \]
+
+{% include indicator_chart.html id="MoneyFlowRatio" %}
 
 ### 4. Money Flow Index (MFI)
 The [Money Flow](../m/money_flow.md) [Index](../i/index_instrument.md) is a [momentum](../m/momentum.md) [indicator](../i/indicator.md) that uses both price and [volume](../v/volume.md) data to identify [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions in an [asset](../a/asset.md). The MFI can be calculated using the [Money Flow](../m/money_flow.md) Ratio as follows:
 
-\[ \text{[Money Flow](../m/money_flow.md) [Index](../i/index_instrument.md)} = 100 - \left( \frac{100}{1 + \text{[Money Flow](../m/money_flow.md) Ratio}} \right) \]
+<!-- formula-chart: MoneyFlowIndex -->
+
+\[ \mathrm{MFI}_t=100\frac{P_t}{P_t+N_t},\qquad P_t+N_t>0 \]
+
+{% include indicator_chart.html id="MoneyFlowIndex" %}
 
 ## Applications of Money Flow Analysis
 

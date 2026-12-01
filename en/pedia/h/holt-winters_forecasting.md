@@ -21,14 +21,14 @@ Holt-Winters models come in two main types:
 
 ### Additive Model Equations
 
-- **Level**: \(\ell_t = \lpha (y_t - s_{t-L}) + (1 - \lpha)(\ell_{t-1} + b_{t-1})\)
+- **Level**: \(\ell_t = \alpha (y_t - s_{t-L}) + (1 - \alpha)(\ell_{t-1} + b_{t-1})\)
 - **[Trend](../t/trend.md)**: \(b_t = \beta (\ell_t - \ell_{t-1}) + (1 - \beta)b_{t-1}\)
 - **[Seasonality](../s/seasonality.md)**: \(s_t = \gamma (y_t - \ell_t) + (1 - \gamma)s_{t-L}\)
 - **Forecast**: \(\hat{y}_{t+h} = \ell_t + hb_t + s_{t-L+h}\)
 
 ### Multiplicative Model Equations
 
-- **Level**: \(\ell_t = \lpha \frac{y_t}{s_{t-L}} + (1 - \lpha)(\ell_{t-1} + b_{t-1})\)
+- **Level**: \(\ell_t = \alpha \frac{y_t}{s_{t-L}} + (1 - \alpha)(\ell_{t-1} + b_{t-1})\)
 - **[Trend](../t/trend.md)**: \(b_t = \beta (\ell_t - \ell_{t-1}) + (1 - \beta)b_{t-1}\)
 - **[Seasonality](../s/seasonality.md)**: \(s_t = \gamma \frac{y_t}{\ell_t} + (1 - \gamma)s_{t-L}\)
 - **Forecast**: \(\hat{y}_{t+h} = (\ell_t + hb_t) s_{t-L+h}\)
@@ -36,13 +36,13 @@ Holt-Winters models come in two main types:
 Where:
 
 - \(y_t\) is the observed [value](../v/value.md) at time period \(t\).
-- \(\lpha, \beta, \gamma\) are smoothing parameters for level, [trend](../t/trend.md), and [seasonality](../s/seasonality.md) between 0 and 1.
+- \(\alpha, \beta, \gamma\) are smoothing parameters for level, [trend](../t/trend.md), and [seasonality](../s/seasonality.md) between 0 and 1.
 - \(L\) is the length of the seasonal cycle.
 - \(h\) is the number of periods ahead for [forecasting](../f/forecasting.md).
 
 ## Parameter Selection
 
-The parameters \(\lpha, \beta, \gamma\) can significantly impact the model's accuracy. They are typically chosen to minimize the sum of squared errors between the forecast and actual values. This is often achieved using [optimization](../o/optimization.md) methods such as [grid search](../g/grid_search_in_trading.md) or gradient descent.
+The parameters \(\alpha, \beta, \gamma\) can significantly impact the model's accuracy. They are typically chosen to minimize the sum of squared errors between the forecast and actual values. This is often achieved using [optimization](../o/optimization.md) methods such as [grid search](../g/grid_search_in_trading.md) or gradient descent.
 
 ## Model Initialization
 

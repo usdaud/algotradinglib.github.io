@@ -19,9 +19,7 @@ GDP, or Gross Domestic Product, represents the total [value](../v/value.md) of a
 ## Calculating Real Economic Growth Rate
 The Real [Economic Growth Rate](../e/economic_growth_rate.md) can be calculated using the formula:
 
-```
-Real [Economic Growth Rate](../e/economic_growth_rate.md) = [(Real GDP in the current year - Real GDP in the previous year) / Real GDP in the previous year] * 100
-```
+\[ \text{Real Economic Growth Rate} = [(\text{Real GDP in the current year} - \text{Real GDP in the previous year}) / \text{Real GDP in the previous year}] \cdot 100 \]
 This formula gives the [percentage change](../p/percentage_change.md) in real GDP from one year to the next, [offering](../o/offering.md) a clear view of economic performance.
 
 ## Importance of Real Economic Growth Rate

@@ -6,13 +6,19 @@ Linear Regression is a statistical method that examines the [linear relationship
 
 Linear regression aims to model the relationship between a dependent variable \( Y \) and one or more independent variables \( X \). The simplest form is the **[simple linear regression](../s/simple_linear_regression.md)**, which involves one dependent and one independent variable:
 
+<!-- formula-chart: simple-linear-fit -->
 \[ Y = \beta_0 + \beta_1 X + \epsilon \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
 
 Here, \( \beta_0 \) is the intercept, \( \beta_1 \) is the slope of the line, and \( \epsilon \) signifies the [error term](../e/error_term.md).
 
 For [multiple](../m/multiple.md) variables, you can use **[multiple linear regression](../m/multiple_linear_regression.md)**:
 
-\[ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 +... + \beta_n X_n + \epsilon \]
+<!-- formula-chart: multiple-linear-fit -->
+\[ Y=\beta_0+\sum_{j=1}^{p}\beta_j\cdot X_j+\epsilon \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 ### Key Concepts in Linear Regression
 

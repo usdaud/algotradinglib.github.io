@@ -11,7 +11,14 @@ X-Moving Average techniques are advanced variations of traditional moving averag
 A [Weighted](../w/weighted.md) Moving Average (WMA) assigns more weight to recent data points, making it more responsive to new price changes. The WMA is calculated by multiplying each data point by a weighting [factor](../f/factor.md) and then averaging the results.
 
 **Formula:**
+<!-- formula-chart: WeightedMovingAverage -->
+
 \[ WMA = \frac{\sum (Price_t \times Weight_t)}{\sum Weight_t} \]
+
+The chart assigns weight 1 to the oldest close and weight n to the newest close.
+
+{% include indicator_chart.html id="WeightedMovingAverage" %}
+
 
 Where:
 - \(Price_t\) is the price at time \(t\),
@@ -25,9 +32,13 @@ WMA is particularly useful in volatile markets where recent price data might pro
 The Hull Moving Average (HMA), created by Alan Hull, aims to reduce the lag associated with traditional moving averages while maintaining smoothness in the curve. It does this by combining [Weighted](../w/weighted.md) Moving Averages of different periods and then smoothing the result.
 
 **Formula:**
-\[ HMA = WMA(2 \times WMA(n/2) - WMA(n)) \]
+<!-- formula-chart: HullMovingAverage -->
 
-Where \(n\) is the period.
+\[ \operatorname{HMA}_n(P)=\operatorname{WMA}_{\lfloor\sqrt n\rfloor}\bigl(2\operatorname{WMA}_{\max(1,\lfloor n/2\rfloor)}(P)-\operatorname{WMA}_n(P)\bigr) \]
+
+{% include indicator_chart.html id="HullMovingAverage" %}
+
+The chart uses \(n\) as the base period. The result period defaults to \(\lfloor\sqrt n\rfloor\) and can be set directly.
 
 **Applications in Algo Trading:**
 HMA is very effective in generating timely buy and sell signals, making it an excellent choice for [high-frequency trading algorithms](../h/high-frequency_trading_algorithms.md).
@@ -37,10 +48,17 @@ HMA is very effective in generating timely buy and sell signals, making it an ex
 Kaufman’s [Adaptive Moving Average](../a/adaptive_moving_average.md) (KAMA), developed by Perry Kaufman, adapts to [market](../m/market.md) [volatility](../v/volatility.md). The idea is to have a moving average that responds quickly to significant price changes while being less affected by smaller, insignificant movements.
 
 **Formula:**
-\[ KAMA = Previous\_KAMA + SC \times (Price - Previous\_KAMA) \]
+<!-- formula-chart: KaufmanAdaptiveMovingAverage -->
 
-Where:
-- \(SC\) is the smoothing constant, which is affected by the [Efficiency Ratio](../e/efficiency_ratio.md) (\(ER\)).
+\[ \operatorname{KAMA}_t=\operatorname{KAMA}_{t-1}+s_t(P_t-\operatorname{KAMA}_{t-1}),\qquad s_t=\bigl[\mathrm{ER}_t(\alpha_f-\alpha_s)+\alpha_s\bigr]^2 \]
+
+<!-- formula-chart: KaufmanAdaptiveMovingAverage -->
+
+\[ \mathrm{ER}_t=\frac{|P_t-P_{t-n}|}{\sum_{j=0}^{n-1}|P_{t-j}-P_{t-j-1}|},\qquad \alpha_f=\frac{2}{n_f+1},\quad\alpha_s=\frac{2}{n_s+1} \]
+
+The efficiency ratio is zero when the price is constant over the window. The fast and slow periods \(n_f,n_s\) set the smoothing bounds.
+
+{% include indicator_chart.html id="KaufmanAdaptiveMovingAverage" length="10" %}
 
 **Applications in Algo Trading:**
 KAMA is beneficial for filtering out [market](../m/market.md) [noise](../n/noise.md) and capturing significant trends, making it suitable for [trend](../t/trend.md)-following algorithms.
@@ -50,10 +68,18 @@ KAMA is beneficial for filtering out [market](../m/market.md) [noise](../n/noise
 DEMA and TEMA reduce lag in moving averages by taking double and triple calculations of Exponential Moving Averages (EMA) respectively.
 
 **DEMA Formula:**
-\[ DEMA = 2 \times EMA - EMA(EMA) \]
+<!-- formula-chart: DoubleExponentialMovingAverage -->
+
+\[ \operatorname{DEMA}=2E_1-E_2,\qquad E_1=\operatorname{EMA}_n(P),\quad E_2=\operatorname{EMA}_n(E_1) \]
+
+{% include indicator_chart.html id="DoubleExponentialMovingAverage" %}
 
 **TEMA Formula:**
-\[ TEMA = 3 \times EMA - 3 \times EMA(EMA) + EMA(EMA(EMA)) \]
+<!-- formula-chart: TripleExponentialMovingAverage -->
+
+\[ \operatorname{TEMA}=3E_1-3E_2+E_3,\qquad E_3=\operatorname{EMA}_n(E_2) \]
+
+{% include indicator_chart.html id="TripleExponentialMovingAverage" %}
 
 **Applications in Algo Trading:**
 Both DEMA and TEMA [offer](../o/offer.md) smoother and less laggy signals, ideal for quicker [market](../m/market.md) decisions.
@@ -63,7 +89,10 @@ Both DEMA and TEMA [offer](../o/offer.md) smoother and less laggy signals, ideal
 Although not an average itself, the MACD uses EMA to show the relationship between two moving averages (typically 12-period and 26-period EMAs).
 
 **MACD Formula:**
-\[ MACD = EMA_{short\ period} - EMA_{long\ period} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{n_f}(C)_t-\operatorname{EMA}_{n_s}(C)_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 **Applications in Algo Trading:**
 MACD is crucial for [momentum trading](../m/momentum_trading.md) strategies and is used to identify buy and sell points based on divergences and signal line crossovers.
@@ -73,7 +102,11 @@ MACD is crucial for [momentum trading](../m/momentum_trading.md) strategies and 
 The Smooth Moving Average (SMMA) combines aspects of both simple and exponential moving averages, aiming to [offer](../o/offer.md) a balance between the two.
 
 **Formula:**
-\[ SMMA = \frac{Previous\_SMMA \times (N - 1) + Current\_Price}{N} \]
+<!-- formula-chart: WilderMovingAverage -->
+
+\[ \operatorname{SMMA}_t=\frac{(N-1)\operatorname{SMMA}_{t-1}+P_t}{N} \]
+
+{% include indicator_chart.html id="WilderMovingAverage" %}
 
 **Applications in Algo Trading:**
 This average is beneficial for traders looking for a more stable moving average that reacts sufficiently to price changes.
@@ -83,7 +116,9 @@ This average is beneficial for traders looking for a more stable moving average 
 Also known as the Modified Moving Average, RMA uses current and past prices recursively to determine the average.
 
 **Formula:**
-\[ RMA = \frac{Previous\_RMA \times (N - 1) + Current\_Price}{N} \]
+<!-- formula-chart: WilderMovingAverage -->
+
+\[ \operatorname{RMA}_t=\frac{(N-1)\operatorname{RMA}_{t-1}+P_t}{N} \]
 
 **Applications in Algo Trading:**
 RMA effectively smooths out price data while remaining responsive to new data, providing predictive signals.

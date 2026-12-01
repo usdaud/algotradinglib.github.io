@@ -6,7 +6,9 @@ The Price-to-[Earnings](../e/earnings.md) Ratio (P/E Ratio) is one of the most c
 ## Formula for P/E Ratio
 The P/E ratio is calculated using the formula:
 
-\[ P/E = \frac{\text{[Market Value](../m/market_value.md) per Share}}{\text{[Earnings](../e/earnings.md) per Share}} \]
+<!-- formula-inputs: {"inputs":{"P":48,"EPS":3}} -->
+
+\[ \mathrm{PE}=P/\mathrm{EPS} \]
 
 Here’s a breakdown of the two components:
 

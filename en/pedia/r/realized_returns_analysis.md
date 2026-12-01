@@ -41,9 +41,9 @@ Consider an investment where:
 - The dividends (\( D \)) received are $10.
 - The [transaction](../t/transaction.md) cost is $5.
 
-\[
-Realized [Return](../r/return.md) = \frac{150 + 10 - 100 - 5}{100} = \frac{55}{100} = 0.55 \text{ or } 55\%
-\]
+<!-- formula-inputs: {"inputs":{"P_0":100,"P_1":150,"D":10,"F":5},"result_format":"percent"} -->
+
+\[ r=(P_1+D-P_0-F)/P_0 \]
 
 ### Tools and Software for Realized Returns Analysis
 

@@ -56,7 +56,11 @@ Choosing the optimal mix of [debt](../d/debt.md) and [equity](../e/equity.md) of
 
 The WACC represents the average cost of [financing](../f/financing.md) the [firm](../f/firm.md)'s operations from both [debt](../d/debt.md) and [equity](../e/equity.md). Minimizing WACC is typically indicative of an optimal [capital structure](../c/capital_structure.md).
 
-\[WACC = (E/V) * Re + (D/V) * Rd * (1 - T)\]
+<!-- formula-chart: weighted-capital-cost -->
+
+\[ \mathrm{WACC}=\frac{E}{V}r_E+\frac{D}{V}r_D(1-T) \]
+
+{% include formula_chart.html id="weighted-capital-cost" %}
 
 Where:
 - \(E\) = [Market value of equity](../m/market_value_of_equity.md)
@@ -70,7 +74,9 @@ Where:
 
 This ratio measures the proportion of [debt financing](../d/debt_financing.md) relative to [equity](../e/equity.md). Analyzing this ratio helps in understanding the [firm](../f/firm.md)’s [leverage](../l/leverage.md) level:
 
-\[Debt/[Equity](../e/equity.md) Ratio = \frac{Total [Debt](../d/debt.md)}{Total [Equity](../e/equity.md)}\]
+<!-- formula-inputs: {"inputs":{"D":350,"E":650}} -->
+
+\[ D_E=D/E \]
 
 ### EBITDA/Coverage Ratios
 

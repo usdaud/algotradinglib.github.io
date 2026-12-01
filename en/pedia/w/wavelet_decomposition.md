@@ -18,11 +18,17 @@ The process of wavelet decomposition includes:
 
 The core idea of wavelet decomposition can be mathematically described using the dilation and translation of the mother wavelet ψ(t):
 
+<!-- formula-chart: continuous-wavelet -->
+
 \[ \psi_{a,b}(t) = \frac{1}{\sqrt{a}} \psi\left(\frac{t - b}{a}\right) \]
+
+{% include formula_chart.html id="continuous-wavelet" %}
 
 where \( a \) is the scaling parameter and \( b \) is the translation parameter.
 
 The [wavelet transform](../w/wavelet_transform_in_trading.md) of a signal f(t) is defined as:
+
+<!-- formula-chart: continuous-wavelet -->
 
 \[ \text{Wf}(a,b) = \int_{-\infty}^{\infty} f(t) \overline{\psi_{a,b}(t)} dt \]
 
@@ -43,7 +49,13 @@ The Discrete [Wavelet Transform](../w/wavelet_transform_in_trading.md) is applie
 
 Mathematically:
 
+<!-- formula-chart: haar-decomposition -->
+
 \[ cA_{i+1}[n] = \sum_{k} h[k - 2n] cA_i[k] \]
+
+{% include formula_chart.html id="haar-decomposition" %}
+<!-- formula-chart: haar-decomposition -->
+
 \[ cD_{i+1}[n] = \sum_{k} g[k - 2n] cA_i[k] \]
 
 where \( cA_i \) and \( cD_i \) represent the approximation and detail coefficients at level i, and h[k] and g[k] are low-pass and high-pass filter coefficients.

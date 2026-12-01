@@ -55,9 +55,11 @@
 ### 3. **CAGR (совокупный среднегодовой темп роста)**
 CAGR представляет среднегодовой темп роста инвестиции за период более одного года. Он рассчитывается по формуле:
 
-\[
-\text{CAGR} = \left( \frac{EV}{BV} \right)^\frac{1}{n} - 1
-\]
+<!-- formula-chart: compound-growth -->
+
+\[ \mathrm{CAGR}=\left(\frac{\mathrm{EV}}{\mathrm{BV}}\right)^{1/n}-1 \]
+
+{% include formula_chart.html id="compound-growth" %}
 
 Где \(EV\) — конечная стоимость, \(BV\) — начальная стоимость, а \(n\) — количество лет.
 

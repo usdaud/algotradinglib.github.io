@@ -6,7 +6,12 @@ Regression-based strategies in [algorithmic trading](../a/algorithmic_trading.md
 
 [Linear regression](../l/linear_regression.md) is one of the most basic and widely used forms of [regression analysis](../r/regression_analysis.md). It models the relationship between a dependent variable (usually the [asset](../a/asset.md) price) and one or more independent variables (predictors). The formula for a simple [linear regression](../l/linear_regression.md) is represented as:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ y = \beta_0 + \beta_1x_1 + \epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 Here, \( y \) is the dependent variable, \( x_1 \) is the independent variable, \( \beta_0 \) is the y-intercept, \( \beta_1 \) is the slope coefficient, and \( \epsilon \) is the [error term](../e/error_term.md). [Linear regression](../l/linear_regression.md) assumes a [linear relationship](../l/linear_relationship.md) between the predictors and the dependent variable.
 
@@ -31,7 +36,11 @@ Here, \( y \) is the dependent variable, \( x_1 \) is the independent variable, 
 
 While [linear regression](../l/linear_regression.md) deals with predicting continuous values, [logistic regression](../l/logistic_regression_in_trading.md) is used for binary or categorical outcomes. It predicts the probability of a binary event occurring and is particularly useful in classification tasks.
 
-\[ P(Y=1) = \frac{e^{\beta_0 + \beta_1x_1}}{1 + e^{\beta_0 + \beta_1x_1}} \]
+<!-- formula-chart: logistic-regression -->
+
+\[ p=P(Y=1\mid x)=\frac{1}{1+\exp[-(\beta_0+\beta_1\cdot x_1)]} \]
+
+{% include formula_chart.html id="logistic-regression" inputs='{"factorPredictors":[[1.2,0.5]],"factorIncluded":1}' %}
 
 #### Applications
 
@@ -54,7 +63,11 @@ While [linear regression](../l/linear_regression.md) deals with predicting conti
 
 Polynomial regression extends [linear regression](../l/linear_regression.md) by allowing non-linear relationships between the independent and dependent variables. It does this by using polynomial terms of the predictors.
 
+<!-- formula-chart: polynomial-regression -->
+
 \[ y = \beta_0 + \beta_1x + \beta_2x^2 + \ldots + \beta_nx^n + \epsilon \]
+
+{% include formula_chart.html id="polynomial-regression" %}
 
 #### Applications
 
@@ -76,7 +89,10 @@ Polynomial regression extends [linear regression](../l/linear_regression.md) by 
 
 Ridge regression improves upon [linear regression](../l/linear_regression.md) by adding a regularization term to the model, which penalizes large coefficients. This reduces the [risk](../r/risk.md) of [overfitting](../o/overfitting.md).
 
-\[ \text{Objective} = \min \limits_{\beta} \left\lbrace \sum \limits_{i=1}^{n} (y_i - \beta_0 - \sum \limits_{j=1}^{p} \beta_j x_{ij})^2 + \[lambda](../l/lambda.md) \sum \limits_{j=1}^{p} \beta_j^2 \right\rbrace \]
+<!-- formula-chart: ridge-linear-fit -->
+\[ \min_{\beta_0,\ldots,\beta_p}\left[\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j\cdot x_{ij}\right)^2+\lambda\cdot\sum_{j=1}^{p}\beta_j^2\right] \]
+
+{% include formula_chart.html id="ridge-linear-fit" %}
 
 Here, \( \[lambda](../l/lambda.md) \) is the regularization parameter that controls the penalty on the size of the coefficients.
 

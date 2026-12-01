@@ -12,7 +12,11 @@ Williams %R, часто называемый как Williams Percent Range, — 
 
 Williams %R рассчитывается по следующей формуле:
 
-\[ \text{Williams } \%R = \frac{\text{Наивысшая максимальная цена} - \text{Закрытие}}{\text{Наивысшая максимальная цена} - \text{Наименьшая минимальная цена}} \times -100 \]
+<!-- formula-chart: WilliamsR -->
+
+\[ \%R_t=-100\,\frac{H_{n,t}-C_t}{H_{n,t}-L_{n,t}} \]
+
+{% include indicator_chart.html id="WilliamsR" %}
 
 Где:
 - **Наивысшая максимальная цена**: Самая высокая цена за указанный период.
@@ -62,11 +66,18 @@ Williams %R рассчитывается по следующей формуле:
 
 Индикатор рассчитывается следующими шагами:
 
-\[ A/D = \text{Предыдущий A/D} + \Delta P \times V \]
+<!-- formula-chart: WilliamsAccumulationDistribution -->
 
-Где:
-- \(\Delta P = \text{(Закрытие - Открытие)/(Максимум - Минимум)}\)
-- **V**: Объем за период.
+\[ \mathrm{WAD}_t=\mathrm{WAD}_{t-1}+
+\begin{cases}
+ C_t-\min(L_t,C_{t-1}),& C_t>C_{t-1}\\
+ C_t-\max(H_t,C_{t-1}),& C_t<C_{t-1}\\
+ 0,& C_t=C_{t-1}
+\end{cases} \]
+
+{% include indicator_chart.html id="WilliamsAccumulationDistribution" %}
+
+Приращение использует максимум \(H_t\), минимум \(L_t\), закрытие \(C_t\) и предыдущее закрытие. Начальная сумма до первого сравнения равна нулю.
 
 ### Интерпретация
 

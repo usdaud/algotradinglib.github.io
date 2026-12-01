@@ -8,15 +8,15 @@
 
 ### Formula
 
-The formula for calculating the [Volume](../v/volume.md) Rate of Change is straightforward:
+Let `V_today` be the volume of the current candle and `V_previous` the volume `n` candles earlier.
 
-\[ \text{VROC} = \left( \frac{\text{[Volume](../v/volume.md)}_{\text{today}} - \text{[Volume](../v/volume.md)}_{\text{n-periods ago}}}{\text{[Volume](../v/volume.md)}_{\text{n-periods ago}}} \right) \times 100 \]
+<!-- formula-chart: VolumeRateOfChange -->
 
-In this formula:
-- \(\text{[Volume](../v/volume.md)}_{\text{today}}\) is the current trading [volume](../v/volume.md).
-- \(\text{[Volume](../v/volume.md)}_{\text{n-periods ago}}\) is the trading [volume](../v/volume.md) from a specified number of periods ago (e.g., days, weeks, months).
-- \(n\) is the number of periods for the look-back window.
-- The multiplication by 100 converts the ratio to a percentage.
+\[ \mathrm{VROC}_t = 100 \times \frac{V_{\text{today}} - V_{\text{previous}}}{V_{\text{previous}}} \]
+
+The result is a percentage. The chart starts with a lag of 14 candles. A zero comparison volume leaves VROC undefined.
+
+{% include indicator_chart.html id="VolumeRateOfChange" %}
 
 ### Interpretation
 

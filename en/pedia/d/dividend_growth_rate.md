@@ -10,15 +10,19 @@
 
 The basic formula to calculate the [Dividend](../d/dividend.md) Growth Rate (DGR) is:
 
-\[
-\text{DGR} = \left( \frac{\text{[Dividend](../d/dividend.md) at end of period}}{\text{[Dividend](../d/dividend.md) at beginning of period}} \right)^{\frac{1}{\text{Number of years}}} - 1
-\]
+<!-- formula-chart: compound-growth -->
 
-For example, if a company's [dividend](../d/dividend.md) increased from $1.00 per share to $1.21 per share over three years, the DGR is calculated as:
+\[ \mathrm{DGR}=\left(\frac{D_f}{D_0}\right)^{1/t}-1 \]
 
-\[
-\text{DGR} = \left( \frac{1.21}{1.00} \right)^{\frac{1}{3}} - 1 = 0.066 or 6.6\%
-\]
+In the example, a dividend rises from $1.00 to $1.21 per share over three years.
+
+<!-- formula-chart: compound-growth -->
+
+\[ \mathrm{DGR}=\left(\frac{1.21}{1.00}\right)^{1/3}-1\approx6.56\% \]
+
+{% include formula_chart.html id="compound-growth" inputs='{"initialValue":1.0,"endingValue":1.21,"growthYears":3}' %}
+
+Use dividends per share for comparable periods and a positive beginning dividend.
 
 ### Explanation of Components
 

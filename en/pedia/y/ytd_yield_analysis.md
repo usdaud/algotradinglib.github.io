@@ -6,9 +6,7 @@ Year-to-date (YTD) [yield analysis](../y/yield_analysis.md) is a critical compon
 
 **Year-to-date (YTD) [yield](../y/yield.md)** refers to the [profit](../p/profit.md) or loss that an investment is making from the start of the year to the current date. In percentage terms, YTD [yield](../y/yield.md) is calculated as:
 
-```
-YTD [Yield](../y/yield.md) (%) = [(Current [Value](../v/value.md) - [Value](../v/value.md) at the start of the year) / [Value](../v/value.md) at the start of the year] * 100
-```
+\[ \text{YTD Yield (\%)} = [(\text{Current Value} - \text{Value at the start of the year}) / \text{Value at the start of the year}] \cdot 100 \]
 
 The importance of YTD [yield analysis](../y/yield_analysis.md) in [algorithmic trading](../a/algorithmic_trading.md) includes:
 

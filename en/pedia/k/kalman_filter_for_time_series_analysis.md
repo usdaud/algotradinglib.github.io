@@ -2,6 +2,10 @@
 
 The [Kalman Filter](../k/kalman_filter_in_trading.md) is a powerful tool that provides estimates of the state of a dynamic system from a series of noisy measurements. It is widely used in various fields including engineering, [economics](../e/economics.md), and [finance](../f/finance.md). One of its notable applications is in [time series analysis](../t/time_series_analysis.md) and [forecasting](../f/forecasting.md), essential for developing [quantitative trading](../q/quantitative_trading.md) strategies in [algorithmic trading](../a/algorithmic_trading.md).
 
+{% include indicator_chart.html id="KalmanPrice" %}
+
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 ## Introduction to Kalman Filter
 
 The [Kalman Filter](../k/kalman_filter_in_trading.md), named after Rudolf E. Kálmán, is an algorithm that uses a series of measurements observed over time, which contains statistical [noise](../n/noise.md) and other inaccuracies, and produces estimates that tend to be more precise than those based on a single measurement alone. This is achieved through the combination of predictions from a system model and updates from new observations.
@@ -13,6 +17,7 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md) operates through a cycle o
 1. **Prediction Step:**
 
  - **State Estimate Prediction:**
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \mathbf{\hat{x}}_k^- = \mathbf{F}_k \mathbf{\hat{x}}_{k-1} + \mathbf{B}_k \mathbf{u}_k
  \]
@@ -24,6 +29,7 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md) operates through a cycle o
  - \(\mathbf{u}_k\) is the control vector.
 
  - **Error [Covariance](../c/covariance.md) Prediction:**
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \mathbf{P}_k^- = \mathbf{F}_k \mathbf{P}_{k-1} \mathbf{F}_k^T + \mathbf{Q}_k
  \]
@@ -36,6 +42,7 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md) operates through a cycle o
 2. **Update Step:**
 
  - **[Kalman Gain](../k/kalman_gain_in_trading.md) Calculation:**
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \mathbf{K}_k = \mathbf{P}_k^- \mathbf{H}_k^T (\mathbf{H}_k \mathbf{P}_k^- \mathbf{H}_k^T + \mathbf{R}_k)^{-1}
  \]
@@ -46,6 +53,7 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md) operates through a cycle o
  - \(\mathbf{R}_k\) is the observation [noise](../n/noise.md) [covariance](../c/covariance.md).
 
  - **State Estimate Update:**
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \mathbf{\hat{x}}_k = \mathbf{\hat{x}}_k^- + \mathbf{K}_k (\mathbf{z}_k - \mathbf{H}_k \mathbf{\hat{x}}_k^-)
  \]
@@ -56,6 +64,7 @@ The [Kalman Filter](../k/kalman_filter_in_trading.md) operates through a cycle o
  - \(\mathbf{H}_k\) is the same observation model.
 
  - **Error [Covariance](../c/covariance.md) Update:**
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \mathbf{P}_k = (\mathbf{I} - \mathbf{K}_k \mathbf{H}_k) \mathbf{P}_k^-
  \]
@@ -87,12 +96,12 @@ In [time series analysis](../t/time_series_analysis.md), the [Kalman Filter](../
 Below is an example implementation of the [Kalman Filter](../k/kalman_filter_in_trading.md) in Python, using a state-space representation for a simple [financial time series](../f/financial_time_series.md) model:
 
 ```python
-[import](../i/import.md) numpy as np
+import numpy as np
 
 # Define parameters
 n_iter = 50
 sz = (n_iter,)  # size of array
-x = -0.37727   # truth [value](../v/value.md) (typo in example at top of p. 13 calls this z)
+x = -0.37727   # truth value (typo in example at top of p. 13 calls this z)
 z = np.random.normal(x, 0.1, size=sz)  # observations (normal about x, sigma=0.1)
 
 Q = 1e-5  # process variance
@@ -102,7 +111,7 @@ xhat = np.zeros(sz)      # a posteri estimate of x
 P = np.zeros(sz)         # a posteri error estimate
 xhatminus = np.zeros(sz) # a priori estimate of x
 Pminus = np.zeros(sz)    # a priori error estimate
-K = np.zeros(sz)         # [gain](../g/gain.md) or blending [factor](../f/factor.md)
+K = np.zeros(sz)         # gain or blending factor
 
 R = 0.1**2  # estimate of measurement variance, change to see effect
 
@@ -110,7 +119,7 @@ R = 0.1**2  # estimate of measurement variance, change to see effect
 xhat[0] = 0.0
 P[0] = 1.0
 
-for k in [range](../r/range.md)(1, n_iter):
+for k in range(1, n_iter):
     # time update
     xhatminus[k] = xhat[k-1]
     Pminus[k] = P[k-1]+Q
@@ -120,11 +129,11 @@ for k in [range](../r/range.md)(1, n_iter):
     xhat[k] = xhatminus[k]+K[k]*(z[k]-xhatminus[k])
     P[k] = (1-K[k])*Pminus[k]
 
-[import](../i/import.md) matplotlib.pyplot as plt
+import matplotlib.pyplot as plt
 plt.figure()
 plt.plot(z,'k+',label='noisy measurements')
 plt.plot(xhat,'b-',label='a posteri estimate')
-plt.axhline(x,color='g',label='truth [value](../v/value.md)')
+plt.axhline(x,color='g',label='truth value')
 plt.legend()
 plt.title('Estimate vs. Noisy Measurements')
 plt.show()

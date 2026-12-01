@@ -6,12 +6,13 @@
 Discounted [Cash Flow](../c/cash_flow.md) (DCF) models are based on the principle that an [asset](../a/asset.md)'s [value](../v/value.md) is equal to the [present value](../p/present_value.md) of its expected future cash flows. In the context of bonds, this involves [discounting](../d/discounting.md) the [bond](../b/bond.md)'s future coupon payments and its [par value](../p/par_value.md) at [maturity](../m/maturity.md) back to the present using a [discount rate](../d/discount_rate.md), often the [yield to maturity](../y/yield_to_maturity.md) (YTM).
 
 ##### Formula:
-\[ P = \sum_{i=1}^{n} \frac{C_i}{(1+r)^i} + \frac{F}{(1+r)^n} \]
-- \( P \) = Current [bond](../b/bond.md) price
-- \( C_i \) = Coupon [payment](../p/payment.md) at period \( i \)
-- \( r \) = [Discount rate](../d/discount_rate.md) (YTM)
-- \( F \) = [Face value](../f/face_value.md) of the [bond](../b/bond.md)
-- \( n \) = Number of periods until [maturity](../m/maturity.md)
+<!-- formula-chart: cash-flow-bond -->
+
+\[ P(y)=\sum_{i=1}^{n}\frac{CF_i}{(1+y/m)^i} \]
+
+{% include formula_chart.html id="cash-flow-bond" %}
+
+The price, duration and convexity formulas use \(CF_i\) for the complete payment in period \(i\), including principal at redemption. There are \(m\) periods per year, and \(y\) is the nominal annual yield as a decimal, and \(n\) is the number of payments.
 
 #### 2. Yield to Maturity (YTM)
 [Yield to Maturity](../y/yield_to_maturity.md) (YTM) represents the [total return](../t/total_return.md) expected on a [bond](../b/bond.md) if it is held until [maturity](../m/maturity.md). It is effectively the internal [rate of return](../r/rate_of_return.md) (IRR) for the [bond](../b/bond.md), incorporating all future coupon payments and the [repayment](../r/repayment.md) of [par value](../p/par_value.md) at [maturity](../m/maturity.md).
@@ -34,39 +35,40 @@ Discounted [Cash Flow](../c/cash_flow.md) (DCF) models are based on the principl
 - **[Convexity](../c/convexity.md)**: Measures the change in [duration](../d/duration.md) for a given [interest rate](../i/interest_rate.md) change, providing a second-[order](../o/order.md) approximation of the [bond](../b/bond.md) [price sensitivity](../p/price_sensitivity.md) to [interest rate](../i/interest_rate.md) changes.
 
 ##### Duration Formula:
-\[ \text{[Duration](../d/duration.md)} = \frac{1}{P} \sum_{i=1}^{n} \frac{i \cdot C_i}{(1 + YTM)^i} + \frac{n \cdot F}{(1 + YTM)^n} \]
-- \( P \) = Current [bond](../b/bond.md) price
-- \( C_i \) = Coupon [payment](../p/payment.md) at period \( i \)
-- \( YTM \) = [Yield to Maturity](../y/yield_to_maturity.md)
-- \( F \) = [Face value](../f/face_value.md) of the [bond](../b/bond.md)
-- \( n \) = Number of periods until [maturity](../m/maturity.md)
+<!-- formula-chart: cash-flow-bond -->
+
+\[ D_{\mathrm M}=\frac{1}{P(y)}\sum_{i=1}^{n}\frac{(i/m)\cdot CF_i}{(1+y/m)^i} \]
+
+<!-- formula-chart: cash-flow-bond -->
+
+\[ D_{\mathrm{mod}}=\frac{D_{\mathrm M}}{1+y/m} \]
 
 ##### Convexity Formula:
-\[ \text{[Convexity](../c/convexity.md)} = \frac{1}{P} \sum_{i=1}^{n} \frac{i(i+1) \cdot C_i}{(1 + r)^{i+2}} + \frac{n(n+1) \cdot F}{(1 + r)^{n+2}} \]
-- \( P \) = Current [bond](../b/bond.md) price
-- \( C_i \) = Coupon [payment](../p/payment.md) at period \( i \)
-- \( r \) = [Yield to Maturity](../y/yield_to_maturity.md)
-- \( F \) = [Face value](../f/face_value.md) of the [bond](../b/bond.md)
-- \( n \) = Number of periods until [maturity](../m/maturity.md)
+<!-- formula-chart: cash-flow-bond -->
+
+\[ C=\frac{1}{m^2\cdot P(y)}\sum_{i=1}^{n}\frac{i\cdot(i+1)\cdot CF_i}{(1+y/m)^{i+2}} \]
 
 #### 5. Credit Valuation Adjustment (CVA)
 [Credit](../c/credit.md) [Valuation](../v/valuation.md) Adjustment (CVA) is an adjustment made to the [valuation](../v/valuation.md) of a [security](../s/security.md) to reflect the [counterparty](../c/counterparty.md) [credit risk](../c/credit_risk.md). For [fixed income](../f/fixed_income.md) instruments like bonds, CVA accounts for the [risk](../r/risk.md) of [default](../d/default.md) by the [issuer](../i/issuer.md).
 
 ##### Formula:
-\[ \text{CVA} = (1 - R) \times \text{LGD} \times D \times \text{EE} \]
-- \( R \) = [Recovery rate](../r/recovery_rate.md)
-- \( LGD \) = Loss Given [Default](../d/default.md)
-- \( D \) = [Discount](../d/discount.md) [factor](../f/factor.md)
-- \( EE \) = Expected exposure
+<!-- formula-inputs: {"inputs":{"PD":0.02,"R":0.4,"D":0.95,"EE":1000000}} -->
+
+\[ \mathrm{CVA}=\mathrm{PD}\cdot(1-R)\cdot D\cdot\mathrm{EE} \]
+
+For a single future date, \(PD\) is the probability of default by that date, \(R\) is the recovery fraction, \(D\) is the discount factor, and \(EE\) is expected positive exposure conditional on default. The calculation assumes fixed recovery.
 
 #### 6. Forward Rate Models
 [Forward rate](../f/forward_rate.md) models are used to predict future [interest](../i/interest.md) rates. These models can be particularly useful in the [valuation](../v/valuation.md) of instruments with cash flows in [multiple](../m/multiple.md) periods.
 
 ##### Formula:
-\[ 1 + f_{t_1, t_2} = \left( \frac{(1 + r_{t_2})^{t_2}}{(1 + r_{t_1})^{t_1}} \right)^{\frac{1}{t_2 - t_1}} \]
-- \( f_{t_1, t_2} \) = [Forward rate](../f/forward_rate.md) from time \( t_1 \) to time \( t_2 \)
-- \( r_{t_1} \) = [Spot rate](../s/spot_rate.md) for time \( t_1 \)
-- \( r_{t_2} \) = [Spot rate](../s/spot_rate.md) for time \( t_2 \)
+<!-- formula-chart: implied-forward-rate -->
+
+\[ f_{t_1,t_2}=\left(\frac{(1+z_2)^{t_2}}{(1+z_1)^{t_1}}\right)^{1/(t_2-t_1)}-1 \]
+
+{% include formula_chart.html id="implied-forward-rate" %}
+
+The rates \(z_1\) and \(z_2\) are annually compounded spot rates at maturities \(t_1\) and \(t_2\), with \(t_2>t_1\).
 
 #### 7. Arbitrage-Free Valuation
 [Arbitrage](../a/arbitrage.md)-free [valuation models](../v/valuation_models.md), such as the Heath-Jarrow-Morton (HJM) framework, ensure that the [valuation](../v/valuation.md) process does not allow for [arbitrage](../a/arbitrage.md) opportunities. These models align with the no-[arbitrage](../a/arbitrage.md) condition by calibrating to the current [term structure of interest rates](../t/term_structure_of_interest_rates.md).
@@ -78,7 +80,12 @@ The models ensure that the [bond](../b/bond.md)'s price evolves in a way that pr
 Stochastic models like the Cox-Ingersoll-Ross (CIR) model and the [Hull-White model](../h/hull-white_model.md) account for the random evolution of [interest](../i/interest.md) rates over time and are used for pricing bonds and [options](../o/options.md) on bonds.
 
 ##### CIR Model Formula:
+
+<!-- formula-chart: cir-short-rate -->
 \[ dr_t = a(b - r_t)dt + \sigma\sqrt{r_t}dW_t \]
+
+{% include formula_chart.html id="cir-short-rate" %}
+
 - \( r_t \) = Short-term [interest rate](../i/interest_rate.md) at time \( t \)
 - \( a \) = [Mean reversion](../m/mean_reversion.md) speed
 - \( b \) = Long-term mean level
@@ -86,7 +93,13 @@ Stochastic models like the Cox-Ingersoll-Ross (CIR) model and the [Hull-White mo
 - \( W_t \) = Wiener process
 
 ##### Hull-White Model Formula:
+<!-- formula-chart: hull-white-rate -->
+
 \[ dr_t = (\theta_t - ar_t)dt + \sigma dW_t \]
+
+The chart lets the drift intercept vary by year. Enter one volatility value to use the same \(\sigma\) throughout.
+
+{% include formula_chart.html id="hull-white-rate" inputs='{"hwVolatility":[1]}' %}
 - \( \theta_t \) = Time-dependent drift term
 - \( a \) = [Mean reversion](../m/mean_reversion.md) speed
 - \( \sigma \) = [Volatility](../v/volatility.md)

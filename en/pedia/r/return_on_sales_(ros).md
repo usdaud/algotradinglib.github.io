@@ -10,9 +10,7 @@ To compute ROS, you need the following values:
 
 The formula for [Return](../r/return.md) on Sales is:
 
-```
-ROS = ([Operating Profit](../o/operating_profit.md) / [Net Sales](../n/net_sales.md) [Revenue](../r/revenue.md)) x 100
-```
+\[ ROS = (\text{Operating Profit} / \text{Net Sales Revenue}) \times 100 \]
 
 ROS is expressed as a percentage, giving an easy-to-understand [indicator](../i/indicator.md) of how much [profit](../p/profit.md) is being generated for each dollar of sales.
 

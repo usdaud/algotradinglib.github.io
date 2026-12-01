@@ -28,7 +28,7 @@ Suppose an [investor](../i/investor.md) purchases a [bond](../b/bond.md) for $1,
 
 \[ \text{Realized [Yield](../y/yield.md)} = (0.15) \times 100 \]
 
-\[ \text{Realized [Yield](../y/yield.md)} = 15\% \]
+\(\text{Realized Yield} = 15\%\)
 
 Therefore, the realized [yield](../y/yield.md) on this investment is 15%.
 

@@ -27,7 +27,11 @@ RSS - это решающая метрика в регрессионном ан�
 
 В контексте регрессии OLS цель состоит в нахождении коэффициентов регрессии (\( \beta \)), которые минимизируют RSS:
 
-\[ \text{RSS}(\beta) = \sum_{i=1}^{n} (y_i - x_i'\beta)^2 \]
+<!-- formula-chart: multiple-linear-fit -->
+
+\[ \mathrm{RSS}(\beta_0,\boldsymbol\beta)=\sum_{i=1}^n(y_i-\beta_0-x_i^\top\boldsymbol\beta)^2 \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Где:
 - \( x_i \) - независимые переменные.
@@ -53,7 +57,9 @@ RSS - это решающая метрика в регрессионном ан�
 
 Хотя RSS в основном используется в линейных моделях, она может также быть применена к нелинейным моделям. В таких случаях нелинейная функция заменяет линейный прогноз:
 
-\[ \text{RSS} = \sum_{i=1}^{n} (y_i - f(x_i; \theta))^2 \]
+<!-- formula-chart: multiple-linear-fit -->
+
+\[ \mathrm{RSS}=\sum_{i=1}^n (y_i-\hat y_i)^2,\qquad \hat y_i=b_0+\sum_{j=1}^p b_jx_{ij} \]
 
 Где \( f(x_i; \theta) \) - нелинейная функция, параметризированная \( \theta \).
 

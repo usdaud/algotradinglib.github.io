@@ -10,7 +10,7 @@ In [financial markets](../f/financial_market.md), '[beta](../b/beta.md)' refers 
 
 CAPM is pivotal to understanding [beta](../b/beta.md) [arbitrage](../a/arbitrage.md). This model posits that the [expected return](../e/expected_return.md) on an [asset](../a/asset.md) can be determined through a [linear relationship](../l/linear_relationship.md) involving the [risk](../r/risk.md)-free rate, the [asset](../a/asset.md)'s [beta](../b/beta.md), and the expected [market](../m/market.md) [return](../r/return.md). The formula is:
 
-\[ \text{[Expected Return](../e/expected_return.md)} = R_f + \[beta](../b/beta.md) (R_m - R_f) \]
+\[ \text{Expected Return} = R_f + \beta\cdot (R_m - R_f) \]
 
 where:
 - \( R_f \) is the [risk](../r/risk.md)-free rate

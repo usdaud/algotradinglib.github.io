@@ -44,9 +44,7 @@ The choice of [inflation](../i/inflation.md) [index](../i/index_instrument.md) s
 
 A simplified formula to calculate COLA is:
 
-```
-COLA = (Current CPI - Previous CPI) / Previous CPI * 100
-```
+\[ COLA = (\text{Current CPI} - \text{Previous CPI}) / \text{Previous CPI} \cdot 100 \]
 
 Where:
 - Current CPI is the Consumer Price [Index](../i/index_instrument.md) at the time of adjustment.

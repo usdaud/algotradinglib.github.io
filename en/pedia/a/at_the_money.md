@@ -31,15 +31,25 @@ In the Black-Scholes option pricing model, one of the most widely accepted metho
 
 The Black-Scholes formula for a European [call option](../c/call_option.md) is:
 
+<!-- formula-chart: black-scholes-call -->
+
 \[ C = S_0 \mathcal{N}(d_1) - X e^{-rT} \mathcal{N}(d_2) \]
 
-\[ d_1 = \frac{ \ln \left( \frac{S_0}{X} \right) + \left( r + \frac{\sigma^2}{2} \right) T }{\sigma \sqrt{T}} \]
+<!-- formula-chart: black-scholes-call -->
 
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_1 = \frac{\ln(\frac{S_0}{X}) + (r+\frac{\sigma^2}{2}) \cdot T}{\sigma \cdot \sqrt{T}} \]
+
+<!-- formula-chart: black-scholes-call -->
+
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
 
 Given that for ATM [options](../o/options.md), \( S_0 = X \):
 
-\[ d_1 = \frac{ \left( r + \frac{\sigma^2}{2} \right) T }{\sigma \sqrt{T}} = \frac{\left( r + \frac{\sigma^2}{2} \right) \sqrt{T}}{\sigma} \]
+<!-- formula-chart: black-scholes-call -->
+
+\[ d_1=\frac{(r+\sigma^2/2)\sqrt T}{\sigma}\qquad(S_0=K) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 Given the specific properties of ATM [options](../o/options.md), \( d_1 \) and \( d_2 \) can simplify significantly, affecting the [valuation](../v/valuation.md). The [time value](../t/time_value.md) of ATM [options](../o/options.md) is generally maximized due to the balance between potential gains and protection from short-term losses.
 

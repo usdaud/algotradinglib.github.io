@@ -2,6 +2,8 @@
 
 The 10-Day Moving Average (10-DMA) is a widely-used technical [indicator](../i/indicator.md) in the field of financial trading, especially in algo trading. It is a type of simple moving average (SMA) that is calculated by adding the closing prices of a [security](../s/security.md) for the past 10 trading days and then dividing the total by 10. This [indicator](../i/indicator.md) helps traders to identify the direction of the current [trend](../t/trend.md), providing a smoothed line that represents the average price over the specified period. Below, we delve into the details of the 10-Day Moving Average, shedding light on its importance, calculation, applications, and how it fits into various [trading strategies](../t/trading_strategies.md).
 
+{% include indicator_chart.html id="sma" length="10" %}
+
 ## Calculation of the 10-Day Moving Average
 
 The formula for calculating the 10-Day Moving Average is straightforward. The basic steps are:
@@ -9,6 +11,7 @@ The formula for calculating the 10-Day Moving Average is straightforward. The ba
 1. **Sum of Closing Prices:**
  Collect the closing prices of the [security](../s/security.md) for the last 10 trading days.
 
+ <!-- formula-chart: sma -->
  \[
  \text{Sum} = P_1 + P_2 + P_3 + \cdots + P_{10}
  \]
@@ -16,6 +19,7 @@ The formula for calculating the 10-Day Moving Average is straightforward. The ba
 2. **Averaging:**
  Divide the sum obtained above by 10 to get the average.
 
+ <!-- formula-chart: sma -->
  \[
  \text{10-DMA} = \frac{\text{Sum}}{10}
  \]

@@ -7,12 +7,17 @@
 On-Balance [Volume](../v/volume.md) (OBV) is a straightforward yet powerful [indicator](../i/indicator.md) that measures cumulative [volume](../v/volume.md) by adding the day's [volume](../v/volume.md) when the price closes up and subtracting it when the price closes down. OBV helps traders gauge whether [volume](../v/volume.md) is increasing or decreasing relative to price movements.
 
 ### Calculation:
+<!-- formula-chart: OnBalanceVolume -->
+
 \[ OBV = OBV_{\text{previous}} + \begin{cases}
  \text{[Volume](../v/volume.md),} & \text{if } \text{Close}_{\text{today}} > \text{Close}_{\text{yesterday}} \\
  -\text{[Volume](../v/volume.md),} & \text{if } \text{Close}_{\text{today}} < \text{Close}_{\text{yesterday}} \\
  0, & \text{if } \text{Close}_{\text{today}} = \text{Close}_{\text{yesterday}}
  \end{cases}
 \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 
 ### Interpretation:
 - **Bullish Signal:** OBV rises when the price rises, indicating that [volume](../v/volume.md) is confirming the [uptrend](../u/uptrend.md).
@@ -49,7 +54,17 @@ The Accumulation/[Distribution](../d/distribution.md) Line (A/D Line) is built u
 Developed by Marc Chaikin, the Chaikin [Money Flow](../m/money_flow.md) (CMF) measures the [money flow](../m/money_flow.md) [volume](../v/volume.md) over a specific period, usually 21 days. It is a [momentum](../m/momentum.md) [indicator](../i/indicator.md) that assesses the buying and selling pressure.
 
 ### Calculation:
-\[ \text{CMF} = \frac{\text{Sum of } \left[ \left( \left( \text{Close} - \text{Low} \right) - (\text{High} - \text{Close}) \right) / (\text{High} - \text{Low}) \times \text{[Volume](../v/volume.md)} \right]}{\text{Sum of [Volume](../v/volume.md) over period}} \]
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF}_t=\frac{\sum_{i=t-n+1}^{t}m_i V_i}{\sum_{i=t-n+1}^{t}V_i} \]
+
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ m_i=\begin{cases}(2C_i-H_i-L_i)/(H_i-L_i)& H_i>L_i \\ 0&H_i=L_i\end{cases} \]
+
+Here \(H_i,L_i,C_i,V_i\) are the high, low, close and volume.
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 ### Interpretation:
 - **Positive CMF:** Indicates strong buying pressure.
@@ -77,11 +92,14 @@ The Negative [Volume](../v/volume.md) [Index](../i/index_instrument.md) (NVI) fo
 
 ### Calculation:
 The NVI is calculated with adjustments only on days when the [volume](../v/volume.md) drops from the previous day:
+<!-- formula-chart: NegativeVolumeIndex -->
+
 \[ \text{NVI}_{\text{today}} = \begin{cases}
- \text{NVI}_{\text{previous}} + \left( \frac{\text{Close}_{\text{today}} - \text{Close}_{\text{previous}}}{\text{Close}_{\text{previous}}} \times \text{NVI}_{\text{previous}} \right) & \text{if [volume](../v/volume.md) decreases} \\
- \text{NVI}_{\text{previous}} & \text{if [volume](../v/volume.md) does not decrease}
- \end{cases}
-\]
+ \text{NVI}_{\text{previous}} + \left( \frac{\text{Close}_{\text{today}} - \text{Close}_{\text{previous}}}{\text{Close}_{\text{previous}}} \times \text{NVI}_{\text{previous}} \right) & \text{if volume decreases} \\
+ \text{NVI}_{\text{previous}} & \text{if volume does not decrease}
+ \end{cases} \]
+
+{% include indicator_chart.html id="NegativeVolumeIndex" %}
 
 ### Interpretation:
 - **Rising NVI:** Indicates that price increases are being driven on low-[volume](../v/volume.md) days, suggesting the involvement of [smart money](../s/smart_money.md).
@@ -93,11 +111,14 @@ The Positive [Volume](../v/volume.md) [Index](../i/index_instrument.md) (PVI) is
 
 ### Calculation:
 The PVI adjust only on days when the [volume](../v/volume.md) increases:
+<!-- formula-chart: PositiveVolumeIndex -->
+
 \[ \text{PVI}_{\text{today}} = \begin{cases}
- \text{PVI}_{\text{previous}} + \left( \frac{\text{Close}_{\text{today}} - \text{Close}_{\text{previous}}}{\text{Close}_{\text{previous}}} \times \text{PVI}_{\text{previous}} \right) & \text{if [volume](../v/volume.md) increases} \\
- \text{PVI}_{\text{previous}} & \text{if [volume](../v/volume.md) does not increase}
- \end{cases}
-\]
+ \text{PVI}_{\text{previous}} + \left( \frac{\text{Close}_{\text{today}} - \text{Close}_{\text{previous}}}{\text{Close}_{\text{previous}}} \times \text{PVI}_{\text{previous}} \right) & \text{if volume increases} \\
+ \text{PVI}_{\text{previous}} & \text{if volume does not increase}
+ \end{cases} \]
+
+{% include indicator_chart.html id="PositiveVolumeIndex" %}
 
 ### Interpretation:
 - **Rising PVI:** Suggests that price movements are strong and supported by high volumes.
@@ -120,10 +141,15 @@ The [Volume Oscillator](../v/volume_oscillator.md) employs the relationship betw
 Developed by Stephen Klinger, the [Klinger Oscillator](../k/klinger_oscillator.md) aims to show long-term [money flow](../m/money_flow.md) trends while remaining sensitive enough to detect short-term fluctuations.
 
 ### Calculation:
-\[ KO = EMA_{34}(\text{[Volume](../v/volume.md)} \times \text{T}) - EMA_{55}(\text{[Volume](../v/volume.md)} \times \text{T}) \]
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{KVO}_t=\operatorname{EMA}_{34}(\mathrm{VF})_t-\operatorname{EMA}_{55}(\mathrm{VF})_t \]
 
-Where:
-\[ \text{T} = \left( 2 \times (\text{Close} - \text{Low} - \text{High})) / (\text{High} - \text{Low}) \right) \]
+\(V_t\) is candle volume, \(\mathrm{DM}_t=H_t-L_t\) is its range, and \(\mathrm{CM}_t\) is the cumulative range. \(T_t\) follows the change in \(H_t+L_t+C_t\), keeping its previous value on ties. [Volume force definition](../k/klinger_volume_oscillator.md)
+
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{VF}_t=100\cdot V_t\cdot\left|2\cdot\frac{\mathrm{DM}_t}{\mathrm{CM}_t}-1\right|\cdot T_t \]
+
+{% include indicator_chart.html id="KlingerRangeVolume" %}
 
 ### Interpretation:
 - **Bullish Klinger:** When the [Klinger Oscillator](../k/klinger_oscillator.md) is positive and rising, it indicates [money flow](../m/money_flow.md) is entering the [market](../m/market.md).

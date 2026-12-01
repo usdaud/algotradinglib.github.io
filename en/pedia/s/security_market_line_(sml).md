@@ -6,7 +6,10 @@ The [Security](../s/security.md) [Market](../m/market.md) Line (SML) is a graphi
 
 The [Security](../s/security.md) [Market](../m/market.md) Line is a plot of the expected returns of assets as a function of their [beta](../b/beta.md) coefficients, which measure each [asset](../a/asset.md)'s [volatility](../v/volatility.md) relative to the [market](../m/market.md). The equation for the SML is based on the CAPM formula:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) of the [asset](../a/asset.md).
@@ -40,7 +43,14 @@ Where:
 **1. Performance Evaluation**:
  - **[Jensen's Alpha](../j/jensen's_alpha.md)**: Investors and analysts often use the SML to evaluate investment performance. [Jensen's Alpha](../j/jensen's_alpha.md), a measure of [risk](../r/risk.md)-adjusted performance, is derived from the CAPM equation and indicates whether an [asset](../a/asset.md) has outperformed or underperformed the [market](../m/market.md), given its [beta](../b/beta.md).
 
+<!-- formula-chart: capm-alpha -->
+
  \[ \alpha_i = E(R_i) - [R_f + \beta_i (E(R_m) - R_f)] \]
+
+Enter the asset return you expect in the asset return field to compare that estimate with the required CAPM return.
+
+{% include formula_chart.html id="capm-alpha" %}
+
 
  A positive [alpha](../a/alpha.md) suggests outperformance, while a negative [alpha](../a/alpha.md) indicates underperformance.
 

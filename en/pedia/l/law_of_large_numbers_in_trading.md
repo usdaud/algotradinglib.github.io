@@ -12,7 +12,11 @@ The Weak Law of Large Numbers states that, for a sequence of independent, identi
 
 Formally, if \(X_1, X_2, \ldots, X_n\) are i.i.d. [random variables](../r/random_variables.md) with [expected value](../e/expected_value.md) \(E[X_i] = \mu\), then for any \(\varepsilon > 0\):
 
-\[ \lim_{n \to \infty} P\left(\left| \frac{1}{n} \sum_{i=1}^n X_i - \mu \right| < \varepsilon \right) = 1. \]
+<!-- formula-chart: bernoulli-frequency-convergence -->
+
+\[ \lim_{n \to \infty} P\left(\left| \frac{1}{n} \sum_{i=1}^n X_i - \mu \right| < \varepsilon \right) = 1 \]
+
+{% include formula_chart.html id="bernoulli-frequency-convergence" %}
 
 ### Strong Law of Large Numbers (SLLN)
 
@@ -20,7 +24,9 @@ The Strong Law of Large Numbers strengthens the convergence by stating that the 
 
 Formally, if \(X_1, X_2, \ldots, X_n\) are i.i.d. [random variables](../r/random_variables.md) with [expected value](../e/expected_value.md) \(E[X_i] = \mu\), then:
 
-\[ P\left(\lim_{n \to \infty} \frac{1}{n} \sum_{i=1}^n X_i = \mu \right) = 1. \]
+<!-- formula-chart: bernoulli-frequency-convergence -->
+
+\[ P\left(\lim_{n \to \infty} \frac{1}{n} \sum_{i=1}^n X_i = \mu \right) = 1 \]
 
 Both forms underscore the idea that as the sample size \(n\) increases, the sample mean gets closer to the true mean \(\mu\).
 

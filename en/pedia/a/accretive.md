@@ -30,7 +30,7 @@ The primary metric for measuring the [accretion](../a/accretion.md) is the [Earn
 
 \[ [Accretion](../a/accretion.md) = \frac{New EPS - Old EPS}{Old EPS} \]
 
-If the result is positive, the [transaction](../t/transaction.md) is accretive.
+For positive pre-acquisition EPS, a positive result indicates accretion. If pre-acquisition EPS is zero or negative, compare the two EPS values directly.
 
 ## Role in Algorithmic Trading
 

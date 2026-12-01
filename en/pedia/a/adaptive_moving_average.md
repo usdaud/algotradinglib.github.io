@@ -8,7 +8,9 @@ The Adaptive Moving Average (AMA), also known as the Kaufman Adaptive Moving Ave
 
 One of the cornerstone elements of AMA is the [Efficiency Ratio](../e/efficiency_ratio.md) (ER), which quantifies the relative [efficiency](../e/efficiency.md) of price movement in a given period and helps in adapting the smoothing [factor](../f/factor.md). The [Efficiency Ratio](../e/efficiency_ratio.md) is calculated using the formula:
 
-\[ ER = \frac{\text{Change}}{\text{[Volatility](../v/volatility.md)}} \]
+<!-- formula-chart: kaufman-average-step -->
+
+\[ \mathrm{ER}_t=\frac{|C_t-C_{t-n}|}{\sum_{i=0}^{n-1}|C_{t-i}-C_{t-i-1}|} \]
 
 Where:
 - **Change** is the absolute [value](../v/value.md) of the difference between the current price and the price n periods ago.
@@ -18,25 +20,39 @@ The ER ranges from 0 to 1:
 - A high ER (near 1) indicates strong trending conditions where prices are consistently moving in one direction.
 - A low ER (near 0) indicates choppy or sideways [market](../m/market.md) conditions with less directional movement.
 
+Here \(n\) is the number of price changes, \(f\) and \(s\) are the fast and slow periods and \(C_t\) is the close. When the price path is flat, set the efficiency ratio to zero. The historical chart initializes the average at the close at index \(n\), counting the first candle as index zero.
+
 ### Smoothing Constant (SC)
 
 In [order](../o/order.md) to adjust the AMA, the ER is used to modify the Smoothing Constant (SC), which essentially determines the rate at which the moving average responds to price changes. The formula for SC is:
 
-\[ SC_{t} = [ER \times (FastestPeriod - SlowestPeriod) + SlowestPeriod]^2 \]
+<!-- formula-chart: kaufman-average-step -->
+
+\[ \mathrm{SC}_t=\bigl[a_s+\mathrm{ER}_t(a_f-a_s)\bigr]^2 \]
 
 Typically, the fastest and slowest periods are set to values such as 2 and 30, respectively, but these can be adjusted according to the [trader](../t/trader.md)’s preferences.
+
+<!-- formula-chart: kaufman-average-step -->
+
+\[ a_f=\frac{2}{f+1},\qquad a_s=\frac{2}{s+1} \]
 
 ### AMA Calculation
 
 Once the ER and SC are determined, the final step is to calculate the Adaptive Moving Average itself, using the formula:
 
-\[ AMA_{t} = AMA_{t-1} + SC_{t} \times (Price_{t} - AMA_{t-1}) \]
+<!-- formula-chart: KaufmanAdaptiveMovingAverage -->
+
+\[ \mathrm{KAMA}_t=\mathrm{KAMA}_{t-1}+\mathrm{SC}_t(C_t-\mathrm{KAMA}_{t-1}) \]
 
 Where:
-- **AMA\(_{t}\)** is the Adaptive Moving Average at time \( t \)
-- **AMA\(_{t-1}\)** is the Adaptive Moving Average at time \( t-1 \)
+- **\(\mathrm{KAMA}_t\)** is the Adaptive Moving Average at time \( t \)
+- **\(\mathrm{KAMA}_{t-1}\)** is the Adaptive Moving Average at time \( t-1 \)
 - **Price\(_{t}\)** is the [asset](../a/asset.md)’s price at time \( t \)
 - **SC\(_{t}\)** is the Smoothing Constant at time \( t \)
+
+{% include indicator_chart.html id="KaufmanAdaptiveMovingAverage" %}
+
+{% include formula_chart.html id="kaufman-average-step" %}
 
 ## Advantages of AMA
 
@@ -63,22 +79,27 @@ Despite its advantages, the AMA has its own set of limitations. The primary draw
 Here is a basic implementation of the Adaptive Moving Average in Python:
 
 ```python
-[import](../i/import.md) numpy as np
+import numpy as np
 
-def AMA(prices, period_fast=2, period_slow=30):
-    n = len(prices)
-    ama = np.zeros(n)
-    change = np.abs(prices - np.roll(prices, period_fast))
-    [volatility](../v/volatility.md) = np.sum(np.abs(prices - np.roll(prices, 1)))
-    er = change / [volatility](../v/volatility.md)
+def AMA(prices, efficiency_period=10, period_fast=2, period_slow=30):
+    prices = np.asarray(prices, dtype=float)
+    if min(efficiency_period, period_fast, period_slow) < 1:
+        raise ValueError("Periods must be positive")
+    ama = np.full(prices.size, np.nan)
+    if prices.size <= efficiency_period:
+        return ama
 
-    sc = (er * (2 / (period_fast + 1) - 2 / (period_slow + 1)) + 2 / (period_slow + 1)) ** 2
-    ama[0] = prices[0]
+    fast = 2 / (period_fast + 1)
+    slow = 2 / (period_slow + 1)
+    ama[efficiency_period] = prices[efficiency_period]
+    for index in range(efficiency_period + 1, prices.size):
+        window = prices[index - efficiency_period:index + 1]
+        path = np.abs(np.diff(window)).sum()
+        efficiency = abs(window[-1] - window[0]) / path if path else 0.0
+        smoothing = (slow + efficiency * (fast - slow)) ** 2
+        ama[index] = ama[index - 1] + smoothing * (prices[index] - ama[index - 1])
+    return ama
 
-    for i in [range](../r/range.md)(1, n):
-        ama[i] = ama[i - 1] + sc[i] * (prices[i] - ama[i - 1])
-
-    [return](../r/return.md) ama
 
 prices = np.array([1, 2, 2.5, 2, 1.5, 2.2, 2.8, 3.0, 3.2, 3.6, 3.9, 3.7, 3.8])
 ama_values = AMA(prices)

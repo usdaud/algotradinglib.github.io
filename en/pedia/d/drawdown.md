@@ -6,11 +6,19 @@ Drawdown is a fundamental metric in the realms of [finance](../f/finance.md) and
 
 In its simplest form, a drawdown is defined as the percentage decrease from the highest [equity](../e/equity.md) [value](../v/value.md) (peak) to the lowest point ([trough](../t/trough.md)) before a new high is reached. It is usually expressed as a percentage. The formula for calculating drawdown is:
 
-\[ \text{Drawdown} = \frac{\text{Peak Value} - \text{[Trough](../t/trough.md) [Value](../v/value.md)}}{\text{Peak [Value](../v/value.md)}} \times 100 \]
+\[ \text{Drawdown} = \frac{\text{Peak Value} - \text{Trough Value}}{\text{Peak Value}} \]
 
 For example, if an investment of $1,000 grows to $1,200 and then falls to $900 before rising again, the drawdown is:
 
-\[ \text{Drawdown} = \frac{1200 - 900}{1200} \times 100 = 25\% \]
+\[ \text{Drawdown} = \frac{1200 - 900}{1200} = 0.25 = 25\% \]
+
+The chart compares each closing price \(C_t\) with the highest close in the last \(n\) candles, including the current one. It uses the candles available so far at the start of the history.
+
+<!-- formula-chart: RollingDrawdown -->
+
+\[ \mathrm{DD}_t = 1 - \frac{C_t}{\max_{0\le i<n} C_{t-i}} \]
+
+{% include indicator_chart.html id="RollingDrawdown" %}
 
 ## Types of Drawdown
 

@@ -50,9 +50,13 @@ This metric does not account for changes in [market price](../m/market_price.md)
 
 For callable bonds, YTC is another important [yield](../y/yield.md) measure that calculates the [return](../r/return.md) if the [bond](../b/bond.md) is called before the [maturity date](../m/maturity_date.md). This occurs when the [issuer](../i/issuer.md) buys back the [bond](../b/bond.md) at a set call price earlier than the [maturity date](../m/maturity_date.md).
 
-\[ \text{YTC} = \sum_{t=1}^{C} \frac{C}{(1 + YTC)^t} + \frac{Call \ [Value](../v/value.md)}{(1 + YTC)^C} \]
+<!-- formula-chart: call-date-yield -->
 
-Where \( C \) is the call date (years).
+\[ 0=-P+\sum_{t=1}^{n_c}\frac{C}{(1+y_c)^t}+\frac{F_c}{(1+y_c)^{n_c}} \]
+
+{% include formula_chart.html id="call-date-yield" model="periodic-irr" inputs='{"cashFlows":"-1000\n50\n50\n50\n50\n1100"}' %}
+
+Here \(C\) is the annual coupon, \(n_c\) the number of years to call, \(F_c\) the call price and \(y_c\) the yield to call.
 
 ### Yield to Worst (YTW)
 
@@ -86,11 +90,15 @@ Imagine a [bond](../b/bond.md) with:
 - Annual coupon [payment](../p/payment.md) = $50
 - Years to [maturity](../m/maturity.md) = 5
 
-To find the YTM, you need to solve for \( r \) in the following equation:
+To find the YTM, you need to solve for \(y\) in the following equation:
 
-\[ 950 = \sum_{t=1}^{5} \frac{50}{(1 + r)^t} + \frac{1000}{(1 + r)^5} \]
+<!-- formula-chart: worked-yield-maturity -->
 
-Using calculator or software, the result is around 5.65%.
+\[ 0=-950+\sum_{t=1}^{5}\frac{50}{(1+y)^t}+\frac{1000}{(1+y)^5} \]
+
+{% include formula_chart.html id="worked-yield-maturity" model="periodic-irr" inputs='{"cashFlows":"-950\n50\n50\n50\n50\n1050"}' %}
+
+Using calculator or software, the result is around 6.1932%.
 
 ### Using Financial Calculators and Software
 

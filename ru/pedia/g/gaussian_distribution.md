@@ -13,7 +13,10 @@
 ### Функция плотности вероятности (PDF)
 Функция плотности вероятности гауссовского распределения задаётся формулой:
 
+<!-- formula-chart: normal-density -->
 \[ f(x|\mu, \sigma) = \frac{1}{\sigma \sqrt{2\pi}} e^{-\frac{1}{2} \left( \frac{x-\mu}{\sigma} \right)^2} \]
+
+{% include formula_chart.html id="normal-density" %}
 
 Эта функция описывает вероятность различных исходов.
 

@@ -7,7 +7,12 @@
 ### 1.1 Linear Regression
 [Linear regression](../l/linear_regression.md) is a fundamental statistical technique that models the relationship between a dependent variable (crop [yield](../y/yield.md)) and one or more independent variables (such as rainfall, temperature, and soil quality). The [linear regression](../l/linear_regression.md) equation takes the form:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ Y = \beta_0 + \beta_1X_1 + \beta_2X_2 +... + \beta_nX_n + \epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 Where:
 - \(Y\) is the [yield](../y/yield.md).
@@ -26,6 +31,8 @@ Disadvantages:
 
 ### 1.2 Multiple Regression
 [Multiple](../m/multiple.md) regression extends the basic [linear regression](../l/linear_regression.md) to include [multiple](../m/multiple.md) independent variables. This technique is particularly useful when crop [yield](../y/yield.md) is influenced by several factors simultaneously. The equation is an extension of the [linear regression](../l/linear_regression.md) model:
+
+<!-- formula-chart: factor-linear-prediction -->
 
 \[ Y = \beta_0 + \beta_1X_1 + \beta_2X_2 +... + \beta_nX_n + \epsilon \]
 
@@ -47,7 +54,12 @@ ARIMA models are used for analyzing and [forecasting](../f/forecasting.md) time-
 
 The general form of the ARIMA model is:
 
-\[ Y_t = c + \phi_1Y_{t-1} + \phi_2Y_{t-2} +... + \phi_pY_{t-p} + \theta_1 \epsilon_{t-1} + \theta_2 \epsilon_{t-2} +... + \theta_q \epsilon_{t-q} + \epsilon_t \]
+<!-- formula-chart: ArimaForecast -->
+\[Z_t=c+\sum_{i=1}^{p}\phi_i Z_{t-i}+\sum_{j=1}^{q}\theta_j\epsilon_{t-j}+\epsilon_t\]
+
+Here \(Z_t\) is the series after \(d\) differences. The example applies this recurrence to daily BTC/USD closing prices.
+
+{% include indicator_chart.html id="ArimaForecast" %}
 
 Where:
 - \(Y_t\) is the [yield](../y/yield.md) at time \(t\).

@@ -4,24 +4,17 @@ The Rolling [Sharpe Ratio](../s/sharpe_ratio.md) is a dynamic measure used in [q
 
 ### Definition and Calculation
 
-The [Sharpe Ratio](../s/sharpe_ratio.md) is defined as:
+For each candle, divide its closing price by the previous close and subtract one to get the simple return. Subtract the risk-free return for the same day to get excess return `e`.
 
-\[ \text{[Sharpe Ratio](../s/sharpe_ratio.md)} = \frac{E[R - R_f]}{\sigma} \]
+\[ e_t = \frac{C_t}{C_{t-1}} - 1 - r_{\text{daily}} \]
 
-where:
-- \( R \) is the [return](../r/return.md) of the [asset](../a/asset.md) or portfolio,
-- \( R_f \) is the [risk](../r/risk.md)-free rate,
-- \( E[R - R_f] \) is the expected [excess return](../e/excess_return.md) over the [risk](../r/risk.md)-free rate,
-- \( \sigma \) is the [standard deviation](../s/standard_deviation.md) of excess returns.
+<!-- formula-chart: RollingSharpeRatio -->
 
-The Rolling [Sharpe Ratio](../s/sharpe_ratio.md) adapts this formula into a rolling framework. If we denote the [return](../r/return.md) series by \( r_t \), the [risk](../r/risk.md)-free rate by \( r_{f,t} \), and a window period by \( n \), the Rolling [Sharpe Ratio](../s/sharpe_ratio.md) at time \( t \) can be formulated as:
+\[ \text{Rolling Sharpe} = \frac{\operatorname{mean}(e_1,\ldots,e_n)}{\operatorname{sampleStdDev}(e_1,\ldots,e_n)} \]
 
-\[ RS_t = \frac{\mu_t}{\sigma_t} \]
+The window contains the last `n` returns, including the current one. The sample standard deviation uses `n − 1`. The chart uses BTC/USD daily closes and converts the annual effective rate `r_annual` with `r_daily = (1 + r_annual)^(1/365) − 1`. The result is the daily ratio.
 
-where:
-- \( RS_t \) is the Rolling [Sharpe Ratio](../s/sharpe_ratio.md) at time \( t \),
-- \( \mu_t \) is the mean [excess return](../e/excess_return.md) over the [risk](../r/risk.md)-free rate calculated over the window from \( t-n \) to \( t \),
-- \( \sigma_t \) is the [standard deviation](../s/standard_deviation.md) of excess returns over the same window from \( t-n \) to \( t \).
+{% include indicator_chart.html id="RollingSharpeRatio" %}
 
 ### Implementation Steps
 

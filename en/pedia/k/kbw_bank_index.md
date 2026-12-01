@@ -27,7 +27,13 @@ The KBW [Bank](../b/bank.md) [Index](../i/index_instrument.md) is a modified [ca
 
 The formula used to calculate the [index](../i/index_instrument.md) can be simplified as follows:
 
-\[ \text{KBW Bank Index} = \frac{\sum (\text{Market Cap of Components} \times \text{Adjustment [Factor](../f/factor.md)})}{ \text{[Index](../i/index_instrument.md) Divisor}} \]
+<!-- formula-chart: divisor-weighted-index -->
+
+\[ \mathrm{BKX}=\frac{\sum_{i=1}^{n}P_i q_i}{D} \]
+
+{% include formula_chart.html id="divisor-weighted-index" %}
+
+Enter the adjusted index shares used for each security. The calculator starts with illustrative prices and factors. [Index methodology](https://indexes.nasdaq.com/docs/Methodology_BKX.pdf)
 
 Where:
 - The [Market](../m/market.md) Cap of Components is the total [market value](../m/market_value.md) of the outstanding [shares](../s/shares.md) of the [index](../i/index_instrument.md) member companies.

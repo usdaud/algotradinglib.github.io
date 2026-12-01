@@ -20,7 +20,8 @@ Dividends are payments made by a [corporation](../c/corporation.md) to its share
 
 The formula for calculating total [return](../r/return.md) is relatively straightforward, but it does require all the components to be quantified. The formula is:
 
-\[ \text{Total Return} = \frac{\text{(Ending Value - Starting Value) + [Income](../i/income.md)}}{\text{Starting [Value](../v/value.md)}} \]
+<!-- formula-chart: holding-period-return -->
+\[ R_{\mathrm{total}}=\frac{V_{\mathrm{end}}-V_{\mathrm{start}}+D}{V_{\mathrm{start}}} \]
 
 Where:
 - Ending [Value](../v/value.md) is the [value](../v/value.md) of the investment at the end of the period.
@@ -29,7 +30,10 @@ Where:
 
 For example, suppose you bought a stock for $100, received $5 in dividends, and sold it for $120 after a year. Your total [return](../r/return.md) would be calculated as follows:
 
-\[ \text{Total [Return](../r/return.md)} = \frac{(120 - 100) + 5}{100} = \frac{25}{100} = 0.25 \text{ or 25\%} \]
+<!-- formula-chart: holding-period-return -->
+\[ R_{\mathrm{total}}=\frac{120-100+5}{100}=25\% \]
+
+{% include formula_chart.html id="holding-period-return" %}
 
 ## Importance in Portfolio Management
 

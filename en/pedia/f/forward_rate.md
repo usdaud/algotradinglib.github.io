@@ -4,18 +4,15 @@ In the world of [finance](../f/finance.md), understanding and predicting [intere
 
 ## Calculation of Forward Rate
 
-The forward rate can be calculated using the [spot rate](../s/spot_rate.md) and the [yield curve](../y/yard.md). The [spot rate](../s/spot_rate.md) is the [interest rate](../i/interest_rate.md) for a [loan](../l/loan.md) at a particular point in time. The [yield curve](../y/yard.md), meanwhile, plots the yields of bonds with equal [credit](../c/credit.md) quality but differing [maturity](../m/maturity.md) dates.
+Let \(z_1\) and \(z_2\) be the annually compounded spot rates to maturities \(t_1\) and \(t_2\), with \(t_2>t_1\). The implied forward rate is an annual rate for the interval between those maturities.
 
-To calculate the forward rate, the following formula is typically used:
+<!-- formula-chart: implied-forward-rate -->
 
-\[ 1 + f = \left(\frac{(1 + r_2)^t_2}{(1 + r_1)^t_1}\right)^{\frac{1}{t_2 - t_1}} \]
+\[ f_{t_1,t_2}=\left(\frac{(1+z_2)^{t_2}}{(1+z_1)^{t_1}}\right)^{1/(t_2-t_1)}-1 \]
 
-Where:
-- \( f \) is the forward rate.
-- \( r_1 \) is the [spot rate](../s/spot_rate.md) for the initial period.
-- \( r_2 \) is the [spot rate](../s/spot_rate.md) for the endpoint of the future period.
-- \( t_1 \) is the time in years to the beginning of the forward period.
-- \( t_2 \) is the time in years to the end of the forward period.
+The calculator starts with a one-year spot rate of 3% and a two-year spot rate of 4%. The implied annual rate for the second year is about 5.00971%.
+
+{% include formula_chart.html id="implied-forward-rate" %}
 
 ## Forward Rate Agreements (FRAs)
 

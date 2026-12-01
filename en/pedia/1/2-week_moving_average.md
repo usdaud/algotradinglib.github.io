@@ -2,24 +2,30 @@
 
 The 2-Week Moving Average (2WMA) is a form of the moving average primarily used in [financial markets](../f/financial_market.md) to analyze and smooth out the price data over a two-week period. This specific short-term moving average helps traders and analysts to detect trends, make predictions, and execute trades based on the recent [market](../m/market.md) [momentum](../m/momentum.md). Here's a deep dive into what the 2-Week Moving Average entails and how it is utilized in [algorithmic trading](../a/algorithmic_trading.md).
 
+{% include indicator_chart.html id="sma" length="14" %}
+
 ## Concept and Calculation
 
 ### Definition
-The 2-Week Moving Average is the [arithmetic mean](../a/arithmetic_mean.md) of the closing prices for a [security](../s/security.md) over the past two weeks.
+The 2-week moving average uses the closing observations recorded during two weeks. The example uses a daily series with one closing price per calendar day, giving 14 observations. For a market with closures, count the trading sessions in the two-week window.
 
 ### Formula
-\[
-2WMA = \frac{P_1 + P_2 +... + P_{14}}{14}
-\]
+<!-- formula-chart: sma -->
+
+\[ \mathrm{SMA}_{14,t}=\frac1{14}\sum_{j=0}^{13}P_{t-j} \]
 where \(P\) represents the closing price of the [security](../s/security.md).
 
 ### Example Calculation
 If the closing prices for the last 14 days are:
+<!-- formula-chart: moving-average-sample -->
+
 \[ 100, 102, 101, 103, 104, 106, 107, 108, 110, 112, 113, 115, 117, 118 \]
 Then the 2WMA is calculated as:
-\[
-2WMA = \frac{100 + 102 + 101 + 103 + 104 + 106 + 107 + 108 + 110 + 112 + 113 + 115 + 117 + 118}{14} = \frac{1426}{14} = 101.86
-\]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \mathrm{SMA}_{14,14}=\frac{1516}{14}\approx108.29 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[100,102,101,103,104,106,107,108,110,112,113,115,117,118],"sampleAverageLength":14,"sampleAverageKind":"sampleSimpleAverage","observationNumber":14}' %}
 
 ## Application in Trading
 

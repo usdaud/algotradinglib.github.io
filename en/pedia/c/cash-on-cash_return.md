@@ -27,7 +27,9 @@ Consider a property with the following financial details:
 
 The Annual Pre-Tax [Cash Flow](../c/cash_flow.md) would be:
 \[ \text{Annual Pre-Tax Cash Flow} = \text{Annual rental income} - \text{Annual operating expenses} - \text{Annual [debt service](../d/debt_service.md)} \]
-\[ = \$60,000 - \$10,000 - \$30,000 = \$20,000 \]
+<!-- formula-inputs: {"inputs":{"R":60000,"O":10000,"D":30000}} -->
+
+\[ CF=R-O-D \]
 
 The Total Cash Invested is the [down payment](../d/down_payment.md) of $100,000.
 

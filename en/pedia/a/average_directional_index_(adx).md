@@ -13,23 +13,65 @@ When combined, the ADX, +DI, and -DI provide a comprehensive view of [market](..
 
 ### Calculating the ADX
 
-1. **Calculate True [Range](../r/range.md) (TR)**: The TR for each period is the greatest of the following:
- - Current High minus Current Low
- - Absolute [value](../v/value.md) of Current High minus Previous Close
- - Absolute [value](../v/value.md) of Current Low minus Previous Close
+Let \(H_t\), \(L_t\), and \(C_t\) denote each candle’s high, low, and close. Calculate true range and the upward and downward changes for candles with a previous close.
 
-2. **Calculate the Directional Movement (+DM and -DM)**:
- - +DM equals Current High minus Previous High, if Current High minus Previous High is greater than Current Low minus Previous Low. Otherwise, +DM is zero.
- - -DM equals Previous Low minus Current Low, if Previous Low minus Current Low is greater than Current High minus Previous High. Otherwise, -DM is zero.
+<!-- formula-chart: DirectionalIndex -->
 
-3. **Smooth the TR, +DM, and -DM values** typically over a 14-day period.
+\[
+\begin{aligned}
+\mathrm{TR}_t &= \max(H_t-L_t,\lvert H_t-C_{t-1}\rvert,\lvert L_t-C_{t-1}\rvert) \\
+u_t &= H_t-H_{t-1} \\
+d_t &= L_{t-1}-L_t
+\end{aligned}
+\]
 
-4. **Calculate the +DI and -DI** by dividing the smoothed +DM and -DM by the smoothed TR.
+Only the larger positive change contributes to directional movement. If the changes are equal, both components are zero.
 
-5. **Calculate the Directional Movement [Index](../i/index_instrument.md) (DX)**:
- - DX = ABS(+DI - -DI) / (+DI + -DI) * 100
+<!-- formula-chart: DirectionalIndex -->
 
-6. **Calculate the ADX** by smoothing the DX values, usually with a 14-bar Moving Average.
+\[
+\mathrm{DM}^+_t=\begin{cases}u_t&u_t>\max(0,d_t)\\0&\text{otherwise}\end{cases},
+\qquad
+\mathrm{DM}^-_t=\begin{cases}d_t&d_t>\max(0,u_t)\\0&\text{otherwise}\end{cases}
+\]
+
+Apply Wilder’s smoothing to each of \(X=\mathrm{TR},\mathrm{DM}^+,\mathrm{DM}^-\). Start with the sum of the first \(n-1\) values and apply the recurrence from the \(n\)-th value. The usual period is 14 candles.
+
+<!-- formula-chart: DirectionalIndex -->
+
+\[
+S_t(X)=S_{t-1}(X)-\frac{S_{t-1}(X)}{n}+X_t
+\]
+
+Divide each smoothed directional movement by the smoothed true range to obtain \(\mathrm{DI}^+\) and \(\mathrm{DI}^-\). If the smoothed range is zero, both indices are set to zero.
+
+<!-- formula-chart: DirectionalIndex -->
+
+\[
+\mathrm{DI}^+_t=100\cdot\frac{S_t(\mathrm{DM}^+)}{S_t(\mathrm{TR})},
+\qquad
+\mathrm{DI}^-_t=100\cdot\frac{S_t(\mathrm{DM}^-)}{S_t(\mathrm{TR})}
+\]
+
+Compute DX from the two dimensionless indices. When their sum is zero, carry forward the previous DX, starting at zero.
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{DX}_t=100\cdot\frac{\lvert\mathrm{DI}^+_t-\mathrm{DI}^-_t\rvert}{\mathrm{DI}^+_t+\mathrm{DI}^-_t}
+\]
+
+The first ADX is the average of the first \(n\) DX values. Update it using Wilder’s smoothing for each subsequent value. [TA-Lib ADX formula](https://ta-lib.org/functions/adx.html)
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{ADX}_t=\frac{(n-1)\cdot\mathrm{ADX}_{t-1}+\mathrm{DX}_t}{n}
+\]
+
+{% include indicator_chart.html id="DirectionalIndex" %}
+
+{% include indicator_chart.html id="AverageDirectionalIndex" %}
 
 ### Interpreting the ADX
 
@@ -57,50 +99,17 @@ While the ADX is a valuable tool, it has some limitations:
 
 ### Python Example
 
-Below is a simplified Python implementation using the `pandas` library for calculating the ADX:
+This example uses `numpy` and `TA-Lib`. With a period of two, the first ADX is available on the fourth candle.
 
 ```python
-[import](../i/import.md) pandas as pd
+import numpy as np
+import talib
 
-def calculate_adx(data, period=14):
-    # Calculate True [Range](../r/range.md) (TR)
-    data['ATR'] = data['High'] - data['Low']
-    data['ATR_1'] = abs(data['High'] - data['Close'].shift(1))
-    data['ATR_2'] = abs(data['Low'] - data['Close'].shift(1))
-    data['TrueRange'] = data[['ATR', 'ATR_1', 'ATR_2']].max(axis=1)
-    
-    # Calculate +DM and -DM
-    data['+DM'] = data['High'].diff()
-    data['-DM'] = data['Low'].diff()
-    data['+DM'] = data['+DM'].apply([lambda](../l/lambda.md) x: x if x > 0 else 0)
-    data['-DM'] = data['-DM'].apply([lambda](../l/lambda.md) x: abs(x) if x < 0 else 0)
-    
-    # Smooth the True [Range](../r/range.md) and Directional Movement
-    data['smoothed_TR'] = data['TrueRange'].rolling(window=period).mean()
-    data['smoothed_+DM'] = data['+DM'].rolling(window=period).mean()
-    data['smoothed_-DM'] = data['-DM'].rolling(window=period).mean()
-    
-    # Calculate +DI and -DI
-    data['+DI'] = 100 * (data['smoothed_+DM'] / data['smoothed_TR'])
-    data['-DI'] = 100 * (data['smoothed_-DM'] / data['smoothed_TR'])
-    
-    # Calculate DX
-    data['DX'] = (abs(data['+DI'] - data['-DI']) / (data['+DI'] + data['-DI'])) * 100
-    
-    # Calculate ADX
-    data['ADX'] = data['DX'].rolling(window=period).mean()
-    
-    [return](../r/return.md) data['ADX']
-
-# Example Data
-data = pd.DataFrame{
-    'High': [1.20, 1.25, 1.30, 1.35, 1.40],
-    'Low': [1.10, 1.15, 1.18, 1.20, 1.25],
-    'Close': [1.15, 1.20, 1.25, 1.32, 1.35]
-})
-
-adx_values = calculate_adx(data)
-print(adx_values)
+high = np.array([1.20, 1.25, 1.30, 1.35, 1.40])
+low = np.array([1.10, 1.15, 1.18, 1.20, 1.25])
+close = np.array([1.15, 1.20, 1.25, 1.32, 1.35])
+adx = talib.ADX(high, low, close, timeperiod=2)
+print(adx[np.isfinite(adx)])
 ```
 
 ## Popular Tools and Platforms that Support ADX

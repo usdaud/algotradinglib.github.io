@@ -10,13 +10,17 @@ The Annualized [Rate of Return](../r/rate_of_return.md) is instrumental for inve
 
 The principle of [compound interest](../c/compound_interest_in_trading.md) is central to understanding annualized returns. [Compound interest](../c/compound_interest_in_trading.md) involves earning [interest](../i/interest.md) on both the initial [principal](../p/principal.md) and the accumulated [interest](../i/interest.md) from previous periods. The formula for [compound interest](../c/compound_interest_in_trading.md) is:
 
-\[ A = P \left(1 + \frac{r}{n}\right)^{nt} \]
+<!-- formula-chart: compound-interest -->
+
+\[ A = P \times \left(1 + \frac{r}{n}\right)^{n \times t} \]
+
+{% include formula_chart.html id="compound-interest" %}
 
 Where:
 - \( A \) = the future [value](../v/value.md) of the investment/[loan](../l/loan.md), including [interest](../i/interest.md).
 - \( P \) = the [principal](../p/principal.md) investment amount (initial [deposit](../d/deposit.md) or [loan](../l/loan.md) amount).
 - \( r \) = annual [interest rate](../i/interest_rate.md) (decimal).
-- \( n \) = number of times that [interest](../i/interest.md) is compounded per unit \( t \).
+- \( n \) = number of compounding periods per year.
 - \( t \) = time the [money](../m/money.md) is invested or borrowed for, in years.
 
 Annualized [Rate of Return](../r/rate_of_return.md) simplifies [compounding](../c/compounding.md) by determining an equivalent annual growth rate over a multi-year period.
@@ -24,6 +28,8 @@ Annualized [Rate of Return](../r/rate_of_return.md) simplifies [compounding](../
 ## Calculating Annualized Rate of Return
 
 The formula to calculate the Annualized [Rate of Return](../r/rate_of_return.md) is:
+
+<!-- formula-chart: compound-growth -->
 
 \[ \text{ARR} = \left( \frac{V_f}{V_i} \right)^{\frac{1}{n}} - 1 \]
 
@@ -35,9 +41,13 @@ Where:
 
 For example, if an initial investment of $1,000 grows to $2,000 over 5 years, the ARR calculation would be:
 
-\[ \text{ARR} = \left( \frac{2000}{1000} \right)^{\frac{1}{5}} - 1 = \left( 2 \right)^{\frac{1}{5}} - 1 \approx 0.1487 \text{ or } 14.87\% \]
+<!-- formula-chart: compound-growth -->
+
+\[ \text{ARR} = \left( \frac{2000}{1000} \right)^{\frac{1}{5}} - 1 = \left( 2 \right)^{\frac{1}{5}} - 1 \approx 0.1487\approx14.87\% \]
 
 This result implies that the investment grew at an annual rate of 14.87%, compounded each year over 5 years.
+
+{% include formula_chart.html id="compound-growth" %}
 
 ## Significance of Annualized Rate of Return in Algorithmic Trading
 

@@ -8,7 +8,17 @@ In the field of information theory, entropy is a measure of the [uncertainty](..
 
 [Joint](../j/joint.md) entropy extends the concept of entropy to a pair or set of [random variables](../r/random_variables.md). It quantifies the overall [uncertainty](../u/uncertainty_in_trading.md) within a system involving [multiple](../m/multiple.md) interacting variables. Mathematically, if we have two discrete [random variables](../r/random_variables.md), X and Y, the [joint](../j/joint.md) entropy H(X, Y) is defined as:
 
-\[ H(X, Y) = - \sum_x \sum_y P(x, y) \log P(x, y) \]
+<!-- formula-chart: RollingJointEntropy -->
+
+\[ H(X,Y)=-\sum_x\sum_y p(x,y)\log_2 p(x,y) \]
+
+Use \(0\log_2 0=0\). The joint entropy is measured in bits. Mutual information measures dependence through the marginal and joint entropies.
+
+<!-- formula-chart: RollingJointEntropy -->
+
+\[ I(X;Y)=H(X)+H(Y)-H(X,Y) \]
+
+{% include indicator_chart.html id="RollingJointEntropy" %}
 
 where \( P(x, y) \) is the [joint](../j/joint.md) [probability distribution](../p/probability_distribution.md) of X and Y.
 
@@ -18,7 +28,7 @@ In the context of trading, X and Y could represent the returns of two different 
 
 #### Portfolio Diversification
 
-One of the primary applications of [joint](../j/joint.md) entropy in trading is in [portfolio diversification](../p/portfolio_diversification.md). By assessing the [joint](../j/joint.md) entropy between different assets, traders and portfolio managers can better understand the level of [diversification](../d/diversification.md) within their portfolios. A portfolio with low [joint](../j/joint.md) entropy indicates that the assets are highly correlated, which could lead to higher [risk](../r/risk.md) since the assets may move together during [market](../m/market.md) events. Conversely, a portfolio with high [joint](../j/joint.md) entropy suggests a more diversified set of assets with lower overall [risk](../r/risk.md).
+Use mutual information to estimate dependence between the two binned returns. It is zero under independence at the population level. Joint entropy also changes with the marginal frequencies and therefore depends on how returns are binned.
 
 #### Risk Management
 
@@ -65,9 +75,13 @@ Consider a portfolio containing two assets, A and B. The [historical returns](..
 | 9 | 0.01 | 0.02 |
 | 10 | 0.03 | 0.03 |
 
-Using these returns, we can estimate the [joint](../j/joint.md) [probability distribution](../p/probability_distribution.md) and subsequently calculate the [joint](../j/joint.md) entropy. Let us assume we opt for [histogram](../h/histogram.md) estimation and divide the returns into discrete bins. After estimating the probabilities, we can compute the [joint](../j/joint.md) entropy.
+Using zero as the threshold, three days fall below zero for both assets, one day is nonnegative for A only, and six are nonnegative for both. The estimated joint entropy is about 1.29546 bits.
 
-The computed [joint](../j/joint.md) entropy provides insights into the relationship between the returns of assets A and B. A high [joint](../j/joint.md) entropy would indicate that the assets' returns are not closely related, suggesting good [diversification](../d/diversification.md) within the portfolio. On the other hand, a low [joint](../j/joint.md) entropy would imply that the returns are interdependent, indicating a need for reevaluation of the portfolio composition.
+<!-- formula-chart: joint-entropy -->
+
+\[ H(X\mid Y)=H(X,Y)-H(Y),\qquad H(Y\mid X)=H(X,Y)-H(X) \]
+
+{% include formula_chart.html id="joint-entropy" inputs='{"entropyWeights":[[3,0],[1,6]]}' %}
 
 ### Tools and Libraries for Calculating Joint Entropy
 

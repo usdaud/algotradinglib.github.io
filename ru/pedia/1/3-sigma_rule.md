@@ -25,50 +25,52 @@
 
 ### Расчет и интерпретация
 
-1. **Среднее (μ)**: среднее значение набора чисел рассчитывается как:
+Для нормального распределения с известными \(\mu\) и \(\sigma\) вероятность попадания в диапазон трёх стандартных отклонений составляет около 99,73%.
 
- \[
- \mu = \frac{1}{N} \sum_{i=1}^{N} x_i
- \]
+<!-- formula-chart: normal-sigma-range -->
 
- где \(N\) — число наблюдений, а \(x_i\) — значение i-го наблюдения.
+\[ P(\mu-3\sigma\le X\le\mu+3\sigma)=2\Phi(3)-1\approx99.73\% \]
 
-2. **Стандартное отклонение (σ)**: показывает, насколько разбросаны значения, и рассчитывается как:
+{% include formula_chart.html id="normal-sigma-range" inputs='{"distributionCenter":0,"distributionSpread":1,"sigmaDistance":3}' %}
 
- \[
- \sigma = \sqrt{\frac{1}{N-1} \sum_{i=1}^{N} (x_i - \mu)^2}
- \]
+Для наблюдаемых доходностей границы используют выборочное среднее и стандартное отклонение со знаменателем \(n-1\).
 
-3. **Диапазон трех сигм**: значения в пределах трех стандартных отклонений от среднего:
+<!-- formula-chart: sample-sigma-range -->
 
- \[
- [\mu - 3\sigma, \mu + 3\sigma]
- \]
+\[ \bar r=\frac{1}{n}\sum_{i=1}^{n}r_i \]
+
+<!-- formula-chart: sample-sigma-range -->
+
+\[ s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(r_i-\bar r)^2} \]
+
+<!-- formula-chart: sample-sigma-range -->
+
+\[ [\bar r-k s,\,\bar r+k s],\qquad k=3 \]
+
+{% include formula_chart.html id="sample-sigma-range" %}
+
+На истории BTC/USD диапазон на день \(t\) рассчитывается по \(n\) предшествующим последовательным дневным доходностям.
+
+<!-- formula-chart: RollingReturnSigmaBands -->
+
+\[ [\bar r_{t-1}-k s_{t-1},\,\bar r_{t-1}+k s_{t-1}] \]
+
+{% include indicator_chart.html id="RollingReturnSigmaBands" %}
 
 ### Пример на Python
 
-Ниже приведен простой пример расчета правила трех сигм на выборке данных:
-
-```python
+~~~python
 import numpy as np
 
-# Sample data (e.g., daily returns of a stock)
-data = [0.001, 0.002, -0.003, 0.004, -0.002, 0.0015, -0.0015, 0.0025, -0.0035, 0.002]
+returns = np.array([0.001, 0.002, -0.003, 0.004, -0.002, 0.0015, -0.0015, 0.0025, -0.0035, 0.002])
+center = np.mean(returns)
+deviation = np.std(returns, ddof=1)
+lower, upper = center - 3 * deviation, center + 3 * deviation
 
-# Calculate mean
-mean = np.mean(data)
-
-# Calculate standard deviation
-std_dev = np.std(data, ddof=1)
-
-# Calculate 3-sigma range
-lower_bound = mean - 3 * std_dev
-upper_bound = mean + 3 * std_dev
-
-print("Mean:", mean)
-print("Standard Deviation:", std_dev)
-print("3-Sigma Range:", (lower_bound, upper_bound))
-```
+print('Sample mean', center)
+print('Sample standard deviation', deviation)
+print('Three-standard-deviation range', (lower, upper))
+~~~
 
 ### Критика и ограничения
 

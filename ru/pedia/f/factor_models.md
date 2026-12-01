@@ -10,7 +10,12 @@
 
 Факторная модель обычно может быть выражена в следующей форме:
 
+<!-- formula-chart: factor-realized-return -->
+
 \[ R_i = \alpha + \beta_1 F_1 + \beta_2 F_2 +... + \beta_n F_n + \epsilon_i \]
+
+{% include formula_chart.html id="factor-realized-return" %}
+
 
 Здесь:
 
@@ -26,7 +31,7 @@
 
 Однофакторная модель, в частности модель ценообразования капитальных активов (CAPM), является одной из простейших и наиболее фундаментальных моделей. CAPM постулирует, что доходность ценной бумаги линейно связана с доходностью рыночного портфеля.
 
-\[ R_i = \alpha + \beta (R_M - R_f) + \epsilon_i \]
+\[ R_i = \alpha + \beta\cdot (R_M - R_f) + \epsilon_i \]
 
 Где \( R_M \) — рыночная доходность, а \( R_f \) — безрисковая ставка.
 
@@ -42,7 +47,11 @@
 
 Популярная многофакторная модель включает трёхфакторную модель Фамы-Френча, которая добавляет факторы размера и стоимости к фактору рыночного риска:
 
-\[ R_i = \alpha + \beta_M R_M + \beta_{SMB} SMB + \beta_{HML} HML + \epsilon_i \]
+<!-- formula-chart: fama-french-realized -->
+
+\[ R_i-R_f=\alpha+\beta_M\cdot(R_M-R_f)+\beta_{SMB}\cdot SMB+\beta_{HML}\cdot HML+\epsilon_i \]
+
+{% include formula_chart.html id="fama-french-realized" model="factor-realized-return" inputs='{"factorBaseReturn":0,"factorPremia":[[1.2,5],[0.5,2],[0.3,3]],"factorIncluded":3}' %}
 
 Здесь:
 
@@ -53,7 +62,11 @@
 
 Эта модель добавляет фактор импульса к трёхфакторной модели Фамы-Френча:
 
-\[ R_i = \alpha + \beta_M R_M + \beta_{SMB} SMB + \beta_{HML} HML + \beta_{MOM} MOM + \epsilon_i \]
+<!-- formula-chart: carhart-realized -->
+
+\[ R_i-R_f=\alpha+\beta_M\cdot(R_M-R_f)+\beta_{SMB}\cdot SMB+\beta_{HML}\cdot HML+\beta_{MOM}\cdot MOM+\epsilon_i \]
+
+{% include formula_chart.html id="carhart-realized" model="factor-realized-return" inputs='{"factorBaseReturn":0,"factorPremia":[[1.2,5],[0.5,2],[0.3,3],[0.2,4]],"factorIncluded":4}' %}
 
 Здесь \( MOM \) (Импульс): Отражает тенденцию акций, которые хорошо показали себя в прошлом, продолжать хорошо показывать себя в краткосрочной перспективе, и наоборот.
 

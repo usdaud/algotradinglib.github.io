@@ -13,7 +13,11 @@ To calculate the average daily balance, one must first determine the balance of 
 **3. Calculating the Average Daily Balance:**
 The average daily balance is calculated by summing the daily balances recorded during the [billing cycle](../b/billing_cycle.md) and dividing this sum by the number of days in the [billing cycle](../b/billing_cycle.md). The formula is expressed as:
 
+<!-- formula-chart: weighted-daily-balance -->
+
 \[ \text{ADB} = \frac{\sum_{i=1}^{n} \text{Daily Balance}_i}{n} \]
+
+{% include formula_chart.html id="weighted-daily-balance" model="weighted-observations" inputs='{"weightedValues":[500,700,600],"weightedMasses":[10,10,10],"weightedObservation":3}' %}
 
 where:
 - \( \text{ADB} \) = Average Daily Balance
@@ -44,9 +48,13 @@ Consider a [credit card](../c/credit_card.md) account with the following daily b
 
 The sum of the daily balances would be:
 
+<!-- formula-chart: weighted-daily-balance -->
+
 \[ (10 \text{ days} \times \$500) + (10 \text{ days} \times \$700) + (10 \text{ days} \times \$600) = \$5000 + \$7000 + \$6000 = \$18000 \]
 
 The average daily balance is then:
+
+<!-- formula-chart: weighted-daily-balance -->
 
 \[ \text{ADB} = \frac{\$18000}{30} = \$600 \]
 

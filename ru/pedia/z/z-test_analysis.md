@@ -42,10 +42,11 @@ Z = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}
 
 Сформулировать нулевую (\(H_0\)) и альтернативную (\(H_A\)) гипотезы.
 
-\[
-H_0: \mu_1 - \mu_2 = 0 \
-H_A: \mu_1 - \mu_2 \neq 0
-\]
+<!-- formula-chart: normal-test-p-value -->
+
+\[ H_0:\mu_1-\mu_2=0,\qquad H_A:\mu_1-\mu_2\ne0,\qquad p=2[1-\Phi(|z|)] \]
+
+{% include formula_chart.html id="normal-test-p-value" %}
 
 ### 2. Сбор данных
 

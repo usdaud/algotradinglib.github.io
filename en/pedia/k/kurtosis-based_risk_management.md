@@ -8,7 +8,14 @@ In the realm of [quantitative finance](../q/quantitative_finance.md) and [algori
 
 [Kurtosis](../k/kurtosis.md) is a statistical measure used to describe the [distribution](../d/distribution.md) of data points in a dataset—specifically, its "tailedness" or the likelihood of extreme outcomes. It is the fourth standardized moment of a [distribution](../d/distribution.md) and is calculated as follows:
 
+<!-- formula-chart: sample-shape -->
+
 \[ \text{[Kurtosis](../k/kurtosis.md)} = \frac{\mu_4}{\sigma^4} \]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 where \( \mu_4 \) is the fourth central moment (i.e., the average of the squared differences from the mean raised to the fourth power) and \( \sigma \) is the [standard deviation](../s/standard_deviation.md) of the dataset.
 

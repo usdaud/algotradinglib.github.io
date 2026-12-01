@@ -20,9 +20,8 @@ Cash and [cash equivalents](../c/cash_equivalents.md) are the total of a company
 
 The formula for calculating Enterprise [Value](../v/value.md) is:
 
-```
-EV = [Market](../m/market.md) Cap + Total [Debt](../d/debt.md) - Cash and [Cash Equivalents](../c/cash_equivalents.md)
-```
+<!-- formula-inputs: {"inputs":{"Market Cap":250,"Total Debt":80,"Preferred Stock":0,"Noncontrolling Interest":0,"Cash and Cash Equivalents":20}} -->
+\[ EV = \text{Market Cap} + \text{Total Debt} + \text{Preferred Stock} + \text{Noncontrolling Interest} - \text{Cash and Cash Equivalents} \]
 
 This can be further expanded to include other factors such as [minority interest](../m/minority_interest.md) and preferred [equity](../e/equity.md) if necessary, but these components are more commonly used in specific contexts.
 

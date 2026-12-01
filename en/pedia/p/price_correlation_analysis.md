@@ -21,7 +21,10 @@ Price [correlation](../c/correlation.md) measures the relationship between the p
 
 For two [asset](../a/asset.md) price [time series](../t/time_series.md) \(X\) and \(Y\), the Pearson [correlation coefficient](../c/correlation_coefficient.md) \( \[rho](../r/rho.md) \) is calculated as follows:
 
-\[ \rho_{X,Y} = \frac{cov(X, Y)}{\sigma_X \sigma_Y} \]
+<!-- formula-chart: paired-sample-statistics -->
+\[ \rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y} \]
+
+{% include formula_chart.html id="paired-sample-statistics" %}
 
 Where:
 - \( cov(X, Y) \) is the [covariance](../c/covariance.md) between \(X\) and \(Y\).

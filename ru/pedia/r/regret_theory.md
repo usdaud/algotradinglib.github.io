@@ -23,7 +23,11 @@
 
 Полезность, `U`, испытываемая лицом, принимающим решение, может быть изображена как:
 
-\[ U(a,x) = \sum_{s \in S} p(s) u(a, s) - R(a, x) \]
+<!-- formula-chart: regret-adjusted-utility -->
+
+\[ U(a)=\sum_s p_s\{u(a,s)-\lambda[\max(u(A,s),u(B,s))-u(a,s)]\},\qquad a\in\{A,B\} \]
+
+{% include formula_chart.html id="regret-adjusted-utility" %}
 
 где:
 - \( a \) — предпринятое действие,

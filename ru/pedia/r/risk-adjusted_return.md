@@ -42,7 +42,12 @@
 
 ### Расчет
 Альфа Дженсена рассчитывается как:
+<!-- formula-chart: capm-alpha -->
+
 \[ \alpha = R_p - [R_f + \beta_p (R_m - R_f)] \]
+
+{% include formula_chart.html id="capm-alpha" %}
+
 
 где:
 - \( R_p \) — доходность портфеля

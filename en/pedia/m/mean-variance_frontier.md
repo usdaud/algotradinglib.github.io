@@ -8,7 +8,10 @@ The Mean-Variance Frontier is a fundamental concept in modern portfolio theory a
 
 [Expected return](../e/expected_return.md) is a [weighted average](../w/weighted_average.md) of the possible returns from an investment or portfolio, with weights corresponding to the probabilities of each [return](../r/return.md). Mathematically, for a portfolio consisting of [multiple](../m/multiple.md) assets, the [expected return](../e/expected_return.md) can be computed as:
 
+<!-- formula-chart: weighted-observations -->
 \[ E(R_p) = \sum_{i=1}^{n} w_i \cdot E(R_i) \]
+
+{% include formula_chart.html id="weighted-observations" inputs='{"weightedValues":[6,10,4],"weightedMasses":[50,30,20]}' %}
 
 where:
 - \( E(R_p) \) is the [expected return](../e/expected_return.md) of the portfolio.
@@ -19,7 +22,10 @@ where:
 
 Variance measures the [dispersion](../d/dispersion.md) of returns around the [expected return](../e/expected_return.md). The [standard deviation](../s/standard_deviation.md) is the square root of variance and is often used more commonly because it is in the same unit as the returns themselves. For a portfolio, the variance can be computed as:
 
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \cdot \sigma_{ij} \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 where:
 - \( \sigma_p^2 \) is the variance of the portfolio.
@@ -29,7 +35,10 @@ where:
 
 [Covariance](../c/covariance.md) measures how the returns of two assets move together. A positive [covariance](../c/covariance.md) indicates that the assets tend to move together, while a negative [covariance](../c/covariance.md) indicates that they move inversely. The [covariance](../c/covariance.md) between two assets \( i \) and \( j \) is given by:
 
-\[ \sigma_{ij} = \text{Cov}(R_i, R_j) = E[(R_i - E(R_i))(R_j - E(R_j))] \]
+<!-- formula-chart: paired-sample-statistics -->
+\[ \sigma_{ij}=\operatorname{Cov}(R_i,R_j)=\mathbb E[(R_i-\mathbb E[R_i])(R_j-\mathbb E[R_j])] \]
+
+{% include formula_chart.html id="paired-sample-statistics" inputs='{"pairVarianceConvention":"pairPopulationVariance"}' %}
 
 #### Efficient Frontier
 
@@ -41,13 +50,20 @@ In mathematical terms, finding the Mean-Variance Frontier involves solving an [o
 
 Minimize:
 
-\[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j \cdot \sigma_{ij} \]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \min_{\mathbf w}\ \sum_{i=1}^n\sum_{j=1}^n w_i w_j \sigma_{ij} \]
 
 Subject to:
 
-\[ \sum_{i=1}^{n} w_i \cdot E(R_i) = E(R_p) \]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \sum_{i=1}^{n} w_i E(R_i)\ge \mu_p \]
 
-\[ \sum_{i=1}^{n} w_i = 1 \]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \sum_{i=1}^n w_i=1,\qquad w_i\ge0\quad(i=1,\ldots,n) \]
+
+The target is a minimum required return. The efficient portion begins at the expected return of the global minimum-variance portfolio.
+
+{% include formula_chart.html id="long-only-efficient-frontier" %}
 
 This quadratic [optimization](../o/optimization.md) problem can be solved using various techniques, including Lagrange multipliers, quadratic programming, or [numerical methods](../n/numerical_methods_in_trading.md).
 
@@ -78,7 +94,10 @@ where:
 
 The [Sharpe Ratio](../s/sharpe_ratio.md) is a measure of [risk-adjusted return](../r/risk-adjusted_return.md) and is calculated as:
 
-\[ \text{[Sharpe Ratio](../s/sharpe_ratio.md)} = \frac{E(R_p) - R_f}{\sigma_p} \]
+<!-- formula-chart: long-only-tangency -->
+\[ \operatorname{Sharpe}(\mathbf w)=\frac{E(R_p)-R_f}{\sigma_p} \]
+
+{% include formula_chart.html id="long-only-tangency" %}
 
 The portfolio that maximizes the [Sharpe Ratio](../s/sharpe_ratio.md) is the tangency portfolio on the [Efficient Frontier](../e/efficient_frontier.md) and lies on the [Capital](../c/capital.md) [Market](../m/market.md) Line. This portfolio offers the highest [excess return](../e/excess_return.md) per unit of [risk](../r/risk.md) and is considered an optimal choice for investors.
 

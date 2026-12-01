@@ -7,19 +7,21 @@ Numerical differentiation is a computational technique used to estimate the [der
 Numerical differentiation seeks to approximate the [derivative](../d/derivative.md) of a function at a given point using finite differences. The basic idea involves computing the change in the function values over small intervals of the independent variable. There are several common methods for achieving this:
 
 1. **Forward Difference Method**: This method uses the difference between the function [value](../v/value.md) at the current point and the subsequent point.
- \[
- f'(x) \approx \frac{f(x+h) - f(x)}{h}
- \]
+<!-- formula-chart: PriceFiniteDifferences -->
+
+\[ f'(x) \approx \frac{f(x+h) - f(x)}{h} \]
+
+{% include indicator_chart.html id="PriceFiniteDifferences" %}
 
 2. **Backward Difference Method**: This is similar to the forward difference but uses the difference between the function [value](../v/value.md) at the current point and the preceding point.
- \[
- f'(x) \approx \frac{f(x) - f(x-h)}{h}
- \]
+<!-- formula-chart: PriceFiniteDifferences -->
+
+\[ f'(x) \approx \frac{f(x) - f(x-h)}{h} \]
 
 3. **Central Difference Method**: This method is typically more accurate than the forward and backward methods and uses the average of the differences between the subsequent and preceding points.
- \[
- f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}
- \]
+<!-- formula-chart: PriceFiniteDifferences -->
+
+\[ f'(x) \approx \frac{f(x+h) - f(x-h)}{2h} \]
 
 In these formulas, \(h\) represents a small step size, and \(f(x)\) is the function to be differentiated.
 
@@ -32,22 +34,24 @@ Numerical differentiation can be directly applied to time-series data of [asset]
 [Momentum indicators](../m/momentum_indicators.md) measure the rate at which prices change and are often utilized to identify potential [trading signals](../t/trading_signals.md). Numerical differentiation can provide a more precise estimate of [momentum](../m/momentum.md) by calculating the [derivative](../d/derivative.md) of the price with respect to time.
 
 For example, a [momentum](../m/momentum.md) [trader](../t/trader.md) might use the following formula to calculate the [momentum](../m/momentum.md):
- \[
- M_t = P_t - P_{t-n}
- \]
+<!-- formula-chart: Momentum -->
+
+\[ M_t = P_t - P_{t-n} \]
+
+{% include indicator_chart.html id="Momentum" %}
 Where:
 - \(M_t\) is the [momentum](../m/momentum.md) at time \(t\),
 - \(P_t\) is the [asset](../a/asset.md) price at time \(t\),
 - \(P_{t-n}\) is the [asset](../a/asset.md) price at time \(t-n\).
 
-Using a central difference method, a more accurate [momentum](../m/momentum.md) calculation might be:
- \[
- M_t \approx \frac{P_{t+h} - P_{t-h}}{2h}
- \]
+For a retrospective estimate of price velocity, use the centered difference.
+<!-- formula-chart: PriceFiniteDifferences -->
+
+\[ \dot P_t \approx \frac{P_{t+h} - P_{t-h}}{2h} \]
 
 #### Estimating Volatility
 
-[Volatility](../v/volatility.md), another critical metric, can be estimated using numerical differentiation. The rate of change in the price of an [asset](../a/asset.md) can help quantify its [volatility](../v/volatility.md). High [volatility](../v/volatility.md) is often indicative of higher [risk](../r/risk.md) and can influence [trading strategy](../t/trading_strategy.md) decisions.
+Price velocity measures signed movement per unit of time. A separate measure of volatility is the standard deviation of returns over a moving window.
 
 #### Calculating Price Derivatives
 

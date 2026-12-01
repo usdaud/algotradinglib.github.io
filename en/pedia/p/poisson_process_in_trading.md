@@ -18,7 +18,11 @@ Mathematically, a Poisson process \( \{N(t), t \geq 0\} \) is defined, where:
 - \( N(t) \) follows a [Poisson distribution](../p/poisson_distribution_in_trading.md) with parameter \( \[lambda](../l/lambda.md) t \), where \( \[lambda](../l/lambda.md) \) is the rate of the process (mean number of events per unit time).
 
 Formally, for \( s < t \):
-\[ N(t) - N(s) \sim \text{Poisson}(\[lambda](../l/lambda.md) (t-s)) \]
+
+<!-- formula-chart: poisson-distribution -->
+\[ N(t) - N(s) \sim \text{Poisson}(\lambda (t-s)) \]
+
+{% include formula_chart.html id="poisson-distribution" %}
 
 ### Properties of Poisson Process
 

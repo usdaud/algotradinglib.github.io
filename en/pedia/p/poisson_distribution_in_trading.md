@@ -6,7 +6,10 @@ The Poisson [distribution](../d/distribution.md) is a fundamental concept within
 
 Formally, the probability mass function (PMF) of the Poisson [distribution](../d/distribution.md) can be defined as:
 
-\[ P(X = k) = \frac{\[lambda](../l/lambda.md)^k e^{-\[lambda](../l/lambda.md)}}{k!}, \]
+<!-- formula-chart: poisson-distribution -->
+\[ P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!} \]
+
+{% include formula_chart.html id="poisson-distribution" %}
 
 where:
 - \(\[lambda](../l/lambda.md)\) is the average rate (mean) of occurrence within the fixed interval,

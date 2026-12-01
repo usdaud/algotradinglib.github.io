@@ -2,6 +2,10 @@
 
 The [financial markets](../f/financial_market.md) are intricate and constantly evolving, demanding advanced methods and strategies to navigate effectively. One such technique is the "1-Month Moving Average," an essential tool in the arsenal of algorithmic traders. This concept, while straightforward in theory, becomes a powerful [indicator](../i/indicator.md) when combined with other elements of [technical analysis](../t/technical_analysis.md) and [trading algorithms](../t/trading_algorithms.md).
 
+{% include indicator_chart.html id="sma" length="21" %}
+
+{% include indicator_chart.html id="ema" length="21" %}
+
 ## Introduction to Moving Averages
 
 Moving averages (MAs) are statistical calculations used to analyze data points by creating a series of averages of different subsets of the complete data set. They are primarily employed to smooth out short-term fluctuations and highlight longer-term trends in data, which is crucial for traders in making informed decisions. There are [multiple](../m/multiple.md) types of moving averages, like the Simple Moving Average (SMA) and the Exponential Moving Average (EMA), each with distinct characteristics and applications.

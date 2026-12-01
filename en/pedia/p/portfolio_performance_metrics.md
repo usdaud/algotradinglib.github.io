@@ -80,7 +80,10 @@ The [Sortino Ratio](../s/sortino_ratio.md) provides a clearer picture of the por
 
 **Formula:**
 
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{\text{Cov}(R_p, R_m)}{\text{Var}(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Where:
 - \( R_p \) is the portfolio [return](../r/return.md)
@@ -96,7 +99,7 @@ A [Beta](../b/beta.md) greater than 1 indicates higher sensitivity to [market](.
 
 **Formula:**
 
-\[ \[alpha](../a/alpha.md) = R_p - \left( R_f + \[beta](../b/beta.md) (R_m - R_f) \right) \]
+\[ \alpha = R_p - \left( R_f + \beta\cdot (R_m - R_f) \right) \]
 
 Where:
 - \( R_p \) is the portfolio [return](../r/return.md)
@@ -176,7 +179,7 @@ An [R-Squared](../r/r-squared_in_trading.md) [value](../v/value.md) close to 1 i
 
 **Formula:**
 
-\[ \alpha_j = R_p - \left( R_f + \[beta](../b/beta.md) (R_m - R_f) \right) \]
+\[ \alpha_j = R_p - \left( R_f + \beta\cdot (R_m - R_f) \right) \]
 
 Where:
 - \( \alpha_j \) is [Jensen's Alpha](../j/jensen's_alpha.md)

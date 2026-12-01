@@ -6,7 +6,9 @@ A **[basis](../b/basis.md) point (BPS)** is a unit of measure used in [finance](
 
 A [basis](../b/basis.md) point is a small but significant unit of measure. It is equal to:
 
-\[1 \text{ BPS} = 0.01\% = \frac{1}{10000} = 0.0001\]
+<!-- formula-inputs: {"inputs":{"b":1},"result_format":"percent"} -->
+
+\[ r=\frac{b}{10000} \]
 
 For example:
 - An [interest rate](../i/interest_rate.md) that increases from 2.50% to 3.00% has increased by 50 [basis](../b/basis.md) points.
@@ -14,16 +16,16 @@ For example:
 
 ### Formula for Conversion
 
-To convert a [percentage change](../p/percentage_change.md) to [basis](../b/basis.md) points:
-\[ \text{Basis Points} = \text{[Percentage Change](../p/percentage_change.md)} \times 100 \]
+Express the change in a rate as a decimal before converting it to [basis](../b/basis.md) points.
+\[ \text{Basis Points} = \text{Rate Change (Decimal)} \times 10000 \]
 
 Conversely, to convert [basis](../b/basis.md) points back to a [percentage change](../p/percentage_change.md):
-\[ \text{[Percentage Change](../p/percentage_change.md)} = \frac{\text{[Basis](../b/basis.md) Points}}{100} \]
+\[ \text{Rate Change} = \frac{\text{[Basis](../b/basis.md) Points}}{10000} \]
 
 For instance:
 - A 0.5% [interest rate](../i/interest_rate.md) increase is equivalent to 50 [basis](../b/basis.md) points.
 - 200 [basis](../b/basis.md) points can be converted back to a [percentage change](../p/percentage_change.md) as follows:
-\[ \frac{200}{100} = 2\% \]
+\[ \text{Rate Change} = \frac{200}{10000} = 2\% \]
 
 ## Importance of Basis Points in Finance
 
@@ -66,17 +68,17 @@ In [bond](../b/bond.md) markets, [credit](../c/credit.md) [spreads](../s/spreads
 ### Example 1: Treasury Bonds
 
 Consider a [U.S. Treasury](../u/u.s._treasury.md) [bond](../b/bond.md) with a [yield](../y/yield.md) of 2.45%. If the [yield](../y/yield.md) increases by 15 [basis](../b/basis.md) points, the new [yield](../y/yield.md) [will](../w/will.md) be:
-\[ 2.45\% + \frac{15}{100} = 2.60\% \]
+\[ \text{New Rate} = \text{Starting Rate} + \frac{\text{Basis Points}}{10000} = 2.45\% + \frac{15}{10000} = 2.60\% \]
 
 ### Example 2: Federal Reserve Rate Change
 
 If the Federal Reserve increases the [federal funds rate](../f/federal_funds_rate.md) by 50 [basis](../b/basis.md) points from 1.75%, the new rate would be:
-\[ 1.75\% + \frac{50}{100} = 2.25\% \]
+\[ \text{New Rate} = \text{Starting Rate} + \frac{\text{Basis Points}}{10000} = 1.75\% + \frac{50}{10000} = 2.25\% \]
 
 ### Example 3: Mutual Fund Expense Ratio
 
 A [mutual fund](../m/mutual_fund.md) with an initial [return](../r/return.md) of 8.5% and an [expense ratio](../e/expense_ratio.md) of 100 [basis](../b/basis.md) points [will](../w/will.md) have an adjusted [return](../r/return.md) of:
-\[ 8.5\% - \frac{100}{100} = 7.5\% \]
+\[ \text{Net Return} = \text{Gross Return} - \frac{\text{Expense in Basis Points}}{10000} = 8.5\% - \frac{100}{10000} = 7.5\% \]
 
 ## Basis Points in Algorithmic Trading
 

@@ -2,6 +2,12 @@
 
 The 10-period moving average (MA) is a widely-used technical [indicator](../i/indicator.md) in the field of financial trading and analysis. It is one of the simplest and most effective tools employed by traders to identify trends, support, and resistance levels in [market](../m/market.md) data. This type of moving average is calculated by taking the arithmetic average of a [financial instrument](../f/financial_instrument.md)'s closing prices over the preceding 10 periods.
 
+{% include indicator_chart.html id="sma" length="10" %}
+
+{% include indicator_chart.html id="ema" length="10" %}
+
+{% include indicator_chart.html id="WeightedMovingAverage" length="10" %}
+
 ## Definition and Calculation
 
 A moving average smooths out price data to create a single flowing line, making it easier to spot trends and reversals. The "10-period" term refers to the number of data points used to form the average. For example, if one is analyzing daily closing prices, then a 10-period moving average [will](../w/will.md) calculate the average of the closing prices over the past 10 days.
@@ -10,6 +16,7 @@ A moving average smooths out price data to create a single flowing line, making 
 
 The formula for a 10-period Simple Moving Average (SMA) is:
 
+<!-- formula-chart: sma -->
 \[ \text{SMA} = \frac{\text{Sum of Closing Prices over the last 10 periods}}{10} \]
 
 For instance, if the closing prices of an [asset](../a/asset.md) for the past 10 days are as follows: 100, 102, 101, 105, 107, 108, 110, 113, 115, 116, the [10-day SMA](../1/10-day_sma.md) would be:
@@ -28,6 +35,7 @@ While the 10-period moving average typically refers to a Simple Moving Average (
 
 An Exponential Moving Average (EMA) gives more weight to the most recent prices, making it more responsive to new information. The formula for EMA is more complex as it involves a smoothing [factor](../f/factor.md) (α), which is determined by the number of periods (in this case, 10).
 
+<!-- formula-chart: ema -->
 \[ \text{EMA}_t = \[alpha](../a/alpha.md) \cdot \text{Price}_t + (1 - \[alpha](../a/alpha.md)) \cdot \text{EMA}_{t-1} \]
 
 where \( \[alpha](../a/alpha.md) = \frac{2}{n+1} \).
@@ -36,6 +44,7 @@ where \( \[alpha](../a/alpha.md) = \frac{2}{n+1} \).
 
 A [Weighted](../w/weighted.md) Moving Average (WMA) assigns specific weights to data points, giving more importance to certain periods. For instance, more recent prices can be assigned higher weights, making the WMA more sensitive to recent changes in price.
 
+<!-- formula-chart: WeightedMovingAverage -->
 \[ \text{WMA} = \frac{1 \cdot \text{Price}_{t-n+1} + 2 \cdot \text{Price}_{t-n+2} + \ldots + n \cdot \text{Price}_t}{1 + 2 + \ldots + n} \]
 
 ## Applications in Trading
@@ -84,6 +93,7 @@ Let’s consider a practical example of a 10-period moving average applied to a 
 
 If the AAPL’s closing prices for the first 10 days are: 150, 152, 151, 153, 155, 158, 160, 163, 165, 167, then the [10-day SMA](../1/10-day_sma.md) on day 10 would be:
 
+<!-- formula-chart: sma -->
 \[ \text{SMA}_{10} = \frac{150 + 152 + 151 + 153 + 155 + 158 + 160 + 163 + 165 + 167}{10} = \frac{1574}{10} = 157.4 \]
 
 Suppose the closing prices continue to increase, then the moving average line [will](../w/will.md) generally show an upward [trend](../t/trend.md), supporting the identification of an [uptrend](../u/uptrend.md). Traders might decide to [hold](../h/hold.md) their positions based on this [trend](../t/trend.md), as long as the price remains above the moving average.

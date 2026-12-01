@@ -10,7 +10,12 @@ Timing indicators are crucial tools used in [algorithmic trading](../a/algorithm
 The Simple Moving Average smooths out price data by creating a constantly updated average price.
 
 **Formula:**
+<!-- formula-chart: sma -->
+
 \[ \text{SMA} = \frac{P1 + P2 +... + Pn}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 
 Where \( P1, P2,..., Pn \) are the closing prices of a stock over a period of \( n \) days.
 
@@ -18,7 +23,12 @@ Where \( P1, P2,..., Pn \) are the closing prices of a stock over a period of \(
 The Exponential Moving Average gives more weight to recent prices, making it more responsive to new information.
 
 **Formula:**
+<!-- formula-chart: ema -->
+
 \[ \text{EMA} = P(t) \cdot K + EMA_\text{prev} \cdot (1 - K) \]
+
+{% include indicator_chart.html id="ema" %}
+
 
 Where \( P(t) \) is the price at time \( t \), and \( K \) is the smoothing [factor](../f/factor.md).
 
@@ -28,7 +38,12 @@ Where \( P(t) \) is the price at time \( t \), and \( K \) is the smoothing [fac
 RSI measures the magnitude of recent price changes to evaluate [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions.
 
 **Formula:**
+<!-- formula-chart: rsi -->
+
 \[ \text{RSI} = 100 - \frac{100}{1 + RS} \]
+
+{% include indicator_chart.html id="rsi" %}
+
 
 Where \( RS \) is the average of \( x \) days' up closes divided by the average of \( x \) days' down closes.
 
@@ -36,7 +51,10 @@ Where \( RS \) is the average of \( x \) days' up closes divided by the average 
 MACD, created by Gerald Appel, shows the relationship between two moving averages of a [security](../s/security.md)’s price.
 
 **Formula:**
-\[ \text{MACD} = 12\text{-day EMA} - 26\text{-day EMA} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 ### 3. Volatility Indicators
 
@@ -44,7 +62,12 @@ MACD, created by Gerald Appel, shows the relationship between two moving average
 Developed by John Bollinger, they consist of a middle band (N-period simple moving average, or SMA) with an upper and lower band each.
 
 **Formula:**
+<!-- formula-chart: bollinger -->
+
 \[ \text{Bands} = \text{SMA} \pm (k \times \sigma) \]
+
+{% include indicator_chart.html id="bollinger" %}
+
 
 Where \( \sigma \) is the [standard deviation](../s/standard_deviation.md), and \( k \) is a constant typically set at 2.
 
@@ -54,7 +77,12 @@ Where \( \sigma \) is the [standard deviation](../s/standard_deviation.md), and 
 OBV uses [volume](../v/volume.md) flow to predict changes in stock price.
 
 **Formula:**
-\[ \text{OBV} = \text{OBV}_{\text{prev}} + \text{[Volume](../v/volume.md)} \]
+<!-- formula-chart: OnBalanceVolume -->
+
+\[ \mathrm{OBV}_t=\mathrm{OBV}_{t-1}+\operatorname{sgn}(C_t-C_{t-1})\cdot V_t \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 
 Where the [volume](../v/volume.md) is added if the closing price is higher than the previous close, and subtracted if the closing price is lower.
 

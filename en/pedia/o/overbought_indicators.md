@@ -18,6 +18,10 @@ The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument
 
 #### Calculation:
 
+
+{% include indicator_chart.html id="rsi" %}
+
+<!-- formula-chart: rsi -->
 \[ RSI = 100 - \frac{100}{1 + RS} \]
 
 Where:
@@ -37,7 +41,12 @@ The [Stochastic Oscillator](../s/stochastic_oscillator.md) is another [momentum]
 
 #### Calculation:
 
+<!-- formula-chart: StochasticOscillator -->
+
 \[ \%K = \frac{(Current\:Close - Lowest\:Low)}{(Highest\:High - Lowest\:Low)} \times 100 \]
+
+{% include indicator_chart.html id="StochasticOscillator" %}
+
 
 Where:
 - **Current Close**: The most recent closing price.
@@ -63,7 +72,12 @@ The [Commodity](../c/commodity.md) Channel [Index](../i/index_instrument.md) (CC
 
 #### Calculation:
 
-\[ CCI = \frac{(Price - SMA)}{0.015 * Mean\:Deviation} \]
+<!-- formula-chart: CommodityChannelIndex -->
+\[ \mathrm{CCI}_{n,t}=\frac{\mathrm{TP}_t-M_{n,t}}{0.015\cdot D_{n,t}} \]
+
+Here \(M_{n,t}\) is the simple mean of the last \(n\) typical prices and \(D_{n,t}\) is their mean absolute deviation from that mean. The formula requires a nonzero deviation. [CCI calculation](https://www.tradingview.com/support/solutions/43000502001-commodity-channel-index-cci/)
+
+{% include indicator_chart.html id="CommodityChannelIndex" length="20" %}
 
 Where:
 - **Price**: The typical price of the [security](../s/security.md) (average of high, low, and close).

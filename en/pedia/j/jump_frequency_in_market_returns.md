@@ -14,7 +14,14 @@ A common framework for modeling the occurrence of jumps is the [Poisson process]
 
 ### 3. Jump-Diffusion Models
 One of the classic models combining continuous diffusion and jumps is the [Merton Model](../m/merton_model.md), introduced by Robert C. Merton in 1976. This model enhances the GBM by incorporating a compound [Poisson process](../p/poisson_process_in_trading.md) to account for jumps:
-\[ dS_t = \mu S_t dt + \sigma S_t dW_t + S_{t-} (e^Y - 1)dN_t \]
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ dS_t=S_{t-}\big[(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+(e^{Y_t}-1)\,dN_t\big],\qquad \kappa=\mathbb E[e^{Y_t}-1] \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
+
+With Poisson jump rate \(\lambda\) and log jump size \(Y_t\), the drift of the diffusion part is \(\mu-\lambda\kappa\). The parameter \(\mu\) is the expected growth rate including jumps.
+
 where:
 - \( S_t \) = [asset](../a/asset.md) price at time t
 - \( \mu \) = drift term

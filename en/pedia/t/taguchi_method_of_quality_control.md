@@ -16,7 +16,7 @@ At the core of the Taguchi Method is the concept of the Loss Function, which qua
 
 Mathematically, the Loss Function \( L(y) \) is given by:
 
-\[ L(y) = k (y - T)^2 \]
+\[ L(y) = k\cdot (y - T)^2 \]
 
 where:
 - \( y \) is the actual performance [value](../v/value.md).

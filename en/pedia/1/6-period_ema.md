@@ -2,18 +2,19 @@
 
 The 6-Period Exponential Moving Average (EMA) is a [technical analysis](../t/technical_analysis.md) tool used in the [financial markets](../f/financial_market.md), particularly in algotrading, to smooth price data and identify the direction of a [trend](../t/trend.md). Unlike the simple moving average (SMA), which gives [equal weight](../e/equal_weight.md) to all data points in the period, the EMA places more weight on recent prices, making it more sensitive to new information. This higher sensitivity to new data makes the EMA particularly useful for detecting short-term trends.
 
+{% include indicator_chart.html id="ema" length="6" %}
+
 ### What is an Exponential Moving Average?
 
 Before delving into the specifics of a 6-period EMA, it’s crucial to understand what an EMA is in general. The Exponential Moving Average is a type of [weighted](../w/weighted.md) moving average that assigns greater significance to the most recent data points. Mathematically, the EMA is calculated using the following formula:
 
-```
-EMA_today = (Price_today * K) + (EMA_yesterday * (1 - K))
-```
+<!-- formula-chart: ema -->
+\[ \mathrm{EMA}_t = K\cdot P_t + (1-K)\cdot\mathrm{EMA}_{t-1} \]
 
 Where:
-- `Price_today` is the closing price for the current period.
+- \( P_t \) is the closing price for the current period.
 - `K` is the smoothing [factor](../f/factor.md), calculated as `2 / (n + 1)` where `n` is the number of periods.
-- `EMA_yesterday` is the EMA [value](../v/value.md) for the previous period.
+- \(\mathrm{EMA}_{t-1}\) is the EMA [value](../v/value.md) for the previous period.
 
 ### Why Use a 6-Period EMA?
 
@@ -29,21 +30,21 @@ Let’s go through a simplified example to understand how a 6-period EMA is calc
 
 1. **Calculate the Smoothing [Factor](../f/factor.md)**:
  The smoothing [factor](../f/factor.md) \( K \) for a 6-period EMA is:
- ```
- K = 2 / (6 + 1) = 2 / 7 ≈ 0.2857
- ```
+ \[ K = \frac{2}{n+1} = \frac{2}{6+1} = \frac{2}{7} \approx 0.2857 \]
 
 2. **Initial SMA**:
  To start the EMA, you need an initial SMA (Simple Moving Average) for the first 6 periods. For instance, if the closing prices for the first 6 days are \( [50, 52, 54, 53, 55, 56] \):
- ```
- SMA_initial = (50 + 52 + 54 + 53 + 55 + 56) / 6 = 320 / 6 ≈ 53.33
- ```
+<!-- formula-chart: moving-average-sample -->
+
+\[ \mathrm{SMA} = \frac{1}{n}\sum_{i=1}^{n}P_i \]
 
 3. **Calculate the EMA**:
- Assume the price for the 7th day is 58. Using the initial SMA as EMA_yesterday:
- ```
- EMA_today = (58 * 0.2857) + (53.33 * 0.7143) ≈ 54.57
- ```
+ Assume the price for the 7th day is 58. Use the exact previous value \(E=160/3\) from the initial SMA.
+<!-- formula-chart: moving-average-sample -->
+
+\[ \mathrm{EMA}_7 = K\cdot P + (1-K)\cdot E = \frac{2}{7}\cdot58 + \left(1-\frac{2}{7}\right)\cdot \frac{160}{3} \approx 54.67 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[50,52,54,53,55,56,58],"sampleAverageLength":6,"sampleAverageKind":"sampleExponentialAverage","observationNumber":7}' %}
 
 ### Interpretation of 6-Period EMA
 

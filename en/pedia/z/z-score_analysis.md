@@ -8,7 +8,12 @@ In the realm of [algorithmic trading](../a/algorithmic_trading.md), mathematical
 
 The [Z-Score](../z/z-score.md), also known as the standard score, quantifies the number of standard deviations a data point is from the mean of a data set. It is calculated using the formula:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{X - \mu}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 where:
 - \( X \) is the data point,

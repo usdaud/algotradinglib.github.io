@@ -25,7 +25,12 @@
 
 #### Модель Хестона
 Модель Хестона (1993) — это одна из наиболее широко используемых моделей SV. Она предполагает, что дисперсия доходности актива следует процессу CIR (Кокс-Ингерсолл-Росс):
+
+<!-- formula-chart: heston-path -->
 \[ dv_t = \kappa (\theta - v_t) dt + \sigma \sqrt{v_t} dW_t \]
+
+{% include formula_chart.html id="heston-path" %}
+
 где:
 - \( v_t \): Дисперсия доходности актива в момент времени \( t \).
 - \( \kappa \): Скорость возврата к среднему.
@@ -37,7 +42,10 @@
 
 #### Модели GARCH
 Модели обобщенной авторегрессионной условной гетероскедастичности (GARCH), введенные Боллерслевом (1986), расширяют модель ARCH, позволяя волатильности зависеть от прошлых дисперсий:
-\[ \sigma_t^2 = \omega + \alpha \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \omega + \alpha\cdot \epsilon_{t-1}^2 + \beta\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 где:
 - \( \omega, \alpha, \beta \): Параметры модели.
 - \( \epsilon_{t-1} \): Член ошибки предыдущего периода.
@@ -46,7 +54,11 @@ VAR и модели GARCH сыграли ключевую роль в эконо
 
 #### Модель SABR
 Модель стохастической альфы, беты, ро (SABR), разработанная Хаганом и др. (2002), широко используется для производных процентных ставок и других финансовых инструментов:
-\[ d\sigma_t = \nu \sigma_t^d W_t \]
+<!-- formula-chart: lognormal-volatility-factor -->
+
+\[ d\sigma_t=\nu\sigma_t\,dW_t,\qquad \sigma_t=\sigma_0 e^{-\nu^2t/2+\nu W_t} \]
+
+{% include formula_chart.html id="lognormal-volatility-factor" %}
 где:
 - \( \sigma_t \): Стохастическая волатильность.
 - \( \nu \): Волатильность волатильности.

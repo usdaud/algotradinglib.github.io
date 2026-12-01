@@ -38,11 +38,15 @@ Aladdin от BlackRock — это сложная платформа управл
 
 Формула расчета беты роста:
 
-\[ \text{Бета роста} = \frac{\text{Cov}(\text{R_i}, \text{R_m}^+)}{\text{Var}(\text{R_m}^+)} \]
+<!-- formula-chart: RollingUpsideBeta -->
+
+\[ \beta_+=\frac{\operatorname{Cov}(R_i,R_m\mid R_m>0)}{\operatorname{Var}(R_m\mid R_m>0)} \]
+
+{% include indicator_chart.html id="RollingUpsideBeta" %}
 
 где:
-- \( \text{R_i} \) — доходность актива.
-- \( \text{R_m}^+ \) — доходность рынка в условиях восходящего тренда.
+- \( R_i \) — доходность актива.
+- \( R_m^+ \) — доходность рынка в условиях восходящего тренда.
 
 ### Коэффициент Сортино
 
@@ -59,7 +63,11 @@ Aladdin от BlackRock — это сложная платформа управл
 
 Коэффициент прибыли и убытков:
 
-\[ \text{Коэффициент прибыли и убытков} = \frac{\sum(R_p^+)}{|\sum(R_p^-)|} \]
+<!-- formula-chart: RollingGainLossRatio -->
+
+\[ \mathrm{GL}=\frac{\sum_t\max(R_{p,t},0)}{\sum_t\max(-R_{p,t},0)} \]
+
+{% include indicator_chart.html id="RollingGainLossRatio" %}
 
 где:
 - \( R_p^+ \) — положительная доходность портфеля.
@@ -69,7 +77,11 @@ Aladdin от BlackRock — это сложная платформа управл
 
 Коэффициент Омега можно определить как:
 
-\[ \Omega(\alpha) = \frac{\int_{\alpha}^{\infty} [1 - F(r)]dr}{\int_{-\infty}^{\alpha} F(r)dr} \]
+<!-- formula-chart: partial-performance-ratios -->
+
+\[ \Omega(\tau)=\frac{\int_\tau^\infty[1-F(x)]\,dx}{\int_{-\infty}^{\tau}F(x)\,dx}=\frac{\mathbb E[(R-\tau)_+]}{\mathbb E[(\tau-R)_+]} \]
+
+{% include formula_chart.html id="partial-performance-ratios" %}
 
 где:
 - \( F(r) \) — кумулятивная функция распределения доходности.

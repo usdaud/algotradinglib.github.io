@@ -10,15 +10,25 @@ Moving Averages are one of the simplest and most widely used techniques for filt
 
 - **Simple Moving Average (SMA):** The [arithmetic mean](../a/arithmetic_mean.md) of a given set of values over a specific period. It's calculated by summing up the closing prices for a certain number of days and dividing by that number of days.
 
+<!-- formula-chart: sma -->
+
  \[
  \text{SMA} = \frac{P_1 + P_2 + \cdots + P_n}{n}
  \]
 
+{% include indicator_chart.html id="sma" %}
+
+
 - **Exponential Moving Average (EMA):** Gives more weight to recent prices, making it more responsive to new information. The EMA can be calculated using the following formula:
+
+<!-- formula-chart: ema -->
 
  \[
  \text{EMA}_t = P_t \times \left(\frac{2}{n+1}\right) + \text{EMA}_{t-1} \times \left(1 - \frac{2}{n+1}\right)
  \]
+
+{% include indicator_chart.html id="ema" %}
+
 
 - **[Weighted](../w/weighted.md) Moving Average (WMA):** Assigns different weights to each price point within the given period, typically placing more weight on recent prices.
 
@@ -26,9 +36,11 @@ Moving Averages are one of the simplest and most widely used techniques for filt
 
 Kalman Filters are used in [algorithmic trading](../a/algorithmic_trading.md) to predict and filter [time series](../t/time_series.md) data. This technique is particularly useful for smoothing noisy data and accurately estimating [underlying](../u/underlying.md) trends. The [Kalman Filter](../k/kalman_filter_in_trading.md) operates recursively on streams of noisy input data to produce a statistically optimal estimate of the [underlying](../u/underlying.md) system state.
 
- \[
- \hat{x}_k = A \hat{x}_{k-1} + B u_k + K_k (z_k - H \hat{x}_{k-1})
- \]
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ \hat x_{k|k}=A\hat x_{k-1|k-1}+Bu_k+K_k(z_k-H\hat x_{k|k-1}),\quad \hat x_{k|k-1}=A\hat x_{k-1|k-1}+Bu_k \]
+
+{% include formula_chart.html id="kalman-measurement-step" %}
 
 Where:
 - \( \hat{x}_k \) is the estimate of the state.
@@ -52,9 +64,11 @@ The Fourier Transform is used in [algorithmic trading](../a/algorithmic_trading.
 
 - **Discrete Fourier Transform (DFT):**
 
- \[
- X_k = \sum_{n=0}^{N-1} x_n e^{-i 2 \pi k n / N}
- \]
+<!-- formula-chart: discrete-spectrum -->
+
+\[ X_k=\sum_{n=0}^{N-1}x_n e^{-2\pi i k n/N} \]
+
+{% include formula_chart.html id="discrete-spectrum" %}
 
 Where:
 - \( X_k \) is the output.
@@ -70,9 +84,11 @@ Where:
 
  - Identifies and operates on different frequency components of the signal at various time scales.
 
- \[
- W_{\psi}(a, b) = \int x(t) \overline{\psi \left( \frac{t - b}{a} \right)} dt
- \]
+<!-- formula-chart: continuous-wavelet -->
+
+\[ W_\psi(a,b)=\frac{1}{\sqrt a}\int x(t)\overline{\psi((t-b)/a)}\,dt,\qquad a>0 \]
+
+{% include formula_chart.html id="continuous-wavelet" %}
 
  Where:
  - \( W_{\psi}(a, b) \) is the [Wavelet Transform](../w/wavelet_transform_in_trading.md).

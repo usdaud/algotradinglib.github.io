@@ -30,31 +30,19 @@ When the [market](../m/market.md) is not at [equilibrium](../e/equilibrium.md), 
 
 ## Mathematical Representation
 
-Economists also use [mathematical models](../m/mathematical_models_in_trading.md) to represent and calculate [equilibrium](../e/equilibrium.md) quantity. Consider the following linear [demand](../d/demand.md) and [supply](../s/supply.md) functions:
+Let \(P\) be the price and \(Q_d,Q_s\) the quantities demanded and supplied. The slope magnitudes \(b,d\) are positive. Using a floor of zero keeps quantities nonnegative. The positive-volume equilibrium is the intersection of the active parts of the two curves.
 
-- [Demand](../d/demand.md) Function: \( Q_d = a - bP \)
-- [Supply](../s/supply.md) Function: \( Q_s = c + dP \)
+<!-- formula-chart: linear-market-equilibrium -->
 
-Where:
-- \( Q_d \) is the [quantity demanded](../q/quantity_demanded.md),
-- \( Q_s \) is the [quantity supplied](../q/quantity_supplied.md),
-- \( P \) is the price,
-- \( a, c \) are constants that represent factors affecting [demand](../d/demand.md) and [supply](../s/supply.md),
-- \( b, d \) are the slopes of the [demand](../d/demand.md) and [supply](../s/supply.md) curves.
+\[ Q_d(P)=\max(0,a-bP),\qquad Q_s(P)=\max(0,c+dP) \]
 
-To find the [equilibrium](../e/equilibrium.md) quantity (\( Q^* \)) and [equilibrium](../e/equilibrium.md) price (\( P^* \)), set \( Q_d = Q_s \):
+For a positive intersection, solve \(a-bP=c+dP\) and substitute the price into either equation. The example starts with \(a=100,\ b=2,\ c=-20,\ d=4\). It gives a price of 20 and quantity of 60.
 
-\[ a - bP = c + dP \]
-\[ a - c = dP + bP \]
-\[ a - c = P(d + b) \]
-\[ P^* = \frac{a - c}{b + d} \]
+<!-- formula-chart: linear-market-equilibrium -->
 
-[Substitute](../s/substitute.md) \( P^* \) back into either the [demand](../d/demand.md) or [supply](../s/supply.md) function to find \( Q^* \):
+\[ P^*=\frac{a-c}{b+d},\qquad Q^*=\frac{ad+bc}{b+d}=a-bP^*=c+dP^* \]
 
-\[ Q^* = a - bP^* \]
-\[ Q^* = c + dP^* \]
-
-Both should [yield](../y/yield.md) the same [equilibrium](../e/equilibrium.md) quantity.
+{% include formula_chart.html id="linear-market-equilibrium" %}
 
 ## Real-world Applications
 

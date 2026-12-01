@@ -11,23 +11,44 @@ Mean-Variance [Optimization](../o/optimization.md) (MVO) is a quantitative tool 
 4. **[Risk](../r/risk.md)-Free Rate**: The [return](../r/return.md) expected from a [risk-free asset](../r/risk-free_asset.md), often represented by Treasury bills.
 
 ### Expected Portfolio Return
-The [expected return](../e/expected_return.md) of a portfolio \( E(R_p) \) can be calculated as the [weighted](../w/weighted.md) sum of the expected returns of the individual assets:
-\[ E(R_p) = \sum_{i=1}^{n} w_i E(R_i) \]
+The [expected return](../e/expected_return.md) of a portfolio is the weighted sum of the expected returns of the individual assets:
+\[ \mu_p = \sum_{i=1}^{n} w_i \times \mu_i \]
 where:
-- \( E(R_p) \) is the [expected return](../e/expected_return.md) of the portfolio.
+- \( \mu_p = E(R_p) \) is the [expected return](../e/expected_return.md) of the portfolio.
 - \( w_i \) is the weight of [asset](../a/asset.md) \( i \) in the portfolio.
-- \( E(R_i) \) is the [expected return](../e/expected_return.md) of [asset](../a/asset.md) \( i \).
+- \( \mu_i = E(R_i) \) is the [expected return](../e/expected_return.md) of [asset](../a/asset.md) \( i \).
+
+Enter weights as fractions that sum to one. [Markowitz's original paper](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x)
 
 ### Portfolio Variance and Risk
 The [portfolio variance](../p/portfolio_variance.md) \( \sigma_p^2 \) is given by:
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j cov(R_i, R_j) \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
+
 where:
 - \( \sigma_p^2 \) is the variance of the portfolio [return](../r/return.md).
 - \( w_i \) and \( w_j \) are the weights of assets \( i \) and \( j \).
 - \( cov(R_i, R_j) \) is the [covariance](../c/covariance.md) of returns between assets \( i \) and \( j \).
 
+For the two-asset example, enter both volatilities in percent and covariance in decimal return units squared. Use the same return interval for all three inputs. The covariance lies between \(-\sigma_A\sigma_B\) and \(+\sigma_A\sigma_B\).
+
+<!-- formula-chart: portfolio-variance -->
+
+\[ \sigma_p^2 = w_A^2 \sigma_A^2 + (1-w_A)^2 \sigma_B^2 + 2 w_A (1-w_A) \sigma_{AB} \]
+
+{% include formula_chart.html id="portfolio-variance" %}
+
 ### Efficient Frontier
 The combination of assets that results in the lowest possible [risk](../r/risk.md) for a given level of [expected return](../e/expected_return.md) creates a curve known as the [efficient frontier](../e/efficient_frontier.md). Portfolios that lie on the [efficient frontier](../e/efficient_frontier.md) are considered optimally diversified, providing the maximum [return](../r/return.md) for a given [risk](../r/risk.md) level.
+
+<!-- formula-chart: long-only-efficient-frontier -->
+
+\[ \begin{aligned} \min_{\mathbf w}\quad &\mathbf w^\top\Sigma\mathbf w \\ \text{s.t.}\quad &\mathbf w^\top\boldsymbol\mu\ge\mu_p,\quad \mathbf 1^\top\mathbf w=1,\quad \mathbf w\ge0.\end{aligned} \]
+
+
+{% include formula_chart.html id="long-only-efficient-frontier" %}
 
 ### The Capital Market Line (CML)
 The CML represents portfolios that optimally combine all available risky assets and a [risk-free asset](../r/risk-free_asset.md). The equation of the CML is:

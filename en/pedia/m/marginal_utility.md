@@ -6,7 +6,9 @@ Marginal [Utility](../u/utility.md) is a crucial concept in [economics](../e/eco
 
 Marginal [Utility](../u/utility.md) (MU) is fundamentally the change in [total utility](../t/total_utility.md) derived from an extra unit of consumption. Mathematically, it can be expressed as:
 
-\[ MU = \frac{\[Delta](../d/delta.md) TU}{\[Delta](../d/delta.md) Q} \]
+<!-- formula-inputs: {"inputs":{"U_0":40,"U_1":55,"Q_0":3,"Q_1":5}} -->
+
+\[ \mathrm{MU}=\frac{U_1-U_0}{Q_1-Q_0} \]
 
 where:
 - \( MU \) stands for Marginal [Utility](../u/utility.md),
@@ -59,7 +61,9 @@ Zero marginal [utility](../u/utility.md) is achieved when an additional unit of 
 
 Marginal [utility](../u/utility.md) can also be represented through various mathematical functions and models, such as the Cobb-Douglas [utility](../u/utility.md) function, which is widely used in economic analysis. The marginal [utility](../u/utility.md) of a good \( X \) in a Cobb-Douglas function, \( U(X, Y) = X^a Y^b \), can be derived by taking the partial [derivative](../d/derivative.md) with respect to \( X \):
 
-\[ MU_X = \frac{\partial U}{\partial X} = a X^{a-1} Y^b \]
+<!-- formula-inputs: {"inputs":{"X":4,"Y":5,"a":0.5,"b":0.5}} -->
+
+\[ \mathrm{MU}_X=a\cdot X^{a-1}\cdot Y^b \]
 
 This representation helps in solving [optimization](../o/optimization.md) problems related to consumer behavior and [market](../m/market.md) [demand](../d/demand.md).
 

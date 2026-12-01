@@ -14,7 +14,11 @@ The VIX is calculated using the implied volatilities of a wide [range](../r/rang
 
 The VIX calculation employs a formula that extracts the [weighted average](../w/weighted_average.md) of the implied volatilities of [options](../o/options.md) stretching across a [range](../r/range.md) of strike prices:
 
-\[ \text{VIX} = 100 \times \sqrt{\frac{2}{T} \sum_{i} \frac{\[Delta](../d/delta.md) K_{i}}{K_{i}^2} e^{RT} q(K_{i}) - \frac{1}{T} \left( \frac{F_0}{K_0} - 1 \right)^2} \]
+<!-- formula-chart: vix-option-strips -->
+
+\[ \sigma^2(T)=\frac{2e^{rT}}{T}\sum_i\frac{\Delta K_i}{K_i^2}Q(K_i)-\frac1T\left(\frac{F}{K_0}-1\right)^2 \]
+
+{% include formula_chart.html id="vix-option-strips" %}
 
 where \(\[Delta](../d/delta.md) K_{i}\) is the interval between strike prices, \(K_{i}\) represents the [strike price](../s/strike_price.md), \(R\) is the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md), \(T\) is the time to expiration, and \(q\) is the [market price](../m/market_price.md) of the [options](../o/options.md).
 

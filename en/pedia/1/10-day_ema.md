@@ -2,6 +2,8 @@
 
 The 10-day Exponential Moving Average (EMA) is a type of moving average used in [technical analysis](../t/technical_analysis.md) to smooth out price data and identify [trend](../t/trend.md) directions over a short period. Unlike the Simple Moving Average (SMA), which assigns [equal weight](../e/equal_weight.md) to all prices in the time period, the EMA gives more weight to recent prices, making it more responsive to new information.
 
+{% include indicator_chart.html id="ema" length="10" %}
+
 ## Calculation
 
 The formula for the EMA involves both a smoothing [factor](../f/factor.md) and the previous EMA [value](../v/value.md). Here's a step-by-step breakdown:
@@ -18,11 +20,17 @@ The formula for the EMA involves both a smoothing [factor](../f/factor.md) and t
 2. **Calculate the initial SMA (Simple Moving Average)**:
  The initial EMA [value](../v/value.md) is often calculated using the SMA over the same period, which is the sum of the first 10 closing prices divided by 10.
 
+<!-- formula-chart: sma -->
+
  \[
  SMA = \frac{P_1 + P_2 + P_3 + \ldots + P_{10}}{10}
  \]
 
+{% include indicator_chart.html id="sma" length="10" %}
+
+
 3. **Subsequent EMA values**:
+ <!-- formula-chart: ema -->
  \[
  EMA_{today} = \left( P_{today} - EMA_{yesterday} \right) \times \[alpha](../a/alpha.md) + EMA_{yesterday}
  \]
@@ -54,9 +62,10 @@ Traders often use a combination of short-term and long-term EMAs to identify cro
 
 ### MACD (Moving Average Convergence Divergence)
 The MACD uses EMAs to generate signals. It is calculated by subtracting the 26-day EMA from the 12-day EMA. The result is the MACD line:
-\[
-MACD = EMA_{12} - EMA_{26}
-\]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 Additionally, a signal line, which is a 9-day EMA of the MACD, is used to trigger buy and sell signals.
 
@@ -73,14 +82,16 @@ P6 = 55, P7 = 56, P8 = 57, P9 = 58, P10 = 59
 ```
 
 The initial SMA would be:
-\[
-SMA = \frac{50 + 51 + 52 + 53 + 54 + 55 + 56 + 57 + 58 + 59}{10} = \frac{545}{10} = 54.5
-\]
+<!-- formula-chart: moving-average-sample -->
+
+\[ SMA = \frac{50 + 51 + 52 + 53 + 54 + 55 + 56 + 57 + 58 + 59}{10} = \frac{545}{10} = 54.5 \]
 
 Assuming the 11th day's closing price \( P_{11} = 60 \):
-\[
-EMA_{11} = (60 - 54.5) \times 0.1818 + 54.5 = 55.52
-\]
+<!-- formula-chart: moving-average-sample -->
+
+\[ EMA_{11} = (60 - 54.5) \times \frac{2}{11} + 54.5 = 55.5 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[50,51,52,53,54,55,56,57,58,59,60],"sampleAverageLength":10,"sampleAverageKind":"sampleExponentialAverage","observationNumber":11}' %}
 
 For subsequent days, the EMA would be iteratively calculated using the closing prices and the previous day's EMA [value](../v/value.md).
 

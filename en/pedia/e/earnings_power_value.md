@@ -78,9 +78,9 @@ Consider a [manufacturing](../m/manufacturing.md) company, XYZ Corp, with the fo
  \[ \text{WACC} = 0.0714 + 0.0021 = 0.0735 \text{ or } 7.35\% \]
 
 3. **Calculate EPV:**
- \[ \text{EPV} = \frac{\$110 \text{ million}}{0.0735} = \$1.496 \text{ billion} \]
+ \[ \text{EPV} = \frac{\$110 \text{ million}}{0.0735} \approx \$1.497 \text{ billion} \]
 
-Therefore, the [Earnings](../e/earnings.md) Power [Value](../v/value.md) of XYZ Corp is approximately $1.496 billion.
+Therefore, the [Earnings](../e/earnings.md) Power [Value](../v/value.md) of XYZ Corp is approximately $1.497 billion.
 
 ### Comparing EPV with Other Valuation Methods
 
@@ -118,9 +118,9 @@ A practical example of EPV application can be seen with General Electric (GE). L
  \[ \text{WACC} = 0.0514 + 0.0107 = 0.0621 \text{ or } 6.21\% \]
 
 3. **Calculate EPV:**
- \[ \text{EPV} = \frac{\$18 \text{ billion}}{0.0621} = \$289.85 \text{ billion} \]
+ \[ \text{EPV} = \frac{\$18 \text{ billion}}{0.0621} \approx \$289.86 \text{ billion} \]
 
-Thus, the EPV of General Electric is approximately $289.85 billion.
+Thus, the EPV of General Electric is approximately $289.86 billion.
 
 ### Conclusion
 

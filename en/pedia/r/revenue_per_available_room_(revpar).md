@@ -44,7 +44,7 @@ Monitoring RevPAR helps in identifying operational inefficiencies. For instance,
 
 Let's say a hotel has 100 rooms and generated $50,000 in total room [revenue](../r/revenue.md) over a 30-day month. The RevPAR can be calculated as:
 
-\[ \text{RevPAR} = \frac{ $50,000 }{30 \times 100} = \frac{ $50,000 }{3,000} = \$16.67 \]
+\[ \text{RevPAR} = \frac{ \$50,000 }{30 \times 100} = \frac{ \$50,000 }{3,000} \approx \$16.67 \]
 
 This means that, on average, each available room generated $16.67 in [revenue](../r/revenue.md) per day during that month.
 

@@ -2,6 +2,8 @@
 
 Standard Deviation (SD) is a statistical measure that quantifies the amount of variation or [dispersion](../d/dispersion.md) in a set of data points. It is widely used in [finance](../f/finance.md), [economics](../e/economics.md), engineering, and various other fields to measure the [risk](../r/risk.md) or [volatility](../v/volatility.md) of an [asset](../a/asset.md), process, or investment. In the context of [finance](../f/finance.md) and trading, standard deviation is a critical tool, often utilized to analyze the [volatility](../v/volatility.md) of stock prices, returns on investments, and other financial metrics. A lower standard deviation indicates that the data points are close to the mean, while a higher standard deviation indicates wider [dispersion](../d/dispersion.md).
 
+{% include indicator_chart.html id="StandardDeviation" %}
+
 ## Calculation of Standard Deviation
 
 The standard deviation of a dataset is calculated as the square root of the variance. The variance itself is the average of the squared differences from the mean. Here is the step-by-step process to calculate the standard deviation:
@@ -13,7 +15,12 @@ The standard deviation of a dataset is calculated as the square root of the vari
 
 The formula for the population standard deviation, denoted as σ (sigma), is:
 
+<!-- formula-chart: descriptive-statistics -->
+
 \[ \sigma = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (X_i - \mu)^2} \]
+
+{% include formula_chart.html id="descriptive-statistics" %}
+
 
 Where:
 - \( N \) is the number of data points.
@@ -21,6 +28,8 @@ Where:
 - \( \mu \) is the mean of the data points.
 
 For a sample standard deviation (denoted as s), the formula is:
+
+<!-- formula-chart: descriptive-statistics -->
 
 \[ s = \sqrt{\frac{1}{N-1} \sum_{i=1}^{N} (X_i - \overline{X})^2} \]
 
@@ -38,7 +47,14 @@ When it comes to a portfolio of assets, the calculation of standard deviation be
 
 The formula for the standard deviation of a portfolio with two assets is:
 
+<!-- formula-chart: portfolio-variance -->
+
 \[ \sigma_p = \sqrt{w_A^2 \sigma_A^2 + w_B^2 \sigma_B^2 + 2 w_A w_B \sigma_A \sigma_B \rho_{AB}} \]
+
+To use the covariance input below, multiply the correlation by the two asset standard deviations expressed as decimals.
+
+{% include formula_chart.html id="portfolio-variance" %}
+
 
 Where:
 - \( \sigma_p \) is the portfolio standard deviation.

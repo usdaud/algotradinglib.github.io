@@ -25,7 +25,11 @@
 
 ### Example
 Suppose we have the following set of daily closing prices for a stock over 10 days:
+<!-- formula-chart: sample-mode -->
+
 \[ 100, 102, 100, 101, 103, 100, 102, 101, 100, 103 \]
+
+{% include formula_chart.html id="sample-mode" model="descriptive-statistics" inputs='{"sampleObservations":[100,102,100,101,103,100,102,101,100,103],"sampleCount":10}' %}
 
 - Frequency of 100: 4 times
 - Frequency of 101: 2 times

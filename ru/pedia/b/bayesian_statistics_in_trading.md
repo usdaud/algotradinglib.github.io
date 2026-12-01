@@ -15,7 +15,10 @@
 
 Теорема Байеса математически выражается как:
 
-\[ P(H|E) = \frac{P(E|H) \cdot P(H)}{P(E)} \]
+<!-- formula-chart: bayes -->
+\[ P(H\mid E)=\frac{P(E\mid H)\cdot P(H)}{P(E)} \]
+
+{% include formula_chart.html id="bayes" %}
 
 где:
 - \( P(H|E) \) — апостериорная вероятность гипотезы \( H \) при наличии доказательств \( E \).

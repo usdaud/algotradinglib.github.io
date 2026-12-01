@@ -39,10 +39,10 @@ Consider a company, ABC Corp, with the following financial details:
 - Shareholders' [Equity](../e/equity.md): $10 million
 
 Total [Debt](../d/debt.md) is calculated as:
-\[ \text{Total Debt} = \text{[Short-term debt](../s/short-term_debt.md)} + \text{[Long-term debt](../l/long-term_debt.md)} = 2 + 8 = 10 \text{ million dollars} \]
+\[ \text{Total Debt} = \text{Short-term debt} + \text{Long-term debt} = 2 \text{ million dollars} + 8 \text{ million dollars} = 10 \text{ million dollars} \]
 
 Total [Capital](../c/capital.md) is:
-\[ \text{Total [Capital](../c/capital.md)} = \text{Total [Debt](../d/debt.md)} + \text{Shareholders' [Equity](../e/equity.md)} = 10 + 10 = 20 \text{ million dollars} \]
+\[ \text{Total Capital} = \text{Total Debt} + \text{Shareholders' Equity} = 10 \text{ million dollars} + 10 \text{ million dollars} = 20 \text{ million dollars} \]
 
 Thus, the [Debt](../d/debt.md)-to-[Capital](../c/capital.md) Ratio:
 \[ \text{Debt-to-[Capital](../c/capital.md) Ratio} = \frac{\text{Total [Debt](../d/debt.md)}}{\text{Total [Capital](../c/capital.md)}} = \frac{10}{20} = 0.5 \text{ or } 50\% \]
@@ -57,13 +57,13 @@ Imagine a larger, more diversified [business](../b/business.md), XYZ Ltd, with [
 
 In this case, we compile:
 Total [Debt](../d/debt.md):
-\[ \text{Total Debt} = \text{[Current Liabilities](../c/current_liabilities.md)} + \text{Long-term Bonds} + \text{Convertible [Debt](../d/debt.md)} = 5 + 15 + 2 = 22 \text{ million dollars} \]
+\[ \text{Total Debt} = \text{Current Liabilities} + \text{Long-term Bonds} + \text{Convertible Debt} = 5 \text{ million dollars} + 15 \text{ million dollars} + 2 \text{ million dollars} = 22 \text{ million dollars} \]
 
 Shareholders' [Equity](../e/equity.md):
-\[ \text{Shareholders' Equity} = \text{[Preferred Stock](../p/preferred_stock.md)} + \text{Common [Equity](../e/equity.md)} = 3 + 25 = 28 \text{ million dollars} \]
+\[ \text{Shareholders' Equity} = \text{Preferred Stock} + \text{Common Equity} = 3 \text{ million dollars} + 25 \text{ million dollars} = 28 \text{ million dollars} \]
 
 Total [Capital](../c/capital.md) thus calculates to:
-\[ \text{Total [Capital](../c/capital.md)} = \text{Total [Debt](../d/debt.md)} + \text{Shareholders' [Equity](../e/equity.md)} = 22 + 28 = 50 \text{ million dollars} \]
+\[ \text{Total Capital} = \text{Total Debt} + \text{Shareholders' Equity} = 22 \text{ million dollars} + 28 \text{ million dollars} = 50 \text{ million dollars} \]
 
 [Debt](../d/debt.md)-to-[Capital](../c/capital.md) Ratio:
 \[ \text{Debt-to-[Capital](../c/capital.md) Ratio} = \frac{\text{Total [Debt](../d/debt.md)}}{\text{Total [Capital](../c/capital.md)}} = \frac{22}{50} = 0.44 \text{ or } 44\% \]

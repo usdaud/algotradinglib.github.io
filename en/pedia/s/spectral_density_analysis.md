@@ -21,7 +21,11 @@ The Fourier Transform is a mathematical operation that transforms a time-domain 
 
 For a [time series](../t/time_series.md) \( x(t) \) sampled at \( N \) points, the DFT is given by:
 
-\[ X(f) = \sum_{t=0}^{N-1} x(t) e^{-i 2 \pi f t / N} \]
+<!-- formula-chart: discrete-spectrum -->
+
+\[ X_k=\sum_{j=0}^{N-1}x_j e^{-2\pi i k j/N},\qquad f_k=\frac{k}{N\,\Delta t} \]
+
+{% include formula_chart.html id="discrete-spectrum" %}
 
 where \( X(f) \) represents the frequency domain signal.
 
@@ -29,7 +33,9 @@ where \( X(f) \) represents the frequency domain signal.
 
 The periodogram is one of the simplest methods to estimate the spectral density. Given a [time series](../t/time_series.md) \( \{x_t\} \), the periodogram \( I(f) \) at frequency \( f \) is defined as:
 
-\[ I(f) = \frac{1}{N} \left| \sum_{t=0}^{N-1} x_t e^{-i 2 \pi f t / N} \right|^2 \]
+<!-- formula-chart: discrete-spectrum -->
+
+\[ I_k=c_k\frac{\Delta t}{N}|X_k|^2,\qquad c_k=\begin{cases}1&k=0\text{ or }k=N/2\\ 2&0<k<N/2\end{cases} \]
 
 Although straightforward, the periodogram can be noisy, especially for finite-length series.
 
@@ -49,7 +55,13 @@ The multitaper method further improves spectral estimates by employing [multiple
 
 For a set of orthogonal tapers \( \{v_k(t)\} \), the multitaper estimate \( \hat{S}(f) \) is the [weighted average](../w/weighted_average.md) of periodograms \( I_k(f) \):
 
-\[ \hat{S}(f) = \frac{1}{K} \sum_{k=1}^K I_k(f) \]
+<!-- formula-chart: welch-power-spectrum -->
+
+\[ \widehat S(f_k)=\frac{1}{K}\sum_{j=1}^{K} I_{j,k} \]
+
+{% include formula_chart.html id="welch-power-spectrum" %}
+
+Here \(I_{j,k}\) is the one-sided periodogram of the mean-centered segment \(j\), tapered by a Hann window. The normalization divides by the sum of squared window weights.
 
 where \( I_k(f) \) is the periodogram of the signal multiplied by the kth taper.
 

@@ -31,18 +31,24 @@ This is the simplest method where one computes the variance of [historical retur
 The Generalized Autoregressive Conditional [Heteroskedasticity](../h/heteroskedasticity.md) (GARCH) model is widely used for variance modeling in trading. The GARCH model describes a time-series' variance as a function of its past variances and past squared returns.
 
 The GARCH(p, q) model is defined as:
-\[ \sigma_t^2 = \alpha_0 + \sum_{i=1}^{p} \alpha_i \epsilon_{t-i}^2 + \sum_{j=1}^{q} \beta_j \sigma_{t-j}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}\alpha_i\cdot\epsilon_{t-i}^2+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 where:
 - \( \sigma_t^2 \) is the variance at time \( t \),
-- \( \alpha_0 \) is a constant,
+- \( \omega \) is a constant,
 - \( \epsilon_{t-i} \) is the past shock or [error term](../e/error_term.md),
-- \( \sigma_{t-j} \) is the past variance.
+- \( \sigma_{t-j}^2 \) is the past variance.
 
 #### 3. EWMA Model
 The Exponentially [Weighted](../w/weighted.md) Moving Average (EWMA) model assigns exponentially decreasing weights as the observations get older. It distinguishes between recent and older data points when calculating variance, giving more importance to recent data.
 
 The EWMA model for variance \( \sigma_t^2 \) is:
-\[ \sigma_t^2 = (1 - \[lambda](../l/lambda.md)) \epsilon_{t-1}^2 + \[lambda](../l/lambda.md) \sigma_{t-1}^2 \]
+<!-- formula-chart: EwmaVolatility -->
+\[ \sigma_t^2=(1-\lambda)\cdot\epsilon_{t-1}^2+\lambda\cdot\sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="EwmaVolatility" %}
 where \( \[lambda](../l/lambda.md) \) is the decay [factor](../f/factor.md) typically set between 0.94 and 0.97.
 
 #### 4. Stochastic Volatility Models
@@ -50,7 +56,11 @@ Stochastic [Volatility](../v/volatility.md) (SV) models consider that the varian
 
 The general form for a SV model is:
 \[ y_t = \mu + \exp(h_t / 2) w_t \]
-\[ h_t = \phi h_{t-1} + \sigma z_t \]
+<!-- formula-chart: ar1-sample-path -->
+
+\[ h_t=\phi h_{t-1}+\sigma z_t,\qquad h_t=\log v_t \]
+
+{% include formula_chart.html id="ar1-sample-path" inputs='{"arPathCoefficient":0.85,"arPathInitial":-1.3,"arPathIntercept":0}' %}
 where:
 - \( y_t \) is the observed [return](../r/return.md),
 - \( h_t \) is the unobserved log-variance,

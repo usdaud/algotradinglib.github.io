@@ -24,17 +24,29 @@ YRR = ((Конечная стоимость - Начальная стоимос�
 ### Пример 1: Инвестиция в акции
 Предположим, вы инвестировали $10,000 в акцию A в начале года. К концу года стоимость инвестиции увеличилась до $12,000. YRR может быть рассчитана следующим образом:
 
-YRR = ((12000 - 10000) / 10000) × 100 = (2000 / 10000) × 100 = 20%
+<!-- formula-chart: yrr-investment -->
+
+\[ YRR = \frac{12000 - 10000}{10000} = 20\% \]
+
+{% include formula_chart.html id="yrr-investment" model="holding-period-return" inputs='{"returnStartValue":10000,"returnEndValue":12000,"returnIncome":0,"returnYears":1}' %}
 
 ### Пример 2: Инвестиция в недвижимость
 Допустим, вы купили недвижимость за $250,000 в начале года, и к концу года ее стоимость выросла до $265,000. Расчет YRR будет:
 
-YRR = ((265000 - 250000) / 250000) × 100 = (15000 / 250000) × 100 = 6%
+<!-- formula-chart: yrr-real-estate -->
+
+\[ YRR = \frac{265000 - 250000}{250000} = 6\% \]
+
+{% include formula_chart.html id="yrr-real-estate" model="holding-period-return" inputs='{"returnStartValue":250000,"returnEndValue":265000,"returnIncome":0,"returnYears":1}' %}
 
 ### Пример 3: Взаимные фонды
 Если инвестор купил доли во взаимном фонде стоимостью $5,000 в начале года, и стоимость в конце года составила $5,500, YRR будет:
 
-YRR = ((5500 - 5000) / 5000) × 100 = (500 / 5000) × 100 = 10%
+<!-- formula-chart: yrr-bond -->
+
+\[ YRR = \frac{5500 - 5000}{5000} = 10\% \]
+
+{% include formula_chart.html id="yrr-bond" model="holding-period-return" inputs='{"returnStartValue":5000,"returnEndValue":5500,"returnIncome":0,"returnYears":1}' %}
 
 ## Факторы, влияющие на годовую норму доходности
 

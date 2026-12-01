@@ -11,24 +11,65 @@ The DMI consists of three main components:
 
 ### Calculating DMI
 
-To understand the DMI components, we must first calculate the True [Range](../r/range.md) (TR), Plus Directional Movement (+DM), and Minus Directional Movement (-DM).
+Let \(H_t\), \(L_t\), and \(C_t\) denote each candle’s high, low, and close. Calculate true range and the upward and downward changes for candles with a previous close.
 
-1. **True [Range](../r/range.md) (TR):** The maximum [range](../r/range.md) of price movement for a given period, which is derived as follows:
- - \( TR = \max[(Hight - Lowt), |Hight - Closet-1|, |Lowt - Closet-1|] \)
+<!-- formula-chart: DirectionalIndex -->
 
-2. **Plus Directional Movement (+DM):** Only the positive part of price movement between the current and previous periods:
- - If \( Hight - High_{t-1} > Low_{t-1} - Lowt \) and \( Hight - High_{t-1} > 0 \), then \( +DM = Hight - High_{t-1} \); otherwise, \( +DM = 0 \)
+\[
+\begin{aligned}
+\mathrm{TR}_t &= \max(H_t-L_t,\lvert H_t-C_{t-1}\rvert,\lvert L_t-C_{t-1}\rvert) \\
+u_t &= H_t-H_{t-1} \\
+d_t &= L_{t-1}-L_t
+\end{aligned}
+\]
 
-3. **Minus Directional Movement (-DM):** The negative part of price movement between the current and previous periods:
- - If \( Low_{t-1} - Lowt > Hight - High_{t-1} \) and \( Low_{t-1} - Lowt > 0 \), then \( -DM = Low_{t-1} - Lowt \); otherwise, \( -DM = 0 \)
+Only the larger positive change contributes to directional movement. If the changes are equal, both components are zero.
 
-The smoothed averages of +DM and -DM over a specified period (commonly 14 days) are then calculated to get the Plus and Minus Directional Indicators:
- - \( +DI = \left( \frac{SMMA(+DM)}{TR} \right) \times 100 \)
- - \( -DI = \left( \frac{SMMA(-DM)}{TR} \right) \times 100 \)
+<!-- formula-chart: DirectionalIndex -->
 
-Where SMMA refers to the smoothed moving average. The ADX is then computed as the smoothed average of the Directional Movement [Index](../i/index_instrument.md) (DX):
- - \( DX = \left( \frac{| +DI - -DI |}{+DI + -DI } \right) \times 100 \)
- - \( ADX = SMMA(DX) \)
+\[
+\mathrm{DM}^+_t=\begin{cases}u_t&u_t>\max(0,d_t)\\0&\text{otherwise}\end{cases},
+\qquad
+\mathrm{DM}^-_t=\begin{cases}d_t&d_t>\max(0,u_t)\\0&\text{otherwise}\end{cases}
+\]
+
+Apply Wilder’s smoothing to each of \(X=\mathrm{TR},\mathrm{DM}^+,\mathrm{DM}^-\). Start with the sum of the first \(n-1\) values and apply the recurrence from the \(n\)-th value. The usual period is 14 candles.
+
+<!-- formula-chart: DirectionalIndex -->
+
+\[
+S_t(X)=S_{t-1}(X)-\frac{S_{t-1}(X)}{n}+X_t
+\]
+
+Divide each smoothed directional movement by the smoothed true range to obtain \(\mathrm{DI}^+\) and \(\mathrm{DI}^-\). If the smoothed range is zero, both indices are set to zero.
+
+<!-- formula-chart: DirectionalIndex -->
+
+\[
+\mathrm{DI}^+_t=100\cdot\frac{S_t(\mathrm{DM}^+)}{S_t(\mathrm{TR})},
+\qquad
+\mathrm{DI}^-_t=100\cdot\frac{S_t(\mathrm{DM}^-)}{S_t(\mathrm{TR})}
+\]
+
+Compute DX from the two dimensionless indices. When their sum is zero, carry forward the previous DX, starting at zero.
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{DX}_t=100\cdot\frac{\lvert\mathrm{DI}^+_t-\mathrm{DI}^-_t\rvert}{\mathrm{DI}^+_t+\mathrm{DI}^-_t}
+\]
+
+The first ADX is the average of the first \(n\) DX values. Update it using Wilder’s smoothing for each subsequent value. [TA-Lib ADX formula](https://ta-lib.org/functions/adx.html)
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{ADX}_t=\frac{(n-1)\cdot\mathrm{ADX}_{t-1}+\mathrm{DX}_t}{n}
+\]
+
+{% include indicator_chart.html id="DirectionalIndex" %}
+
+{% include indicator_chart.html id="AverageDirectionalIndex" %}
 
 ### Interpreting DMI
 

@@ -6,7 +6,7 @@ Net National Product (NNP) is a fundamental [economic indicator](../e/economic_i
 
 Net National Product (NNP) can be expressed by the following formula:
 \[
-NNP = GNP - [Depreciation](../d/depreciation.md)
+\mathrm{NNP}=\mathrm{GNP}-\text{Depreciation}
 \]
 
 Where:
@@ -42,14 +42,9 @@ Consider a nation with the following estimated financial figures for a fiscal ye
 Using the NNP formula:
 
 \[
-NNP = GNP - [Depreciation](../d/depreciation.md)
+\mathrm{NNP}=\mathrm{GNP}-\text{Depreciation}
 \]
-\[
-NNP = \$1.2 \text{ trillion} - \$0.2 \text{ trillion}
-\]
-\[
-NNP = \$1.0 \text{ trillion}
-\]
+\[ \mathrm{NNP}=\$1.2\text{ trillion}-\$0.2\text{ trillion}=\$1.0\text{ trillion} \]
 
 Thus, the nation’s NNP would be $1.0 trillion, representing the net production [value](../v/value.md) while sustaining the future productive capacity by [accounting](../a/accounting.md) for [asset](../a/asset.md) [depreciation](../d/depreciation.md).
 

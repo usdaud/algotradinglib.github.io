@@ -4,17 +4,23 @@ Conditional [Value](../v/value.md) at [Risk](../r/risk.md) (CVaR), also known as
 
 ### Introduction to CVaR
 
-Conditional [Value](../v/value.md) at [Risk](../r/risk.md) can be described as the expected loss given that a loss is beyond the [Value](../v/value.md) at [Risk](../r/risk.md) (VaR) threshold. Unlike VaR, which only provides the maximum potential loss over a certain period for a given confidence level, CVaR gives an idea of the severity of losses in the tail end of the [distribution](../d/distribution.md). This makes CVaR a more sensitive and informative measure in the context of extreme [market](../m/market.md) events.
+Conditional Value at Risk gives the average loss in the worst fraction of outcomes for a chosen horizon and confidence level. VaR identifies the threshold at the edge of that tail.
 
 ### Mathematical Definition
 
-Mathematically, let \( L \) be a random variable representing the loss. The [Value](../v/value.md) at [Risk](../r/risk.md) at a confidence level \( \[alpha](../a/alpha.md) \) (typically 95% or 99%) is defined as:
+Let \(L\) denote losses over the chosen period, with positive values indicating a loss. At confidence level \(c\), \(Q_c(L)\) is the quantile of the loss distribution.
 
-\[ VaR_{\[alpha](../a/alpha.md)} = \inf \{ l \in \mathbb{R}: P(L > l) \leq 1 - \[alpha](../a/alpha.md) \} \]
+<!-- formula-chart: HistoricalTailRisk -->
+\[ \operatorname{VaR}_c(L) = Q_c(L) \]
 
-The Conditional [Value](../v/value.md) at [Risk](../r/risk.md) at the same confidence level \( \[alpha](../a/alpha.md) \) is then defined as the [expected value](../e/expected_value.md) of the loss given that it exceeds \( VaR_{\[alpha](../a/alpha.md)} \):
 
-\[ CVaR_{\[alpha](../a/alpha.md)} = E[L | L > VaR_{\[alpha](../a/alpha.md)}] \]
+<!-- formula-chart: HistoricalTailRisk -->
+\[ \operatorname{ES}_c(L) = \frac{1}{1-c} \int_c^1 Q_u(L)\,du \]
+
+
+Expected shortfall averages the worst fraction \(1-c\) of outcomes. For an empirical distribution, a boundary observation contributes only the weight needed to fill that fraction. [Acerbi and Tasche on expected shortfall](https://arxiv.org/abs/cond-mat/0104295)
+
+{% include indicator_chart.html id="HistoricalTailRisk" %}
 
 ### Why Use CVaR?
 
@@ -22,26 +28,21 @@ The Conditional [Value](../v/value.md) at [Risk](../r/risk.md) at the same confi
 2. **Regulatory Compliance**: Regulatory bodies like Basel Committee on Banking Supervision (BCBS) recommend using CVaR for [risk management](../r/risk_management.md) in banks and financial institutions.
 3. **[Robust](../r/robust.md) [Risk Management](../r/risk_management.md)**: By considering the average loss beyond a certain point, CVaR helps in creating more resilient [risk management](../r/risk_management.md) strategies.
 
-### Calculation of CVaR
+### Calculating CVaR
 
-Calculating CVaR typically involves the following steps:
+The example has 20 equally likely observations sorted by loss. Negative values represent gains.
 
-1. **Determine VaR**: Calculate the [Value](../v/value.md) at [Risk](../r/risk.md) at the chosen confidence level.
-2. **Tail Loss Calculation**: Identify the losses that exceed the VaR threshold.
-3. **Average Calculation**: Compute the average of these tail losses to arrive at the CVaR.
+<!-- formula-chart: sample-tail-risk -->
 
-#### Example Calculation
+\[ \{-2\%, -1.5\%, -1\%, -0.5\%, 0\%, 0.5\%, 1\%, 1.5\%, 2\%, 2.5\%, 3\%, 3.5\%, 4\%, 4.5\%, 5\%, 5.5\%, 6\%, 6.5\%, 7\%, 10\%\} \]
 
-Assume you have the following hypothetical [loss distribution](../l/loss_distribution.md) for an investment portfolio over a specific period:
+At 95% confidence the VaR rank is \(\lceil20\cdot0.95\rceil=19\). One observation makes up the worst 5% of outcomes.
 
-\[ \{-2\%, -1.5\%, -1\%, -0.5\%, 0\%, 0.5\%, 1\%, 1.5\%, 2\%, 2.5\%, 3\%, 3.5\%, 4\%, 4.5\%, 5\%, 5.5\%, 6\%, 6.5\%, 7\%, -10\% \} \]
+<!-- formula-chart: sample-tail-risk -->
+\[ \operatorname{VaR}_{95\%}=L_{(19)}=7\%,\quad \operatorname{CVaR}_{95\%}=10\% \]
 
-If you want to calculate the CVaR at the 95% confidence level:
 
-1. **Determine VaR**: Sort the losses in ascending [order](../o/order.md) and find the 95% percentile. In this case, VaR (95%) might be around the 19th loss when the sorted list is reviewed, \( VaR_{95\%} = 5.5\% \).
-2. **Tail Loss Calculation**: Identify losses that exceed this VaR. Here, it would be the single largest loss, \(-10\% \).
-3. **Average Calculation**: The CVaR (95%) would be the average of all losses beyond the VaR threshold:
-\[ CVaR_{95\%} = (-10\%) = -10\% \]
+{% include formula_chart.html id="sample-tail-risk" %}
 
 ### CVaR in Modern Financial Practices
 

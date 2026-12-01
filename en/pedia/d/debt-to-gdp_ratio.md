@@ -12,7 +12,7 @@ The [Debt](../d/debt.md)-to-GDP Ratio is calculated by taking a country’s tota
 
 For example, if a country has a public [debt](../d/debt.md) of $5 trillion and a GDP of $20 trillion, its [Debt](../d/debt.md)-to-GDP Ratio would be:
 
-\[ \left( \frac{5 \text{ trillion USD}}{20 \text{ trillion USD}} \right) \times 100 = 25\% \]
+\[ \left( \frac{5 \text{ trillion USD}}{20 \text{ trillion USD}} \right) = 25\% \]
 
 ### Components of the Debt-to-GDP Ratio
 

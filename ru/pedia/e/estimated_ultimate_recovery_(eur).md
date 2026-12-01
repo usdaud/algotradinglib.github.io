@@ -62,7 +62,11 @@ EUR имеет решающее значение для инвесторов и 
 - **Тип падения:** Экспоненциальный
 
 Формула для экспоненциального падения:
-\[ Q(t) = Q_i \cdot e^{-D_i t} \]
+<!-- formula-chart: exponential-production-decline -->
+
+\[ q(t)=q_i e^{-D_i t},\qquad V(t)=365q_i\frac{1-e^{-D_i t}}{D_i},\qquad \mathrm{EUR}=\frac{365q_i}{D_i}\quad(D_i>0) \]
+
+{% include formula_chart.html id="exponential-production-decline" %}
 
 Интегрируя скорость добычи во времени, мы можем рассчитать EUR для месторождения Альфа.
 

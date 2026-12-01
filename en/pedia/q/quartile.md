@@ -31,6 +31,14 @@ Consider a data set: 6, 47, 49, 15, 48, 16, 51, 22, 5, 18, 17.
 
 Therefore, Q1 = 15, Q2 = 18, and Q3 = 48.
 
+The interquartile range is the difference between the two outer quartiles.
+
+<!-- formula-chart: quartile-halves -->
+
+\[ \mathrm{IQR}=Q_3-Q_1 \]
+
+{% include formula_chart.html id="quartile-halves" %}
+
 ## Applications in Finance and Trading
 
 Quartiles can be incredibly useful in the realms of [finance](../f/finance.md) and trading. They can help traders and financial analysts understand the performance of investment portfolios and identify opportunities for further analysis. Here are some specific applications:

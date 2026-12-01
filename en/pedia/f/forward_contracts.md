@@ -37,7 +37,7 @@ High-frequency trading (HFT) algorithms also speculate on the direction of [asse
 The pricing of a [forward contract](../f/forward_contract.md), known as the [forward price](../f/forward_price.md), is derived from the [spot price](../s/spot_price.md) of the [underlying asset](../u/underlying_asset.md) adjusted for the cost of carry. The cost of carry includes storage costs, [interest](../i/interest.md) rates, and dividends, depending on the nature of the [underlying asset](../u/underlying_asset.md).
 
 ### Cost of Carry Model
-\[ F = S \cdot e^{(r+c-d)T} \]
+\[ F = S \cdot \exp((r+c-d) \times T) \]
 
 Where:
 

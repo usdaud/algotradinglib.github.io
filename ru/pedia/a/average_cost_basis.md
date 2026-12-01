@@ -8,9 +8,7 @@
 
 Формула:
 
-```
-Average Cost Basis = (Total Cost of Shares Purchased) / (Total Number of Shares Purchased)
-```
+\[ \text{Average Cost Basis} = (\text{Total Cost of Shares Purchased}) / (\text{Total Number of Shares Purchased}) \]
 
 ## Значение в торговле
 
@@ -80,9 +78,7 @@ Average Cost Basis = $5000 / 450
 
 Прирост капитала — прибыль от продажи актива. Формула при средней стоимости:
 
-```
-Capital Gain = Sale Price - Average Cost Basis
-```
+\[ \text{Capital Gain} = \text{Sale Price} - \text{Average Cost Basis} \]
 
 Если средняя стоимость выше цены продажи, возникает убыток. Усреднение стоимости сглаживает налоговую нагрузку со временем.
 

@@ -66,7 +66,11 @@ Most businesses sell [multiple](../m/multiple.md) products, each with different 
 
 To perform CVP analysis for [multiple](../m/multiple.md) products, businesses calculate a [weighted average](../w/weighted_average.md) [contribution margin](../c/contribution_margin.md), which considers the proportion of each product in total sales.
 
-\[ \text{Weighted Average [Contribution Margin](../c/contribution_margin.md)} = \sum (\text{[Contribution Margin](../c/contribution_margin.md) per Unit} \times \text{Sales Mix Percentage}) \]
+<!-- formula-chart: weighted-contribution-margin -->
+
+\[ \text{Weighted Average Contribution Margin} = \sum (\text{Contribution Margin per Unit} \times \text{Sales Mix Percentage}) \]
+
+{% include formula_chart.html id="weighted-contribution-margin" model="weighted-observations" inputs='{"weightedValues":[20,35,45],"weightedMasses":[25,45,30],"weightedObservation":3}' %}
 
 ### Overall Breakeven Point
 

@@ -18,11 +18,19 @@
 
 Например, в случае азиатских опционов средняя цена \( \bar{S} \) базового актива \( S \) за временной период \( T \) может быть выражена как:
 
-\[ \bar{S} = \frac{1}{N} \sum_{i=1}^{N} S(t_i) \]
+<!-- formula-chart: sma -->
+
+\[ \overline S_t=\frac{1}{N}\sum_{i=0}^{N-1}S_{t-i} \]
+
+{% include indicator_chart.html id="sma" %}
 
 Где \( N \) представляет количество точек наблюдения. Стоимость азиатского опциона колл может затем быть получена как:
 
-\[ \text{Выплата} = \max(\bar{S} - K, 0) \]
+<!-- formula-chart: AsianCallPayoffs -->
+
+\[ \mathrm{Payoff}_t=\max(\overline S_t-K,0) \]
+
+{% include indicator_chart.html id="AsianCallPayoffs" %}
 
 Где \( K \) — цена исполнения.
 

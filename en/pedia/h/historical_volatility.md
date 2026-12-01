@@ -6,6 +6,8 @@ Historical [volatility](../v/volatility.md) (HV) is a vital concept in the field
 
 Historical [volatility](../v/volatility.md) is defined as the [standard deviation](../s/standard_deviation.md) of returns calculated over a specific time frame, which could [range](../r/range.md) from days to months or even years. It provides insight into the degree of price variation or price movement that the [asset](../a/asset.md) has experienced in the past. The primary formula used to calculate historical [volatility](../v/volatility.md) is:
 
+<!-- formula-chart: HistoricalVolatility -->
+
 \[ \sigma = \sqrt{\frac{\sum_{i=1}^n (R_i - \overline{R})^2}{n-1}} \]
 
 Where:
@@ -55,9 +57,13 @@ The [standard deviation](../s/standard_deviation.md) of these daily returns over
 
 To make the [volatility](../v/volatility.md) comparable across different periods, traders [annualize](../a/annualize.md) the daily [volatility](../v/volatility.md). The annualized historical [volatility](../v/volatility.md) is given by:
 
-\[ \sigma_{\text{annual}} = \sigma_{\text{daily}} \times \sqrt{252} \]
+<!-- formula-chart: HistoricalVolatility -->
 
-Where 252 represents the average number of trading days in a year.
+\[ \sigma_{\text{annual}} = \sigma_{\text{daily}} \times \sqrt{D} \]
+
+Use the number of periods per year that matches the price series. A common convention for equities is 252 trading days. The BTC/USD example starts at 365 calendar days. Set the factor to 1 to read the daily sample standard deviation in percent.
+
+{% include indicator_chart.html id="HistoricalVolatility" %}
 
 ## Tools and Software for Calculating Historical Volatility
 

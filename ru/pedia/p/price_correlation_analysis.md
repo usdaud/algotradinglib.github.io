@@ -21,7 +21,10 @@
 
 Для двух временных рядов цен активов \(X\) и \(Y\) коэффициент корреляции Пирсона \( \rho \) вычисляется следующим образом:
 
-\[ \rho_{X,Y} = \frac{cov(X, Y)}{\sigma_X \sigma_Y} \]
+<!-- formula-chart: paired-sample-statistics -->
+\[ \rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y} \]
+
+{% include formula_chart.html id="paired-sample-statistics" %}
 
 Где:
 - \( cov(X, Y) \) — ковариация между \(X\) и \(Y\).

@@ -26,7 +26,7 @@ In some variations, the denominator might change to the average investment:
 
 Suppose a company invests $100,000 in a project expected to generate an average annual [accounting profit](../a/accounting_profit.md) of $15,000 over five years. The ARR can be calculated as follows:
 
-\[ \text{ARR} = \left( \frac{\$15,000}{\$100,000} \right) \times 100 = 15\% \]
+\[ \text{ARR} = \left( \frac{\$15,000}{\$100,000} \right) \times 100\% = 15\% \]
 
 If the project has an anticipated scrap [value](../v/value.md) of $10,000, the average investment would be:
 
@@ -34,7 +34,7 @@ If the project has an anticipated scrap [value](../v/value.md) of $10,000, the a
 
 The ARR would then be:
 
-\[ \text{ARR} = \left( \frac{\$15,000}{\$55,000} \right) \times 100 \approx 27.27\% \]
+\[ \text{ARR} = \left( \frac{\$15,000}{\$55,000} \right) \times 100\% \approx 27.27\% \]
 
 ## Application in Capital Budgeting
 
@@ -77,7 +77,7 @@ ARR can also be used to rank [multiple](../m/multiple.md) projects. For instance
 
 Suppose a [firm](../f/firm.md) invests $50,000 in developing a new trading algorithm expected to generate an average annual [profit](../p/profit.md) of $12,000. The ARR calculation would be:
 
-\[ \text{ARR} = \left( \frac{\$12,000}{\$50,000} \right) \times 100 = 24\% \]
+\[ \text{ARR} = \left( \frac{\$12,000}{\$50,000} \right) \times 100\% = 24\% \]
 
 If the [firm](../f/firm.md) has a cutoff ARR of 20%, this investment would be considered favorable. Comparing [multiple](../m/multiple.md) algorithms, the one with the highest ARR would typically be prioritized.
 

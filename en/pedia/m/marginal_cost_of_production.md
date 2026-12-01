@@ -6,7 +6,9 @@ The marginal cost of production is a crucial concept in [economics](../e/economi
 ## Definition
 Marginal cost (MC) is defined as the change in total cost that arises when the quantity produced changes by one unit. Mathematically, it can be expressed as:
 
-\[ MC = \frac{\[Delta](../d/delta.md) TC}{\[Delta](../d/delta.md) Q} \]
+<!-- formula-inputs: {"inputs":{"C_0":1200,"C_1":1320,"Q_0":50,"Q_1":55}} -->
+
+\[ \mathrm{MC}=\frac{C_1-C_0}{Q_1-Q_0} \]
 
 where \(\[Delta](../d/delta.md) TC\) is the change in total cost, and \(\[Delta](../d/delta.md) Q\) is the change in quantity.
 

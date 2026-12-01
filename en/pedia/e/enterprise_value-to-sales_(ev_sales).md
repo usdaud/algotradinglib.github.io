@@ -8,9 +8,8 @@ Enterprise [Value](../v/value.md)-to-Sales (EV/Sales) is a critical financial ra
 
 Enterprise [Value](../v/value.md) represents the total [value](../v/value.md) of a company as perceived by the [market](../m/market.md). Unlike [market capitalization](../m/market_capitalization.md), which solely focuses on [equity](../e/equity.md) [value](../v/value.md), Enterprise [Value](../v/value.md) encompasses the entire [economic value](../e/economic_value.md) of the company. It is calculated as follows:
 
-```
-EV = [Market](../m/market.md) Cap + Total [Debt](../d/debt.md) - Cash and [Cash Equivalents](../c/cash_equivalents.md)
-```
+<!-- formula-inputs: {"inputs":{"Market Cap":250,"Total Debt":80,"Preferred Stock":0,"Noncontrolling Interest":0,"Cash and Cash Equivalents":20}} -->
+\[ EV = \text{Market Cap} + \text{Total Debt} + \text{Preferred Stock} + \text{Noncontrolling Interest} - \text{Cash and Cash Equivalents} \]
 
 Key components:
 - **[Market Capitalization](../m/market_capitalization.md)**: The total [market value](../m/market_value.md) of a company's outstanding [shares](../s/shares.md).

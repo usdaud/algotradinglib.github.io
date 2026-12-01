@@ -2,6 +2,8 @@
 
 The Williams Alligator [Indicator](../i/indicator.md) is a [technical analysis](../t/technical_analysis.md) tool developed by Bill Williams, a prominent [trader](../t/trader.md) and author known for his contributions to the study of [market](../m/market.md) behavior and [technical analysis](../t/technical_analysis.md) methodologies. The [indicator](../i/indicator.md) was introduced in his book "Trading Chaos" and is designed to help traders identify [market](../m/market.md) trends and forecast future price movements.
 
+{% include indicator_chart.html id="Alligator" %}
+
 The Alligator [Indicator](../i/indicator.md) is conceptually based on the idea that [market](../m/market.md) trends, much like an alligator's behavior, have phases of dormancy, awakening, and actual activity. By analyzing these phases, traders can determine when to enter and exit trades effectively. The tool incorporates three smoothed moving averages: the Jaw, the Teeth, and the Lips, which together provide a dynamic analysis of price movements.
 
 ## Components of the Williams Alligator Indicator

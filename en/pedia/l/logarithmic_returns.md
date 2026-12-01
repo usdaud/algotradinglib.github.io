@@ -6,6 +6,7 @@ Logarithmic returns, often abbreviated as log returns, are a fundamental concept
 
 The logarithmic [return](../r/return.md) is calculated using the natural logarithm (ln) of the ratio of the final price (Pt) to the initial price (Pt-1) of an [asset](../a/asset.md) over a specific time period. The formula is as follows:
 
+<!-- formula-chart: CloseReturns -->
 \[ \text{Logarithmic [Return](../r/return.md)} = \ln\left(\frac{P_t}{P_{t-1}}\right) \]
 
 Where:
@@ -13,10 +14,13 @@ Where:
 - \( P_{t-1} \) is the price of the [asset](../a/asset.md) at time t-1.
 - \(\ln\) represents the natural logarithm function.
 
+{% include indicator_chart.html id="CloseReturns" %}
+
 ### Advantages of Logarithmic Returns
 
 1. **Time Additivity**: One of the key benefits of logarithmic returns is that they are time-additive. This means the total log [return](../r/return.md) over [multiple](../m/multiple.md) periods is simply the sum of the log returns of each period. This property makes it easier to compile and analyze returns over different time horizons.
 
+<!-- formula-chart: CloseReturns -->
 \[ \text{Total Log [Return](../r/return.md)} = \ln\left(\frac{P_t}{P_{t-n}}\right) = \sum_{i=t-n+1}^{t} \ln\left(\frac{P_i}{P_{i-1}}\right) \]
 
 2. **[Normal Distribution](../n/normal_distribution_in_trading.md)**: Logarithmic returns tend to be more normally distributed than simple returns, especially over longer time frames. This is advantageous because many statistical and financial models make the assumption of normally distributed returns.
@@ -61,7 +65,11 @@ Logarithmic returns have several mathematical properties that make them particul
 
 3. **Approximation for Small Changes**: For small percentage changes in price, the logarithmic [return](../r/return.md) is approximately equal to the simple [return](../r/return.md). This can make log returns a convenient and more analytically [robust](../r/robust.md) choice for small time intervals.
 
-\[ \ln\left(1 + r\right) \approx r \]
+<!-- formula-inputs: {"inputs":{"r":0.08}} -->
+
+\[ d=\ln(1+r)-r \]
+
+The difference \(d\) quantifies the approximation. Enter the simple return \(r\) as a decimal.
 for small values of \(r\), where \(r\) is the simple [return](../r/return.md).
 
 ### Challenges and Considerations

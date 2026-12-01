@@ -14,12 +14,16 @@ One of the [principal](../p/principal.md) concepts in stochastic calculus is Bro
 4. **[Normal Distribution](../n/normal_distribution_in_trading.md) of Increments:** The change in the process over any interval is normally distributed with mean zero and variance equal to the length of the interval.
 
 In mathematical notation, a Brownian motion \( W(t) \) can be described by:
-\[ W(t) - W(s) \sim N(0, t-s) \quad \text{for} \quad t \geq s \]
+<!-- formula-chart: geometric-sde-path -->
+
+\[ W_{t+h}-W_t\sim\mathcal N(0,h),\qquad h>0 \]
 
 ### Stochastic Differential Equations (SDEs)
 
 [Stochastic Differential Equations](../s/stochastic_differential_equations.md) (SDEs) extend the concept of ordinary differential equations (ODEs) to include terms representing random effects. The generic form of an SDE can be written as:
-\[ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t \]
+<!-- formula-chart: geometric-sde-path -->
+
+\[ dX_t=a(X_t,t)\,dt+b(X_t,t)\,dW_t \]
 
 where:
 - \( X_t \) is the state variable.
@@ -30,16 +34,33 @@ where:
 ### Ito's Lemma
 
 Ito's Lemma, named after Kiyoshi Itô, is a fundamental result in stochastic calculus that provides a way to differentiate functions of [stochastic processes](../s/stochastic_processes.md). If \( X_t \) is an Itô process with the form:
-\[ dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dW_t \]
+<!-- formula-chart: geometric-sde-path -->
+
+\[ dX_t=a(X_t,t)\,dt+b(X_t,t)\,dW_t \]
 and \( f(X_t, t) \) is a twice-differentiable function, then \( f(X_t, t) \) follows:
-\[ df(X_t, t) = \left( \frac{\partial f}{\partial t} + \mu \frac{\partial f}{\partial X_t} + \frac{1}{2} \sigma^2 \frac{\partial^2 f}{\partial X_t^2} \right) dt + \sigma \frac{\partial f}{\partial X_t} dW_t \]
+<!-- formula-chart: geometric-sde-path -->
+
+\[ df(X_t,t)=\left(f_t+a f_x+\tfrac12 b^2 f_{xx}\right)dt+b f_x\,dW_t \]
+
+Taking \(f(x)=\ln x\) for the positive price process \(S_t\) gives the following log-price equation. The term \(-\sigma^2/2\) changes the drift of the logarithm.
+
+<!-- formula-chart: geometric-sde-path -->
+
+\[ d\ln S_t=(\mu-\tfrac12\sigma^2)\,dt+\sigma\,dW_t \]
+
+{% include formula_chart.html id="geometric-sde-path" %}
+
+The example specializes the coefficients to geometric Brownian motion. The exact, Euler and Milstein prices use the same simulated Brownian path. [Higham (2001)](https://doi.org/10.1137/S0036144500378302)
 
 ## Stochastic Calculus in Algorithmic Trading
 
 ### Black-Scholes Model
 
 One of the most famous applications of stochastic calculus in [finance](../f/finance.md) is the [Black-Scholes model](../b/black-scholes_model.md), which is used for option pricing. The model assumes that the price of the [underlying asset](../u/underlying_asset.md) follows a [geometric Brownian motion](../g/geometric_brownian_motion.md):
+<!-- formula-chart: geometric-brownian-motion -->
 \[ dS_t = \mu S_t dt + \sigma S_t dW_t \]
+
+{% include formula_chart.html id="geometric-brownian-motion" %}
 
 Using this assumption, the Black-Scholes formula allows the calculation of a theoretical [value](../v/value.md) for European-style [options](../o/options.md). The formula involves the following parameters:
 - \( S_t \): Current stock price
@@ -51,7 +72,11 @@ Using this assumption, the Black-Scholes formula allows the calculation of a the
 ### Trading Algorithms Based on Mean Reversion
 
 [Mean reversion](../m/mean_reversion.md) is the financial theory that [asset](../a/asset.md) prices and [historical returns](../h/historical_returns.md) [will](../w/will.md) eventually revert to their long-term mean or average level. [Stochastic differential equations](../s/stochastic_differential_equations.md) are used to model mean-reverting processes, and one such model is the Ornstein-Uhlenbeck process:
+<!-- formula-chart: ornstein-uhlenbeck -->
 \[ dX_t = \[theta](../t/theta.md) (\mu - X_t) dt + \sigma dW_t \]
+
+{% include formula_chart.html id="ornstein-uhlenbeck" %}
+
 where \( \[theta](../t/theta.md) \) governs the speed of reversion, \( \mu \) is the long-term mean level, and \( \sigma \) is the [volatility](../v/volatility.md).
 
 ### Statistical Arbitrage Strategies

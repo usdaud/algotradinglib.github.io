@@ -18,9 +18,18 @@
 VECM может быть выражена в терминах векторного авторегрессионного процесса. Предположим, что у нас есть два нестационарных временных ряда \(x_t\) и \(y_t\), которые коинтегрированы. Сначала мы представляем эти ряды в модели VAR, а затем преобразуем её в VECM:
 
 #### Модель векторной авторегрессии (VAR):
+<!-- formula-chart: ErrorCorrectionForecast -->
+
 \[ \Delta X_t = \Gamma_1 \Delta X_{t-1} + \Gamma_2 \Delta X_{t-2} + \ldots + \Gamma_{k-1} \Delta X_{t-(k-1)} + \Pi X_{t-1} + \epsilon_t \]
 
+{% include indicator_chart.html id="ErrorCorrectionForecast" %}
+
+В примере вычисляется одна строка системы для двух рядов. Уравнение прогноза BTC использует предыдущие цены BTC и ETH и их лаговые разности.
+
+
 #### Векторная модель коррекции ошибок (VECM):
+<!-- formula-chart: ErrorCorrectionForecast -->
+
 \[ \Delta X_t = \Gamma_1 \Delta X_{t-1} + \Gamma_2 \Delta X_{t-2} + \ldots + \Gamma_{k-1} \Delta X_{t-(k-1)} + \alpha (\beta' X_{t-1}) + \epsilon_t \]
 
 Здесь:

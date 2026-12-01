@@ -6,7 +6,12 @@ Z-оценки - это статистическая мера, описываю�
 
 Формула Z-оценки достаточно проста:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{X - \mu}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 Где:
 - \( Z \) = Z-оценка

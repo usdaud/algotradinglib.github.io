@@ -2,6 +2,8 @@
 
 The Price Rate of Change (ROC) [indicator](../i/indicator.md) is a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) that measures the [percentage change](../p/percentage_change.md) in price between the current price and the price over a specified number of periods in the past. It is a simple yet powerful tool used by traders and analysts to gauge the strength of a [trend](../t/trend.md) and identify potential turning points in the [market](../m/market.md). The ROC [indicator](../i/indicator.md) can be applied to various time frames and is useful in identifying [overbought](../o/overbought.md) and [oversold](../o/oversold.md) conditions, as well as divergences between the [indicator](../i/indicator.md) and [price action](../p/price_action.md).
 
+{% include indicator_chart.html id="RateOfChange" %}
+
 ## Calculation
 
 The ROC is calculated using the following formula:
@@ -15,7 +17,7 @@ Where:
 
 For example, if you are using a 10-period ROC and the current closing price is 50, while the closing price 10 periods ago was 45, the ROC would be calculated as follows:
 
-\[ \text{ROC} = \frac{50 - 45}{45} \times 100 = 11.11 \]
+\[ \text{ROC} = \frac{50 - 45}{45} \times 100 \approx 11.11 \]
 
 The resulting [value](../v/value.md) is a percentage that indicates how much the price has changed over the specified period.
 

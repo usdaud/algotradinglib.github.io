@@ -81,12 +81,18 @@ Investment portfolios can be balanced by analyzing the HPR of different assets. 
 Consider a [hedge fund](../h/hedge_fund.md) that employs several algorithmic strategies. Strategy A shows an HPR of 20% over six months, while Strategy B has an HPR of 25% over a year. Initially, Strategy B appears superior, but an annualized comparison would be necessary to make a fair assessment:
 
 - Annualized HPR for Strategy A:
-\[ \text{Annualized HPR} = (1 + 0.20)^{2} - 1 = 0.44 \text{ or } 44\% \]
+<!-- formula-chart: hpr-strategy-a -->
+\[ R_{\mathrm{annual},A}=(1+0.20)^{1/0.5}-1=44\% \]
 
 - Annualized HPR for Strategy B:
-\[ \text{Annualized HPR} = (1 + 0.25)^{1} - 1 = 0.25 \text{ or } 25\% \]
+<!-- formula-chart: hpr-strategy-b -->
+\[ R_{\mathrm{annual},B}=(1+0.25)^{1/1}-1=25\% \]
 
 In this case, Strategy A shows a higher annualized [return](../r/return.md), suggesting it might be more effective in generating returns over a year.
+
+{% include formula_chart.html id="hpr-strategy-a" model="holding-period-return" inputs='{"returnEndValue":120,"returnIncome":0,"returnYears":0.5}' %}
+
+{% include formula_chart.html id="hpr-strategy-b" model="holding-period-return" inputs='{"returnEndValue":125,"returnIncome":0,"returnYears":1}' %}
 
 ## Software and Tools
 

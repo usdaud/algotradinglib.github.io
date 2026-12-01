@@ -22,38 +22,25 @@ Let's delve into how an amortization schedule can be calculated, usually requiri
 
 ### Formulae
 
-- **Monthly [Payment](../p/payment.md) Calculation:**
- \[
- M = P \frac{r(1+r)^n}{(1+r)^n - 1}
- \]
- Where:
- - \( M \) = Total monthly [mortgage](../m/mortgage.md) [payment](../p/payment.md)
- - \( P \) = [Principal](../p/principal.md) [loan](../l/loan.md) amount
- - \( r \) = Monthly [interest rate](../i/interest_rate.md) (annual rate divided by 12)
- - \( n \) = Number of payments ([loan](../l/loan.md) term in years times 12)
+\(P\) is the loan principal, \(r\) is the monthly rate, \(n\) is the number of payments, and \(B_j\) is the balance after payment \(j\). The first payment is at the end of month one and \(B_0=P\).
 
-- **[Interest](../i/interest.md) [Payment](../p/payment.md) Calculation for Each Month:**
- \[
- I_j = P_j \times r
- \]
- Where:
- - \( I_j \) = [Interest](../i/interest.md) portion of the [payment](../p/payment.md) for month \( j \)
- - \( P_j \) = [Principal](../p/principal.md) balance at the beginning of month \( j \)
+#### Monthly payment
 
-- **[Principal](../p/principal.md) [Payment](../p/payment.md) Calculation for Each Month:**
- \[
- C_j = M - I_j
- \]
- Where:
- - \( C_j \) = [Principal](../p/principal.md) portion of the [payment](../p/payment.md) for month \( j \)
+<!-- formula-chart: loan-amortization -->
+\[ M=\begin{cases}P/n,& r=0\\ \frac{P\cdot r}{1-(1+r)^{-n}},&r>0\end{cases} \]
 
-- **New [Principal](../p/principal.md) Balance Calculation:**
- \[
- P_{j+1} = P_j - C_j
- \]
- Where:
- - \( P_{j+1} \) = New [principal](../p/principal.md) balance after month \( j \)
- - \( P_j \) = [Principal](../p/principal.md) balance at the beginning of month \( j \)
+#### Interest and principal in month j
+
+<!-- formula-chart: loan-amortization -->
+\[ I_j=r\cdot B_{j-1} \]
+
+<!-- formula-chart: loan-amortization -->
+\[ C_j=M-I_j \]
+
+#### Remaining balance
+
+<!-- formula-chart: loan-amortization -->
+\[ B_j=B_{j-1}-C_j \]
 
 ### Example Calculation
 
@@ -64,7 +51,7 @@ Let's assume a [loan](../l/loan.md) with:
 
 First, convert annual [interest rate](../i/interest_rate.md) to monthly [interest rate](../i/interest_rate.md):
 \[
-r = \frac{5\%}{12} = 0.4167\%
+r = \frac{5\%}{12} \approx 0.4167\%
 \]
 
 Calculate the total number of payments:
@@ -73,9 +60,12 @@ n = 30 \times 12 = 360
 \]
 
 Then use the monthly [payment](../p/payment.md) formula:
-\[
-M = 200,000 \frac{0.004167(1+0.004167)^{360}}{(1+0.004167)^{360} - 1} \approx 1074.19
-\]
+<!-- formula-chart: loan-amortization -->
+\[ M=\frac{200\,000\cdot(0.05/12)}{1-(1+0.05/12)^{-360}}\approx1\,073.64 \]
+
+{% include formula_chart.html id="loan-amortization" %}
+
+[Constant-rate payment convention](https://support.microsoft.com/en-us/Excel/functions/pmt-function)
 
 Each month, the [interest](../i/interest.md) and [principal](../p/principal.md) payments would be calculated using the above formulae, as well as the [principal](../p/principal.md) balance.
 
@@ -83,11 +73,13 @@ Each month, the [interest](../i/interest.md) and [principal](../p/principal.md) 
 
 Here’s how the first few entries in an amortization schedule for the given [loan](../l/loan.md) may look:
 
+Amounts are shown to cents. The balance uses the unrounded calculations.
+
 | [Payment](../p/payment.md) Date | [Payment](../p/payment.md) Amount | [Interest](../i/interest.md) Amount | [Principal](../p/principal.md) Amount | [Principal](../p/principal.md) Balance |
 |--------------|----------------|-----------------|------------------|-------------------|
-| 1/1/2023 | $1,074.19 | $833.33 | $240.86 | $199,759.14 |
-| 2/1/2023 | $1,074.19 | $832.33 | $241.86 | $199,517.28 |
-| 3/1/2023 | $1,074.19 | $831.32 | $242.87 | $199,274.41 |
+| 1/1/2023 | $1,073.64 | $833.33 | $240.31 | $199,759.69 |
+| 2/1/2023 | $1,073.64 | $832.33 | $241.31 | $199,518.38 |
+| 3/1/2023 | $1,073.64 | $831.33 | $242.32 | $199,276.06 |
 
 ## Types of Loans and Amortization
 

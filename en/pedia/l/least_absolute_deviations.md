@@ -10,7 +10,11 @@ In [financial markets](../f/financial_market.md), especially in [algorithmic tra
 
 Given a set of data points \((x_i, y_i)\) where \(i = 1,2,...,n\), the goal in Least Absolute Deviations is to find the coefficients \( \beta_0, \beta_1,..., \beta_k \) that minimize the objective function:
 
+<!-- formula-chart: quantile-regression-line -->
+
 \[ \text{Minimize} \sum_{i=1}^{n} |y_i - ( \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} +... + \beta_k x_{ik} )| \]
+
+{% include formula_chart.html id="quantile-regression-line" %}
 
 Here, \(y_i\) represents the observed [value](../v/value.md) and \( \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} +... + \beta_k x_{ik} \) is the predicted [value](../v/value.md).
 

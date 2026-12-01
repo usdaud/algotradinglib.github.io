@@ -11,7 +11,7 @@ At the heart of Hotelling's Theory is the concept of intertemporal allocation, w
 
 Here, \( P_t \) is the price of the resource at time \( t \) and \( C_t \) is the cost of extraction at that time. According to Hotelling's rule, the MNR should rise at the rate of [interest](../i/interest.md) \( r \):
 
-\[ MNR_{t+1} = MNR_t (1 + r) \]
+\[ MNR_{t+1} = MNR_t\cdot (1 + r) \]
 
 This equality ensures that the extraction path chosen maximizes the [present value](../p/present_value.md) of the resource stock over time.
 
@@ -21,7 +21,7 @@ This equality ensures that the extraction path chosen maximizes the [present val
 ### Market Dynamics
 Hotelling's theory also underscores the dynamics between resource [scarcity](../s/scarcity.md) and [market](../m/market.md) prices. Over time, assuming constant [demand](../d/demand.md), the price of the resource increases according to:
 
-\[ P_{t+1} = P_t (1 + r) \]
+\[ P_{t+1} = P_t\cdot (1 + r) \]
 
 In a perfectly competitive [market](../m/market.md), free of external shocks, technological advancements, or regulatory constraints, Hotelling's rule should theoretically [hold](../h/hold.md) true, causing a gradual price escalation of nonrenewable resources.
 
@@ -44,7 +44,11 @@ Economists have extended and modified Hotelling's Theory to address its limitati
 ### Technological Change
 Technological advancements can reduce extraction costs over time, causing the resource price and MNR to deviate from the path predicted by Hotelling. Modeling technological improvement involves integrating it into the cost function \( C_t \):
 
-\[ C_t = f(T) \]
+<!-- formula-inputs: {"inputs":{"C_0":45,"g":2.5,"t":4}} -->
+
+\[ C_t=C_0\cdot(1-g/100)^t \]
+
+Here \(g\) is an illustrative annual percentage reduction in extraction cost from technology, with other determinants held fixed.
 
 where \( T \) represents technology level, which may lower \( C_t \) even as extraction progresses.
 
@@ -54,12 +58,18 @@ The availability of substitutes or complementary resources affects the [demand](
 ### Policy and Regulation
 Policies like carbon [taxes](../t/taxes.md), extraction [quotas](../q/quota.md), or conservation incentives play a significant role in resource markets. Incorporating these external factors into the resource extraction model helps account for shifts in [market dynamics](../m/market_dynamics.md):
 
-\[ P_t = P_t - Tax_t + Subsidy_t \]
+<!-- formula-inputs: {"inputs":{"P_m":72,"T_u":7,"S_u":2}} -->
+
+\[ P_n=P_m-T_u+S_u \]
 
 ### Uncertainty and Risk
 Incorporating stochastic elements to account for uncertainties in [demand](../d/demand.md), future prices, and extraction costs can provide a more [robust](../r/robust.md) framework. This approach often employs models such as [geometric Brownian motion](../g/geometric_brownian_motion.md) to simulate random fluctuations.
 
-\[ dP_t = \mu P_t \, dt + \sigma P_t \, dW_t \]
+<!-- formula-chart: geometric-brownian -->
+
+\[ dP_t=\mu P_t\,dt+\sigma P_t\,dW_t \]
+
+{% include formula_chart.html id="geometric-brownian" model="geometric-brownian-motion" %}
 
 where \( \mu \) represents the drift term ([expected return](../e/expected_return.md)) and \( \sigma \) represents [volatility](../v/volatility.md), with \( W_t \) as a Wiener process.
 

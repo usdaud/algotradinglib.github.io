@@ -4,28 +4,37 @@ Support Vector Regression (SVR) is a type of Support Vector Machine (SVM) that i
 
 ### Fundamentals of Support Vector Regression
 
-The core idea behind SVR is to find a function that approximates the mapping from an input space to a continuous output space while maintaining a tolerance [margin](../m/margin.md) (epsilon-insensitive zone) around the predicted function. SVR seeks to minimize the error within this [margin](../m/margin.md), ignoring errors beyond this threshold to achieve a balance between underfitting and [overfitting](../o/overfitting.md).
+The core idea behind SVR is to find a function that approximates the mapping from an input space to a continuous output space while maintaining a tolerance [margin](../m/margin.md) (epsilon-insensitive zone) around the predicted function. SVR assigns zero loss to errors within this tolerance and penalizes their excess magnitude outside the tube to achieve a balance between underfitting and [overfitting](../o/overfitting.md).
 
 ### Mathematical Formulation
 
-#### Objective Function
+Let \(\phi(x_i)\) be the feature representation, \(w\) the weight vector, \(b\) the intercept and \(\epsilon\) the tube half-width. The nonnegative slacks \(\xi_i\) and \(\xi_i^*\) measure excursions above and below the tube.
 
-The primary goal of SVR is to minimize the following objective function:
+<!-- formula-chart: linear-epsilon-svr -->
 
-\[ \min_{\mathbf{w}, \xi, \xi^*} \frac{1}{2} \|\mathbf{w}\|^2 + C \sum_{i=1}^{n} (\xi_i + \xi_i^*) \]
+\[ \min_{w,b,\xi,\xi^*}\left[\frac12\lVert w\rVert^2+C\sum_{i=1}^n(\xi_i+\xi_i^*)\right] \]
 
-Subject to:
-\[ y_i - (\mathbf{w} \cdot \phi(\mathbf{x}_i) + b) \leq \epsilon + \xi_i \]
-\[ (\mathbf{w} \cdot \phi(\mathbf{x}_i) + b) - y_i \leq \epsilon + \xi_i^* \]
-\[ \xi_i, \xi_i^* \geq 0 \]
+<!-- formula-chart: linear-epsilon-svr -->
 
-Here:
-- \(\mathbf{w}\) represents the weight vector.
-- \(\phi(\mathbf{x}_i)\) is the feature transformation function.
-- \(b\) is the bias term.
-- \( \xi_i\) and \(\xi_i^* \) are slack variables representing deviations.
-- \(\epsilon\) is the subjective loss [margin](../m/margin.md).
-- \(C\) is a regularization parameter that controls the [trade](../t/trade.md)-off between the flatness of the regression function and the tolerance to outliers.
+\[ y_i-f(x_i)\leq\epsilon+\xi_i,\qquad f(x_i)-y_i\leq\epsilon+\xi_i^*,\qquad \xi_i,\xi_i^*\geq0 \]
+
+<!-- formula-chart: linear-epsilon-svr -->
+
+\[ \xi_i=\max(0,y_i-f(x_i)-\epsilon),\qquad \xi_i^*=\max(0,f(x_i)-y_i-\epsilon) \]
+
+An error of magnitude at most \(\epsilon\) contributes zero loss. Errors beyond the tube contribute their excess magnitude. The penalty \(C\) balances this sum against the norm of the weights.
+
+<!-- formula-chart: linear-epsilon-svr -->
+
+\[ L_\epsilon(y,f(x))=\max(0,|y-f(x)|-\epsilon) \]
+
+<!-- formula-chart: linear-epsilon-svr -->
+
+\[ \min_{w,b}\left[\frac12\lVert w\rVert^2+C\sum_{i=1}^n L_\epsilon(y_i,f(x_i))\right] \]
+
+The example uses the original one-dimensional feature. Enter a response at the chosen predictor to see the two slacks and change the penalty to refit the line.
+
+{% include formula_chart.html id="linear-epsilon-svr" %}
 
 #### Kernel Trick
 
@@ -46,7 +55,9 @@ SVR can [handle](../h/handle.md) non-linear relationships by applying the kernel
 4. **Training the Model**: Solve the quadratic programming problem to determine the weight vector (\(\mathbf{w}\)) and bias (b) that minimize the objective function.
 
 5. **Prediction**: Use the trained model to predict new data. The prediction function is:
-\[ f(\mathbf{x}) = \mathbf{w} \cdot \phi(\mathbf{x}) + b \]
+<!-- formula-chart: linear-epsilon-svr -->
+
+\[ f(x)=w^\top\phi(x)+b \]
 
 ### Applications of SVR
 

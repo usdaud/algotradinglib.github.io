@@ -2,63 +2,61 @@
 
 ## Introduction to Jensen's Inequality
 
-Jensen's inequality is a fundamental result in convex analysis and is widely used in various fields such as [statistics](../s/statistics.md), [economics](../e/economics.md), and [finance](../f/finance.md). Named after the Danish mathematician Johan Jensen, the inequality provides a relationship between a convex function and the expectation of a random variable. The inequality states that for a convex function \( f \) and a random variable \( X \),
+For values \(x_i\) with probabilities \(p_i\) summing to one, compare the function at the mean with the expected value of the function. Convexity gives one order and concavity reverses it.
 
-\[ f(\mathbb{E}[X]) \leq \mathbb{E}[f(X)] \]
+<!-- formula-chart: jensen-expectation -->
 
-if \( f \) is convex, or,
+\[ m=\sum_i p_i x_i,\qquad \mathbb E[f(X)]=\sum_i p_i f(x_i) \]
 
-\[ f(\mathbb{E}[X]) \geq \mathbb{E}[f(X)] \]
+<!-- formula-chart: jensen-expectation -->
 
-if \( f \) is concave.
+\[ f(\mathbb E[X])\leq\mathbb E[f(X)]\quad(f\text{ convex}) \]
 
-## Application of Jensen's Inequality in Finance
+{% include formula_chart.html id="jensen-expectation" %}
 
-In financial contexts, Jensen's inequality is often applied to [portfolio optimization](../p/portfolio_optimization.md), [risk management](../r/risk_management.md), and various pricing models. For example, it helps in understanding why the [expected utility](../e/expected_utility.md) of a portfolio might be different from the [utility](../u/utility.md) of its [expected return](../e/expected_return.md), especially when the [utility](../u/utility.md) function is not linear, which is usually the case due to [risk](../r/risk.md) aversion.
+## Concave utility
 
-### Portfolio Optimization
+For a concave utility of terminal wealth \(U\), the utility of guaranteed mean wealth is at least the expected utility of the lottery. With a strictly concave function the inequality is strict if the wealth has distinct outcomes of positive probability.
 
-One of the key areas where Jensen's inequality is applied in trading is [portfolio optimization](../p/portfolio_optimization.md). Investors often seek to maximize their [expected utility](../e/expected_utility.md) rather than just maximizing expected returns. Consider a [utility](../u/utility.md) function \( U \) that represents the [investor](../i/investor.md)'s preference. For a convex (or concave) [utility](../u/utility.md) function, Jensen's inequality tells us that:
+<!-- formula-chart: jensen-utility-example -->
 
-\[ U(\mathbb{E}[R_p]) \leq \mathbb{E}[U(R_p)] \]
+\[ U(\mathbb E[W])\geq\mathbb E[U(W)]\quad(U\text{ concave}) \]
 
-where \( R_p \) is the [return](../r/return.md) of the portfolio. This implies that the [utility](../u/utility.md) derived from the [expected return](../e/expected_return.md) of the portfolio is less than or equal to the [expected utility](../e/expected_utility.md). Investors need to consider this while making investment decisions.
+{% include formula_chart.html id="jensen-utility-example" model="jensen-expectation" inputs='{"jensenFunction":"utilitySquareRoot"}' %}
 
-### Risk Management
+## Convex downside loss
 
-In the context of [risk management](../r/risk_management.md), especially in evaluating [Value](../v/value.md) at [Risk](../r/risk.md) (VaR) and Expected [Shortfall](../s/shortfall.md) (ES), Jensen's inequality provides critical insights. Assume that the loss function \( L \) is convex. According to Jensen's inequality:
+The squared shortfall \(L(R)=\max(0,T-R)^2\) is convex in return \(R\). The expected squared shortfall accounts for outcomes below the target even when the mean return is above the target.
 
-\[ L(\mathbb{E}[R]) \leq \mathbb{E}[L(R)] \]
+<!-- formula-chart: jensen-loss-example -->
 
-where \( R \) is the portfolio [return](../r/return.md). This indicates that the loss evaluated at the [expected return](../e/expected_return.md) is less than the expected loss, emphasizing the importance of considering the [distribution](../d/distribution.md) of returns rather than just reliance on point estimates.
+\[ L(\mathbb E[R])\leq\mathbb E[L(R)] \]
 
-### Pricing Derivatives
+{% include formula_chart.html id="jensen-loss-example" model="jensen-expectation" inputs='{"jensenFunction":"jensenDownsideLoss","utilityPayoffs":"-10\n5\n15","utilityOutcomeWeights":"1\n2\n1","jensenX":3.75}' %}
 
-When pricing [derivatives](../d/derivatives.md), especially nonlinear payoffs like [options](../o/options.md), Jensen's inequality becomes particularly relevant. For instance, the relationship between the expected payoff of an option and the payoff evaluated at the expected price of the [underlying asset](../u/underlying_asset.md) is influenced by the [convexity](../c/convexity.md) or concavity of the payoff function. For a convex payoff function \( \Phi \), such as that of a [call option](../c/call_option.md), we get:
+## Convex option payoff
 
-\[ \Phi(\mathbb{E}[S_T]) \leq \mathbb{E}[\Phi(S_T)] \]
+The payoff \(\Phi(S_T)=\max(S_T-K,0)\) of a European call is convex. In the example the asset ends at 80 or 120 with equal probability and the strike is 100.
 
-where \( S_T \) is the [underlying asset](../u/underlying_asset.md) price at [maturity](../m/maturity.md). This inequality helps in understanding the impact of [volatility](../v/volatility.md) on option prices.
+<!-- formula-chart: jensen-call-example -->
 
-## Jensen's Inequality and Risk-Adjusted Returns
+\[ \Phi(\mathbb E[S_T])\leq\mathbb E[\Phi(S_T)],\qquad 0\leq 10\quad\text{in this example} \]
 
-In [finance](../f/finance.md), particularly in trading and [portfolio management](../p/portfolio_management.md), [risk](../r/risk.md)-adjusted returns are of significant [interest](../i/interest.md). Ratios like the [Sharpe Ratio](../s/sharpe_ratio.md) and the [Sortino Ratio](../s/sortino_ratio.md) evaluate the [efficiency](../e/efficiency.md) of a portfolio considering its [return](../r/return.md) and [risk](../r/risk.md). These ratios can be profoundly influenced by Jensen's inequality.
+{% include formula_chart.html id="jensen-call-example" model="jensen-expectation" inputs='{"jensenFunction":"jensenCallPayoff","utilityPayoffs":"80\n120","jensenThreshold":100,"jensenX":100}' %}
 
-### Sharpe Ratio
+## Sharpe and Sortino ratios
 
-The [Sharpe Ratio](../s/sharpe_ratio.md) is a measure of the [excess return](../e/excess_return.md) per unit of [risk](../r/risk.md) ([standard deviation](../s/standard_deviation.md)). Let \( R_p \) be the portfolio [return](../r/return.md), \( R_f \) the [risk](../r/risk.md)-free rate, and \( \sigma_p \) the [standard deviation](../s/standard_deviation.md) of the portfolio [return](../r/return.md). The [Sharpe Ratio](../s/sharpe_ratio.md) is given by:
+For a sample of returns, Sharpe uses the sample standard deviation \(s_d\) of \(d_i=R_i-r_f\). Sortino uses the downside deviation \(D_T\) about the target \(T\). The average squared shortfall in \(D_T\) is the same convex loss evaluated over the observed return distribution.
 
-\[ \text{[Sharpe Ratio](../s/sharpe_ratio.md)} = \frac{\mathbb{E}[R_p - R_f]}{\sigma_p} \]
+<!-- formula-chart: sample-performance-ratios -->
 
-When evaluating portfolios, if the [utility](../u/utility.md) function is concave due to [risk](../r/risk.md) aversion, Jensen's inequality suggests that the direct comparison of expected returns to [risk](../r/risk.md) may understate the [utility](../u/utility.md) derived by [risk-averse](../r/risk-averse.md) investors.
+\[ S_{\mathrm{Sharpe}}=\frac{\bar R-r_f}{s_d} \]
 
-### Sortino Ratio
+<!-- formula-chart: sample-performance-ratios -->
 
-The [Sortino Ratio](../s/sortino_ratio.md) is similar to the [Sharpe Ratio](../s/sharpe_ratio.md) but focuses solely on [downside risk](../d/downside_risk.md), ignoring [upside](../u/upside.md) [volatility](../v/volatility.md). It is given by:
+\[ S_T=\frac{\bar R-T}{D_T} \]
 
-\[ \text{[Sortino Ratio](../s/sortino_ratio.md)} = \frac{\mathbb{E}[R_p - R_f]}{\sigma_d} \]
-
-where \( \sigma_d \) is the [downside deviation](../d/downside_deviation.md). Jensen's inequality indicates the importance of considering the entire [distribution](../d/distribution.md) of returns, as the [downside deviation](../d/downside_deviation.md) captures more relevant aspects of [risk](../r/risk.md) for [risk-averse](../r/risk-averse.md) investors.
+{% include formula_chart.html id="sample-performance-ratios" %}
 
 ## Real-World Implications in Algorithmic Trading
 

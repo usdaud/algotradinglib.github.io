@@ -42,10 +42,14 @@ One of the most widely used methods for estimating the [fair value](../f/fair_va
 
 ### Black-Scholes Formula for Call Options:
 
+<!-- formula-chart: black-scholes -->
 \[ C = S_0 N(d_1) - X e^{-rT} N(d_2) \]
+
+{% include formula_chart.html id="black-scholes" %}
 
 ### Black-Scholes Formula for Put Options:
 
+<!-- formula-chart: black-scholes -->
 \[ P = X e^{-rT} N(-d_2) - S_0 N(-d_1) \]
 
 Where:
@@ -57,9 +61,9 @@ Where:
 - \( N(d) \) represents the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md).
 - \( d_1 \) and \( d_2 \) are calculated as follows:
 
-\[ d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2)T}{\sigma \sqrt{T}} \]
+\[ d_1 = \frac{\ln(S_0/X) + (r+\sigma^2/2) \cdot T}{\sigma \cdot \sqrt{T}} \]
 
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
 
 Here, \(\sigma\) represents the [volatility](../v/volatility.md) of the [underlying asset](../u/underlying_asset.md).
 

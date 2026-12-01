@@ -10,16 +10,18 @@ Asian [options](../o/options.md) are a type of path-dependent [derivative](../d/
 
 1. **Arithmetic Average [Options](../o/options.md)**
  - Arithmetic Asian [options](../o/options.md) calculate the average price using a simple [arithmetic mean](../a/arithmetic_mean.md). The payoff function for an arithmetic average [call option](../c/call_option.md) can be expressed as:
- \[
- \text{Payoff} = \max\left(\frac{1}{N}\sum_{i=1}^{N} S_i - K, 0\right)
- \]
+<!-- formula-chart: AsianCallPayoffs -->
+
+\[ \text{Payoff} = \max\left(\frac{1}{N}\sum_{i=1}^{N} S_i - K, 0\right) \]
+
+{% include indicator_chart.html id="AsianCallPayoffs" %}
  where \( S_i \) represents the [underlying asset](../u/underlying_asset.md) price at each observation point, \( N \) is the number of observations, and \( K \) is the [strike price](../s/strike_price.md).
 
 2. **Geometric Average [Options](../o/options.md)**
  - Geometric Asian [options](../o/options.md) use the [geometric mean](../g/geometric_mean_in_trading.md) of the [underlying asset](../u/underlying_asset.md)'s prices, leading to different payoff characteristics:
- \[
- \text{Payoff} = \max\left(\sqrt[N]{\prod_{i=1}^{N} S_i} - K, 0\right)
- \]
+<!-- formula-chart: AsianCallPayoffs -->
+
+\[ \text{Payoff} = \max\left(\sqrt[N]{\prod_{i=1}^{N} S_i} - K, 0\right) \]
  The geometric average is typically less than the arithmetic average, often resulting in a lower [premium](../p/premium.md).
 
 ### Barrier Options
@@ -44,16 +46,18 @@ Barrier [options](../o/options.md) have a payoff that depends on whether the [un
 
 1. **Fixed [Lookback Options](../l/lookback_options.md)**
  - The [strike price](../s/strike_price.md) is fixed, but the payoff depends on the optimal price during the option's life. For a fixed lookback [call option](../c/call_option.md), the payoff is:
- \[
- \text{Payoff} = \max(S_{\max} - K, 0)
- \]
+<!-- formula-chart: LookbackCallPayoffs -->
+
+\[ \text{Payoff} = \max(S_{\max} - K, 0) \]
+
+{% include indicator_chart.html id="LookbackCallPayoffs" %}
  where \( S_{\max} \) is the maximum price of the [underlying asset](../u/underlying_asset.md) over the option's life.
 
 2. **Floating [Lookback Options](../l/lookback_options.md)**
  - The [strike price](../s/strike_price.md) is set at the optimal price during the life of the option. For a floating lookback [call option](../c/call_option.md), the payoff is:
- \[
- \text{Payoff} = S_T - S_{\min}
- \]
+<!-- formula-chart: LookbackCallPayoffs -->
+
+\[ \text{Payoff} = S_T - S_{\min} \]
  where \( S_{\min} \) is the minimum price of the [underlying asset](../u/underlying_asset.md) during the option's life.
 
 ### Cliquet Options (Ratchet Options)
@@ -71,14 +75,14 @@ Variance and [volatility](../v/volatility.md) swaps are financial instruments th
 1. **[Variance Swap](../v/variance_swap.md)**
  - The payoff is:
  \[
- \text{Payoff} = N_{\text{notional}} \left(\frac{\sum_{i=1}^{N} (R_i - \bar{R})^2}{N} - K_{\text{var}}\right)
+ \text{Payoff} = N_{\text{notional}}\cdot\left(\frac{\sum_{i=1}^{N} (R_i - \bar{R})^2}{N} - K_{\text{var}}\right)
  \]
  where \( R_i \) are the log returns, \( \bar{R} \) is the mean [return](../r/return.md), and \( K_{\text{var}} \) is the strike variance.
 
 2. **[Volatility Swap](../v/volatility_swap.md)**
  - The payoff is based on the [realized volatility](../r/realized_volatility.md):
  \[
- \text{Payoff} = N_{\text{notional}} \left(\sqrt{\frac{\sum_{i=1}^{N} (R_i - \bar{R})^2}{N}} - K_{\text{vol}}\right)
+ \text{Payoff} = N_{\text{notional}}\cdot\left(\sqrt{\frac{\sum_{i=1}^{N} (R_i - \bar{R})^2}{N}} - K_{\text{vol}}\right)
  \]
 
 ## Models and Methods for Pricing Path-Dependent Derivatives

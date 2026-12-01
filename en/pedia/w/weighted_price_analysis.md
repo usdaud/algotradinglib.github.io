@@ -75,7 +75,7 @@ One of the most common applications of WPA is the [Volume](../v/volume.md)-[Weig
  - Multiply each price by its corresponding [volume](../v/volume.md): (100*200) + (102*150) + (101*180) + (105*220)
  - Sum the products: 20000 + 15300 + 18180 + 23100 = 76580
  - Sum the volumes: 200 + 150 + 180 + 220 = 750
- - Divide the total products by the total [volume](../v/volume.md): \( \frac{76580}{750} = 102.11 \)
+ - Divide the total products by the total [volume](../v/volume.md): \( \frac{76580}{750} \approx 102.11 \)
  - VWAP = 102.11
 
 By using VWAP, traders can identify the average price a [security](../s/security.md) has traded at over a given time period, [weighted](../w/weighted.md) by [volume](../v/volume.md), which is an essential metric for understanding [market efficiency](../m/market_efficiency.md) and [trend](../t/trend.md) direction.

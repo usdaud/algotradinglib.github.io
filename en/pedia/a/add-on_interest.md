@@ -10,7 +10,11 @@ In an add-on [interest](../i/interest.md) [loan](../l/loan.md), the [interest](.
 
 The formula to calculate add-on [interest](../i/interest.md) is simple:
 
-\[ \text{Total Interest} = \text{[Principal](../p/principal.md)} \times \text{Rate} \times \text{Time} \]
+<!-- formula-chart: add-on-loan-payment -->
+
+\[ \text{Total Interest} = \text{Principal} \times \text{Rate} \times \text{Time} \]
+
+{% include formula_chart.html id="add-on-loan-payment" %}
 
 Where:
 - [Principal](../p/principal.md) is the initial [loan](../l/loan.md) amount.
@@ -19,25 +23,35 @@ Where:
 
 The total [repayment](../r/repayment.md) amount is then:
 
-\[ \text{Total Repayment} = \text{[Principal](../p/principal.md)} + \text{Total [Interest](../i/interest.md)} \]
+<!-- formula-chart: add-on-loan-payment -->
+
+\[ \text{Total Repayment} = \text{Principal} + \text{Total Interest} \]
 
 Finally, to find the monthly [payment](../p/payment.md), you divide the total [repayment](../r/repayment.md) amount by the number of months in the [loan](../l/loan.md) term:
 
-\[ \text{Monthly Payment} = \frac{\text{Total [Repayment](../r/repayment.md)}}{\text{Number of Months}} \]
+<!-- formula-chart: add-on-loan-payment -->
+
+\[ \text{Monthly Payment} = \frac{\text{Total Repayment}}{\text{Number of Months}} \]
 
 ### Example Calculation
 
 Suppose you borrow $10,000 at an add-on [interest rate](../i/interest_rate.md) of 8% for 3 years. The add-on [interest](../i/interest.md) can be calculated as follows:
 
-\[ \text{Total [Interest](../i/interest.md)} = 10,000 \times 0.08 \times 3 = 2,400 \]
+<!-- formula-chart: add-on-loan-payment -->
+
+\[ \text{Total Interest} = 10,000 \times 0.08 \times 3 = 2,400 \]
 
 The total [repayment](../r/repayment.md) amount [will](../w/will.md) be:
 
-\[ \text{Total [Repayment](../r/repayment.md)} = 10,000 + 2,400 = 12,400 \]
+<!-- formula-chart: add-on-loan-payment -->
+
+\[ \text{Total Repayment} = 10,000 + 2,400 = 12,400 \]
 
 The monthly [payment](../p/payment.md) [will](../w/will.md) be:
 
-\[ \text{Monthly [Payment](../p/payment.md)} = \frac{12,400}{36} \approx 344.44 \]
+<!-- formula-chart: add-on-loan-payment -->
+
+\[ \text{Monthly Payment} = \frac{12,400}{36} \approx 344.44 \]
 
 ## Comparison with Simple and Compound Interest
 
@@ -55,7 +69,11 @@ While it also provides a fixed amount of [interest](../i/interest.md) for the en
 
 [Compound interest](../c/compound_interest_in_trading.md) is calculated on the initial [principal](../p/principal.md) and also on the accumulated [interest](../i/interest.md) from previous periods:
 
-\[ \text{A} = \text{P} \left (1 + \frac{r}{n} \right )^{nt} \]
+<!-- formula-chart: compound-interest -->
+
+\[ A=P\left(1+\frac rn\right)^{nt} \]
+
+{% include formula_chart.html id="compound-interest" %}
 
 Where:
 - P is the [principal](../p/principal.md) amount.

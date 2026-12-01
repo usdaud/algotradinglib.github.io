@@ -21,7 +21,10 @@ To calculate [weighted returns](../w/weighted_returns_in_trading.md), follow the
 #### Step 1: Determine Individual Asset Returns
 Calculate the [return](../r/return.md) for each [asset](../a/asset.md) in the portfolio. The [return](../r/return.md) can be expressed as:
 
-\[ R_i = \frac{(P_{f, i} - P_{i, i}) + D_i}{P_{i, i}} \]
+<!-- formula-chart: holding-period-return -->
+\[ R_i=\frac{P_{i,\mathrm{end}}-P_{i,\mathrm{start}}+D_i}{P_{i,\mathrm{start}}} \]
+
+{% include formula_chart.html id="holding-period-return" inputs='{"returnStartValue":5000,"returnEndValue":5500,"returnIncome":100}' %}
 
 Where:
 - \( R_i \) = [Return](../r/return.md) of [asset](../a/asset.md) \( i \)
@@ -32,6 +35,7 @@ Where:
 #### Step 2: Determine Portfolio Weights
 Calculate the weight of each [asset](../a/asset.md) within the portfolio. The weight is given by:
 
+<!-- formula-chart: weighted-observations -->
 \[ W_i = \frac{V_{i}}{V_{total}} \]
 
 Where:
@@ -42,11 +46,13 @@ Where:
 #### Step 3: Calculate Weighted Returns
 Multiply the [return](../r/return.md) of each [asset](../a/asset.md) by its corresponding weight:
 
+<!-- formula-chart: weighted-observations -->
 \[ WR_i = W_i \times R_i \]
 
 #### Step 4: Sum the Weighted Returns
 Sum the [weighted returns](../w/weighted_returns_in_trading.md) of all assets to obtain the total [weighted](../w/weighted.md) [return](../r/return.md) of the portfolio:
 
+<!-- formula-chart: weighted-observations -->
 \[ R_{portfolio} = \sum_{i=1}^{n} (W_i \times R_i) \]
 
 Where \( n \) is the total number of assets in the portfolio.
@@ -67,17 +73,20 @@ Calculate the returns:
 
 Calculate the portfolio weights:
 - Total [value](../v/value.md) of the portfolio = $5,000 + $8,000 + $2,000 = $15,000
-- \( W_A = \frac{5000}{15000} = 0.3333 \)
-- \( W_B = \frac{8000}{15000} = 0.5333 \)
-- \( W_C = \frac{2000}{15000} = 0.1333 \)
+- \( W_A = \frac{5000}{15000} \approx 0.3333 \)
+- \( W_B = \frac{8000}{15000} \approx 0.5333 \)
+- \( W_C = \frac{2000}{15000} \approx 0.1333 \)
 
 Calculate the [weighted returns](../w/weighted_returns_in_trading.md):
-- \( WR_A = 0.3333 \times 0.12 = 0.04 \)
-- \( WR_B = 0.5333 \times 0.0625 = 0.0333 \)
-- \( WR_C = 0.1333 \times 0.275 = 0.0367 \)
+- \( WR_A = 0.3333 \times 0.12 \approx 0.04 \)
+- \( WR_B = 0.5333 \times 0.0625 \approx 0.0333 \)
+- \( WR_C = 0.1333 \times 0.275 \approx 0.0367 \)
 
 Total [weighted](../w/weighted.md) [return](../r/return.md):
-\[ R_{portfolio} = 0.04 + 0.0333 + 0.0367 = 0.11 \] or 11%
+<!-- formula-chart: weighted-observations -->
+\[ R_{\mathrm{portfolio}}\simeq0.04+0.0333+0.0367=0.11 \]
+
+{% include formula_chart.html id="weighted-observations" inputs='{"weightedValues":[12,6.25,27.5],"weightedMasses":[5000,8000,2000]}' %} or 11%
 
 ### 5. Advanced Considerations
 

@@ -37,7 +37,11 @@ The items within the basket are assigned weights based on their relative importa
 
 The formula used for calculating the CPI typically involves the Laspeyres [index](../i/index_instrument.md) formula:
 
+<!-- formula-chart: fixed-basket-price-index -->
+
 \[ CPI = \left( \frac{\sum (P_{current} \times Q_{base})}{\sum (P_{base} \times Q_{base})} \right) \times 100 \]
+
+{% include formula_chart.html id="fixed-basket-price-index" %}
 
 Where \( P_{current} \) and \( P_{base} \) are the current and [base year](../b/base_year.md) prices of the goods, and \( Q_{base} \) represents the quantities from the [base year](../b/base_year.md).
 

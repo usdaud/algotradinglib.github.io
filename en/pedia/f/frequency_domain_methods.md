@@ -9,7 +9,11 @@ The Fourier Transform is a mathematical transform that decomposes a function or 
 
 The Continuous Fourier Transform of a function \( f(t) \) is given by:
 
-\[ F(\[omega](../o/omega.md)) = \int_{-\infty}^{\infty} f(t)e^{-i\[omega](../o/omega.md) t} dt \]
+<!-- formula-chart: discrete-spectrum -->
+
+\[ F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-i\omega t} dt \]
+
+{% include formula_chart.html id="discrete-spectrum" %}
 
 where:
 - \( F(\[omega](../o/omega.md)) \) is the frequency domain representation of \( f(t) \),
@@ -17,6 +21,8 @@ where:
 
 ### Discrete Fourier Transform (DFT)
 Since financial data is typically available in discrete time intervals, the Discrete Fourier Transform (DFT) is more commonly used. The DFT of a [time series](../t/time_series.md) \( x[n] \) of length \( N \) is defined as:
+
+<!-- formula-chart: discrete-spectrum -->
 
 \[ X[k] = \sum_{n=0}^{N-1} x[n] e^{-i 2 \pi \frac{kn}{N}} \]
 
@@ -29,9 +35,11 @@ Efficient computation of the DFT is done using the Fast Fourier Transform (FFT) 
 ### Power Spectral Density (PSD)
 Power Spectral Density (PSD) is a measure of the power [distribution](../d/distribution.md) of a [time series](../t/time_series.md) as a function of frequency. It provides insight into the dominant frequencies and can help detect hidden periodic components in the financial data.
 
-\[ S_{xx}(\[omega](../o/omega.md)) = \lim_{T \to \infty} \frac{1}{2\pi T} |F_{xx}(\[omega](../o/omega.md))|^2 \]
+<!-- formula-chart: discrete-spectrum -->
 
-where \( F_{xx}(\[omega](../o/omega.md)) \) is the Fourier Transform of the [autocorrelation](../a/autocorrelation.md) function of the [time series](../t/time_series.md) \( x(t) \).
+\[ \widehat S_{xx}(f_k)=w_k\frac{\Delta t}{N}|X[k]|^2,\qquad f_k=\frac{k}{N\Delta t} \]
+
+This periodogram uses equally spaced real samples and a rectangular window. Use \(w_k=2\) for interior positive frequencies, and \(w_k=1\) for DC and the Nyquist bin when \(N\) is even. The density integrates to the mean square over the sampled frequency range.
 
 ## Applications in Algorithmic Trading
 

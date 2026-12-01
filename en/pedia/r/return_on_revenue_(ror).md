@@ -20,7 +20,7 @@
 
 Consider Company ABC, which has a net [income](../i/income.md) of $50 million and total [revenue](../r/revenue.md) of $200 million. The ROR is calculated as follows:
 
-\[ \text{ROR} = \left( \frac{50,000,000}{200,000,000} \right) \times 100 = 25\% \]
+\[ \text{ROR} = \left( \frac{50,000,000}{200,000,000} \right) \times 100\% = 25\% \]
 
 This means that for every dollar of [revenue](../r/revenue.md), Company ABC earns $0.25 in net [income](../i/income.md).
 

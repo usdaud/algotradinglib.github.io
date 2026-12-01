@@ -16,7 +16,7 @@ Where:
 
 Consider a [bond](../b/bond.md) with a [face value](../f/face_value.md) of \$1000 and an annual coupon [payment](../p/payment.md) of \$50. The [nominal](../n/nominal.md) [yield](../y/yield.md) would be calculated as follows:
 
-\[ \text{[Nominal](../n/nominal.md) [Yield](../y/yield.md)} = \left(\frac{50}{1000}\right) \times 100 = 5\% \]
+\[ \text{[Nominal](../n/nominal.md) [Yield](../y/yield.md)} = \left(\frac{50}{1000}\right) \times 100\% = 5\% \]
 
 This means the [bond](../b/bond.md) pays 5% of its [face value](../f/face_value.md) in [interest](../i/interest.md) each year.
 
@@ -38,7 +38,7 @@ While [nominal](../n/nominal.md) [yield](../y/yield.md) provides information on 
 
 Using the previous example of a [bond](../b/bond.md) with a \$1000 [face value](../f/face_value.md) and a \$50 annual coupon [payment](../p/payment.md), if the [bond](../b/bond.md)’s current [market price](../m/market_price.md) is \$950, the [current yield](../c/current_yield.md) would be:
 
-\[ \text{[Current Yield](../c/current_yield.md)} = \left(\frac{50}{950}\right) \times 100 \approx 5.26\% \]
+\[ \text{[Current Yield](../c/current_yield.md)} = \left(\frac{50}{950}\right) \times 100\% \approx 5.26\% \]
 
 The [current yield](../c/current_yield.md) provides a more accurate measure of the [bond](../b/bond.md)’s [return](../r/return.md) relative to its [market price](../m/market_price.md).
 

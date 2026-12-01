@@ -21,6 +21,7 @@ In the realm of financial instruments, a [warrant](../w/warrant.md) is a [deriva
 
 1. **[Black-Scholes Model](../b/black-scholes_model.md):** Originally formulated for option pricing, the [Black-Scholes model](../b/black-scholes_model.md) can be adapted for [warrants](../w/warrants_in_trading.md). It takes into account the current stock price, the [exercise price](../e/excersise_price.md), the time to [maturity](../m/maturity.md), the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md), and the stock's [volatility](../v/volatility.md). However, the [Black-Scholes model](../b/black-scholes_model.md) assumes that dividends are not paid on the [underlying](../u/underlying.md) stock and that markets are frictionless.
 
+ <!-- formula-chart: black-scholes-call -->
  \[
  C = S_0 \cdot N(d_1) - X \cdot e^{-rT} \cdot N(d_2)
  \]
@@ -60,26 +61,16 @@ In the realm of financial instruments, a [warrant](../w/warrant.md) is a [deriva
 
 #### Case Study: Pricing Warrants for a Tech Company
 
-To illustrate [warrant](../w/warrant.md) pricing, consider a tech company, TechCo, that issues [warrants](../w/warrants_in_trading.md) allowing investors to purchase its stock at $150 per share within the next three years. The company's current stock price is $120, the annual [risk](../r/risk.md)-free rate is 3%, and the stock's [volatility](../v/volatility.md) is 25%.
+TechCo issues a [warrant](../w/warrant.md) exercisable only at the end of three years for $150 per share. The stock trades at $120. The continuously compounded annual risk-free rate is 3%, and annual volatility is 25%. Assume the stock pays no dividends and dilution is negligible so the European call model applies.
 
-- **Step 1: Choose the Model:** Determine which pricing model to apply based on available data and assumptions. For our example, we [will](../w/will.md) use the [Black-Scholes model](../b/black-scholes_model.md).
-- **Step 2: Input Parameters:**
- - \( S_0 = \$120 \)
- - \( X = \$150 \)
- - \( T = 3 \) years
- - \( r = 0.03 \) (annual [risk](../r/risk.md)-free rate)
- - \( \sigma = 0.25 \) ([volatility](../v/volatility.md))
-- **Step 3: Calculation:**
- - Calculate \( d_1 \) and \( d_2 \):
- - \( d_1 = \frac{\ln(120 / 150) + (0.03 + 0.25^2 / 2) 3}{0.25 \sqrt{3}} \approx -0.286 \)
- - \( d_2 = -0.286 - 0.25 \sqrt{3} \approx -0.72 \)
- - Calculate the cumulative normal distributions:
- - \( N(d_1) \approx 0.387 \)
- - \( N(d_2) \approx 0.235 \)
- - Compute the [warrant](../w/warrant.md) price:
- - \( C = 120 \cdot 0.387 - 150 \cdot e^{-0.03 \cdot 3} \cdot 0.235 \approx 46.44 - 33.31 \approx 13.13 \)
+\[ d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2) \cdot T}{\sigma \cdot \sqrt{T}} = \frac{\ln(120/150) + (0.03 + 0.25^2/2) \cdot 3}{0.25 \cdot \sqrt{3}} \approx -0.09098 \]
 
-Therefore, the price of the [warrant](../w/warrant.md) is approximately $13.13.
+With \(d_2 = d_1 - \sigma\sqrt{T}\), the result is approximately \(-0.52399\). The normal probabilities are \(N(d_1)\approx 0.46376\) and \(N(d_2)\approx 0.30014\). Using the unrounded probabilities gives a price of about $14.50.
+
+<!-- formula-chart: black-scholes-call -->
+\[ C = 120 \cdot N(d_1) - 150 \cdot e^{-0.03 \cdot 3} \cdot N(d_2) \approx \$14.50 \]
+
+{% include formula_chart.html id="black-scholes-call" inputs='{"spot":120,"strike":150,"volatility":25,"years":3,"interest":3}' %}
 
 #### Conclusion
 

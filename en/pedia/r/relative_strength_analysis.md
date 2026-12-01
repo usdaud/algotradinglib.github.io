@@ -13,6 +13,10 @@ RSA can be divided into two primary types:
 
 RSI was introduced by J. Welles Wilder Jr. in his seminal 1978 book, "New Concepts in Technical [Trading Systems](../t/trading_systems.md)". RSI is calculated using the following formula:
 
+
+{% include indicator_chart.html id="rsi" %}
+
+<!-- formula-chart: rsi -->
 \[ RSI = 100 - \frac{100}{1 + RS} \]
 
 Where **RS** ([Relative Strength](../r/relative_strength.md)) is the average of **X** days' up closes divided by the average of **X** days' down closes. Here's the step-by-step breakdown:
@@ -84,8 +88,10 @@ The analysis can sometimes be subjective as traders may interpret RSI and RCS va
 Imagine you are tracking a technology stock. Over a fortnight, you observe that the average [gain](../g/gain.md) is $2 and the average loss is $1. Using the RSI formula, the [relative strength](../r/relative_strength.md) (RS) is calculated as:
 
 \[ RS = \frac{2}{1} = 2 \]
-\[ RSI = 100 - \frac{100}{1 + 2} \]
-\[ RSI \approx 66.67 \]
+<!-- formula-inputs: {"inputs":{"RS":2}} -->
+
+\[ \mathrm{RSI}=100-\frac{100}{1+\mathrm{RS}} \]
+
 
 In this scenario, the RSI [value](../v/value.md) is nearing the [overbought](../o/overbought.md) territory, suggesting that the [asset](../a/asset.md) may be [overvalued](../o/overvalued.md) and could be due for a [correction](../c/correction.md).
 

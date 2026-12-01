@@ -22,9 +22,11 @@ To manage jump [risk](../r/risk.md), it’s essential to incorporate models that
 
 Introduced by Robert C. Merton in 1976, this model extends the Black-Scholes framework to incorporate jumps in [asset](../a/asset.md) prices. The key idea is to model [asset](../a/asset.md) prices as a combination of a continuous process and a jump process. The basic form of the model is:
 
-$$
-dS_t = (\mu - \[lambda](../l/lambda.md) k) S_t \, dt + \sigma S_t \, dW_t + dJ_t
-$$
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ dS_t=(\mu-\lambda k)S_{t-}\,dt+\sigma S_{t-}\,dW_t+S_{t-}(e^J-1)\,dN_t,\qquad k=\mathbb E[e^J-1] \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
 
 Where:
 - \( S_t \) is the [asset](../a/asset.md) price.
@@ -39,9 +41,9 @@ Where:
 
 This model assumes that the jump sizes have a double-exponential [distribution](../d/distribution.md), which allows for asymmetric behavior in jumps, capturing the feature that [market](../m/market.md) drops (negative jumps) tend to be larger than [market](../m/market.md) rises (positive jumps). The model is described as:
 
-$$
-dS_t = \mu S_t \, dt + \sigma S_t \, dW_t + (e^{Y_t} - 1) S_t \, dN_t
-$$
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ dS_t=(\mu-\lambda k)S_{t-}\,dt+\sigma S_{t-}\,dW_t+S_{t-}(e^J-1)\,dN_t,\qquad k=\mathbb E[e^J-1] \]
 
 Where \( Y_t \) follows a double-exponential [distribution](../d/distribution.md), and \( dN_t \) is a [Poisson process](../p/poisson_process_in_trading.md) with intensity \( \[lambda](../l/lambda.md) \).
 

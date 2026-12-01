@@ -56,7 +56,7 @@ Let's consider an example where a company is thinking of launching a new [produc
 ### Step-by-Step Calculation:
 
 1. **Initial Cost**:
- \[ \text{Initial Investment} = \$1,000,000 \]
+ \(\text{Initial Investment} = \$1,000,000\)
 
 2. **Annual Operational Cash Flows**:
  \[ \text{Net Operating [Cash Flow](../c/cash_flow.md)} = \text{[Revenue](../r/revenue.md)} - \text{Operating Expenses} \]

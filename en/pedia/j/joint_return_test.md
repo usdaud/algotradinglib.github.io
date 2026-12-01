@@ -18,35 +18,44 @@ The [Joint Return](../j/joint_return.md) Test relies on various statistical tech
 
 1. **[Covariance](../c/covariance.md):** Measures how two assets move together. A positive [covariance](../c/covariance.md) indicates that the assets move in the same direction, while a negative [covariance](../c/covariance.md) indicates they move in opposite directions.
 
- \[
- \text{Cov}(X, Y) = E[(X - \mu_X)(Y - \mu_Y)]
- \]
+<!-- formula-chart: paired-sample-statistics -->
+
+\[ \text{Cov}(X, Y) = E[(X - \mu_X)(Y - \mu_Y)] \]
+
+{% include formula_chart.html id="paired-sample-statistics" inputs='{"pairVarianceConvention":"pairPopulationVariance"}' %}
 
 2. **[Correlation](../c/correlation.md):** Standardizes [covariance](../c/covariance.md) by the product of the assets' standard deviations, ranging from -1 to 1. A [correlation](../c/correlation.md) of 1 means perfect positive relationship, -1 signifies a perfect negative relationship, and 0 means no relationship.
 
+<!-- formula-chart: RollingReturnCorrelation -->
  \[
  \text{Corr}(X, Y) = \frac{\text{Cov}(X, Y)}{\sigma_X \sigma_Y}
  \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 ### Multivariate Normal Distribution
 
 The returns of [multiple](../m/multiple.md) assets often assume a multivariate [normal distribution](../n/normal_distribution_in_trading.md), characterized by a mean vector and a [covariance](../c/covariance.md) matrix. This [distribution](../d/distribution.md) helps in modeling the [joint return](../j/joint_return.md) profiles:
 
-\[
-f_{X}(x) = \frac{1}{\sqrt{(2\pi)^k |\Sigma|}} \exp \left( -\frac{1}{2} (x - \mu)^T \Sigma^{-1} (x - \mu) \right)
-\]
+<!-- formula-chart: bivariate-normal-density -->
+
+\[ f_{\boldsymbol X}(x)=\frac{\exp!\left(-\tfrac12(x-\mu)^\top\Sigma^{-1}(x-\mu)\right)}{\sqrt{(2\pi)^k\det\Sigma}} \]
+
+{% include formula_chart.html id="bivariate-normal-density" %}
+
+In the density example there are two variables with adjustable means, scales and correlation. The joint density and both conditional densities update together.
 
 where \( \mu \) is the mean vector and \( \Sigma \) is the [covariance](../c/covariance.md) matrix.
 
 ### Principal Component Analysis (PCA)
 
-PCA reduces the dimensionality of the data, simplifying the complexity of analyzing [multiple](../m/multiple.md) returns by focusing on the [principal components](../p/principal_components_in_trading.md) that explain the most variance.
+Each row of \(X\) is an observation. The columns of \(A\) are principal directions ordered by decreasing covariance eigenvalues. The calculator shows the selected component across observations. [PCA reference](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html)
 
-\[
-\mathbf{Z} = \mathbf{XA}
-\]
+<!-- formula-chart: principal-components-sample -->
 
-where \( \mathbf{X} \) is the centered data matrix and \( \mathbf{A} \) is the matrix of eigenvectors.
+\[ Z=X_c A,\qquad X_c=X-\mathbf 1\bar x^\top,\qquad \widehat\Sigma A=A\operatorname{diag}(\lambda_1,\ldots,\lambda_k) \]
+
+{% include formula_chart.html id="principal-components-sample" %}
 
 ## Application in Algorithmic Trading
 
@@ -95,12 +104,14 @@ Clean and preprocess the data to [handle](../h/handle.md) missing values, outlie
 
 Calculate the [covariance](../c/covariance.md) matrix and [correlation](../c/correlation.md) coefficients to understand the relationships between [asset](../a/asset.md) returns.
 
-\[
-\text{cov\_matrix} = \text{np.cov(data, rowvar=False)}
-\]
-\[
-\text{corr\_matrix} = \text{np.corrcoef(data, rowvar=False)}
-\]
+<!-- formula-chart: sample-covariance-matrix -->
+
+\[ \widehat\Sigma=\frac{X_c^\top X_c}{n-1} \]
+
+{% include formula_chart.html id="sample-covariance-matrix" %}
+<!-- formula-chart: sample-covariance-matrix -->
+
+\[ \widehat R_{ij}=\frac{\widehat\Sigma_{ij}}{\sqrt{\widehat\Sigma_{ii}\widehat\Sigma_{jj}}} \]
 
 ### Multivariate Normality Check
 

@@ -8,9 +8,9 @@
 
 **Формула эффективной дюрации:**
 
-\[
-\text{Эффективная дюрация} = \frac{P_{-} - P_{+}}{2 \times P_{0} \times \Delta y}
-\]
+<!-- formula-chart: effective-bond-risk -->
+
+\[ D_{\mathrm{eff}}=\frac{P_{-}-P_{+}}{2\cdot P_0\cdot \Delta y} \]
 
 Где:
 - \( P_{-} \) = Цена облигации при снижении доходности на \(\Delta y\)
@@ -44,9 +44,11 @@
 - Изменение доходности (Δy): 0.005 (0.5%)
 
 #### Расчет:
-\[
-\text{Эффективная дюрация} = \frac{1050 - 950}{2 \times 1000 \times 0.005} = \frac{100}{10} = 10
-\]
+<!-- formula-chart: effective-bond-risk -->
+
+\[ D_{\mathrm{eff}}=\frac{1050-950}{2\cdot1000\cdot0.005}=10 \]
+
+{% include formula_chart.html id="effective-bond-risk" inputs='{"bondBasePrice":1000,"bondLowerYieldPrice":1050,"bondHigherYieldPrice":950,"bondYieldShock":50}' %}
 
 Таким образом, эффективная дюрация этой облигации составляет 10 лет.
 

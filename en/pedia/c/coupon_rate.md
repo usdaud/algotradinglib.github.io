@@ -10,7 +10,7 @@ The coupon rate is calculated by dividing the total annual coupon [payment](../p
 
 For instance, if a [bond](../b/bond.md) has a [face value](../f/face_value.md) of $1,000 and pays an annual coupon of $50, the coupon rate would be:
 
-\[ \text{Coupon Rate} = \left( \frac{50}{1000} \right) \times 100 = 5\% \]
+\[ \text{Coupon Rate} = \left( \frac{50}{1000} \right) \times 100\% = 5\% \]
 
 ## Importance in Financial Markets
 

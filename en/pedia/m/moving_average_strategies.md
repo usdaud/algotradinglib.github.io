@@ -8,21 +8,38 @@ In [algorithmic trading](../a/algorithmic_trading.md), moving average strategies
 A Simple Moving Average is calculated by taking the [arithmetic mean](../a/arithmetic_mean.md) of a given set of prices over a specific number of periods. The SMA smooths out price data by averaging it and is useful for identifying the direction of the [trend](../t/trend.md).
 
 Formula:
+<!-- formula-chart: sma -->
+
 \[ SMA = \frac{P_1 + P_2 +... + P_n}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 where \(P\) represents the price and \(n\) is the number of periods.
 
 #### Exponential Moving Average (EMA)
 The Exponential Moving Average gives more weight to recent prices, making it more responsive to new information. This is preferred over the SMA in fast-moving markets.
 
 Formula:
+<!-- formula-chart: ema -->
+
 \[ EMA_t = \[alpha](../a/alpha.md) \cdot P_t + (1 - \[alpha](../a/alpha.md)) \cdot EMA_{t-1} \]
+
+{% include indicator_chart.html id="ema" %}
+
 where \( \[alpha](../a/alpha.md) = \frac{2}{n + 1} \), \(P_t\) is the price at time \(t\), and \(n\) is the number of periods.
 
 #### Weighted Moving Average (WMA)
 A [Weighted](../w/weighted.md) Moving Average assigns different weights to each data point, usually giving more importance to recent prices.
 
 Formula:
+<!-- formula-chart: WeightedMovingAverage -->
+
 \[ WMA = \frac{\sum_{i=1}^{n} (w_i \cdot P_i)}{\sum_{i=1}^{n} w_i} \]
+
+The chart assigns weight 1 to the oldest close and weight n to the newest close.
+
+{% include indicator_chart.html id="WeightedMovingAverage" %}
+
 where \(w_i\) is the weight given to the \(i^{th}\) price \(P_i\).
 
 ### Moving Average Strategies
@@ -65,8 +82,12 @@ Example:
 The MACD is a [trend](../t/trend.md)-following [momentum](../m/momentum.md) [indicator](../i/indicator.md). It uses the convergence and [divergence](../d/divergence.md) of two EMAs (typically the 12-day EMA and 26-day EMA), along with a 9-day EMA as the signal line.
 
 Formula:
-\[ MACD = EMA_{12} - EMA_{26} \]
-\[ Signal Line = EMA_{9}(MACD) \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 #### Adaptive Moving Average (AMA)
 The AMA adjusts its sensitivity based on [market](../m/market.md) [volatility](../v/volatility.md), reducing lag in trending markets and staying flat during sideways markets.

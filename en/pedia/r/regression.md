@@ -48,7 +48,12 @@ print(predictions)
 
 [Multiple linear regression](../m/multiple_linear_regression.md) involves two or more predictor variables. The relationship can be described by:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ Y = \beta_0 + \beta_1X_1 + \beta_2X_2 + \ldots + \beta_pX_p + \epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 Where:
 
@@ -82,7 +87,11 @@ print(predictions)
 
 When the relationship between the independent variable and the dependent variable is not linear, polynomial regression can be used. The relationship can be described by:
 
+<!-- formula-chart: polynomial-regression -->
+
 \[ Y = \beta_0 + \beta_1X + \beta_2X^2 + \beta_3X^3 + \ldots + \beta_dX^d + \epsilon \]
+
+{% include formula_chart.html id="polynomial-regression" inputs='{"polynomialCoefficients":[100,0.5,0.5]}' %}
 
 Where:
 
@@ -92,28 +101,17 @@ Where:
 
 Predicting a stock's future prices where the price may have a quadratic or cubic relationship with the independent variables.
 
-```python
-from sklearn.preprocessing [import](../i/import.md) PolynomialFeatures
-from sklearn.linear_model [import](../i/import.md) LinearRegression
+~~~python
+import numpy as np
+from numpy.polynomial import polynomial
 
-# Creating dataframe
-data = pd.DataFrame{
-    'Historical_Price': [100, 101, 102, 103, 104],
-    'Future_Price': [101, 102, 103, 104, 105]
-})
+x = np.arange(5, dtype=float)
+y = np.array([100, 101, 103, 106, 110], dtype=float)
+coefficients = polynomial.polyfit(x, y, deg=2)
 
-# Prepare the polynomial features
-poly = PolynomialFeatures(degree=2)
-X_poly = poly.fit_transform(data[['Historical_Price']])
-
-# Fitting the model
-lin_reg = LinearRegression()
-lin_reg.fit(X_poly, data['Future_Price'])
-
-# Predictions
-predictions = lin_reg.predict(X_poly)
-print(predictions)
-```
+print("Coefficients in ascending order", coefficients)
+print("Prediction for x=2", polynomial.polyval(2, coefficients))
+~~~
 
 ## Methods to Assess Model Accuracy
 
@@ -121,7 +119,11 @@ print(predictions)
 
 [R-squared](../r/r-squared_in_trading.md) is a statistical measure that represents the proportion of the variance for the dependent variable that's explained by the independent variable(s).
 
+<!-- formula-chart: multiple-linear-fit -->
+
 \[ R^2 = 1 - \frac{SS_{res}}{SS_{tot}} \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Where:
 
@@ -132,7 +134,9 @@ Where:
 
 Adjusted [R-squared](../r/r-squared_in_trading.md) adjusts the [R-squared](../r/r-squared_in_trading.md) [value](../v/value.md) based on the number of predictors in the model. It is useful when comparing models with different numbers of predictors.
 
-\[ \text{Adjusted } R^2 = 1 - \frac{(1-R^2)(n-1)}{n-k-1} \]
+<!-- formula-chart: multiple-linear-fit -->
+
+\[ R_{\mathrm{adj}}^2=1-\frac{(1-R^2)(n-1)}{n-k-1},\qquad n>k+1 \]
 
 Where:
 
@@ -143,7 +147,10 @@ Where:
 
 The [mean squared error](../m/mean_squared_error.md) is the average of the squares of the errors. The error is the amount by which the observed [value](../v/value.md) differs from the predicted [value](../v/value.md).
 
-\[ MSE = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2 \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE}=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2 \]
+
+{% include formula_chart.html id="forecast-errors" %}
 
 Where:
 
@@ -157,7 +164,11 @@ Where:
 
 Ridge regression uses L2 regularization to shrink the coefficients of the model, which helps to prevent [overfitting](../o/overfitting.md). The objective function is:
 
-\[ \min_{\beta} \| y - X\beta \|^2_2 + \[lambda](../l/lambda.md) \| \[beta](../b/beta.md) \|^2_2 \]
+<!-- formula-chart: ridge-linear-fit -->
+
+\[ \min_{\beta_0,\boldsymbol{\beta}}\left\{\|y-\beta_0\mathbf 1-X\boldsymbol\beta\|_2^2+\lambda\|\boldsymbol\beta\|_2^2\right\} \]
+
+{% include formula_chart.html id="ridge-linear-fit" %}
 
 Where:
 
@@ -167,7 +178,11 @@ Where:
 
 Lasso regression uses L1 regularization to impose a constraint that some coefficients are exactly zero, thereby providing feature selection. The objective function is:
 
-\[ \min_{\beta} \| y - X\beta \|^2_2 + \[lambda](../l/lambda.md) \| \[beta](../b/beta.md) \|_1 \]
+<!-- formula-chart: lasso-linear-fit -->
+
+\[ \min_{\beta_0,\boldsymbol{\beta}}\left\{\|y-\beta_0\mathbf 1-X\boldsymbol\beta\|_2^2+\lambda\|\boldsymbol\beta\|_1\right\} \]
+
+{% include formula_chart.html id="lasso-linear-fit" %}
 
 ### Example of Ridge and Lasso Regression
 

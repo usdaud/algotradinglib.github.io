@@ -14,7 +14,10 @@ In the [financial markets](../f/financial_market.md), [multiple](../m/multiple.m
 
 The partial [correlation](../c/correlation.md) between two variables \(X\) and \(Y\) given a set of n controlling variables \(Z = \{Z_1, Z_2, \ldots, Z_n\}\) is denoted as \( r_{XY \cdot Z} \) and defined mathematically as:
 
-\[ r_{XY \cdot Z} = \frac{r_{XY} - r_{XZ} r_{YZ}}{\sqrt{(1 - r_{XZ}^2)(1 - r_{YZ}^2)}} \]
+<!-- formula-chart: partial-correlation -->
+\[ r_{XY\mid Z}=\frac{r_{XY}-r_{XZ}r_{YZ}}{\sqrt{(1-r_{XZ}^2)(1-r_{YZ}^2)}} \]
+
+{% include formula_chart.html id="partial-correlation" %}
 
 This formula takes into account the Pearson [correlation](../c/correlation.md) coefficients \(r_{XY}\), \(r_{XZ}\), and \(r_{YZ}\) between the variables \(X\), \(Y\), and the control variable \(Z\).
 

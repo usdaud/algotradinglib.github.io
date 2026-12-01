@@ -11,6 +11,10 @@ RSI — это моментум-осциллятор, который измер�
 #### Расчет
 RSI рассчитывается по следующей формуле:
 
+
+{% include indicator_chart.html id="rsi" %}
+
+<!-- formula-chart: rsi -->
 \[ RSI = 100 - \frac{100}{1 + RS} \]
 
 
@@ -59,11 +63,17 @@ ATR дает трейдерам представление об историче
 
 1. Для восходящего тренда:
 
-\[ \text{SAR} = \text{Предыдущий SAR} + \alpha (\text{EP} - \text{Предыдущий SAR}) \]
+<!-- formula-chart: ParabolicSar -->
+
+\[ \mathrm{SAR}_{t+1}=\mathrm{SAR}_t+\alpha(EP_t-\mathrm{SAR}_t) \]
+
+{% include indicator_chart.html id="ParabolicSar" %}
 
 2. Для нисходящего тренда:
 
-\[ \text{SAR} = \text{Предыдущий SAR} - \alpha (\text{Предыдущий SAR} - \text{EP}) \]
+<!-- formula-chart: ParabolicSar -->
+
+\[ \mathrm{SAR}_{t+1}=\mathrm{SAR}_t-\alpha(\mathrm{SAR}_t-EP_t) \]
 
 где EP (экстремальная точка) — это самый высокий максимум или самый низкий минимум текущего тренда, а \(\alpha\) (коэффициент ускорения) начинается с 0,02 и увеличивается на 0,02 до максимума 0,20 каждый раз, когда достигается новая EP.
 
@@ -78,30 +88,66 @@ DMI используется для определения наличия и с�
 3. **ADX (средний индекс направленности)** — измеряет общую силу тренда независимо от направления
 
 #### Расчет
-1. **Вычислите направленное движение (+DM и -DM)**:
 
-   - +DM = Текущий максимум - Предыдущий максимум (если положительно и больше -DM, иначе 0)
-   - -DM = Предыдущий минимум - Текущий минимум (если положительно и больше +DM, иначе 0)
+Обозначим максимум, минимум и закрытие свечи через \(H_t\), \(L_t\) и \(C_t\). Для каждой свечи с известным предыдущим закрытием вычислите истинный диапазон и изменения экстремумов вверх и вниз.
 
-2. **Вычислите сглаженные +DM и -DM** с использованием 14-периодного сглаживания:
+<!-- formula-chart: DirectionalIndex -->
 
-\[ +DM_{\text{S}} = (+DM_{\text{Предыдущий}} - \frac{+DM_{\text{Предыдущий}}}{14}) + +DM_{\text{Текущий}} \]
+\[
+\begin{aligned}
+\mathrm{TR}_t &= \max(H_t-L_t,\lvert H_t-C_{t-1}\rvert,\lvert L_t-C_{t-1}\rvert) \\
+u_t &= H_t-H_{t-1} \\
+d_t &= L_{t-1}-L_t
+\end{aligned}
+\]
 
-\[ -DM_{\text{S}} = (-DM_{\text{Предыдущий}} - \frac{-DM_{\text{Предыдущий}}}{14}) + -DM_{\text{Текущий}} \]
+В направленное движение входит только большее положительное изменение. Если изменения равны, обе компоненты равны нулю.
 
-3. **Вычислите значения индикатора направления**:
+<!-- formula-chart: DirectionalIndex -->
 
-\[ +DI = 100 \times \frac{+DM_{\text{S}}}{ATR} \]
+\[
+\mathrm{DM}^+_t=\begin{cases}u_t&u_t>\max(0,d_t)\\0&\text{иначе}\end{cases},
+\qquad
+\mathrm{DM}^-_t=\begin{cases}d_t&d_t>\max(0,u_t)\\0&\text{иначе}\end{cases}
+\]
 
-\[ -DI = 100 \times \frac{-DM_{\text{S}}}{ATR} \]
+Примените сглаживание Уайлдера к каждому ряду \(X=\mathrm{TR},\mathrm{DM}^+,\mathrm{DM}^-\). Начните с суммы первых \(n-1\) значений и применяйте рекурсию с \(n\)-го значения. Обычный период — 14 свечей.
 
-4. **Вычислите ADX** для измерения силы тренда:
+<!-- formula-chart: DirectionalIndex -->
 
-\[ DX = 100 \times \frac{| +DI - -DI |}{ +DI + -DI } \]
+\[
+S_t(X)=S_{t-1}(X)-\frac{S_{t-1}(X)}{n}+X_t
+\]
 
-\[ ADX = \left( \text{Предыдущий ADX} \times 13 + \text{Текущий DX} \right) / 14 \]
+Разделите каждое сглаженное направленное движение на сглаженный истинный диапазон. При нулевом диапазоне оба индекса \(\mathrm{DI}^+\) и \(\mathrm{DI}^-\) принимают за ноль.
 
-Линия ADX помогает различать трендовые и нетрендовые условия, в то время как линии +DI и -DI указывают направление и силу тренда.
+<!-- formula-chart: DirectionalIndex -->
+
+\[
+\mathrm{DI}^+_t=100\cdot\frac{S_t(\mathrm{DM}^+)}{S_t(\mathrm{TR})},
+\qquad
+\mathrm{DI}^-_t=100\cdot\frac{S_t(\mathrm{DM}^-)}{S_t(\mathrm{TR})}
+\]
+
+Вычислите DX по двум безразмерным индексам. Если их сумма равна нулю, используйте предыдущее значение DX. Начальное значение в этом случае равно нулю.
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{DX}_t=100\cdot\frac{\lvert\mathrm{DI}^+_t-\mathrm{DI}^-_t\rvert}{\mathrm{DI}^+_t+\mathrm{DI}^-_t}
+\]
+
+Первое значение ADX — среднее первых \(n\) значений DX. Последующие значения рассчитываются по формуле сглаживания Уайлдера. [Формула ADX в TA-Lib](https://ta-lib.org/functions/adx.html)
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{ADX}_t=\frac{(n-1)\cdot\mathrm{ADX}_{t-1}+\mathrm{DX}_t}{n}
+\]
+
+{% include indicator_chart.html id="DirectionalIndex" %}
+
+{% include indicator_chart.html id="AverageDirectionalIndex" %}
 
 ### Применение в алгоритмической торговле
 

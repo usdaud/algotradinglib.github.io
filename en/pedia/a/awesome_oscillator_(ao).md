@@ -2,6 +2,8 @@
 
 The Awesome Oscillator (AO) is a momentum indicator developed by Bill Williams. It measures the difference between a fast and a slow moving average of the median price and is shown as a histogram around zero.
 
+{% include indicator_chart.html id="AwesomeOscillator" %}
+
 ## Calculation
 - Median Price = (High + Low) / 2
 - AO = SMA(Median Price, 5) - SMA(Median Price, 34)

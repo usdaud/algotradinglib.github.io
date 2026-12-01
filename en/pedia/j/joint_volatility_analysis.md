@@ -32,23 +32,29 @@ The most straightforward approach to JVA is through [covariance](../c/covariance
 
 - **[Covariance](../c/covariance.md) (σxy):** Measures how two assets move together. A positive [covariance](../c/covariance.md) indicates that two securities tend to move in the same direction, while a negative [covariance](../c/covariance.md) indicates they move inversely.
 
- \[
- \sigma_{xy} = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{n-1}
- \]
+<!-- formula-chart: paired-sample-statistics -->
+
+\[ \sigma_{xy} = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{n-1} \]
+
+{% include formula_chart.html id="paired-sample-statistics" %}
 
 - **[Correlation](../c/correlation.md) (ρxy):** Standardizes the [covariance](../c/covariance.md) by the volatilities of the individual securities, making it easier to interpret.
 
- \[
- \rho_{xy} = \frac{\sigma_{xy}}{\sigma_x \sigma_y}
- \]
+<!-- formula-chart: paired-sample-statistics -->
+
+\[ \rho_{xy} = \frac{\sigma_{xy}}{\sigma_x \sigma_y} \]
 
 ### Multivariate GARCH (MGARCH)
 
 Where simple [covariance](../c/covariance.md) and [correlation](../c/correlation.md) fall short, more advanced techniques like the Multivariate Generalized Autoregressive Conditional [Heteroskedasticity](../h/heteroskedasticity.md) (MGARCH) can be utilized. Unlike [GARCH models](../g/garch_models.md) that only capture univariate [volatility](../v/volatility.md), MGARCH models extend to [multiple](../m/multiple.md) variables.
 
-\[
-\sigma^2_{t+1} = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) \epsilon^2_{t} + \[gamma](../g/gamma.md) \sigma^2_{t}
-\]
+For each individual series, a GARCH(1,1) model updates the conditional variance as follows.
+
+<!-- formula-chart: GarchVolatility -->
+
+\[ h_{t+1}=\omega+\alpha\epsilon_t^2+\beta h_t \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 For MGARCH, say, a BEKK (Baba, Engle, Kraft, and Kroner) model can be used to allow for time-varying correlations between [multiple](../m/multiple.md) [time series](../t/time_series.md).
 
@@ -56,17 +62,27 @@ For MGARCH, say, a BEKK (Baba, Engle, Kraft, and Kroner) model can be used to al
 
 Another approach involves [stochastic volatility models](../s/stochastic_volatility_models.md), which treat variance as a random variable rather than a deterministic process. These models can jointly model the dynamic behavior of [multiple](../m/multiple.md) assets.
 
-\[
-dX_t = \mu dt + \sigma_t dW_t
-\]
+<!-- formula-chart: heston-path -->
+
+\[ dS_t=\mu S_t\,dt+S_t\sqrt{v_t}\,dW_t^S,\qquad dv_t=\kappa(\theta-v_t)\,dt+\eta\sqrt{v_t}\,dW_t^v,\quad d\langle W^S,W^v\rangle_t=\rho\,dt \]
+
+{% include formula_chart.html id="heston-path" %}
+
+This example shows the Heston dynamics for one asset and its variance, with correlation \(\rho\) between the two Brownian shocks.
+
 
 ### Principal Component Analysis (PCA)
 
 PCA can also play a role in JVA by reducing the dimensionality of the data while preserving as much [variability](../v/variability.md) as possible. It can help identify the [principal components](../p/principal_components_in_trading.md) that drive the [volatility](../v/volatility.md) of a basket of assets.
 
-\[
-Y = XW
-\]
+<!-- formula-chart: principal-components-sample -->
+
+\[ Y=X_c W \]
+
+{% include formula_chart.html id="principal-components-sample" %}
+
+The matrix \(X_c\) is the input centered by column. The columns of \(W\) are the principal directions.
+
 
 Where \(Y\) represents the transformed variables, \(X\) the original data matrix, and \(W\) the weights.
 

@@ -2,6 +2,8 @@
 
 The 50-Day Moving Average (50-DMA) is a commonly used [technical analysis](../t/technical_analysis.md) [indicator](../i/indicator.md) that smooths out price data by creating a constantly updated average price over the past 50 days. It is one of the most frequently used moving averages in the world of trading and [investing](../i/investing.md), serving as a versatile tool that helps investors identify trends, confirm reversals, and gauge the strength of a [security](../s/security.md)'s movement.
 
+{% include indicator_chart.html id="sma" length="50" %}
+
 ## Introduction to Moving Averages
 
 Moving averages are statistical calculations used to analyze data points by creating a series of averages of different subsets of the full dataset. In the field of [finance](../f/finance.md), moving averages smooth price data over a specified period, reducing the "[noise](../n/noise.md)" caused by daily price fluctuations and [offering](../o/offering.md) a clearer picture of the [security](../s/security.md)'s price [trend](../t/trend.md).
@@ -17,6 +19,7 @@ Moving averages are statistical calculations used to analyze data points by crea
 
 To calculate the 50-DMA, one simply sums up the closing prices of a [security](../s/security.md) for the last 50 trading days and then divides by 50. The formula is:
 
+<!-- formula-chart: sma -->
 \[ \text{50-DMA} = \frac{\sum_{i=0}^{49} \text{Closing Price}_{i}}{50} \]
 
 Here is a step-by-step guide:

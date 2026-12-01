@@ -17,20 +17,19 @@ Originally developed for [European options](../e/european_options.md), the [Blac
 
 #### Formula
 
-The general formula for a [warrant](../w/warrant.md) using a diluted version of the [Black-Scholes model](../b/black-scholes_model.md) is:
+Consider \(N\) existing shares and \(M\) identical European warrants, each allowing purchase of \(q\) newly issued shares at price \(K\) per share. Let \(V\) be the total equity value, including warrants, before any exercise proceeds. Under the lognormal equity-value model with no dividends, the dilution factor multiplies a Black–Scholes call against \(V_0/N\).
 
-\[ W_0 = (S_0 - Ke^{-rT})N(d_1) - S_0Ke^{-rT}N(d_2) \]
+<!-- formula-chart: diluted-european-warrant -->
 
-where:
-- \( W_0 \) = [Present value](../p/present_value.md) of the [warrant](../w/warrant.md)
-- \( S_0 \) = Current stock price
-- \( K \) = [Exercise price](../e/excersise_price.md) of the [warrant](../w/warrant.md)
-- \( T \) = Time to expiration
-- \( r \) = [Risk](../r/risk.md)-free [interest rate](../i/interest_rate.md)
-- \( N(.) \) = [Cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of a standard [normal distribution](../n/normal_distribution_in_trading.md)
-- \( d_1 = \frac{\ln(\frac{S_0}{K}) + (r + \frac{\sigma^2}{2})T}{\sigma\sqrt{T}} \)
-- \( d_2 = d_1 - \sigma\sqrt{T} \)
-- \( \sigma \) = [Volatility](../v/volatility.md) of the [underlying](../u/underlying.md) stock
+\[ \begin{aligned}
+S^*&=V_0/N,\qquad W_0=\frac{qN}{N+Mq}\bigl[S^*\Phi(d_1)-Ke^{-rT}\Phi(d_2)\bigr],\
+d_1&=\frac{\ln(S^*/K)+(r+\sigma^2/2)T}{\sigma\sqrt T},
+\qquad d_2=d_1-\sigma\sqrt T .
+\end{aligned} \]
+
+{% include formula_chart.html id="diluted-european-warrant" %}
+
+Use the volatility of total equity value in the model. At expiration, a warrant pays \(q(V_T-NK)_+/(N+Mq)\), which represents the gain from the \(q\) new shares after receiving all exercise proceeds. [Galai and Schneller’s warrant valuation model](https://doi.org/10.1111/j.1540-6261.1978.tb03423.x)
 
 ### Binomial Model
 

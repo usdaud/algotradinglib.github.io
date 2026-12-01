@@ -49,7 +49,10 @@ The [valuation](../v/valuation.md) of [options](../o/options.md) and the decompo
 ### Black-Scholes Model
 
 The [Black-Scholes Model](../b/black-scholes_model.md) calculates the theoretical price of European call and [put options](../p/put_options.md), considering factors such as the [asset](../a/asset.md)'s price, [strike price](../s/strike_price.md), time to expiration, [volatility](../v/volatility.md), and [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md). The formula for a European [call option](../c/call_option.md) is:
+<!-- formula-chart: black-scholes-call -->
 \[ C = S \cdot N(d_1) - K \cdot e^{-rt} \cdot N(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 Where:
 - \( d_1 = \frac{\ln(\frac{S}{K}) + (r + \frac{\sigma^2}{2})t}{\sigma \sqrt{t}} \)

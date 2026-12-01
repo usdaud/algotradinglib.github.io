@@ -28,7 +28,16 @@ Several factors can contribute to higher [kurtosis](../k/kurtosis.md) in [asset]
 ## Measuring and Analyzing Kurtosis
 To calculate [kurtosis](../k/kurtosis.md), statisticians use the fourth central moment of a dataset's [probability distribution](../p/probability_distribution.md), standardized by the square of the variance. The formula for sample [kurtosis](../k/kurtosis.md) (unbiased estimate) is:
 
-\[ K = \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum_{i=1}^{n} \left(\frac{x_i - \bar{x}}{s}\right)^4 - \frac{3(n-1)^2}{(n-2)(n-3)} \]
+<!-- formula-chart: sample-shape -->
+
+\[
+G_2 = \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum_{i=1}^{n} \left(\frac{x_i - \bar{x}}{s}\right)^4 - \frac{3(n-1)^2}{(n-2)(n-3)}
+\]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 Where:
 - \( n \) = sample size

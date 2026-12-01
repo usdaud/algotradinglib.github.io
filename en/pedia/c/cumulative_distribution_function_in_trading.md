@@ -6,7 +6,9 @@ The Cumulative [Distribution](../d/distribution.md) Function (CDF) is a statisti
 
 A Cumulative [Distribution](../d/distribution.md) Function, commonly abbreviated as CDF, represents the probability that a random variable \(X\) takes on a [value](../v/value.md) less than or equal to \(x\). Mathematically, for a random variable \(X\) with a given [probability distribution](../p/probability_distribution.md), the CDF is defined as:
 
-\[ F(x) = P(X \le x) \]
+<!-- formula-chart: discrete-outcome-distribution -->
+
+\[ F_X(x)=\Pr(X\le x) \]
 
 where:
 - \(P\) denotes the probability.
@@ -29,29 +31,41 @@ The CDF is crucial in trading for several reasons:
 
 ### Calculation of CDF
 
-The calculation of the CDF depends on whether the random variable is continuous or discrete.
+For a discrete variable, add the probability of every outcome at or below the threshold.
 
-1. **For Discrete Variables**: The CDF is calculated by adding up the probabilities of all possible values less than or equal to \(x\).
+<!-- formula-chart: discrete-outcome-distribution -->
 
-\[ F(x) = \sum_{t \le x} P(T = t) \]
+\[ F_X(x)=\sum_{t\le x}\Pr(X=t) \]
 
-where \(T\) represents all possible discrete values that are less than or equal to \(x\).
+{% include formula_chart.html id="discrete-outcome-distribution" %}
 
-2. **For Continuous Variables**: The CDF is derived by integrating the [probability density function](../p/probability_density_function.md) (PDF) up to \(x\).
+For a continuous variable with density \(f_X\), integrate the density up to the threshold. The normal CDF below illustrates the integral.
 
-\[ F(x) = \int_{-\infty}^{x} f(t) dt \]
+<!-- formula-chart: normal-density -->
 
-where \(f(t)\) is the [probability density function](../p/probability_density_function.md).
+\[ F_X(x)=\int_{-\infty}^x f_X(t)\,dt \]
+
+{% include formula_chart.html id="normal-density" %}
 
 ### Applications of CDF in Trading
 
 #### 1. Risk Management
 
-In [risk management](../r/risk_management.md), traders use the CDF to assess the likelihood of extreme losses. One standard measure is the [Value](../v/value.md) at [Risk](../r/risk.md) (VaR), which quantifies the maximum loss expected (given a certain level of confidence) over a specific period. If \(X\) represents the portfolio [return](../r/return.md), and \(F(x)\) is the CDF of \(X\):
+Define portfolio loss as \(L=-R\), where \(R\) is the return. The value at risk at confidence \(\alpha\) is the lower \(\alpha\)-quantile of the loss distribution. For a finite sample it is the first ordered loss whose empirical cumulative probability reaches \(\alpha\).
 
-\[ VaR = F^{-1}(1 - \[alpha](../a/alpha.md)) \]
+<!-- formula-chart: sample-tail-risk -->
 
-where \(\[alpha](../a/alpha.md)\) is the confidence level.
+\[ L=-R,\qquad \operatorname{VaR}_{\alpha}=\inf\{\ell:F_L(\ell)\ge\alpha\} \]
+
+{% include formula_chart.html id="sample-tail-risk" %}
+
+The historical chart applies this rule to each consecutive window of BTC/USD daily losses.
+
+<!-- formula-chart: HistoricalTailRisk -->
+
+\[ \widehat{\operatorname{VaR}}_{\alpha}=L_{(\lceil n\alpha\rceil)} \]
+
+{% include indicator_chart.html id="HistoricalTailRisk" %}
 
 #### 2. Quantitative Strategies
 
@@ -83,7 +97,7 @@ where \(P_t\) is the closing price on day \(t\).
 
 3. **Building the CDF**: The [trader](../t/trader.md) then uses these daily returns to build the cumulative [distribution](../d/distribution.md) function. This involves sorting the returns in ascending [order](../o/order.md) and calculating the cumulative probability for each [return](../r/return.md).
 
-4. **[Risk](../r/risk.md) Assessment**: Using the CDF, the [trader](../t/trader.md) can determine critical [risk metrics](../r/risk_metrics.md). For example, to find the 5% VaR, the [trader](../t/trader.md) looks up the [value](../v/value.md) at which the CDF equals 0.05. This [value](../v/value.md) represents the maximum expected loss with 95% confidence.
+4. **Risk assessment.** Turn the returns into losses and sort them from lowest to highest. The 95% VaR is the first loss whose empirical cumulative probability reaches 0.95.
 
 5. **Trading Decisions**: Based on the insights from the CDF, the [trader](../t/trader.md) can make informed trading decisions, such as setting [stop-loss orders](../s/stop-loss_orders.md) or identifying potential entry and exit points.
 

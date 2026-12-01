@@ -36,7 +36,7 @@ The formula for calculating Share of Wallet can vary depending on the context, b
 
 Assume a [customer](../c/customer.md) spends $100 per month on coffee. Out of this, $30 is spent at Brand A, $50 at Brand B, and $20 at Brand C. The SOW for Brand A is calculated as follows:
 
-\[ \text{SOW} = \left( \frac{30}{100} \right) \times 100 = 30\% \]
+\[ \text{SOW} = \left( \frac{30}{100} \right) \times 100\% = 30\% \]
 
 ## Enhancing SOW
 

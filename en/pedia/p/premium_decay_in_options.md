@@ -22,9 +22,12 @@
 
 In mathematical terms, the [time decay](../t/time_decay.md) of an [option premium](../o/option_premium.md) can be depicted using the [Theta](../t/theta.md) [value](../v/value.md). [Theta](../t/theta.md) represents the rate at which the [extrinsic value](../e/extrinsic_value.md) of an option decays per day.
 
+<!-- formula-chart: option-theta -->
 \[ \[Theta](../t/theta.md) = \frac{\partial V}{\partial t} \]
 
-Where \( V \) represents the option price and \( t \) represents time.
+{% include formula_chart.html id="option-theta" %}
+
+Here \(V\) is the option price and \(t\) is elapsed calendar time. Divide annual theta by 365 for a value per calendar day under a 365-day convention.
 
 ### Factors Affecting Time Decay
 

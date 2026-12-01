@@ -61,9 +61,7 @@ Several metrics are used in [Total Return Analysis](../t/total_return_analysis.m
 CAGR is the annual growth rate of an investment over a specified period of time longer than one year.
 
 - **Formula**:
- \[
- \text{CAGR} = \left( \frac{\text{End [Value](../v/value.md)}}{\text{Beginning [Value](../v/value.md)}} \right)^\frac{1}{n} - 1
- \]
+ \[ \text{CAGR} = \left( \frac{\text{End Value}}{\text{Beginning Value}} \right)^{\frac{1}{n}} - 1 \]
 
  Where \( n \) is the number of years.
 
@@ -82,17 +80,25 @@ The [Sharpe Ratio](../s/sharpe_ratio.md) measures the performance of an investme
 
 - **[Alpha](../a/alpha.md)**: Measures the [active return](../a/active_return.md) on an investment compared to a [market index](../m/market_index.md).
  - **Formula**:
+<!-- formula-chart: capm-alpha -->
+
  \[
  \[alpha](../a/alpha.md) = R_i - \left( R_f + \beta_i (R_m - R_f) \right)
  \]
+
+{% include formula_chart.html id="capm-alpha" %}
+
  - Where \( R_i \) is the portfolio [return](../r/return.md), \( R_f \) is the [risk](../r/risk.md)-free rate, \( \beta_i \) is the [beta](../b/beta.md) of the portfolio, and \( R_m \) is the [market](../m/market.md) [return](../r/return.md).
 
 - **[Beta](../b/beta.md)**: Measures the [volatility](../v/volatility.md) or [systematic risk](../s/systematic_risk.md) of a portfolio compared to the [market](../m/market.md) as a whole.
 
  - **Formula**:
+<!-- formula-chart: RollingBeta -->
  \[
  \[beta](../b/beta.md) = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)}
  \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 ### d. Sortino Ratio
 
@@ -151,9 +157,14 @@ Monte Carlo simulations use random [sampling](../s/sampling.md) and statistical 
 [Factor models](../f/factor_models.md), such as the Fama-French three-[factor](../f/factor.md) model, assess how different factors like size, [value](../v/value.md), and [market risk](../m/market_risk.md) contribute to the [return](../r/return.md).
 
 - **Fama-French Model Formula**:
+<!-- formula-chart: factor-realized-return -->
+
  \[
  R_i - R_f = \[alpha](../a/alpha.md) + \beta_1 \times (R_m - R_f) + \beta_2 \times SMB + \beta_3 \times HML + \epsilon
  \]
+
+{% include formula_chart.html id="factor-realized-return" %}
+
  - Where \( SMB \) is the size [premium](../p/premium.md), and \( HML \) is the [value premium](../v/value_premium.md).
 
 ### c. Machine Learning Applications

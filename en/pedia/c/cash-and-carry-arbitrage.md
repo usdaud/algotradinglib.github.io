@@ -36,7 +36,10 @@ Carry costs encompass all expenses involved in holding the [asset](../a/asset.md
 ### Arbitrage Profit
 [Arbitrage](../a/arbitrage.md) [profit](../p/profit.md) is the difference between the [futures](../f/futures.md) price and the sum of the [spot price](../s/spot_price.md) and carry costs. This can be expressed mathematically as:
 
-\[ \text{Arbitrage Profit} = \text{Futures Price} - (\text{[Spot Price](../s/spot_price.md)} + \text{Carry Costs}) \]
+<!-- formula-chart: futures-cash-and-carry -->
+\[ \Pi=F-S(1+rT)-C \]
+
+Set the funding rate to zero in this example and enter the storage cost as a negative cash receipt at expiry.
 
 ## Practical Example
 
@@ -49,7 +52,10 @@ Consider an example involving gold:
 
 At the expiration of the [futures contract](../f/futures_contract.md), the [trader](../t/trader.md) delivers the 10 ounces of gold to settle the [futures](../f/futures.md) position. The [profit](../p/profit.md) is calculated as follows:
 
-\[ \text{Arbitrage Profit} = \text{\$18,500 (Futures Price)} - \{\text{\$18,000 ([Spot Price](../s/spot_price.md))} + \text{\$100 (Carry Costs)}\} = \$400 \]
+<!-- formula-chart: futures-cash-and-carry -->
+\[ \Pi=18\,500-18\,000-100=400 \]
+
+{% include formula_chart.html id="futures-cash-and-carry" inputs='{"carrySpot":18000,"carryMarketFutures":18500,"carryFundingRate":0,"carryNetReceipts":-100}' %}
 
 ## Market Conditions Favoring Cash-and-Carry Arbitrage
 

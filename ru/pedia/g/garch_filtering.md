@@ -10,22 +10,24 @@
 
 Модели ARCH предполагают, что дисперсия текущего члена ошибки, условная на прошлой информации, является функцией прошлых квадратов членов ошибки. Математически модель ARCH(q) выражается как:
 
-\[
-\sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \alpha_2 \epsilon_{t-2}^2 + \cdots + \alpha_q \epsilon_{t-q}^2
-\]
+<!-- formula-chart: ArchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}\alpha_i\cdot\epsilon_{t-i}^2 \]
+
+{% include indicator_chart.html id="ArchVolatility" %}
 
 где:
 - \(\sigma_t^2\) - условная дисперсия в момент времени \(t\).
-- \(\alpha_0, \alpha_1, \ldots, \alpha_q\) - параметры модели.
+- \(\omega,\alpha_1,\ldots,\alpha_q\) - параметры модели.
 - \(\epsilon_{t-1}, \epsilon_{t-2}, \ldots, \epsilon_{t-q}\) - прошлые члены ошибки.
 
 ### Модели GARCH
 
 Модели GARCH обобщают модели ARCH, включая запаздывающие условные дисперсии. Модель GARCH(p, q) определяется как:
 
-\[
-\sigma_t^2 = \alpha_0 + \sum_{i=1}^{q} \alpha_i \epsilon_{t-i}^2 + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^2
-\]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}\alpha_i\cdot\epsilon_{t-i}^2+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 где:
 - \(\beta_j\) - параметры модели, которые захватывают влияние прошлых условных дисперсий.
@@ -58,35 +60,41 @@
 
 EGARCH, предложенный Дэниелом Нельсоном в 1991 году, допускает асимметрию в реакции волатильности на шоки. Модель задаётся в логарифмической форме, обеспечивая положительную волатильность без наложения ограничений неотрицательности на параметры.
 
-\[
-\log(\sigma_t^2) = \alpha_0 + \sum_{i=1}^{q} \alpha_i \left( \frac{\epsilon_{t-i}}{\sigma_{t-i}} \right) + \sum_{j=1}^{p} \beta_j \log(\sigma_{t-j}^2)
-\]
+<!-- formula-chart: EgarchVolatility -->
+\[ \ln(\sigma_t^2)=\omega+\sum_{i=1}^{q}\left[\alpha_i\cdot(|z_{t-i}|-\sqrt{2/\pi})+\gamma_i\cdot z_{t-i}\right]+\sum_{j=1}^{p}\beta_j\cdot\ln(\sigma_{t-j}^2) \]
+
+Здесь \(z_{t-i}=\epsilon_{t-i}/\sigma_{t-i}\). Для стандартных нормальных инноваций константа центрирования равна \(\mathbb E|z|=\sqrt{2/\pi}\). [Модель EGARCH Нельсона](https://doi.org/10.2307/2938260)
+
+{% include indicator_chart.html id="EgarchVolatility" %}
 
 ### GJR-GARCH
 
 Модель GJR-GARCH, названная в честь Глостена, Джаганнатана и Ранкла, вводит дополнительный член для захвата асимметрий в процессе волатильности.
 
-\[
-\sigma_t^2 = \alpha_0 + \sum_{i=1}^{q} (\alpha_i + \gamma_i I_{t-i}) \epsilon_{t-i}^2 + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^2
-\]
+<!-- formula-chart: GjrGarchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}(\alpha_i+\gamma_i\cdot I_{t-i})\cdot\epsilon_{t-i}^2+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^2 \]
+
+{% include indicator_chart.html id="GjrGarchVolatility" %}
 
 где \(I_{t-i}\) - индикаторная функция, равная 1, если \(\epsilon_{t-i} < 0\), и 0 в противном случае.
 
-### TGARCH (пороговый GARCH)
+### Эквивалентная пороговая запись
 
-TGARCH, также известный как GARCH с пороговыми эффектами, - это ещё одна модель, которая допускает различное влияние положительных и отрицательных шоков на волатильность.
+Ту же дисперсию GJR-GARCH можно записать через квадрат отрицательной части остатка. [Работа Глостена, Джаганнатана и Ранкла](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x)
 
-\[
-\sigma_t^2 = \alpha_0 + \sum_{i=1}^{q} [\alpha_i \epsilon_{t-i}^2 + \gamma_i \max(0, -\epsilon_{t-i})^2] + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^2
-\]
+<!-- formula-chart: GjrGarchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}\left[\alpha_i\cdot\epsilon_{t-i}^2+\gamma_i\cdot\max(0,-\epsilon_{t-i})^2\right]+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^2 \]
 
 ### APARCH (асимметричный степенной ARCH)
 
 Модели APARCH, представленные Дингом, Грейнджером и Энглом, допускают как асимметрию, так и гибкий степенной параметр, предлагая большую гибкость в захвате динамики волатильности.
 
-\[
-\sigma_t^\delta = \alpha_0 + \sum_{i=1}^{q} [\alpha_i (|\epsilon_{t-i}| + \gamma_i \epsilon_{t-i})^\delta] + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^\delta
-\]
+<!-- formula-chart: AparchVolatility -->
+\[ \sigma_t^\delta=\omega+\sum_{i=1}^{q}\alpha_i\cdot(|\epsilon_{t-i}|-\gamma_i\cdot\epsilon_{t-i})^\delta+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^\delta \]
+
+При таком выборе знака положительное \(\gamma_i\) усиливает влияние отрицательного шока относительно положительного шока того же размера. [Модель APARCH Динга, Грейнджера и Энгла](https://doi.org/10.1016/0927-5398%2893%2990006-D)
+
+{% include indicator_chart.html id="AparchVolatility" %}
 
 ## Кейсы и практические примеры
 

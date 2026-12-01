@@ -15,7 +15,7 @@ A higher [Gross Profit Margin](../g/gross_profit_margin.md) implies that a compa
 
 ### Example
 If a company reports [revenue](../r/revenue.md) of $500,000 and COGS of $300,000, the [Gross Profit Margin](../g/gross_profit_margin.md) would be:
-\[ \text{[Gross Profit Margin](../g/gross_profit_margin.md)} = \left( \frac{500,000 - 300,000}{500,000} \right) \times 100 = 40\% \]
+\[ \text{[Gross Profit Margin](../g/gross_profit_margin.md)} = \left( \frac{500,000 - 300,000}{500,000} \right) \times 100\% = 40\% \]
 
 ## Operating Profit Margin
 
@@ -30,7 +30,7 @@ A higher [Operating Profit](../o/operating_profit.md) [Margin](../m/margin.md) i
 
 ### Example
 If a company's [operating income](../o/operating_income.md) is $120,000 on revenues of $600,000, the [Operating Profit](../o/operating_profit.md) [Margin](../m/margin.md) is:
-\[ \text{[Operating Profit](../o/operating_profit.md) [Margin](../m/margin.md)} = \left( \frac{120,000}{600,000} \right) \times 100 = 20\% \]
+\[ \text{[Operating Profit](../o/operating_profit.md) [Margin](../m/margin.md)} = \left( \frac{120,000}{600,000} \right) \times 100\% = 20\% \]
 
 ## Net Profit Margin
 
@@ -45,7 +45,7 @@ A higher [Net Profit Margin](../n/net_profit_margin.md) indicates better overall
 
 ### Example
 If a company’s net [income](../i/income.md) is $80,000 and its total [revenue](../r/revenue.md) is $400,000, the [Net Profit Margin](../n/net_profit_margin.md) would be:
-\[ \text{[Net Profit Margin](../n/net_profit_margin.md)} = \left( \frac{80,000}{400,000} \right) \times 100 = 20\% \]
+\[ \text{[Net Profit Margin](../n/net_profit_margin.md)} = \left( \frac{80,000}{400,000} \right) \times 100\% = 20\% \]
 
 ## Return on Assets (ROA)
 
@@ -60,7 +60,7 @@ A higher ROA shows that a company is more efficient at converting its investment
 
 ### Example
 With a net [income](../i/income.md) of $50,000 and total assets worth $500,000, the ROA [will](../w/will.md) be:
-\[ \text{ROA} = \left( \frac{50,000}{500,000} \right) \times 100 = 10\% \]
+\[ \text{ROA} = \left( \frac{50,000}{500,000} \right) \times 100\% = 10\% \]
 
 ## Return on Equity (ROE)
 
@@ -75,7 +75,7 @@ A higher ROE indicates that a company is more effective in generating [profit](.
 
 ### Example
 If a company has a net [income](../i/income.md) of $90,000 and shareholders' [equity](../e/equity.md) amounting to $600,000, the ROE [will](../w/will.md) be:
-\[ \text{ROE} = \left( \frac{90,000}{600,000} \right) \times 100 = 15\% \]
+\[ \text{ROE} = \left( \frac{90,000}{600,000} \right) \times 100\% = 15\% \]
 
 ## Importance in Financial Analysis
 

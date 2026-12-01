@@ -2,12 +2,13 @@
 
 The 12-Month Moving Average (12-MMA) is a type of moving average that is calculated by averaging data points (such as stock prices or other financial metrics) from the past twelve months. It is a useful tool for identifying long-term trends by smoothing out short-term fluctuations in the data. The 12-Month Moving Average is particularly popular in the fields of [finance](../f/finance.md) and [economics](../e/economics.md) and is often used by traders, investors, and analysts to make informed decisions.
 
+{% include indicator_chart.html id="sma" length="12" interval="month" %}
+
 ## Calculation of the 12-Month Moving Average
 The calculation of the 12-Month Moving Average involves summing the data points from the past twelve months and then dividing by twelve. Mathematically, it is expressed as follows:
 
-```
-12-MMA = (P1 + P2 + P3 + ... + P12) / 12
-```
+<!-- formula-chart: sma -->
+\[ \mathrm{SMA}_{12} = \frac{1}{12}\sum_{i=1}^{12}P_i \]
 
 where `P1` to `P12` represent the data points for the past twelve months.
 

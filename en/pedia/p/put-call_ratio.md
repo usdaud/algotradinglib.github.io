@@ -17,18 +17,14 @@ When traders and investors [trade](../t/trade.md) [options](../o/options.md), th
 
 The Put-Call Ratio is calculated by dividing the total trading [volume](../v/volume.md) of [put options](../p/put_options.md) by the total trading [volume](../v/volume.md) of call [options](../o/options.md). Mathematically, it is expressed as:
 
-```
-PCR = [Volume](../v/volume.md) of [Put Options](../p/put_options.md) / [Volume](../v/volume.md) of Call [Options](../o/options.md)
-```
+\[ PCR = \text{Volume of Put Options} / \text{Volume of Call Options} \]
 
 The resulting [value](../v/value.md) expresses the relative [volume](../v/volume.md) of bearish bets (puts) to bullish bets (calls) among [market](../m/market.md) participants.
 
 ### Example Calculation
 Suppose on a particular trading day, there are 10,000 [put options](../p/put_options.md) and 15,000 call [options](../o/options.md) traded. The Put-Call Ratio would be calculated as:
 
-```
-PCR = 10,000 / 15,000 = 0.67
-```
+\[ PCR = 10,000 / 15,000 \approx 0.67 \]
 
 In this case, a PCR of 0.67 indicates that for every 100 call [options](../o/options.md) traded, 67 [put options](../p/put_options.md) are traded, suggesting a predominance of bullish sentiment in the [market](../m/market.md).
 

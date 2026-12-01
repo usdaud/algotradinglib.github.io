@@ -17,9 +17,13 @@ At their core, [Yield](../y/yield.md)-[Risk Models](../r/risk_models_in_trading.
  \[
  \text{[Expected Return](../e/expected_return.md)} = \sum_{i} w_i \times r_i
  \]
+<!-- formula-chart: portfolio-covariance -->
  \[
  \text{[Portfolio Variance](../p/portfolio_variance.md)} = \sum_{i} \sum_{j} w_i w_j \sigma_{ij}
  \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
+
  - **Applications:**
  - [Portfolio diversification](../p/portfolio_diversification.md).
  - Adjusting the weights of assets to maximize [expected return](../e/expected_return.md) for a given level of [risk](../r/risk.md).
@@ -27,9 +31,13 @@ At their core, [Yield](../y/yield.md)-[Risk Models](../r/risk_models_in_trading.
 ### 2. **Capital Asset Pricing Model (CAPM)**
  - Developed by William Sharpe, CAPM determines the [expected return](../e/expected_return.md) of an [asset](../a/asset.md) based on its [beta](../b/beta.md) and expected [market](../m/market.md) returns.
  - **Formula:**
+<!-- formula-chart: capm -->
  \[
  E(R_i) = R_f + \beta_i (E(R_m) - R_f)
  \]
+
+{% include formula_chart.html id="capm" %}
+
  - **Applications:**
  - Evaluating the required [return](../r/return.md) to justify the [risk](../r/risk.md).
  - Benchmarking [asset](../a/asset.md) performance against [market](../m/market.md) trends.
@@ -37,9 +45,16 @@ At their core, [Yield](../y/yield.md)-[Risk Models](../r/risk_models_in_trading.
 ### 3. **Arbitrage Pricing Theory (APT)**
  - Introduced by Stephen Ross, APT is a multifactor model to estimate [asset](../a/asset.md) returns.
  - **Formula:**
+<!-- formula-chart: apt-expected-return -->
+
  \[
  E(R_i) = \alpha_i + \beta_{i1} F_1 + \beta_{i2} F_2 + \ldots + \beta_{in} F_n
  \]
+
+Enter the model intercept as the base for this form of the factor equation.
+
+{% include formula_chart.html id="apt-expected-return" model="factor-expected-return" inputs='{"factorBaseReturn":3,"factorPremia":[[1.2,4],[-0.5,2]],"factorIncluded":2}' %}
+
  - **Applications:**
  - Identifying and leveraging [arbitrage](../a/arbitrage.md) opportunities.
  - Diversifying through [multiple](../m/multiple.md) [risk factors](../r/risk_factors_in_trading.md).
@@ -47,9 +62,12 @@ At their core, [Yield](../y/yield.md)-[Risk Models](../r/risk_models_in_trading.
 ### 4. **Black-Scholes Model**
  - A model for pricing [European options](../e/european_options.md) and [derivatives](../d/derivatives.md), developed by Fischer Black, Myron Scholes, and Robert Merton.
  - **Formula:**
+<!-- formula-chart: black-scholes-call -->
  \[
  C = S_0 N(d1) - X e^{-rt} N(d2)
  \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
  where,
  \[
@@ -66,9 +84,14 @@ At their core, [Yield](../y/yield.md)-[Risk Models](../r/risk_models_in_trading.
 ### 5. **Factor Models**
  - Include Fama-French three-[factor](../f/factor.md) model, Carhart four-[factor](../f/factor.md) model, and others.
  - **Formula (Fama-French):**
+<!-- formula-chart: factor-realized-return -->
+
  \[
  R_i - R_f = \alpha_i + \[beta](../b/beta.md) (R_m - R_f) + s SMB + h HML + e_i
  \]
+
+{% include formula_chart.html id="factor-realized-return" %}
+
  - **Applications:**
  - Enhancing CAPM by including size [risk](../r/risk.md) and [value](../v/value.md) [risk factors](../r/risk_factors_in_trading.md).
  - Evaluating performance through [multiple](../m/multiple.md) dimensions of [risk](../r/risk.md).

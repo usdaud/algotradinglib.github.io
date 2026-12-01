@@ -14,53 +14,42 @@ Future cash inflows represent the expected revenues or savings generated from th
 The [finance](../f/finance.md) rate, often equivalent to the project's [cost of capital](../c/cost_of_capital.md), represents the [opportunity cost](../o/opportunity_cost.md) of [investing](../i/investing.md) in the project rather than in alternative investments. This rate is crucial for [discounting](../d/discounting.md) future cash inflows to [present value](../p/present_value.md) terms.
 
 ### 4. Reinvestment Rate
-The [reinvestment rate](../r/reinvestment_rate.md) is the [return](../r/return.md) rate at which interim cash flows can be reinvested. Unlike the traditional IRR, which assumes [reinvestment](../r/reinvestment.md) at the same internal [rate of return](../r/rate_of_return.md), MIRR uses a defined [reinvestment rate](../r/reinvestment_rate.md), often the [cost of capital](../c/cost_of_capital.md) or a different appropriate rate for reinvested funds.
+The [reinvestment rate](../r/reinvestment_rate.md) determines how interim cash inflows accumulate to the final period. MIRR takes this rate as an input, along with the rate used to discount outflows.
 
 ## Calculating MIRR
 
-The MIRR calculation involves three steps:
+Let \(I_t=\max(C_t,0)\) be the inflow and \(O_t=\max(-C_t,0)\) the positive size of the outflow in period \(t\). The first cash flow is at \(t=0\) and the last is at \(t=n\). Let \(r_f\) be the finance rate and \(r_r\) the reinvestment rate, both given per period.
 
-### Step 1: Determine the Terminal Value (Future Value of Cash Inflows)
-The future [value](../v/value.md) of cash inflows is calculated by [compounding](../c/compounding.md) future cash inflows at the [reinvestment rate](../r/reinvestment_rate.md) until the end of the investment's lifespan. The formula for the terminal [value](../v/value.md) (TV) is:
-\[ TV = \sum \left( \text{Future Cash Inflows} \times (1 + \text{[Reinvestment Rate](../r/reinvestment_rate.md)})^{(n - t)} \right) \]
-Where:
-- \( n \) is the total number of periods till the end.
-- \( t \) is the time period at which the cash inflow occurs.
+### Terminal value of inflows
 
-### Step 2: Calculate the Present Value of Cash Outflows
-The [present value](../p/present_value.md) (PV) of the initial outflows is the sum of the discounted initial and subsequent investment outflows at the [finance](../f/finance.md) rate. In most cases, this may simply be the initial investment since we assume all initial costs occur at the start.
+<!-- formula-chart: modified-irr -->
+\[ TV=\sum_{t=0}^{n}I_t\cdot(1+r_r)^{n-t} \]
 
-### Step 3: Solve for MIRR
-The Modified Internal [Rate of Return](../r/rate_of_return.md) can be found by solving the following equation:
-\[ PV_{\text{outflows}} = \frac{TV}{(1 + \text{MIRR})^n} \]
-Rearranging to solve for MIRR:
-\[ \text{MIRR} = \left( \frac{TV}{PV_{\text{outflows}}} \right)^{1/n} - 1 \]
+### Present value of outflows
+
+<!-- formula-chart: modified-irr -->
+\[ PV_{\mathrm{out}}=\sum_{t=0}^{n}\frac{O_t}{(1+r_f)^t} \]
+
+### Modified internal rate of return
+
+<!-- formula-chart: modified-irr -->
+\[ \mathrm{MIRR}=\left(\frac{TV}{PV_{\mathrm{out}}}\right)^{1/n}-1 \]
+
+[MIRR definition and calculation](https://support.microsoft.com/en-us/excel/functions/mirr-function)
 
 ## Example Calculation
-Consider a project with an initial investment of \$10,000 and the following cash inflows:
 
-- Year 1: \$3,000
-- Year 2: \$4,500
-- Year 3: \$6,500
+The project requires $10,000 at time zero and pays $3,000, $4,500, and $6,500 at the ends of years one, two, and three. The finance rate is 8% and the reinvestment rate is 10%.
 
-Assume the [cost of capital](../c/cost_of_capital.md) is 8% ([finance](../f/finance.md) rate) and the [reinvestment rate](../r/reinvestment_rate.md) is 10%.
+<!-- formula-chart: modified-irr -->
+\[ TV=3\,000\cdot1.10^2+4\,500\cdot1.10+6\,500=15\,080 \]
 
-### Step 1: Calculate the Terminal Value
-\[ TV = 3,000 \times (1 + 0.10)^2 + 4,500 \times (1 + 0.10)^1 + 6,500 \]
-\[ TV = 3,000 \times 1.21 + 4,500 \times 1.10 + 6,500 \]
-\[ TV = 3,630 + 4,950 + 6,500 \]
-\[ TV = 15,080 \]
+All outflows occur at time zero, so their present value is $10,000. The result is approximately 14.67% per year.
 
-### Step 2: Initial Investment
-\[ PV_{\text{outflows}} = \$10,000 \]
+<!-- formula-chart: modified-irr -->
+\[ \mathrm{MIRR}=\left(\frac{15\,080}{10\,000}\right)^{1/3}-1\approx14.67\% \]
 
-### Step 3: Solve for MIRR
-\[ \text{MIRR} = \left( \frac{TV}{PV_{\text{outflows}}} \right)^{1/n} - 1 \]
-\[ \text{MIRR} = \left( \frac{15,080}{10,000} \right)^{1/3} - 1 \]
-\[ \text{MIRR} = \left( 1.508 \right)^{0.3333} - 1 \]
-\[ \text{MIRR} \approx 0.1443 \text{ or } 14.43\% \]
-
-Thus, the MIRR for the project is 14.43%, which should be compared with the company's required [rate of return](../r/rate_of_return.md) or the [cost of capital](../c/cost_of_capital.md) to make informed investment decisions.
+{% include formula_chart.html id="modified-irr" %}
 
 ## Advantages and Disadvantages of MIRR
 

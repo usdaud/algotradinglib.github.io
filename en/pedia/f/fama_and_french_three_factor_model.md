@@ -8,7 +8,10 @@ The Fama and French Three [Factor](../f/factor.md) Model is an influential theor
 
 Before delving into the specifics of the Fama and French Three [Factor](../f/factor.md) Model, it's important to briefly touch on its predecessor, the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM). Developed in the early 1960s by William Sharpe, John Lintner, and Jan Mossin, the CAPM is a single-[factor](../f/factor.md) model that describes the relationship between [systematic risk](../s/systematic_risk.md) and [expected return](../e/expected_return.md) for assets. The formula for the CAPM is:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 - \( E(R_i) \): [Expected return](../e/expected_return.md) of the investment
 - \( R_f \): [Risk](../r/risk.md)-free rate
@@ -21,7 +24,14 @@ While the CAPM has been widely used, it has its limitations. Empirical evidence 
 
 Eugene Fama and Kenneth French introduced their model in a seminal 1992 paper titled "The Cross-Section of Expected Stock Returns." The primary departure from CAPM is the inclusion of two additional factors—Size (SMB) and [Value](../v/value.md) (HML)—alongside the [market risk](../m/market_risk.md) [factor](../f/factor.md) (the [excess return](../e/excess_return.md) on the [market](../m/market.md), or \( R_m - R_f \)). Their extended model is expressed as:
 
+<!-- formula-chart: fama-french-three -->
+
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) + \text{SMB}_i \times \text{SMB} + \text{HML}_i \times \text{HML} \]
+
+Use the market excess return, SMB and HML as the three factor premia. [Kenneth French’s factor definitions](https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/Data_Library/f-f_factors.html)
+
+{% include formula_chart.html id="fama-french-three" model="factor-expected-return" inputs='{"factorBaseReturn":3,"factorPremia":[[1.2,5],[0.5,2],[0.3,3]],"factorIncluded":3}' %}
+
 
 - \( \text{SMB} \): Small Minus Big, a [factor](../f/factor.md) representing the outperformance of small-cap [stocks](../s/stock.md) over [large-cap stocks](../l/large_cap_stocks.md)
 - \( HML \): High Minus Low, a [factor](../f/factor.md) representing the outperformance of [value](../v/value.md) [stocks](../s/stock.md) (high [book-to-market ratio](../b/book-to-market_ratio.md)) over [growth stocks](../g/growth_stocks.md) (low [book-to-market ratio](../b/book-to-market_ratio.md))
@@ -32,7 +42,9 @@ Eugene Fama and Kenneth French introduced their model in a seminal 1992 paper ti
 
 The [Market Risk Premium](../m/market_risk_premium.md) (MRP) reflects the difference between the [expected return](../e/expected_return.md) of the [market](../m/market.md) and the [risk](../r/risk.md)-free rate. It accounts for the general [market risk](../m/market_risk.md) that [stocks](../s/stock.md) are exposed to. In the Fama and French Three [Factor](../f/factor.md) Model, this is represented by:
 
-\[ \beta_i (E(R_m) - R_f) \]
+<!-- formula-inputs: {"inputs":{"β_i":1.2,"R_m":8,"R_f":3}} -->
+
+\[ M_i=\beta_i\cdot(R_m-R_f) \]
 
 The [market risk](../m/market_risk.md) component remains consistent with the CAPM, emphasizing that this [factor](../f/factor.md) alone is not sufficient to explain the complexities of [asset](../a/asset.md) returns fully.
 

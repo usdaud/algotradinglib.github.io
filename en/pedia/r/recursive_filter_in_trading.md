@@ -10,7 +10,12 @@ Recursive filters are essential tools in the domain of [algorithmic trading](../
 
 The Simple Moving Average is a straightforward form of recursive filtering. It calculates the average of a [security](../s/security.md)'s price over a specific number of time periods. The formula is as follows:
 
+<!-- formula-chart: sma -->
+
 \[ SMA_t = \frac{1}{N} \sum_{i=0}^{N-1} P_{t-i} \]
+
+{% include indicator_chart.html id="sma" %}
+
 
 Where:
 - \( SMA_t \) is the Simple Moving Average at time \( t \).
@@ -21,7 +26,12 @@ Where:
 
 The Exponential Moving Average gives more weight to recent prices, making it more responsive to new information compared to the SMA. The recursive formula for EMA is:
 
+<!-- formula-chart: ema -->
+
 \[ EMA_t = \[alpha](../a/alpha.md) P_t + (1 - \[alpha](../a/alpha.md)) EMA_{t-1} \]
+
+{% include indicator_chart.html id="ema" %}
+
 
 Where:
 - \( EMA_t \) is the Exponential Moving Average at time \( t \).

@@ -10,7 +10,11 @@
 
 Средняя жизнь облигации может быть рассчитана по формуле:
 
-\[ \text{Средняя жизнь} = \frac{\sum (\text{Денежный поток} \times \text{Время})}{\sum (\text{Денежный поток})} \]
+<!-- formula-chart: cash-flow-weighted-life -->
+
+\[ \mathrm{WAL}=\frac{\sum_{i=1}^{n}P_i t_i}{\sum_{i=1}^{n}P_i} \]
+
+{% include formula_chart.html id="cash-flow-weighted-life" model="weighted-observations" inputs='{"weightedValues":[1,2,3,4],"weightedMasses":[1000,2000,3000,4000],"weightedObservation":4}' %}
 
 Где:
 - **Денежный поток** — выплаты основной суммы долга.

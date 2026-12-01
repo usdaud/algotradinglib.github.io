@@ -6,9 +6,7 @@ Days Sales of [Inventory](../i/inventory.md) (DSI), also known as [inventory](..
 
 The formula to calculate DSI is as follows:
 
-```
-DSI = ([Average Inventory](../a/average_inventory.md) / Cost of Goods Sold) * Number of Days
-```
+\[ DSI = (\text{Average Inventory} / \text{Cost of Goods Sold}) \cdot \text{Number of Days} \]
 
 Where:
 - **[Average Inventory](../a/average_inventory.md)** is the average amount of [inventory](../i/inventory.md) a company holds during the period.

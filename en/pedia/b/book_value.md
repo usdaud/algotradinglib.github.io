@@ -67,7 +67,7 @@ As of Apple's [fiscal year-end](../f/fiscal_year-end.md) 2022:
 - Book [Value](../v/value.md): \( \$351 \, \text{billion} - \$258 \, \text{billion} = \$93 \, \text{billion} \)
 
 With 16.46 billion [shares](../s/shares.md) outstanding, the BVPS is:
-\[ \text{BVPS} = \frac{\$93\, \text{billion}}{16.46\, \text{billion [shares](../s/shares.md)}} \approx \$5.65 \, \text{per share} \]
+\[ \text{BVPS (USD per share)}=\frac{\$93\text{ billion}}{16.46\text{ billion shares}}\approx \$5.65 \]
 
 This BVPS can be compared to Apple's [market price](../m/market_price.md) to gauge its [valuation](../v/valuation.md).
 

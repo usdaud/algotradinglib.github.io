@@ -12,7 +12,7 @@ Portfolio performance is a critical aspect of [algorithmic trading](../a/algorit
 #### 2. **CAGR (Compound Annual Growth Rate)**
 CAGR represents the rate at which an investment grows annually over a given time period. It's useful for comparing the performance of portfolios with different time lengths.
 
-\[ \text{CAGR} = \left( \frac{Ending\ [Value](../v/value.md)}{Beginning\ [Value](../v/value.md)} \right)^\frac{1}{n} - 1 \]
+\[ \text{CAGR} = \left( \frac{\text{Ending Value}}{\text{Beginning Value}} \right)^{\frac{1}{n}} - 1 \]
 
 where \( n \) is the number of years.
 
@@ -26,21 +26,29 @@ where \( R_p \) is the portfolio [return](../r/return.md), \( R_f \) is the [ris
 #### 4. **Sortino Ratio**
 Similar to the [Sharpe Ratio](../s/sharpe_ratio.md), the [Sortino Ratio](../s/sortino_ratio.md) focuses on [downside risk](../d/downside_risk.md) by considering the [standard deviation](../s/standard_deviation.md) of negative returns only.
 
-\[ \text{[Sortino Ratio](../s/sortino_ratio.md)} = \frac{R_p - R_f}{\sigma_d} \]
+<!-- formula-chart: sample-performance-ratios -->
+\[ \operatorname{Sortino}=\frac{\overline R_p-T}{\sigma_d} \]
+
+The same target return \(T\) is used in the numerator and in the downside deviation \(\sigma_d\).
+
+{% include formula_chart.html id="sample-performance-ratios" %}
 
 where \( \sigma_d \) is the [downside deviation](../d/downside_deviation.md).
 
 #### 5. **Alpha**
 [Alpha](../a/alpha.md) measures the [excess return](../e/excess_return.md) of a portfolio relative to a [benchmark](../b/benchmark.md) [index](../i/index_instrument.md), indicating the portfolio’s ability to beat the [market](../m/market.md).
 
-\[ \[alpha](../a/alpha.md) = R_p - (R_f + \[beta](../b/beta.md) (R_m - R_f)) \]
+\[ \alpha = R_p - (R_f + \beta\cdot (R_m - R_f)) \]
 
 where \( \[beta](../b/beta.md) \) is the portfolio’s sensitivity to [market](../m/market.md) movements, and \( R_m \) is the [market](../m/market.md) [return](../r/return.md).
 
 #### 6. **Beta**
 [Beta](../b/beta.md) quantifies the sensitivity of a portfolio’s returns to [market](../m/market.md) movements. A [beta](../b/beta.md) greater than 1 indicates more [volatility](../v/volatility.md) than the [market](../m/market.md), while a [beta](../b/beta.md) less than 1 indicates less [volatility](../v/volatility.md).
 
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{\text{Cov}(R_p, R_m)}{\text{Var}(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 #### 7. **Maximum Drawdown**
 Maximum [Drawdown](../d/drawdown.md) measures the largest peak-to-[trough](../t/trough.md) decline in the portfolio [value](../v/value.md), reflecting the worst loss experienced by the portfolio.
@@ -72,9 +80,10 @@ Monte Carlo simulations use random [sampling](../s/sampling.md) and statistical 
 #### 4. **Mean-Variance Optimization**
 [Mean-variance optimization](../m/mean-variance_optimization.md), pioneered by [Harry Markowitz](../h/harry_markowitz.md), selects the portfolio with the highest [expected return](../e/expected_return.md) for a given level of [risk](../r/risk.md) or the lowest [risk](../r/risk.md) for a given level of [return](../r/return.md). This technique relies on the [expected return](../e/expected_return.md), variance, and covariances between assets.
 
-\[
-\min_{\mathbf{w}} \left(\mathbf{w}^\mathsf{T} \Sigma \mathbf{w}\right) \quad \text{subject to} \quad \mathbf{w}^\mathsf{T} \mu \geq \mu_p \quad \text{and} \quad \mathbf{w}^\mathsf{T} \mathbf{1} = 1
-\]
+<!-- formula-chart: long-only-efficient-frontier -->
+\[ \begin{aligned} \min_{\mathbf w}\quad &\mathbf w^\top\Sigma\mathbf w \\ \text{s.t.}\quad &\mathbf w^\top\boldsymbol\mu\ge\mu_p,\quad \mathbf 1^\top\mathbf w=1,\quad \mathbf w\ge0.\end{aligned} \]
+
+{% include formula_chart.html id="long-only-efficient-frontier" %}
 
 where \(\mathbf{w}\) is the weight vector, \(\Sigma\) is the [covariance](../c/covariance.md) matrix, \(\mu\) is the [expected return](../e/expected_return.md) vector, and \(\mu_p\) is the target portfolio [return](../r/return.md).
 

@@ -20,7 +20,14 @@ Deep Q-Learning is an advanced [reinforcement learning](../r/reinforcement_learn
 
 Q-Learning is a model-free RL algorithm that aims to learn the [value](../v/value.md) of taking a specific action in a specific state, which is known as the Q-[value](../v/value.md). The Q-[value](../v/value.md) is updated iteratively using the Bellman Equation:
 
-\[ Q(s, a) \leftarrow Q(s, a) + \[alpha](../a/alpha.md) [r + \[gamma](../g/gamma.md) \max_{a'} Q(s', a') - Q(s, a)] \]
+<!-- formula-chart: temporal-difference-updates -->
+
+\[ Q(s, a) \leftarrow Q(s, a) + \alpha [r + \gamma \max_{a'} Q(s', a') - Q(s, a)] \]
+
+{% include formula_chart.html id="temporal-difference-updates" %}
+
+The calculator shows the scalar update toward the Bellman target. A DQN uses the same target in the training loss of a network that predicts action values. [Mnih et al. (2015)](https://doi.org/10.1038/nature14236)
+
 
 where:
 - \( s \) is the current state.

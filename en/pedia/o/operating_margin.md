@@ -59,13 +59,13 @@ Consider a hypothetical company, ABC Corp., with the following financial data fo
 To calculate the operating [margin](../m/margin.md), we first determine the [operating income](../o/operating_income.md):
 
 \[ \text{[Operating Income](../o/operating_income.md)} = \text{[Net Sales](../n/net_sales.md)} - (\text{COGS} + \text{Operating Expenses}) \]
-\[ \text{[Operating Income](../o/operating_income.md)} = $10,000,000 - ($6,000,000 + $2,000,000) \]
-\[ \text{[Operating Income](../o/operating_income.md)} = $2,000,000 \]
+\[ \text{[Operating Income](../o/operating_income.md)} = \$10,000,000 - (\$6,000,000 + \$2,000,000) \]
+\[ \text{[Operating Income](../o/operating_income.md)} = \$2,000,000 \]
 
 Next, we calculate the operating [margin](../m/margin.md):
 
-\[ \text{Operating [Margin](../m/margin.md)} = \left( \frac{$2,000,000}{$10,000,000} \right) \times 100 \]
-\[ \text{Operating [Margin](../m/margin.md)} = 20\% \]
+\[ \text{Operating [Margin](../m/margin.md)} = \left( \frac{\$2,000,000}{\$10,000,000} \right) \times 100 \]
+\(\text{Operating Margin} = 20\%\)
 
 ABC Corp.'s operating [margin](../m/margin.md) is 20%, indicating that for every dollar of sales, the company earns $0.20 in [operating profit](../o/operating_profit.md).
 

@@ -1,5 +1,11 @@
 # Kalman Filter Estimation Techniques
 
+{% include indicator_chart.html id="KalmanPrice" %}
+
+{% include formula_chart.html id="linear-state-space" %}
+
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 ### Introduction
 
 The [Kalman filter](../k/kalman_filter_in_trading.md), named after Rudolf E. Kálmán, is an algorithm that uses a series of measurements observed over time, containing statistical [noise](../n/noise.md) and other inaccuracies, to produce estimates of unknown variables. The filter is widely utilized in fields such as [signal processing](../s/signal_processing_in_trading.md), control systems, and [econometrics](../e/econometrics_in_trading.md).
@@ -10,14 +16,22 @@ Fundamentally, a [Kalman filter](../k/kalman_filter_in_trading.md) works on the 
 
 1. **State Space Representation**
  - **State Vector**: Denoted as `x_k`, it encapsulates the quantities of [interest](../i/interest.md).
- - **Process Model**: Described by `x_k = F * x_{k-1} + B * u_k + w_k`, where:
+ - **Process Model**: Described by, where:
+
+<!-- formula-chart: linear-state-space -->
+
+\[ x_k = F x_{k-1} + B u_k + w_k \]
  - `F` is the state transition matrix.
  - `B` is the control-input matrix.
  - `u_k` is the control vector.
  - `w_k` is the process [noise](../n/noise.md), assumed to be Gaussian with zero mean and [covariance](../c/covariance.md) `Q`.
 
 2. **Measurement Model**
- - Expressed as `z_k = H * x_k + v_k` where:
+ - Expressed as where:
+
+<!-- formula-chart: linear-state-space -->
+
+\[ z_k = H x_k + v_k \]
  - `z_k` is the measurement vector.
  - `H` is the measurement matrix.
  - `v_k` is the measurement [noise](../n/noise.md), with zero mean and [covariance](../c/covariance.md) `R`.
@@ -27,15 +41,43 @@ Fundamentally, a [Kalman filter](../k/kalman_filter_in_trading.md) works on the 
 The [Kalman filter](../k/kalman_filter_in_trading.md) algorithm consists of two phases: prediction and update.
 
 1. **Prediction Phase**
- - **Predicted (a priori) state estimate**: `\hat{x}_{k|k-1} = F * \hat{x}_{k-1|k-1} + B * u_k`
- - **Predicted (a priori) estimate [covariance](../c/covariance.md)**: `P_{k|k-1} = F * P_{k-1|k-1} * F^T + Q`
+ - **Predicted (a priori) state estimate**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ \hat{x}_{k|k-1} = F \hat{x}_{k-1|k-1} + B u_k \]
+ - **Predicted (a priori) estimate [covariance](../c/covariance.md)**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ P_{k|k-1} = F P_{k-1|k-1} F^\top + Q \]
 
 2. **Update Phase**
- - **Measurement Residual**: `y_k = z_k - H * \hat{x}_{k|k-1}`
- - **Residual [Covariance](../c/covariance.md)**: `S_k = H * P_{k|k-1} * H^T + R`
- - **[Kalman Gain](../k/kalman_gain_in_trading.md)**: `K_k = P_{k|k-1} * H^T * S_k^{-1}`
- - **Updated (a posteriori) state estimate**: `\hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k * y_k`
- - **Updated (a posteriori) estimate [covariance](../c/covariance.md)**: `P_{k|k} = (I - K_k * H) * P_{k|k-1}`
+ - **Measurement Residual**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ y_k = z_k - H \hat{x}_{k|k-1} \]
+ - **Residual [Covariance](../c/covariance.md)**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ S_k = H P_{k|k-1} H^\top + R \]
+ - **[Kalman Gain](../k/kalman_gain_in_trading.md)**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ K_k = P_{k|k-1} H^\top S_k^{-1} \]
+ - **Updated (a posteriori) state estimate**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k y_k \]
+ - **Updated (a posteriori) estimate [covariance](../c/covariance.md)**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ P_{k|k} = (I - K_k H) P_{k|k-1} \]
 
 ### Recursive Nature and Real-Time Processing
 

@@ -9,7 +9,10 @@ Compound [interest](../i/interest.md) is the [interest](../i/interest.md) on a [
 ### Formula for Compound Interest
 
 The formula to calculate compound [interest](../i/interest.md) is:
-\[ A = P \left(1 + \frac{r}{n}\right)^{nt} \]
+
+<!-- formula-chart: compound-interest -->
+
+\[ A=P\left(1+\frac{r}{n}\right)^{n\cdot t} \]
 
 Where:
 - \( A \) = the future [value](../v/value.md) of the investment/[loan](../l/loan.md), including [interest](../i/interest.md)
@@ -17,6 +20,8 @@ Where:
 - \( r \) = the annual [interest rate](../i/interest_rate.md) (decimal)
 - \( n \) = the number of times that [interest](../i/interest.md) is compounded per year
 - \( t \) = the number of years the [money](../m/money.md) is invested or borrowed for
+
+{% include formula_chart.html id="compound-interest" inputs='{"principal":10000,"nominalRate":10,"compoundsPerYear":1,"growthYears":5}' %}
 
 ### Application in Trading
 
@@ -30,9 +35,9 @@ In the context of trading, compound [interest](../i/interest.md) can be applied 
 
 Consider a [trader](../t/trader.md) who starts with $10,000 and earns an [annual return](../a/annual_return.md) of 10%. If these profits are reinvested, here’s how the [account balance](../a/account_balance.md) grows over 5 years:
 
-\[
-A = 10000 \left(1 + \frac{0.10}{1}\right)^{1 \times 5} = 10000 \left(1.10\right)^5 = 16105.10
-\]
+<!-- formula-chart: compound-interest -->
+
+\[ A=10\,000\cdot(1+0.10)^5=16\,105.10 \]
 
 After 5 years, the [trader](../t/trader.md)'s account would grow to $16,105.10, assuming they reinvest all the [earnings](../e/earnings.md) without withdrawals.
 

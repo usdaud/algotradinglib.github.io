@@ -14,17 +14,23 @@ Positive [convexity](../c/convexity.md) means that as yields decline, the price 
 
 The formula for calculating [convexity](../c/convexity.md) is as follows:
 
-\[ \text{[Convexity](../c/convexity.md)} = \frac{1}{P \times (1 + y)^2} \sum_{t=1}^T \left( \frac{C_t \times (t^2 + t)}{(1 + y)^t} \right) \]
+<!-- formula-chart: cash-flow-bond -->
 
-Where:
-- \( P \) = current [bond](../b/bond.md) price
-- \( y \) = [yield to maturity](../y/yield_to_maturity.md)
-- \( C_t \) = [cash flow](../c/cash_flow.md) at time \( t \)
-- \( T \) = number of periods until [maturity](../m/maturity.md)
+\[ C=\frac{1}{m^2\cdot P(y)}\sum_{i=1}^{n}\frac{i\cdot(i+1)\cdot CF_i}{(1+y/m)^{i+2}} \]
 
-The [convexity](../c/convexity.md) measure helps in understanding the [bond](../b/bond.md)'s sensitivity to [interest](../i/interest.md) changes, on top of what [duration](../d/duration.md) indicates.
+Here \(CF_i\) is the cash flow after \(i\) payment periods, including principal when due. There are \(m\) periods per year, and \(y\) is the annual nominal yield as a decimal.
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 ## Negative Convexity Explained
+
+Here \(P_0\) is the current price. The prices \(P_{-}\) and \(P_{+}\) follow equal downward and upward shifts of \(\Delta y\) in decimal yield.
+
+<!-- formula-chart: effective-bond-risk -->
+
+\[ C_{\mathrm{eff}}=\frac{P_{-}+P_{+}-2P_0}{P_0\cdot(\Delta y)^2} \]
+
+{% include formula_chart.html id="effective-bond-risk" %}
 
 [Negative convexity](../n/negative_convexity.md) is observed in certain types of bonds like callable bonds and [mortgage](../m/mortgage.md)-backed securities. These bonds exhibit an unusual price-[yield](../y/yield.md) relationship compared to bonds with positive [convexity](../c/convexity.md).
 

@@ -4,7 +4,10 @@ Unit root models play a pivotal role in [time series analysis](../t/time_series_
 
 A [time series](../t/time_series.md) with a unit root is described as having a stochastic [trend](../t/trend.md), meaning the series is non-stationary and its statistical properties such as mean and variance change over time. More formally, if a series \( y_t \) is integrated of [order](../o/order.md) one, or I(1), it can be modeled as:
 
+<!-- formula-chart: ar1-sample-path -->
 \[ y_t = y_{t-1} + \epsilon_t \]
+
+{% include formula_chart.html id="ar1-sample-path" %}
 
 where \( \epsilon_t \) is [white noise](../w/white_noise_in_trading.md), indicating that the current [value](../v/value.md) \( y_t \) is simply the past [value](../v/value.md) \( y_{t-1} \) with a random [error term](../e/error_term.md).
 
@@ -34,7 +37,19 @@ Several statistical tests are available to determine if a [time series](../t/tim
 
 The ADF test is an extension of the Dickey-Fuller test that accounts for higher-[order](../o/order.md) serial [correlation](../c/correlation.md) by including lagged differences of the [time series](../t/time_series.md). The ADF test conducts the hypothesis test:
 
-\[ \Delta y_t = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) y_{t-1} + \sum_{i=1}^{k} \gamma_i \[Delta](../d/delta.md) y_{t-i} + \epsilon_t \]
+<!-- formula-chart: adf-unit-root-test -->
+\[ \Delta y_t=d_t+\gamma y_{t-1}+\sum_{i=1}^{p}\delta_i\Delta y_{t-i}+\varepsilon_t \]
+
+Choose the deterministic term \(d_t\). It can be zero, a constant or a constant plus a linear trend. A lag order of zero gives the Dickey–Fuller regression. The test has a unit root as its null hypothesis.
+
+{% include formula_chart.html id="adf-unit-root-test" %}
+
+<!-- formula-chart: RollingAdfTest -->
+
+\[ \tau_{\mathrm{ADF}}=\frac{\widehat\gamma}{\operatorname{SE}(\widehat\gamma)},\qquad H_0:\gamma=0 \]
+
+
+{% include indicator_chart.html id="RollingAdfTest" %}
 
 where \( \[Delta](../d/delta.md) y_t = y_t - y_{t-1} \).
 

@@ -6,9 +6,7 @@ The Price-to-Book ratio (P/B ratio) is a financial metric used to compare a comp
 
 The P/B ratio is calculated using the following formula:
 
-```
-P/B Ratio = [Market Price](../m/market_price.md) per Share / [Book Value](../b/book_value.md) per Share
-```
+\[ \text{P/B Ratio} = \text{Market Price per Share} / \text{Book Value per Share} \]
 
 **[Market Price](../m/market_price.md) per Share:**
 This is the current trading price of a company’s stock in the [market](../m/market.md).

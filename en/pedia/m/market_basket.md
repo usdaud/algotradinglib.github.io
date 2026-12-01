@@ -18,17 +18,21 @@ This implies that if product A is purchased, there is a certain probability that
 
 Several key metrics are fundamental to evaluating association rules:
 - **Support**: The proportion of transactions that contain both A and B. Support helps determine the relevance of the rule.
- \[
- \text{Support}(A \rightarrow B) = \frac{\text{Number of transactions containing both A and B}}{\text{Total number of transactions}}
- \]
+<!-- formula-chart: basket-association -->
+
+\[ \text{Support}(A \rightarrow B) = \frac{\text{Number of transactions containing both A and B}}{\text{Total number of transactions}} \]
+
+{% include formula_chart.html id="basket-association" %}
 - **Confidence**: The likelihood that B is purchased when A is purchased. Confidence measures the reliability of the rule.
- \[
- \text{Confidence}(A \rightarrow B) = \frac{\text{Number of transactions containing both A and B}}{\text{Number of transactions containing A}}
- \]
+<!-- formula-chart: basket-association -->
+
+\[ \text{Confidence}(A \rightarrow B) = \frac{\text{Number of transactions containing both A and B}}{\text{Number of transactions containing A}} \]
 - **Lift**: The ratio of the observed support to that expected if A and B were independent. A lift [value](../v/value.md) greater than 1 indicates a [positive correlation](../p/positive_correlation.md).
- \[
- \text{Lift}(A \rightarrow B) = \frac{\text{Support}(A \rightarrow B)}{\text{Support}(A) \times \text{Support}(B)}
- \]
+<!-- formula-chart: basket-association -->
+
+\[ \text{Lift}(A \rightarrow B) = \frac{\text{Support}(A \rightarrow B)}{\text{Support}(A) \times \text{Support}(B)} \]
+
+Enter four separate transaction counts for both items, only A, only B, and neither. The total is the sum of the four counts.
 
 ## Methodologies of Market Basket Analysis
 

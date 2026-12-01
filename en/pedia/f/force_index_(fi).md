@@ -2,6 +2,8 @@
 
 The force index is a momentum indicator that combines price change and volume. It is designed to measure the strength of buying or selling pressure behind a move.
 
+{% include indicator_chart.html id="ForceIndex" %}
+
 ## Formula
 Force Index = (Close today - Close yesterday) * Volume today
 

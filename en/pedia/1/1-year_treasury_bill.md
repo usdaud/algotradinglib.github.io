@@ -26,23 +26,26 @@ In a competitive [bid](../b/bid.md), the [investor](../i/investor.md) specifies 
 
 ## Pricing and Yield Calculation
 
-### Discount Rate
-The [discount rate](../d/discount_rate.md) is a key determinant of the T-Bill's price and [yield](../y/yield.md). This rate expresses the [security](../s/security.md)'s [return](../r/return.md) as an annualized percentage, calculated based on the difference between the purchase price and the [face value](../f/face_value.md) at [maturity](../m/maturity.md).
+### Bank discount yield
 
-\[ \text{[Discount Rate](../d/discount_rate.md)} = \left( \frac{\text{[Face Value](../f/face_value.md)} - \text{Purchase Price}}{\text{[Face Value](../f/face_value.md)}} \right) \times \frac{360}{\text{Days to [Maturity](../m/maturity.md)}} \]
+Let \(F\) be the face value, \(P\) the purchase price, and \(N\) the number of days to maturity. The bank discount convention uses a 360-day year.
 
-The reason for using 360 days rather than 365 is due to the convention used in [money](../m/money.md) markets.
+<!-- formula-inputs: {"inputs":{"F":100,"P":92.265,"N":364},"result_format":"percent"} -->
+\[ d = \frac{F-P}{F} \cdot \frac{360}{N} \]
 
-### Yield Calculation
-[Yield](../y/yield.md), the [return](../r/return.md) an [investor](../i/investor.md) receives on a T-Bill, can be calculated in two primary ways: the [Bank](../b/bank.md) [Discount Yield](../d/discount_yield.md) and the Investment [Yield](../y/yield.md).
+### Investment yield
 
-```math
-\text{[Bank](../b/bank.md) [Discount Yield](../d/discount_yield.md)} = \left( \frac{\text{[Discount](../d/discount.md) Amount}}{\text{[Face Value](../f/face_value.md)}} \right) \times \frac{360}{\text{Days to [Maturity](../m/maturity.md)}}
-```
+For bills with more than half a year to maturity, the Treasury computes the coupon-equivalent investment yield \(i\) using one half-year and a remaining fraction of a year. Here \(Y\) is 365, or 366 if the year after issuance includes February 29.
 
-```math
-\text{Investment [Yield](../y/yield.md)} = \left( \frac{\text{[Discount](../d/discount.md) Amount}}{\text{Purchase Price}} \right) \times \frac{365}{\text{Days to [Maturity](../m/maturity.md)}}
-```
+<!-- formula-inputs: {"inputs":{"F":100,"P":92.265,"N":364,"Y":365},"result_format":"percent"} -->
+\[ i = \frac{2\cdot(F/P-1)}{N/Y+\sqrt{(N/Y)^2+(2\cdot N/Y-1)\cdot(F/P-1)}} \]
+
+For bills with at most half a year left, the Treasury uses simple annualization. Both formulas use the purchase price as the denominator for the holding-period return.
+
+<!-- formula-inputs: {"inputs":{"F":100,"P":99.559444,"N":20,"Y":365},"result_format":"percent"} -->
+\[ i = \frac{F-P}{P} \cdot \frac{Y}{N} \]
+
+In the Treasury’s 52-week example, a bill bought for $92.265 per $100 of face value has 364 days to maturity. With a 365-day year, its bank discount yield is 7.65% and its investment yield is approximately 8.237%. [U.S. Treasury calculation, 31 CFR Part 356, Appendix B](https://www.treasurydirect.gov/files/laws-and-regulations/auction-regulations-uoc/31-cfr-part-356.pdf#page=52)
 
 ### Yield Curve Implications
 The [yield curve](../y/yield_curve.md), which plots the yields of Treasury securities of varying maturities, plays a significant role in the context of 1-Year T-Bills. Typically, shorter maturities like the 1-Year T-Bill [yield](../y/yield.md) less than longer maturities due to lower [risk](../r/risk.md) and shorter [duration](../d/duration.md).

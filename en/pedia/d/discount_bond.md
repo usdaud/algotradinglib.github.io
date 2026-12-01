@@ -46,7 +46,7 @@ The YTM of a [discount](../d/discount.md) [bond](../b/bond.md) is the [interest 
 
 Using the previous example, if the [bond](../b/bond.md)'s price is $863.84, [face value](../f/face_value.md) is $1,000, and time to [maturity](../m/maturity.md) is 3 years:
 
-\[ YTM = \left( \frac{1000}{863.84} \right)^{\frac{1}{3}} - 1 = 1.05 - 1 = 0.05 \text{ or } 5\% \]
+\[ YTM = \left( \frac{1000}{863.84} \right)^{\frac{1}{3}} - 1 \approx 5.00\% \]
 
 ## Applications in Algorithmic Trading
 

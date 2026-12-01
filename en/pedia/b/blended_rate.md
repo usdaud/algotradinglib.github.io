@@ -10,7 +10,11 @@ The blended rate allows for a comprehensive view of combined financial metrics, 
 
 Blended rates are generally calculated using a [weighted average](../w/weighted_average.md) formula. The formula accounts for both the values of different components and their respective weights. The basic formula for a blended rate (R) is:
 
+<!-- formula-chart: blended-rate -->
+
 \[ R = \frac{\sum (r_i \times w_i)}{\sum w_i} \]
+
+{% include formula_chart.html id="blended-rate" model="weighted-observations" inputs='{"weightedValues":[5,7],"weightedMasses":[1000,2000],"weightedObservation":2}' %}
 
 Where:
 - \( r_i \) represents the individual rates.
@@ -24,11 +28,21 @@ Suppose an [investor](../i/investor.md) holds two bonds with different [interest
 
 The blended rate can be calculated as follows:
 
+<!-- formula-chart: blended-rate -->
+
 \[ R = \frac{(5\% \times 1000) + (7\% \times 2000)}{1000 + 2000} \]
+<!-- formula-chart: blended-rate -->
+
 \[ R = \frac{(0.05 \times 1000) + (0.07 \times 2000)}{3000} \]
+<!-- formula-chart: blended-rate -->
+
 \[ R = \frac{50 + 140}{3000} \]
+<!-- formula-chart: blended-rate -->
+
 \[ R = \frac{190}{3000} \]
-\[ R = 0.0633 \text{ or } 6.33\% \]
+<!-- formula-chart: blended-rate -->
+
+\[ R\approx 0.0633 \approx 6.33\% \]
 
 ## Applications in Financial Markets
 

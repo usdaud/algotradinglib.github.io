@@ -6,7 +6,10 @@ In the realm of [algorithmic trading](../a/algorithmic_trading.md), one of the e
 
 [Covariance](../c/covariance.md) is a measure of how two [random variables](../r/random_variables.md) change together. If the variables tend to show similar behavior, the [covariance](../c/covariance.md) [will](../w/will.md) be positive; if they show inverse behavior, the [covariance](../c/covariance.md) [will](../w/will.md) be negative. In mathematical terms, the [covariance](../c/covariance.md) between two variables \(X\) and \(Y\) is given by:
 
-\[ \text{Cov}(X, Y) = \mathbb{E}[(X - \mathbb{E}[X])(Y - \mathbb{E}[Y])] \]
+<!-- formula-chart: paired-sample-statistics -->
+\[ \operatorname{Cov}(X,Y)=\mathbb E[(X-\mathbb E[X])(Y-\mathbb E[Y])] \]
+
+{% include formula_chart.html id="paired-sample-statistics" inputs='{"pairVarianceConvention":"pairPopulationVariance"}' %}
 
 where \( \mathbb{E} \) represents the [expected value](../e/expected_value.md). [Covariance](../c/covariance.md) is crucial in [finance](../f/finance.md) because it helps in understanding the relationship between [asset](../a/asset.md) returns. This relationship is fundamental for constructing diversified portfolios that aim to reduce [risk](../r/risk.md).
 
@@ -14,12 +17,15 @@ where \( \mathbb{E} \) represents the [expected value](../e/expected_value.md). 
 
 When dealing with [multiple](../m/multiple.md) assets, the concept extends to the [joint](../j/joint.md) [covariance](../c/covariance.md) matrix, which provides a comprehensive picture of the covariances between every pair of assets in a portfolio. The [joint](../j/joint.md) [covariance](../c/covariance.md) matrix, often denoted as \( \Sigma \), is symmetric and positive semi-definite. For a set of \( n \) assets, the [covariance](../c/covariance.md) matrix \( \Sigma \) is an \( n \times n \) matrix where the element \( \Sigma_{ij} \) represents the [covariance](../c/covariance.md) between [asset](../a/asset.md) \( i \) and [asset](../a/asset.md) \( j \).
 
+<!-- formula-chart: sample-covariance-matrix -->
 \[ \Sigma = \begin{pmatrix}
 \text{Var}(X_1) & \text{Cov}(X_1, X_2) & \ldots & \text{Cov}(X_1, X_n) \\
 \text{Cov}(X_2, X_1) & \text{Var}(X_2) & \ldots & \text{Cov}(X_2, X_n) \\
 \vdots & \vdots & \ddots & \vdots \\
 \text{Cov}(X_n, X_1) & \text{Cov}(X_n, X_2) & \ldots & \text{Var}(X_n)
 \end{pmatrix} \]
+
+{% include formula_chart.html id="sample-covariance-matrix" %}
 
 ## Applications in Algorithmic Trading
 

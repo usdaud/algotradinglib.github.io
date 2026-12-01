@@ -8,7 +8,11 @@
 
 CLT утверждает, что выборочное среднее достаточно большого числа независимых случайных величин, каждая из которых имеет конечное среднее значение и дисперсию, будет иметь приблизительно нормальное распределение. Математически, если \(X_1, X_2, \dots, X_n\) являются \(n\) независимыми и одинаково распределенными (i.i.d.) случайными величинами со средним значением \(\mu\) и дисперсией \(\sigma^2\):
 
-\[ Z_n = \frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} \rightarrow N(0, 1) \]
+<!-- formula-chart: bernoulli-central-limit -->
+
+\[ Z_n=\frac{\bar X_n-\mu}{\sigma/\sqrt n}\xrightarrow{d}N(0,1) \]
+
+{% include formula_chart.html id="bernoulli-central-limit" %}
 
 as \( n \rightarrow \infty \).
 

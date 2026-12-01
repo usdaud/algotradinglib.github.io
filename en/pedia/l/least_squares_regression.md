@@ -14,7 +14,10 @@ In the context of [finance](../f/finance.md), and specifically [algorithmic trad
 
 The goal of least squares regression is to fit a linear model to a set of data points such that the sum of the squared differences between the observed values and the values predicted by the model is minimized. The linear model is usually expressed as:
 
+<!-- formula-chart: simple-linear-fit -->
 \[ Y = \beta_0 + \beta_1 X + \epsilon \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
 
 Here:
 
@@ -26,15 +29,23 @@ Here:
 
 To find the values of \( \beta_0 \) and \( \beta_1 \) that minimize the sum of the squared differences, one needs to solve the following equations, derived from the partial [derivatives](../d/derivatives.md) with respect to \( \beta_0 \) and \( \beta_1 \):
 
+<!-- formula-chart: simple-linear-fit -->
 \[ \frac{\partial}{\partial \beta_0} \sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2 = 0 \]
 
+<!-- formula-chart: simple-linear-fit -->
 \[ \frac{\partial}{\partial \beta_1} \sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2 = 0 \]
+
+
 
 These [yield](../y/yield.md) the normal equations:
 
+<!-- formula-chart: simple-linear-fit -->
 \[ \beta_0 = \bar{Y} - \beta_1 \bar{X} \]
 
+<!-- formula-chart: simple-linear-fit -->
 \[ \beta_1 = \frac{\sum_{i=1}^n (X_i - \bar{X})(Y_i - \bar{Y})}{\sum_{i=1}^n (X_i - \bar{X})^2} \]
+
+
 
 Where:
 

@@ -8,7 +8,9 @@
 
 BVPS is calculated by dividing the total [book value](../b/book_value.md) of [equity](../e/equity.md) by the number of outstanding [shares](../s/shares.md). The [book value](../b/book_value.md) of [equity](../e/equity.md), often referred to as 'shareholders' [equity](../e/equity.md),' is the net [asset](../a/asset.md) [value](../v/value.md) of a company abstracted from its liabilities. In simple terms:
 
-\[ BVPS = \frac{Total \, Shareholders' \, [Equity](../e/equity.md) - Preferred \, [Equity](../e/equity.md)}{Number \, of \, Outstanding \, [Shares](../s/shares.md)} \]
+<!-- formula-chart: book-equity-per-share -->
+
+\[ \mathrm{BVPS}=\frac{E_{\mathrm{parent}}-E_{\mathrm{preferred}}}{N_{\mathrm{common}}} \]
 
 ## Importance of BVPS
 
@@ -20,21 +22,13 @@ BVPS holds significance for several reasons:
 
 ## Calculating BVPS
 
-To calculate BVPS, follow these steps:
+Use equity attributable to the parent company's shareholders on the reporting date. Subtract preferred equity to obtain common equity. \(N_{\mathrm{common}}\) is common shares outstanding on that date, excluding treasury shares. The example uses USD millions for equity and millions of shares.
 
-1. **Determine Total Shareholders' [Equity](../e/equity.md)**: Look at the company's [balance sheet](../b/balance_sheet.md) to find the total shareholders' [equity](../e/equity.md). This is also known as [book value](../b/book_value.md), which is the company's total assets minus its [total liabilities](../t/total_liabilities.md).
-2. **Subtract Preferred [Equity](../e/equity.md)**: In cases where the company has issued [preferred stock](../p/preferred_stock.md), this amount needs to be subtracted from the total shareholders' [equity](../e/equity.md) since BVPS focuses on common stockholders.
-3. **Identify Outstanding [Shares](../s/shares.md)**: Find the number of outstanding [shares](../s/shares.md), which is usually available in the [financial statements](../f/financial_statements.md) or company filings.
-4. **Apply the Formula**: Divide the adjusted [equity](../e/equity.md) by the number of outstanding [shares](../s/shares.md) to get the BVPS.
+<!-- formula-chart: book-equity-per-share -->
 
-Example:
+\[ \mathrm{BVPS}=(500-50)/20=22.50 \]
 
-Assume Company X has:
-- Total Shareholders' [Equity](../e/equity.md): $500 million
-- Preferred [Equity](../e/equity.md): $50 million
-- Outstanding [Shares](../s/shares.md): 20 million
-
-\[ BVPS = \frac{500M - 50M}{20M} = \frac{450M}{20M} = $22.5 \]
+{% include formula_chart.html id="book-equity-per-share" %}
 
 ## Factors Affecting BVPS
 
@@ -64,43 +58,31 @@ In algotrading, BVPS can be part of various [trading strategies](../t/trading_st
 
 ## Real-World Example: IBM
 
-Let's consider IBM (International [Business](../b/business.md) Machines [Corporation](../c/corporation.md))
+At December 31, 2021, IBM reported USD 18,901 million of equity attributable to its stockholders, 2,248,577,848 issued common shares and 1,350,509,249 treasury shares. The balance sheet also reports USD 55,643 million in goodwill and USD 12,511 million in other net intangible assets. [IBM consolidated balance sheet](https://www.sec.gov/Archives/edgar/data/51143/000110465923029024/tm231774d5_ars.pdf#page=50)
 
-As of IBM's latest financial [disclosure](../d/disclosure.md), assume the following:
-- Total Shareholders' [Equity](../e/equity.md): $20 billion
-- Preferred [Equity](../e/equity.md): $0 (IBM has no preferred [shares](../s/shares.md))
-- Outstanding [Shares](../s/shares.md): 850 million [shares](../s/shares.md)
+<!-- formula-chart: ibm-book-equity-example -->
 
-\[ BVPS = \frac{20B}{850M} = $23.53 \]
+\[ \mathrm{BVPS}=\frac{18901}{2248.577848-1350.509249}\approx21.05\ \mathrm{USD} \]
 
-Suppose IBM's [market price](../m/market_price.md) per share is $150. Here, MBPS ($150) is significantly higher than BVPS ($23.53), suggesting that the [market](../m/market.md) values IBM based on its anticipated future [earnings](../e/earnings.md), technological advancements, [goodwill](../g/goodwill.md), and [brand equity](../b/brand_equity.md). Algotrading systems might use this data point to calibrate their [valuation models](../v/valuation_models.md) or identify anomalies.
+{% include formula_chart.html id="ibm-book-equity-example" model="book-equity-per-share" inputs='{"bookParentEquity":18901,"bookPreferredEquity":0,"bookRecognizedIntangibles":68154,"bookShareCount":898.068599}' %}
 
 ## Limitations of BVPS
 
 While BVPS is insightful, it has limitations:
 
 - **[Historical Cost](../h/historical_cost.md) Bias**: Assets are recorded at [historical cost](../h/historical_cost.md), potentially underestimating or overestimating their current [market value](../m/market_value.md).
-- **Non-[Tangible Assets](../t/tangible_asset.md)**: It excludes intangible assets like intellectual property, brand [value](../v/value.md), or [goodwill](../g/goodwill.md), which might be significant for tech or service-oriented companies.
+- **Intangible assets.** Standard BVPS includes recognized intangible assets. Tangible BVPS deducts them.
 - **[Industry](../i/industry.md) [Variability](../v/variability.md)**: BVPS can vary widely across industries, making cross-[industry](../i/industry.md) comparisons less meaningful.
 
 ## Advanced Concepts and Metrics
 
-Advanced investors and algotrading models might also consider related metrics:
+Deduct recognized goodwill and other intangible assets \(I\) from common equity to calculate tangible book value, then divide by the same number of shares. For equity of 800 million, intangibles of 200 million and 40 million shares, tangible book value is 15 per share.
 
-- **Tangible [Book Value](../b/book_value.md) Per Share (TBVPS)**: Excludes intangible assets from the calculation. Useful for industries where intangible assets play a minor role.
-- **Growth of BVPS**: Historical [growth rates](../g/growth_rates_in_trading.md) of BVPS can [offer](../o/offer.md) insights into a company's long-term [asset](../a/asset.md) growth and management effectiveness.
+<!-- formula-chart: tangible-book-equity-example -->
 
-Example: Advanced BVPS Calculation
-Let's assume a tech company with significant intangible assets:
+\[ \mathrm{TBVPS}=\frac{E_{\mathrm{parent}}-E_{\mathrm{preferred}}-I}{N_{\mathrm{common}}}=\frac{800-0-200}{40}=15 \]
 
-- Total Shareholders' [Equity](../e/equity.md): $800 million
-- Intangible Assets: $200 million
-- Preferred [Equity](../e/equity.md): $0
-- Outstanding [Shares](../s/shares.md): 40 million
-
-\[ TBVPS = \frac{800M - 200M}{40M} = \frac{600M}{40M} = $15 \]
-
-By excluding intangibles, the TBVPS of $15 offers a more conservative view of the company's [value](../v/value.md).
+{% include formula_chart.html id="tangible-book-equity-example" model="book-equity-per-share" inputs='{"bookParentEquity":800,"bookPreferredEquity":0,"bookRecognizedIntangibles":200,"bookShareCount":40}' %}
 
 ## Conclusion
 

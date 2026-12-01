@@ -18,35 +18,44 @@
 
 1. **Ковариация:** Измеряет, как два актива движутся вместе. Положительная ковариация указывает, что активы движутся в одном направлении, тогда как отрицательная ковариация указывает на их движение в противоположных направлениях.
 
- \[
- \text{Cov}(X, Y) = E[(X - \mu_X)(Y - \mu_Y)]
- \]
+<!-- formula-chart: paired-sample-statistics -->
+
+\[ \text{Cov}(X, Y) = E[(X - \mu_X)(Y - \mu_Y)] \]
+
+{% include formula_chart.html id="paired-sample-statistics" inputs='{"pairVarianceConvention":"pairPopulationVariance"}' %}
 
 2. **Корреляция:** Стандартизирует ковариацию произведением стандартных отклонений активов, в диапазоне от -1 до 1. Корреляция 1 означает идеальную положительную связь, -1 означает идеальную отрицательную связь, а 0 означает отсутствие связи.
 
+<!-- formula-chart: RollingReturnCorrelation -->
  \[
  \text{Corr}(X, Y) = \frac{\text{Cov}(X, Y)}{\sigma_X \sigma_Y}
  \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 ### Многомерное нормальное распределение
 
 Доходности нескольких активов часто предполагают многомерное нормальное распределение, характеризующееся вектором средних и ковариационной матрицей. Это распределение помогает в моделировании профилей совместной доходности:
 
-\[
-f_{X}(x) = \frac{1}{\sqrt{(2\pi)^k |\Sigma|}} \exp \left( -\frac{1}{2} (x - \mu)^T \Sigma^{-1} (x - \mu) \right)
-\]
+<!-- formula-chart: bivariate-normal-density -->
+
+\[ f_{\boldsymbol X}(x)=\frac{\exp!\left(-\tfrac12(x-\mu)^\top\Sigma^{-1}(x-\mu)\right)}{\sqrt{(2\pi)^k\det\Sigma}} \]
+
+{% include formula_chart.html id="bivariate-normal-density" %}
+
+В примере плотности используются две переменные со средними, отклонениями и корреляцией, которые можно менять. Вместе пересчитываются совместная и условные плотности.
 
 где \( \mu \) — вектор средних, а \( \Sigma \) — ковариационная матрица.
 
 ### Метод главных компонент (PCA)
 
-PCA уменьшает размерность данных, упрощая сложность анализа множественных доходностей путём сосредоточения на главных компонентах, которые объясняют наибольшую дисперсию.
+Каждая строка \(X\) — наблюдение. Столбцы \(A\) — главные направления в порядке убывания собственных значений. График показывает выбранную компоненту по наблюдениям. [Описание PCA](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html)
 
-\[
-\mathbf{Z} = \mathbf{XA}
-\]
+<!-- formula-chart: principal-components-sample -->
 
-где \( \mathbf{X} \) — центрированная матрица данных, а \( \mathbf{A} \) — матрица собственных векторов.
+\[ Z=X_c A,\qquad X_c=X-\mathbf 1\bar x^\top,\qquad \widehat\Sigma A=A\operatorname{diag}(\lambda_1,\ldots,\lambda_k) \]
+
+{% include formula_chart.html id="principal-components-sample" %}
 
 ## Применение в алгоритмической торговле
 
@@ -95,12 +104,14 @@ PCA уменьшает размерность данных, упрощая сл�
 
 Рассчитайте ковариационную матрицу и коэффициенты корреляции для понимания взаимосвязей между доходностями активов.
 
-\[
-\text{cov\_matrix} = \text{np.cov(data, rowvar=False)}
-\]
-\[
-\text{corr\_matrix} = \text{np.corrcoef(data, rowvar=False)}
-\]
+<!-- formula-chart: sample-covariance-matrix -->
+
+\[ \widehat\Sigma=\frac{X_c^\top X_c}{n-1} \]
+
+{% include formula_chart.html id="sample-covariance-matrix" %}
+<!-- formula-chart: sample-covariance-matrix -->
+
+\[ \widehat R_{ij}=\frac{\widehat\Sigma_{ij}}{\sqrt{\widehat\Sigma_{ii}\widehat\Sigma_{jj}}} \]
 
 ### Проверка многомерной нормальности
 

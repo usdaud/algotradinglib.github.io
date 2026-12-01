@@ -1,21 +1,206 @@
 sma:
   kind: SimpleMovingAverage
-  length: 20
-  label: SMA
-  outputs: [line]
+  parameters: { length: 20 }
 ema:
   kind: ExponentialMovingAverage
-  length: 20
-  label: EMA
-  outputs: [line]
+  parameters: { length: 20 }
 bollinger:
   kind: BollingerBands
-  length: 20
-  width: 2
-  label: BB
-  outputs: [upper, middle, lower]
+  parameters: { length: 20, width: 2 }
+  controls: [length, width]
 rsi:
   kind: RelativeStrengthIndex
-  length: 14
-  label: RSI
-  outputs: [oscillator]
+  parameters: { length: 14 }
+AverageTrueRange:
+  parameters: { length: 14 }
+AverageDirectionalIndex:
+  parameters: { length: 14 }
+DirectionalIndex:
+  parameters: { length: 14 }
+DetrendedPriceOscillator:
+  parameters: { length: 20 }
+  note: detrendedPriceAssumptions
+HodrickPrescottTrend:
+  note: hpTrendAssumptions
+Trix:
+  parameters: { length: 15, rocLength: 1 }
+Aroon:
+  parameters: { length: 25 }
+  note: aroonAssumptions
+AroonOscillator:
+  parameters: { length: 25 }
+  note: aroonAssumptions
+ChandeMomentumOscillator:
+  parameters: { length: 14 }
+TriangularMovingAverage:
+  parameters: { length: 10 }
+  note: triangularAverageAssumptions
+KaufmanAdaptiveMovingAverage:
+  parameters: { length: 10, fastSCPeriod: 2, slowSCPeriod: 30 }
+  note: kaufmanAverageAssumptions
+Envelope:
+  parameters: { length: 20, shift: 0.02 }
+  note: envelopeAssumptions
+WeightedMovingAverage:
+  parameters: { length: 20 }
+KalmanPrice:
+  note: kalmanAssumptions
+KalmanSmoothedPrice:
+  note: kalmanSmoothingAssumptions
+benchmarks:
+  eth-usd:
+    symbol: ETH/USD
+    history: /assets/data/market/kraken/eth-usd/1d.json
+RollingVectorAutoregression:
+  benchmark: eth-usd
+  note: vectorAutoregressionAssumptions
+ErrorCorrectionForecast:
+  benchmark: eth-usd
+  note: errorCorrectionAssumptions
+AsianCallPayoffs:
+  note: pathPayoffAssumptions
+LookbackCallPayoffs:
+  note: pathPayoffAssumptions
+RollingMaximumDrawdown:
+  note: rollingMaximumDrawdownAssumptions
+MoneyFlowTotals:
+  note: moneyFlowTotalsAssumptions
+MoneyFlowRatio:
+  note: moneyFlowRatioAssumptions
+RollingMarkovProbabilities:
+  note: historicalMarkovAssumptions
+RollingFibonacciLevels:
+  note: rollingFibonacciAssumptions
+RollingQuantileForecast:
+  note: rollingQuantileAssumptions
+RollingSharpeRatio:
+  note: rollingSharpeAssumptions
+RollingSortinoRatio:
+  note: rollingSortinoAssumptions
+RollingAdfTest:
+  note: rollingAdfAssumptions
+RollingKpssTest:
+  note: rollingKpssAssumptions
+RollingPpTest:
+  note: rollingPpAssumptions
+RealizedVarianceWindows:
+  note: realizedVarianceWindowAssumptions
+RealizedPreaveraging:
+  note: realizedPreaverageAssumptions
+RealizedGarchForecast:
+  note: realizedGarchAssumptions
+RealizedHarForecast:
+  note: realizedHarAssumptions
+RollingVarianceSwap:
+  note: rollingVarianceSwapAssumptions
+RollingBeta:
+  benchmark: eth-usd
+  note: rollingBetaAssumptions
+RollingUpsideBeta:
+  benchmark: eth-usd
+  note: rollingUpsideBetaAssumptions
+RollingGainLossRatio:
+  note: rollingGainLossAssumptions
+RollingReturnCorrelation:
+  benchmark: eth-usd
+  note: rollingCorrelationAssumptions
+RollingReturnCovariance:
+  benchmark: eth-usd
+  note: rollingCovarianceAssumptions
+DynamicConditionalCorrelation:
+  benchmark: eth-usd
+  note: dccCorrelationAssumptions
+RollingTrackingError:
+  benchmark: eth-usd
+  note: rollingTrackingAssumptions
+RollingTailDependence:
+  benchmark: eth-usd
+  note: rollingTailDependenceAssumptions
+RollingInformationRatio:
+  benchmark: eth-usd
+  note: rollingInformationAssumptions
+RollingReturnSpearman:
+  benchmark: eth-usd
+  note: rollingSpearmanAssumptions
+RollingJointEntropy:
+  benchmark: eth-usd
+  note: rollingJointEntropyAssumptions
+RollingAutocorrelation:
+  note: autocorrelationAssumptions
+RollingLagPearson:
+  note: lagPearsonAssumptions
+AutoregressiveForecast:
+  note: autoregressiveForecastAssumptions
+ArimaForecast:
+  note: arimaForecastAssumptions
+MovingAverageForecast:
+  kind: ArimaForecast
+  parameters:
+    autoregressiveCoefficients: ''
+    movingAverageCoefficients: '0.25'
+    differenceOrder: 0
+  note: arimaForecastAssumptions
+SeasonalArimaForecast:
+  note: arimaForecastAssumptions
+PriceDifferences:
+  note: priceDifferencesAssumptions
+PriceFiniteDifferences:
+  note: priceFiniteDifferencesAssumptions
+MedianPriceFilter:
+  note: medianFilterAssumptions
+CompensatedMovingAverage:
+  note: compensatedMovingAverageAssumptions
+RollingHurstExponent:
+  note: rollingHurstAssumptions
+MovingAverageConvergenceDivergenceHistogram:
+  note: macdAssumptions
+VolumeSmaOscillator:
+  note: volumeSmaOscillatorAssumptions
+KlingerRangeVolume:
+  note: klingerRangeVolumeAssumptions
+HistoricalTailRisk:
+  note: historicalTailRiskAssumptions
+HoltWinters:
+  note: holtWintersAssumptions
+HoltWintersAdditive:
+  note: holtWintersAdditiveAssumptions
+HoltLinearTrend:
+  note: holtLinearTrendAssumptions
+SimpleExponentialSmoothing:
+  note: simpleExponentialSmoothingAssumptions
+AnchoredVwap:
+  note: anchoredVwapAssumptions
+SessionVwap:
+  note: sessionVwapAssumptions
+RollingSampleSkewness:
+  note: rollingSampleSkewnessAssumptions
+RollingSampleKurtosis:
+  note: rollingSampleKurtosisAssumptions
+DailySimpleVolatility:
+  note: dailySimpleVolatilityAssumptions
+WeeklyLogVolatility:
+  kind: HistoricalVolatility
+  parameters: { length: 20, periodsPerYear: 1 }
+  note: weeklyLogVolatilityAssumptions
+RollingReturnSigmaBands:
+  note: rollingReturnSigmaAssumptions
+RollingPriceZScore:
+  note: rollingPriceZScoreAssumptions
+ArchVolatility:
+  note: conditionalVolatilityAssumptions
+GarchVolatility:
+  note: conditionalVolatilityAssumptions
+GarchInMean:
+  note: conditionalVolatilityAssumptions
+GjrGarchVolatility:
+  note: conditionalVolatilityAssumptions
+EgarchVolatility:
+  note: conditionalVolatilityAssumptions
+AparchVolatility:
+  note: conditionalVolatilityAssumptions
+EwmaVolatility:
+  note: ewmaVolatilityAssumptions
+ConditionalRange:
+  note: autoregressiveRangeAssumptions
+UpCandleVolume:
+  note: upCandleVolumeAssumptions

@@ -18,8 +18,14 @@ The [efficient frontier](../e/efficient_frontier.md) is a graphical representati
 
 **Mathematical Foundation:**
 The [expected return](../e/expected_return.md) of a portfolio, \( E(R_p) \), and its [risk](../r/risk.md) ([volatility](../v/volatility.md)), \( \sigma_p \), are calculated as follows:
+<!-- formula-chart: weighted-observations -->
 \[ E(R_p) = \sum_{i=1}^{n} w_i E(R_i) \]
+
+{% include formula_chart.html id="weighted-observations" inputs='{"weightedValues":[6,10,4],"weightedMasses":[50,30,20]}' %}
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j Cov(R_i, R_j) \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 where \( w_i \) is the weight of [asset](../a/asset.md) \( i \), \( E(R_i) \) is the [expected return](../e/expected_return.md) of [asset](../a/asset.md) \( i \), and \( Cov(R_i, R_j) \) is the [covariance](../c/covariance.md) between the returns of assets \( i \) and \( j \).
 
@@ -33,7 +39,14 @@ The [Capital Asset](../c/capital_asset.md) Pricing Model extends MPT by explaini
 - **[Beta](../b/beta.md) (β):** A measure of an [asset](../a/asset.md)'s sensitivity to [market](../m/market.md) movements.
 
 **Formula:**
-\[ E(R_i) = Rf + \beta_i (E(Rm) - Rf) \]
+The CAPM estimates the asset’s expected return from the risk-free rate, beta and the market risk premium.
+
+<!-- formula-chart: capm -->
+
+\[ E(R_i)=R_f+\beta_i\left(E(R_m)-R_f\right) \]
+
+
+{% include formula_chart.html id="capm" %}
 
 ### Mean-Variance Optimization
 
@@ -44,32 +57,39 @@ The [Capital Asset](../c/capital_asset.md) Pricing Model extends MPT by explaini
 2. **Estimate parameters:** Calculate the expected returns, variances, and covariances of the assets.
 3. **Formulate the [optimization](../o/optimization.md) problem:** Using quadratic programming to solve for [asset](../a/asset.md) weights that minimize the portfolio's [risk](../r/risk.md) for a given [expected return](../e/expected_return.md).
 
+<!-- formula-chart: long-only-efficient-frontier -->
+
+\[ \begin{aligned} \min_{\mathbf w}\quad &\mathbf w^\top\Sigma\mathbf w \\ \text{s.t.}\quad &\mathbf w^\top\boldsymbol\mu\ge\mu_p,\quad \mathbf 1^\top\mathbf w=1,\quad \mathbf w\ge0.\end{aligned} \]
+
+
+{% include formula_chart.html id="long-only-efficient-frontier" inputs='{"allocationMeanReturns":[10,12,15],"allocationTargetReturn":13,"covarianceMatrix":[[0.005,-0.01,0.004],[-0.01,0.04,-0.002],[0.004,-0.002,0.023]]}' %}
+
 ```python
-[import](../i/import.md) numpy as np
-[import](../i/import.md) cvxpy as cp
+import numpy as np
+from scipy.optimize import minimize
 
-# Sample data
-expected_returns = np.array([0.10, 0.12, 0.15])
-cov_matrix = np.array[[0.005, -0.010, 0.004],                        [-0.010, 0.040, -0.002], 
+expected = np.array([0.10, 0.12, 0.15])
+covariance = np.array([[0.005, -0.010, 0.004],
+                       [-0.010, 0.040, -0.002],
                        [0.004, -0.002, 0.023]])
+target = 0.13
+initial = np.array([0.3, 0.2, 0.5])
 
-# Variables
-weights = cp.Variable(len(expected_returns))
-portfolio_return = cp.sum(weights * expected_returns)
-portfolio_risk = cp.quad_form(weights, cov_matrix)
-
-# Constraints
-constraints = [cp.sum(weights) == 1, weights >= 0]
-
-# Objective
-objective = cp.Minimize(portfolio_risk)
-
-# Problem
-problem = cp.Problem(objective, constraints)
-problem.solve()
-
-optimal_weights = weights.[value](../v/value.md)
-print("Optimal Weights:", optimal_weights)
+result = minimize(
+    lambda w: w @ covariance @ w,
+    initial,
+    jac=lambda w: 2 * covariance @ w,
+    bounds=[(0, 1)] * len(expected),
+    constraints=[
+        {"type": "eq", "fun": lambda w: w.sum() - 1},
+        {"type": "ineq", "fun": lambda w: w @ expected - target},
+    ],
+    method="SLSQP",
+    options={"ftol": 1e-12},
+)
+if not result.success:
+    raise RuntimeError(result.message)
+print(result.x)
 ```
 
 ### Black-Litterman Model
@@ -81,8 +101,12 @@ The [Black-Litterman model](../b/black-litterman_model.md) is an advanced portfo
 - **[Investor](../i/investor.md) Views:** Subjective forecasts or insights about specific assets, which can be combined with the [market](../m/market.md) [equilibrium](../e/equilibrium.md).
 
 **Formula:**
-\[ \Pi = \[delta](../d/delta.md) \Sigma w \]
-\[ E(R) = (\tau \Sigma^{-1} + P' \[Omega](../o/omega.md)^{-1} P)^{-1} (\tau \Sigma^{-1} \Pi + P' \[Omega](../o/omega.md)^{-1} Q) \]
+<!-- formula-chart: black-litterman-returns -->
+\[ \boldsymbol\Pi=\delta\Sigma\mathbf w_{\mathrm{market}} \]
+<!-- formula-chart: black-litterman-returns -->
+\[ \boldsymbol\mu_{\mathrm{post}}=\boldsymbol\Pi+\tau\Sigma P^\top(P\tau\Sigma P^\top+\Omega)^{-1}(\mathbf Q-P\boldsymbol\Pi) \]
+
+{% include formula_chart.html id="black-litterman-returns" %}
 
 where \( \Pi \) is the implied [equilibrium](../e/equilibrium.md) [return](../r/return.md), \( \Sigma \) is the [covariance](../c/covariance.md) matrix, \( \[delta](../d/delta.md) \) is the [risk](../r/risk.md) aversion [factor](../f/factor.md), \( P \) is the pick matrix, \( \[Omega](../o/omega.md) \) is the [uncertainty](../u/uncertainty_in_trading.md) in views, and \( Q \) is the vector of views.
 
@@ -94,27 +118,31 @@ where \( \Pi \) is the implied [equilibrium](../e/equilibrium.md) [return](../r/
 - **Equal [Risk](../r/risk.md) Contribution:** Each [asset](../a/asset.md) in the portfolio contributes equally to the overall portfolio [risk](../r/risk.md).
 - **[Leverage](../l/leverage.md):** Often used in [risk parity](../r/risk_parity.md) portfolios to scale up low-[risk](../r/risk.md) assets.
 
+<!-- formula-chart: risk-budget-portfolio -->
+
+\[ \frac{w_i(\Sigma\mathbf w)_i}{\mathbf w^\top\Sigma\mathbf w}=b_i,\qquad b_i=\frac{1}{N},\quad i=1,\ldots,N \]
+
+
+{% include formula_chart.html id="risk-budget-portfolio" inputs='{"covarianceMatrix":[[0.005,-0.01,0.004],[-0.01,0.04,-0.002],[0.004,-0.002,0.023]]}' %}
+
 ```python
-from scipy.optimize [import](../i/import.md) minimize
+import numpy as np
+from scipy.optimize import minimize
 
-def risk_contribution(weights, cov_matrix):
-    portfolio_variance = np.dot(weights.T, np.dot(cov_matrix, weights))
-    marginal_contrib = np.dot(cov_matrix, weights)
-    risk_contrib = weights * marginal_contrib / np.sqrt(portfolio_variance)
-    [return](../r/return.md) risk_contrib
+covariance = np.array([[0.005, -0.010, 0.004],
+                       [-0.010, 0.040, -0.002],
+                       [0.004, -0.002, 0.023]])
+budgets = np.full(len(covariance), 1 / len(covariance))
 
-# Objective function: difference in risk contributions should be zero
-def risk_parity_objective(weights, cov_matrix):
-    risk_contribs = risk_contribution(weights, cov_matrix)
-    [return](../r/return.md) sum((risk_contribs - risk_contribs.mean())**2)
-
-initial_weights = np.array([1/3, 1/3, 1/3])
-bounds = [(0, 1) for _ in [range](../r/range.md)(len(expected_returns))]
-constraints = {'type': 'eq', 'fun': [lambda](../l/lambda.md) x: np.sum(x) - 1}
-
-optimal_risk_parity = minimize(risk_parity_objective, initial_weights, args=(cov_matrix,), 
-                               method='SLSQP', bounds=bounds, constraints=constraints)
-print("Optimal [Risk Parity](../r/risk_parity.md) Weights:", optimal_risk_parity.x)
+objective = lambda x: 0.5 * x @ covariance @ x - budgets @ np.log(x)
+gradient = lambda x: covariance @ x - budgets / x
+result = minimize(objective, np.ones(len(budgets)), jac=gradient, method="L-BFGS-B",
+                  bounds=[(1e-10, None)] * len(budgets), options={"gtol": 1e-10, "ftol": 1e-14})
+if not result.success:
+    raise RuntimeError(result.message)
+weights = result.x / result.x.sum()
+shares = weights * (covariance @ weights) / (weights @ covariance @ weights)
+print(weights, shares)
 ```
 
 ## Applications of Portfolio Optimization

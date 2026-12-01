@@ -12,7 +12,11 @@ Nonlinear regression can take many forms, including polynomial regression, expon
 
 Mathematically, a nonlinear regression model can be expressed as:
 
-\[ y = f(x; \[beta](../b/beta.md)) + \epsilon \]
+<!-- formula-chart: polynomial-regression -->
+
+\[ y_i=f(x_i;\beta)+\epsilon_i,\qquad f(x;\beta)=\beta_0+\beta_1 x+\beta_2 x^2 \]
+
+{% include formula_chart.html id="polynomial-regression" %}
 
 where \( y \) is the dependent variable, \( x \) represents the independent variables, \( f(x; \[beta](../b/beta.md)) \) is a nonlinear function in terms of the independent variables \( x \) and parameters \( \[beta](../b/beta.md) \), and \( \epsilon \) represents the [error term](../e/error_term.md).
 
@@ -20,7 +24,7 @@ where \( y \) is the dependent variable, \( x \) represents the independent vari
 
 Consider a simple nonlinear model:
 
-\[ y = \beta_0 + \beta_1 e^{\beta_2 x} + \epsilon \]
+\[ y = \beta_0 + \beta_1 \times \exp(\beta_2 \times x) + \epsilon \]
 
 In this example, \( \beta_0 \), \( \beta_1 \), and \( \beta_2 \) are the parameters to be estimated from the data. The function \( e^{\beta_2 x} \) introduces nonlinearity into the model.
 
@@ -86,7 +90,9 @@ In fintech, combining nonlinear regression with [machine learning algorithms](..
 
 Consider a [machine learning](../m/machine_learning.md) model integrating nonlinear regression for [credit](../c/credit.md) scoring. This model could use [customer](../c/customer.md) historical data and nonlinear regression to predict the probability of [default](../d/default.md):
 
-\[ P(\text{[default](../d/default.md)}) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 x1 + \beta_2 x2 + \beta_3 x1x2)}} \]
+<!-- formula-inputs: {"inputs":{"β_0":-1,"β_1":0.8,"x_1":0.5,"β_2":-0.4,"x_2":1,"β_3":0.3},"result_format":"percent"} -->
+
+\[ p=\frac{1}{1+\exp\left(-(\beta_0+\beta_1\cdot x_1+\beta_2\cdot x_2+\beta_3\cdot x_1\cdot x_2)\right)} \]
 
 Here, the logistic function (a nonlinear function) models the probability, with interaction terms \( x1x2 \) adding complexity to capture more nuanced relationships.
 

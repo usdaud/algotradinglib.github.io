@@ -43,7 +43,9 @@ Suppose we have the following yields for a [bond](../b/bond.md) over five years:
 \[ (5 - 4.6)^2 = 0.16 \]
 
 3. Sum the squared deviations:
-\[ 0.36 + 0.16 + 2.56 + 1.96 + 0.16 = 5.20 \]
+<!-- formula-inputs: {"inputs":{"q_1":0.36,"q_2":0.16,"q_3":2.56,"q_4":1.96,"q_5":0.16}} -->
+
+\[ Q=q_1+q_2+q_3+q_4+q_5 \]
 
 4. Finally, calculate the variance:
 \[ \sigma^2 = \frac{5.20}{5} = 1.04 \]

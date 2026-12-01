@@ -7,9 +7,10 @@ Stochastic Gradient Descent (SGD) is a powerful [optimization](../o/optimization
 ### Gradient Descent
 
 Before diving into stochastic gradient descent, it's crucial to understand the basic gradient descent algorithm. Gradient descent is a first-[order](../o/order.md) iterative [optimization](../o/optimization.md) algorithm used to minimize (or maximize) functions. Here’s how the standard gradient descent works:
-1. **Objective Function:** Suppose we have an objective function \( f(\[theta](../t/theta.md)) \) which we need to minimize.
+1. **Objective Function:** Suppose we have an objective function \( f(\theta) \) which we need to minimize.
 2. **Initial Parameters:** Start with initial parameters \(\theta_0\).
 3. **Update Rule:** Iteratively update the parameters using the rule:
+ <!-- formula-chart: gradient-optimization -->
  \[
  \theta_{t+1} = \theta_t - \eta \cdot \nabla f(\theta_t)
  \]
@@ -18,6 +19,7 @@ Before diving into stochastic gradient descent, it's crucial to understand the b
 ### Stochastic Gradient Descent
 
 Stochastic Gradient Descent can be considered a variation of gradient descent. While standard gradient descent computes the gradient using the entire dataset, SGD uses only a single or a few randomly selected data points. Hence, it’s called “stochastic” or “random.” Here’s the modified update rule for SGD:
+<!-- formula-chart: gradient-optimization -->
 \[
 \theta_{t+1} = \theta_t - \eta \cdot \nabla f(\theta_t; x_i)
 \]
@@ -33,6 +35,7 @@ where \(\nabla f(\theta_t; x_i)\) denotes the gradient computed using the ith tr
 ### Mini-batch Gradient Descent
 
 A compromise between the standard gradient descent and stochastic gradient descent is mini-batch gradient descent, where the gradient is computed using a small mini-batch of data points:
+<!-- formula-chart: gradient-optimization -->
 \[
 \theta_{t+1} = \theta_t - \eta \cdot \nabla f(\theta_t; X_b)
 \]
@@ -41,20 +44,24 @@ where \(X_b\) is a mini-batch of training samples.
 ### Momentum
 
 [Momentum](../m/momentum.md) is an enhancement to the standard SGD, which helps accelerate convergence and smooths the [optimization](../o/optimization.md) path:
+<!-- formula-chart: gradient-optimization -->
 \[
-v_{t+1} = \[beta](../b/beta.md) v_t + \eta \cdot \nabla f(\theta_t)
+v_{t+1} = \beta v_t + \eta \cdot \nabla f(\theta_t)
 \]
+<!-- formula-chart: gradient-optimization -->
 \[
 \theta_{t+1} = \theta_t - v_{t+1}
 \]
-where \(\[beta](../b/beta.md)\) is the [momentum](../m/momentum.md) term.
+where \(\beta\) is the [momentum](../m/momentum.md) term.
 
 ### Nesterov Accelerated Gradient (NAG)
 
 NAG builds upon [momentum](../m/momentum.md) by looking ahead:
+<!-- formula-chart: gradient-optimization -->
 \[
-v_{t+1} = \[beta](../b/beta.md) v_t + \eta \cdot \nabla f(\theta_t - \[beta](../b/beta.md) v_t)
+v_{t+1} = \beta v_t + \eta \cdot \nabla f(\theta_t - \beta v_t)
 \]
+<!-- formula-chart: gradient-optimization -->
 \[
 \theta_{t+1} = \theta_t - v_{t+1}
 \]
@@ -62,29 +69,47 @@ v_{t+1} = \[beta](../b/beta.md) v_t + \eta \cdot \nabla f(\theta_t - \[beta](../
 ### Adaptive Learning Rate Methods
 
 - **AdaGrad:** Adjusts the learning rate for each parameter:
+ <!-- formula-chart: gradient-optimization -->
  \[
- \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{G_{t,ii} + \epsilon}} \cdot \nabla f(\theta_t)
+ G_{t+1,ii}=G_{t,ii}+g_{t,i}^2,\qquad \theta_{t+1,i}=\theta_{t,i}-\frac{\eta\,g_{t,i}}{\sqrt{G_{t+1,ii}+\epsilon}}
  \]
  where \(G_t\) is the accumulated [sum of squares](../s/sum_of_squares.md) of past gradients.
 
 - **RMSProp:** Similar to AdaGrad but uses an exponential moving average:
+ <!-- formula-chart: gradient-optimization -->
  \[
- G_{t+1,ii} = \[gamma](../g/gamma.md) G_{t,ii} + (1-\[gamma](../g/gamma.md)) (\nabla f(\theta_t))^2
+ G_{t+1,ii}=\gamma G_{t,ii}+(1-\gamma)g_{t,i}^2
  \]
+ <!-- formula-chart: gradient-optimization -->
  \[
- \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{G_{t+1,ii} + \epsilon}} \cdot \nabla f(\theta_t)
+ \theta_{t+1,i}=\theta_{t,i}-\frac{\eta\,g_{t,i}}{\sqrt{G_{t+1,ii}+\epsilon}}
  \]
 
 - **Adam:** Combines the best of AdaGrad and RMSProp:
+ <!-- formula-chart: gradient-optimization -->
  \[
  m_{t+1} = \beta_1 m_t + (1 - \beta_1) \nabla f(\theta_t)
  \]
+ <!-- formula-chart: gradient-optimization -->
  \[
  v_{t+1} = \beta_2 v_t + (1 - \beta_2) (\nabla f(\theta_t))^2
  \]
+ <!-- formula-chart: gradient-optimization -->
  \[
- \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\hat{v}_{t+1} + \epsilon}}
+ \theta_{t+1}=\theta_t-\eta\,\frac{\widehat m_{t+1}}{\sqrt{\widehat v_{t+1}}+\epsilon}
  \]
+
+<!-- formula-chart: gradient-optimization -->
+
+\[ \widehat m_{t+1}=\frac{m_{t+1}}{1-\beta_1^{t+1}},\qquad \widehat v_{t+1}=\frac{v_{t+1}}{1-\beta_2^{t+1}} \]
+
+Here \(g_{t,i}\) is the gradient component for coordinate \(i\) and the accumulators start at zero. Adam corrects the initial bias in both moments. In the one-parameter example, the sample mean minimizes the full squared-error objective.
+
+<!-- formula-chart: gradient-optimization -->
+
+\[ f(\theta)=\frac{1}{2n}\sum_{i=1}^{n}(\theta-y_i)^2,\qquad \theta^*=\frac1n\sum_{i=1}^{n}y_i \]
+
+{% include formula_chart.html id="gradient-optimization" %}
 
 ## Applications in Algorithmic Trading
 
@@ -97,17 +122,21 @@ SGD is instrumental in calibrating [predictive models](../p/predictive_models_in
 ### Trading Strategy Optimization
 
 Using SGD, one can optimize [trading strategies](../t/trading_strategies.md) by minimizing the loss function associated with the [trading rules](../t/trading_rules.md):
+<!-- formula-chart: penalized-position-loss -->
 \[
-L(\[theta](../t/theta.md)) = -R(\[theta](../t/theta.md)) + \[lambda](../l/lambda.md) ||\[theta](../t/theta.md)||^2
+L(\theta) = -R(\theta) + \lambda \lVert\theta\rVert^2
 \]
-where \(R(\[theta](../t/theta.md))\) is the [return](../r/return.md) function dependent on the strategy parameters \(\[theta](../t/theta.md)\).
+where \(R(\theta)\) is the [return](../r/return.md) function dependent on the strategy parameters \(\theta\).
 
 ### Risk Management
 
 SGD can also be applied to enhance [risk management](../r/risk_management.md) models by minimizing the expected loss due to risks:
+<!-- formula-chart: penalized-position-loss -->
 \[
-\text{[Risk](../r/risk.md)}(\[theta](../t/theta.md)) = \mathbb{E}[L(\[theta](../t/theta.md))]
+\text{[Risk](../r/risk.md)}(\theta) = \mathbb{E}[L(\theta)]
 \]
+
+{% include formula_chart.html id="penalized-position-loss" %}
 
 ## Practical Implementations
 
@@ -121,24 +150,24 @@ Several popular libraries and frameworks support SGD:
 ### Example Implementation in Python with TensorFlow
 
 ```python
-[import](../i/import.md) numpy as np
-[import](../i/import.md) [tensorflow](../t/tensorflow.md) as tf
-from [tensorflow](../t/tensorflow.md).[keras](../k/keras.md).models [import](../i/import.md) Sequential
-from [tensorflow](../t/tensorflow.md).[keras](../k/keras.md).layers [import](../i/import.md) Dense
-from [tensorflow](../t/tensorflow.md).[keras](../k/keras.md).optimizers [import](../i/import.md) SGD
+import numpy as np
+import tensorflow as tf
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+from tensorflow.keras.optimizers import SGD
 
 # Generate dummy dataset
 X_train = np.random.rand(1000, 20)
 y_train = np.random.randint(2, size=(1000, 1))
 
 # Define model architecture
-model = Sequential[
+model = Sequential([
     Dense(64, activation='relu', input_dim=20),
     Dense(1, activation='sigmoid'),
 ])
 
 # Compile the model
-model.compile(optimizer=SGD(learning_rate=0.01, [momentum](../m/momentum.md)=0.9),
+model.compile(optimizer=SGD(learning_rate=0.01, momentum=0.9),
               loss='binary_crossentropy',
               metrics=['accuracy'])
 
@@ -149,10 +178,11 @@ model.fit(X_train, y_train, epochs=50, batch_size=32)
 ### Example Implementation in Python with PyTorch
 
 ```python
-[import](../i/import.md) torch
-[import](../i/import.md) torch.nn as nn
-[import](../i/import.md) torch.optim as optim
-from torch.autograd [import](../i/import.md) Variable
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from torch.utils.data import DataLoader, TensorDataset
 
 # Generate dummy dataset
 X_train = np.random.rand(1000, 20).astype(np.float32)
@@ -168,36 +198,33 @@ class Net(nn.Module):
         super(Net, self).__init__()
         self.fc1 = nn.Linear(20, 64)
         self.fc2 = nn.Linear(64, 1)
-    
+
     def forward(self, x):
         x = torch.relu(self.fc1(x))
         x = torch.sigmoid(self.fc2(x))
-        [return](../r/return.md) x
+        return x
 
 model = Net()
 
 # Define loss function and optimizer
 criterion = nn.BCELoss()
-optimizer = optim.SGD(model.parameters(), lr=0.01, [momentum](../m/momentum.md)=0.9)
+optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
 
-# Training loop
-for epoch in [range](../r/range.md)(50):
-    inputs = Variable(X_train)
-    labels = Variable(y_train)
-    
-    optimizer.zero_grad()
-    
-    outputs = model(inputs)
-    loss = criterion(outputs, labels)
-    
-    loss.backward()
-    optimizer.step()
-    
-    print(f"Epoch {epoch+1}/50, Loss: {loss.item()}")
+loader = DataLoader(TensorDataset(X_train, y_train), batch_size=32, shuffle=True)
+model.train()
+for epoch in range(50):
+    total_loss = 0.0
+    for inputs, labels in loader:
+        optimizer.zero_grad()
+        loss = criterion(model(inputs), labels)
+        loss.backward()
+        optimizer.step()
+        total_loss += loss.item() * inputs.shape[0]
+    print(f"Epoch {epoch + 1}/50, training loss: {total_loss / len(loader.dataset):.4f}")
 
-# Sample Output for Validation
-validation_output = model(Variable(X_train)).detach().numpy()
-print(validation_output[:10])
+model.eval()
+with torch.no_grad():
+    print(model(X_train[:10]).numpy())
 ```
 
 ## Conclusion

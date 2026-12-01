@@ -18,10 +18,19 @@ Error [correction](../c/correction.md) refers to adjustments made to the short-t
 VECM can be expressed in terms of a vector autoregressive process. Suppose we have two non-stationary [time series](../t/time_series.md) \(x_t\) and \(y_t\) that are cointegrated. We first represent these series in a VAR model and then transform it into a VECM:
 
 #### Vector Autoregression (VAR) Model:
-\[ \[Delta](../d/delta.md) X_t = \Gamma_1 \[Delta](../d/delta.md) X_{t-1} + \Gamma_2 \[Delta](../d/delta.md) X_{t-2} + \ldots + \Gamma_{k-1} \[Delta](../d/delta.md) X_{t-(k-1)} + \Pi X_{t-1} + \epsilon_t \]
+<!-- formula-chart: ErrorCorrectionForecast -->
+
+\[ \Delta X_t = \Gamma_1 \Delta X_{t-1} + \Gamma_2 \Delta X_{t-2} + \ldots + \Gamma_{k-1} \Delta X_{t-(k-1)} + \Pi X_{t-1} + \epsilon_t \]
+
+{% include indicator_chart.html id="ErrorCorrectionForecast" %}
+
+The example evaluates one row of a two-series error correction system. The first change equation forecasts BTC using previous BTC and ETH closes and their lagged differences.
+
 
 #### Vector Error Correction Model (VECM):
-\[ \Delta X_t = \Gamma_1 \Delta X_{t-1} + \Gamma_2 \Delta X_{t-2} + \ldots + \Gamma_{k-1} \Delta X_{t-(k-1)} + \[alpha](../a/alpha.md) (\[beta](../b/beta.md)' X_{t-1}) + \epsilon_t \]
+<!-- formula-chart: ErrorCorrectionForecast -->
+
+\[ \Delta X_t = \Gamma_1 \Delta X_{t-1} + \Gamma_2 \Delta X_{t-2} + \ldots + \Gamma_{k-1} \Delta X_{t-(k-1)} + \alpha (\beta' X_{t-1}) + \epsilon_t \]
 
 Here:
 - \(\[Delta](../d/delta.md) X_t\) represents the change in the vector of variables at time \(t\).

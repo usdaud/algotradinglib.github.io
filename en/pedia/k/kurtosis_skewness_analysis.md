@@ -12,7 +12,14 @@ In the realm of [algorithmic trading](../a/algorithmic_trading.md), [risk manage
 
 Mathematically, [skewness](../s/skewness.md) \( S \) is defined as:
 
+<!-- formula-chart: sample-shape -->
+
 \[ S = \frac{E[(X - \mu)^3]}{\sigma^3} \]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 where:
 - \( E \) is the expectation operator,
@@ -31,6 +38,8 @@ In [algorithmic trading](../a/algorithmic_trading.md), [skewness](../s/skewness.
 - **Mesokurtic (Zero [Kurtosis](../k/kurtosis.md)):** Equivalent to a [normal distribution](../n/normal_distribution_in_trading.md), indicating a moderate tail thickness and peak sharpness.
 
 [Kurtosis](../k/kurtosis.md) is mathematically expressed as:
+
+<!-- formula-chart: sample-shape -->
 
 \[ K = \frac{E[(X - \mu)^4]}{\sigma^4} - 3 \]
 

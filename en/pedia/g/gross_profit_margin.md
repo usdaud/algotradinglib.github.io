@@ -17,7 +17,7 @@ Where:
 The resulting percentage reflects the portion of [revenue](../r/revenue.md) that exceeds the costs directly involved in production. For example, if a company has revenues of $1,000,000 and a COGS of $600,000, the GPM would be:
 
 \[
-\text{Gross [Profit Margin](../p/profit_margin.md)} = \left( \frac{1,000,000 - 600,000}{1,000,000} \right) \times 100 = 40\%
+\text{Gross [Profit Margin](../p/profit_margin.md)} = \left( \frac{1,000,000 - 600,000}{1,000,000} \right) \times 100\% = 40\%
 \]
 
 In this case, the company retains 40% of its [revenue](../r/revenue.md) as [gross profit](../g/gross_profit.md), which it can then use to cover operating expenses, [interest](../i/interest.md), [taxes](../t/taxes.md), and generate net [income](../i/income.md).

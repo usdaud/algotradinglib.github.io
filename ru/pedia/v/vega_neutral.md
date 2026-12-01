@@ -13,7 +13,10 @@
 
 Математически Вега выражается как изменение цены опциона при изменении волатильности базового актива на 1%.
 
+<!-- formula-chart: option-vega -->
 \[ \text{Вега} = \frac{\partial C}{\partial \sigma} \]
+
+{% include formula_chart.html id="option-vega" %}
 
 Где:
 - \( \frac{\partial}{\partial \sigma} \) представляет частную производную по волатильности.

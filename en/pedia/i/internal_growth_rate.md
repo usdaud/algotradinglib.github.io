@@ -64,7 +64,7 @@ Next, we determine the [Retention Ratio](../r/retention_ratio.md):
 
 Now, we can calculate the Internal Growth Rate:
 
-\[ IGR = \frac{ROA \times Retention\, Ratio}{1 - ROA \times Retention\, Ratio} = \frac{0.125 \times 0.8}{1 - 0.125 \times 0.8} = \frac{0.1}{0.9} = 0.1111 \, or \, 11.11\% \]
+\[ IGR = \frac{ROA \times Retention\, Ratio}{1 - ROA \times Retention\, Ratio} = \frac{0.125 \times 0.8}{1 - 0.125 \times 0.8} = \frac{0.1}{0.9} \approx 0.1111 \text{ or } 11.11\% \]
 
 Hence, ABC Corp. can grow internally at a rate of 11.11% per year without relying on external funding.
 

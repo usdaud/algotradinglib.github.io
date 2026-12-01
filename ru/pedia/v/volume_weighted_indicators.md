@@ -18,7 +18,13 @@ VWAP означает средневзвешенную по объему цен�
 
 Расчет VWAP включает суммирование произведений объема и цены для каждой транзакции, а затем деление на общий объем:
 
-\[ \text{VWAP} = \frac{\sum (Цена \times Объем)}{\sum Объем} \]
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Здесь \(s\) — начало сессии. Для расчёта VWAP по сделкам используются цена и объём каждой сделки. В примере со свечами берётся типичная цена (максимум + минимум + закрытие) / 3. [Расчёт VWAP](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
 
 ## Типы взвешенных по объему индикаторов
 
@@ -30,7 +36,11 @@ VWMA учитывает объем, взвешивая расчет скольз
 
 VWMA рассчитывается аналогично простой скользящей средней (SMA), но использует объем для взвешивания цены каждого периода:
 
-\[ \text{VWMA} = \frac{\sum (Цена \times Объем)}{\sum Объем} \]
+<!-- formula-chart: VolumeWeightedMovingAverage -->
+
+\[ \mathrm{VWMA}_t=\frac{\sum_{i=t-n+1}^{t}C_i V_i}{\sum_{i=t-n+1}^{t} V_i} \]
+
+{% include indicator_chart.html id="VolumeWeightedMovingAverage" %}
 
 ### 2. Взвешенный по объему RSI (VW-RSI)
 
@@ -46,7 +56,11 @@ VW-RSI включает объем как часть расчета RSI, кот�
 
 #### Расчет
 
-\[ \text{Линия A/D} = \text{Предыдущая линия A/D} + \left( \frac{(Закрытие - Минимум) - (Максимум - Закрытие)}{Максимум - Минимум} \times Объем \right) \]
+<!-- formula-chart: AccumulationDistributionLine -->
+
+\[ \mathrm{ADL}_t=\mathrm{ADL}_{t-1}+m_tV_t,\qquad m_t=\frac{2C_t-H_t-L_t}{H_t-L_t} \]
+
+{% include indicator_chart.html id="AccumulationDistributionLine" %}
 
 ### 4. Денежный поток Чайкина (CMF)
 
@@ -56,7 +70,11 @@ CMF - это еще один индикатор на основе объема, 
 
 CMF рассчитывается за данный период следующим образом:
 
-\[ \text{CMF} = \frac{\sum (Объем денежного потока)}{\sum Объем} \]
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF}_t=\frac{\sum_{i=t-n+1}^{t}m_i V_i}{\sum_{i=t-n+1}^{t}V_i} \]
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 \[ \text{где Объем денежного потока} = \left( \frac{(Закрытие - Минимум) - (Максимум - Закрытие)}{Максимум - Минимум} \right) \times Объем \]
 
 ## Применение в алго-трейдинге

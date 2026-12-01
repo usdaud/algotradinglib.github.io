@@ -23,9 +23,11 @@ Kernel Density Estimation is a popular method for estimating the [probability de
 
 **Mathematical Formulation:**
 
-$$
-\hat{f}(x) = \frac{1}{n h} \sum_{i=1}^{n} K\left(\frac{x - x_i}{h}\right)
-$$
+<!-- formula-chart: gaussian-kernel-density -->
+
+\[ \hat f(x)=\frac1{nh}\sum_{i=1}^n K\left(\frac{x-x_i}{h}\right),\qquad K(z)=\frac{e^{-z^2/2}}{\sqrt{2\pi}} \]
+
+{% include formula_chart.html id="gaussian-kernel-density" %}
 
 Where:
 - \( \hat{f}(x) \) is the estimated density at point \( x \)
@@ -55,9 +57,11 @@ Smoothing splines are used for regression and non-parametric smoothing of data. 
 
 **Mathematical Formulation:**
 
-$$
-\min_{f} \left\{ \sum_{i=1}^{n} (y_i - f(x_i))^2 + \[lambda](../l/lambda.md) \int \left[ f''(x) \right]^2 dx \right\}
-$$
+<!-- formula-chart: smoothing-spline-sample -->
+
+\[ \min_f\left\{\sum_{i=1}^n(y_i-f(x_i))^2+\lambda\int_{x_1}^{x_n}[f^{\prime\prime}(x)]^2\,dx\right\},\qquad \lambda\ge0 \]
+
+{% include formula_chart.html id="smoothing-spline-sample" %}
 
 Where:
 - \( y_i \) are the observed values

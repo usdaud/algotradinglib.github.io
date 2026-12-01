@@ -16,9 +16,9 @@ To calculate the [Yield](../y/yield.md) to Call, several key components are take
 
 ### Calculation
 
-The [Yield](../y/yield.md) to Call can be calculated using the following formula:
+The arithmetic approximation uses the average of the purchase and call prices in the denominator.
 
-\[ \text{[Yield](../y/yield.md) to Call} = \dfrac{\text{C} + \dfrac{\text{CP} - \text{P}}{\text{T}_c}}{\dfrac{\text{CP} + \text{P}}{2}} \]
+\[ \text{[Yield](../y/yield.md) to Call} \approx \dfrac{\text{C} + \dfrac{\text{CP} - \text{P}}{\text{T}_c}}{\dfrac{\text{CP} + \text{P}}{2}} \]
 
 Where:
 - \( C \) is the annual coupon [payment](../p/payment.md).
@@ -34,13 +34,15 @@ Consider a [callable bond](../c/callable_bond.md) with the following details:
 - **Current [Market Price](../m/market_price.md) (P)**: $1,000.
 - **Time to Call (Tc)**: 5 years.
 
-Plugging these values into the formula, we get:
+For exact compounded annual yield \(y_c\), solve the cash-flow equation with \(n_c\) annual payments and call price \(F_c\).
 
-\[ \text{[Yield](../y/yield.md) to Call} = \dfrac{\$50 + \dfrac{\$1,050 - \$1,000}{5}}{\dfrac{\$1,050 + \$1,000}{2}} \]
+<!-- formula-chart: call-date-yield -->
 
-\[ \text{[Yield](../y/yield.md) to Call} = \dfrac{\$50 + \$10}{\$1,025} = \dfrac{\$60}{\$1,025} \approx 0.0585 \text{ or 5.85%} \]
+\[ 0=-P+\sum_{t=1}^{n_c}\frac{C}{(1+y_c)^t}+\frac{F_c}{(1+y_c)^{n_c}} \]
 
-Thus, the [Yield](../y/yield.md) to Call for this [bond](../b/bond.md) is approximately 5.85%.
+{% include formula_chart.html id="call-date-yield" model="periodic-irr" inputs='{"cashFlows":"-1000\n50\n50\n50\n50\n1100"}' %}
+
+The schedule starts with the purchase price as a negative cash flow, followed by four coupons of $50 and $1,100 received on the call date. The final amount includes the last coupon and the call price. The annual yield to call is approximately 5.8890%.
 
 ### Relevance for Investors
 

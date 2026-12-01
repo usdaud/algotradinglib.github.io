@@ -42,21 +42,38 @@
 ### Используемые уравнения
 
 1. **Ожидаемая доходность**:
+ <!-- formula-chart: weighted-observations -->
  \[
  E(R_p) = \sum_{i=1}^n w_i E(R_i)
  \]
 
+{% include formula_chart.html id="weighted-observations" inputs='{"weightedValues":[6,10,4],"weightedMasses":[50,30,20]}' %}
+
 2. **Дисперсия портфеля**:
+<!-- formula-chart: portfolio-covariance -->
  \[
  \sigma^2_p = \sum_{i=1}^n \sum_{j=1}^n w_i w_j \sigma_{ij}
  \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
+
  где \( w_i \) и \( w_j \) - веса активов i и j, а \( \sigma_{ij} \) - ковариация между доходностями активов i и j.
 
 3. **Цель оптимизации**:
- \[
- \text{Максимизировать } \frac{E(R_p) - R_f}{\sigma_p}
- \]
+ <!-- formula-chart: long-only-tangency -->
+ \[ \max_{\mathbf w\ge0,\ \mathbf 1^\top\mathbf w=1}\ \frac{\mathbf w^\top\boldsymbol\mu-R_f}{\sqrt{\mathbf w^\top\Sigma\mathbf w}} \]
+
+{% include formula_chart.html id="long-only-tangency" %}
  где \( R_f \) - безрисковая ставка.
+
+В примере для каждой минимальной целевой доходности подбирается портфель с наименьшей дисперсией. Веса неотрицательны и в сумме равны единице.
+
+<!-- formula-chart: long-only-efficient-frontier -->
+
+\[ \begin{aligned} \min_{\mathbf w}\quad &\mathbf w^\top\Sigma\mathbf w \\ \text{s.t.}\quad &\mathbf w^\top\boldsymbol\mu\ge\mu_p,\quad \mathbf 1^\top\mathbf w=1,\quad \mathbf w\ge0.\end{aligned} \]
+
+
+{% include formula_chart.html id="long-only-efficient-frontier" %}
 
 ### Квадратичное программирование
 

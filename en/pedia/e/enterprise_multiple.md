@@ -26,7 +26,9 @@ EBITDA stands for [Earnings](../e/earnings.md) Before [Interest](../i/interest.m
 
 The formula for the Enterprise [Multiple](../m/multiple.md) is:
 
-\[ EM = \frac{EV}{EBITDA} \]
+<!-- formula-inputs: {"inputs":{"EV":900,"EBITDA":150}} -->
+
+\[ \mathrm{EM}=\frac{\mathrm{EV}}{\mathrm{EBITDA}} \]
 
 ### Application and Importance
 

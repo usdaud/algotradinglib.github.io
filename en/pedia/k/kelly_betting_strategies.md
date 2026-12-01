@@ -10,7 +10,10 @@ The [Kelly Criterion](../k/kelly_criterion.md) is grounded in [probability theor
 
 The basic Kelly formula, when dealing with a binary outcome (win or lose), is:
 
+<!-- formula-chart: kelly-binary -->
 \[ f^* = \frac{bp - q}{b} \]
+
+{% include formula_chart.html id="kelly-binary" %}
 
 Where:
 - \( f^* \) is the fraction of the current bankroll to wager.
@@ -32,9 +35,9 @@ Imagine a simple scenario in trading where a strategy has:
 
 Using the Kelly Formula:
 
-\[ f^* = \frac{1.5 \times 0.60 - 0.40}{1.5} = \frac{0.90 - 0.40}{1.5} = 0.33 \]
+\[ f^* = \frac{b \cdot p - (1 - p)}{b} = \frac{1.5 \cdot 0.60 - (1 - 0.60)}{1.5} = \frac{0.5}{1.5} \approx 33.33\% \]
 
-So, 33% of the [capital](../c/capital.md) should be allocated to this strategy for optimal growth of [wealth](../w/wealth.md).
+Under these assumptions, the model gives an optimal fraction of about 33.33% of [capital](../c/capital.md).
 
 ## Advantages of Kelly Betting Strategies
 

@@ -20,7 +20,13 @@ The S&P 100 is calculated using the [market capitalization](../m/market_capitali
 #### Formula:
 The price of the S&P 100 [index](../i/index_instrument.md) is calculated using the following formula:
 
-\[ \text{[Index](../i/index_instrument.md) Level} = \frac{\sum_{i=1}^{100} (P_i \times Q_i)}{D} \]
+<!-- formula-chart: divisor-weighted-index -->
+
+\[ \mathrm{OEX}=\frac{\sum_{i=1}^{n}P_i q_i}{D} \]
+
+{% include formula_chart.html id="divisor-weighted-index" %}
+
+Enter the index shares after the float adjustment. The calculator starts with illustrative prices and factors. [Index methodology](https://www.spglobal.com/spdji/en/indices/equity/sp-100/)
 
 Where:
 - \(P_i\) is the price of stock \(i\)

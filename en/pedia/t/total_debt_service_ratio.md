@@ -27,7 +27,7 @@ Suppose a borrower has a gross monthly [income](../i/income.md) of $5,000. Their
 
 The total monthly [debt](../d/debt.md) payments amount to $1,800. The TDSR is calculated as:
 
-\[ \text{TDSR} = \frac{1,800}{5,000} \times 100 = 36\% \]
+\[ \text{TDSR} = \frac{1,800}{5,000} \times 100\% = 36\% \]
 
 This means that 36% of the borrower's gross monthly [income](../i/income.md) is used to service [debt](../d/debt.md).
 

@@ -18,6 +18,10 @@
 
 #### Расчет:
 
+
+{% include indicator_chart.html id="rsi" %}
+
+<!-- formula-chart: rsi -->
 \[ RSI = 100 - \frac{100}{1 + RS} \]
 
 Где:
@@ -37,7 +41,12 @@
 
 #### Расчет:
 
+<!-- formula-chart: StochasticOscillator -->
+
 \[ \%K = \frac{(Текущее закрытие - Наименьший минимум)}{(Наивысший максимум - Наименьший минимум)} \times 100 \]
+
+{% include indicator_chart.html id="StochasticOscillator" %}
+
 
 Где:
 - Текущее закрытие: Самая последняя цена закрытия.
@@ -63,7 +72,12 @@
 
 #### Расчет:
 
-\[ CCI = \frac{(Цена - SMA)}{0.015 * Среднее отклонение} \]
+<!-- formula-chart: CommodityChannelIndex -->
+\[ \mathrm{CCI}_{n,t}=\frac{\mathrm{TP}_t-M_{n,t}}{0.015\cdot D_{n,t}} \]
+
+Здесь \(M_{n,t}\) — простое среднее последних \(n\) типичных цен, \(D_{n,t}\) — среднее абсолютное отклонение этих цен от их среднего. Для расчёта требуется ненулевое отклонение. [Формула CCI](https://www.tradingview.com/support/solutions/43000502001-commodity-channel-index-cci/)
+
+{% include indicator_chart.html id="CommodityChannelIndex" length="20" %}
 
 Где:
 - Цена: Типичная цена ценной бумаги (среднее максимума, минимума и закрытия).

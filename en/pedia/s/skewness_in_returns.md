@@ -6,7 +6,14 @@
 
 **[Skewness](../s/skewness.md)** can be mathematically defined as:
 
+<!-- formula-chart: sample-shape -->
+
 \[ \text{[Skewness](../s/skewness.md)} = \frac{\mathbb{E}\left[(R - \mu)^3\right]}{\sigma^3} \]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 where:
 - \( R \) is the [return](../r/return.md).

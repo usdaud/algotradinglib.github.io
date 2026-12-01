@@ -71,7 +71,7 @@ Walmart Inc. is an excellent example to illustrate [asset turnover ratio](../a/a
 
 Average Total Assets = \( \frac{250 + 241}{2} = 245.5 \) billion
 
-[Asset Turnover Ratio](../a/asset_turnover_ratio.md) = \( \frac{559}{245.5} = 2.28 \)
+[Asset Turnover Ratio](../a/asset_turnover_ratio.md) = \( \frac{559}{245.5} \approx 2.28 \)
 
 Walmart’s high [asset turnover ratio](../a/asset_turnover_ratio.md) indicates its efficient use of assets to generate significant [revenue](../r/revenue.md), characteristic of the retail [industry](../i/industry.md).
 

@@ -6,7 +6,10 @@
 
 The Vasicek model, introduced by Oldřich Vašíček in 1977, is one of the earliest stochastic models for [interest](../i/interest.md) rates. It is described by the following stochastic differential equation (SDE):
 
+<!-- formula-chart: ornstein-uhlenbeck -->
 \[ dr_t = a(b - r_t)dt + \sigma dW_t \]
+
+{% include formula_chart.html id="ornstein-uhlenbeck" %}
 
 where:
 - \( r_t \) is the [interest rate](../i/interest_rate.md) at time \( t \),
@@ -21,15 +24,39 @@ The Vasicek model assumes that the [interest rate](../i/interest_rate.md) is dri
 
 The Cox-Ingersoll-Ross (CIR) model, proposed by John Cox, Jonathan Ingersoll, and Stephen Ross in 1985, is designed to address some limitations of the Vasicek model. Its SDE is given by:
 
+<!-- formula-chart: cir-short-rate -->
 \[ dr_t = a(b - r_t)dt + \sigma \sqrt{r_t} dW_t \]
+
+{% include formula_chart.html id="cir-short-rate" %}
 
 The key difference here is the \( \sqrt{r_t} \) term, which ensures that [interest](../i/interest.md) rates remain non-negative. This is particularly important for ensuring realistic modeling of [interest rate](../i/interest_rate.md) behaviors.
 
+### Zero-coupon bond prices
+
+With risk-neutral parameters \(a,b,\sigma\), the price per 100 of a zero-coupon bond at remaining maturity \(\tau\) is exponentially affine in the current rate \(r_t\). Here \(\gamma=\sqrt{a^2+2\sigma^2}\). [Cox, Ingersoll and Ross on the term structure](https://pages.stern.nyu.edu/~dbackus/BCZ/discrete_time/CIR_Econometrica_85.pdf)
+
+<!-- formula-chart: cir-zero-coupon -->
+\[ P(t,t+\tau)=100\cdot A(\tau)\cdot e^{-B(\tau)\cdot r_t} \]
+
+<!-- formula-chart: cir-zero-coupon -->
+\[ B(\tau)=\frac{2(e^{\gamma\tau}-1)}{(a+\gamma)(e^{\gamma\tau}-1)+2\gamma} \]
+
+<!-- formula-chart: cir-zero-coupon -->
+\[ A(\tau)=\left(\frac{2\gamma\cdot e^{(a+\gamma)\tau/2}}{(a+\gamma)(e^{\gamma\tau}-1)+2\gamma}\right)^{2ab/\sigma^2} \]
+
+{% include formula_chart.html id="cir-zero-coupon" %}
+
 ## Hull-White Model
 
-The [Hull-White model](../h/hull-white_model.md) is an extension of the Vasicek model, introduced by John Hull and Alan White. It allows for the time-varying mean level \( \theta(t) \):
+The [Hull-White model](../h/hull-white_model.md) is an extension of the Vasicek model, introduced by John Hull and Alan White. It allows for the time-varying drift intercept \( \theta(t) \):
+
+<!-- formula-chart: hull-white-rate -->
 
 \[ dr_t = (\theta(t) - ar_t)dt + \sigma dW_t \]
+
+The chart lets the drift intercept vary by year. Enter one volatility value to use the same \(\sigma\) throughout.
+
+{% include formula_chart.html id="hull-white-rate" inputs='{"hwVolatility":[1]}' %}
 
 This time-dependent flexibility makes the [Hull-White model](../h/hull-white_model.md) more adaptable to current [market](../m/market.md) conditions compared to the Vasicek model.
 
@@ -37,7 +64,13 @@ This time-dependent flexibility makes the [Hull-White model](../h/hull-white_mod
 
 The Heath-Jarrow-Morton (HJM) framework, developed by David Heath, Robert Jarrow, and Andrew Morton, takes a different approach by modeling the entire [forward rate](../f/forward_rate.md) curve rather than a short-term [interest rate](../i/interest_rate.md). It is described by:
 
-\[ df(t, T) = \alpha(t, T)dt + \sigma(t, T) dW_t \]
+<!-- formula-chart: hjm-forward-rate -->
+
+\[ df(t,T)=\mu(t,T)dt+\sigma(t,T)dW_t^{\mathbb Q} \]
+
+The example uses one Brownian factor and the HJM drift condition. The selected maturity fixes the forward rate being modeled.
+
+{% include formula_chart.html id="hjm-forward-rate" %}
 
 where \( f(t, T) \) is the [forward rate](../f/forward_rate.md) at time \( t \) for time \( T \), and \( \alpha(t, T) \) and \( \sigma(t, T) \) are the drift and [volatility](../v/volatility.md) functions, respectively. The HJM model is very general and can accommodate a wide [range](../r/range.md) of dynamics for the [term structure of interest rates](../t/term_structure_of_interest_rates.md).
 
@@ -45,7 +78,13 @@ where \( f(t, T) \) is the [forward rate](../f/forward_rate.md) at time \( t \) 
 
 The LIBOR Market Model (LMM), also known as the Brace-Gatarek-Musiela (BGM) model, extends the HJM framework specifically for the modeling of [forward rate](../f/forward_rate.md) agreements and [interest rate](../i/interest_rate.md) caps/floors. Following the discontinuation of LIBOR in 2023, the industry has transitioned to Risk-Free Rate (RFR) market models that apply the same framework to rates such as SOFR (Secured Overnight Financing Rate), SONIA, and €STR. The model describes the evolution of forward rates as:
 
-\[ dL_i(t) = L_i(t) \left( \mu_i dt + \sum_{j} \sigma_{ij} dW_j(t) \right) \]
+<!-- formula-chart: forward-market-model -->
+
+\[ dL_i(t)=L_i(t)\left(\mu_i\,dt+\sum_j\sigma_{ij}\,dW_j(t)\right) \]
+
+This example specifies one forward rate with constant loadings on independent Brownian factors. In its own forward measure the drift is zero.
+
+{% include formula_chart.html id="forward-market-model" %}
 
 where \( L_i(t) \) is the forward rate with [maturity](../m/maturity.md) \( i \), and \( \mu_i \) and \( \sigma_{ij} \) are the drift and [volatility](../v/volatility.md) terms. This framework remains particularly popular in [market](../m/market.md) practice for its ability to closely match observed [market](../m/market.md) prices of [interest rate](../i/interest_rate.md) [derivatives](../d/derivatives.md).
 

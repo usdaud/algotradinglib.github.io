@@ -2,10 +2,14 @@
 
 Rate of Change (ROC) is a [momentum](../m/momentum.md)-based technical [indicator](../i/indicator.md) that measures the [percentage change](../p/percentage_change.md) in price between the current price and the price over a specified past period. It is primarily used in the analysis of securities and presents as a valuable tool for traders to determine the strength and direction of a [trend](../t/trend.md). This [indicator](../i/indicator.md) helps identify [overbought](../o/overbought.md) and [oversold](../o/oversold.md) conditions in a [market](../m/market.md) and can provide signals to traders about potential reversals or continuations of trends.
 
+{% include indicator_chart.html id="RateOfChange" %}
+
 ## Formula and Calculation of ROC
 
 The ROC is calculated using the following formula:
-$$ \text{ROC} = \frac{\text{Current Price} - \text{Price } n \text{ Periods Ago}}{\text{Price } n \text{ Periods Ago}} \times 100 $$
+<!-- formula-chart: RateOfChange -->
+
+\[ \mathrm{ROC}_t=100\,\frac{C_t-C_{t-n}}{C_{t-n}} \]
 
 Where:
 - Current Price = the most recent closing price.
@@ -14,7 +18,9 @@ Where:
 
 For example, if you have a stock that closed today at $110, and 10 days ago, it closed at $100, the ROC for a 10-day period would be:
 
-$$ \text{ROC} = \frac{110 - 100}{100} \times 100 = \frac{10}{100} \times 100 = 10\% $$
+<!-- formula-inputs: {"inputs":{"C_1":110,"C_0":100},"result_format":"percent"} -->
+
+\[ r=\frac{C_1-C_0}{C_0} \]
 
 This means the stock's price has increased by 10% over the past 10 days.
 
@@ -60,7 +66,9 @@ Suppose a [trader](../t/trader.md) is analyzing Apple Inc. (AAPL) and notices th
 - Current Price: $150
 - 10-day Ago Price: $140
 
-$$ \text{ROC} = \frac{150 - 140}{140} \times 100 = \frac{10}{140} \times 100 = 7.14\% $$
+<!-- formula-inputs: {"inputs":{"C_1":150,"C_0":140},"result_format":"percent"} -->
+
+\[ r=\frac{C_1-C_0}{C_0} \]
 
 This positive ROC suggests that Apple's stock has increased by 7.14% over the past 10 days, indicating [positive momentum](../p/positive_momentum.md). If the ROC is continually rising, the [trader](../t/trader.md) might conclude that there's strong upward [momentum](../m/momentum.md) and the [trend](../t/trend.md) is sustainable. Conversely, if the ROC shows a sudden shift, it might indicate a potential [reversal](../r/reversal.md).
 

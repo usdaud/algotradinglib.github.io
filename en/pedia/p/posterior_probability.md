@@ -6,9 +6,12 @@ Posterior probability is a concept in [Bayesian statistics](../b/bayesian_statis
 
 The posterior probability can be formally defined as:
 
+<!-- formula-chart: bayes -->
 $$
 P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}
 $$
+
+{% include formula_chart.html id="bayes" %}
 
 Where:
 - \( P(A|B) \) is the posterior probability of event A given event B.
@@ -59,9 +62,12 @@ Now, let's say the marginal likelihood \( P(B) \) of the data occurring is 0.5.
 
 Using [Bayes' Theorem](../b/baye's_theorem.md), we can compute the posterior probability \( P(A|B) \):
 
-$$
-P(A|B) = \frac{0.7 \cdot 0.6}{0.5} = 0.84
-$$
+<!-- formula-chart: bayes-stock-probability -->
+\[ P(A\mid B)=\frac{0.7\cdot0.6}{0.5}=0.84 \]
+
+The given probabilities imply \(P(B\mid A^c)=0.2\).
+
+{% include formula_chart.html id="bayes-stock-probability" model="bayes" inputs='{"priorProbability":60,"truePositiveProbability":70,"falsePositiveProbability":20}' %}
 
 This indicates that, after considering the new [market](../m/market.md) data, the probability of the stock price increasing has increased to 0.84 from the prior probability of 0.6.
 

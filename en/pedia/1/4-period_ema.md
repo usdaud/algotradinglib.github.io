@@ -2,29 +2,31 @@
 
 The 4-period Exponential Moving Average (EMA) is a type of moving average used in [technical analysis](../t/technical_analysis.md) to identify the [trend](../t/trend.md) direction of a stock or any [financial asset](../f/financial_asset.md) based on its price data over a specified period. Unlike the Simple Moving Average (SMA), which equally weighs all data points in the period, the EMA gives exponentially more weight to recent prices, making it more responsive to new information. This characteristic allows traders to better capture short-term price movements and trends.
 
+{% include indicator_chart.html id="ema" length="4" %}
+
 ### Calculation of EMA
 
 To calculate a 4-period EMA, the following steps should be followed:
 
 1. **Determine the Smoothing [Factor](../f/factor.md)**: The smoothing [factor](../f/factor.md) (or Exponential Moving Average weighting [multiplier](../m/multiplier.md)) is calculated using the formula:
- \[
- \text{Smoothing [Factor](../f/factor.md) (α)} = \frac{2}{n+1}
- \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \alpha=\frac2{N+1} \]
  For a 4-period EMA:
- \[
- α = \frac{2}{4+1} = 0.4
- \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ α = \frac{2}{4+1} = 0.4 \]
 
 2. **Calculate the Initial EMA**: The initial EMA is usually calculated using a Simple Moving Average (SMA) of the same period:
- \[
- \text{SMA}_4 = \frac{P_1 + P_2 + P_3 + P_4}{4}
- \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{SMA}_4 = \frac{P_1 + P_2 + P_3 + P_4}{4} \]
  Where \( P_n \) represents the closing prices of the [asset](../a/asset.md).
 
 3. **Apply the EMA Formula**: For each subsequent period, the EMA is calculated using the previous EMA [value](../v/value.md) and the current closing price:
- \[
- \text{EMA}_{\text{current}} = \left(P_{\text{current}} - \text{EMA}_{\text{previous}}\right) \times α + \text{EMA}_{\text{previous}}
- \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{EMA}_{\text{current}} = \left(P_{\text{current}} - \text{EMA}_{\text{previous}}\right) \times α + \text{EMA}_{\text{previous}} \]
 
 ### Practical Example
 
@@ -41,29 +43,31 @@ Assume we are calculating a 4-period EMA for a stock with the following closing 
 | 7 | 56 |
 
 1. **SMA for the First 4 Days**:
- \[
- \text{SMA} = \frac{50 + 52 + 51 + 53}{4} = 51.5
- \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{SMA} = \frac{50 + 52 + 51 + 53}{4} = 51.5 \]
 
 2. **EMA Calculation**:
- \[
- α = 0.4
- \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ α = 0.4 \]
 
  Day 5 EMA:
- \[
- \text{EMA}_5 = (54 - 51.5) \times 0.4 + 51.5 = 52.6
- \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{EMA}_5 = (54 - 51.5) \times 0.4 + 51.5 = 52.5 \]
 
  Day 6 EMA:
- \[
- \text{EMA}_6 = (55 - 52.6) \times 0.4 + 52.6 = 53.56
- \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{EMA}_6 = (55 - 52.5) \times 0.4 + 52.5 = 53.5 \]
 
  Day 7 EMA:
- \[
- \text{EMA}_7 = (56 - 53.56) \times 0.4 + 53.56 = 54.336
- \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{EMA}_7 = (56 - 53.5) \times 0.4 + 53.5 = 54.5 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[50,52,51,53,54,55,56],"sampleAverageLength":4,"sampleAverageKind":"sampleExponentialAverage","observationNumber":7}' %}
 
 ### Applications in Algorithmic Trading
 

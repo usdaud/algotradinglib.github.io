@@ -31,10 +31,14 @@
 
 Формула для европейского опциона колл (C) задается как:
 
+<!-- formula-chart: black-scholes -->
 \[ C = S_0 \cdot N(d_1) - K \cdot e^{-rT} \cdot N(d_2) \]
+
+{% include formula_chart.html id="black-scholes" %}
 
 Для европейского опциона пут (P) формула:
 
+<!-- formula-chart: black-scholes -->
 \[ P = K \cdot e^{-rT} \cdot N(-d_2) - S_0 \cdot N(-d_1) \]
 
 Где:
@@ -45,9 +49,9 @@
 - \( N(\cdot) \) — кумулятивная функция распределения стандартного нормального распределения
 - \( d_1 \) и \( d_2 \) — промежуточные вычисления, определяемые как:
 
-\[ d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma \sqrt{T}} \]
+\[ d_1 = \frac{\ln(S_0/K) + (r+\sigma^2/2) \cdot T}{\sigma \cdot \sqrt{T}} \]
 
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
 
 ### Биномиальная модель
 

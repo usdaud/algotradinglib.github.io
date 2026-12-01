@@ -27,11 +27,34 @@ The tail dependence coefficient quantifies the degree of dependence in the tails
 - **Lower Tail Dependence Coefficient**: Denoted as λL, measures the probability that one variable falls below a low quantile given that another variable also falls below a low quantile.
 
 Mathematically, the upper tail dependence coefficient can be expressed as:
-\[ \lambda_U = \lim_{u \to 1^-} P(X > F_X^{-1}(u) | Y > F_Y^{-1}(u)) \]
+<!-- formula-chart: gumbel-tail-probabilities -->
+
+\[ \chi_U(u)=\frac{1-2u+C(u,u)}{1-u},\qquad \lambda_U=\lim_{u\uparrow1}\chi_U(u) \]
+
+{% include formula_chart.html id="gumbel-tail-probabilities" %}
 And the lower tail dependence coefficient as:
-\[ \lambda_L = \lim_{u \to 0^+} P(X \le F_X^{-1}(u) | Y \le F_Y^{-1}(u)) \]
+<!-- formula-chart: clayton-tail-probabilities -->
+
+\[ \chi_L(u)=\frac{C(u,u)}{u},\qquad \lambda_L=\lim_{u\downarrow0}\chi_L(u) \]
+
+{% include formula_chart.html id="clayton-tail-probabilities" %}
+
+These conditional probabilities use continuous marginals. \(C\) is their copula. The Gumbel example has upper-tail limit \(2-2^{1/\theta}\), and the Clayton example has lower-tail limit \(2^{-1/\theta}\). [Copula comparison](https://escholarship.org/uc/item/87p829d4)
+
 
 Where \(F_X^{-1}\) and \(F_Y^{-1}\) are the inverse cumulative [distribution](../d/distribution.md) functions (quantile functions) of X and Y, respectively.
+
+
+### Conditional frequencies on trading history
+
+Each window sets a threshold from each asset’s empirical return quantiles. The chart counts joint tail observations and divides by the count in the ETH tail at the same percentile. These are conditional frequencies at the selected finite thresholds.
+
+
+<!-- formula-chart: RollingTailDependence -->
+
+\[ \widehat\chi_L(u)=\frac{\#\{R_{\mathrm{BTC}}\le q_{\mathrm{BTC}}(u),\,R_{\mathrm{ETH}}\le q_{\mathrm{ETH}}(u)\}}{\#\{R_{\mathrm{ETH}}\le q_{\mathrm{ETH}}(u)\}} \]
+
+{% include indicator_chart.html id="RollingTailDependence" %}
 
 ## Applications in Algorithmic Trading
 

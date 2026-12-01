@@ -39,9 +39,7 @@ Effective float considers not only the [shares](../s/shares.md) [listed](../l/li
 
 Float can be calculated using the following formula:
 
-```
-Float = Outstanding [Shares](../s/shares.md) - Restricted [Shares](../s/shares.md)
-```
+\[ \text{Float} = \text{Outstanding Shares} - \text{Restricted Shares} \]
 
 ### Example Calculation
 Suppose Company XYZ has 10 million outstanding [shares](../s/shares.md), of which 2 million are restricted [shares](../s/shares.md) held by insiders. The float for Company XYZ would be:

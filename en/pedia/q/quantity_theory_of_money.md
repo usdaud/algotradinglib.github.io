@@ -10,7 +10,7 @@ The roots of the Quantity Theory of [Money](../m/money.md) can be traced back to
 
 Irving Fisher, an American [economist](../e/economist.md), formalized the Quantity Theory of [Money](../m/money.md) through the [equation of exchange](../e/equation_of_exchange.md):
 
-\[ MV = PT \]
+\[ P=\frac{M\cdot V}{T} \]
 
 Where:
 - \( M \) is the [money supply](../m/money_supply.md).

@@ -19,24 +19,29 @@
 
 **Математическое представление**:
 1. Вычисление значения z для каждого нейрона:
-\[
- z_i = \sum_{j=1}^{m} w_{ij}x_j + b_i
-\]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ z_i = \sum_{j=1}^{m} w_{ij}x_j + b_i \]
+
+{% include formula_chart.html id="neural-network-backpropagation" %}
+
+В примере градиенты усредняются по введённым наблюдениям. Формулы весов и смещений ниже показывают вклад одного наблюдения. [Deep Learning, раздел 6.5](https://www.deeplearningbook.org/contents/mlp.html)
+
 где \( w_{ij} \) — веса, \( x_j \) — вход, \( b_i \) — смещение.
 
 2. Применение функции активации \( \sigma \):
-\[
- \text{output} = \sigma(z)
-\]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ \text{output} = \sigma(z) \]
 
 ### Функция потерь
 
 Для оценки качества модели используется функция потерь (функция стоимости), измеряющая разницу между фактическим и целевым выходом. Распространенные функции потерь — Mean Squared Error (MSE) и cross-entropy.
 
 **Пример: Mean Squared Error (MSE)**:
-\[
-L = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2
-\]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ L = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2 \]
 где \( y_i \) — истинная метка, \( \hat{y_i} \) — предсказанная метка.
 
 ### Обратное распространение (Backpropagation)
@@ -51,24 +56,24 @@ L = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2
 **Математические детали**:
 
 1. Ошибка для выходного слоя:
-\[
-\delta^{(L)} = \nabla_a L \circ \sigma'(z^{(L)})
-\]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ \delta^{(L)} = \nabla_a L \circ \sigma'(z^{(L)}) \]
 где \( \nabla_a L \) — градиент потерь по активации, \( \sigma' \) — производная функции активации, \( \circ \) — поэлементное умножение.
 
 2. Для каждого скрытого слоя \( l \):
-\[
-\delta^{(l)} = ((W^{(l+1)})^T \delta^{(l+1)}) \circ \sigma'(z^{(l)})
-\]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ \delta^{(l)} = ((W^{(l+1)})^T \delta^{(l+1)}) \circ \sigma'(z^{(l)}) \]
 где \( W^{(l+1)} \) — матрица весов следующего слоя.
 
 3. Обновление весов:
-\[
-\Delta W^{(l)} = \eta \cdot \delta^{(l)} \cdot (a^{(l-1)})^T
-\]
-\[
-\Delta b^{(l)} = \eta \cdot \delta^{(l)}
-\]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ \Delta W^{(l)}=-\eta \cdot \delta^{(l)} \cdot (a^{(l-1)})^T \]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ \Delta b^{(l)}=-\eta \cdot \delta^{(l)} \]
 где \( \eta \) — скорость обучения.
 
 ### Практическая реализация
@@ -89,42 +94,43 @@ input_size = 3
 hidden_size = 5
 output_size = 1
 
-W1 = np.random.randn(hidden_size, input_size)  # Веса вход -> скрытый
-b1 = np.random.randn(hidden_size, 1)          # Смещения скрытого слоя
+rng = np.random.default_rng(42)
+W1 = rng.standard_normal((hidden_size, input_size))  # Веса вход -> скрытый
+b1 = rng.standard_normal((hidden_size, 1))          # Смещения скрытого слоя
 
-W2 = np.random.randn(output_size, hidden_size)  # Веса скрытый -> выход
-b2 = np.random.randn(output_size, 1)            # Смещения выходного слоя
+W2 = rng.standard_normal((output_size, hidden_size))  # Веса скрытый -> выход
+b2 = rng.standard_normal((output_size, 1))            # Смещения выходного слоя
 
 def forward(X):
     Z1 = np.dot(W1, X) + b1
     A1 = sigmoid(Z1)
     Z2 = np.dot(W2, A1) + b2
     A2 = sigmoid(Z2)
-    return A2, A1, Z1
+    return A2, A1, Z1, Z2
 
 def calculate_loss(y_true, y_pred):
     return np.mean((y_true - y_pred) ** 2)
 
 def backprop(X, y_true, learning_rate=0.01):
+    global W1, b1, W2, b2
     # Прямой проход
-    y_pred, A1, Z1 = forward(X)
+    y_pred, A1, Z1, Z2 = forward(X)
 
     # Градиент функции потерь
-    dA2 = 2 * (y_pred - y_true)
+    dA2 = 2 * (y_pred - y_true) / y_pred.size
 
     # Градиенты выходного слоя
-    dZ2 = dA2 * sigmoid_deriv(y_pred)
+    dZ2 = dA2 * sigmoid_deriv(Z2)
     dW2 = np.dot(dZ2, A1.T)
-    db2 = dZ2
+    db2 = dZ2.sum(axis=1, keepdims=True)
 
     # Градиенты скрытого слоя
     dA1 = np.dot(W2.T, dZ2)
     dZ1 = dA1 * sigmoid_deriv(Z1)
     dW1 = np.dot(dZ1, X.T)
-    db1 = dZ1
+    db1 = dZ1.sum(axis=1, keepdims=True)
 
     # Обновление весов и смещений
-    global W1, b1, W2, b2
     W1 -= learning_rate * dW1
     b1 -= learning_rate * db1
     W2 -= learning_rate * dW2
@@ -135,7 +141,7 @@ X = np.array([[0.1, 0.2, 0.3]]).T
 y_true = np.array([[1]])
 
 # Прямой проход и обратное распространение
-y_pred, _, _ = forward(X)
+y_pred, _, _, _ = forward(X)
 print("Initial Prediction:", y_pred)
 initial_loss = calculate_loss(y_true, y_pred)
 print("Initial Loss:", initial_loss)
@@ -144,7 +150,7 @@ print("Initial Loss:", initial_loss)
 backprop(X, y_true, learning_rate=0.1)
 
 # Прогноз после backpropagation
-y_pred, _, _ = forward(X)
+y_pred, _, _, _ = forward(X)
 print("Prediction after Backpropagation:", y_pred)
 updated_loss = calculate_loss(y_true, y_pred)
 print("Updated Loss:", updated_loss)

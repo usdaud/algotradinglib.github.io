@@ -14,7 +14,7 @@ Here:
 
 For example, if an [insurance](../i/insurance.md) company collects $1,000,000 in premiums and pays out $600,000 in claims, the loss ratio is calculated as:
 
-\[ \text{Loss Ratio} = \frac{600,000}{1,000,000} \times 100 = 60\% \]
+\[ \text{Loss Ratio} = \frac{600,000}{1,000,000} \times 100\% = 60\% \]
 
 ### Importance of Loss Ratio
 

@@ -7,6 +7,10 @@ Wilder's [Relative Strength](../r/relative_strength.md) [Index](../i/index_instr
 #### Calculation of RSI
 
 RSI is calculated using the following formula:
+
+{% include indicator_chart.html id="rsi" %}
+
+<!-- formula-chart: rsi -->
 \[ RSI = 100 - \frac{100}{1 + RS} \]
 where RS ([Relative Strength](../r/relative_strength.md)) is the average [gain](../g/gain.md) of n days divided by the average loss of n days. Typically, n is 14 days by [default](../d/default.md), as suggested by Wilder. The Average [Gain](../g/gain.md) and Average Loss are calculated over a specified period and smoothed using a simple moving average.
 

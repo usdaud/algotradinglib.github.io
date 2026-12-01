@@ -8,7 +8,10 @@ A Gaussian Mixture Model (GMM) is a probabilistic model that assumes all the dat
 
 To comprehend how GMMs work, it's key to first understand Gaussian distributions, which are also known as normal distributions. A [Gaussian distribution](../g/gaussian_distribution.md) is a continuous [probability distribution](../p/probability_distribution.md) characterized by a symmetric bell-shaped curve, described mathematically by its mean (μ) and [standard deviation](../s/standard_deviation.md) (σ). The [probability density function](../p/probability_density_function.md) (PDF) of a [Gaussian distribution](../g/gaussian_distribution.md) is defined as follows:
 
+<!-- formula-chart: normal-density -->
 \[ f(x|\mu,\sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}} \]
+
+{% include formula_chart.html id="normal-density" %}
 
 In this equation:
 - \(μ\) represents the mean of the [distribution](../d/distribution.md).
@@ -17,45 +20,37 @@ In this equation:
 
 #### Mixture Models
 
-A mixture model, in general, assumes that the data is generated from a collection (or mixture) of several distributions, rather than a single one. A Gaussian Mixture Model, as the name implies, assumes that these distributions are Gaussian. Mathematically, this is expressed as a [weighted](../w/weighted.md) sum of individual Gaussian distributions:
+Component \(j\) is a normal distribution with density \(f_j\), cumulative probability \(F_j\), mean \(\mu_j\), standard deviation \(\sigma_j>0\) and mixing weight \(\pi_j\ge0\). The mixture adds the within-component variances and the variance of the component means.
 
-\[ p(x|\[lambda](../l/lambda.md)) = \sum_{i=1}^K \pi_i \cdot \mathcal{N}(x|\mu_i, \sigma_i^2) \]
+<!-- formula-chart: gaussian-mixture-density -->
 
-In the equation:
-- \(K\) is the number of Gaussian components.
-- \(π_i\) are the mixture weights, which satisfy \(\sum_{i=1}^K π_i = 1 \) and \(0 ≤ π_i ≤ 1\).
-- \(\mathcal{N}(x|\mu_i, σ_i^2)\) represents the i-th Gaussian component with mean \( \mu_i \) and variance \( \sigma_i^2 \).
+\[ f(x)=\sum_{j=1}^K \pi_j f_j(x),\qquad F(x)=\sum_{j=1}^K \pi_j F_j(x),\qquad \sum_{j=1}^K\pi_j=1 \]
 
-In GMMs, the parameters to be estimated include the mean \( \mu_i \), variance \( \sigma_i^2 \), and the mixture weights \( π_i \).
+<!-- formula-chart: gaussian-mixture-density -->
+
+\[ \mu=\sum_{j=1}^K\pi_j\mu_j,\qquad\operatorname{Var}(X)=\sum_{j=1}^K\pi_j\bigl[\sigma_j^2+(\mu_j-\mu)^2\bigr] \]
+
+{% include formula_chart.html id="gaussian-mixture-density" %}
 
 ### Expectation-Maximization Algorithm
 
-Estimating the parameters of GMMs is typically done using the Expectation-Maximization (EM) algorithm. The EM algorithm is an iterative method to find maximum likelihood estimates of parameters in probabilistic models, especially those with latent variables.
+Start with component weights, means and standard deviations. The E-step finds the responsibility \(r_{ij}\) of component \(j\) for observation \(i\). In the M-step the effective count \(N_j\) gives the updated weight and the denominator for the updated mean and variance.
 
-#### Steps in the EM Algorithm
+<!-- formula-chart: gaussian-mixture-em -->
 
-1. **Initialization**: Start with initial guesses for the parameters \( \mu_i, \sigma_i^2, \) and \( π_i \). Placing initial guesses is often done using another clustering algorithm like K-means.
+\[ r_{ij}=\frac{\pi_j f_j(x_i)}{\sum_{k=1}^K\pi_k f_k(x_i)},\qquad N_j=\sum_{i=1}^n r_{ij} \]
 
-2. **Expectation (E-step)**: Calculate the probability (also known as the responsibility) that each data point belongs to each Gaussian component. The responsibilities \( \gamma_{zi} \) for each data point \( x_i \) and cluster \( z \) are computed as follows:
+<!-- formula-chart: gaussian-mixture-em -->
 
-\[ \gamma_{zi} = \frac{π_z \cdot \mathcal{N}(x_i|\mu_z, \sigma_z^2)}{\sum_{k=1}^K π_k \cdot \mathcal{N}(x_i|\mu_k, \sigma_k^2)} \]
+\[ \pi_j^{\rm new}=\frac{N_j}{n},\qquad\mu_j^{\rm new}=\frac{\sum_i r_{ij}x_i}{N_j},\qquad(\sigma_j^2)^{\rm new}=\max\left(\sigma_{\min}^2,\frac{\sum_i r_{ij}(x_i-\mu_j^{\rm new})^2}{N_j}\right) \]
 
-3. **Maximization (M-step)**: Update the parameters using the current responsibilities. This involves recalculating the parameters for the Gaussian distributions and the weights for the mixture components:
+<!-- formula-chart: gaussian-mixture-em -->
 
-\[ N_z = \sum_{i=1}^N \gamma_{zi} \]
+\[ \ell=\sum_{i=1}^n\ln\left(\sum_{j=1}^K \pi_j f_j(x_i)\right) \]
 
-\[ \mu_z = \frac{1}{N_z} \sum_{i=1}^N \gamma_{zi} x_i \]
+With a positive standard deviation floor \(\sigma_{\min}\), the calculator shows the constrained updates and the sample log likelihood at each iteration. A component with effective count zero has weight zero and retains its previous mean and deviation. [Dempster, Laird and Rubin](https://doi.org/10.1111/j.2517-6161.1977.tb01600.x)
 
-\[ \sigma_z^2 = \frac{1}{N_z} \sum_{i=1}^N \gamma_{zi} (x_i - \mu_z)^2 \]
-
-\[ π_z = \frac{N_z}{N} \]
-
-In these equations:
-- \( N \) is the total number of data points.
-- \( γ_{zi} \) is the responsibility that cluster \( z \) takes for data point \( x_i \).
-- \( N_z \) is the effective number of data points assigned to cluster \( z \).
-
-The E-step and M-step repeat until convergence, which is typically defined as the point where the change in log-likelihood between iterations falls below a certain threshold.
+{% include formula_chart.html id="gaussian-mixture-em" %}
 
 ### Applications of Gaussian Mixture Models
 

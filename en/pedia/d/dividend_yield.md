@@ -13,7 +13,7 @@ The [dividend](../d/dividend.md) [yield](../y/yield.md) can be calculated using 
 
 For example, if a company pays an annual [dividend](../d/dividend.md) of $2 per share and the current stock price is $50, the [dividend](../d/dividend.md) [yield](../y/yield.md) would be:
 
-\[ \text{[Dividend](../d/dividend.md) [Yield](../y/yield.md)} = \left( \frac{2}{50} \right) \times 100 = 4\% \]
+\[ \text{[Dividend](../d/dividend.md) [Yield](../y/yield.md)} = \left( \frac{2}{50} \right) \times 100\% = 4\% \]
 
 ## Importance of Dividend Yield
 

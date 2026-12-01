@@ -2,10 +2,13 @@
 
 A Simple Moving Average (SMA) is one of the most basic and widely used [technical indicators](../t/technical_indicators.md) in the field of trading and [finance](../f/finance.md), particularly in the domain of [algorithmic trading](../a/algorithmic_trading.md) (also known as algo-trading). SMAs are used primarily to identify trends by smoothing out price data over a specified period. A 3-Period SMA, as the name suggests, is an SMA calculated over a short period of just three data points, making it highly sensitive to recent price changes.
 
+{% include indicator_chart.html id="sma" length="3" %}
+
 #### Calculation of 3-Period SMA
 
 The calculation of a 3-Period SMA is straightforward. You add the closing prices of the [asset](../a/asset.md) over the last three periods and then divide by three. The formula can be represented as follows:
 
+<!-- formula-chart: sma -->
 \[ \text{SMA}_3 = \frac{P_1 + P_2 + P_3}{3} \]
 
 where \( P_1, P_2, \) and \( P_3 \) are the closing prices of the [asset](../a/asset.md) for the last three periods.

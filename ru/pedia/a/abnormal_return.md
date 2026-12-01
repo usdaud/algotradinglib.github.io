@@ -24,7 +24,10 @@
 1. **Модель оценки капитальных активов (CAPM):**
  CAPM связывает ожидаемую доходность бумаги с ее рыночным риском, измеряемым бетой \(\beta\):
 
+<!-- formula-chart: capm -->
  \[ E(R_i) = R_f + \beta_i (R_m - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
  Где:
  - \( R_f \) - безрисковая ставка.
@@ -34,7 +37,14 @@
 2. **Трехфакторная модель Фамы - Френча:**
  Модель расширяет CAPM, добавляя два фактора: размер и стоимость:
 
+<!-- formula-chart: fama-french-three -->
+
  \[ E(R_i) = R_f + \beta_i (R_m - R_f) + s_i (SMB) + h_i (HML) \]
+
+Премии трёх факторов — избыточная доходность рынка, SMB и HML. [Описание факторов Кеннета Френча](https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/Data_Library/f-f_factors.html)
+
+{% include formula_chart.html id="fama-french-three" model="factor-expected-return" inputs='{"factorBaseReturn":3,"factorPremia":[[1.2,5],[0.5,2],[0.3,3]],"factorIncluded":3}' %}
+
 
  Где:
  - \( SMB \) - премия за размер (small minus big).
@@ -43,7 +53,11 @@
 3. **Арбитражная теория ценообразования (APT):**
  APT - многофакторная модель, учитывающая макроэкономические факторы:
 
- \[ E(R_i) = R_f + \sum_{j=1}^{n} \beta_{ij} F_j \]
+<!-- formula-chart: arbitrage-pricing -->
+
+\[ \mathbb E[R_i]=r_f+\sum_{j=1}^n \beta_{ij} F_j \]
+
+{% include formula_chart.html id="arbitrage-pricing" model="factor-expected-return" %}
 
  Где:
  - \( \beta_{ij} \) измеряет чувствительность бумаги к фактору \( j \).
@@ -87,7 +101,12 @@
 2. **Альфа Дженсена:**
  Альфа Дженсена измеряет аномальную доходность портфеля сверх теоретической ожидаемой доходности по CAPM:
 
+<!-- formula-chart: capm-alpha -->
+
  \[ \alpha = R_p - (R_f + \beta_p (R_m - R_f)) \]
+
+{% include formula_chart.html id="capm-alpha" %}
+
 
  Где:
  - \( \alpha \) - альфа Дженсена.

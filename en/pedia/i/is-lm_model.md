@@ -11,7 +11,14 @@ The IS-LM model comprises two curves: the IS curve and the LM curve. Each curve 
 ### IS Curve
 
 The IS curve represents [equilibrium](../e/equilibrium.md) in the goods [market](../m/market.md), where total spending (or [aggregate demand](../a/aggregate_demand.md)) equals total output (or [aggregate supply](../a/aggregate_supply.md)). The equation for the IS curve can be expressed as follows:
-\[ Y = C(Y - T) + I(r) + G + NX \]
+<!-- formula-chart: linear-is-lm -->
+
+\[ r_{\mathrm{IS}}(Y)=\frac{A-(1-c)Y}{b},\quad A=C_0+I_0+G+NX-cT \]
+
+{% include formula_chart.html id="linear-is-lm" %}
+
+The linear example uses \(C=C_0+c(Y-T)\) and \(I=I_0-br\). In the money market, demand is \(L=kY-hr\). The equilibrium is the intersection of the two rate curves. [MIT macroeconomics lecture](https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-5-v2_mp4/)
+
 
 #### Key Components of the IS Curve:
 - \( Y \): Real GDP or national [income](../i/income.md)
@@ -25,7 +32,9 @@ The IS curve slopes downward, indicating that higher [interest](../i/interest.md
 ### LM Curve
 
 The LM curve represents [equilibrium](../e/equilibrium.md) in the [money market](../m/money_market.md), where the [demand](../d/demand.md) for [money](../m/money.md) equals the [supply](../s/supply.md) of [money](../m/money.md). The equation for the LM curve can be expressed as follows:
-\[ M / P = L(Y, r) \]
+<!-- formula-chart: linear-is-lm -->
+
+\[ r_{\mathrm{LM}}(Y)=\frac{kY-M/P}{h} \]
 
 #### Key Components of the LM Curve:
 - \( M \): [Nominal](../n/nominal.md) [money supply](../m/money_supply.md)

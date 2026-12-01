@@ -13,9 +13,7 @@ Paid-in [capital](../c/capital.md) generally comprises two major components:
 
 The formula to calculate paid-in [capital](../c/capital.md) is:
 
-```
-Paid-In [Capital](../c/capital.md) = [Par Value](../p/par_value.md) of Stock + [Additional Paid-In Capital](../a/additional_paid-in_capital.md)
-```
+\[ \text{Paid-In Capital} = \text{Par Value of Stock} + \text{Additional Paid-In Capital} \]
 
 ### Example Calculation
 

@@ -10,7 +10,11 @@ When investors purchase bonds, they are effectively lending their [money](../m/m
 
 The calculation of YTM involves solving the equation for the [discount rate](../d/discount_rate.md) that equates the [present value](../p/present_value.md) of a [bond](../b/bond.md)'s cash flows to its current [market price](../m/market_price.md). The formula can be expressed as:
 
-\[ P = \frac{C}{(1 + YTM)^1} + \frac{C}{(1 + YTM)^2} + \cdots + \frac{C + F}{(1 + YTM)^n} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ P=\sum_{t=1}^n \frac{C}{(1+y)^t}+\frac{F}{(1+y)^n} \]
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 Where:
 - \( P \) = Current [market price](../m/market_price.md) of the [bond](../b/bond.md)
@@ -31,9 +35,13 @@ Consider a [bond](../b/bond.md) with the following characteristics:
 
 Using the YTM formula, we need to find the [discount rate](../d/discount_rate.md) that makes the [present value](../p/present_value.md) of the [bond](../b/bond.md)’s cash flows equal to its current [market price](../m/market_price.md):
 
-\[ 900 = \frac{50}{(1 + YTM)^1} + \frac{50}{(1 + YTM)^2} + \cdots + \frac{50 + 1000}{(1 + YTM)^{10}} \]
+<!-- formula-chart: annual-coupon-yield -->
 
-Due to the complexity of this equation, financial calculators or software are typically employed to determine YTM, which in this case might be approximately 6.1%.
+\[ 0=-900+\sum_{t=1}^{10}\frac{50}{(1+y)^t}+\frac{1000}{(1+y)^{10}} \]
+
+{% include formula_chart.html id="annual-coupon-yield" model="periodic-irr" inputs='{"cashFlows":"-900\n50\n50\n50\n50\n50\n50\n50\n50\n50\n1050"}' %}
+
+The annual yield that prices these cash flows at $900 is approximately 6.3835%.
 
 #### Significance in Algorithmic Trading
 

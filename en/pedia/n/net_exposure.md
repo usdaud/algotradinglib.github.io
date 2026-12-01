@@ -5,9 +5,9 @@ Net exposure is a key concept in [finance](../f/finance.md), particularly in the
 ## Definition and Basic Concept
 Net exposure is calculated as:
 
-```
-Net Exposure = Long Positions - Short Positions
-```
+<!-- formula-chart: position-exposure -->
+
+\[ E_{\rm net}=\sum_{i=1}^n V_i \]
 
 - **Long Positions**: Investments where the [investor](../i/investor.md) expects the [asset](../a/asset.md) price to rise. Buying [stocks](../s/stock.md), bonds, or other assets fall into this category.
 - **Short Positions**: Investments where the [investor](../i/investor.md) anticipates the [asset](../a/asset.md) price to decline. This typically involves borrowing an [asset](../a/asset.md) and selling it, with the intention of buying it back at a lower price.
@@ -15,9 +15,11 @@ Net Exposure = Long Positions - Short Positions
 ### Example
 If an [investor](../i/investor.md) holds $100,000 in long positions and $40,000 in short positions, the net exposure would be:
 
-```
-Net Exposure = $100,000 - $40,000 = $60,000
-```
+<!-- formula-chart: position-exposure -->
+
+\[ E_{\rm net}=100000-40000=60000 \]
+
+{% include formula_chart.html id="position-exposure" inputs='{"exposurePositions":[100000,-40000],"sampleCount":2,"exposureNav":100000}' %}
 
 ## Importance of Net Exposure
 Net exposure is crucial for understanding the [risk](../r/risk.md) profile of a portfolio. It helps in gauging how sensitive a portfolio is to [market](../m/market.md) movements.

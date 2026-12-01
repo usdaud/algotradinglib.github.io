@@ -21,31 +21,33 @@ For instance, suppose the stock XYZ is currently trading at $50:
 - **Sell 1 XYZ 55 Call at $2.50** ([short call option](../s/short_call_option.md))
 - **Buy 1 XYZ 60 Call at $1.00** (long [call option](../c/call_option.md))
 
+### Profit and loss at expiration
+
+Here \(K_s<K_l\) are the short and long strikes, \(c_s,c_l\) are premiums per share, and \(M\) is the number of shares per contract. At expiration, the position retains its maximum profit up to the short strike. Above the long strike, the short and long intrinsic values differ by the strike width. The calculation assumes a net credit between zero and the strike width. [Options Industry Council](https://www.optionseducation.org/strategies/all-strategies/bear-call-spread-credit-call-spread)
+
+<!-- formula-chart: bear-call-spread-payoff -->
+
+\[ \Pi(S_T)=M\bigl[c_s-c_l-\max(0,S_T-K_s)+\max(0,S_T-K_l)\bigr] \]
+
 ### Max Profit Calculation
-The maximum [profit](../p/profit.md) potential of a Bear Call Spread is limited to the [net premium](../n/net_premium.md) received, which is calculated by subtracting the [premium](../p/premium.md) paid for the long call from the [premium](../p/premium.md) received for the [short call](../s/short_call.md).
 
-\[
-\text{Max [Profit](../p/profit.md)} = \text{[Premium](../p/premium.md) Received from [Short Call](../s/short_call.md)} - \text{[Premium](../p/premium.md) Paid for Long Call}
-\]
+<!-- formula-chart: bear-call-spread-payoff -->
 
-Using the above example:
+\[ \Pi_{\max}=M(c_s-c_l) \]
 
-\[
-\text{Max [Profit](../p/profit.md)} = \$2.50 - \$1.00 = \$1.50 \times 100 \text{ [shares](../s/shares.md)} = \$150
-\]
+<!-- formula-chart: bear-call-spread-payoff -->
 
-### Max Loss Calculation
-The maximum loss is limited to the difference between the strike prices of the two call [options](../o/options.md) minus the [net premium](../n/net_premium.md) received.
+\[ \Pi_{\max}=100(2.50-1.00)=150\,\mathrm{USD} \]
 
-\[
-\text{Max Loss} = (\text{[Strike Price](../s/strike_price.md) of Long Call} - \text{[Strike Price](../s/strike_price.md) of [Short Call](../s/short_call.md)} - \text{[Net Premium](../n/net_premium.md) Received}) \times 100
-\]
+### Maximum loss
 
-Using the same example:
+<!-- formula-chart: bear-call-spread-payoff -->
 
-\[
-\text{Max Loss} = (60 - 55 - 1.50) \times 100 = 3.50 \times 100 = \$350
-\]
+\[ L_{\max}=M(K_l-K_s-c_s+c_l) \]
+
+<!-- formula-chart: bear-call-spread-payoff -->
+
+\[ L_{\max}=100(60-55-2.50+1.00)=350\,\mathrm{USD} \]
 
 ## When to Use a Bear Call Spread
 
@@ -56,17 +58,15 @@ This strategy is best used when:
 
 ## Break-Even Point
 
-The break-even point of a Bear Call Spread is where the net [profit](../p/profit.md) equals zero. This can be calculated by adding the [net premium](../n/net_premium.md) received to the [strike price](../s/strike_price.md) of the [short call option](../s/short_call_option.md).
+<!-- formula-chart: bear-call-spread-payoff -->
 
-\[
-\text{Break-Even Point} = \text{[Strike Price](../s/strike_price.md) of [Short Call](../s/short_call.md)} + \text{[Net Premium](../n/net_premium.md) Received}
-\]
+\[ S_{\mathrm{BE}}=K_s+c_s-c_l \]
 
-For the given example:
+<!-- formula-chart: bear-call-spread-payoff -->
 
-\[
-\text{Break-Even Point} = 55 + 1.50 = 56.50
-\]
+\[ S_{\mathrm{BE}}=55+2.50-1.00=56.50\,\mathrm{USD} \]
+
+{% include formula_chart.html id="bear-call-spread-payoff" %}
 
 ## Advantages and Disadvantages
 

@@ -19,7 +19,11 @@ The U-6 rate encompasses several categories of workers who are often overlooked 
 
 The U-6 rate is calculated using the following formula:
 
-\[ U-6 = \frac{(U + MA + IPT)}{L + MA} \]
+<!-- formula-inputs: {"inputs":{"U":7000,"M":1500,"P":4300,"L":168000},"result_format":"percent"} -->
+
+\[ \text{U-6}=\frac{U+M+P}{L+M} \]
+
+The quotient is displayed as a percentage. [BLS definitions](https://www.bls.gov/cps/definitions.htm)
 
 where:
 - **U**: Number of officially unemployed persons.

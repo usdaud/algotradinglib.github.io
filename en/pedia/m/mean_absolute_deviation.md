@@ -1,16 +1,21 @@
 # Mean Absolute Deviation
 
-Mean Absolute Deviation (MAD), also referred to as Mean Absolute Error (MAE), is a statistical measure used in various fields, including [finance](../f/finance.md), to summarize the [variability](../v/variability.md) or [dispersion](../d/dispersion.md) of a data set. In the context of [algorithmic trading](../a/algorithmic_trading.md), MAD is utilized to evaluate the performance and [risk](../r/risk.md) of [trading algorithms](../t/trading_algorithms.md). This comprehensive analysis covers the definition, calculation, application, and significance of MAD in [algorithmic trading](../a/algorithmic_trading.md).
+Mean absolute deviation (MAD) is a statistical measure of [dispersion](../d/dispersion.md). In [algorithmic trading](../a/algorithmic_trading.md), it can describe the variability of a strategy's returns.
 
 ## Definition
 
-Mean Absolute Deviation is a metric used to quantify the average absolute deviations between each data point in a dataset and a given point of reference (typically the mean or [median](../m/median.md) of the dataset). It contrasts with other measures of [variability](../v/variability.md), such as variance or [standard deviation](../s/standard_deviation.md), by focusing solely on absolute differences, making it [robust](../r/robust.md) to outliers.
+Mean absolute deviation is the average distance from each observation to the arithmetic mean. It measures [variability](../v/variability.md) in the same units as the observations, with each absolute deviation contributing linearly.
 
 ### Formula
 
-The formula to calculate MAD is:
+The inner sum calculates the sample mean. The outer sum totals the absolute deviations from that mean. The example inputs use decimal returns, so 0.02 represents 2%.
 
-\[ MAD = \frac{1}{n} \sum_{i=1}^{n} |X_i - \overline{X}| \]
+<!-- formula-inputs: {"inputs":{"n":10},"series":{"X":[0.02,0.03,0.01,0.04,0.02,0.05,-0.01,0.03,0.04,0.02]},"result_format":"percent"} -->
+
+\[ MAD = \frac{1}{n} \sum_{i=1}^{n} \left|X_i - \frac{\sum_{j=1}^{n} X_j}{n}\right| \]
+
+{% include formula_chart.html id="mean-deviation-a" model="descriptive-statistics" inputs='{"sampleObservations":[2,3,1,4,2,5,-1,3,4,2],"sampleCount":10}' %}
+
 
 Where:
 - \( n \) is the number of observations in the dataset.
@@ -18,7 +23,7 @@ Where:
 - \( \overline{X} \) is the mean (average) of the dataset.
 - \( |X_i - \overline{X}| \) denotes the absolute deviation of each data point from the mean.
 
-Since it focuses on absolute values, MAD provides insights into the typical magnitude of deviations, [offering](../o/offering.md) a clearer picture of [distribution](../d/distribution.md) without being skewed by extreme values.
+Large observations influence the arithmetic mean and can affect the MAD.
 
 ## Calculation Steps
 
@@ -66,8 +71,12 @@ Algorithm B returns:
 To calculate the MAD for each algorithm:
 
 ### Algorithm A
+The individual deviations below are in percentage points.
+
 1. **Compute the Mean**:
-\[ \overline{X} = \frac{2 + 3 + 1 + 4 + 2 + 5 - 1 + 3 + 4 + 2}{10} = \frac{25}{10} = 2.5\% \]
+<!-- formula-chart: mean-deviation-a -->
+
+\[ \overline{X} = \frac{2 + 3 + 1 + 4 + 2 + 5 - 1 + 3 + 4 + 2}{10} \times 1\% = 2.5\% \]
 
 2. **Absolute Deviations**:
  - \( |2 - 2.5| = 0.5 \)
@@ -82,14 +91,23 @@ To calculate the MAD for each algorithm:
  - \( |2 - 2.5| = 0.5 \)
 
 3. **Sum of Absolute Deviations**:
-\[ 0.5 + 0.5 + 1.5 + 1.5 + 0.5 + 2.5 + 3.5 + 0.5 + 1.5 + 0.5 = 13.5 \]
+<!-- formula-chart: mean-deviation-a -->
+
+\[ 0.5 + 0.5 + 1.5 + 1.5 + 0.5 + 2.5 + 3.5 + 0.5 + 1.5 + 0.5 = 13 \]
 
 4. **MAD**:
-\[ \frac{13.5}{10} = 1.35\% \]
+<!-- formula-chart: mean-deviation-a -->
+
+\[ \frac{13}{10} \times 1\% = 1.30\% \]
 
 ### Algorithm B
 1. **Compute the Mean**:
-\[ \overline{X} = \frac{-10 + 12 - 8 + 15 + 11 - 7 + 13 - 9 + 16 + 10}{10} = \frac{43}{10} = 4.3\% \]
+<!-- formula-chart: mean-deviation-b -->
+
+\[ \overline{X} = \frac{-10 + 12 - 8 + 15 + 11 - 7 + 13 - 9 + 16 + 10}{10} \times 1\% = 4.3\% \]
+
+{% include formula_chart.html id="mean-deviation-b" model="descriptive-statistics" inputs='{"sampleObservations":[-10,12,-8,15,11,-7,13,-9,16,10],"sampleCount":10}' %}
+
 
 2. **Absolute Deviations**:
  - \( |-10 - 4.3| = 14.3 \)
@@ -104,12 +122,16 @@ To calculate the MAD for each algorithm:
  - \( |10 - 4.3| = 5.7 \)
 
 3. **Sum of Absolute Deviations**:
+<!-- formula-chart: mean-deviation-b -->
+
 \[ 14.3 + 7.7 + 12.3 + 10.7 + 6.7 + 11.3 + 8.7 + 13.3 + 11.7 + 5.7 = 102.4 \]
 
 4. **MAD**:
-\[ \frac{102.4}{10} = 10.24\% \]
+<!-- formula-chart: mean-deviation-b -->
 
-From this example, it's clear that Algorithm A has a significantly lower MAD (1.35%) compared to Algorithm B (10.24%), indicating more stable and consistent returns.
+\[ \frac{102.4}{10} \times 1\% = 10.24\% \]
+
+The example gives a MAD of 1.30% for Algorithm A and 10.24% for Algorithm B.
 
 ## Advanced Considerations
 

@@ -29,7 +29,7 @@ Here, $100,000 is the initial investment or the [income](../i/income.md) base.
 \[ \text{Annualized [Income](../i/income.md)} = 1.10^4 - 1 = 0.4641 \]
 
 3. Convert this proportion back into a dollar amount if necessary:
-\[ \text{Annualized [Income](../i/income.md) in $} = 0.4641 \times 100,000 = \$46,410 \]
+\[ \text{Annualized income in USD} = 0.4641 \times 100,000 = \$46,410 \]
 
 This means that the annualized [income](../i/income.md) from a quarterly [income](../i/income.md) of $10,000 would be approximately $46,410.
 

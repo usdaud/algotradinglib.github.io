@@ -10,7 +10,9 @@ The effective annual [interest rate](../i/interest_rate.md) is used to standardi
 
 The formula to calculate the Effective Annual [Interest Rate](../i/interest_rate.md) is:
 
-\[ EAR = (1 + \frac{i}{n})^n - 1 \]
+<!-- formula-chart: effective-annual-interest -->
+
+\[ \mathrm{EAR}=\left(1+\frac{i}{n}\right)^n-1 \]
 
 where:
 - \( i \) is the [nominal interest rate](../n/nominal_interest_rate.md).
@@ -25,11 +27,12 @@ To better understand how the EAR is computed, consider a [nominal interest rate]
 
 Plug these values into the EAR formula:
 
-\[ EAR = (1 + \frac{0.12}{12})^{12} - 1 \]
-\[ EAR = (1 + 0.01)^{12} - 1 \]
-\[ EAR = 1.01^{12} - 1 \]
-\[ EAR = 1.126825 - 1 \]
-\[ EAR = 0.126825 \]
+<!-- formula-chart: effective-annual-interest -->
+
+\[ EAR=\left(1+\frac{0.12}{12}\right)^{12}-1 \]
+
+{% include formula_chart.html id="effective-annual-interest" inputs='{"nominalRate":12,"compoundsPerYear":12}' %}
+
 
 So, the effective annual [interest rate](../i/interest_rate.md) (EAR) is approximately 12.68%.
 
@@ -59,11 +62,12 @@ Imagine you have a [savings account](../s/savings_account.md) [offering](../o/of
 - [Nominal interest rate](../n/nominal_interest_rate.md) (i) = 6% or 0.06
 - [Compounding](../c/compounding.md) periods per year (n) = 12
 
-\[ EAR = (1 + \frac{0.06}{12})^{12} - 1 \]
-\[ EAR = (1 + 0.005)^{12} - 1 \]
-\[ EAR = 1.005^{12} - 1 \]
-\[ EAR = 1.061520 - 1 \]
-\[ EAR = 0.06152 \]
+<!-- formula-chart: effective-annual-interest-monthly -->
+
+\[ EAR=\left(1+\frac{0.06}{12}\right)^{12}-1 \]
+
+{% include formula_chart.html id="effective-annual-interest-monthly" model="effective-annual-interest" inputs='{"nominalRate":6,"compoundsPerYear":12}' %}
+
 
 So, the effective annual [interest rate](../i/interest_rate.md) (EAR) here is approximately 6.15%.
 
@@ -74,11 +78,12 @@ Now, consider a different [savings account](../s/savings_account.md) that offers
 - [Nominal interest rate](../n/nominal_interest_rate.md) (i) = 6% or 0.06
 - [Compounding](../c/compounding.md) periods per year (n) = 4
 
-\[ EAR = (1 + \frac{0.06}{4})^4 - 1 \]
-\[ EAR = (1 + 0.015)^{4} - 1 \]
-\[ EAR = 1.015^{4} - 1 \]
-\[ EAR = 1.061362 - 1 \]
-\[ EAR = 0.061362 \]
+<!-- formula-chart: effective-annual-interest-quarterly -->
+
+\[ EAR=\left(1+\frac{0.06}{4}\right)^{4}-1 \]
+
+{% include formula_chart.html id="effective-annual-interest-quarterly" model="effective-annual-interest" inputs='{"nominalRate":6,"compoundsPerYear":4}' %}
+
 
 So, the effective annual [interest rate](../i/interest_rate.md) (EAR) in this case is approximately 6.14%.
 

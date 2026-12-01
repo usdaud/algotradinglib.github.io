@@ -18,7 +18,7 @@ In the domain of [algorithmic trading](../a/algorithmic_trading.md), [quantitati
 **Definition**: CAGR is the mean annual growth rate of an investment over a specified period longer than one year.
 
 **Calculation**:
-\[ \text{CAGR} = \left( \frac{\text{Ending [Value](../v/value.md)}}{\text{Beginning [Value](../v/value.md)}} \right)^\frac{1}{n} - 1 \]
+\[ \text{CAGR} = \left( \frac{\text{Ending Value}}{\text{Beginning Value}} \right)^{\frac{1}{n}} - 1 \]
 
 - \( n \) = number of years.
 

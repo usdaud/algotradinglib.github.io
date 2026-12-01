@@ -14,7 +14,10 @@ Bootstrapping is a method used to derive a zero-coupon [yield curve](../y/yield_
 
 The Vasicek model is one of the earliest and simplest stochastic models for [interest](../i/interest.md) rates. It assumes that [interest](../i/interest.md) rates follow a mean-reverting process, described by the following stochastic differential equation (SDE):
 
+<!-- formula-chart: ornstein-uhlenbeck -->
 \[ dr_t = a(b - r_t)dt + \sigma dW_t \]
+
+{% include formula_chart.html id="ornstein-uhlenbeck" %}
 
 where:
 - \( r_t \) is the short-term [interest rate](../i/interest_rate.md) at time \( t \),
@@ -27,7 +30,10 @@ where:
 
 The CIR model extends the Vasicek model by ensuring that [interest](../i/interest.md) rates remain positive. The stochastic differential equation for the CIR model is:
 
+<!-- formula-chart: cir-short-rate -->
 \[ dr_t = a(b - r_t)dt + \sigma \sqrt{r_t} dW_t \]
+
+{% include formula_chart.html id="cir-short-rate" %}
 
 This model is particularly popular because it prevents negative [interest](../i/interest.md) rates and incorporates [volatility](../v/volatility.md) that depends on the level of [interest](../i/interest.md) rates.
 
@@ -35,7 +41,13 @@ This model is particularly popular because it prevents negative [interest](../i/
 
 The [Hull-White model](../h/hull-white_model.md) is a more flexible extension of the Vasicek model, incorporating time-varying parameters. It is defined by the following SDE:
 
+<!-- formula-chart: hull-white-rate -->
+
 \[ dr_t = \left( \theta(t) - a r_t \right) dt + \sigma dW_t \]
+
+The chart lets the drift intercept vary by year. Enter one volatility value to use the same \(\sigma\) throughout.
+
+{% include formula_chart.html id="hull-white-rate" inputs='{"hwVolatility":[1]}' %}
 
 where \( \theta(t) \) is a time-dependent function. This flexibility allows the model to fit the current [term structure of interest rates](../t/term_structure_of_interest_rates.md) accurately.
 
@@ -43,7 +55,13 @@ where \( \theta(t) \) is a time-dependent function. This flexibility allows the 
 
 The HJM framework focuses on modeling the entire [forward rate](../f/forward_rate.md) curve rather than just the short rate. It is capable of capturing the movement of the entire [yield curve](../y/yield_curve.md) through time rather than just a single instant. The HJM model is defined as:
 
-\[ df(t,T) = \alpha(t,T)dt + \sigma(t,T) dW_t \]
+<!-- formula-chart: hjm-forward-rate -->
+
+\[ df(t,T)=\mu(t,T)dt+\sigma(t,T)dW_t^{\mathbb Q} \]
+
+The example uses one Brownian factor and the HJM drift condition. The selected maturity fixes the forward rate being modeled.
+
+{% include formula_chart.html id="hjm-forward-rate" %}
 
 where \( f(t,T) \) is the [forward rate](../f/forward_rate.md) at time \( t \) for [maturity](../m/maturity.md) \( T \), and \( \alpha(t,T) \) and \( \sigma(t,T) \) are deterministic functions.
 
@@ -51,7 +69,13 @@ where \( f(t,T) \) is the [forward rate](../f/forward_rate.md) at time \( t \) f
 
 The LIBOR [Market](../m/market.md) Model, also known as the Brace-Gatarek-Musiela (BGM) model, is used to model the evolution of LIBOR rates. It is particularly useful for pricing [interest rate](../i/interest_rate.md) [derivatives](../d/derivatives.md), such as caps and floors, since it models the forward rates directly. The dynamics of the BGM model are given by:
 
-\[ dL(t,T) = L(t,T) \left( \mu(t,T) dt + \sigma(t,T) dW_t \right) \]
+<!-- formula-chart: forward-market-model -->
+
+\[ dL_i(t)=L_i(t)\left(\mu_i\,dt+\sum_j\sigma_{ij}\,dW_j(t)\right) \]
+
+This example specifies one forward rate with constant loadings on independent Brownian factors. In its own forward measure the drift is zero.
+
+{% include formula_chart.html id="forward-market-model" %}
 
 where \( L(t,T) \) is the forward [LIBOR rate](../l/libor_rate_analysis.md) at time \( t \) for [maturity](../m/maturity.md) \( T \).
 
@@ -59,7 +83,13 @@ where \( L(t,T) \) is the forward [LIBOR rate](../l/libor_rate_analysis.md) at t
 
 Multifactor models extend single-[factor models](../f/factor_models.md) like Vasicek and CIR by introducing [multiple](../m/multiple.md) sources of [risk](../r/risk.md). These models allow for capturing more complex behaviors of [interest](../i/interest.md) rates. A general multifactor model can be described by:
 
-\[ d\vec{r}_t = \mathbf{a}(\vec{b} - \vec{r}_t)dt + \mathbf{\Sigma} d\vec{W}_t \]
+<!-- formula-chart: two-factor-short-rate -->
+
+\[ dX_{j,t}=a_j(b_j-X_{j,t})\,dt+\sigma_j\,dW_{j,t},\quad d\langle W_1,W_2\rangle_t=\rho\,dt,\quad r_t=X_{1,t}+X_{2,t} \]
+
+{% include formula_chart.html id="two-factor-short-rate" %}
+
+In the editable two-factor example, the short rate is \(r_t=X_{1,t}+X_{2,t}\). Each factor reverts to its own long-run level, and the Brownian shocks have correlation \(\rho\). The chart plots the mean and two percentiles of the sum.
 
 where \( \vec{r}_t \) is a vector of [interest](../i/interest.md) rates, \( \mathbf{a} \) and \( \mathbf{\Sigma} \) are matrices, and \( \vec{W}_t \) is a vector of Wiener processes.
 

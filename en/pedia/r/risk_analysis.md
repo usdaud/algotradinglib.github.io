@@ -36,7 +36,11 @@
 ### Sharpe Ratio
 The [Sharpe Ratio](../s/sharpe_ratio.md) is used to measure the [risk-adjusted return](../r/risk-adjusted_return.md) of an investment. A higher [Sharpe Ratio](../s/sharpe_ratio.md) indicates that a strategy is yielding better returns for its level of [risk](../r/risk.md). The formula is:
 
-\[ \text{[Sharpe Ratio](../s/sharpe_ratio.md)} = \frac{E[R_a - R_f]}{\sigma_a} \]
+<!-- formula-chart: sharpe -->
+
+\[ \text{Sharpe Ratio} = \frac{E[R_a - R_f]}{\sigma_a} \]
+
+{% include formula_chart.html id="sharpe" %}
 
 Where \(E[R_a - R_f]\) is the expected return of the strategy above the risk-free rate, and \(\sigma_a\) is the [standard deviation](../s/standard_deviation.md) of the [excess return](../e/excess_return.md).
 

@@ -8,7 +8,9 @@ Written [premium](../p/premium.md) is calculated as the sum of all premiums on p
 
 **Formula:**
 
-\[ \text{Written [Premium](../p/premium.md)} = \sum \text{Premiums of New and Renewed Policies within the Period} \]
+<!-- formula-inputs: {"inputs":{"n":5},"series":{"P":[1300,900,1600,950,820]}} -->
+
+\[ \mathrm{WP}=\sum_{i=1}^n P_i \]
 
 ## Importance of Written Premium
 

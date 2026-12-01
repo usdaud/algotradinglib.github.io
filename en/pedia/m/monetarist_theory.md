@@ -10,7 +10,7 @@ Monetarist theory argues that variations in the [money supply](../m/money_supply
 
 At the heart of monetarist theory is the [Quantity Theory of Money](../q/quantity_theory_of_money.md) (QTM). This theory is typically expressed with the equation:
 
-\[ MV = PQ \]
+\[ P=\frac{M\cdot V}{Q} \]
 
 Where:
 - \( M \) = [Money supply](../m/money_supply.md)

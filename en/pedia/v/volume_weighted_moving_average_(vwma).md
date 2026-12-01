@@ -2,6 +2,8 @@
 
 The volume weighted moving average is a moving average that weights prices by volume. It gives more influence to periods with higher volume, reflecting stronger participation.
 
+{% include indicator_chart.html id="VolumeWeightedMovingAverage" %}
+
 ## Formula
 VWMA = Sum(Price * Volume) / Sum(Volume) over the lookback period
 

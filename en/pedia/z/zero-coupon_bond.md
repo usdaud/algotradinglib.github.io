@@ -59,7 +59,7 @@ Where:
 - \( n \) = Number of years until [maturity](../m/maturity.md)
 
 For example, if you purchase a zero-coupon [bond](../b/bond.md) for $600 with a [face value](../f/face_value.md) of $1,000 and a [maturity](../m/maturity.md) of 10 years, the YTM would be calculated as follows:
-\[ YTM = \left( \frac{1000}{600} \right)^{\frac{1}{10}} - 1 \approx 0.0515 \text{ or } 5.15\% \]
+\[ YTM = \left( \frac{1000}{600} \right)^{\frac{1}{10}} - 1 \approx 0.0524 \text{ or } 5.24\% \]
 
 ### Conclusion
 

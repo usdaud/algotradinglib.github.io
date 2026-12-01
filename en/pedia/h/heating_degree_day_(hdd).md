@@ -20,9 +20,7 @@ Heating Degree Days are immensely valuable for a variety of stakeholders includi
 
 The basic formula for calculating HDDs for a single day is:
 
-```
-HDD = Base Temperature - Average Daily Temperature
-```
+\[ HDD = \max(0,\text{Base Temperature} - \text{Average Daily Temperature}) \]
 
 If the average daily temperature is above the base temperature, the HDD [value](../v/value.md) is zero, as there is no need for heating.
 

@@ -5,9 +5,8 @@
 ### Определение
 MSE определяется как среднее значение квадратов разностей между прогнозируемыми и фактическими значениями. Математически для набора наблюдений \((y_1, y_2,..., y_n)\) и соответствующих прогнозов \((\hat{y}_1, \hat{y}_2,..., \hat{y}_n)\) MSE определяется как:
 
-\[
-\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
-\]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE}=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2 \]
 
 ### Компоненты
 1. **Фактические значения (\(y_i\))**: Это истинные значения из вашего набора данных.
@@ -41,18 +40,15 @@ MSE определяется как среднее значение квадра
 | День 5 | 104 | 106 |
 
 Для расчета MSE:
-\[
-\text{MSE} = \frac{1}{5} \left[(100-95)^2 + (102-99)^2 + (101-100)^2 + (103-102)^2 + (104-106)^2\right]
-\]
-\[
-\text{MSE} = \frac{1}{5} \left[25 + 9 + 1 + 1 + 4\right]
-\]
-\[
-\text{MSE} = \frac{1}{5} \left[40\right]
-\]
-\[
-\text{MSE} = 8
-\]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE} = \frac{1}{5} \left[(100-95)^2 + (102-99)^2 + (101-100)^2 + (103-102)^2 + (104-106)^2\right] \]
+<!-- formula-chart: forecast-errors -->
+
+\[ \operatorname{MSE} = \frac{1}{5} \left[25 + 9 + 1 + 1 + 4\right] \]
+<!-- formula-chart: forecast-errors -->
+
+\[ \operatorname{MSE} = \frac{1}{5} \left[40\right] \]
+\(\text{MSE} = 8\)
 
 Таким образом, MSE для этого простого примера равен 8.
 
@@ -65,15 +61,15 @@ MSE определяется как среднее значение квадра
 Хотя MSE является широко используемой метрикой, это не единственная. Некоторые другие распространенные метрики оценки включают:
 
 1. **Средняя абсолютная ошибка (MAE)**:
- \[
- \text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|
- \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|y_i-\hat y_i\right| \]
  MAE менее чувствительна к большим ошибкам по сравнению с MSE.
 
 2. **Корень средней квадратичной ошибки (RMSE)**:
- \[
- \text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}
- \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2} \]
+
+{% include formula_chart.html id="forecast-errors" inputs='{"forecastActuals":[100,102,101,103,104],"forecastEstimates":[95,99,100,102,106],"forecastCount":5}' %}
  RMSE является квадратным корнем из MSE и выражается в тех же единицах, что и исходные данные.
 
 3. **R-квадрат (\(R^2\))**:

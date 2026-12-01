@@ -5,11 +5,16 @@ The 4-Period [Relative Strength](../r/relative_strength.md) [Index](../i/index_i
 ## Calculation of RSI
 The RSI is calculated using the following formula:
 
-\[ RSI = 100 - \left( \frac{100}{1 + RS} \right) \]
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
 
 where RS ([Relative Strength](../r/relative_strength.md)) is the average of 'N' days' up closes divided by the average of 'N' days' down closes, with 'N' being the period specified, which is four days in the context of a 4-period RSI.
 
-\[ RS = \frac{\text{Average [Gain](../g/gain.md)}}{\text{Average Loss}} \]
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
+
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
+
+{% include indicator_chart.html id="rsi" length="4" %}
 
 ### Steps to Calculate RSI
 1. Determine the average [gain](../g/gain.md) and average loss over the specified period.
@@ -21,32 +26,15 @@ where RS ([Relative Strength](../r/relative_strength.md)) is the average of 'N' 
 5. Plug RS into the RSI formula to get the current RSI.
 
 ### Example Calculation
-Assume the following closing prices over a 4-day period:
-- Day 1: 150
-- Day 2: 155
-- Day 3: 153
-- Day 4: 160
 
-**Step-by-Step Calculation:**
+The initial RSI uses 4 price changes \(d_i\) from 5 closing prices. Closing prices in the example are 150, 150, 155, 153, 160. The starting close equals the first close in the period, so the first price change is zero.
 
-1. Calculate the daily changes:
- - Day 2: 155 - 150 = +5 ([gain](../g/gain.md))
- - Day 3: 153 - 155 = -2 (loss)
- - Day 4: 160 - 153 = +7 ([gain](../g/gain.md))
+<!-- formula-inputs: {"inputs":{"n":4},"series":{"d":[0,5,-2,7]}} -->
+\[ RSI_{0} = 100 \cdot \frac{\sum_{i=1}^{n} \max(d_i, 0)}{\sum_{i=1}^{n} |d_i|} \]
 
-2. Calculate average [gain](../g/gain.md) and loss:
- - Average [Gain](../g/gain.md) = (5 + 7) / 4 = 3 (using only days with gains)
- - Average Loss = 2 / 4 = 0.5 (using only days with losses)
+The price changes are \(0, 5, -2, 7\). Gains total 12 and the magnitudes of losses total 2. The mean gain is \(12/4\) and the mean loss is \(2/4\).
 
-3. Calculate RS:
- - RS = 3 / 0.5 = 6
-
-4. Calculate RSI:
- - RSI = 100 - (100 / (1 + 6))
- - RSI = 100 - (100 / 7)
- - RSI = 100 - 14.29 ≈ 85.71
-
-The RSI for these 4 periods is approximately 85.71, which indicates that the stock might be [overbought](../o/overbought.md).
+Substitution gives \(RSI_{0} = 100 \cdot \frac{12}{12 + 2} \approx 85.71\).
 
 ## Interpretation of RSI
 Generally, an RSI above 70 indicates that a [security](../s/security.md) is becoming [overbought](../o/overbought.md) or [overvalued](../o/overvalued.md), which may signal a [trend reversal](../t/trend_reversal.md) or corrective [pullback](../p/pullback.md) in price. Conversely, an RSI below 30 suggests that a [security](../s/security.md) may be [oversold](../o/oversold.md) or [undervalued](../u/undervalued.md), which may signal a [trend reversal](../t/trend_reversal.md) or corrective [rally](../r/rally.md).

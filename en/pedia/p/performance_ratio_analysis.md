@@ -46,9 +46,11 @@ Performance [ratio analysis](../r/ratio_analysis.md) is an essential aspect of [
 
 6. **[Omega](../o/omega.md) Ratio**
  The [Omega](../o/omega.md) Ratio provides a holistic view of an investment's performance by considering all moments of the [return](../r/return.md) [distribution](../d/distribution.md). It is calculated as:
- \[
- \text{[Omega](../o/omega.md) Ratio} = \frac{\int_\tau^\infty [1 - F(x)] \, dx}{\int_{-\infty}^\tau F(x) \, dx}
- \]
+<!-- formula-chart: partial-performance-ratios -->
+
+\[ \Omega(\tau)=\frac{\int_\tau^\infty[1-F(x)]\,dx}{\int_{-\infty}^{\tau}F(x)\,dx}=\frac{\mathbb E[(R-\tau)_+]}{\mathbb E[(\tau-R)_+]} \]
+
+{% include formula_chart.html id="partial-performance-ratios" %}
  where \( \tau \) is the threshold [return](../r/return.md) level, and \( F(x) \) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of returns.
  - **Significance**: Incorporates both the magnitude and frequency of returns above a certain threshold, providing a more comprehensive measure of performance.
  - **Application**: Utilized to assess strategies with non-normal [return](../r/return.md) distributions or where higher moments like [skewness and kurtosis](../s/skewness_and_kurtosis.md) are significant.

@@ -10,7 +10,9 @@
 
 Формула для расчета эффективной годовой процентной ставки:
 
-\[ EAR = (1 + \frac{i}{n})^n - 1 \]
+<!-- formula-chart: effective-annual-interest -->
+
+\[ \mathrm{EAR}=\left(1+\frac{i}{n}\right)^n-1 \]
 
 где:
 - \( i \) - номинальная процентная ставка.
@@ -25,11 +27,12 @@
 
 Подставьте эти значения в формулу EAR:
 
-\[ EAR = (1 + \frac{0.12}{12})^{12} - 1 \]
-\[ EAR = (1 + 0.01)^{12} - 1 \]
-\[ EAR = 1.01^{12} - 1 \]
-\[ EAR = 1.126825 - 1 \]
-\[ EAR = 0.126825 \]
+<!-- formula-chart: effective-annual-interest -->
+
+\[ EAR=\left(1+\frac{0.12}{12}\right)^{12}-1 \]
+
+{% include formula_chart.html id="effective-annual-interest" inputs='{"nominalRate":12,"compoundsPerYear":12}' %}
+
 
 Таким образом, эффективная годовая процентная ставка (EAR) составляет приблизительно 12.68%.
 
@@ -59,11 +62,12 @@ APR (годовая процентная ставка) и EAR использую
 - Номинальная процентная ставка (i) = 6% или 0.06
 - Периоды начисления в год (n) = 12
 
-\[ EAR = (1 + \frac{0.06}{12})^{12} - 1 \]
-\[ EAR = (1 + 0.005)^{12} - 1 \]
-\[ EAR = 1.005^{12} - 1 \]
-\[ EAR = 1.061520 - 1 \]
-\[ EAR = 0.06152 \]
+<!-- formula-chart: effective-annual-interest-monthly -->
+
+\[ EAR=\left(1+\frac{0.06}{12}\right)^{12}-1 \]
+
+{% include formula_chart.html id="effective-annual-interest-monthly" model="effective-annual-interest" inputs='{"nominalRate":6,"compoundsPerYear":12}' %}
+
 
 Таким образом, эффективная годовая процентная ставка (EAR) здесь составляет приблизительно 6.15%.
 
@@ -74,11 +78,12 @@ APR (годовая процентная ставка) и EAR использую
 - Номинальная процентная ставка (i) = 6% или 0.06
 - Периоды начисления в год (n) = 4
 
-\[ EAR = (1 + \frac{0.06}{4})^4 - 1 \]
-\[ EAR = (1 + 0.015)^{4} - 1 \]
-\[ EAR = 1.015^{4} - 1 \]
-\[ EAR = 1.061362 - 1 \]
-\[ EAR = 0.061362 \]
+<!-- formula-chart: effective-annual-interest-quarterly -->
+
+\[ EAR=\left(1+\frac{0.06}{4}\right)^{4}-1 \]
+
+{% include formula_chart.html id="effective-annual-interest-quarterly" model="effective-annual-interest" inputs='{"nominalRate":6,"compoundsPerYear":4}' %}
+
 
 Таким образом, эффективная годовая процентная ставка (EAR) в этом случае составляет приблизительно 6.14%.
 

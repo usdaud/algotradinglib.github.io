@@ -28,7 +28,7 @@ A stock [index](../i/index_instrument.md) measures the [value](../v/value.md) of
 
 The price of an [index](../i/index_instrument.md) [futures contract](../f/futures_contract.md) is typically determined by the following formula:
 
-\[ \text{Futures Price} = \text{[Spot Price](../s/spot_price.md)} \times e^{(r-d)T} \]
+\[ \text{Futures Price} = \text{[Spot Price](../s/spot_price.md)} \times \exp((r-d) \times T) \]
 
 Where:
 

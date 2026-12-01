@@ -46,7 +46,9 @@ The [underwriting](../u/underwriting.md) spread is calculated as a percentage of
 
 For instance, if the public [offering price](../o/offering_price.md) is $100 per share, and the purchase price is $95 per share, the [underwriting](../u/underwriting.md) spread would be:
 
-\[ \text{Spread} = \frac{100 - 95}{100} \times 100 = 5\% \]
+<!-- formula-inputs: {"inputs":{"P":100,"S":95},"result_format":"percent"} -->
+
+\[ s=(P-S)/P \]
 
 ## Significance of Underwriting Spread
 

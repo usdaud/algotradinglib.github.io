@@ -4,51 +4,41 @@ The X-[Normal Distribution](../n/normal_distribution_in_trading.md), often refer
 
 ## Mathematical Formulation
 
-The X-[Normal Distribution](../n/normal_distribution_in_trading.md) is described using a transformation of a normal variate. The transformation involves parameters that control [skewness and kurtosis](../s/skewness_and_kurtosis.md), making it flexible enough to model a variety of shapes for [probability distributions](../p/probability_distributions_in_trading.md).
+The Johnson SU family transforms a standard normal variable \(Z\). The shape parameters are \(\gamma\) and \(\delta\). The location is \(\xi\) and the scale is \(\lambda\).
 
-The X-[Normal Distribution](../n/normal_distribution_in_trading.md) \(Y\) can be defined using a normal variate \(Z\):
+<!-- formula-chart: johnson-su-distribution -->
 
-\[ Y = \gamma + \delta \sinh\left(\frac{Z - \xi}{\[lambda](../l/lambda.md)}\right) \]
-
-where:
-- \(\[gamma](../g/gamma.md)\) and \(\[delta](../d/delta.md)\) are shape parameters,
-- \(\xi\) is a location parameter,
-- \(\[lambda](../l/lambda.md)\) is a scale parameter,
-- \(Z\) is a standard normal variable.
+\[ Y=\xi+\lambda\sinh\left(\frac{Z-\gamma}{\delta}\right),\qquad Z\sim\mathcal N(0,1),\quad\delta>0,\ \lambda>0 \]
 
 ### Probability Density Function (PDF)
 
-The [probability density function](../p/probability_density_function.md) of the X-[Normal Distribution](../n/normal_distribution_in_trading.md) is given by:
+The density follows from the derivative of the inverse transformation. The standard normal density is \(\phi\).
 
-\[ f(y|\gamma, \delta, \xi, \[lambda](../l/lambda.md)) = \frac{\[delta](../d/delta.md)}{\sqrt{2\pi}} \frac{\exp\left(-\frac{1}{2} \left(\frac{\left(\sinh^{-1}\left(\frac{y - \xi}{\[delta](../d/delta.md)}\right) - \[gamma](../g/gamma.md)\right)}{\[lambda](../l/lambda.md)}\right)^2\right)}{\sqrt{1 + \left(\frac{y - \xi}{\[delta](../d/delta.md)}\right)^2}} \]
+<!-- formula-chart: johnson-su-distribution -->
 
-where \(\sinh^{-1}\) is the inverse hyperbolic sine function.
+\[ z=\frac{y-\xi}{\lambda},\qquad f_Y(y)=\frac{\delta}{\lambda\sqrt{1+z^2}}\,\phi\bigl(\gamma+\delta\operatorname{arsinh}(z)\bigr) \]
 
 ### Cumulative Distribution Function (CDF)
 
-The [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the X-[Normal Distribution](../n/normal_distribution_in_trading.md) cannot be expressed in a closed form and typically needs to be evaluated numerically. However, it is based on the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the [normal distribution](../n/normal_distribution_in_trading.md), \(\Phi(z)\):
+Since the transformation is increasing, evaluate the standard normal CDF \(\Phi\) at the inverse transform of \(y\).
 
-\[ F(y|\gamma, \delta, \xi, \[lambda](../l/lambda.md)) = \Phi\left(\frac{\sinh^{-1}\left(\frac{y - \xi}{\[delta](../d/delta.md)}\right) - \[gamma](../g/gamma.md)}{\[lambda](../l/lambda.md)}\right) \]
+<!-- formula-chart: johnson-su-distribution -->
 
-### Moments
+\[ F_Y(y)=\Phi\bigl(\gamma+\delta\operatorname{arsinh}(z)\bigr) \]
 
-The moments of the X-[Normal Distribution](../n/normal_distribution_in_trading.md) are complex functions of its parameters. Nevertheless, the mean (\(\mu\)), variance (\(\sigma^2\)), [skewness](../s/skewness.md) (\(\gamma_1\)), and [kurtosis](../k/kurtosis.md) (\(\beta_2\)) can be computed numerically.
+### Mean and variance
 
-#### Mean
+The mean and variance follow from the exponential moments of a normal variable.
 
-The mean is given by:
+<!-- formula-chart: johnson-su-distribution -->
 
-\[ \mu = \int_{-\infty}^{\infty} y \cdot f(y|\gamma, \delta, \xi, \[lambda](../l/lambda.md)) \, dy \]
+\[ a=-\gamma/\delta,\qquad w=e^{1/\delta^2},\qquad \mathbf E[Y]=\xi+\lambda\sqrt w\,\sinh(a) \]
 
-#### Variance
+<!-- formula-chart: johnson-su-distribution -->
 
-The variance is given by:
+\[ \operatorname{Var}(Y)=\frac{\lambda^2}{2}(w-1)\bigl[w\cosh(2a)+1\bigr] \]
 
-\[ \sigma^2 = \int_{-\infty}^{\infty} (y - \mu)^2 \cdot f(y|\gamma, \delta, \xi, \[lambda](../l/lambda.md)) \, dy \]
-
-#### Skewness and Kurtosis
-
-The [skewness and kurtosis](../s/skewness_and_kurtosis.md) are derived from higher-[order](../o/order.md) moments but are generally more complicated to express in closed form. These moments indicate how the [distribution](../d/distribution.md) deviates from the [normal distribution](../n/normal_distribution_in_trading.md) in terms of asymmetry and tail heaviness.
+{% include formula_chart.html id="johnson-su-distribution" %}
 
 ## Applications in Algorithmic Trading
 

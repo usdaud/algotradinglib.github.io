@@ -39,8 +39,15 @@ Let's assume that ABC Corp and XYZ Ltd enter into an NDS contract with the follo
 - Fixing Date: December 1.
 - Settlement Date: December 5.
 
-On December 1, the observed [exchange rate](../e/exchange_rate.md) is 76 INR/USD (fixing rate). The difference between the fixing rate and the NDS rate is 1 INR/USD. Therefore, ABC Corp would pay XYZ Ltd:
-\[ \frac{10,000,000 \text{ INR}}{76 \text{ INR/USD}} - \frac{10,000,000 \text{ INR}}{75 \text{ INR/USD}} = 131,578.95 \text{ USD} \]
+The example shows one principal settlement. ABC receives the USD equivalent at the fixing rate and pays the USD equivalent at the contract rate. Both quotes are INR per USD. The December 1 fixing is 76 INR/USD.
+
+<!-- formula-inputs: {"inputs":{"INR notional":10000000,"Fixing rate (INR/USD)":76,"Contract rate (INR/USD)":75}} -->
+
+\[ \text{ABC net receipt (USD)} = \frac{\text{INR notional}}{\text{Fixing rate (INR/USD)}} - \frac{\text{INR notional}}{\text{Contract rate (INR/USD)}} \]
+
+\[ \text{ABC net receipt (USD)}=\frac{10,000,000\text{ INR}}{76\text{ INR/USD}}-\frac{10,000,000\text{ INR}}{75\text{ INR/USD}}\approx-1,754.39\text{ USD} \]
+
+A negative net receipt means ABC pays. The USD payment to XYZ is 1,754.39 on December 5. [ISDA cash settlement convention](https://www.isda.org/a/bPYTE/ISDA-Legal-Guidelines-for-Smart-Derivatives-Contracts-FX.pdf#page=18)
 
 ## Applications and Use Cases
 

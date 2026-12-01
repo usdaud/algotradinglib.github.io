@@ -2,11 +2,15 @@
 
 The 7-day moving average is a technical [indicator](../i/indicator.md) commonly used in [algorithmic trading](../a/algorithmic_trading.md) to smooth out short-term fluctuations and highlight longer-term trends in price data. As a widely utilized tool, it helps traders and analysts make more informed decisions by filtering out the "[noise](../n/noise.md)" from random price movements, thereby providing a clearer view of the [underlying](../u/underlying.md) price trajectory.
 
+{% include indicator_chart.html id="sma" length="7" %}
+
 #### Definition
 
 A 7-day moving average is calculated by taking the [arithmetic mean](../a/arithmetic_mean.md) of a set of prices over the last seven days. This implies that each point on the moving average line is the average of the closing prices of the past seven days.
 
-\[ \text{7-Day MA} = \frac{P_1 + P_2 + P_3 + \ldots + P_7}{7} \]
+<!-- formula-chart: sma -->
+
+\[ \mathrm{SMA}_{7,t}=\frac17\sum_{j=0}^6P_{t-j} \]
 
 where \( P_1, P_2, \ldots, P_7 \) are the closing prices of the last seven days.
 
@@ -33,11 +37,17 @@ To understand how the 7-day moving average is calculated, imagine you have a tab
 
 To find the 7-day moving average for day 7:
 
-\[ \text{7-Day MA (Day 7)} = \frac{100 + 102 + 104 + 103 + 107 + 110 + 113}{7} = \frac{739}{7} = 105.57 \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{7-Day MA (Day 7)} = \frac{100 + 102 + 104 + 103 + 107 + 110 + 113}{7} = \frac{739}{7} \approx 105.57 \]
 
 For day 8:
 
-\[ \text{7-Day MA (Day 8)} = \frac{102 + 104 + 103 + 107 + 110 + 113 + 115}{7} = \frac{754}{7} = 107.71 \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{7-Day MA (Day 8)} = \frac{102 + 104 + 103 + 107 + 110 + 113 + 115}{7} = \frac{754}{7} \approx 107.71 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[100,102,104,103,107,110,113,115],"sampleAverageLength":7,"sampleAverageKind":"sampleSimpleAverage","observationNumber":8}' %}
 
 This process is repeated for each subsequent day to produce a smooth curve that traders can analyze.
 

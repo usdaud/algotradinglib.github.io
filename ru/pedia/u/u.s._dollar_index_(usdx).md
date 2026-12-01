@@ -19,7 +19,11 @@
 
 USDX рассчитывается с использованием взвешенного среднего геометрического обменных курсов включенных валют. Формула для расчета индекса доллара США:
 
-\[ USDX = 50.14348112 \times (EUR/USD)^{-0.576} \times (USD/JPY)^{0.136} \times (GBP/USD)^{-0.119} \times (USD/CAD)^{0.091} \times (USD/SEK)^{0.042} \times (USD/CHF)^{0.036} \]
+<!-- formula-inputs: {"inputs":{"EUR/USD":1.1,"USD/JPY":150,"GBP/USD":1.26,"USD/CAD":1.35,"USD/SEK":10.5,"USD/CHF":0.9}} -->
+
+\[ \mathrm{USDX}=50.14348112 \times \text{EUR/USD}^{-0.576} \times \text{USD/JPY}^{0.136} \times \text{GBP/USD}^{-0.119} \times \text{USD/CAD}^{0.091} \times \text{USD/SEK}^{0.042} \times \text{USD/CHF}^{0.036} \]
+
+Введите положительные курсы в указанном направлении валютной пары. [Методика индекса ICE](https://www.ice.com/publicdocs/data/ICE_FX_Indexes_Methodology.pdf)
 
 В этой формуле:
 - Константа 50.14348112 является масштабирующим коэффициентом, используемым для нормализации индекса к базовому значению 100.

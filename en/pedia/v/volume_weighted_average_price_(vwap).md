@@ -20,7 +20,13 @@ For algorithmic traders, VWAP serves as a critical [benchmark](../b/benchmark.md
 
 The VWAP is calculated using the following formula:
 
-\[ VWAP = \frac{\sum (Price \times [Volume](../v/volume.md))}{\sum [Volume](../v/volume.md)} \]
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Here \(s\) is the start of the session. For exact trade VWAP, each price is a trade price and each volume is the corresponding trade size. The candle example uses the typical price (high + low + close) / 3. [VWAP calculation](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
 
 Where:
 - \( Price \) is the price at which each [trade](../t/trade.md) occurred.
@@ -62,7 +68,12 @@ Let's consider a simplified example with a [security](../s/security.md) trading 
  - Total [Volume](../v/volume.md): \( 200 + 150 + 300 + 100 + 250 = 1000 \)
 
 3. **VWAP Calculation**:
- - \( VWAP = \frac{102,050}{1000} = 102.05 \)
+
+<!-- formula-chart: vwap-sample -->
+
+\[\mathrm{VWAP}=\frac{102\,050}{1000}=102.05\]
+
+{% include formula_chart.html id="vwap-sample" %}
 
 The VWAP for this five-minute period is $102.05.
 

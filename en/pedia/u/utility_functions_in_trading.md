@@ -19,32 +19,43 @@ Several forms of [utility](../u/utility.md) functions can be used in trading, ea
 ### 1. Linear Utility Functions
 
 A linear [utility](../u/utility.md) function represents a [risk](../r/risk.md)-[neutral](../n/neutral.md) perspective, where the [investor](../i/investor.md) is indifferent to [risk](../r/risk.md). The [utility](../u/utility.md) derived from an outcome increases linearly with the [return](../r/return.md):
+<!-- formula-chart: wealth-utility-curve -->
 \[ U(x) = ax + b \]
 where \( a \) and \( b \) are constants.
 
 ### 2. Quadratic Utility Functions
 
 Quadratic [utility](../u/utility.md) functions are used for modeling [risk-averse](../r/risk-averse.md) behavior, where investors prefer certain outcomes over uncertain ones, even with the same [expected return](../e/expected_return.md):
+<!-- formula-chart: wealth-utility-curve -->
 \[ U(x) = ax - bx^2 \]
 where \( a \) and \( b \) are constants.
 
 ### 3. Exponential Utility Functions
 
 Exponential [utility](../u/utility.md) functions are suitable for strongly [risk-averse](../r/risk-averse.md) investors and are represented as:
+<!-- formula-chart: wealth-utility-curve -->
 \[ U(x) = 1 - e^{-ax} \]
 where \( a \) is a [risk](../r/risk.md)-aversion parameter. They capture diminishing [marginal utility](../m/marginal_utility.md) of [wealth](../w/wealth.md), meaning that each additional unit of [wealth](../w/wealth.md) provides less added [utility](../u/utility.md) than the previous one.
 
 ### 4. Logarithmic Utility Functions
 
 Logarithmic [utility](../u/utility.md) functions are another common form, representing an intermediate level of [risk](../r/risk.md) aversion:
+<!-- formula-chart: wealth-utility-curve -->
 \[ U(x) = \log(x) \]
 They provide a balance between avoiding [risk](../r/risk.md) and seeking high returns.
 
 ### 5. Power Utility Functions
 
 Power [utility](../u/utility.md) functions generalize the logarithmic form and can represent various degrees of [risk](../r/risk.md) preference:
-\[ U(x) = x^{1-a} \]
+<!-- formula-chart: wealth-utility-curve -->
+\[ U(x) = \frac{x^{1-\gamma}-1}{1-\gamma}\quad (x>0,\ \gamma\ne1) \]
 where \( a \) is a constant. For \( a = 1 \), it becomes a logarithmic [utility](../u/utility.md) function.
+
+The parameter \(\gamma\) is relative risk aversion. At \(\gamma=1\), the formula has the limit \(\ln(x)\) for positive wealth.
+
+With \(b>0\), the quadratic is concave. It increases only for wealth below \(a/(2b)\), where marginal utility remains positive.
+
+{% include formula_chart.html id="wealth-utility-curve" %}
 
 ## Applications in Trading
 
@@ -90,11 +101,14 @@ Parameters such as [risk](../r/risk.md) aversion levels need to be estimated eff
 
 Consider an [algorithmic trading](../a/algorithmic_trading.md) strategy for a [portfolio manager](../p/portfolio_manager.md) with a high level of [risk](../r/risk.md) aversion. An exponential [utility](../u/utility.md) function might be appropriate. The manager’s objective is to maximize growth while minimizing the [risk](../r/risk.md). Here’s how the [utility](../u/utility.md) function can be applied:
 
+<!-- formula-chart: utility-exponential-example -->
 \[ U(x) = 1 - e^{-0.5x} \]
 
 This function portrays decreasing [marginal utility](../m/marginal_utility.md) with increasing returns, indicating high [risk](../r/risk.md) aversion. The algorithm uses this [utility](../u/utility.md) function to evaluate [trade](../t/trade.md)-off decisions between potential returns and associated risks.
 
 When backtested, the algorithm compares portfolio returns with this [utility](../u/utility.md) function, adjusting the strategy parameters to maximize the [utility](../u/utility.md) rather than just raw returns. Metrics such as the [Sharpe ratio](../s/sharpe_ratio.md), which balances [return](../r/return.md) and [volatility](../v/volatility.md), might also be integrated into the [utility](../u/utility.md) calculation to provide a comprehensive [risk](../r/risk.md)-adjusted performance measure.
+
+{% include formula_chart.html id="utility-exponential-example" model="wealth-utility-curve" inputs='{"utilityKind":"utilityExponential","utilityA":0.5,"utilityWealth":2}' %}
 
 ## Conclusion
 

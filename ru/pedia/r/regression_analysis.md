@@ -8,7 +8,10 @@
 
 Линейная регрессия — это простейшая форма регрессионного анализа, которая моделирует взаимосвязь между зависимой переменной и одной или несколькими независимыми переменными с использованием линейного уравнения. Общая форма уравнения:
 
+<!-- formula-chart: multiple-linear-fit -->
 \[ Y_i = \beta_0 + \beta_1X_{i1} + \beta_2X_{i2} + \cdots + \beta_pX_{ip} + \varepsilon_i \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Где:
 
@@ -34,7 +37,11 @@ MLR особенно полезна при моделировании более
 
 Полиномиальная регрессия моделирует взаимосвязь между зависимой и независимыми переменными как полином n-й степени. Это позволяет учитывать нелинейные взаимосвязи.
 
+<!-- formula-chart: polynomial-regression -->
+
 \[ Y_i = \beta_0 + \beta_1X_{i1} + \beta_2X_{i1}^2 + \cdots + \beta_pX_{i1}^p + \varepsilon_i \]
+
+{% include formula_chart.html id="polynomial-regression" %}
 
 #### Применение в торговле
 
@@ -44,7 +51,11 @@ MLR особенно полезна при моделировании более
 
 Логистическая регрессия используется, когда зависимая переменная является бинарной (например, купить/продать, вверх/вниз). Она моделирует вероятность того, что данная входная точка принадлежит определенному классу.
 
-\[ \text{logit}(P) = \log \left( \frac{P}{1-P} \right) = \beta_0 + \beta_1X_{i1} + \beta_2X_{i2} + \cdots + \beta_pX_{ip} \]
+<!-- formula-chart: logistic-regression -->
+
+\[ \operatorname{logit}(p)=\ln\!\left(\frac{p}{1-p}\right)=\eta,\qquad \eta=\beta_0+\sum_{j=1}^{m}\beta_j\cdot x_j \]
+
+{% include formula_chart.html id="logistic-regression" %}
 
 #### Применение в торговле
 
@@ -54,8 +65,15 @@ MLR особенно полезна при моделировании более
 
 Ридж и Лассо регрессия — это техники, используемые для предотвращения переобучения в регрессионных моделях через регуляризацию. Ридж регрессия добавляет штраф, равный квадрату величины коэффициентов, в то время как Лассо добавляет штраф, равный абсолютному значению величины коэффициентов.
 
-\[ \text{Ридж:} \quad \sum_{i=1}^n \left( y_i - \beta_0 - \sum_{j=1}^p \beta_jx_{ij} \right)^2 + \lambda \sum_{j=1}^p \beta_j^2 \]
-\[ \text{Лассо:} \quad \sum_{i=1}^n \left( y_i - \beta_0 - \sum_{j=1}^p \beta_jx_{ij} \right)^2 + \lambda \sum_{j=1}^p |\beta_j| \]
+<!-- formula-chart: ridge-linear-fit -->
+\[ \min_{\beta_0,\ldots,\beta_p}\left[\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j\cdot x_{ij}\right)^2+\lambda\cdot\sum_{j=1}^{p}\beta_j^2\right] \]
+
+{% include formula_chart.html id="ridge-linear-fit" %}
+
+<!-- formula-chart: lasso-linear-fit -->
+\[ \min_{\beta_0,\ldots,\beta_p}\left[\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j\cdot x_{ij}\right)^2+\lambda\cdot\sum_{j=1}^{p}|\beta_j|\right] \]
+
+{% include formula_chart.html id="lasso-linear-fit" %}
 
 #### Применение в торговле
 

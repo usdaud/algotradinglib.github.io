@@ -16,9 +16,12 @@ The goal of [utility](../u/utility.md) maximization in this field is to program 
 
 Expected [Utility Theory](../u/utility_theory_in_trading.md) (EUT) serves as the theoretical [basis](../b/basis.md) for [utility](../u/utility.md) maximization. EUT proposes that when faced with various probabilistic outcomes, a rational agent [will](../w/will.md) choose the outcome that maximizes their [expected utility](../e/expected_utility.md). Mathematically, if there are [multiple](../m/multiple.md) potential scenarios each with a probability \( p_i \) and a payoff \( x_i \), the [expected utility](../e/expected_utility.md) \( EU \) is given by:
 
+<!-- formula-chart: expected-utility-lottery -->
 \[ EU = \sum_{i} p_i \cdot U(x_i) \]
 
 where \( U(x_i) \) represents the [utility](../u/utility.md) of outcome \( x_i \).
+
+{% include formula_chart.html id="expected-utility-lottery" %}
 
 ### Utility Function
 
@@ -26,15 +29,22 @@ A [utility](../u/utility.md) function, \( U(x) \), maps the level of [wealth](..
 
 - **Linear [Utility](../u/utility.md) Function:** Assumes that [utility](../u/utility.md) changes at a constant rate with [wealth](../w/wealth.md). Suitable for [risk](../r/risk.md)-[neutral](../n/neutral.md) investors.
 
+ <!-- formula-chart: wealth-utility-curve -->
  \[ U(x) = ax + b \]
 
 - **Quadratic [Utility](../u/utility.md) Function:** Reflects [risk](../r/risk.md) aversion or preference for [diversification](../d/diversification.md).
 
+ <!-- formula-chart: wealth-utility-curve -->
  \[ U(x) = ax - bx^2 \]
 
 - **Logarithmic [Utility](../u/utility.md) Function:** Often used for modeling proportional [risk](../r/risk.md) aversion over a wide [range](../r/range.md) of [wealth](../w/wealth.md) levels.
 
+ <!-- formula-chart: wealth-utility-curve -->
  \[ U(x) = \log(x) \]
+
+With \(b>0\), the quadratic is concave. It increases only for wealth below \(a/(2b)\), where marginal utility remains positive.
+
+{% include formula_chart.html id="wealth-utility-curve" %}
 
 ### Risk Aversion
 

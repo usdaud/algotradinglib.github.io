@@ -7,9 +7,13 @@ Key Stochastic Process Models in [Algorithmic Trading](../a/algorithmic_trading.
 
 1. **[Geometric Brownian Motion](../g/geometric_brownian_motion.md) (GBM)**
  - [Geometric Brownian Motion](../g/geometric_brownian_motion.md) is perhaps the most well-known stochastic model used in [finance](../f/finance.md), particularly in the Black-Scholes-[Merton model](../m/merton_model.md) for option pricing. It is defined by the stochastic differential equation (SDE):
+<!-- formula-chart: geometric-brownian-motion -->
  \[
  dS_t = \mu S_t dt + \sigma S_t dW_t
  \]
+
+{% include formula_chart.html id="geometric-brownian-motion" %}
+
  where \(S_t\) is the [asset](../a/asset.md) price at time \(t\), \(\mu\) is the drift, \(\sigma\) is the [volatility](../v/volatility.md), and \(W_t\) is a Wiener process (also known as Brownian motion).
 
  - **Applications**:
@@ -18,9 +22,13 @@ Key Stochastic Process Models in [Algorithmic Trading](../a/algorithmic_trading.
 
 2. **Mean Reverting Models (Ornstein-Uhlenbeck Process)**
  - The Ornstein-Uhlenbeck process is a type of mean-reverting stochastic process, often used to model [interest](../i/interest.md) rates and [commodity](../c/commodity.md) prices. It is defined by the SDE:
+<!-- formula-chart: ornstein-uhlenbeck -->
  \[
  dx_t = \[theta](../t/theta.md) (\mu - x_t) dt + \sigma dW_t
  \]
+
+{% include formula_chart.html id="ornstein-uhlenbeck" %}
+
  where \(x_t\) is the variable of [interest](../i/interest.md), \(\[theta](../t/theta.md)\) is the rate of reversion, \(\mu\) is the long-term mean, and \(\sigma\) is the [volatility](../v/volatility.md).
 
  - **Applications**:
@@ -29,9 +37,11 @@ Key Stochastic Process Models in [Algorithmic Trading](../a/algorithmic_trading.
 
 3. **Jump-Diffusion Models**
  - Jump-diffusion models extend GBM by incorporating sudden jumps in [asset](../a/asset.md) prices, addressing the limitation of continuous models in capturing [market](../m/market.md) realities such as crashes or rallies. An example is the Merton Jump-Diffusion model:
- \[
- dS_t = \mu S_t dt + \sigma S_t dW_t + J_t dN_t
- \]
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ \frac{dS_t}{S_{t^-}}=(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+(Y_t-1)\,dN_t,\qquad\kappa=\mathbb E[Y_t-1] \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
  where \(J_t\) represents the jump size and \(N_t\) is a [Poisson process](../p/poisson_process_in_trading.md) indicating the number of jumps.
 
  - **Applications**:
@@ -40,13 +50,16 @@ Key Stochastic Process Models in [Algorithmic Trading](../a/algorithmic_trading.
 
 4. **[Stochastic Volatility Models](../s/stochastic_volatility_models.md) ([Heston Model](../h/heston_model.md))**
  - [Stochastic volatility models](../s/stochastic_volatility_models.md) recognize that [volatility](../v/volatility.md) itself can change randomly over time. The [Heston model](../h/heston_model.md) is a popular choice, given by:
- \[
- dS_t = \mu S_t dt + \sqrt{v_t} S_t dW_t^S
- \]
- \[
- dv_t = \[kappa](../k/kappa.md) (\[theta](../t/theta.md) - v_t) dt + \xi \sqrt{v_t} dW_t^v
- \]
- where \(v_t\) represents the variance at time \(t\), \(\[kappa](../k/kappa.md)\) is the rate of [mean reversion](../m/mean_reversion.md), \(\[theta](../t/theta.md)\) is the long-term variance, and \(\xi\) controls the [volatility](../v/volatility.md) of variance.
+
+<!-- formula-chart: heston-path -->
+\[ dS_t = \mu S_t dt + \sqrt{v_t} S_t dW_t^S \]
+
+<!-- formula-chart: heston-path -->
+\[ dv_t = \kappa (\theta - v_t) dt + \xi \sqrt{v_t} dW_t^v \]
+
+{% include formula_chart.html id="heston-path" %}
+
+where \(v_t\) represents the variance at time \(t\), \(\[kappa](../k/kappa.md)\) is the rate of [mean reversion](../m/mean_reversion.md), \(\[theta](../t/theta.md)\) is the long-term variance, and \(\xi\) controls the [volatility](../v/volatility.md) of variance.
 
  - **Applications**:
  * **Option Pricing**: Improved accuracy in the pricing of vanilla and [exotic options](../e/exotic_options.md).
@@ -54,9 +67,11 @@ Key Stochastic Process Models in [Algorithmic Trading](../a/algorithmic_trading.
 
 5. **Multivariate [Stochastic Processes](../s/stochastic_processes.md)**
  - These models capture the [joint](../j/joint.md) dynamics of [multiple](../m/multiple.md) assets, often through coupled SDEs. One prominent example is the Vector Autoregressive (VAR) process extended into stochastic terms:
- \[
- dX_t = \mu dt + \Sigma dW_t
- \]
+<!-- formula-chart: arithmetic-brownian-motion -->
+
+\[ dX_t=\mu\,dt+\sigma\,dW_t,\qquad X_t=X_0+\mu t+\sigma W_t \]
+
+{% include formula_chart.html id="arithmetic-brownian-motion" %}
  where \(X_t\) is a vector of [asset](../a/asset.md) prices, \(\mu\) is a vector of drifts, and \(\Sigma\) is a [covariance](../c/covariance.md) matrix.
 
  - **Applications**:

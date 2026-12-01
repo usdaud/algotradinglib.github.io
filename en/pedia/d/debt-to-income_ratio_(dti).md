@@ -22,9 +22,7 @@ For individuals, understanding and managing DTI is essential for effective [fina
 
 The DTI ratio is calculated using the following formula:
 
-```
-DTI Ratio = (Total Monthly [Debt](../d/debt.md) Payments / Gross Monthly [Income](../i/income.md)) * 100
-```
+\[ \text{DTI Ratio} = (\text{Total Monthly Debt Payments} / \text{Gross Monthly Income}) \cdot 100 \]
 
 ### Components
 

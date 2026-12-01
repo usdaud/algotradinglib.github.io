@@ -5,6 +5,7 @@ The harmonic mean is a type of average, a specific kind of measure of central te
 ## Definition and Formula
 The harmonic mean is defined as the reciprocal of the [arithmetic mean](../a/arithmetic_mean.md) of the reciprocals of a given set of numbers. Mathematically, the harmonic mean \( H \) of \( n \) numbers \( x_1, x_2, \ldots, x_n \) is defined as:
 
+<!-- formula-inputs: {"inputs":{"n":3},"series":{"x":[10,15,25]}} -->
 \[ H = \frac{n}{\sum_{i=1}^{n} \frac{1}{x_i}} \]
 
 In simpler terms, if you have a dataset consisting of \( n \) values, you convert each [value](../v/value.md) into its reciprocal, calculate the [arithmetic mean](../a/arithmetic_mean.md) of these reciprocals, and then take the reciprocal of this [arithmetic mean](../a/arithmetic_mean.md) to obtain the harmonic mean.
@@ -25,8 +26,8 @@ In [foreign exchange (Forex) trading](../f/foreign_exchange_(forex)_trading.md),
 Suppose we have three [stocks](../s/stock.md) with P/E ratios of 10, 15, and 25. To find the harmonic mean, follow these steps:
 
 1. Convert each P/E ratio into its reciprocal: \( \frac{1}{10}, \frac{1}{15}, \frac{1}{25} \)
-2. Find the [arithmetic mean](../a/arithmetic_mean.md) of these reciprocals: \( \frac{\frac{1}{10} + \frac{1}{15} + \frac{1}{25}}{3} = \frac{0.1 + 0.0667 + 0.04}{3} = 0.0689 \)
-3. Take the reciprocal of this mean: \( \frac{1}{0.0689} \approx 14.52 \)
+2. Find the [arithmetic mean](../a/arithmetic_mean.md) of these reciprocals: \( \frac{\frac{1}{10} + \frac{1}{15} + \frac{1}{25}}{3} = \frac{31}{450} \)
+3. Take the reciprocal of this mean: \( \frac{450}{31} \approx 14.52 \)
 
 So, the harmonic mean of the P/E ratios 10, 15, and 25 is approximately 14.52.
 
@@ -87,10 +88,10 @@ Let's say we have a portfolio of three [stocks](../s/stock.md) with the followin
 To compute the harmonic mean of these ratios:
 
 1. Find the reciprocals: \( \frac{1}{8}, \frac{1}{12}, \frac{1}{30} \)
-2. Calculate the [arithmetic mean](../a/arithmetic_mean.md) of these reciprocals: \( \frac{\frac{1}{8} + \frac{1}{12} + \frac{1}{30}}{3} = \frac{0.125 + 0.0833 + 0.0333}{3} = 0.0805 \)
-3. Take the reciprocal: \( \frac{1}{0.0805} \approx 12.42 \)
+2. Calculate the [arithmetic mean](../a/arithmetic_mean.md) of these reciprocals: \( \frac{\frac{1}{8} + \frac{1}{12} + \frac{1}{30}}{3} = \frac{29}{360} \)
+3. Take the reciprocal: \( \frac{360}{29} \approx 12.41 \)
 
-In this case, the harmonic mean P/E ratio for the portfolio is approximately 12.42, which provides a balanced view considering the outlier (Stock C with a P/E ratio of 30).
+In this case, the harmonic mean P/E ratio for the portfolio is approximately 12.41, which provides a balanced view considering the outlier (Stock C with a P/E ratio of 30).
 
 ## Conclusion
 The harmonic mean is a powerful tool in trading and [finance](../f/finance.md), [offering](../o/offering.md) distinct advantages in scenarios characterized by large discrepancies or significant outliers. Its application ranges from assessing [portfolio performance](../p/portfolio_performance.md) to [algorithmic trading](../a/algorithmic_trading.md) and [risk management](../r/risk_management.md). Although its calculation is more complex compared to other measures of central tendency, its [utility](../u/utility.md) in averaging ratios and rates makes it an invaluable metric for traders and financial analysts.

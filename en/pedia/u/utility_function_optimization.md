@@ -10,20 +10,28 @@ A [utility](../u/utility.md) function, \( U \), is a mathematical representation
 
 The most basic form of a [utility](../u/utility.md) function is:
 
+<!-- formula-chart: wealth-utility-curve -->
 \[ U(W) \]
 
 where \( W \) represents [wealth](../w/wealth.md). However, [utility functions](../u/utility_functions_in_trading.md) can take various forms depending on the specific [risk](../r/risk.md) attitudes and preferences of the [trader](../t/trader.md). Common forms include:
 
 1. **Linear [Utility](../u/utility.md) Function**:
+ <!-- formula-chart: wealth-utility-curve -->
  \[ U(W) = aW \]
 
 2. **Quadratic [Utility](../u/utility.md) Function**:
+ <!-- formula-chart: wealth-utility-curve -->
  \[ U(W) = aW - bW^2 \]
 
 3. **Exponential [Utility](../u/utility.md) Function**:
- \[ U(W) = 1 - e^{-\[alpha](../a/alpha.md) W} \]
+ <!-- formula-chart: wealth-utility-curve -->
+ \[ U(W) = 1 - e^{-\alpha\cdot W} \]
 
 Each form embodies different attitudes towards [risk](../r/risk.md).
+
+With \(b>0\), the quadratic is concave. It increases only for wealth below \(a/(2b)\), where marginal utility remains positive.
+
+{% include formula_chart.html id="wealth-utility-curve" inputs='{"utilityKind":"utilityLinear","utilityB":0}' %}
 
 ### Risk Aversion and Utility
 
@@ -48,12 +56,15 @@ Each form embodies different attitudes towards [risk](../r/risk.md).
 
 [Mean-variance optimization](../m/mean-variance_optimization.md) is a classical approach stemming from Modern Portfolio Theory (MPT). It involves maximizing a [utility](../u/utility.md) function that considers both [expected return](../e/expected_return.md) and [risk](../r/risk.md) (variance). The [utility](../u/utility.md) function in this context is usually expressed as:
 
-\[ U = E(R) - \frac{\[lambda](../l/lambda.md)}{2} \sigma^2 \]
+<!-- formula-chart: mean-variance-utility -->
+\[ U = E[R] - \frac{\lambda}{2}\cdot\sigma^2 \]
 
 where:
 - \( E(R) \) is the [expected return](../e/expected_return.md) of the portfolio
 - \( \sigma^2 \) is the variance of the portfolio's returns
-- \( \[lambda](../l/lambda.md) \) is the [risk](../r/risk.md) aversion coefficient
+- \( \lambda \) is the [risk](../r/risk.md) aversion coefficient
+
+{% include formula_chart.html id="mean-variance-utility" %}
 
 ### Advanced Techniques in Utility Optimization
 

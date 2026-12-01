@@ -49,7 +49,9 @@ Arithmetic decomposition breaks down returns using simple arithmetic operations.
 
 Geometric decomposition applies multiplicative factors to break down returns. It takes into account [compounding](../c/compounding.md) effects and offers a more realistic measure of performance over long periods. Mathematically, it is represented as:
 
-\[ (1 + Total Return) = (1 + Capital Gain) \times (1 + [Dividend Yield](../d/dividend_yield.md)) \times (1 + [Currency](../c/currency.md) [Gain](../g/gain.md)) \]
+\[ R_{\mathrm{base}}=(1+R_{\mathrm{price}}+y_{\mathrm{div}})(1+R_{\mathrm{FX}})-1 \]
+
+All inputs refer to the same holding period. Dividend yield is cash dividends divided by the starting share price, and the currency return measures appreciation of the local currency in the investor’s base currency.
 
 ### Factor Models
 

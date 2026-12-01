@@ -10,7 +10,11 @@ The concept of the [market](../m/market.md) portfolio is heavily grounded in the
 
 Mathematically, if we denote the [market](../m/market.md) portfolio by \(M\), the weight of [asset](../a/asset.md) \(i\) in the [market](../m/market.md) portfolio by \(w_i\), and the total [market capitalization](../m/market_capitalization.md) of [asset](../a/asset.md) \(i\) by \(V_i\), then:
 
-\[ w_i = \frac{V_i}{\sum_{j=1}^{N} V_j} \]
+<!-- formula-chart: market-cap-weights -->
+
+\[ w_i=\frac{V_i}{\sum_{j=1}^N V_j} \]
+
+{% include formula_chart.html id="market-cap-weights" %}
 
 Where:
 - \(N\) is the total number of assets in the [market](../m/market.md).
@@ -20,7 +24,14 @@ Where:
 
 The [risk](../r/risk.md) of the [market](../m/market.md) portfolio is quantified using its [standard deviation](../s/standard_deviation.md) of returns, while the [return](../r/return.md) on the [market](../m/market.md) portfolio is analyzed using its [expected return](../e/expected_return.md). Within the CAPM framework, the [expected return](../e/expected_return.md) on the [market](../m/market.md) portfolio \(E(R_m)\) can be described as:
 
-\[ E(R_m) = R_f + \beta_m \times (E(R_m) - R_f) \]
+<!-- formula-chart: capm -->
+
+\[ E(R_i)=R_f+\beta_i\cdot(E(R_m)-R_f) \]
+
+The market portfolio has beta 1 because its covariance with itself equals its variance. The chart starts at beta 1 and lets you vary beta to compare other assets.
+
+{% include formula_chart.html id="capm" inputs='{"beta":1}' %}
+
 
 Where:
 - \(R_f\) is the [risk](../r/risk.md)-free rate.
@@ -46,7 +57,9 @@ For portfolio managers, the [market](../m/market.md) portfolio serves as:
 
 In the context of the [efficient frontier](../e/efficient_frontier.md), the [market](../m/market.md) portfolio lies on the [Capital](../c/capital.md) [Market](../m/market.md) Line (CML), representing the best possible [risk](../r/risk.md)-[return](../r/return.md) combination obtainable by [investing](../i/investing.md) in a mix of the [risk-free asset](../r/risk-free_asset.md) and the [market](../m/market.md) portfolio.
 
-\[ CML: E(R_p) = R_f + \frac{E(R_m) - R_f}{\sigma_m} \times \sigma_p \]
+<!-- formula-inputs: {"inputs":{"r_f":0.03,"μ_m":0.08,"σ_m":0.15,"σ_p":0.12},"result_format":"percent"} -->
+
+\[ \mu_p=r_f+\frac{\mu_m-r_f}{\sigma_m}\sigma_p \]
 
 Where:
 - \(R_p\) and \(\sigma_p\) are the [expected return](../e/expected_return.md) and [standard deviation](../s/standard_deviation.md) of the portfolio \(p\).

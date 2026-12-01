@@ -10,9 +10,7 @@ The significance of salvage [value](../v/value.md) extends into various points o
 
 1. **Calculates [Depreciation](../d/depreciation.md):** [Depreciation](../d/depreciation.md) is the reduction in the [value](../v/value.md) of an [asset](../a/asset.md) over time. Salvage [value](../v/value.md) is deducted from the initial cost of an [asset](../a/asset.md) to calculate annual [depreciation](../d/depreciation.md) expenses. The formula for straight-line [depreciation](../d/depreciation.md) is:
 
- ```
- Annual [Depreciation](../d/depreciation.md) [Expense](../e/expense.md) = (Cost of [Asset](../a/asset.md) - Salvage [Value](../v/value.md)) / [Useful Life](../u/useful_life.md) of [Asset](../a/asset.md)
- ```
+ \[ \text{Annual Depreciation Expense} = (\text{Cost of Asset} - \text{Salvage Value}) / \text{Useful Life of Asset} \]
 
 2. **[Asset](../a/asset.md) Replacement Strategy:** Knowing the salvage [value](../v/value.md) helps a company plan when to replace assets, ensuring operations are not impeded by outdated or non-functional equipment.
 

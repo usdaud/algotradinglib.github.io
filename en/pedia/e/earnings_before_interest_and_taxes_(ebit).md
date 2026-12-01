@@ -10,7 +10,9 @@ EBIT is calculated by taking a company’s net [income](../i/income.md) and addi
 
 Alternatively, it can be derived from [operating income](../o/operating_income.md) in the [income statement](../i/income_statement.md), which inherently excludes the [interest](../i/interest.md) and tax components:
 
-\[ \text{EBIT} = \text{[Operating Revenue](../o/operating_revenue.md)} - \text{Operating Expenses} (excluding [interest](../i/interest.md) and tax) \]
+<!-- formula-inputs: {"inputs":{"R":2000000,"O":1500000}} -->
+
+\[ \mathrm{EBIT}=R-O \]
 
 ### Importance of EBIT
 
@@ -62,9 +64,9 @@ To grasp the practical application of EBIT, consider the following simplified ex
 
 To calculate EBIT:
 1. Deduct COGS from [revenue](../r/revenue.md) to get [Gross Profit](../g/gross_profit.md):
- \[ \text{[Gross Profit](../g/gross_profit.md)} = $100 \, \text{million} - $40 \, \text{million} = $60 \, \text{million} \]
+ \[ \text{[Gross Profit](../g/gross_profit.md)} = \$100 \, \text{million} - \$40 \, \text{million} = \$60 \, \text{million} \]
 2. Subtract Operating Expenses from [Gross Profit](../g/gross_profit.md) to get EBIT:
- \[ \text{EBIT} = $60 \, \text{million} - $30 \, \text{million} = $30 \, \text{million} \]
+ \[ \text{EBIT} = \$60 \, \text{million} - \$30 \, \text{million} = \$30 \, \text{million} \]
 
 In this example, EBIT is $30 million, which excludes the [interest](../i/interest.md) and tax expenses reflecting only the operational performance.
 

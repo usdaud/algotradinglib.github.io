@@ -22,7 +22,7 @@ Monthly housing expenses include but are not limited to:
 
 Assuming a gross monthly [income](../i/income.md) of $6,000 and monthly housing expenses which include $1,200 for [principal](../p/principal.md) and [interest](../i/interest.md), $200 in property [taxes](../t/taxes.md), $100 in homeowner’s [insurance](../i/insurance.md), and $50 in HOA fees, the calculation would be:
 
-\[ \text{Housing [Expense Ratio](../e/expense_ratio.md)} = \left( \frac{1,200 + 200 + 100 + 50}{6,000} \right) \times 100 = \left( \frac{1,550}{6,000} \right) \times 100 \approx 25.83\% \]
+\[ \text{Housing [Expense Ratio](../e/expense_ratio.md)} = \left( \frac{1,200 + 200 + 100 + 50}{6,000} \right) \times 100\% = \left( \frac{1,550}{6,000} \right) \times 100\% \approx 25.83\% \]
 
 ## Importance in Lending
 
@@ -43,7 +43,7 @@ The Housing [Expense Ratio](../e/expense_ratio.md) (Front-End Ratio) should not 
 
 For example, if the same borrower has total monthly debts of $2,500, then:
 
-\[ \text{[Back-End Ratio](../b/back-end_ratio.md)} = \left( \frac{2,500}{6,000} \right) \times 100 \approx 41.67\% \]
+\[ \text{[Back-End Ratio](../b/back-end_ratio.md)} = \left( \frac{2,500}{6,000} \right) \times 100\% \approx 41.67\% \]
 
 ## Variations and Considerations
 

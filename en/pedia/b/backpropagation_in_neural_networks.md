@@ -19,24 +19,29 @@ In forward propagation, the initial step entails passing the input data through 
 
 **Mathematical Representation**:
 1. Compute \( z \) for each neuron:
- \[
- z_i = \sum_{j=1}^{m} w_{ij}x_j + b_i
- \]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ z_i = \sum_{j=1}^{m} w_{ij}x_j + b_i \]
+
+{% include formula_chart.html id="neural-network-backpropagation" %}
+
+The example averages gradients across the entered observations. The weight and bias formulas below show the contribution of one observation. [Deep Learning, section 6.5](https://www.deeplearningbook.org/contents/mlp.html)
+
  where \( w_{ij} \) are weights, \( x_j \) is the input, and \( b_i \) is the bias.
 
 2. Apply the activation function \( \sigma \):
- \[
- \text{output} = \sigma(z)
- \]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ \text{output} = \sigma(z) \]
 
 ### Loss Function
 
 To quantify the network's performance, a loss function (or cost function) measures the difference between the actual output and the target output. Common loss functions include [Mean Squared Error](../m/mean_squared_error.md) (MSE) and Cross-Entropy Loss.
 
 **Example**: [Mean Squared Error](../m/mean_squared_error.md) (MSE):
-\[
-L = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2
-\]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ L = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2 \]
 where \( y_i \) is the true label, and \( \hat{y_i} \) is the predicted label.
 
 ### Backward Propagation (Backpropagation)
@@ -51,78 +56,81 @@ After obtaining the output and computing the loss, the network needs to learn by
 **Mathematical Details**:
 
 1. Compute the error signal for the output layer:
- \[
- \[delta](../d/delta.md)^{(L)} = \nabla_a L \circ \sigma'(z^{(L)})
- \]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ \delta^{(L)} = \nabla_a L \circ \sigma'(z^{(L)}) \]
  where \( \nabla_a L \) is the gradient of the loss function with respect to the activation, \( \sigma' \) is the [derivative](../d/derivative.md) of the activation function, and \( \circ \) denotes element-wise multiplication.
 
 2. For each hidden layer \( l \):
- \[
- \[delta](../d/delta.md)^{(l)} = ((W^{(l+1)})^T \[delta](../d/delta.md)^{(l+1)}) \circ \sigma'(z^{(l)})
- \]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ \delta^{(l)} = ((W^{(l+1)})^T \delta^{(l+1)}) \circ \sigma'(z^{(l)}) \]
  where \( W^{(l+1)} \) is the weight matrix of the subsequent layer.
 
 3. Update the weights:
- \[
- \[Delta](../d/delta.md) W^{(l)} = \eta \cdot \[delta](../d/delta.md)^{(l)} \cdot (a^{(l-1)})^T
- \]
- \( \[Delta](../d/delta.md) b^{(l)} = \eta \cdot \[delta](../d/delta.md)^{(l)} \)
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ \Delta W^{(l)}=-\eta \cdot \delta^{(l)} \cdot (a^{(l-1)})^T \]
+<!-- formula-chart: neural-network-backpropagation -->
+
+\[ \Delta b^{(l)}=-\eta \cdot \delta^{(l)} \]
  where \( \eta \) is the learning rate.
 
 ### Practical Implementation
 
 **Python Example using NumPy**:
 ```python
-[import](../i/import.md) numpy as np
+import numpy as np
 
 # Sigmoid activation function and its derivative
 def sigmoid(z):
-    [return](../r/return.md) 1 / (1 + np.exp(-z))
+    return 1 / (1 + np.exp(-z))
 
 def sigmoid_deriv(z):
-    [return](../r/return.md) sigmoid(z) * (1 - sigmoid(z))
+    return sigmoid(z) * (1 - sigmoid(z))
 
 # Initializing neural network parameters
 input_size = 3
 hidden_size = 5
 output_size = 1
 
-W1 = np.random.randn(hidden_size, input_size)  # Weights for input to hidden
-b1 = np.random.randn(hidden_size, 1)          # Biases for hidden layer
+rng = np.random.default_rng(42)
+W1 = rng.standard_normal((hidden_size, input_size))  # Weights for input to hidden
+b1 = rng.standard_normal((hidden_size, 1))          # Biases for hidden layer
 
-W2 = np.random.randn(output_size, hidden_size)  # Weights for hidden to output
-b2 = np.random.randn(output_size, 1)            # Biases for output layer
+W2 = rng.standard_normal((output_size, hidden_size))  # Weights for hidden to output
+b2 = rng.standard_normal((output_size, 1))            # Biases for output layer
 
 def forward(X):
     Z1 = np.dot(W1, X) + b1
     A1 = sigmoid(Z1)
     Z2 = np.dot(W2, A1) + b2
     A2 = sigmoid(Z2)
-    [return](../r/return.md) A2, A1, Z1
+    return A2, A1, Z1, Z2
 
 def calculate_loss(y_true, y_pred):
-    [return](../r/return.md) np.mean((y_true - y_pred) ** 2)
+    return np.mean((y_true - y_pred) ** 2)
 
 def backprop(X, y_true, learning_rate=0.01):
+    global W1, b1, W2, b2
     # Forward pass
-    y_pred, A1, Z1 = forward(X)
+    y_pred, A1, Z1, Z2 = forward(X)
     
     # Loss gradient
-    dA2 = 2 * (y_pred - y_true)
+    dA2 = 2 * (y_pred - y_true) / y_pred.size
     
     # Output layer gradients
-    dZ2 = dA2 * sigmoid_deriv(y_pred)
+    dZ2 = dA2 * sigmoid_deriv(Z2)
     dW2 = np.dot(dZ2, A1.T)
-    db2 = dZ2
+    db2 = dZ2.sum(axis=1, keepdims=True)
     
     # Hidden layer gradients
     dA1 = np.dot(W2.T, dZ2)
     dZ1 = dA1 * sigmoid_deriv(Z1)
     dW1 = np.dot(dZ1, X.T)
-    db1 = dZ1
+    db1 = dZ1.sum(axis=1, keepdims=True)
     
     # Update weights and biases
-    global W1, b1, W2, b2
     W1 -= learning_rate * dW1
     b1 -= learning_rate * db1
     W2 -= learning_rate * dW2
@@ -133,7 +141,7 @@ X = np.array([[0.1, 0.2, 0.3]]).T
 y_true = np.array([[1]])
 
 # Running a forward pass and backpropagation
-y_pred, _, _ = forward(X)
+y_pred, _, _, _ = forward(X)
 print("Initial Prediction:", y_pred)
 initial_loss = calculate_loss(y_true, y_pred)
 print("Initial Loss:", initial_loss)
@@ -142,7 +150,7 @@ print("Initial Loss:", initial_loss)
 backprop(X, y_true, learning_rate=0.1)
 
 # Prediction after backpropagation
-y_pred, _, _ = forward(X)
+y_pred, _, _, _ = forward(X)
 print("Prediction after Backpropagation:", y_pred)
 updated_loss = calculate_loss(y_true, y_pred)
 print("Updated Loss:", updated_loss)

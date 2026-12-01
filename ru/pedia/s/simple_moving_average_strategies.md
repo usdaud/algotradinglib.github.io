@@ -8,7 +8,12 @@
 Простая скользящая средняя рассчитывается путем взятия арифметического среднего заданного набора цен за определенное количество периодов. SMA сглаживает ценовые данные путем усреднения и полезна для идентификации направления тренда.
 
 Формула:
+<!-- formula-chart: sma -->
+
 \[ SMA = \frac{P_1 + P_2 +... + P_n}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 где \(P\) представляет цену, а \(n\) - количество периодов.
 
 ### Экспоненциальная скользящая средняя (EMA)
@@ -65,8 +70,12 @@
 MACD - это индикатор следования за трендом и импульса. Он использует схождение и расхождение двух EMA (обычно 12-дневная EMA и 26-дневная EMA), вместе с 9-дневной EMA в качестве сигнальной линии.
 
 Формула:
-\[ MACD = EMA_{12} - EMA_{26} \]
-\[ Сигнальная линия = EMA_{9}(MACD) \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 ### Адаптивная скользящая средняя (AMA)
 AMA регулирует свою чувствительность на основе рыночной волатильности, уменьшая запаздывание на трендовых рынках и оставаясь плоской во время боковых рынков.

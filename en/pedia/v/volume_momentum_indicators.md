@@ -19,7 +19,11 @@ OBV can indicate the strength of a price move. A rising OBV suggests that buying
 The [Volume](../v/volume.md) Price [Trend](../t/trend.md) (VPT) [indicator](../i/indicator.md) combines price and [volume](../v/volume.md) to provide insights into the strength of a price [trend](../t/trend.md). It accumulates a [percentage change](../p/percentage_change.md) in price and [volume](../v/volume.md) over time.
 
 ##### Calculation:
-\[ \text{VPT}(i) = \text{VPT}(i-1) + \left( \frac{\text{Close}(i) - \text{Close}(i-1)}{\text{Close}(i-1)} \right) \times \text{[Volume](../v/volume.md)}(i) \]
+<!-- formula-chart: PriceVolumeTrend -->
+
+\[ \mathrm{VPT}_t=\mathrm{VPT}_{t-1}+V_t\left(\frac{C_t}{C_{t-1}}-1\right) \]
+
+{% include indicator_chart.html id="PriceVolumeTrend" %}
 
 VPT helps determine the balance between [demand](../d/demand.md) and [supply](../s/supply.md) and can indicate whether a [trend](../t/trend.md) is likely to continue or reverse.
 
@@ -28,7 +32,13 @@ VPT helps determine the balance between [demand](../d/demand.md) and [supply](..
 The Chaikin [Money Flow](../m/money_flow.md) (CMF) [indicator](../i/indicator.md) uses both price and [volume](../v/volume.md) to measure the buying and selling pressure over a specific period. It ranges from -1 to +1.
 
 ##### Calculation:
-\[ \text{CMF} = \frac{ \sum_{i=n}^{m} \text{ADL}_{i} \times \text{[Volume](../v/volume.md)}_{i} }{ \sum_{i=n}^{m} \text{[Volume](../v/volume.md)}_{i} } \]
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF}_t=\frac{\sum_{i=t-n+1}^{t}m_i V_i}{\sum_{i=t-n+1}^{t}V_i},\qquad m_i=\frac{2C_i-H_i-L_i}{H_i-L_i} \]
+
+Here m is the money-flow multiplier computed within each candle. A candle with equal high and low contributes zero money-flow volume. [Chaikin Money Flow](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/chaikin-money-flow-cmf)
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 where ADL (Accumulation/[Distribution](../d/distribution.md) Line) is calculated as:
 \[ \text{ADL} = \frac{ (\text{Close} - \text{Low}) - (\text{High} - \text{Close}) }{ \text{High} - \text{Low} } \]
@@ -68,11 +78,19 @@ The Negative [Volume](../v/volume.md) [Index](../i/index_instrument.md) (NVI) an
 
 #### NVI Calculation:
 - If today's [volume](../v/volume.md) is less than the previous day's [volume](../v/volume.md):
-\[ \text{NVI}(i) = \text{NVI}(i-1) + \left( \frac{\text{Close}(i) - \text{Close}(i-1)}{\text{Close}(i-1)} \right) \times \text{NVI}(i-1) \]
+<!-- formula-chart: NegativeVolumeIndex -->
+
+\[ \mathrm{NVI}_t=\begin{cases}\mathrm{NVI}_{t-1}\,C_t/C_{t-1},&V_t<V_{t-1}\\\mathrm{NVI}_{t-1},&V_t\ge V_{t-1}\end{cases} \]
+
+{% include indicator_chart.html id="NegativeVolumeIndex" %}
 
 #### PVI Calculation:
 - If today's [volume](../v/volume.md) is greater than the previous day's [volume](../v/volume.md):
-\[ \text{PVI}(i) = \text{PVI}(i-1) + \left( \frac{\text{Close}(i) - \text{Close}(i-1)}{\text{Close}(i-1)} \right) \times \text{PVI}(i-1) \]
+<!-- formula-chart: PositiveVolumeIndex -->
+
+\[ \mathrm{PVI}_t=\begin{cases}\mathrm{PVI}_{t-1}\,C_t/C_{t-1},&V_t>V_{t-1}\\\mathrm{PVI}_{t-1},&V_t\le V_{t-1}\end{cases} \]
+
+{% include indicator_chart.html id="PositiveVolumeIndex" %}
 
 These indicators help identify trends and reversals based on [volume](../v/volume.md) activity.
 
@@ -90,7 +108,13 @@ Higher EMV values indicate that the price is moving easily with relatively low [
 The [Volume](../v/volume.md) [Weighted Average](../w/weighted_average.md) Price (VWAP) is a trading [benchmark](../b/benchmark.md) that calculates the average price a [security](../s/security.md) has traded at throughout the day, based on both [volume](../v/volume.md) and price.
 
 ##### Calculation:
-\[ \text{VWAP} = \frac{\sum{ \text{Typical Price} \times \text{[Volume](../v/volume.md)} }}{\sum{ \text{[Volume](../v/volume.md)} }} \]
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Here \(s\) is the start of the session. For exact trade VWAP, each price is a trade price and each volume is the corresponding trade size. The candle example uses the typical price (high + low + close) / 3. [VWAP calculation](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
 
 where Typical Price is:
 \[ \text{Typical Price} = \frac{\text{High} + \text{Low} + \text{Close}}{3} \]

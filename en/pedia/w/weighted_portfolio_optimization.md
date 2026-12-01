@@ -12,7 +12,10 @@ Modern Portfolio Theory advocates for creating a portfolio with various assets t
 
 The [expected return](../e/expected_return.md) of a portfolio is calculated as the [weighted average](../w/weighted_average.md) of the expected returns of the individual assets within the portfolio. It is a critical metric as it provides an estimate of the future gains from the investment portfolio.
 
+<!-- formula-chart: weighted-observations -->
 \[ E(R_p) = \sum_{i=1}^n w_i E(R_i) \]
+
+{% include formula_chart.html id="weighted-observations" inputs='{"weightedValues":[6,10,4],"weightedMasses":[50,30,20]}' %}
 
 Where:
 - \( E(R_p) \) is the [expected return](../e/expected_return.md) of the portfolio,
@@ -23,7 +26,10 @@ Where:
 
 [Risk](../r/risk.md) or [standard deviation](../s/standard_deviation.md) measures the [volatility](../v/volatility.md) or [variability](../v/variability.md) of the returns from the investments. In a portfolio context, [risk](../r/risk.md) is not merely the [weighted average](../w/weighted_average.md) of individual risks due to the [diversification](../d/diversification.md) effect.
 
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p = \sqrt{ \sum_{i=1}^n \sum_{j=1}^n w_i w_j \sigma_{ij} } \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
 
 Where:
 - \( \sigma_p \) is the [standard deviation](../s/standard_deviation.md) of the portfolio,
@@ -34,7 +40,10 @@ Where:
 
 [Covariance](../c/covariance.md) is a measure of how two assets move in relation to each other, which affects the overall [risk](../r/risk.md) of the portfolio. [Correlation](../c/correlation.md), on the other hand, is a standardized form of [covariance](../c/covariance.md) and ranges between -1 and 1.
 
+<!-- formula-chart: covariance-from-correlation -->
 \[ \sigma_{ij} = \rho_{ij} \sigma_i \sigma_j \]
+
+{% include formula_chart.html id="covariance-from-correlation" %}
 
 Where:
 - \( \sigma_{ij} \) is the [covariance](../c/covariance.md) between [asset](../a/asset.md) \( i \) and [asset](../a/asset.md) \( j \),
@@ -67,19 +76,24 @@ Use mathematical [optimization](../o/optimization.md) techniques to solve the [p
 
 [Mean-Variance Optimization](../m/mean-variance_optimization.md), a cornerstone of MPT, involves solving the following quadratic programming problem:
 
-\[ \text{Minimize } \frac{1}{2} w^T \Sigma w - \[lambda](../l/lambda.md) w^T \mu \]
+<!-- formula-chart: long-only-mean-variance -->
+\[ \min_{\mathbf w}\ \left(\frac12\mathbf w^\top\Sigma\mathbf w-\lambda\,\mathbf w^\top\boldsymbol\mu\right) \]
 
 Subject to:
 
+<!-- formula-chart: long-only-mean-variance -->
 \[ \sum_{i=1}^n w_i = 1 \]
 
+<!-- formula-chart: long-only-mean-variance -->
 \[ 0 \leq w_i \leq 1, \quad \forall i \]
+
+{% include formula_chart.html id="long-only-mean-variance" %}
 
 Where:
 - \( w \) is the vector of [asset](../a/asset.md) weights,
 - \( \Sigma \) is the [covariance](../c/covariance.md) matrix,
 - \( \mu \) is the vector of expected returns,
-- \( \[lambda](../l/lambda.md) \) is the [risk](../r/risk.md) aversion parameter.
+The nonnegative multiplier \(\lambda\) increases the reward for expected return. A zero multiplier gives the global minimum-variance portfolio.
 
 #### Black-Litterman Model
 

@@ -10,37 +10,25 @@ The Klinger [Oscillator](../o/oscillator.md), developed by Stephen Klinger, is a
 
 ## Calculation Methodology
 
-### Volume Force (VF)
+Compute the cumulative range and volume force, then smooth the volume force with two EMAs.
 
-The [Volume](../v/volume.md) Force (VF) incorporates price and [volume](../v/volume.md) data:
+\(V_t\) is candle volume, \(\mathrm{DM}_t=H_t-L_t\) is its range, and \(\mathrm{CM}_t\) is the cumulative range. \(T_t\) follows the change in \(H_t+L_t+C_t\), keeping its previous value on ties.
 
-- **[Trend](../t/trend.md) Direction (TD)**: If today's closing price is greater than the previous close, the [trend](../t/trend.md) is positive (+1). If today's close is less than the previous close, the [trend](../t/trend.md) is negative (-1). If today's close is equal to yesterday's, the [trend](../t/trend.md) is [neutral](../n/neutral.md) (0).
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{CM}_t=\begin{cases}\mathrm{CM}_{t-1}+\mathrm{DM}_t,&T_t=T_{t-1}\\\mathrm{DM}_{t-1}+\mathrm{DM}_t,&T_t\ne T_{t-1}\end{cases} \]
 
-- **[Volume](../v/volume.md) Force Equation**:
- ```
- VF = [Volume](../v/volume.md) * [2 * ((High - Low) / (High + Low)) - [Trend](../t/trend.md)]
- ```
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{VF}_t=100\cdot V_t\cdot\left|2\cdot\frac{\mathrm{DM}_t}{\mathrm{CM}_t}-1\right|\cdot T_t \]
 
- Here, [Volume](../v/volume.md) is the traded [volume](../v/volume.md) of the [asset](../a/asset.md), High and Low are the highest and lowest prices for the current period, respectively, and [Trend](../t/trend.md) is the [trend](../t/trend.md) direction.
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{KVO}_t=\operatorname{EMA}_{34}(\mathrm{VF})_t-\operatorname{EMA}_{55}(\mathrm{VF})_t \]
 
-### Klinger Oscillator (KO)
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{Signal}_t=\operatorname{EMA}_{13}(\mathrm{KVO})_t \]
 
-The Klinger [Oscillator](../o/oscillator.md) Line is essentially an exponential moving average (EMA) of the [Volume](../v/volume.md) Force:
+[Klinger’s original calculation](https://nexusfi.com/attachments/255238d1536854261#page=3)
 
-- **Short Period EMA**: Typically, a 34-period EMA.
-- **Long Period EMA**: Typically, a 55-period EMA.
-
-The Klinger [Oscillator](../o/oscillator.md) is calculated as:
-```
-KO = Short Period EMA - Long Period EMA
-```
-
-### Signal Line
-
-The Signal Line is a moving average of the KO, commonly using a 13-period moving average.
-```
-Signal Line = EMA(KO, 13)
-```
+{% include indicator_chart.html id="KlingerRangeVolume" %}
 
 ## Usage in Trading
 
@@ -76,54 +64,29 @@ The Klinger [Oscillator](../o/oscillator.md) can be adapted to [multiple](../m/m
 Here is a simple Python code snippet to calculate the Klinger [Oscillator](../o/oscillator.md) using the `pandas` library:
 
 ```python
-[import](../i/import.md) pandas as pd
+import pandas as pd
 
-def calculate_vf(df):
-    """
-    Calculate [Volume](../v/volume.md) Force.
-    :param df: DataFrame with 'High', 'Low', 'Close', and '[Volume](../v/volume.md)' columns.
-    :[return](../r/return.md): Series of [Volume](../v/volume.md) Force values.
-    """
-    # Calculate [Trend](../t/trend.md)
-    df['[Trend](../t/trend.md)'] = 0
-    df.loc[df['Close'] > df['Close'].shift(1), '[Trend](../t/trend.md)'] = 1
-    df.loc[df['Close'] < df['Close'].shift(1), '[Trend](../t/trend.md)'] = -1
-    
-    # Calculate [Volume](../v/volume.md) Force
-    vf = df['[Volume](../v/volume.md)'] * (2 * ((df['High'] - df['Low']) / (df['High'] + df['Low'])) - df['[Trend](../t/trend.md)'])
-    [return](../r/return.md) vf
-
-def calculate_ema(series, span):
-    """
-    Calculate Exponential Moving Average.
-    :param series: Data series to calculate EMA on.
-    :param span: Span for EMA.
-    :[return](../r/return.md): Series of EMA values.
-    """
-    [return](../r/return.md) series.ewm(span=span, adjust=False).mean()
-
-def klinger_oscillator(df):
-    """
-    Compute Klinger [Oscillator](../o/oscillator.md) and Signal Line.
-    :param df: DataFrame with 'High', 'Low', 'Close', and '[Volume](../v/volume.md)' columns.
-    :[return](../r/return.md): DataFrame with Klinger [Oscillator](../o/oscillator.md) and Signal Line.
-    """
-    df['VF'] = calculate_vf(df)
-    
-    df['KO_short'] = calculate_ema(df['VF'], 34)
-    df['KO_long'] = calculate_ema(df['VF'], 55)
-    
-    df['KO'] = df['KO_short'] - df['KO_long']
-    df['Signal'] = calculate_ema(df['KO'], 13)
-    
-    [return](../r/return.md) df[['KO', 'Signal']]
-
-# Example DataFrame
-data = {'High': [1, 2, 3], 'Low': [0.5, 1.5, 2.5], 'Close': [0.8, 1.8, 2.8], '[Volume](../v/volume.md)': [1000, 1500, 2000]}
-df = pd.DataFrame(data)
-
-df = klinger_oscillator(df)
-print(df)
+def klinger_oscillator(candles, fast=34, slow=55, signal=13):
+    totals = candles["High"] + candles["Low"] + candles["Close"]
+    ranges = candles["High"] - candles["Low"]
+    values = []
+    previous_total = None
+    previous_range = cumulative = trend = 0
+    for total, daily_range, volume in zip(totals, ranges, candles["Volume"]):
+        if previous_total is None:
+            values.append(float("nan"))
+            cumulative = daily_range
+        else:
+            move = 1 if total > previous_total else -1 if total < previous_total else 0
+            direction = move or trend
+            cumulative = daily_range + (cumulative if direction == trend else previous_range)
+            force = 100 * volume * abs(2 * daily_range / cumulative - 1) * direction if cumulative else 0
+            values.append(force)
+            trend = direction
+        previous_total, previous_range = total, daily_range
+    force = pd.Series(values, index=candles.index, dtype=float)
+    kvo = force.ewm(span=fast, adjust=False).mean() - force.ewm(span=slow, adjust=False).mean()
+    return pd.DataFrame({"KVO": kvo, "Signal": kvo.ewm(span=signal, adjust=False).mean()})
 ```
 
 ## Broader Context in Algorithmic Trading

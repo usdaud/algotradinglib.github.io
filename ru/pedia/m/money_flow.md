@@ -24,9 +24,22 @@
 
 #### Расчет CMF:
 
-\[ \text{CMF} = \frac{\sum_{i=1}^{n} \frac{(C_i - L_i) - (H_i - C_i)}{H_i - L_i} \times V_i}{\sum_{i=1}^{n} V_i} \]
+\[
+\mathrm{MFV}_i = \begin{cases}
+V_i \times \frac{(C_i-L_i) - (H_i-C_i)}{H_i-L_i}, & H_i>L_i \\
+0, & H_i=L_i
+\end{cases}
+\]
 
-Где: - \( C_i \) = Цена закрытия - \( H_i \) = Высокая цена - \( L_i \) = Низкая цена - \( V_i \) = Объем
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF} = \frac{\sum_{i=1}^{n} \mathrm{MFV}_i}{\sum_{i=1}^{n} V_i} \]
+
+Для свечи \(i\) используются цена закрытия \(C_i\), максимум \(H_i\), минимум \(L_i\) и объём \(V_i\).
+
+Начальное окно графика — 20 свечей. CMF определён для окон с положительным суммарным объёмом.
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 Положительные значения CMF указывают на накопление (давление покупки), а отрицательные значения указывают на распределение (давление продавцов).
 
@@ -36,13 +49,37 @@
 
 #### Расчет MFI:
 
-1. Рассчитайте типичную цену (TP): \[ \text{TP} = \frac{H + L + C}{3} \]
+1. Рассчитайте типичную цену (TP):
 
-2. Рассчитайте чистый денежный поток (RMF): \[ \text{RMF} = TP \times \text{Volume} \]
+<!-- formula-chart: MoneyFlowTotals -->
 
-3. Определить коэффициент денежного потока (MFR): \[ \text{MFR} = \frac{\sum \text{Positive RMF}}{\sum \text{Negative RMF}} \]
+\[ \text{TP} = \frac{H + L + C}{3} \]
 
-4. Вычислить MFI: \[ \text{MFI} = 100 - \left( \frac{100}{1 + \text{MFR}} \right) \]
+{% include indicator_chart.html id="MoneyFlowTotals" %}
+
+2. Рассчитайте чистый денежный поток (RMF):
+
+<!-- formula-chart: MoneyFlowTotals -->
+
+\[ \mathrm{RMF}_t=\mathrm{TP}_t\cdot V_t \]
+
+Здесь \(P_t\) и \(N_t\) — неотрицательные суммы сырого потока по свечам с ростом и снижением типичной цены.
+
+3. Определить коэффициент денежного потока (MFR):
+
+<!-- formula-chart: MoneyFlowRatio -->
+
+\[ \mathrm{MFR}_t=P_t/N_t,\qquad N_t>0 \]
+
+{% include indicator_chart.html id="MoneyFlowRatio" %}
+
+4. Вычислить MFI:
+
+<!-- formula-chart: MoneyFlowIndex -->
+
+\[ \mathrm{MFI}_t=100\frac{P_t}{P_t+N_t},\qquad P_t+N_t>0 \]
+
+{% include indicator_chart.html id="MoneyFlowIndex" %}
 
 Значение MFI выше 80 обычно указывает на состояние перекупленности, а значение ниже 20 указывает на состояние перепроданности.
 
@@ -52,7 +89,14 @@
 
 #### Расчет OBV:
 
+<!-- formula-chart: OnBalanceVolume -->
+
 1. Если цена закрытия выше предыдущей цены закрытия: \[ \text{OBV} = \text{Предыдущая OBV} + \text{Volume} \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
+
+<!-- formula-chart: OnBalanceVolume -->
 
 2. Если цена закрытия ниже предыдущей цены закрытия: \[ \text{OBV} = \text{Предыдущая OBV} - \text{Volume} \]
 

@@ -4,34 +4,23 @@ Spread betting is a [derivative](../d/derivative.md) strategy, where participant
 
 ## How Spread Betting Works
 
-When engaging in spread betting, an [investor](../i/investor.md) places a bet on whether the price of an [underlying asset](../u/underlying_asset.md) [will](../w/will.md) be above or below a specified level (the "spread") at some point in the future. The bet is on the "spread" between the buy (ask) and sell ([bid](../b/bid.md)) prices quoted by a [broker](../b/broker.md). If the [trader](../t/trader.md) believes the [asset](../a/asset.md)'s price [will](../w/will.md) be higher than the spread, they "buy" (go long). If they believe the price [will](../w/will.md) be lower, they "sell" (go short).
+A spread bet specifies a stake \(S\) in currency per price point. To take a long position, open at the ask and close at the bid. For a short position, open at the bid and close at the ask. The executed prices include the spread.
 
-The [profit](../p/profit.md) or loss in spread betting is determined by the difference between the [asset](../a/asset.md)'s price at the time the bet is closed and the spread. If the [speculation](../s/speculation.md) is correct, the [trader](../t/trader.md) gains a [profit](../p/profit.md) proportional to the amount by which the [asset](../a/asset.md)'s price exceeds the spread. If the bet is incorrect, the [trader](../t/trader.md) incurs a loss.
+### Worked Example
 
-### Example of Spread Betting
+A broker quotes 1,850 bid and 1,870 ask. For a long bet at 1,870, let \(P_o\) be the opening ask and \(P_c\) the closing bid. The following example uses a stake of $10 per point and a closing bid of 1,900. The gross profit is $300.
 
-Imagine a [trader](../t/trader.md) decides to place a spread bet on the price of gold. The [broker](../b/broker.md) quotes a spread of $1,850 - $1,870 for the price of gold:
+<!-- formula-inputs: {"inputs":{"P_o":1870,"P_c":1900,"S":10}} -->
 
-- **Buy Price (Ask Price):** $1,870
-- **Sell Price ([Bid Price](../b/bid_price.md)):** $1,850
+\[ G_L=(P_c-P_o)\cdot S \]
 
-If the [trader](../t/trader.md) believes the price of gold [will](../w/will.md) rise above $1,870, they [will](../w/will.md) buy at $1,870. Conversely, if they think the price [will](../w/will.md) fall below $1,850, they [will](../w/will.md) sell at $1,850.
+A short bet opens at the bid of 1,850. If the closing ask reaches 1,800, the gross profit is $500 for the same stake. Here \(P_o\) is the opening bid and \(P_c\) the closing ask.
 
-- **If the [trader](../t/trader.md) buys** and the price of gold rises to $1,900, the [trader](../t/trader.md)'s [profit](../p/profit.md) [will](../w/will.md) be the difference between $1,900 and $1,870:
+<!-- formula-inputs: {"inputs":{"P_o":1850,"P_c":1800,"S":10}} -->
 
-$$
-[Profit](../p/profit.md) = (Closing Price - Spread) × Stake
- = (1,900 - 1,870) × Stake
- = 30 × Stake
-$$
+\[ G_S=(P_o-P_c)\cdot S \]
 
-- **If the price falls** to $1,800, the [trader](../t/trader.md) incurs a loss:
-
-$$
-Loss = (Spread - Closing Price) × Stake
- = (1,870 - 1,800) × Stake
- = 70 × Stake
-$$
+Negative values are losses. Net profit also accounts for fees and financing that apply to the position. [IG spread betting examples](https://www.ig.com/uk/ig-academy/spread-betting-and-cfds/how-does-spread-betting-work)
 
 ## Key Features of Spread Betting
 

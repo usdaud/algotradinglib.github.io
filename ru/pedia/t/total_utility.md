@@ -18,7 +18,9 @@
 
 Формула общей полезности (TU) дается следующим образом:
 
-\[ TU = \sum MU \]
+<!-- formula-inputs: {"inputs":{"n":5},"series":{"u":[10,8,6,4,2]}} -->
+
+\[ \mathrm{TU}=\sum_{i=1}^n u_i \]
 
 Где:
 - \( TU \) — общая полезность
@@ -45,7 +47,11 @@
 
 Математически потребитель максимизирует свою полезность, когда:
 
-\[ \frac{MU_x}{P_x} = \frac{MU_y}{P_y} = \frac{MU_z}{P_z} \]
+<!-- formula-chart: cobb-douglas-consumer-choice -->
+
+\[ \frac{MU_x}{P_x}=\frac{MU_y}{P_y}\quad\text{(two goods, interior optimum)} \]
+
+{% include formula_chart.html id="cobb-douglas-consumer-choice" %}
 
 Где:
 - \( MU_x, MU_y, MU_z \) — предельные полезности товаров X, Y и Z соответственно

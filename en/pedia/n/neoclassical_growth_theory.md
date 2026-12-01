@@ -33,23 +33,25 @@ The Solow-Swan model is a pivotal analytical tool within neoclassical growth the
 
 ### Core Equations
 
-1. **Production Function**: The production function in the Solow-Swan model is typically represented as:
- \[
- Y = A \cdot F(K, L)
- \]
- where \(Y\) denotes total output, \(A\) represents technological progress, \(K\) stands for [capital](../c/capital.md), and \(L\) is labor.
+Use the Cobb–Douglas constant-returns form with labor-augmenting technology \(A\). Capital is \(K\), labor is \(L\), and \(0<\alpha<1\). Divide capital and output by effective labor \(AL\) to obtain \(k\) and \(y\).
 
-2. **[Capital](../c/capital.md) Accumulation Equation**: The change in [capital stock](../c/capital_stock.md) over time (\(\[Delta](../d/delta.md) K\)) is given by:
- \[
- \[Delta](../d/delta.md) K = sY - \[delta](../d/delta.md) K
- \]
- where \(s\) is the savings rate and \(\[delta](../d/delta.md)\) denotes the [depreciation](../d/depreciation.md) rate of [capital](../c/capital.md).
+<!-- formula-chart: solow-steady-state -->
 
-3. **Steady State**: The [economy](../e/economy.md) reaches a steady state when [capital](../c/capital.md) per worker (\(k\)) remains constant over time, implying that new investments just cover [depreciation](../d/depreciation.md) and the [dilution](../d/dilution.md) of [capital](../c/capital.md) from labor force growth. Mathematically, this occurs when:
- \[
- s f(k) = (\[delta](../d/delta.md) + n) k
- \]
- where \(n\) is the labor force growth rate, and \(f(k)\) is the per-worker production function.
+\[ Y=K^\alpha(AL)^{1-\alpha},\qquad k=K/(AL),\quad y=Y/(AL)=k^\alpha \]
+
+The fraction \(s\) of output is invested, capital depreciates at rate \(\delta\), labor grows at \(n\), and technology grows at \(g\). The continuous change in capital per effective worker includes both depreciation and dilution from growth.
+
+<!-- formula-chart: solow-steady-state -->
+
+\[ \dot K=sY-\delta K,\qquad \dot k=sk^\alpha-(\delta+n+g)k \]
+
+With positive saving and replacement rates, the positive steady state is the intersection of the investment and replacement curves. [Solow’s original model](https://doi.org/10.2307/1884513)
+
+<!-- formula-chart: solow-steady-state -->
+
+\[ k^*=\left(\frac{s}{\delta+n+g}\right)^{1/(1-\alpha)},\qquad y^*=(k^*)^\alpha \]
+
+{% include formula_chart.html id="solow-steady-state" %}
 
 ### Implications of the Solow-Swan Model
 
@@ -71,19 +73,19 @@ While neoclassical growth theory and the Solow-Swan model provide valuable insig
 
 ### Romer Model
 
-Paul Romer's contribution to [endogenous growth theory](../e/endogenous_growth_theory.md) includes a model where technological change is driven by intentional investments in research and development, influenced by economic incentives.
+Romer separates human capital used for research \(H_A\) from human capital used for final goods \(H_Y\). The research sector expands the stock of designs \(A\) at productivity \(\eta\). For a constant \(H_A\), the design stock grows exponentially.
 
-1. **Production Function**: In Romer's model, the production function incorporates knowledge as an input:
- \[
- Y = A \cdot K^\[alpha](../a/alpha.md) \cdot L^\[beta](../b/beta.md) \cdot H^\[gamma](../g/gamma.md)
- \]
- where \(H\) represents the stock of [human capital](../h/human_capital.md).
+<!-- formula-chart: romer-research-growth -->
 
-2. **Knowledge Accumulation**: Technological progress within Romer's framework is described by:
- \[
- \[Delta](../d/delta.md) A = B \cdot H \cdot A
- \]
- where \(B\) is a parameter determining the effect of [human capital](../h/human_capital.md) on innovation.
+\[ \dot A=\eta H_A A,\qquad A(t)=A(0)e^{\eta H_A t} \]
+
+Final output uses labor \(L\), human capital \(H_Y\) and intermediate goods \(x(i)\) for designs \(i\in[0,A]\). The chart uses a common quantity \(x\) for each design, with \(\alpha+\beta<1\). [Romer’s original model](https://doi.org/10.1086/261725)
+
+<!-- formula-chart: romer-research-growth -->
+
+\[ Y=H_Y^\alpha L^\beta\int_0^A x(i)^{1-\alpha-\beta}\,di\ \overset{x(i)=x}{=}\ A H_Y^\alpha L^\beta x^{1-\alpha-\beta} \]
+
+{% include formula_chart.html id="romer-research-growth" %}
 
 ## Real-World Applications and Case Studies
 

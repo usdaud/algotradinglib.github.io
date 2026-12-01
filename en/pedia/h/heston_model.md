@@ -13,9 +13,11 @@ The Heston Model introduces stochastic [volatility](../v/volatility.md) by allow
 The Heston Model is defined by the following system of [stochastic differential equations](../s/stochastic_differential_equations.md) (SDEs):
 
 1. **[Asset](../a/asset.md) Price Dynamics:**
- \[
- dS_t = \mu S_t dt + \sqrt{V_t} S_t dW_t^S
- \]
+
+<!-- formula-chart: heston-path -->
+\[ dS_t = \mu S_t dt + \sqrt{V_t} S_t dW_t^S \]
+
+
  where:
  - \( S_t \) is the [asset](../a/asset.md) price at time \( t \).
  - \( \mu \) is the drift rate (i.e., the [expected return](../e/expected_return.md) on the [asset](../a/asset.md)).
@@ -23,10 +25,18 @@ The Heston Model is defined by the following system of [stochastic differential 
  - \( W_t^S \) is a Wiener process (Brownian motion) representing the randomness in the [asset](../a/asset.md) price.
 
 2. **Variance Dynamics:**
- \[
- dV_t = \[kappa](../k/kappa.md) (\[theta](../t/theta.md) - V_t) dt + \sigma \sqrt{V_t} dW_t^V
- \]
- where:
+
+<!-- formula-chart: heston-path -->
+\[ dV_t = \kappa (\theta - V_t) dt + \sigma \sqrt{V_t} dW_t^V \]
+
+<!-- formula-chart: heston-path -->
+\[ d\langle W^S,W^V\rangle_t=\rho\,dt \]
+
+The instantaneous correlation of the price and variance shocks is \(\rho\). The simulated curves use daily steps and the full-truncation scheme for variance. [Heston’s model](https://doi.org/10.1093/rfs/6.2.327) · [Full-truncation scheme](https://doi.org/10.1080/14697680802392496)
+
+{% include formula_chart.html id="heston-path" %}
+
+where:
  - \( \[kappa](../k/kappa.md) \) is the rate of [mean reversion](../m/mean_reversion.md) of the variance.
  - \( \[theta](../t/theta.md) \) is the long-run average variance.
  - \( \sigma \) is the [volatility](../v/volatility.md) of the variance process, often referred to as "[volatility](../v/volatility.md) of [volatility](../v/volatility.md)".

@@ -27,7 +27,7 @@ The combination of proven and probable reserves is referred to as 2P reserves, a
 
 The formula for calculating the EV/2P ratio is:
 
-\[ EV/2P \text{ Ratio} = \frac{\text{Enterprise [Value](../v/value.md)}}{\text{2P Reserves}} \]
+\[ \text{EV per BOE (USD)}=\frac{\text{Enterprise Value}}{\text{2P Reserves (BOE)}} \]
 
 **Where**:
 - **Enterprise [Value](../v/value.md) (EV)** is expressed in [currency](../c/currency.md) units (e.g., US dollars).
@@ -64,8 +64,8 @@ Assume "OilCorp Ltd." has the following financials:
 - 2P Reserves: 5 billion BOE
 
 **Calculation**:
-\[ EV = 50 + 10 - 5 = 55 \text{ billion} \]
-\[ EV/2P \text{ Ratio} = \frac{55 \text{ billion}}{5 \text{ billion BOE}} = 11 \frac{\$}{BOE} \]
+\[ EV = 50 \text{ billion} + 10 \text{ billion} - 5 \text{ billion} = 55 \text{ billion} \]
+\[ \text{EV per BOE (USD)}=\frac{55\text{ billion}}{5\text{ billion BOE}}=11 \]
 
 This ratio indicates how the [market](../m/market.md) values each barrel of OilCorp's 2P reserves.
 
@@ -78,8 +78,8 @@ Assume "NewOil Ventures" has:
 - 2P Reserves: 300 million BOE
 
 **Calculation**:
-\[ EV = 2 + 0.5 - 0.1 = 2.4 \text{ billion} \]
-\[ EV/2P \text{ Ratio} = \frac{2.4 \text{ billion}}{300 \text{ million BOE}} = 8 \frac{\$}{BOE} \]
+\[ EV = 2 \text{ billion} + 0.5 \text{ billion} - 0.1 \text{ billion} = 2.4 \text{ billion} \]
+\[ \text{EV per BOE (USD)}=\frac{2.4\text{ billion}}{300\text{ million BOE}}=8 \]
 
 NewOil Ventures' EV/2P ratio is lower than OilCorp's, potentially indicating it is [undervalued](../u/undervalued.md) relative to its reserves.
 

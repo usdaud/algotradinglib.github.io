@@ -67,7 +67,11 @@ Modern Portfolio Theory, developed by [Harry Markowitz](../h/harry_markowitz.md)
 
 ### 4. Capital Asset Pricing Model (CAPM)
 The [Capital Asset](../c/capital_asset.md) Pricing Model is a framework used to determine the [expected return](../e/expected_return.md) of an [asset](../a/asset.md) based on its [systematic risk](../s/systematic_risk.md) ([market risk](../m/market_risk.md)) as measured by the [beta coefficient](../b/beta_coefficient.md). It is given by the equation:
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
+
 where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) of the [asset](../a/asset.md),
 - \( R_f \) is the [risk](../r/risk.md)-free rate,

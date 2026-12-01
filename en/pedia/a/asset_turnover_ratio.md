@@ -62,9 +62,7 @@ When comparing the [Asset](../a/asset.md) [Turnover Ratios](../t/turnover_ratios
 - Total Assets 2022: $244.9 billion
 
 Average Total Assets:
-\[
-\text{Average Total Assets} = \frac{252.5 + 244.9}{2} = 248.7 \text{ billion}
-\]
+\[ \text{Average Total Assets} = \frac{252.5 \text{ billion} + 244.9 \text{ billion}}{2} = 248.7 \text{ billion} \]
 
 [Asset Turnover](../a/asset_turnover.md) Ratio:
 \[

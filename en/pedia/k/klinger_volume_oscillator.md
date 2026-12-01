@@ -2,46 +2,29 @@
 
 The Klinger [Volume Oscillator](../v/volume_oscillator.md) (KVO) is a technical [indicator](../i/indicator.md) used in [financial markets](../f/financial_market.md), primarily for stock trading and other [asset](../a/asset.md) classes. It was developed by Stephen Klinger to forecast price reversals in the [market](../m/market.md) by comparing [volume](../v/volume.md) to price trends. The KVO is designed to identify long-term [money flow](../m/money_flow.md) trends while remaining sensitive enough to detect short-term fluctuations, making it a versatile tool for traders seeking to understand [market dynamics](../m/market_dynamics.md).
 
+{% include indicator_chart.html id="KlingerRangeVolume" %}
+
 ## How It Works
 
 ### Calculation
 
-The Klinger [Volume Oscillator](../v/volume_oscillator.md) involves a series of calculations based on [volume](../v/volume.md) and price movements. Here's a step-by-step breakdown of the process:
+\(T_t\) is +1 when the sum of the high, low and close rises, and −1 when it falls. A tie keeps the previous direction. The daily range \(\mathrm{DM}_t=H_t-L_t\) contributes to the cumulative range \(\mathrm{CM}_t\).
 
-1. **[Volume](../v/volume.md) Force (VF):**
- - Calculate the [Volume](../v/volume.md) Force using the formula:
- \[
- VF_t = \[Delta](../d/delta.md) P_t \times V_t \times temp_t
- \]
- Where:
- - \(\[Delta](../d/delta.md) P_t\) = Today's close price - Yesterday's close price
- - \(V_t\) = Today's [volume](../v/volume.md)
- - \(temp_t\) = A [factor](../f/factor.md) determined by comparing close prices of today and yesterday
- - If today’s close is higher, \(temp_t\) is +1
- - Otherwise, \(temp_t\) is -1
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{CM}_t=\begin{cases}\mathrm{CM}_{t-1}+\mathrm{DM}_t,&T_t=T_{t-1}\\\mathrm{DM}_{t-1}+\mathrm{DM}_t,&T_t\ne T_{t-1}\end{cases} \]
 
-2. **Cumulative [Volume](../v/volume.md) Force (CVF):**
- - Calculate the Cumulative [Volume](../v/volume.md) Force by summing up the [volume](../v/volume.md) force over a period (typically, 34 periods):
- \[
- CVF_t = \sum_{i=0}^{34} VF_i
- \]
+\(V_t\) is the candle volume. A zero cumulative range gives zero volume force. The oscillator is the difference between two exponential averages of volume force.
 
-3. **Short-term and Long-term Moving Averages:**
- - Apply short-term (typically 34-period) and long-term (typically 55-period) exponential moving averages (EMAs) on the cumulative [volume](../v/volume.md) force:
- \[
- EMA_{short} = EMA(CVF, 34)
- \]
- \[
- EMA_{long} = EMA(CVF, 55)
- \]
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{VF}_t=100\cdot V_t\cdot\left|2\cdot\frac{\mathrm{DM}_t}{\mathrm{CM}_t}-1\right|\cdot T_t \]
 
-4. **Klinger [Volume Oscillator](../v/volume_oscillator.md):**
- - Calculate the KVO by subtracting the long-term EMA from the short-term EMA:
- \[
- KVO = EMA_{short} - EMA_{long}
- \]
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{KVO}_t=\operatorname{EMA}_{34}(\mathrm{VF})_t-\operatorname{EMA}_{55}(\mathrm{VF})_t \]
 
-The KVO can also be smoothed by applying an additional 13-period moving average to reduce [noise](../n/noise.md) and make it more readable.
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{Signal}_t=\operatorname{EMA}_{13}(\mathrm{KVO})_t \]
+
+The signal line smooths the oscillator. You can change the 34, 55 and 13 periods in the chart. [Klinger’s original formula](https://nexusfi.com/attachments/255238d1536854261#page=3)
 
 ### Interpretation
 

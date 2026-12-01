@@ -6,11 +6,16 @@ The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument
 
 The RSI is calculated using the following formula:
 
-\[ RSI = 100 - \left( \frac{100}{1 + RS} \right) \]
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
 
 where RS ([Relative Strength](../r/relative_strength.md)) is the average of 'n' days' up closes divided by the average of 'n' days' down closes:
 
-\[ RS = \frac{\text{Average [Gain](../g/gain.md)}}{\text{Average Loss}} \]
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
+
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
+
+{% include indicator_chart.html id="rsi" length="30" %}
 
 For a 30-Day RSI, the calculation includes the past 30 days of trading data. Here’s a step-by-step guide to calculating the 30-Day RSI:
 

@@ -65,7 +65,7 @@ The [Sortino Ratio](../s/sortino_ratio.md) is highly beneficial in [algorithmic 
 
 ### Formula
 [Alpha](../a/alpha.md) is calculated as:
-\[ \[alpha](../a/alpha.md) = R_p - [R_f + \[beta](../b/beta.md) (R_m - R_f)] \]
+\[ \alpha = R_p - [R_f + \beta\cdot (R_m - R_f)] \]
 where:
 - \( \[alpha](../a/alpha.md) \) is the [alpha](../a/alpha.md),
 - \( R_p \) is the portfolio [return](../r/return.md),
@@ -81,7 +81,11 @@ where:
 
 ### Formula
 [Beta](../b/beta.md) is derived as:
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{\text{Cov}(R_p, R_m)}{\sigma^2_m} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
+
 where:
 - \( \[beta](../b/beta.md) \) is the [beta](../b/beta.md),
 - \( \text{Cov}(R_p, R_m) \) is the [covariance](../c/covariance.md) of the portfolio returns and the [market](../m/market.md) returns,
@@ -94,7 +98,11 @@ In [algorithmic trading](../a/algorithmic_trading.md), [beta](../b/beta.md) help
 Maximum [Drawdown](../d/drawdown.md) represents the peak-to-[trough](../t/trough.md) decline during a specific period, providing insight into the potential [downside risk](../d/downside_risk.md) of a [trading strategy](../t/trading_strategy.md).
 
 ### Calculation
-\[ \text{MDD} = \frac{[Trough](../t/trough.md) \ [Value](../v/value.md) - Peak \ [Value](../v/value.md)}{Peak \ [Value](../v/value.md)} \]
+<!-- formula-chart: RollingMaximumDrawdown -->
+
+\[ \mathrm{MDD}=\max_{1\le t\le n}\left(1-\frac{V_t}{\max_{1\le u\le t}V_u}\right) \]
+
+{% include indicator_chart.html id="RollingMaximumDrawdown" %}
 
 ### Importance
 MDD is a critical metric in [algorithmic trading](../a/algorithmic_trading.md), allowing traders to assess the resilience of their strategies during adverse [market](../m/market.md) conditions.
@@ -103,12 +111,13 @@ MDD is a critical metric in [algorithmic trading](../a/algorithmic_trading.md), 
 [Information Ratio](../i/information_ratio.md) measures the [risk-adjusted return](../r/risk-adjusted_return.md) of an investment portfolio compared to a [benchmark](../b/benchmark.md) [index](../i/index_instrument.md), considering the [tracking error](../t/tracking_error.md).
 
 ### Formula
-\[ IR = \frac{R_p - R_b}{\sigma_{R_p - R_b}} \]
-where:
-- \( IR \) is the [Information Ratio](../i/information_ratio.md),
-- \( R_p \) is the portfolio [return](../r/return.md),
-- \( R_b \) is the [benchmark](../b/benchmark.md) [return](../r/return.md),
-- \( \sigma_{R_p - R_b} \) is the [tracking error](../t/tracking_error.md).
+<!-- formula-chart: RollingInformationRatio -->
+
+\[ a_i=R_{p,i}-R_{b,i},\qquad \mathrm{IR}=\frac{\bar a}{\sqrt{\frac{1}{n-1}\sum_{i=1}^n(a_i-\bar a)^2}} \]
+
+{% include indicator_chart.html id="RollingInformationRatio" %}
+
+Each \(a_i\) is the portfolio return minus its benchmark return for the same period. The numerator is the mean difference and the denominator is its sample standard deviation.
 
 ### Application
 The [Information Ratio](../i/information_ratio.md) is useful in [algorithmic trading](../a/algorithmic_trading.md) for strategies designed to [outperform](../o/outperform.md) benchmarks consistently.

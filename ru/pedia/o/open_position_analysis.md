@@ -20,7 +20,11 @@
 
 ### Дисперсия и риск портфеля
 Дисперсия портфеля \( \sigma_p^2 \) определяется как:
+<!-- formula-chart: portfolio-covariance -->
 \[ \sigma_p^2 = \sum_{i=1}^{n} \sum_{j=1}^{n} w_i w_j cov(R_i, R_j) \]
+
+{% include formula_chart.html id="portfolio-covariance" %}
+
 где:
 - \( \sigma_p^2 \) - дисперсия доходности портфеля.
 - \( w_i \) и \( w_j \) - веса активов \( i \) и \( j \).

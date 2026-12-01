@@ -10,7 +10,14 @@ The [Weighted](../w/weighted.md) Moving Average (WMA) is a financial [indicator]
 
 A [Weighted](../w/weighted.md) Moving Average (WMA) is calculated by assigning a specific weight to each data point within a fixed period. The weights usually decrease linearly as you go back in time. The formula for a WMA is:
 
+<!-- formula-chart: WeightedMovingAverage -->
+
 \[ \text{WMA} = \frac{\sum_{i=1}^{n} (Price_i \times Weight_i)}{\sum_{i=1}^{n} Weight_i} \]
+
+The chart assigns weight 1 to the oldest close and weight n to the newest close.
+
+{% include indicator_chart.html id="WeightedMovingAverage" %}
+
 
 where \( Price_i \) is the price at the ith time period, and \( Weight_i \) represents the weight assigned to the ith time period. For a period of \( n \), the most recent price has the weight \( n \), the second most recent price has the weight \( n-1 \), and so on, until the oldest price has the weight 1.
 

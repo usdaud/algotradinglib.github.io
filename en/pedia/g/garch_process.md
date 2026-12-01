@@ -7,8 +7,11 @@ The Generalized Autoregressive Conditional [Heteroskedasticity](../h/heteroskeda
 The most commonly used GARCH model is the GARCH(1,1), where the numbers in parentheses refer to the [order](../o/order.md) of the GARCH and ARCH terms, respectively. The GARCH(1,1) process can be expressed by the following set of equations:
 
 \[ r_t = \mu + \epsilon_t \]
-\[ \epsilon_t = \sigma_t z_t \]
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2 \]
+\[ \epsilon_t = \sigma_t\cdot z_t \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \alpha_0 + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 where:
 - \( r_t \) is the [return](../r/return.md) at time \( t \),
@@ -37,23 +40,34 @@ The GARCH model indicates that today's [volatility](../v/volatility.md) (\( \sig
 
 The GARCH-M model incorporates the conditional variance directly into the mean equation. The model is expressed as:
 
-\[ r_t = \mu + \ambda \sigma_t^2 + \epsilon_t \]
+<!-- formula-chart: GarchInMean -->
+\[ r_t=\mu+\lambda\cdot\sigma_t^2+\epsilon_t \]
 
-where \( \ambda \) measures the [risk premium](../r/risk_premium.md). This model is used when there is an indication that the conditional variance has a direct impact on the returns.
+{% include indicator_chart.html id="GarchInMean" %}
+
+Here \(\lambda\) is the sensitivity of the conditional mean return to the conditional variance.
 
 ### EGARCH (Exponential GARCH)
 
 The EGARCH model, proposed by Nelson (1991), differs as it models log variance to ensure positive conditional variances without enforcing non-negativity restrictions:
 
-\[ \log(\sigma_t^2) = \alpha_0 + \lpha | \frac{\epsilon_{t-1}}{\sigma_{t-1}} | + \gamma \frac{\epsilon_{t-1}}{\sigma_{t-1}} + \beta \log(\sigma_{t-1}^2) \]
+<!-- formula-chart: EgarchVolatility -->
+\[ \ln(\sigma_t^2)=\omega+\alpha\cdot(|z_{t-1}|-\sqrt{2/\pi})+\gamma\cdot z_{t-1}+\beta\cdot\ln(\sigma_{t-1}^2) \]
 
-### TGARCH (Threshold GARCH)
+Here \(z_{t-1}=\epsilon_{t-1}/\sigma_{t-1}\). The term \(\sqrt{2/\pi}\) is the mean absolute standard normal innovation. [Nelson’s EGARCH model](https://doi.org/10.2307/2938260)
 
-The Threshold GARCH model introduces [leverage](../l/leverage.md) effects that allow the model to respond asymmetrically to positive and negative shocks. It is expressed as:
+{% include indicator_chart.html id="EgarchVolatility" %}
 
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \gamma \epsilon_{t-1}^2 I_{t-1} + \beta \sigma_{t-1}^2 \]
+### GJR-GARCH
 
-where \( I_{t-1} \) is an [indicator](../i/indicator.md) function that takes the [value](../v/value.md) of 1 if \( \epsilon_{t-1} \) is negative.
+GJR-GARCH uses a threshold term in the variance. [Glosten, Jagannathan and Runkle](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x)
+
+<!-- formula-chart: GjrGarchVolatility -->
+\[ \sigma_t^2=\omega+(\alpha+\gamma\cdot I_{t-1})\cdot\epsilon_{t-1}^2+\beta\cdot\sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GjrGarchVolatility" %}
+
+\(I_{t-1}=1\) for a negative residual and zero otherwise.
 
 ### Multivariate GARCH (MGARCH)
 

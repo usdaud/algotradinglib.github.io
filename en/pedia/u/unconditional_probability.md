@@ -19,23 +19,41 @@ For example, in a fair six-sided die, the probability of rolling a 3 is:
 1. **Non-negativity**: The [value](../v/value.md) of any probability is always non-negative, i.e., \( P(A) \geq 0 \).
 
 2. **Normalization**: The total probability of all possible outcomes in the sample space is equal to 1. For a sample space S:
- \[ P(S) = 1 \]
+<!-- formula-chart: event-union -->
+
+\[ P(S) = 1 \]
 
 3. **Additivity**: If two events A and B are mutually exclusive (i.e., they cannot happen simultaneously), then the probability of either A or B occurring is the sum of their individual probabilities:
- \[ P(A \cup B) = P(A) + P(B) \]
+For any two events, the probability of their union subtracts their overlap. For mutually exclusive events the overlap is zero.
+
+<!-- formula-chart: event-union -->
+
+\[ P(A\cup B)=P(A)+P(B)-P(A\cap B) \]
+
+{% include formula_chart.html id="event-union" %}
 
 ## Examples in Finance and Trading
 
 ### Example 1: Stock Market Returns
 Suppose the probability of a stock providing a positive [return](../r/return.md) in a given year is 0.7, while the probability of it providing a [negative return](../n/negative_return.md) is 0.3. Here, the event of a positive [return](../r/return.md) is denoted by A, and the event of a [negative return](../n/negative_return.md) is denoted by B. The unconditional probabilities are:
+<!-- formula-chart: stock-outcome-probabilities -->
+
 \[ P(A) = 0.7 \]
+
+{% include formula_chart.html id="stock-outcome-probabilities" model="discrete-outcome-distribution" inputs='{"outcomeValues":"-1\n1","outcomeWeights":"30\n70","outcomePosition":2}' %}
+<!-- formula-chart: stock-outcome-probabilities -->
+
 \[ P(B) = 0.3 \]
 
 These probabilities are used by traders and investors to make decisions regarding purchasing or selling the stock.
 
 ### Example 2: Bond Default Probability
 An [investor](../i/investor.md) is considering [investing](../i/investing.md) in a [corporate bond](../c/corporate_bond.md). Historical data shows that the probability of the [bond](../b/bond.md) defaulting is 0.1. In this scenario, the event of [bond](../b/bond.md) [default](../d/default.md) is denoted by D. Therefore, the unconditional probability is:
+<!-- formula-chart: bond-default-probability -->
+
 \[ P(D) = 0.1 \]
+
+{% include formula_chart.html id="bond-default-probability" model="discrete-outcome-distribution" inputs='{"outcomeValues":"0\n1","outcomeWeights":"90\n10","outcomePosition":2}' %}
 
 This probability helps in determining the [risk](../r/risk.md) associated with [investing](../i/investing.md) in the [bond](../b/bond.md).
 

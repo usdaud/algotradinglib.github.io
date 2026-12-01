@@ -7,9 +7,13 @@ The Law of Diminishing Marginal Returns is a fundamental principle in the field 
 The Law of Diminishing Marginal Returns states that as more and more of a variable input (like labor or [capital](../c/capital.md)) is added to a fixed amount of other inputs (like land or machinery), the additional output produced from each additional unit of the variable input [will](../w/will.md) eventually decline. Initially, adding resources may result in a higher rate of output. However, beyond a certain point, the [efficiency](../e/efficiency.md) of further additions [will](../w/will.md) decrease, and they may even cause an overall reduction in output.
 
 Mathematically, the law can be represented as follows:
-\[
-\frac{\partial Q}{\partial L} > 0 \quad \text{and} \quad \frac{\partial^2 Q}{\partial L^2} < 0
-\]
+<!-- formula-chart: diminishing-marginal-product -->
+
+\[ \frac{\partial Q}{\partial L}>0,\qquad \frac{\partial^2 Q}{\partial L^2}<0 \]
+
+For example, with capital held fixed, \(Q=AK^\alpha L^\beta\) has increasing output and diminishing marginal product for \(0<\beta<1\). The graph shows the first and second derivatives as labor increases.
+
+{% include formula_chart.html id="diminishing-marginal-product" %}
 Where:
 - \(Q\) is the total output.
 - \(L\) represents the variable input like labor.

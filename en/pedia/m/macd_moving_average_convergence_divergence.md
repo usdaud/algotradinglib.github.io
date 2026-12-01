@@ -2,27 +2,24 @@
 
 Moving Average Convergence [Divergence](../d/divergence.md) (MACD) is a popular [momentum](../m/momentum.md) and [trend](../t/trend.md)-following [indicator](../i/indicator.md) used in [technical analysis](../t/technical_analysis.md) of stock prices. It was developed by Gerald Appel in the late 1970s and has since become one of the most widely used indicators in trading.
 
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
+
 ## Understanding MACD
 
-The MACD [indicator](../i/indicator.md) consists of three main components:
+The chart starts with fast, slow and signal periods of 12, 26 and 9 candles.
 
-1. **MACD Line**: The MACD line is calculated by subtracting the 26-period EMA (exponential moving average) from the 12-period EMA. This line serves as the core of the MACD [indicator](../i/indicator.md) and provides an idea of the [market](../m/market.md)'s [trend](../t/trend.md) direction and strength.
+1. The MACD line is the difference between the fast and slow EMAs of the close.
+2. The signal line is an EMA of the MACD line.
+3. The histogram shows the distance between the two lines.
 
- \[
- \text{MACD Line} = \text{EMA}_{12} - \text{EMA}_{26}
- \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
 
-2. **Signal Line**: The signal line is a 9-period EMA of the MACD line. It acts as a trigger for buy and sell signals. When the MACD line crosses above the signal line, it's typically interpreted as a bullish signal (indicating the price may go up), and when the MACD line crosses below the signal line, it's seen as a bearish signal (indicating the price may go down).
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
 
- \[
- \text{Signal Line} = \text{EMA}_{9}(\text{MACD Line})
- \]
-
-3. **[Histogram](../h/histogram.md)**: The [histogram](../h/histogram.md) represents the difference between the MACD line and the signal line. It provides a visual representation of the MACD's [momentum](../m/momentum.md), with positive values indicating bullish [momentum](../m/momentum.md) and negative values indicating bearish [momentum](../m/momentum.md).
-
- \[
- \text{[Histogram](../h/histogram.md)} = \text{MACD Line} - \text{Signal Line}
- \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Histogram}_t = \mathrm{MACD}_t-\mathrm{Signal}_t \]
 
 ## Interpretation of MACD
 

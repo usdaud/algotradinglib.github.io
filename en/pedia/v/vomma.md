@@ -10,7 +10,11 @@ Vomma measures the rate at which an option's [vega](../v/vega.md) changes as the
 
 Mathematically, Vomma can be expressed as follows:
 
-$$ Vomma = \frac{\partial^2 V}{\partial \sigma^2} $$
+<!-- formula-chart: option-vomma -->
+
+\[ \operatorname{Vomma} = \frac{\partial^2 V}{\partial \sigma^2} \]
+
+{% include formula_chart.html id="option-vomma" %}
 
 where \( V \) represents the option price and \( \sigma \) represents the [volatility](../v/volatility.md) of the [underlying asset](../u/underlying_asset.md).
 
@@ -28,11 +32,13 @@ Vomma is crucial for several reasons:
 
 The formula for Vomma is generally derived from the [Black-Scholes model](../b/black-scholes_model.md), a widely used option pricing model. While the exact derivation is complex and involves partial differential equations, the simplified formula often used in practice is:
 
-$$ Vomma = V \times \mathcal{N}'(d_1) \times \sqrt{T} \times \left( \frac{d_1d_2}{\sigma} \right) $$
+<!-- formula-chart: option-vomma -->
+
+\[ \operatorname{Vomma}=S\varphi(d_1)\sqrt T\,\frac{d_1d_2}{\sigma} \]
 
 Here:
-- \( V \) is the price of the option.
-- \( \mathcal{N}' \) is the standard normal probability density function.
+- \(S\) is the underlying price in the no-dividend Black–Scholes formula. The calculator reports vomma per percentage point squared.
+- \(\varphi\) is the standard normal probability density function.
 - \( d_1 \) and \( d_2 \) are parameters from the [Black-Scholes model](../b/black-scholes_model.md).
 - \( T \) is the time to expiration.
 - \( \sigma \) is the [volatility](../v/volatility.md) of the [underlying asset](../u/underlying_asset.md).

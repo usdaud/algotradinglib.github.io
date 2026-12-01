@@ -15,7 +15,8 @@
 ### Средняя абсолютная ошибка (MAE)
 MAE измеряет среднюю величину ошибок в наборе прогнозов без учета их направления. Она рассчитывается как:
 
-\[ MAE = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y_i}| \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|y_i-\hat y_i\right| \]
 
 Где:
 - \( n \) — количество наблюдений
@@ -25,17 +26,26 @@ MAE измеряет среднюю величину ошибок в набор�
 ### Среднеквадратичная ошибка (MSE)
 MSE измеряет среднее значение квадратов ошибок. Она более чувствительна к большим ошибкам, чем MAE:
 
-\[ MSE = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2 \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{MSE}=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2 \]
 
 ### Корень среднеквадратичной ошибки (RMSE)
 RMSE — это квадратный корень из MSE, обеспечивающий метрику ошибки в тех же единицах, что и исходные данные:
 
-\[ RMSE = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y_i})^2} \]
+<!-- formula-chart: forecast-errors -->
+\[ \operatorname{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2} \]
+
+{% include formula_chart.html id="forecast-errors" %}
 
 ### Средняя абсолютная процентная ошибка (MAPE)
 MAPE выражает среднюю абсолютную ошибку в процентах от фактических значений:
 
-\[ MAPE = \frac{1}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y_i}}{y_i} \right| \times 100 \]
+<!-- formula-chart: forecast-percent-error -->
+\[ \operatorname{MAPE}=\frac{100}{n}\sum_{i=1}^{n}\left|\frac{y_i-\hat y_i}{y_i}\right| \]
+
+Если хотя бы одно фактическое значение равно нулю, MAPE для этой выборки не определена.
+
+{% include formula_chart.html id="forecast-percent-error" %}
 
 ### R-квадрат (R²)
 R² представляет собой долю дисперсии зависимой переменной, которую можно предсказать на основе независимой переменной (переменных):

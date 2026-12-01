@@ -2,6 +2,8 @@
 
 The Intraday [Momentum](../m/momentum.md) [Index](../i/index_instrument.md) (IMI) is a technical [indicator](../i/indicator.md) that blends the concepts of [candlestick](../c/candlestick.md) analysis with the [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md) (RSI). Developed by Tushar Chande, the IMI is used to identify [overbought](../o/overbought.md) and [oversold](../o/oversold.md) conditions in the [market](../m/market.md) on an intraday [basis](../b/basis.md). This is particularly useful for identifying [short-term trading](../s/short-term_trading.md) opportunities. Unlike the RSI, which looks at closing prices, the IMI considers the relationship between the opening and closing prices, making it effective for analyzing shorter time frames within the trading day.
 
+{% include indicator_chart.html id="IntradayMomentumIndex" %}
+
 ## Fundamental Concept
 
 The fundamental premise behind the IMI is that it provides a quantitative evaluation of [momentum](../m/momentum.md) based on the ratio of intraday gains to intraday losses. By incorporating both opening and closing prices, it effectively captures the trading activity that occurs within the day. The IMI can be used to predict potential reversals or continuations in the [market](../m/market.md), making it a valuable tool for intraday traders.

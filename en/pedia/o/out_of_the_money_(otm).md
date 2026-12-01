@@ -65,11 +65,14 @@ The [Black-Scholes model](../b/black-scholes_model.md) is frequently used to cal
 - **[Risk](../r/risk.md)-Free Rate (r)**: The [return](../r/return.md) on a [risk](../r/risk.md)-free investment over the option's life.
 
 The Black-Scholes formula for a [call option](../c/call_option.md) is:
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - Ke^{-rT} N(d_2) \]
 
+{% include formula_chart.html id="black-scholes-call" %}
+
 Where:
-\[ d_1 = \frac{\ln{\frac{S_0}{K}} + (r + \frac{\sigma^2}{2})T}{\sigma \sqrt{T}} \]
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_1 = \frac{\ln(\frac{S_0}{K}) + (r+\frac{\sigma^2}{2}) \cdot T}{\sigma \cdot \sqrt{T}} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
 
 ### Binomial Model
 

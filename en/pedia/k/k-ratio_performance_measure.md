@@ -8,7 +8,11 @@ The [K-Ratio](../k/k-ratio_in_trading.md), also known as the Kestner Ratio (name
 
 Mathematically, the [K-Ratio](../k/k-ratio_in_trading.md) is calculated by fitting a [linear regression](../l/linear_regression.md) line to the logarithmic [equity](../e/equity.md) curve of the portfolio and then determining the slope and [standard error](../s/standard_error.md) of that line. The formula for the [K-Ratio](../k/k-ratio_in_trading.md) is as follows:
 
-\[ K \text{-Ratio} = \frac{\text{Slope of the equity curve}}{\text{[Standard Error](../s/standard_error.md) of the residuals}} \]
+<!-- formula-chart: equity-trend-ratio -->
+
+\[ K_{\mathrm{raw}}=\frac{b}{\operatorname{SE}(b)} \]
+
+{% include formula_chart.html id="equity-trend-ratio" %}
 
 Where:
 - The **slope** represents the average growth rate of the [equity](../e/equity.md) curve.

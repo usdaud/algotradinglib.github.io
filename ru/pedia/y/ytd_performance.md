@@ -38,7 +38,11 @@ YTD‑результативность измеряет доходность и�
 - Стоимость портфеля на 1 января: $100 000
 - Текущая стоимость портфеля: $120 000
 
+<!-- formula-chart: ytd-holding-return -->
+
 \[ \text{YTD Performance} = \frac{120,000 - 100,000}{100,000} \times 100 \% = 20 \% \]
+
+{% include formula_chart.html id="ytd-holding-return" model="holding-period-return" inputs='{"returnStartValue":100000,"returnEndValue":120000,"returnIncome":0,"returnYears":0.5}' %}
 
 YTD‑результативность составляет 20%, что означает рост стоимости на 20% с начала года.
 

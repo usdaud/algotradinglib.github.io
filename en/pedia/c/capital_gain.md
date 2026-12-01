@@ -35,7 +35,9 @@ The purchase price, also known as the "[cost basis](../c/cost_basis.md)," may ne
 ### Example Calculation
 Suppose an [investor](../i/investor.md) purchases 100 [shares](../s/shares.md) of a stock at \$50 each and sells them a year later at \$70 each. The calculation would be:
 
-\[ \text{[Capital](../c/capital.md) [Gain](../g/gain.md)} = (100 \times \$70) - (100 \times \$50) = \$7000 - \$5000 = \$2000 \]
+<!-- formula-inputs: {"inputs":{"N":100,"P_1":70,"P_0":50}} -->
+
+\[ G=N\cdot(P_1-P_0) \]
 
 If there are expenses involved, such as commissions or fees, they should be subtracted to get the net [capital](../c/capital.md) [gain](../g/gain.md).
 

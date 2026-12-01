@@ -13,9 +13,7 @@ Unfilled trades represent those orders placed by a trading algorithm that do not
 
 ### Fill Rate
 The fill rate or [execution](../e/execution.md) rate is the primary metric used to assess unfilled trades. It is calculated as:
-```
-Fill Rate = (Number of Filled Trades / Total Orders Placed) * 100
-```
+\[ \text{Fill Rate} = (\text{Number of Filled Trades} / \text{Total Orders Placed}) \cdot 100 \]
 A lower fill rate can indicate potential issues in the strategy [execution](../e/execution.md) or [market](../m/market.md) conditions.
 
 ### Slippage

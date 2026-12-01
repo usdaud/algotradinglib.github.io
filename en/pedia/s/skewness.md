@@ -12,7 +12,14 @@ In [probability theory](../p/probability_theory_in_trading.md) and [statistics](
 
 Skewness is typically denoted by the Greek letter \( \gamma_1 \) and is defined as:
 
+<!-- formula-chart: sample-shape -->
+
 \[ \gamma_1 = \frac{\mu_3}{\sigma^3} = \frac{E[(X - \mu)^3]}{\sigma^3} \]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 where:
 - \( \mu_3 \) is the third central moment,

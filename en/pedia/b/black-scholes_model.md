@@ -15,32 +15,28 @@ The Black-Scholes model relies on several key elements and assumptions which are
 
 ### The Black-Scholes Formula
 
-The core of the Black-Scholes model is its formula used to determine the theoretical price of a European call or [put option](../p/put.md). The formula for a European [call option](../c/call_option.md) is given by:
+The Black–Scholes prices for European options on an asset without dividends are given by the following equations.
 
-\[ C = S_0 N(d_1) - X e^{-rT} N(d_2) \]
+<!-- formula-chart: black-scholes -->
 
-and for a European [put option](../p/put.md):
+\[ C = S \Phi(d_1) - K e^{-rT} \Phi(d_2) \]
 
-\[ P = X e^{-rT} N(-d_2) - S_0 N(-d_1) \]
+<!-- formula-chart: black-scholes -->
 
-where:
-- \( C \) is the price of the European [call option](../c/call_option.md)
-- \( P \) is the price of the European [put option](../p/put.md)
-- \( S_0 \) is the current price of the stock
-- \( X \) is the [strike price](../s/strike_price.md) of the option
-- \( T \) is the time to expiration (in years)
-- \( r \) is the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md)
-- \( N(\cdot) \) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md)
-- \( d_1 \) and \( d_2 \) are calculated as follows:
+\[ P = K e^{-rT} \Phi(-d_2) - S \Phi(-d_1) \]
 
-\[ d_1 = \frac{\ln(S_0 / X) + (r + \sigma^2 / 2) T}{\sigma \sqrt{T}} \]
+\[ d_1 = \frac{\ln(S/K) + \left(r + \sigma^2/2\right) \times T}{\sigma \times \sqrt{T}} \]
 
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_2 = d_1 - \sigma \times \sqrt{T} \]
+
+Here Φ is the cumulative standard normal distribution. The rate `r` is annual and continuously compounded, volatility `σ` is annual, and `T` is the time remaining in years.
+
+{% include formula_chart.html id="black-scholes" %}
 
 ### Parameters and Variables
 
-- **Current Stock Price ( \( S_0 \) )**: The current [market price](../m/market_price.md) of the [underlying](../u/underlying.md) stock.
-- **[Strike Price](../s/strike_price.md) ( \( X \) )**: The price at which the option holder can buy (for a [call option](../c/call_option.md)) or sell (for a [put option](../p/put.md)) the [underlying asset](../u/underlying_asset.md).
+- **Current stock price (S)** — the current [market price](../m/market_price.md) of the [underlying](../u/underlying.md) stock.
+- **[Strike price](../s/strike_price.md) (K)** — the price at which the option holder can buy (for a [call option](../c/call_option.md)) or sell (for a [put option](../p/put.md)) the [underlying asset](../u/underlying_asset.md).
 - **Time to [Maturity](../m/maturity.md) ( \( T \) )**: The time remaining until the option's expiration, usually expressed in years.
 - **[Risk](../r/risk.md)-Free Rate ( \( r \) )**: The [return](../r/return.md) on a [risk-free asset](../r/risk-free_asset.md), generally considered to be the [yield](../y/yield.md) on government bonds.
 - **[Volatility](../v/volatility.md) ( \( \sigma \) )**: The [standard deviation](../s/standard_deviation.md) of the stock's returns, representing the stock's price [volatility](../v/volatility.md).

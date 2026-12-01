@@ -14,7 +14,11 @@ A [risk](../r/risk.md)-[neutral](../n/neutral.md) measure is a probability measu
 
 Under the [risk](../r/risk.md)-[neutral](../n/neutral.md) measure, discounted [asset](../a/asset.md) prices follow a [martingale process](../m/martingale_process.md). This means that the expected future price of the [asset](../a/asset.md), after [discounting](../d/discounting.md) by the [risk](../r/risk.md)-free rate, equals its current price. Mathematically, if \(S(t)\) is the price of an [asset](../a/asset.md) at time \(t\) and \(r\) is the [risk](../r/risk.md)-free rate, then under the [risk](../r/risk.md)-[neutral](../n/neutral.md) measure \(Q\):
 
-\[ E_Q[S(t+1)e^{-r(t+1)} | \mathcal{F}_t] = S(t)e^{-rt} \]
+<!-- formula-chart: risk-neutral-measure-example -->
+
+\[ \mathbb E^{\mathbb Q}[e^{-r(t+1)}S_{t+1}\mid\mathcal F_t]=e^{-rt}S_t \]
+
+{% include formula_chart.html id="risk-neutral-measure-example" %}
 
 This property is key in the [valuation](../v/valuation.md) of [derivative](../d/derivative.md) securities.
 
@@ -26,7 +30,10 @@ The [Black-Scholes model](../b/black-scholes_model.md), one of the most renowned
 
 The Black-Scholes formula for a European [call option](../c/call_option.md) is given by:
 
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 \Phi(d_1) - Ke^{-rT} \Phi(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 Where:
 - \(C\) = [Call option](../c/call_option.md) price
@@ -37,8 +44,8 @@ Where:
 - \(\Phi\) = [Cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md)
 - \(d_1\) and \(d_2\) are given by:
 
-\[ d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma \sqrt{T}} \]
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_1 = \frac{\ln(S_0/K) + (r+\sigma^2/2) \cdot T}{\sigma \cdot \sqrt{T}} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
 
 ### Risk-Neutral Probability Density Function
 

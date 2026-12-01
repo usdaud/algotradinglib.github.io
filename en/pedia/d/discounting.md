@@ -27,7 +27,11 @@ Often, the [discount rate](../d/discount_rate.md) used is the [risk](../r/risk.m
 
 For companies, the [discount rate](../d/discount_rate.md) might be aligned with their [weighted average](../w/weighted_average.md) [cost of capital](../c/cost_of_capital.md) (WACC), which combines the [cost of equity](../c/cost_of_equity.md) and the [cost of debt](../c/cost_of_debt.md). The WACC considers the company’s [capital structure](../c/capital_structure.md) and gives a single [discount rate](../d/discount_rate.md) that reflects the average [rate of return](../r/rate_of_return.md) required by all of the company’s investors.
 
+<!-- formula-chart: weighted-capital-cost -->
+
 \[ WACC = \left( \frac{E}{V} \times Re \right) + \left( \frac{D}{V} \times Rd \times (1 - Tc) \right) \]
+
+{% include formula_chart.html id="weighted-capital-cost" %}
 
 Where:
 - \( E \) = [Market value](../m/market_value.md) of the [equity](../e/equity.md)

@@ -16,7 +16,7 @@ This calculation can reveal the relative variation of an [asset](../a/asset.md)'
 Traders frequently use percentage change to assess stock performance. By comparing the closing prices of [stocks](../s/stock.md) over different periods, investors can easily determine how much a stock has appreciated or depreciated in percentage terms.
 
 For example, if the stock price of a company was $50 last month and is $55 this month, the percentage change is:
-\[ \text{Percentage Change} = \left( \frac{55 - 50}{50} \right) \times 100 = 10\% \]
+\[ \text{Percentage Change} = \left( \frac{55 - 50}{50} \right) \times 100\% = 10\% \]
 
 ### Portfolio Performance
 

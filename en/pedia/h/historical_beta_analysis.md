@@ -10,7 +10,10 @@ Historical [beta](../b/beta.md) analysis is a crucial metric in the field of [al
 
 The formula to calculate [beta](../b/beta.md) is the [covariance](../c/covariance.md) of the [security](../s/security.md)'s returns with the [market](../m/market.md)'s returns divided by the variance of the [market](../m/market.md)'s returns:
 
+<!-- formula-chart: RollingBeta -->
 \[ \beta = \frac{\text{[Covariance](../c/covariance.md)}(\text{[Asset](../a/asset.md)}, \text{[Market](../m/market.md)})}{\text{Variance}(\text{[Market](../m/market.md)})} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Where:
 - **[Covariance](../c/covariance.md)([Asset](../a/asset.md), [Market](../m/market.md))**: A measure of how returns of the [asset](../a/asset.md) and the [market](../m/market.md) move together.

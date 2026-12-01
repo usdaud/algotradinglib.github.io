@@ -6,11 +6,17 @@ The Average Annual Growth Rate (AAGR) is a vital financial metric used to evalua
 
 The Average Annual Growth Rate measures the mean yearly growth rate of an investment over a specified period. It is calculated by taking the sum of each year's growth rate and dividing it by the number of years. The formula is as follows:
 
-\[ \text{AAGR} = \left( \frac{( \frac{V_f}{V_i} -1 )}{N} \right) \]
+<!-- formula-chart: annual-growth -->
+
+\[ \text{AAGR} = \frac{1}{N} \sum_{t=1}^{N} r_t \]
+
+<!-- formula-chart: annual-growth -->
+
+\[ r_t = \frac{V_t - V_{t-1}}{V_{t-1}} \]
 
 Where:
-- \( V_f \) is the final [value](../v/value.md) of the investment.
-- \( V_i \) is the initial [value](../v/value.md) of the investment.
+- \( r_t \) is the growth rate for year \( t \).
+- \( V_t \) and \( V_{t-1} \) are the end and beginning [values](../v/value.md) for that year, with no deposits or withdrawals in this example.
 - \( N \) is the number of years.
 
 This formula provides a straightforward average that highlights the typical growth rate, without considering the [compounding](../c/compounding.md) effects of year-to-year growth.
@@ -42,14 +48,14 @@ Suppose an [investor](../i/investor.md) is analyzing an investment over a 5-year
 - Year 2: $12,100
 - Year 3: $13,310
 - Year 4: $14,641
-- Year 5: $16,105
+- Year 5: $16,105.10
 
 To calculate the yearly [growth rates](../g/growth_rates_in_trading.md):
 - Year 1 Growth Rate = \( \frac{11,000 - 10,000}{10,000} = 0.10 \) or 10%
 - Year 2 Growth Rate = \( \frac{12,100 - 11,000}{11,000} = 0.10 \) or 10%
 - Year 3 Growth Rate = \( \frac{13,310 - 12,100}{12,100} = 0.10 \) or 10%
 - Year 4 Growth Rate = \( \frac{14,641 - 13,310}{13,310} = 0.10 \) or 10%
-- Year 5 Growth Rate = \( \frac{16,105 - 14,641}{14,641} = 0.10 \) or 10%
+- Year 5 Growth Rate = \( \frac{16,105.10 - 14,641}{14,641} = 0.10 \) or 10%
 
 Sum of [Growth Rates](../g/growth_rates_in_trading.md):
 \( 10\% + 10\% + 10\% + 10\% + 10\% = 50\% \)
@@ -58,6 +64,8 @@ AAGR:
 \[ \text{AAGR} = \frac{50\%}{5} = 10\% \]
 
 Therefore, the investment had an average annual growth rate of 10%.
+
+{% include formula_chart.html id="annual-growth" %}
 
 ## Limitations
 
@@ -79,11 +87,15 @@ For short-term [investment analysis](../i/investment_analysis.md), AAGR might no
 
 CAGR considers the [compounding](../c/compounding.md) effect of growth and provides a more accurate measure of an investment's annual growth rate over a period. The CAGR formula is:
 
-\[ \text{CAGR} = \left( \frac{V_f}{V_i} \right)^{\frac{1}{N}} - 1 \]
+<!-- formula-chart: annual-growth -->
+
+\[ \text{CAGR} = \left( \frac{V_N}{V_0} \right)^{\frac{1}{N}} - 1 \]
 
 ### Geometric Mean
 
 The [geometric mean](../g/geometric_mean_in_trading.md) offers a better measure of central tendency for ratio-based data such as [growth rates](../g/growth_rates_in_trading.md). It reduces the impact of outlier values and considers the [compounding](../c/compounding.md) effect. The formula for [geometric mean](../g/geometric_mean_in_trading.md) growth rate is:
+
+<!-- formula-chart: annual-growth -->
 
 \[ \text{[Geometric Mean](../g/geometric_mean_in_trading.md) Growth Rate} = \left( \prod_{i=1}^{N} (1 + r_i) \right)^{\frac{1}{N}} - 1 \]
 

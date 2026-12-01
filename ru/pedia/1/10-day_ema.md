@@ -2,6 +2,8 @@
 
 10-дневная экспоненциальная скользящая средняя (EMA) — тип скользящей средней, используемый в техническом анализе для сглаживания ценовых данных и определения направления краткосрочного тренда. В отличие от простой скользящей средней (SMA), которая присваивает одинаковый вес всем ценам периода, EMA придает больший вес последним ценам и быстрее реагирует на новую информацию.
 
+{% include indicator_chart.html id="ema" length="10" %}
+
 ## Расчет
 
 Формула EMA включает коэффициент сглаживания и предыдущее значение EMA. Пошагово:
@@ -18,11 +20,17 @@
 2. **Рассчитайте начальную SMA (простую скользящую среднюю):**
  Начальное значение EMA часто рассчитывают через SMA за тот же период: сумма первых 10 цен закрытия, деленная на 10.
 
+<!-- formula-chart: sma -->
+
  \[
  SMA = \frac{P_1 + P_2 + P_3 + \ldots + P_{10}}{10}
  \]
 
+{% include indicator_chart.html id="sma" length="10" %}
+
+
 3. **Последующие значения EMA:**
+ <!-- formula-chart: ema -->
  \[
  EMA_{today} = (P_{today} - EMA_{yesterday}) \times \alpha + EMA_{yesterday}
  \]
@@ -54,9 +62,10 @@
 
 ### MACD (Moving Average Convergence Divergence)
 MACD использует EMA для генерации сигналов. Он рассчитывается как разница между 12-дневной и 26-дневной EMA:
-\[
-MACD = EMA_{12} - EMA_{26}
-\]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 Дополнительно используется сигнальная линия — 9-дневная EMA от MACD, которая помогает формировать сигналы покупки и продажи.
 
@@ -73,14 +82,16 @@ P6 = 55, P7 = 56, P8 = 57, P9 = 58, P10 = 59
 ```
 
 Начальная SMA:
-\[
-SMA = \frac{50 + 51 + 52 + 53 + 54 + 55 + 56 + 57 + 58 + 59}{10} = \frac{545}{10} = 54.5
-\]
+<!-- formula-chart: moving-average-sample -->
+
+\[ SMA = \frac{50 + 51 + 52 + 53 + 54 + 55 + 56 + 57 + 58 + 59}{10} = \frac{545}{10} = 54.5 \]
 
 Если цена закрытия 11-го дня \( P_{11} = 60 \):
-\[
-EMA_{11} = (60 - 54.5) \times 0.1818 + 54.5 = 55.52
-\]
+<!-- formula-chart: moving-average-sample -->
+
+\[ EMA_{11} = (60 - 54.5) \times \frac{2}{11} + 54.5 = 55.5 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[50,51,52,53,54,55,56,57,58,59,60],"sampleAverageLength":10,"sampleAverageKind":"sampleExponentialAverage","observationNumber":11}' %}
 
 Далее EMA рассчитывается итеративно на основе цен закрытия и значения EMA предыдущего дня.
 

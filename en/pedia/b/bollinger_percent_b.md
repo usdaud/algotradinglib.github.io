@@ -2,6 +2,8 @@
 
 Bollinger Percent B shows where the price sits relative to the upper and lower Bollinger Bands. It normalizes price position into a 0 to 1 scale.
 
+{% include indicator_chart.html id="BollingerPercentB" %}
+
 ## Formula
 Percent B = (Price - Lower Band) / (Upper Band - Lower Band)
 

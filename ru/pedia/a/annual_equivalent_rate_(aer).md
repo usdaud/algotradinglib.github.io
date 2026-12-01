@@ -19,7 +19,11 @@ AER показывает истинный процент, генерируемы
 
 Расчёт AER включает формулу:
 
+<!-- formula-chart: aer-monthly -->
+
 \[ \text{AER} = \left(1 + \frac{r}{n}\right)^n - 1 \]
+
+{% include formula_chart.html id="aer-monthly" model="effective-annual-interest" inputs='{"nominalRate":5,"compoundsPerYear":12}' %}
 
 Где:
 - \( r \) — номинальная процентная ставка.
@@ -36,11 +40,17 @@ AER показывает истинный процент, генерируемы
 
 Чтобы рассчитать AER для Банка A:
 
-\[ \text{AER} = \left(1 + \frac{0.05}{12}\right)^{12} - 1 \approx 0.051161 \text{ или } 5.12\% \]
+<!-- formula-chart: aer-monthly -->
+
+\[ \text{AER} = \left(1 + \frac{0.05}{12}\right)^{12} - 1 \approx 0.051162 \approx 5.12\% \]
 
 Для Банка B:
 
+<!-- formula-chart: aer-annual -->
+
 \[ \text{AER} = \left(1 + 0.05\right)^1 - 1 = 0.05 \text{ или } 5\% \]
+
+{% include formula_chart.html id="aer-annual" model="effective-annual-interest" inputs='{"nominalRate":5,"compoundsPerYear":1}' %}
 
 Таким образом, AER Банка A выше из-за ежемесячного начисления сложных процентов.
 

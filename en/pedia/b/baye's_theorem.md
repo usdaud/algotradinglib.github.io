@@ -6,7 +6,10 @@ Bayes’ Theorem, a fundamental concept in the field of probability and [statist
 
 Bayes’ Theorem describes the probability of an event, based on prior knowledge of conditions that might be related to the event. The formula is expressed as:
 
+<!-- formula-chart: bayes -->
 \[ P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)} \]
+
+{% include formula_chart.html id="bayes" %}
 
 Where:
 - \( P(A|B) \) is the [posterior probability](../p/posterior_probability.md): the probability of event A occurring given that B is true.

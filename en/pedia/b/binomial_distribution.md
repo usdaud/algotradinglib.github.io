@@ -8,7 +8,8 @@ The binomial [distribution](../d/distribution.md) is often used in various field
 
 The probability of obtaining exactly k successes in n trials is given by the binomial formula:
 
-\[ P(X = k) = \binom{n}{k} p^k (1-p)^{n-k} \]
+<!-- formula-chart: binomial-distribution -->
+\[ P(X=k)=\binom{n}{k}\cdot p^k\cdot(1-p)^{n-k} \]
 
 Where:
 - \( \binom{n}{k} \) is the binomial coefficient, represented as \( \frac{n!}{k!(n-k)!} \),
@@ -55,29 +56,26 @@ Binomial [distribution](../d/distribution.md) finds its application in medical r
 
 Suppose you are an algorithmic [trader](../t/trader.md) testing a new trading algorithm. You run the algorithm for 10 trades, and the probability of each [trade](../t/trade.md) being a success is 0.6. What is the probability of exactly 7 successful trades?
 
-Using the binomial formula:
+Assume independent trades with the stated success probability. The coefficient counts the ways to place seven successes among ten trials.
 
-\[ P(X = 7) = \binom{10}{7} (0.6)^7 (0.4)^3 \]
+<!-- formula-chart: binomial-distribution -->
+\[ \binom{10}{7}=\frac{10!}{7!\cdot3!}=120 \]
 
-First, calculate the binomial coefficient:
+<!-- formula-chart: binomial-distribution -->
+\[ P(X=7)=120\cdot0.6^7\cdot0.4^3=0.214990848 \]
 
-\[ \binom{10}{7} = \frac{10!}{7!(10-7)!} = \frac{10!}{7! \cdot 3!} = \frac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = 120 \]
-
-Next, calculate the probability:
-
-\[ P(X = 7) = 120 \times (0.6)^7 \times (0.4)^3 \]
-\[ P(X = 7) = 120 \times 0.0279936 \times 0.064 \]
-\[ P(X = 7) \approx 0.21504 \]
-
-So the probability of exactly 7 successful trades out of 10 is approximately 0.21504.
+{% include formula_chart.html id="binomial-distribution" %}
 
 ### Example 2: Cumulative Probability
 
-If you want to find the probability of having at most 8 successful trades, you need to sum the probabilities from 0 to 8:
+For at most eight successes, sum the probabilities from zero through eight.
 
-\[ P(X \leq 8) = \sum_{k=0}^{8} \binom{10}{k} (0.6)^k (0.4)^{10-k} \]
+<!-- formula-chart: binomial-cumulative -->
+\[ P(X\leq8)=\sum_{k=0}^{8}\binom{10}{k}\cdot0.6^k\cdot0.4^{10-k}=0.9536425984 \]
 
-While computing each binomial probability individually might be cumbersome, [software tools](../s/software_tools_for_trading.md) and scientific calculators can help sum these up efficiently.
+{% include formula_chart.html id="binomial-cumulative" model="binomial-distribution" inputs='{"eventCount":8}' %}
+
+[Binomial distribution formulas in the NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm)
 
 ## Tools and Software
 

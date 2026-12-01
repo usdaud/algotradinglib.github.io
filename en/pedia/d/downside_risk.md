@@ -14,18 +14,20 @@ The method used to calculate downside [risk](../r/risk.md) can vary depending on
 2. **Calculating [Downside Deviation](../d/downside_deviation.md)**:
  The [downside deviation](../d/downside_deviation.md) is calculated by measuring the deviations of the actual returns from the MAR, but only for periods where the returns fall below this [benchmark](../b/benchmark.md). The formula for [downside deviation](../d/downside_deviation.md) can be expressed as:
 
- \[
- \text{[Downside Deviation](../d/downside_deviation.md)} (DD) = \sqrt{\frac{\sum_{t=1}^{n}(\min(R_t - MAR, 0))^2}{n}}
- \]
+<!-- formula-chart: partial-performance-ratios -->
+
+\[ \text{Downside Deviation} (DD) = \sqrt{\frac{\sum_{t=1}^{n}(\min(R_t - MAR, 0))^2}{n}} \]
+
+{% include formula_chart.html id="partial-performance-ratios" %}
 
  where \(R_t\) represents the [return](../r/return.md) in period \(t\), and \(n\) is the total number of periods.
 
 3. **[Sortino Ratio](../s/sortino_ratio.md)**:
  A common metric derived from the downside [risk](../r/risk.md) is the [Sortino Ratio](../s/sortino_ratio.md), which is used to assess the [risk-adjusted return](../r/risk-adjusted_return.md) of an investment. The [Sortino Ratio](../s/sortino_ratio.md) is similar to the [Sharpe Ratio](../s/sharpe_ratio.md), but it uses [downside deviation](../d/downside_deviation.md) instead of [standard deviation](../s/standard_deviation.md). It is calculated as follows:
 
- \[
- \text{[Sortino Ratio](../s/sortino_ratio.md)} = \frac{R_p - MAR}{DD}
- \]
+<!-- formula-chart: partial-performance-ratios -->
+
+\[ \text{Sortino Ratio} = \frac{R_p - MAR}{DD} \]
 
  where \(R_p\) is the actual [return](../r/return.md) of the portfolio.
 

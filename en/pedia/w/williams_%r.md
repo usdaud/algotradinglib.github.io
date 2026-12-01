@@ -2,6 +2,8 @@
 
 ---
 
+{% include indicator_chart.html id="WilliamsR" %}
+
 ### Introduction to Williams %R
 
 Williams %R is a [momentum](../m/momentum.md)-based [technical analysis](../t/technical_analysis.md) [indicator](../i/indicator.md), developed by Larry Williams in the 1970s. It’s designed to gauge whether a [security](../s/security.md) is [overbought](../o/overbought.md) or [oversold](../o/oversold.md) by comparing its closing price to its high-low [range](../r/range.md) over a certain period. This [oscillator](../o/oscillator.md) ranges from 0 to -100; typically, readings above -20 suggest that the instrument is [overbought](../o/overbought.md), while readings below -80 indicate that it’s [oversold](../o/oversold.md). The Williams %R is instrumental in [algorithmic trading](../a/algorithmic_trading.md) strategies due to its predictive power and adaptability.
@@ -12,7 +14,9 @@ Williams %R is a [momentum](../m/momentum.md)-based [technical analysis](../t/te
 
 The formula for Williams %R is straightforward:
 
-\[ \%R = \frac{(Highest\_High - Current\_Close)}{(Highest\_High - Lowest\_Low)} \times -100 \]
+<!-- formula-chart: WilliamsR -->
+
+\[ \%R_t=-100\,\frac{H_{n,t}-C_t}{H_{n,t}-L_{n,t}} \]
 
 Where:
 - `Highest_High` is the highest price over the past `n` periods.
@@ -21,7 +25,9 @@ Where:
 
 For example, in a 14-day period, if the highest price is 150, the lowest is 130, and the closing price today is 145, Williams %R would be calculated as:
 
-\[ \%R = \frac{(150 - 145)}{(150 - 130)} \times -100 = -25 \]
+<!-- formula-inputs: {"inputs":{"H":150,"C":145,"L":130}} -->
+
+\[ \%R=-100\,\frac{H-C}{H-L} \]
 
 ---
 

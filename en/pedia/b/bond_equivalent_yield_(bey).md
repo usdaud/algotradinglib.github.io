@@ -10,31 +10,28 @@ BEY is used to [annualize](../a/annualize.md) semi-annual, quarterly, or monthly
 
 ### Calculation of BEY
 
-BEY can be calculated using the following formula for zero-coupon bonds:
+For short-term zero-coupon bills with at most half a year to maturity, the simple investment yield uses the purchase price and the actual number of days from settlement to maturity. In this non-leap-year example the year basis is 365 days. [TreasuryDirect guide](https://treasurydirect.gov/forms/sec009.pdf#page=6)
 
-\[ \text{BEY} = \left( \frac{P_F - P_0}{P_0} \right) \times \left( \frac{365}{N - T} \right) \]
+<!-- formula-inputs: {"inputs":{"P_F":1000,"P_0":950,"N":180},"result_format":"percent"} -->
+\[ \mathrm{BEY} = \frac{P_F - P_0}{P_0} \cdot \frac{365}{N} \]
 
-Where:
-- \( P_F \) = [Face value](../f/face_value.md) of the [bond](../b/bond.md)
-- \( P_0 \) = Purchase price of the [bond](../b/bond.md)
-- \( N \) = Number of days to [maturity](../m/maturity.md)
-- \( T \) = Settlement date to calculation date span
+Here \(P_F\) is the amount received at maturity, \(P_0\) is the purchase price and \(N\) is the remaining number of days.
 
-For coupon-bearing bonds, two semi-annual yields are annualized:
+For a bond with semiannual coupons, the bond-equivalent quotation is twice the yield \(y\) per six-month period. On a coupon date, the price for \(n\) remaining semiannual periods is:
 
-\[ \text{BEY} = 2 \times \left( \frac{P_F + C - P_0}{P_F + P_0} \right) \]
+\[ P_0 = \sum_{k=1}^{n} \frac{C}{(1+y)^k} + \frac{P_F}{(1+y)^n} \]
 
-Where:
-- \( C \) = Coupon [payment](../p/payment.md)
+\(C\) is each coupon payment. The semiannual yield is the rate \(y\) that equates this present value to the observed price.
 
 ### Example Calculation
 
-Consider a [zero-coupon bond](../z/zero-coupon_bond.md) with a [face value](../f/face_value.md) of $1,000, purchased for $950 with 180 days to [maturity](../m/maturity.md):
+A short-term zero-coupon bill with face value $1,000 and a purchase price of $950 matures in 180 days.
 
-\[ \text{BEY} = \left( \frac{1000-950}{950} \right) \times \left( \frac{365}{180} \right) \approx 10.47\% \]
+\[ \mathrm{BEY} = \frac{1000-950}{950} \cdot \frac{365}{180} \approx 10.67\% \]
 
-For a coupon-bearing [bond](../b/bond.md), assume payments are semi-annual, [face value](../f/face_value.md) of $1,000, and coupon [payment](../p/payment.md) of $30:
-\[ \text{BEY} = 2 \times \left( \frac{1000 + 30 - 950}{1000 + 950} \right) \approx 2.56\% \]
+For a coupon bond priced at $950 with face value $1,000, exactly one six-month period remains and the last coupon is $30. The resulting bond-equivalent yield is:
+
+\[ \mathrm{BEY} = 2 \cdot \left(\frac{P_F+C}{P_0}-1\right) = 2 \cdot \left(\frac{1000+30}{950}-1\right) \approx 16.84\% \]
 
 ## Importance in Algorithmic Trading
 

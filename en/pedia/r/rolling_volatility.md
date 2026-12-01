@@ -8,7 +8,11 @@ At its core, rolling [volatility](../v/volatility.md) is the [standard deviation
 
 #### Formula:
 The rolling [volatility](../v/volatility.md) \( \sigma_t \) at time \( t \) can be expressed as:
-\[ \sigma_t = \sqrt{\frac{1}{N-1} \sum_{i = t-N}^{t} (R_i - \bar{R})^2} \]
+<!-- formula-chart: DailySimpleVolatility -->
+
+\[ \sigma_t=\sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}(R_i-\bar R_t)^2} \]
+
+{% include indicator_chart.html id="DailySimpleVolatility" %}
 where:
 - \( N \) is the length of the rolling window.
 - \( R_i \) is the [return](../r/return.md) at time \( i \).

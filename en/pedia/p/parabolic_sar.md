@@ -2,16 +2,22 @@
 
 The Parabolic SAR (Stop and Reverse) is a [technical analysis](../t/technical_analysis.md) [indicator](../i/indicator.md) developed by J. Welles Wilder, a prominent figure in the field of trading and [technical analysis](../t/technical_analysis.md). The Parabolic SAR is designed to identify potential reversals in the [market](../m/market.md) direction and provide signals for entry and exit points in trading. It is often used in trending markets to capture the entire [trend](../t/trend.md), riding the waves as long as the [trend](../t/trend.md) continues.
 
+{% include indicator_chart.html id="ParabolicSar" %}
+
 The [indicator](../i/indicator.md) is represented as a series of dots placed either above or below the price bars, depending on the direction of the [trend](../t/trend.md). When the [market](../m/market.md) is in an [uptrend](../u/uptrend.md), the Parabolic SAR dots are placed below the price bars, conversely, in a [downtrend](../d/downtrend.md), the dots are placed above the price bars. The shift from one position to another signals a potential [reversal](../r/reversal.md) in the [market](../m/market.md) [trend](../t/trend.md), providing traders with opportunities to enter or exit trades accordingly.
 
 ### The Calculation of Parabolic SAR
 The calculation of the Parabolic SAR involves a few steps, combining previous price data and specific constants. The general formula is:
 
 For an [uptrend](../u/uptrend.md):
-\[ SAR_{n+1} = SAR_n + \[alpha](../a/alpha.md) (EP - SAR_n) \]
+<!-- formula-chart: ParabolicSar -->
+
+\[ SAR_{n+1} = SAR_n + \alpha\cdot(EP - SAR_n) \]
 
 For a [downtrend](../d/downtrend.md):
-\[ SAR_{n+1} = SAR_n - \[alpha](../a/alpha.md) (SAR_n - EP) \]
+<!-- formula-chart: ParabolicSar -->
+
+\[ SAR_{n+1} = SAR_n - \alpha\cdot(SAR_n - EP) \]
 
 Where:
 - \( SAR_{n+1} \) is the next period's SAR [value](../v/value.md).

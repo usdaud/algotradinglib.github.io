@@ -6,6 +6,8 @@ In the context of [financial markets](../f/financial_market.md) and [algorithmic
 
 **[Linear regression](../l/linear_regression.md)** is the most fundamental approach to modeling the relationship between variables. In the context of trading, [linear regression](../l/linear_regression.md) can be used for [forecasting](../f/forecasting.md) future prices based on historical price data and external factors. The general form of a simple [linear regression](../l/linear_regression.md) model is
 
+<!-- formula-chart: simple-linear-fit -->
+
 \[ y = \beta_0 + \beta_1 x + \epsilon \]
 
 where:
@@ -25,15 +27,24 @@ In practical trading, [linear regression](../l/linear_regression.md) can be used
 **Example**:
 Let's assume a [trader](../t/trader.md) wishes to predict the price of a stock \( y \) based on its past prices. By fitting a linear model:
 
+<!-- formula-chart: simple-linear-fit -->
+
 \[ \text{Price\_Today} = \beta_0 + \beta_1 \cdot \text{Price\_Yesterday} + \epsilon \]
 
 The [trader](../t/trader.md) can estimate the coefficients \( \beta_0 \) and \( \beta_1 \) through historical data and use them to predict future stock prices.
+
+{% include formula_chart.html id="simple-linear-fit" %}
 
 ## Multiple Linear Regression
 
 **[Multiple](../m/multiple.md) [linear regression](../l/linear_regression.md)** extends simple [linear regression](../l/linear_regression.md) by incorporating [multiple](../m/multiple.md) independent variables. This model is useful for understanding how various factors, in combination, impact a stock's price. The general form of a [multiple](../m/multiple.md) [linear regression](../l/linear_regression.md) model is:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 +... + \beta_n x_n + \epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 where \( x_1, x_2,..., x_n \) are the [multiple](../m/multiple.md) predictors.
 
@@ -47,13 +58,19 @@ where \( x_1, x_2,..., x_n \) are the [multiple](../m/multiple.md) predictors.
 **Example**:
 A [trader](../t/trader.md) might use [multiple](../m/multiple.md) factors such as GDP [growth rates](../g/growth_rates_in_trading.md), [interest](../i/interest.md) rates, and [industry](../i/industry.md)-specific indices to predict stock returns:
 
-\[ \text{Price\_Tomorrow} = \beta_0 + \beta_1 \cdot \text{GDP\_Growth} + \beta_2 \cdot \text{Interest\_Rate} + \beta_3 \cdot \text{[Industry](../i/industry.md)\_Index} + \epsilon \]
+<!-- formula-chart: multiple-linear-fit -->
+
+\[ \text{Price\_Tomorrow} = \beta_0 + \beta_1 \cdot \text{GDP\_Growth} + \beta_2 \cdot \text{Interest\_Rate} + \beta_3 \cdot \text{Industry\_Index} + \epsilon \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 ## Autoregressive Models (AR)
 
 **Autoregressive (AR) models** are a type of linear model where the current [value](../v/value.md) of a [time series](../t/time_series.md) is explained by its previous values. In AR models, future values of a time-series are expressed linearly based on its past values, often under the assumption that past trends can forecast future values.
 
 The general form of an AR model of [order](../o/order.md) \( p \) (AR(p)) is:
+
+<!-- formula-chart: AutoregressiveForecast -->
 
 \[ y_t = \phi_1 y_{t-1} + \phi_2 y_{t-2} +... + \phi_p y_{t-p} + \epsilon_t \]
 
@@ -72,7 +89,11 @@ AR models are used in:
 **Example**:
 For [day trading](../d/day_trading.md), predicting today's closing price \( y_t \) using the prices from the previous two days:
 
+<!-- formula-chart: AutoregressiveForecast -->
+
 \[ y_t = \phi_1 \cdot y_{t-1} + \phi_2 \cdot y_{t-2} + \epsilon_t \]
+
+{% include indicator_chart.html id="AutoregressiveForecast" %}
 
 ## Vector Autoregressive Models (VAR)
 
@@ -80,7 +101,9 @@ For [day trading](../d/day_trading.md), predicting today's closing price \( y_t 
 
 The general form of a VAR model of [order](../o/order.md) \( p \) (VAR(p)) for \( k \) [time series](../t/time_series.md) variables \( y_{1,t}, y_{2,t},..., y_{k,t} \) is:
 
-\[ y_t = c + A_1 y_{t-1} + A_2 y_{t-2} +... + A_p y_{t-p} + \epsilon_t \]
+<!-- formula-chart: RollingVectorAutoregression -->
+
+\[ \mathbf y_t = c+\sum_{j=1}^{p} A_j \mathbf y_{t-j}+\boldsymbol\epsilon_t \]
 
 where:
 - \( y_t \) is a vector of the k variables at time t.
@@ -97,8 +120,9 @@ VAR models are used in:
 **Example**:
 Analyzing the relationship between stock prices \( x_t \) and another [economic indicator](../e/economic_indicator.md) \( z_t \):
 
-\[
-\begin{bmatrix}
+<!-- formula-chart: vector-autoregression-fit -->
+
+\[ \begin{bmatrix}
 x_t \\
 z_t
 \end{bmatrix}
@@ -108,8 +132,11 @@ c + A_1
 x_{t-1} \\
 z_{t-1}
 \end{bmatrix}
-+ \epsilon_t
-\]
++ \epsilon_t \]
+
+{% include indicator_chart.html id="RollingVectorAutoregression" %}
+
+{% include formula_chart.html id="vector-autoregression-fit" %}
 
 ## Ridge Regression
 
@@ -117,11 +144,13 @@ z_{t-1}
 
 The ridge regression modifies the loss function in [linear regression](../l/linear_regression.md) to:
 
-\[ L(\beta) = \sum (y_i - \hat{y_i})^2 + \[lambda](../l/lambda.md) \sum \beta_j^2 \]
+<!-- formula-chart: ridge-linear-fit -->
+
+\[ L(\beta)=\sum_{i=1}^{n}(y_i-\hat y_i)^2+\lambda\sum_{j=1}^{p}\beta_j^2 \]
 
 where:
-- \( L(\[beta](../b/beta.md)) \) is the loss function,
-- \( \[lambda](../l/lambda.md) \) is the regularization parameter, determining the penalty,
+- \( L(\beta) \) is the loss function,
+- \( \lambda \) is the regularization parameter, determining the penalty,
 - \( \beta_j \) are the model coefficients.
 
 ### Application in Trading
@@ -133,7 +162,13 @@ Ridge regression is useful when:
 **Example**:
 To predict stock returns by incorporating a large set of [economic indicators](../e/economic_indicators.md):
 
-\[ \text{Return} = \beta_0 + \beta_1 \cdot \text{GDP\_Growth} + \beta_2 \cdot \text{[Interest](../i/interest.md)\_Rate} + \beta_3 \cdot \text{Index1} +... + \[lambda](../l/lambda.md) \sum \beta_j^2 \]
+<!-- formula-chart: ridge-linear-fit -->
+
+\[ \hat r=\beta_0+\sum_{j=1}^{p}\beta_j x_j \]
+
+{% include formula_chart.html id="ridge-linear-fit" %}
+
+The penalty changes the fitted coefficients through the training objective. Forecasts use those fitted coefficients and the observed predictors. The sums over \(j\) start at one, so the intercept is unpenalized.
 
 ## Lasso Regression
 
@@ -141,7 +176,9 @@ To predict stock returns by incorporating a large set of [economic indicators](.
 
 The lasso loss function is:
 
-\[ L(\beta) = \sum (y_i - \hat{y_i})^2 + \[lambda](../l/lambda.md) \sum |\beta_j| \]
+<!-- formula-chart: lasso-linear-fit -->
+
+\[ L(\beta)=\sum_{i=1}^{n}(y_i-\hat y_i)^2+\lambda\sum_{j=1}^{p}|\beta_j| \]
 
 ### Application in Trading
 
@@ -152,7 +189,11 @@ Lasso regression is used in:
 **Example**:
 Identifying the most relevant indicators for stock price predictions among numerous potential factors:
 
-\[ \text{Return} = \beta_0 + \beta_1 \cdot \text{GDP\_Growth} + \beta_2 \cdot \text{[Interest](../i/interest.md)\_Rate} + \beta_3 \cdot \text{Index1} +... + \[lambda](../l/lambda.md) \sum |\beta_j| \]
+<!-- formula-chart: lasso-linear-fit -->
+
+\[ \hat r=\beta_0+\sum_{j=1}^{p}\beta_j x_j \]
+
+{% include formula_chart.html id="lasso-linear-fit" %}
 
 ## Elastic Net
 
@@ -162,7 +203,9 @@ It addresses limitations when the number of predictors exceeds the number of sam
 
 The [elastic](../e/elastic.md) [net loss](../n/net_loss.md) function is:
 
-\[ L(\[beta](../b/beta.md)) = \sum (y_i - \hat{y_i})^2 + \lambda_1 \sum |\beta_j| + \lambda_2 \sum \beta_j^2 \]
+<!-- formula-chart: elastic-net-fit -->
+
+\[ L(\beta)=\sum_{i=1}^{n}(y_i-\hat y_i)^2+\lambda_1\sum_{j=1}^{p}|\beta_j|+\lambda_2\sum_{j=1}^{p}\beta_j^2 \]
 
 ### Application in Trading
 
@@ -173,7 +216,11 @@ The [elastic](../e/elastic.md) [net loss](../n/net_loss.md) function is:
 **Example**:
 [Predictive modeling](../p/predictive_modeling.md) for [stocks](../s/stock.md) with numerous [technical indicators](../t/technical_indicators.md), combining the strengths of ridge and lasso:
 
-\[ \text{Return} = \beta_0 + \beta_1 \cdot \text{GDP\_Growth} + \beta_2 \cdot \text{[Interest](../i/interest.md)\_Rate} + \beta_3 \cdot \text{Index1} +... + \lambda_1 \sum |\beta_j| + \lambda_2 \sum \beta_j^2 \]
+<!-- formula-chart: elastic-net-fit -->
+
+\[ \hat r=\beta_0+\sum_{j=1}^{p}\beta_j x_j \]
+
+{% include formula_chart.html id="elastic-net-fit" %}
 
 ## Conclusion
 

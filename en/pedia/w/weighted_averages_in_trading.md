@@ -8,7 +8,10 @@ In the context of trading, a [weighted average](../w/weighted_average.md) is a c
 
 [Weighted](../w/weighted.md) averages operate on the principle that not all data points are equally important when making trading decisions. The formula for a [weighted average](../w/weighted_average.md) is:
 
-\[ [Weighted](../w/weighted.md)\ Average = \frac{\sum{([Value](../v/value.md) \times Weight)}}{\sum{Weights}} \]
+<!-- formula-chart: weighted-observations -->
+\[ \overline x_w=\frac{\sum_{i=1}^{n}w_i x_i}{\sum_{i=1}^{n}w_i} \]
+
+{% include formula_chart.html id="weighted-observations" %}
 
 Where:
 - \( \sum{([Value](../v/value.md) \times Weight)} \) is the sum of all individual values multiplied by their corresponding weights.
@@ -19,7 +22,13 @@ Where:
 1. **[Volume](../v/volume.md)-[Weighted Average](../w/weighted_average.md) Price (VWAP)**
  - **Definition**: The VWAP is a trading [benchmark](../b/benchmark.md) used by traders that gives the average price a [security](../s/security.md) has traded at throughout the day, based on both [volume](../v/volume.md) and price.
  - **Calculation**: VWAP is calculated by:
- \[ VWAP = \frac{\sum{(Price \times [Volume](../v/volume.md))}}{\sum{[Volume](../v/volume.md)}} \]
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Here \(s\) is the start of the session. For exact trade VWAP, each price is a trade price and each volume is the corresponding trade size. The candle example uses the typical price (high + low + close) / 3. [VWAP calculation](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
  - **Usage**: VWAP is often used to ensure better price [execution](../e/execution.md) and to time entries and exits in trades.
 
  - **Example**: If a stock has traded at different prices with corresponding volumes during the day, the VWAP provides a dynamic average that reflects the mean [price level](../p/price_level.md) [weighted](../w/weighted.md) by trading [volume](../v/volume.md).
@@ -27,7 +36,12 @@ Where:
 2. **Exponential Moving Average (EMA)**
  - **Definition**: EMA is a type of moving average that places a greater weight and significance on the most recent data points.
  - **Calculation**: The EMA is calculated using the following formula:
+<!-- formula-chart: ema -->
+
  \[ EMA_t = Price_t \times ( \frac{2}{n+1} ) + EMA_{t-1} \times ( 1 - \frac{2}{n+1} ) \]
+
+{% include indicator_chart.html id="ema" %}
+
  where \( t \) is the time period, and \( n \) is the number of periods.
  - **Usage**: EMA is used to identify trends in the price data, as well as to generate [trading signals](../t/trading_signals.md) when different EMA lines cross.
 

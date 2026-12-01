@@ -11,23 +11,29 @@ The 10-Period RSI is a variant of the standard RSI with a focus on a 10-period c
 ### Formula for 10-Period RSI
 
 The calculation for the 10-Period RSI involves the following steps:
-1. Compute the 'U' and 'D' values where 'U' is the average of all the closing price differences for the days that ended higher than the previous day during the period, and 'D' is the average of all the closing price differences for the days that ended lower.
+1. Compute the average price gain U and the average magnitude of the loss D, counting all periods, including zero changes, in both averages.
 2. Formulate the [Relative Strength](../r/relative_strength.md) (RS) as the ratio of average 'U' over average 'D'.
-3. Convert RS into RSI using the formula: **RSI = 100 - [100 / (1 + RS)]**
+3. Substitute RS into the RSI formula.
+
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
+
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
+
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
+
+{% include indicator_chart.html id="rsi" length="10" %}
 
 ### Calculation Example
 
-To better illustrate, let's calculate the 10-Period RSI:
-1. Consider a hypothetical sequence of closing prices over 10 periods: [54, 56, 58, 57, 60, 62, 61, 63, 65, 67]
-2. Calculate the average gains and losses:
- - Gains: (56-54), (58-56), (60-57), (62-60), (63-61), (65-63), (67-65) = [2, 2, 3, 2, 2, 2, 2]
- - Losses: |57-58|, |61-62| = [1, 1] (Note: per J. Welles Wilder methodology, losses are expressed as positive absolute values)
-3. Average [Gain](../g/gain.md) = (2+2+3+2+2+2+2) / 10 = 1.5
-4. Average Loss = (1 + 1) / 10 = 0.2
-5. RS = Average [Gain](../g/gain.md) / Average Loss = 1.5 / 0.2 = 7.5
-6. RSI = 100 - (100 / (1 + RS)) = 100 - (100 / 8.5) = 100 - 11.76 = 88.24
+The initial RSI uses 10 price changes \(d_i\) from 11 closing prices. Closing prices in the example are 54, 54, 56, 58, 57, 60, 62, 61, 63, 65, 67. The starting close equals the first close in the period, so the first price change is zero.
 
-This RSI value of 88.24 indicates an [overbought](../o/overbought.md) condition, which aligns with the predominantly upward price movement in our example data.
+<!-- formula-inputs: {"inputs":{"n":10},"series":{"d":[0,2,2,-1,3,2,-1,2,2,2]}} -->
+\[ RSI_{0} = 100 \cdot \frac{\sum_{i=1}^{n} \max(d_i, 0)}{\sum_{i=1}^{n} |d_i|} \]
+
+The price changes are \(0, 2, 2, -1, 3, 2, -1, 2, 2, 2\). Gains total 15 and the magnitudes of losses total 2. The mean gain is \(15/10\) and the mean loss is \(2/10\).
+
+Substitution gives \(RSI_{0} = 100 \cdot \frac{15}{15 + 2} \approx 88.24\).
 
 ## Applications in Algorithmic Trading
 

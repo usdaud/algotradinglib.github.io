@@ -12,7 +12,10 @@
 
 Отрицательная корреляция (`r < 0`) подразумевает, что по мере роста одной переменной другая переменная имеет тенденцию к снижению. Формула для расчета коэффициента корреляции Пирсона между двумя переменными \( X \) и \( Y \):
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ r = \frac{\text{cov}(X, Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 где:
 

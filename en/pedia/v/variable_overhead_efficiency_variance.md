@@ -32,9 +32,13 @@ Suppose a [manufacturing](../m/manufacturing.md) company has the following data 
 
 Using the formula:
 
-\[ \text{VOEV} = ( 4,000 \text{ hours} - 4,500 \text{ hours} ) \times \$10/\text{hour} \]
-\[ \text{VOEV} = (-500 \text{ hours}) \times \$10/\text{hour} \]
-\[ \text{VOEV} = -\$5,000 \]
+<!-- formula-inputs: {"inputs":{"H_a":4000,"H_s":4500,"C":10}} -->
+
+\[ \mathrm{VOEV}=(H_a-H_s)\cdot C \]
+<!-- formula-inputs: {"inputs":{"d_H":-500,"C":10}} -->
+
+\[ \mathrm{VOEV}=d_H\cdot C \]
+\(\text{VOEV} = -\$5,000\)
 
 In this example, the VOEV is -$5,000, indicating an [unfavorable variance](../u/unfavorable_variance.md) since the actual hours exceeded the standard hours, signifying inefficiency in utilizing [variable overhead](../v/variable_overhead.md) resources.
 

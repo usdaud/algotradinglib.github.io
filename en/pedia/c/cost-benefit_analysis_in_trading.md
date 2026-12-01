@@ -46,9 +46,19 @@ Cost-Benefit Analysis (CBA) is a systematic approach to estimating the strengths
  - **[Risk Management](../r/risk_management.md)**: Enhanced [risk](../r/risk.md) controls and real-time monitoring could save approximately $150,000 annually in potential losses.
  - **[Scalability](../s/scalability.md)**: Ability to [handle](../h/handle.md) double the current trading [volume](../v/volume.md) without additional proportional costs, facilitating [market](../m/market.md) [expansion](../e/expansion.md).
 
-4. **Quantification**:
- - **Net [Present Value](../p/present_value.md) (NPV)**: Calculated over a 5-year period with expected [net cash](../n/net_cash.md) flows.
- - **[Return](../r/return.md) on Investment (ROI)**: Total expected benefits ($1,150,000 annually) divided by total costs ($850,000 initially + $200,000 annually), yielding a significant ROI.
+4. **Quantification**. The initial cash outlay is $650,000. The calculation uses five end-of-year periods with $1,150,000 in incremental benefits and $200,000 in recurring expenses per year. Its benefits assume the avoided losses are separate from the projected profits.
+
+<!-- formula-chart: bcr-trading-system-example -->
+
+\[ \mathrm{NPV}=\operatorname{PV}(B)-\operatorname{PV}(C) \]
+
+<!-- formula-chart: bcr-trading-system-example -->
+
+\[ \mathrm{BCR}=\frac{\operatorname{PV}(B)}{\operatorname{PV}(C)} \]
+
+At a zero discount rate, the net present value is $4.1 million and the benefit-cost ratio is approximately 3.48.
+
+{% include formula_chart.html id="bcr-trading-system-example" model="discounted-benefit-cost" inputs='{"annualBenefitItems":[1000000,150000],"annualCostItems":[200000],"benefitInitialCost":650000,"benefitYears":5}' %}
 
 5. **[Sensitivity Analysis](../s/sensitivity_analysis.md)**:
  - Examining varying data feed costs, changes in trading [volume](../v/volume.md), and fluctuations in [market](../m/market.md) conditions to ensure robustness of the CBA results.

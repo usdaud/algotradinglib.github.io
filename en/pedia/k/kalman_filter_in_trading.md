@@ -2,6 +2,10 @@
 
 The Kalman Filter is a mathematical algorithm that provides estimates of some unknown variables given the measurements observed over time. Originally developed by Rudolf E. Kálmán in the 1960s for use in aerospace engineering, it has found widespread application in numerous other fields, including [finance](../f/finance.md) and trading.
 
+{% include indicator_chart.html id="KalmanPrice" %}
+
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 #### Overview of the Kalman Filter
 
 The Kalman Filter operates recursively on streams of noisy input data to produce a statistically optimal estimate of the [underlying](../u/underlying.md) system state. It does this through a two-step process:
@@ -12,13 +16,33 @@ The Kalman Filter operates recursively on streams of noisy input data to produce
 Mathematically, the Kalman Filter can be expressed using a series of equations that predict the next state and then correct it using new measurements. These equations are divided into two parts: time update equations and measurement update equations.
 
 Time Update (Predict):
-- **State Estimate:** \( \hat{x}_{k|k-1} = A \hat{x}_{k-1|k-1} + Bu_{k-1} \)
-- **Error [Covariance](../c/covariance.md):** \( P_{k|k-1} = A P_{k-1|k-1} A^T + Q \)
+- **State Estimate:**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ \hat{x}_{k|k-1} = A \hat{x}_{k-1|k-1} + Bu_{k-1} \]
+- **Error [Covariance](../c/covariance.md):**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ P_{k|k-1} = A P_{k-1|k-1} A^T + Q \]
 
 Measurement Update (Correct):
-- **[Kalman Gain](../k/kalman_gain_in_trading.md):** \( K_k = P_{k|k-1} H^T (H P_{k|k-1} H^T + R)^{-1} \)
-- **State Estimate:** \( \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k (z_k - H \hat{x}_{k|k-1}) \)
-- **Error [Covariance](../c/covariance.md):** \( P_{k|k} = (I - K_k H) P_{k|k-1} \)
+- **[Kalman Gain](../k/kalman_gain_in_trading.md):**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ K_k = P_{k|k-1} H^T (H P_{k|k-1} H^T + R)^{-1} \]
+- **State Estimate:**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k (z_k - H \hat{x}_{k|k-1}) \]
+- **Error [Covariance](../c/covariance.md):**
+
+<!-- formula-chart: kalman-measurement-step -->
+
+\[ P_{k|k} = (I - K_k H) P_{k|k-1} \]
 
 Where:
 - \( \hat{x}_{k|k-1} \) is the predicted state estimate at time \( k \)
@@ -50,7 +74,7 @@ One simple application of the Kalman Filter in trading is to smooth a price seri
 Here is a Python snippet illustrating basic price series filtering using the Kalman Filter:
 
 ```python
-[import](../i/import.md) numpy as np
+import numpy as np
 
 def kalman_filter(data, A, H, Q, R):
     n = len(data)
@@ -58,13 +82,13 @@ def kalman_filter(data, A, H, Q, R):
     P = np.zeros(n)      # a posteri error estimate
     x_hat_minus = np.zeros(n)  # a priori estimate of x
     P_minus = np.zeros(n)      # a priori error estimate
-    K = np.zeros(n)      # [gain](../g/gain.md) or blending [factor](../f/factor.md)
+    K = np.zeros(n)      # gain or blending factor
 
     # intial guesses
     x_hat[0] = data[0]
     P[0] = 1.0
 
-    for k in [range](../r/range.md)(1, n):
+    for k in range(1, n):
         # time update
         x_hat_minus[k] = A * x_hat[k-1]
         P_minus[k] = A * P[k-1] * A + Q
@@ -74,15 +98,15 @@ def kalman_filter(data, A, H, Q, R):
         x_hat[k] = x_hat_minus[k] + K[k] * (data[k] - H * x_hat_minus[k])
         P[k] = (1 - K[k] * H) * P_minus[k]
 
-    [return](../r/return.md) x_hat
+    return x_hat
 
 # Example usage with dummy financial data
 price_data = [10, 10.5, 11, 10.8, ...
                11.2, 11.5, 12, 12.1]
 A = 1  # No control over price, assuming random walk
 H = 1  # Direct observation of prices
-Q = 0.001  # Small process [noise](../n/noise.md)
-R = 0.1  # Small measurement [noise](../n/noise.md)
+Q = 0.001  # Small process noise
+R = 0.1  # Small measurement noise
 
 filtered_prices = kalman_filter(price_data, A, H, Q, R)
 print(filtered_prices)
@@ -98,7 +122,7 @@ Platforms such as [QuantConnect](../q/quantconnect.md) and MetaTrader 5 ( can in
 
 Example (Pseudo-Code):
 ```python
-from AlgorithmImports [import](../i/import.md) *
+from AlgorithmImports import *
 
 class KalmanFilterAlgorithm(QCAlgorithm):
     def Initialize(self):
@@ -107,13 +131,13 @@ class KalmanFilterAlgorithm(QCAlgorithm):
         self.SetCash(100000)
         self.symbol = self.AddEquity("SPY", Resolution.Daily).Symbol
         self.filter = KalmanFilter(self.symbol)
-        
+
     def OnData(self, data):
         if self.filter.isReady():
             prediction = self.filter.predict(data[self.symbol].Close)
             self.Debug(f"Predicted price: {prediction}")
             # Implement trading logic here based on the predicted price
-            
+
     class KalmanFilter:
         def __init__(self, symbol):
             self.symbol = symbol
@@ -124,26 +148,26 @@ class KalmanFilterAlgorithm(QCAlgorithm):
             self.R = 0.1
             self.x_hat = None
             self.P = None
-            
+
         def isReady(self):
-            [return](../r/return.md) self.x_hat is not None and self.P is not None
-            
+            return self.x_hat is not None and self.P is not None
+
         def predict(self, price):
             if self.x_hat is None:  # initial state guess
                 self.x_hat = price
                 self.P = 1.0
-                [return](../r/return.md) self.x_hat
-            
+                return self.x_hat
+
             # time update
             x_hat_minus = self.A * self.x_hat
             P_minus = self.A * self.P * self.A + self.Q
-            
+
             # measurement update
             K = P_minus * self.H / (self.H * P_minus * self.H + self.R)
             self.x_hat = x_hat_minus + K * (price - self.H * x_hat_minus)
             self.P = (1 - K * self.H) * P_minus
-            
-            [return](../r/return.md) self.x_hat
+
+            return self.x_hat
 ```
 
 Algorithm developers can embed such logic into their [trading algorithms](../t/trading_algorithms.md), allowing the Kalman Filter to predict prices and inform trading decisions accordingly.

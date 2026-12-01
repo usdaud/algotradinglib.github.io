@@ -14,6 +14,7 @@
 
 Формула для расчета взвешенной доходности портфеля:
 
+<!-- formula-chart: weighted-observations -->
 \[ R_p = \sum_{i=1}^{n} (w_i \cdot R_i) \]
 
 Где:
@@ -32,9 +33,14 @@
 
 Взвешенная доходность портфеля будет:
 
+<!-- formula-chart: weighted-observations -->
 \[ R_p = (0.30 \cdot 0.05) + (0.50 \cdot 0.08) + (0.20 \cdot 0.02) \]
+<!-- formula-chart: weighted-observations -->
 \[ R_p = 0.015 + 0.04 + 0.004 \]
+<!-- formula-chart: weighted-observations -->
 \[ R_p = 0.059 \]
+
+{% include formula_chart.html id="weighted-observations" inputs='{"weightedValues":[5,8,2],"weightedMasses":[30,50,20]}' %}
 
 Таким образом, доходность портфеля составляет 5.9%.
 

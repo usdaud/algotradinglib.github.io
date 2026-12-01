@@ -22,9 +22,17 @@
 
 Математически это можно представить как:
 
+<!-- formula-chart: normal-sigma-range -->
+
 \[ P(\mu - σ \leq X \leq μ + σ) \approx 0.68 \]
 
+{% include formula_chart.html id="normal-sigma-range" %}
+
+<!-- formula-chart: normal-sigma-range -->
+
 \[ P(\mu - 2σ \leq X \leq μ + 2σ) \approx 0.95 \]
+
+<!-- formula-chart: normal-sigma-range -->
 
 \[ P(\mu - 3σ \leq X \leq μ + 3σ) \approx 0.997 \]
 

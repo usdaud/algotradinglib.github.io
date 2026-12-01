@@ -8,15 +8,14 @@ The 8-Period [Relative Strength](../r/relative_strength.md) [Index](../i/index_i
 
 The RSI is calculated using the following formula:
 
-```
-RSI = 100 - (100 / (1 + RS))
-```
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
 
-Where RS ([Relative Strength](../r/relative_strength.md)) is calculated as:
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
 
-```
-RS = Average [Gain](../g/gain.md) / Average Loss
-```
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
+
+{% include indicator_chart.html id="rsi" length="8" %}
 
 For an 8-period RSI:
 - Average [Gain](../g/gain.md) is the average of all gains over the last 8 periods.
@@ -28,10 +27,11 @@ For an 8-period RSI:
 
 2. **Calculate Averages**: Compute the average [gain](../g/gain.md) and average loss for the initial 8 periods. For subsequent periods, apply the smoothing technique recommended by Wilder:
 
- ```
- Average [Gain](../g/gain.md) = [(Previous Average [Gain](../g/gain.md) * (n-1)) + Current [Gain](../g/gain.md)] / n
- Average Loss = [(Previous Average Loss * (n-1)) + Current Loss] / n
- ```
+\[ G_t = \frac{(n - 1) \cdot G_{t-1} + g_t}{n} \]
+
+\[ L_t = \frac{(n - 1) \cdot L_{t-1} + l_t}{n} \]
+
+Here \(g_t\) is the price gain and \(l_t\) is the magnitude of the loss. At least one is zero on each step.
 
 3. **Compute RS**: Divide the average [gain](../g/gain.md) by the average loss.
 

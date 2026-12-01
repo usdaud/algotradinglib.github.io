@@ -2,16 +2,33 @@
 
 The Kaufman Adaptive Moving Average is a moving average that adapts its speed based on market noise. It responds quickly during trends and slows down during sideways markets to reduce whipsaws.
 
+{% include indicator_chart.html id="KaufmanAdaptiveMovingAverage" %}
+
 ## Core components
 - Efficiency Ratio (ER): measures trend strength relative to volatility.
 - Smoothing Constant (SC): adapts based on ER.
 
 ## Common formula
-ER = Change over n periods / Sum of absolute daily changes over n periods
-SC = (ER * (FastSC - SlowSC) + SlowSC) ^ 2
-KAMA = Prior KAMA + SC * (Price - Prior KAMA)
 
-FastSC is typically 2 / (fast period + 1) and SlowSC is 2 / (slow period + 1).
+<!-- formula-chart: kaufman-average-step -->
+
+\[ \mathrm{ER}_t=\frac{|C_t-C_{t-n}|}{\sum_{i=0}^{n-1}|C_{t-i}-C_{t-i-1}|} \]
+
+<!-- formula-chart: kaufman-average-step -->
+
+\[ a_f=\frac{2}{f+1},\qquad a_s=\frac{2}{s+1} \]
+
+<!-- formula-chart: kaufman-average-step -->
+
+\[ \mathrm{SC}_t=\bigl[a_s+\mathrm{ER}_t(a_f-a_s)\bigr]^2 \]
+
+<!-- formula-chart: KaufmanAdaptiveMovingAverage -->
+
+\[ \mathrm{KAMA}_t=\mathrm{KAMA}_{t-1}+\mathrm{SC}_t(C_t-\mathrm{KAMA}_{t-1}) \]
+
+Here \(n\) is the number of price changes, \(f\) and \(s\) are the fast and slow periods and \(C_t\) is the close. When the price path is flat, set the efficiency ratio to zero. The historical chart initializes the average at the close at index \(n\), counting the first candle as index zero.
+
+{% include formula_chart.html id="kaufman-average-step" %}
 
 ## Interpretation
 When ER is high, KAMA moves closer to price and captures trends. When ER is low, KAMA smooths more and avoids noise.

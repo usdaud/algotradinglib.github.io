@@ -30,7 +30,16 @@ The initial step involves obtaining high-quality historical price data for the [
 
 The [kurtosis](../k/kurtosis.md) of a dataset can be calculated using:
 
-\[ \text{[kurtosis](../k/kurtosis.md)} = \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum_{i=1}^n \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n-1)^2}{(n-2)(n-3)} \]
+<!-- formula-chart: sample-shape -->
+
+\[
+G_2 = \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum_{i=1}^n \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n-1)^2}{(n-2)(n-3)}
+\]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 Where:
 - \( n \) is the number of data points.

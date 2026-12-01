@@ -8,12 +8,13 @@ NPV is defined as the sum of the present values of incoming and outgoing cash fl
 
 Mathematically, NPV is calculated as:
 
-\[ \text{NPV} = \sum \left( \frac{R_t}{(1 + r)^t} \right) - C \]
+<!-- formula-inputs: {"inputs":{"n":5,"r":0.1,"C":100000},"series":{"R":[30000,30000,30000,30000,30000]}} -->
+\[ \text{NPV} = \sum_{t=1}^{n} \frac{R_t}{(1 + r)^t} - C \]
 
 where:
 - \( R_t \) = [net cash](../n/net_cash.md) inflow during the period \( t \)
 - \( r \) = [discount rate](../d/discount_rate.md)
-- \( t \) = number of time periods
+- \( n \) = number of time periods
 - \( C \) = initial investment cost
 
 ### Importance of NPV in Investment Decisions
@@ -36,19 +37,21 @@ The step-by-step NPV calculation is as follows:
 
 1. Determine the annual cash flows: $30,000 for years 1 to 5.
 2. [Discount](../d/discount.md) each annual [cash flow](../c/cash_flow.md) to its [present value](../p/present_value.md):
- - Year 1: \( \frac{30,000}{(1 + 0.1)^1} = 27,273 \)
- - Year 2: \( \frac{30,000}{(1 + 0.1)^2} = 24,793 \)
- - Year 3: \( \frac{30,000}{(1 + 0.1)^3} = 22,539 \)
- - Year 4: \( \frac{30,000}{(1 + 0.1)^4} = 20,490 \)
- - Year 5: \( \frac{30,000}{(1 + 0.1)^5} = 18,627 \)
+ - Year 1: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{30\,000}{(1 + 0.1)^1} \approx 27\,272.73 \)
+ - Year 2: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{30\,000}{(1 + 0.1)^2} \approx 24\,793.39 \)
+ - Year 3: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{30\,000}{(1 + 0.1)^3} \approx 22\,539.44 \)
+ - Year 4: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{30\,000}{(1 + 0.1)^4} \approx 20\,490.40 \)
+ - Year 5: \( PV = \frac{\text{Cash Flow}}{(1+r)^t} = \frac{30\,000}{(1 + 0.1)^5} \approx 18\,627.64 \)
 
-3. Sum these present values:
- - NPV = 27,273 + 24,793 + 22,539 + 20,490 + 18,627 = 113,722
+3. Add the present values of the future cash flows.
 
-4. Subtract the initial investment:
- - NPV = 113,722 - 100,000 = 13,722
+   \[ PV = 27\,272.73 + 24\,793.39 + 22\,539.44 + 20\,490.40 + 18\,627.64 = 113\,723.60 \]
 
-The NPV of this project is $13,722, indicating a potentially profitable investment.
+4. Subtract the initial investment.
+
+   \[ NPV = \text{Present Value of Future Cash Flows} - \text{Initial Investment} = 113\,723.60 - 100\,000 = 13\,723.60 \]
+
+The project has a positive NPV of $13,723.60 at the assumed discount rate.
 
 ### Factors Influencing NPV
 

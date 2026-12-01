@@ -8,13 +8,18 @@ Autoregressive (AR) models are a significant concept within the realm of statist
 
 An autoregressive model operates under the principle that present values in a [time series](../t/time_series.md) are regressed on their own prior values. This implies that the model uses a predefined number of lagged values of the series as predictors. Formally, an AR model of [order](../o/order.md) `p` (AR(p)) can be expressed as:
 
-\[ X_t = c + \phi_1 X_{t-1} + \phi_2 X_{t-2} + \dots + \phi_p X_{t-p} + \epsilon_t \]
+<!-- formula-chart: AutoregressiveForecast -->
+\[ X_t = c + \sum_{i=1}^p \phi_i X_{t-i} + \epsilon_t \]
 
 where:
 - \( X_t \) represents the current [value](../v/value.md) of the [time series](../t/time_series.md) at time `t`.
 - \( c \) is a constant term.
 - \( \phi_1, \phi_2, \dots, \phi_p \) are the parameters of the model.
 - \( \epsilon_t \) is the [noise](../n/noise.md) term, usually assumed to be [white noise](../w/white_noise_in_trading.md) with a mean of zero and constant variance.
+
+The line plots the conditional mean, using the chosen coefficients and the closes before each target candle. [Box–Jenkins model definition](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc445.htm)
+
+{% include indicator_chart.html id="AutoregressiveForecast" %}
 
 ### Choosing the Order `p`
 

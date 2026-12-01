@@ -28,7 +28,11 @@ One of the most fundamental approaches to [yield](../y/yield.md)-pricing is the 
 
 The formula to calculate the [present value](../p/present_value.md) (PV) of a [bond](../b/bond.md) is:
 
-\[ P = \frac{C}{(1 + r)^1} + \frac{C}{(1 + r)^2} + \cdots + \frac{C + F}{(1 + r)^n} \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ P=\sum_{t=1}^n\frac{C}{(1+r)^t}+\frac{F}{(1+r)^n} \]
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 where:
 - \( P \) is the present price of the [bond](../b/bond.md),

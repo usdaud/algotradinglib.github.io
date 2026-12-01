@@ -36,7 +36,7 @@
 \[ \text{Yield} = \left( \frac{\text{Face Value} - \text{Purchase Price}}{\text{Purchase Price}} \right) \times \left( \frac{365}{\text{Days to Maturity}} \right) \]
 
 Для 90‑дневного T‑Bill:
-\[ \text{Yield} = \left( \frac{\$10,000 - \$9,900}{\$9,900} \right) \times \left( \frac{365}{90} \right) \approx 4.05\% \]
+\[ \text{Yield} = \left( \frac{\$10\,000 - \$9\,900}{\$9\,900} \right) \times \left( \frac{365}{90} \right) \approx 4.10\% \]
 
 ### Историческая динамика и анализ
 

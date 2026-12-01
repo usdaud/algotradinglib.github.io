@@ -4,11 +4,11 @@ The Marginal Rate of Technical Substitution (MRTS) is a crucial concept in the f
 
 ## Understanding the MRTS
 
-To fully grasp the MRTS, it is essential to break down its components and the [underlying](../u/underlying.md) theory. Production processes typically involve the use of [multiple](../m/multiple.md) inputs, such as labor and [capital](../c/capital.md). The MRTS measures the [trade](../t/trade.md)-off between these inputs. Mathematically, it is defined as the absolute [value](../v/value.md) of the slope of an isoquant. An isoquant is a curve representing all possible combinations of inputs that produce the same level of output. The MRTS can be expressed as:
+With labor \(L\) on the horizontal axis and capital \(K\) on the vertical axis, MRTS is the positive amount of capital that can be reduced for a small increase in labor at fixed output \(Q_0\).
 
-\[ \text{MRTS} = -\frac{\partial K}{\partial L} \]
+<!-- formula-chart: cobb-douglas-production -->
 
-Where \( \partial K \) and \( \partial L \) represent infinitesimal changes in [capital](../c/capital.md) (K) and labor (L), respectively.
+\[ \operatorname{MRTS}_{L,K}=-\left.\frac{dK}{dL}\right|_{Q=Q_0}=\frac{MP_L}{MP_K} \]
 
 ### Practical Example
 
@@ -32,13 +32,7 @@ The concept of a diminishing marginal rate of technical substitution is particul
 
 ### Mathematical Representation
 
-The diminishing MRTS can also be represented mathematically. If the production function is given by \( Q = f(K, L) \), the MRTS can be expressed as:
-
-\[ \text{MRTS} = -\frac{MP_L}{MP_K} \]
-
-Where \( MP_L \) and \( MP_K \) are the marginal products of labor and [capital](../c/capital.md), respectively. The marginal product of an input is the additional output produced by using one more unit of that input, keeping all other inputs constant.
-
-As more labor is substituted for [capital](../c/capital.md), \( MP_L \) decreases while \( MP_K \) increases, leading to a diminishing MRTS.
+At fixed output, \(dQ=MP_L\,dL+MP_K\,dK=0\). Dividing by \(MP_K\,dL\) gives the ratio \(MP_L/MP_K\) when the capital marginal product is positive.
 
 ## Importance in Production Functions
 
@@ -46,43 +40,45 @@ MRTS is often analyzed within the context of different types of production funct
 
 ### Cobb-Douglas Production Function
 
-The Cobb-Douglas production function is a widely used form characterized by constant returns to scale. It is expressed as:
+In the Cobb–Douglas case \(A>0\) is productivity and \(\alpha,\beta>0\) are output elasticities. Returns to scale are constant when \(\alpha+\beta=1\).
 
-\[ Q = A K^\[alpha](../a/alpha.md) L^\[beta](../b/beta.md) \]
+<!-- formula-chart: cobb-douglas-production -->
 
-Where \( Q \) is the total output, \( K \) is [capital](../c/capital.md), \( L \) is labor, \( A \) is a constant, and \( \[alpha](../a/alpha.md) \) and \( \[beta](../b/beta.md) \) are the output elasticities of [capital](../c/capital.md) and labor, respectively.
+\[ Q=A K^\alpha L^\beta,\quad MP_K=\frac{\alpha Q}{K},\quad MP_L=\frac{\beta Q}{L} \]
 
-For the Cobb-Douglas function, the MRTS is:
+<!-- formula-chart: cobb-douglas-production -->
 
-\[ \text{MRTS} = -\frac{\[alpha](../a/alpha.md)}{\[beta](../b/beta.md)} \cdot \frac{L}{K} \]
+\[ \operatorname{MRTS}_{L,K}=\frac{\beta}{\alpha}\frac{K}{L} \]
+
+{% include formula_chart.html id="cobb-douglas-production" %}
 
 ### Leontief Production Function
 
-The Leontief production function models a scenario with no substitutability between inputs. It is of the form:
+For fixed proportions, output is limited by the input with the smaller productive capacity. The isoquant has a kink where the two inputs reach the target together.
 
-\[ Q = \text{min}(aK, bL) \]
+<!-- formula-chart: fixed-proportions-production -->
 
-Where \( a \) and \( b \) are coefficients. In this case, MRTS is not defined in the traditional sense because the inputs are used in fixed proportions.
+\[ Q=\min(aK,bL) \]
+
+{% include formula_chart.html id="fixed-proportions-production" %}
 
 ## Role in Cost Minimization
 
-In the context of cost minimization, firms aim to produce a given level of output at the lowest possible cost. The MRTS plays a pivotal role in determining the optimal combination of inputs. Firms compare the MRTS to the ratio of input prices (wage rate for labor and rental rate for [capital](../c/capital.md)) to make efficient input substitution decisions.
+For given output \(Q_0\), choose the cheapest bundle at positive wage \(w\) and capital price \(r\). A smooth interior optimum satisfies \(\operatorname{MRTS}_{L,K}=w/r\). The Cobb–Douglas chart solves this condition on its isoquant.
 
-### Cost Minimization Problem
+<!-- formula-chart: cobb-douglas-isoquant -->
 
-The cost minimization problem involves minimizing the total cost \( C \) subject to a given output level \( Q \):
+\[ \min_{K,L>0}\{wL+rK:A K^\alpha L^\beta=Q_0\} \]
 
-\[ \text{Minimize} \quad C = wL + rK \]
+<!-- formula-chart: cobb-douglas-isoquant -->
 
-Subject to:
+\[ K(L)=\left(\frac{Q_0}{A L^\beta}\right)^{1/\alpha} \]
 
-\[ f(K, L) = Q \]
+<!-- formula-chart: cobb-douglas-isoquant -->
 
-Where \( w \) and \( r \) are the prices of labor and [capital](../c/capital.md). To find the optimal input combination, firms use the condition that the MRTS should equal the ratio of input prices:
+\[ \frac{K^*}{L^*}=\frac{\alpha w}{\beta r},\qquad L^*=\left(\frac{Q_0}{A(K^*/L^*)^\alpha}\right)^{1/(\alpha+\beta)},\qquad K^*=(K^*/L^*)L^* \]
 
-\[ \text{MRTS} = \frac{w}{r} \]
-
-By solving this equation, firms can determine the optimal quantities of labor and [capital](../c/capital.md) that minimize costs for a given level of output.
+{% include formula_chart.html id="cobb-douglas-isoquant" %}
 
 ## Economic Interpretation
 

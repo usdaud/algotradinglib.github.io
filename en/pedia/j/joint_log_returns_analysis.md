@@ -6,6 +6,7 @@ The concept of [joint](../j/joint.md) [log returns analysis](../l/log_returns_an
 
 Logarithmic [return](../r/return.md) is calculated as follows:
 
+<!-- formula-chart: CloseReturns -->
 \[ R_{log} = \ln\left(\frac{P_t}{P_{t-1}}\right) \]
 
 Where:
@@ -13,6 +14,8 @@ Where:
 - \( P_t \) is the price of the [asset](../a/asset.md) at time \( t \)
 - \( P_{t-1} \) is the price of the [asset](../a/asset.md) at the previous time \( t-1 \)
 - \( \ln \) is the natural logarithm
+
+{% include indicator_chart.html id="CloseReturns" %}
 
 Log returns are preferred over simple returns due to their properties of being more normally distributed and additive over time. For a [time series](../t/time_series.md) of prices, log returns can easily be summed to derive the total log [return](../r/return.md) over a period.
 
@@ -30,21 +33,17 @@ To understand the relationship between [multiple](../m/multiple.md) assets, the 
 
 - **[Covariance](../c/covariance.md) Matrix (\(\Sigma\)):** Measures how two log returns vary together.
 
-\[ \Sigma = \begin{pmatrix}
-\sigma^2_{11} & \sigma_{12} & \cdots & \sigma_{1n} \\
-\sigma_{21} & \sigma^2_{22} & \cdots & \sigma_{2n} \\
-\vdots & \vdots & \ddots & \vdots \\
-\sigma_{n1} & \sigma_{n2} & \cdots & \sigma^2_{nn}
-\end{pmatrix} \]
+<!-- formula-chart: sample-covariance-matrix -->
+\[ \Sigma_{ij}=\operatorname{Cov}(R_i,R_j),\qquad\Sigma_{ii}=\sigma_i^2 \]
 
 - **[Correlation](../c/correlation.md) Matrix (\( \[rho](../r/rho.md) \)):** Standardizes [covariance](../c/covariance.md) to measure how two assets move relative to each other.
 
-\[ \[rho](../r/rho.md) = \begin{pmatrix}
-1 & \rho_{12} & \cdots & \rho_{1n} \\
-\rho_{21} & 1 & \cdots & \rho_{2n} \\
-\vdots & \vdots & \ddots & \vdots \\
-\rho_{n1} & \rho_{n2} & \cdots & 1
-\end{pmatrix} \]
+<!-- formula-chart: sample-covariance-matrix -->
+\[ \rho_{ij}=\frac{\Sigma_{ij}}{\sqrt{\Sigma_{ii}\Sigma_{jj}}} \]
+
+Enter log returns with assets in columns and matched periods in rows. The calculation reports both matrices in the units of the inputs.
+
+{% include formula_chart.html id="sample-covariance-matrix" inputs='{"pairedObservations":[[0.01,-0.002,0.005],[-0.01,-0.015,-0.003],[0.025,0.012,0.015],[0.002,0.014,-0.009],[0.003,-0.004,0.007]]}' %}
 
 Where \( \rho_{ij} = \frac{\sigma_{ij}}{\sqrt{\sigma_i^2 \sigma_j^2}} \).
 

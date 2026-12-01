@@ -8,44 +8,30 @@ Jump diffusion models combine two processes: a standard diffusion process, typic
 
 ### Mathematical Formulation
 
-### Diffusion Process
+Without jumps, \(S_t\) follows geometric Brownian motion with annual drift \(\mu\), annualized volatility \(\sigma\), and standard Brownian motion \(W_t\).
 
-The diffusion part of the model describes the continuous part of the [asset](../a/asset.md)'s returns. It is usually represented by a stochastic differential equation (SDE) driven by Brownian motion:
+<!-- formula-chart: geometric-brownian-motion -->
+\[ \frac{dS_t}{S_t}=\mu\,dt+\sigma\,dW_t \]
 
-```math
-dS(t) = \mu S(t) dt + \sigma S(t) dW(t)
-```
+{% include formula_chart.html id="geometric-brownian-motion" %}
 
-where:
-- \(S(t)\) is the [asset](../a/asset.md) price at time \(t\),
-- \(\mu\) is the drift coefficient,
-- \(\sigma\) is the [volatility](../v/volatility.md) coefficient,
-- \(W(t)\) is a standard Brownian motion.
+### Adding jumps
 
-### Jump Process
+Let \(N_t\) count jumps up to time \(t\) with Poisson intensity \(\lambda\), independent of \(W_t\). At the \(j\)th jump, the price is multiplied by an independent factor \(J_j>0\). The compound process \(Q_t\) adds the relative jump sizes.
 
-The jump component introduces discontinuous movements in the [asset](../a/asset.md) price. This is often modeled using a [Poisson process](../p/poisson_process_in_trading.md), which adds jumps to the SDE at random points in time:
+<!-- formula-chart: merton-jump-diffusion -->
+\[ Q_t=\sum_{j=1}^{N_t}(J_j-1) \]
 
-```math
-dS(t) = \mu S(t) dt + \sigma S(t) dW(t) + S(t^{-}) \sum_{i=1}^{N(t)}(J_i - 1) dN(t)
-```
+The expected relative jump is \(\kappa=\mathbb{E}[J_j-1]\). Subtracting \(\lambda\kappa\) from the drift between jumps means that \(\mu\) describes expected growth including jumps. Here \(S_{t^-}\) is the price just before any jump at \(t\).
 
-where:
-- \(N(t)\) is a [Poisson process](../p/poisson_process_in_trading.md) with intensity \(\[lambda](../l/lambda.md)\),
-- \(J_i\) are independent identically distributed [random variables](../r/random_variables.md) representing the jump sizes.
+<!-- formula-chart: merton-jump-diffusion -->
+\[ \frac{dS_t}{S_{t^-}}=(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+dQ_t \]
 
-### Complete Jump Diffusion Model
+In the lognormal-jump example, \(\ln J_j\) has mean \(a\) and standard deviation \(b\) under a normal distribution. This gives \(\kappa=e^{a+b^2/2}-1\). Conditional on \(N_t=n\), the terminal log return is normal with mean \((\mu-\lambda\kappa-\sigma^2/2)t+na\) and variance \(\sigma^2t+nb^2\). The chart combines these conditional distributions using their Poisson probabilities.
 
-Combining the diffusion and jump components, the price dynamics of the [underlying asset](../u/underlying_asset.md) are given by:
+{% include formula_chart.html id="merton-jump-diffusion" %}
 
-```math
-dS(t) = \mu S(t) dt + \sigma S(t) dW(t) + S(t^{-}) (J - 1) dQ(t)
-```
-
-where:
-- \(Q(t) = \sum_{i=1}^{N(t)} J_i\).
-
-This formulation allows the model to incorporate random jumps in the price, providing a more comprehensive understanding of [asset](../a/asset.md) dynamics.
+[Merton’s original model](https://doi.org/10.1016/0304-405X%2876%2990022-2)
 
 ## Applications
 
@@ -54,9 +40,22 @@ This formulation allows the model to incorporate random jumps in the price, prov
 Jump diffusion models are widely used in option pricing to capture the observed [market](../m/market.md) phenomena more accurately:
 
 - **Merton’s Jump Diffusion Model**: One of the earliest and most influential models, introduced by Robert C. Merton in 1976, extends the [Black-Scholes model](../b/black-scholes_model.md) by incorporating jumps.
- - Reference: Merton's work
 - **Double Exponential Jump Diffusion Model**: Developed by Kou, it uses a double-exponential [distribution](../d/distribution.md) for jump sizes, providing better empirical fitting for [asset](../a/asset.md) returns.
- - Reference: Steven Kou's profile
+ - [Kou’s double-exponential model](https://doi.org/10.1287/mnsc.48.8.1086.166)
+
+For pricing, specify the jump law under the risk-neutral measure \(\mathbb Q\). With a continuous dividend yield \(q\), the expected growth rate of the stock price is \(r-q\). The drift of the continuous component subtracts the expected jump return \(\lambda\kappa\).
+
+<!-- formula-chart: jump-option-prices -->
+
+\[ \log S_T\mid N_T=n\ \sim\ \mathcal N\bigl(\log S_0+(r-q-\lambda\kappa-\sigma^2/2)T+nm_J,\ \sigma^2T+ns_J^2\bigr) \]
+
+<!-- formula-chart: jump-option-prices -->
+
+\[ V_0=e^{-rT}\sum_{n=0}^{\infty}e^{-\lambda T}\frac{(\lambda T)^n}{n!}\,\mathbf E^{\mathbb Q}\bigl[g(S_T)\mid N_T=n\bigr] \]
+
+The calculator conditions on the number of jumps by expiry. Each conditional log price is normal and yields a closed-form expectation of the call or put payoff \(g\). Average these expectations using the Poisson probabilities and discount at the risk-free rate. [Merton's original paper](https://doi.org/10.1016/0304-405X(76)90022-2)
+
+{% include formula_chart.html id="jump-option-prices" %}
 
 ### Risk Management
 

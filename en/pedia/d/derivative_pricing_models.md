@@ -24,7 +24,10 @@ One of the first and most influential frameworks for pricing [derivatives](../d/
 #### Black-Scholes Formula:
 
 The Black-Scholes formula for pricing a European [call option](../c/call_option.md) is as follows:
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - X e^{-rT} N(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 Where:
 - \(C\) = [Call option](../c/call_option.md) price
@@ -56,7 +59,13 @@ The [Hull-White model](../h/hull-white_model.md) is primarily used for pricing [
 2. **Time-Dependent Parameters:** Unlike earlier models, the [Hull-White model](../h/hull-white_model.md) allows its parameters to be time-dependent, giving more flexibility.
 
 The model is described by the following stochastic differential equation:
-\[ dr_t = (\theta(t) - \[alpha](../a/alpha.md) r_t) dt + \sigma dW_t \]
+<!-- formula-chart: hull-white-rate -->
+
+\[ dr_t = (\theta(t) - \alpha r_t) dt + \sigma dW_t \]
+
+The chart lets the drift intercept vary by year. Enter one volatility value to use the same \(\sigma\) throughout.
+
+{% include formula_chart.html id="hull-white-rate" inputs='{"hwVolatility":[1]}' %}
 
 Where:
 - \(r_t\) = Short rate at time t

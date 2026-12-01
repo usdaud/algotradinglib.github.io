@@ -6,6 +6,7 @@
 
 Логарифмическая доходность рассчитывается следующим образом:
 
+<!-- formula-chart: CloseReturns -->
 \[ R_{log} = \ln\left(\frac{P_t}{P_{t-1}}\right) \]
 
 Где:
@@ -13,6 +14,8 @@
 - \( P_t \) — цена актива в момент времени \( t \)
 - \( P_{t-1} \) — цена актива в предыдущий момент времени \( t-1 \)
 - \( \ln \) — натуральный логарифм
+
+{% include indicator_chart.html id="CloseReturns" %}
 
 Логарифмические доходности предпочтительнее простых доходностей благодаря их свойствам: они более нормально распределены и аддитивны во времени. Для временного ряда цен логарифмические доходности можно легко суммировать для получения общей логарифмической доходности за период.
 
@@ -30,21 +33,17 @@
 
 - **Ковариационная матрица (\(\Sigma\))**: Измеряет, как две логарифмические доходности изменяются вместе.
 
-\[ \Sigma = \begin{pmatrix}
-\sigma^2_{11} & \sigma_{12} & \cdots & \sigma_{1n} \\
-\sigma_{21} & \sigma^2_{22} & \cdots & \sigma_{2n} \\
-\vdots & \vdots & \ddots & \vdots \\
-\sigma_{n1} & \sigma_{n2} & \cdots & \sigma^2_{nn}
-\end{pmatrix} \]
+<!-- formula-chart: sample-covariance-matrix -->
+\[ \Sigma_{ij}=\operatorname{Cov}(R_i,R_j),\qquad\Sigma_{ii}=\sigma_i^2 \]
 
 - **Корреляционная матрица (\( \rho \))**: Нормализует ковариацию для измерения относительного движения двух активов.
 
-\[ \rho = \begin{pmatrix}
-1 & \rho_{12} & \cdots & \rho_{1n} \\
-\rho_{21} & 1 & \cdots & \rho_{2n} \\
-\vdots & \vdots & \ddots & \vdots \\
-\rho_{n1} & \rho_{n2} & \cdots & 1
-\end{pmatrix} \]
+<!-- formula-chart: sample-covariance-matrix -->
+\[ \rho_{ij}=\frac{\Sigma_{ij}}{\sqrt{\Sigma_{ii}\Sigma_{jj}}} \]
+
+В каждом столбце укажите логарифмические доходности одного актива за совпадающие периоды. Расчёт показывает обе матрицы.
+
+{% include formula_chart.html id="sample-covariance-matrix" inputs='{"pairedObservations":[[0.01,-0.002,0.005],[-0.01,-0.015,-0.003],[0.025,0.012,0.015],[0.002,0.014,-0.009],[0.003,-0.004,0.007]]}' %}
 
 Где \( \rho_{ij} = \frac{\sigma_{ij}}{\sqrt{\sigma_i^2 \sigma_j^2}} \).
 

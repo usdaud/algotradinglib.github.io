@@ -8,26 +8,23 @@ There are two main types of [Interest Rate](../i/interest_rate.md) [Parity](../p
 
 ### Covered Interest Rate Parity (CIRP)
 
-[Covered Interest Rate Parity](../c/covered_interest_rate_parity.md) refers to the condition where [forward contracts](../f/forward_contracts.md) are used to [hedge](../h/hedge.md) against [exchange rate](../e/exchange_rate.md) [risk](../r/risk.md). It asserts that the [return](../r/return.md) on a domestic investment should be equal to the [return](../r/return.md) on a [foreign investment](../f/foreign_investment.md) with forward cover to eliminate [exchange rate](../e/exchange_rate.md) [risk](../r/risk.md). The formula for CIRP can be expressed as:
+Quote the spot rate \(S\) and the forward rate \(F\) in units of quote currency per unit of base currency. The annual simple rates \(r_q\) and \(r_b\) belong to the quote and base currencies. The period \(\tau\) is in years.
 
-\[ (1 + i_d) = \frac{F}{S} \times (1 + i_f) \]
+<!-- formula-chart: fx-forward-prices -->
 
-Where:
-- \( i_d \) is the domestic [interest rate](../i/interest_rate.md).
-- \( i_f \) is the foreign [interest rate](../i/interest_rate.md).
-- \( F \) is the forward [exchange rate](../e/exchange_rate.md).
-- \( S \) is the [spot exchange rate](../s/spot_exchange_rate.md).
+\[ F=S\cdot\frac{1+r_q\tau}{1+r_b\tau} \]
+
+{% include formula_chart.html id="fx-forward-prices" %}
 
 ### Uncovered Interest Rate Parity (UIRP)
 
-Uncovered [Interest Rate](../i/interest_rate.md) [Parity](../p/parity.md) does not involve the use of [forward contracts](../f/forward_contracts.md) and involves the expectation that the difference in [yield](../y/yield.md) between two currencies should equal the expected change in [exchange](../e/exchange.md) rates between those currencies. The formula for UIRP is:
+With a zero currency risk premium, uncovered parity equates the expected return on a base-currency investment converted at the future spot rate to the return on a quote-currency investment.
 
-\[ E(\[Delta](../d/delta.md) S) = i_d - i_f \]
+<!-- formula-chart: fx-expected-spot -->
 
-Where:
-- \( E(\[Delta](../d/delta.md) S) \) is the expected change in the [spot exchange rate](../s/spot_exchange_rate.md).
+\[ \frac{\mathbb{E}_t[S_T]}{S_t}=\frac{1+r_q\tau}{1+r_b\tau} \]
 
-UIRP is based on the assumption that investors are [risk](../r/risk.md)-[neutral](../n/neutral.md) and have rational expectations. However, empirical evidence suggests that UIRP does not always [hold](../h/hold.md) due to factors like [risk](../r/risk.md) aversion, [transaction costs](../t/transaction_costs.md), and [market](../m/market.md) inefficiencies.
+{% include formula_chart.html id="fx-expected-spot" %}
 
 ## Practical Implications and Applications
 
@@ -55,15 +52,13 @@ Here are a few examples that illustrate the application of [Interest Rate](../i/
 
 ### Example 1: Covered Interest Arbitrage
 
-Suppose the domestic [interest rate](../i/interest_rate.md) in the United States is 2%, and the foreign [interest rate](../i/interest_rate.md) in Japan is 1%. The [spot exchange rate](../s/spot_exchange_rate.md) (S) is 110 JPY/USD, and the one-year [forward rate](../f/forward_rate.md) (F) is 108 JPY/USD. We can verify if CIRP holds as follows:
+Assume the spot rate is 110 yen per dollar and the one-year forward rate is 108. The annual JPY rate is 1% and the USD rate is 2%. Borrowing one dollar and investing its 110 yen proceeds gives 111.10 yen at maturity. The forward purchase of the $1.02 loan repayment costs 110.16 yen, leaving a difference of 0.94 yen.
 
-Calculate the [return](../r/return.md) on a domestic investment in the US:
-\[ 1 + i_d = 1 + 0.02 = 1.02 \]
+<!-- formula-chart: covered-fx-arbitrage -->
 
-Calculate the [return](../r/return.md) on a [foreign investment](../f/foreign_investment.md) in Japan with forward cover:
-\[ (1 + i_f) \times \frac{F}{S} = (1 + 0.01) \times \frac{108}{110} \approx 1.01 \times 0.9818 \approx 0.992618 \]
+\[ 110\cdot1.01-108\cdot1.02=0.94 \]
 
-Since 1.02 (domestic investment) is not equal to 0.992618 ([foreign investment](../f/foreign_investment.md) with forward cover), CIRP does not [hold](../h/hold.md), indicating an [arbitrage](../a/arbitrage.md) opportunity exists.
+{% include formula_chart.html id="covered-fx-arbitrage" inputs='{"fxSpotRate":110,"fxQuoteRate":1,"fxBaseRate":2,"fxObservedForward":108,"fxQuoteNotional":110}' %}
 
 ### Example 2: Hedging with Forward Contracts
 

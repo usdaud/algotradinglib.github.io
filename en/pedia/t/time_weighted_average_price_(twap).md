@@ -2,6 +2,8 @@
 
 TWAP is an execution algorithm that spreads an order evenly over a fixed time window. The goal is to reduce market impact by avoiding large single trades.
 
+{% include indicator_chart.html id="TimeWeightedAveragePrice" %}
+
 ## How It Works
 A large order is split into smaller slices. Each slice is executed at regular intervals using market or limit orders. The schedule is time based rather than volume based, which makes the execution pattern predictable.
 

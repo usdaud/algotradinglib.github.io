@@ -28,9 +28,14 @@ Where:
 
 [Yield to call](../y/yield_to_call.md) is similar to [yield to maturity](../y/yield_to_maturity.md), but it calculates the yield assuming that the [bond](../b/bond.md) [will](../w/will.md) be called before it matures:
 
-\[ \text{YTC} = \frac{C + \frac{(F - P)}{n'} }{\frac{(F + P)}{2}} \]
+<!-- formula-chart: call-date-yield -->
 
-Where \( n' \) is the number of years until the call date.
+\[ 0=-P+\sum_{t=1}^{n_c}\frac{C}{(1+y_c)^t}+\frac{F_c}{(1+y_c)^{n_c}} \]
+
+{% include formula_chart.html id="call-date-yield" model="periodic-irr" inputs='{"cashFlows":"-1000\n50\n50\n50\n50\n1100"}' %}
+
+Here \(n_c\) is the number of annual payments until the call, \(F_c\) the call price and \(y_c\) the yield to call.
+
 
 #### Dividend Yield
 

@@ -20,7 +20,11 @@ S&P 100 рассчитывается по методу взвешивания п
 #### Формула:
 Цена индекса S&P 100 рассчитывается по следующей формуле:
 
-\[ \text{Уровень индекса} = \frac{\sum_{i=1}^{100} (P_i \times Q_i)}{D} \]
+<!-- formula-chart: divisor-weighted-index -->
+
+\[ I=\frac{\sum_{i=1}^{100} P_i Q_i}{D} \]
+
+{% include formula_chart.html id="divisor-weighted-index" %}
 
 Где:
 - \(P_i\) — цена акции \(i\)

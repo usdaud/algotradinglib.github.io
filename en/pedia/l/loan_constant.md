@@ -37,7 +37,7 @@ Suppose the monthly [payment](../p/payment.md) \( M \) is calculated to be $536.
 
 Thus, the [loan](../l/loan.md) constant would be:
 
-\[ \text{[Loan](../l/loan.md) Constant} = \frac{6,441.84}{100,000} = 0.0644 \text{ or } 6.44\% \]
+\[ \text{[Loan](../l/loan.md) Constant} = \frac{6,441.84}{100,000} \approx 0.0644 \text{ or } 6.44\% \]
 
 ## Importance of Loan Constant
 

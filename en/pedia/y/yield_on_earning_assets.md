@@ -45,9 +45,9 @@ Consider two banks, [Bank](../b/bank.md) A and [Bank](../b/bank.md) B, both with
 Using the formula:
 
 - **[Bank](../b/bank.md) A's YEA**:
- \[ \left( \frac{50,000,000}{1,000,000,000} \right) \times 100 = 5\% \]
+ \[ \left( \frac{50,000,000}{1,000,000,000} \right) \times 100\% = 5\% \]
 - **[Bank](../b/bank.md) B's YEA**:
- \[ \left( \frac{40,000,000}{1,000,000,000} \right) \times 100 = 4\% \]
+ \[ \left( \frac{40,000,000}{1,000,000,000} \right) \times 100\% = 4\% \]
 
 [Bank](../b/bank.md) A has a higher [yield](../y/yield.md) on earning assets (5%) compared to [Bank](../b/bank.md) B (4%), indicating [Bank](../b/bank.md) A is more efficient at generating [income](../i/income.md) from its assets.
 
@@ -98,7 +98,7 @@ Average Earning Assets = \(\frac{(1.8 \, \text{billion} + 2.2 \, \text{billion})
 
 Using the YEA formula:
 
-\[ \text{YEA} = \left( \frac{110,000,000}{2,000,000,000} \right) \times 100 = 5.5\% \]
+\[ \text{YEA} = \left( \frac{110,000,000}{2,000,000,000} \right) \times 100\% = 5.5\% \]
 
 XYZ [Bank](../b/bank.md)’s YEA for the fiscal year is 5.5%.
 

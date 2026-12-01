@@ -2,6 +2,8 @@
 
 The [Williams %R](../w/williams_%r.md) [Indicator](../i/indicator.md), also known as [Williams Percent Range](../w/williams_percent_range.md) or simply %R, is a [momentum](../m/momentum.md) [indicator](../i/indicator.md) that measures [overbought](../o/overbought.md) and [oversold](../o/oversold.md) levels in a financial [market](../m/market.md). It was developed by the famous [technical analyst](../t/technical_analyst.md) Larry Williams. The [indicator](../i/indicator.md) oscillates between 0 and -100 and is designed to identify potential [reversal](../r/reversal.md) points, helping traders to make buy and sell decisions. Here is an extensive examination of the [Williams %R](../w/williams_%r.md) [Indicator](../i/indicator.md):
 
+{% include indicator_chart.html id="WilliamsR" %}
+
 ### Definition and Calculation
 The [Williams %R](../w/williams_%r.md) [Indicator](../i/indicator.md) is calculated using the following formula:
 

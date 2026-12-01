@@ -8,19 +8,15 @@
 
 #### Mathematical Representation
 
-The formula for [bond](../b/bond.md) [convexity](../c/convexity.md) involves the second [derivative](../d/derivative.md) of the [bond](../b/bond.md) price with respect to [interest](../i/interest.md) rates. The simplified expression for [convexity](../c/convexity.md) (C) is usually given by:
+Convexity is the second derivative of bond price with respect to annual yield, divided by the bond price.
 
-```
-C = Σ [P(i) * (1+y)^-i * (i^2 + i)] / (P * (1+y)^2)
-```
+<!-- formula-chart: cash-flow-bond -->
 
-where:
-- `P(i)` is the [present value](../p/present_value.md) of the i-th [cash flow](../c/cash_flow.md),
-- `i` is the period in which the [cash flow](../c/cash_flow.md) occurs,
-- `y` is the [yield to maturity](../y/yield_to_maturity.md),
-- `P` is the current [bond](../b/bond.md) price.
+\[ C=\frac{1}{m^2\cdot P(y)}\sum_{i=1}^{n}\frac{i\cdot(i+1)\cdot CF_i}{(1+y/m)^{i+2}} \]
 
-[Convexity](../c/convexity.md) is often scaled by the [bond](../b/bond.md) [duration](../d/duration.md) to provide meaningful insights.
+Here \(CF_i\) is the cash flow after \(i\) payment periods, including principal when due. There are \(m\) periods per year, and \(y\) is the annual nominal yield as a decimal.
+
+{% include formula_chart.html id="cash-flow-bond" %}
 
 #### Why Convexity Matters
 

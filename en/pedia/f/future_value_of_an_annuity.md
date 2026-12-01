@@ -32,7 +32,7 @@ Suppose you contribute $1,000 at the end of each year for 5 years into an annuit
 
 \[ FV = 1000 \times 5.52563125 \]
 
-\[ FV = 5525.63 \]
+\(FV = 5525.63\)
 
 So, the future [value](../v/value.md) of your annuity after 5 years would be $5,525.63.
 
@@ -52,7 +52,7 @@ Using the same values as in the [ordinary annuity](../o/ordinary_annuity.md) exa
 
 \[ FV = 1000 \times 5.8019128125 \]
 
-\[ FV = 5801.91 \]
+\(FV = 5801.91\)
 
 The future [value](../v/value.md) of your [annuity due](../a/annuity_due.md) after 5 years would therefore be $5,801.91.
 

@@ -26,14 +26,24 @@ PCA is a statistical method that identifies the [principal components](../p/prin
 3. **Third [Principal](../p/principal.md) Component**: Reflects the curvature.
 
 #### Nelson-Siegel Model
-The Nelson-Siegel model parametrizes the [yield curve](../y/yield_curve.md) through a functional form, allowing for a dynamic fitting of [interest rate](../i/interest_rate.md) curves. It uses three parameters (β1, β2, and β3) to represent level, slope, and curvature, respectively, and a fourth parameter (τ) to control the decay rate of these components.
+The Nelson-Siegel model parametrizes the [yield curve](../y/yield_curve.md) through a functional form, allowing for a dynamic fitting of [interest rate](../i/interest_rate.md) curves. It uses three parameters (β0, β1, and β2) to represent level, slope, and curvature, respectively, and a decay time (τ₁).
 
-\[ y(t) = β_1 + β_2 \left( \frac{1 - e^{-t/τ}}{t/τ} \right) + β_3 \left( \frac{1 - e^{-t/τ}}{t/τ} - e^{-t/τ} \right) \]
+<!-- formula-chart: nelson-siegel -->
+\[ y(t) = \beta_0 + \beta_1 \frac{1-e^{-t/\tau_1}}{t/\tau_1} + \beta_2\left(\frac{1-e^{-t/\tau_1}}{t/\tau_1}-e^{-t/\tau_1}\right) \]
+
+Here \(t\) is maturity in years and \(\tau_1\) is a positive decay time in years. [Federal Reserve methodology](https://www.federalreserve.gov/pubs/feds/2006/200628/index.html) · [Historical data](https://www.federalreserve.gov/data/nominal-yield-curve.htm)
+
+{% include formula_chart.html id="nelson-siegel" %}
 
 #### Svensson Model
 An extension of the Nelson-Siegel model, the Svensson model includes additional terms to capture more complex movements in the [yield curve](../y/yield_curve.md). It introduces two decay factors, allowing for a more flexible fit.
 
-\[ y(t) = β_1 + β_2 \left( \frac{1 - e^{-t/τ_1}}{t/τ_1} \right) + β_3 \left( \frac{1 - e^{-t/τ_1}}{t/τ_1} - e^{-t/τ_1} \right) + β_4 \left( \frac{1 - e^{-t/τ_2}}{t/τ_2} - e^{-t/τ_2} \right) \]
+<!-- formula-chart: svensson -->
+\[ y(t) = \beta_0 + \beta_1 \frac{1-e^{-t/\tau_1}}{t/\tau_1} + \beta_2\left(\frac{1-e^{-t/\tau_1}}{t/\tau_1}-e^{-t/\tau_1}\right) + \beta_3\left(\frac{1-e^{-t/\tau_2}}{t/\tau_2}-e^{-t/\tau_2}\right) \]
+
+The second curvature term uses a positive decay time \(\tau_2\).
+
+{% include formula_chart.html id="svensson" %}
 
 ### Applications in Algorithmic Trading
 

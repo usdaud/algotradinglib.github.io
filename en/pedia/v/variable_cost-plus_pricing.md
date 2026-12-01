@@ -26,7 +26,7 @@ Where:
 
 Suppose a company manufactures widgets, and the [variable cost](../v/variable_cost.md) per widget is $10. If the company aims for a 40% markup, the selling price per widget would be:
 
-\[ \text{Selling Price} = $10 + ($10 \times 0.40) = $10 + $4 = $14 \]
+\[ \text{Selling Price} = \$10 + (\$10 \times 0.40) = \$10 + \$4 = \$14 \]
 
 ## Advantages of Variable Cost-Plus Pricing
 

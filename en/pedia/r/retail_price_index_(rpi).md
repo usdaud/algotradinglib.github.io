@@ -29,7 +29,11 @@ The RPI is calculated through the following steps:
 5. **[Aggregation](../a/aggregation.md)**: The price indices are aggregated, taking the assigned weights into account, to produce the overall RPI.
 
 The formula for the RPI calculation is as follows:
-\[ RPI = \sum \left( W_i \times \frac{P_i}{P_{i_0}} \right) \]
+<!-- formula-chart: retail-price-relative -->
+
+\[ \mathrm{RPI}=100\,\frac{\sum_{i=1}^n w_i(P_i/P_{i,0})}{\sum_{i=1}^n w_i} \]
+
+{% include formula_chart.html id="retail-price-relative" model="weighted-observations" inputs='{"weightedValues":"108\n105\n103","weightedMasses":"35\n25\n40"}' %}
 Where:
 - \( W_i \) is the weight of the ith item.
 - \( P_i \) is the current price of the ith item.

@@ -2,6 +2,8 @@
 
 The 10-month moving average (10MMA) is a commonly used technical [indicator](../i/indicator.md) in [financial markets](../f/financial_market.md), designed to help traders smooth out price data and identify trends by calculating the average of a [security](../s/security.md)'s prices over the last ten months. This long-term [indicator](../i/indicator.md) is popular in [algorithmic trading](../a/algorithmic_trading.md), where automated systems systematically apply this calculation to make trading decisions. In the following sections, we [will](../w/will.md) delve into the fundamentals, computation, applications, advantages, disadvantages, and practical implementations related to the 10-month moving average.
 
+{% include indicator_chart.html id="sma" length="10" interval="month" %}
+
 ## Fundamentals of Moving Averages
 
 Moving averages (MAs) are statistical calculations used to analyze data points by creating a series of averages of various subsets of the full data set. In [finance](../f/finance.md), moving averages smooth out day-to-day price fluctuations, helping investors to see trends over a particular period. A moving average can be either simple or exponential.
@@ -22,11 +24,17 @@ The 10-month moving average is a variant of the SMA but uses monthly data points
 
 For example, if the closing prices of a stock for the past ten months are as follows:
 
+<!-- formula-chart: monthly-stock-average -->
+
 \[ 50, 53, 55, 52, 54, 56, 58, 57, 59, 60 \]
 
 The 10-month moving average would be:
 
+<!-- formula-chart: monthly-stock-average -->
+
 \[ (50 + 53 + 55 + 52 + 54 + 56 + 58 + 57 + 59 + 60) / 10 = 554 / 10 = 55.4 \]
+
+{% include formula_chart.html id="monthly-stock-average" model="moving-average-sample" inputs='{"sampleAveragePrices":[50,53,55,52,54,56,58,57,59,60],"sampleAverageLength":10,"sampleAverageKind":"sampleSimpleAverage","observationNumber":10}' %}
 
 ### Practical Example
 
@@ -34,11 +42,17 @@ Here's a more serious example using historical data from a real stock:
 
 If we take the closing prices of the S&P 500 [index](../i/index_instrument.md) from the past ten months, which might look like this (hypothetical data):
 
+<!-- formula-chart: monthly-index-average -->
+
 \[ 3800, 3900, 4000, 4100, 4050, 4200, 4300, 4400, 4500, 4550 \]
 
 The 10-month moving average is calculated as:
 
-\[ (3800 + 3900 + 4000 + 4100 + 4050 + 4200 + 4300 + 4400 + 4500 + 4550) / 10 = 40800 / 10 = 4080 \]
+<!-- formula-chart: monthly-index-average -->
+
+\[ (3800 + 3900 + 4000 + 4100 + 4050 + 4200 + 4300 + 4400 + 4500 + 4550) / 10 = 41800 / 10 = 4180 \]
+
+{% include formula_chart.html id="monthly-index-average" model="moving-average-sample" inputs='{"sampleAveragePrices":[3800,3900,4000,4100,4050,4200,4300,4400,4500,4550],"sampleAverageLength":10,"sampleAverageKind":"sampleSimpleAverage","observationNumber":10}' %}
 
 This [value](../v/value.md) smooths out the short-term fluctuations and provides a clearer view of the [trend](../t/trend.md).
 

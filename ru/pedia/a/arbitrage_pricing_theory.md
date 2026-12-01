@@ -14,7 +14,12 @@
 
 Базовое уравнение APT можно представить так:
 
+<!-- formula-chart: factor-realized-return -->
+
 \[ R_i = E(R_i) + \beta_{i1}F_1 + \beta_{i2}F_2 + \ldots + \beta_{in}F_n + \epsilon_i \]
+
+{% include formula_chart.html id="factor-realized-return" %}
+
 
 Где:
 - \( R_i \) - доходность актива i.

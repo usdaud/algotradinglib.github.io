@@ -33,13 +33,26 @@ VPT is similar to OBV but takes into account the [percentage change](../p/percen
 #### Chaikin Money Flow (CMF)
 
 CMF measures the accumulation-[distribution](../d/distribution.md) line over an interval, taking [volume](../v/volume.md) into account. It is calculated by:
-\[ CMF = \frac{\sum_{i=1}^n ((C_i - L_i) - (H_i - C_i))/ (H_i - L_i) \cdot V_i}{\sum_{i=1}^n V_i} \]
+\[
+\mathrm{MFV}_i = \begin{cases}
+V_i \times \frac{(C_i-L_i) - (H_i-C_i)}{H_i-L_i}, & H_i>L_i \\
+0, & H_i=L_i
+\end{cases}
+\]
+
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF} = \frac{\sum_{i=1}^{n} \mathrm{MFV}_i}{\sum_{i=1}^{n} V_i} \]
 
 Where:
 - \(C_i\) is the close price
 - \(L_i\) is the low price
 - \(H_i\) is the high price
 - \(V_i\) is the [volume](../v/volume.md)
+
+The chart starts with 20 candles. CMF is defined for windows with positive total volume.
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 ### Advanced Techniques
 

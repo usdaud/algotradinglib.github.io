@@ -14,21 +14,26 @@ The Moving Average [Envelope](../e/envelope.md) is based on the idea that market
 
 ## Calculating Moving Average Envelope
 
-To construct the Moving Average [Envelope](../e/envelope.md), follow these steps:
-1. **Calculate the moving average**: This is done by taking the sum of the closing prices over a specified period and then dividing by the number of periods.
+For an envelope with an SMA center line, average the last \(n\) closing prices.
 
- \( \text{SMA} = \frac{\sum_{i=1}^{n} P_i}{n} \)
+<!-- formula-chart: Envelope -->
 
- where \( P_i \) is the closing price on day \( i \) and \( n \) is the number of days in the moving average.
+\[
+M_t = \operatorname{SMA}_{n}(C)_t = \frac{1}{n}\sum_{i=0}^{n-1}C_{t-i}
+\]
 
-2. **Determine the [envelope](../e/envelope.md) bands**: Multiply the moving average by the [envelope](../e/envelope.md) percentage to find the distance of the bands from the moving average.
+Let \(M_t\) be the moving average and \(d\) the distance as a fraction. A value of 0.02 places the bands 2% from the center line.
 
- \[
- \begin{align*}
- \text{Upper Band} &= \text{SMA} \times (1 + \text{[Envelope](../e/envelope.md) Percentage}) \\
- \text{Lower Band} &= \text{SMA} \times (1 - \text{[Envelope](../e/envelope.md) Percentage})
- \end{align*}
- \]
+<!-- formula-chart: Envelope -->
+
+\[
+\begin{aligned}
+U_t &= M_t\cdot(1+d) \\
+L_t &= M_t\cdot(1-d)
+\end{aligned}
+\]
+
+{% include indicator_chart.html id="Envelope" %}
 
 ## Practical Use
 

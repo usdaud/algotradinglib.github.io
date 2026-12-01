@@ -65,11 +65,14 @@
 - **Безрисковая ставка (r)**: Доходность безрискового инвестирования в течение срока действия опциона.
 
 Формула Блэка-Шоулза для колл-опциона:
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - Ke^{-rT} N(d_2) \]
 
+{% include formula_chart.html id="black-scholes-call" %}
+
 Где:
-\[ d_1 = \frac{\ln{\frac{S_0}{K}} + (r + \frac{\sigma^2}{2})T}{\sigma \sqrt{T}} \]
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_1 = \frac{\ln(\frac{S_0}{K}) + (r+\frac{\sigma^2}{2}) \cdot T}{\sigma \cdot \sqrt{T}} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
 
 ### Биномиальная модель
 

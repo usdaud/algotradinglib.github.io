@@ -18,7 +18,10 @@
 
 Авторегрессионные модели прогнозируют будущие значения на основе прошлых значений. AR модель порядка \(p\) (AR(p)) определяется как:
 
-\[ y_t = \phi_1 y_{t-1} + \phi_2 y_{t-2} + \cdots + \phi_p y_{t-p} + \epsilon_t \]
+<!-- formula-chart: AutoregressiveForecast -->
+\[ y_t=c+\sum_{i=1}^{p}\phi_i y_{t-i}+\varepsilon_t \]
+
+{% include indicator_chart.html id="AutoregressiveForecast" %}
 
 где \(\phi_1, \phi_2, \ldots, \phi_p\) - параметры, а \(\epsilon_t\) - белый шум. Модель предполагает, что \(y_t\) линейно зависит от своих предыдущих значений.
 
@@ -26,7 +29,10 @@
 
 Модели скользящего среднего используют прошлые ошибки прогнозирования в регрессионной модели. MA модель порядка \(q\) (MA(q)) задается как:
 
-\[ y_t = \epsilon_t + \theta_1 \epsilon_{t-1} + \theta_2 \epsilon_{t-2} + \cdots + \theta_q \epsilon_{t-q} \]
+<!-- formula-chart: MovingAverageForecast -->
+\[ y_t=c+\varepsilon_t+\sum_{j=1}^{q}\theta_j\varepsilon_{t-j} \]
+
+{% include indicator_chart.html id="MovingAverageForecast" %}
 
 где \(\theta_1, \theta_2, \ldots, \theta_q\) - параметры, а \(\epsilon_t\) - белый шум. Модель делает акцент на недавних ошибках в ряду.
 
@@ -34,7 +40,10 @@
 
 Модели ARIMA объединяют функции моделей AR и MA и интегрируют концепцию дифференцирования ряда для достижения стационарности. Модель ARIMA(p,d,q) описывается как:
 
-\[ \Delta^d y_t = \phi_1 \Delta^{d-1} y_{t-1} + \cdots + \phi_p \Delta^{d-1} y_{t-p} + \theta_1 \epsilon_{t-1} + \cdots + \theta_q \epsilon_{t-q} + \epsilon_t \]
+<!-- formula-chart: ArimaForecast -->
+\[ z_t=\Delta^d y_t,\qquad z_t=c+\sum_{i=1}^{p}\phi_i z_{t-i}+\varepsilon_t+\sum_{j=1}^{q}\theta_j\varepsilon_{t-j} \]
+
+{% include indicator_chart.html id="ArimaForecast" %}
 
 Здесь \(d\) обозначает количество шагов дифференцирования, необходимых для приведения ряда к стационарности.
 
@@ -42,7 +51,10 @@
 
 Когда данные демонстрируют как несезонные, так и сезонные свойства, используются модели SARIMA. Модель SARIMA(p,d,q)(P,D,Q,s) включает сезонные компоненты:
 
-\[ \Phi_P(B^s) (1 - B^s)^D y_t = \Theta_Q(B^s) \epsilon_t \]
+<!-- formula-chart: SeasonalArimaForecast -->
+\[ \phi_p(B)\Phi_P(B^s)(1-B)^d(1-B^s)^D y_t=c+\theta_q(B)\Theta_Q(B^s)\varepsilon_t \]
+
+{% include indicator_chart.html id="SeasonalArimaForecast" %}
 
 где \(\Phi_P\) и \(\Theta_Q\) - полиномы порядка \(P\) и \(Q\) в операторе обратного сдвига \(B\), а \(s\) - сезонный период.
 
@@ -51,22 +63,34 @@
 Экспоненциальное сглаживание - это интуитивный и практичный подход к прогнозированию временных рядов, который применяет взвешенные средние к прошлым наблюдениям. Три распространенных типа:
 - **Простое экспоненциальное сглаживание**: Для рядов без тренда/сезонности,
 
- \[ y_t = \alpha y_{t-1} + (1 - \alpha) S_{t-1} \]
+ <!-- formula-chart: SimpleExponentialSmoothing -->
+ \[ S_t=\alpha y_t+(1-\alpha)S_{t-1},\qquad\widehat y_{t+1\mid t}=S_t \]
+
+{% include indicator_chart.html id="SimpleExponentialSmoothing" %}
 
  где \(0 < \alpha < 1\) - параметр сглаживания.
 - **Метод линейного тренда Холта**: Расширяет простое сглаживание добавлением компонента тренда,
 
- \[ S_t = \alpha y_t + (1 - \alpha)(S_{t-1} + T_{t-1}) \]
+ <!-- formula-chart: HoltLinearTrend -->
+ \[ S_t = \alpha\cdot y_t + (1 - \alpha)(S_{t-1} + T_{t-1}) \]
 
- \[ T_t = \beta (S_t - S_{t-1}) + (1 - \beta) T_{t-1} \]
+ <!-- formula-chart: HoltLinearTrend -->
+ \[ T_t = \beta\cdot (S_t - S_{t-1}) + (1 - \beta) T_{t-1} \]
+
+{% include indicator_chart.html id="HoltLinearTrend" %}
 
 - **Метод Холта-Винтерса**: Включает как тренд, так и сезонные компоненты,
 
+ <!-- formula-chart: HoltWinters -->
  \[ S_t = \alpha \frac{y_t}{I_{t-s}} + (1 - \alpha) (S_{t-1} + T_{t-1}) \]
 
- \[ T_t = \beta (S_t - S_{t-1}) + (1 - \beta) T_{t-1} \]
+ <!-- formula-chart: HoltWinters -->
+ \[ T_t = \beta\cdot (S_t - S_{t-1}) + (1 - \beta) T_{t-1} \]
 
+ <!-- formula-chart: HoltWinters -->
  \[ I_t = \gamma \frac{y_t}{S_t} + (1 - \gamma) I_{t-s} \]
+
+{% include indicator_chart.html id="HoltWinters" %}
 
 ### 8. Выбор и оценка модели
 

@@ -16,14 +16,12 @@ The [forward rate](../f/forward_rate.md) usually differs from the current [spot 
 
 ## Calculating the Forward Rate
 
-The [forward rate](../f/forward_rate.md) for yen can be calculated using the [interest rate parity](../i/interest_rate_parity.md) formula:
+For a one-year contract quoted in yen per dollar, covered [interest rate parity](../i/interest_rate_parity.md) gives this forward rate.
 
-\[ \text{[Forward Rate](../f/forward_rate.md)} = \text{[Spot Rate](../s/spot_rate.md)} \times \left( \frac{1 + i_d}{1 + i_f} \right) \]
+<!-- formula-inputs: {"inputs":{"S":110,"i_JPY":0.001,"i_USD":0.015}} -->
+\[ F = S \cdot \frac{1 + i_{\mathrm{JPY}}}{1 + i_{\mathrm{USD}}} \]
 
-Where:
-- \( \text{[Spot Rate](../s/spot_rate.md)} \) is the current [exchange rate](../e/exchange_rate.md) between the yen and the other [currency](../c/currency.md).
-- \( i_d \) is the domestic [interest rate](../i/interest_rate.md) of the foreign [currency](../c/currency.md).
-- \( i_f \) is the Japanese [interest rate](../i/interest_rate.md).
+\(S\) is the spot rate in yen per dollar. \(i_{\mathrm{JPY}}\) and \(i_{\mathrm{USD}}\) are the one-year interest rates in yen and dollars in decimal form.
 
 This formula ensures that the [risk](../r/risk.md)-free [return](../r/return.md) of [investing](../i/investing.md) in any [currency](../c/currency.md) should be the same when considering [currency hedging](../c/currency_hedging.md) strategies.
 
@@ -87,9 +85,9 @@ Assume the following [interest](../i/interest.md) rates and [spot rate](../s/spo
 - Current [spot rate](../s/spot_rate.md): ¥110/USD
 Using the [interest rate parity](../i/interest_rate_parity.md) formula:
 
-\[ \text{[Forward Rate](../f/forward_rate.md)} = 110 \times \left( \frac{1 + 0.015}{1 + 0.001} \right) = 110 \times 1.013 = 111.43 \]
+\[ F = 110 \cdot \frac{1 + 0.001}{1 + 0.015} \approx 108.48 \]
 
-If the actual [forward rate](../f/forward_rate.md) in the [market](../m/market.md) is different from 111.43, [arbitrage](../a/arbitrage.md) opportunities exist. An [arbitrageur](../a/arbitrageur.md) can borrow in the [currency](../c/currency.md) with the lower [interest rate](../i/interest_rate.md) and lend in the higher [interest rate](../i/interest_rate.md) [currency](../c/currency.md), locking in the difference.
+A quote different from the parity rate of approximately 108.48 yen per dollar implies [arbitrage](../a/arbitrage.md) in a frictionless market with symmetric borrowing and lending rates.
 
 ## Companies Involved in Yen Forward Contracts
 

@@ -16,7 +16,12 @@
 
 Теория ожидаемой полезности формализует процесс принятия решений в условиях неопределенности. Ожидаемая полезность $E(U)$ случайной величины $X$, представляющей различные результаты с соответствующими вероятностями, задается:
 
-$$E(U) = \sum_{i} P_i \cdot U(X_i)$$
+<!-- formula-chart: discrete-outcome-distribution -->
+\[ E(U) = \sum_{i} P_i \cdot U(X_i) \]
+
+Вводите значения полезности \(U(X_i)\) как исходы, а \(P_i\) как их веса.
+
+{% include formula_chart.html id="discrete-outcome-distribution" %}
 
 Где:
 
@@ -48,7 +53,7 @@ $$E(U) = \sum_{i} P_i \cdot U(X_i)$$
 
 ### Неприятие риска
 
-Неприятие риска является ключевой концепцией в теории ожидаемой полезности. Риск-аверсивный индивид предпочитает определенный результат азартной игре с более высокой или равной ожидаемой полезностью из-за убывающей предельной полезности богатства. Это поведение отражается вогнутой функцией полезности, указывающей, что предельная полезность богатства уменьшается по мере увеличения богатства.
+Неприятие риска является ключевой концепцией в теории ожидаемой полезности. При строго вогнутой функции полезности и нескольких возможных выплатах человек предпочитает получить ожидаемую выплату наверняка. Это поведение отражается вогнутой функцией полезности, указывающей, что предельная полезность богатства уменьшается по мере увеличения богатства.
 
 ### Эквивалент определенности
 
@@ -67,10 +72,16 @@ $$E(U) = \sum_{i} P_i \cdot U(X_i)$$
 
 Предполагая, что функция полезности индивида $U(x) = \sqrt{x}$, ожидаемая полезность рассчитывается следующим образом:
 
-$$E(U) = 0.5 \cdot U(100) + 0.5 \cdot U(0)$$
-$$E(U) = 0.5 \cdot \sqrt{100} + 0.5 \cdot \sqrt{0}$$
-$$E(U) = 0.5 \cdot 10 + 0.5 \cdot 0$$
-$$E(U) = 5$$
+<!-- formula-chart: utility-square-root-example -->
+\[ E(U) = 0.5 \cdot U(100) + 0.5 \cdot U(0) \]
+<!-- formula-chart: utility-square-root-example -->
+\[ E(U) = 0.5 \cdot \sqrt{100} + 0.5 \cdot \sqrt{0} \]
+<!-- formula-chart: utility-square-root-example -->
+\[ E(U) = 0.5 \cdot 10 + 0.5 \cdot 0 \]
+<!-- formula-chart: utility-square-root-example -->
+\[ E(U) = 5 \]
+
+{% include formula_chart.html id="utility-square-root-example" model="expected-utility-lottery" inputs='{"utilityKind":"utilitySquareRoot","utilityPayoffs":[100,0],"utilityOutcomeWeights":[1,1],"utilityGuaranteedWealth":25}' %}
 
 ### Пример 2: Инвестиционное решение
 
@@ -82,15 +93,22 @@ $$E(U) = 5$$
 Предполагая, что функция полезности инвестора $U(x) = \ln(x)$:
 
 **Инвестиция A:**
-$$U(10,000) = \ln(10,000) pprox 9.21$$
+<!-- formula-chart: utility-log-example -->
+\[ U(10000) = \ln(10000) \approx 9.21034 \]
 
 **Инвестиция B:**
-$$E(U) = 0.5 \cdot U(20,000) + 0.5 \cdot U(5,000)$$
-$$E(U) = 0.5 \cdot \ln(20,000) + 0.5 \cdot \ln(5,000)$$
-$$E(U) = 0.5 \cdot 9.90 + 0.5 \cdot 8.52$$
-$$E(U) = 9.21$$
+<!-- formula-chart: utility-log-example -->
+\[ E[U(X_B)] = 0.5 \cdot U(20000) + 0.5 \cdot U(5000) \]
+<!-- formula-chart: utility-log-example -->
+\[ E[U(X_B)] = 0.5 \cdot \ln(20000) + 0.5 \cdot \ln(5000) \]
+<!-- formula-chart: utility-log-example -->
+\[ E[U(X_B)] = \ln\sqrt{20000\cdot 5000} = \ln(10000) \]
+<!-- formula-chart: utility-log-example -->
+\[ E[U(X_B)] \approx 9.21034 \]
 
 Инвестор безразличен между двумя инвестициями, поскольку ожидаемая полезность одинакова.
+
+{% include formula_chart.html id="utility-log-example" model="expected-utility-lottery" inputs='{"utilityKind":"utilityLogarithm","utilityPayoffs":[20000,5000],"utilityOutcomeWeights":[1,1],"utilityGuaranteedWealth":10000}' %}
 
 ## Практические применения
 

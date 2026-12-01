@@ -18,11 +18,14 @@
 
 Стандартная модель GARCH(p, q) может быть выражена математически следующим образом:
 
-\[ \sigma_t^2 = \alpha_0 + \sum_{i=1}^{q} \alpha_i \epsilon_{t-i}^2 + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}\alpha_i\cdot\epsilon_{t-i}^2+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 Где:
 - \( \sigma_t^2 \) — условная дисперсия в момент времени t.
-- \( \alpha_0 \) — константа.
+- \( \omega \) — константа.
 - \( \epsilon_{t-i}^2 \) — прошлые квадраты остаточных доходностей (инновации).
 - \( \sigma_{t-j}^2 \) — прошлые дисперсии.
 - \( \alpha_i \) и \( \beta_j \) — параметры для оценки.
@@ -32,27 +35,41 @@
 
 Простейшей и наиболее часто используемой версией является модель GARCH(1,1):
 
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \omega + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
 
 Это означает, что сегодняшняя дисперсия является функцией константы, вчерашней квадратной доходности (шока) и вчерашней дисперсии.
 
 ### Расширения моделей GARCH
 
-1. **EGARCH (Экспоненциальная GARCH)**: Моделирует логарифм условной дисперсии, учитывая асимметрию в волатильности.
+#### EGARCH (экспоненциальная GARCH)
 
- \[ \ln(\sigma_t^2) = \omega + \beta \ln(\sigma_{t-1}^2) + \alpha \left( \frac{\epsilon_{t-1}}{\sigma_{t-1}} \right) + \gamma \left( \left| \frac{\epsilon_{t-1}}{\sigma_{t-1}} \right| - \sqrt{\frac{2}{\pi}} \right) \]
+EGARCH моделирует логарифм дисперсии и учитывает разную реакцию на положительные и отрицательные инновации.
 
-2. **TGARCH (Пороговая GARCH)**: Учитывает эффекты левериджа в финансовых данных через пороговые эффекты.
+<!-- formula-chart: EgarchVolatility -->
+\[ \ln(\sigma_t^2)=\omega+\alpha\cdot(|z_{t-1}|-\sqrt{2/\pi})+\gamma\cdot z_{t-1}+\beta\cdot\ln(\sigma_{t-1}^2) \]
 
- \[ \sigma_t^2 = \omega + \alpha \epsilon_{t-1}^2 + \gamma \epsilon_{t-1}^2 I(\epsilon_{t-1} < 0) + \beta \sigma_{t-1}^2 \]
+Здесь \(z_{t-1}=\epsilon_{t-1}/\sigma_{t-1}\). Константа центрирования равна среднему абсолютному значению стандартной нормальной инновации. [Модель EGARCH Нельсона](https://doi.org/10.2307/2938260)
 
-3. **GJR-GARCH**: Расширяет модель TGARCH добавлением члена левериджа.
+{% include indicator_chart.html id="EgarchVolatility" %}
 
- \[ \sigma_t^2 = \omega + (\alpha + \gamma I(\epsilon_{t-1} < 0)) \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2 \]
+#### GJR-GARCH
 
-4. **CARR (Условная авторегрессионная модель диапазона)**: Фокусируется на диапазоне (максимум - минимум) цен активов.
+Индикатор \(I_{t-1}\) равен единице при отрицательном остатке и нулю в остальных случаях. Положительный коэффициент \(\gamma\) усиливает реакцию на отрицательные остатки. [Глостен, Джаганнатан и Ранкл](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x)
 
- \[ r_t = \sigma_t v_t, \quad \sigma_t^2 = \omega + \beta \sigma_{t-1}^2 + \alpha r_{t-1}^2 \]
+<!-- formula-chart: GjrGarchVolatility -->
+\[ \sigma_t^2=\omega+(\alpha+\gamma\cdot I_{t-1})\cdot\epsilon_{t-1}^2+\beta\cdot\sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GjrGarchVolatility" %}
+
+#### CARR (условная авторегрессионная модель диапазона)
+
+CARR прогнозирует логарифмический диапазон от минимума до максимума \(X_t=100\cdot\ln(H_t/L_t)\). Его условное среднее равно \(\psi_t\). В уравнении \(X_t=\psi_t\cdot\eta_t\) условное среднее \(\eta_t\) равно единице. [Модель CARR Рэя Чоу](https://ir.lib.nycu.edu.tw/bitstream/11536/14403/1/000230133700010.pdf#page=5)
+
+<!-- formula-chart: ConditionalRange -->
+\[ \psi_t=\omega+\alpha\cdot X_{t-1}+\beta\cdot\psi_{t-1} \]
+
+{% include indicator_chart.html id="ConditionalRange" %}
 
 ## Почему модели GARCH важны в алготрейдинге
 

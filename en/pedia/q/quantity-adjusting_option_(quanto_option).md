@@ -44,13 +44,23 @@ The pricing of Quanto [options](../o/options.md) involves several factors:
 
 ### Mathematical Models
 
-Pricing models for Quanto [options](../o/options.md) generally extend traditional option pricing frameworks (like Black-Scholes) to accommodate the unique aspects of Quanto contracts. An essential modification involves the inclusion of the quanto adjustment, which adjusts for the [correlation](../c/correlation.md) between the [underlying asset](../u/underlying_asset.md) and the [currency exchange](../c/currency_exchange.md) rate.
+The FX quote \(X\) is domestic currency per unit of foreign currency. The equity has foreign price \(S_0\) and continuous dividend yield \(q\). If all rates and volatilities are constant, its forward under the domestic pricing measure is \(F_d\). At expiry the call pays \(\bar X\max(S_T-K,0)\) in domestic currency. [Drift adjustment derivation](https://www.aimspress.com/aimspress-data/math/2025/8/PDF/math-10-08-849.pdf#page=20)
 
-\[
-C_{quanto} = e^{-r_dT} \left[ S_0 e^{q_f T} N(d_1) - K e^{-r_f T} N(d_2) \right]
-\]
+<!-- formula-chart: quanto-option -->
 
-where \(d_1 = \frac{\ln{\frac{S_0}{K}} + \left(r_d - q_f + \frac{\sigma^2}{2}\right)T}{\sigma \sqrt{T}}\) and \(d_2 = d_1 - \sigma \sqrt{T}\), \(r_d\) and \(r_f\) are the domestic and foreign [risk](../r/risk.md)-free rates, respectively, \(q_f\) is the foreign [dividend yield](../d/dividend_yield.md), and \(\sigma\) is the [volatility](../v/volatility.md) of the [underlying asset](../u/underlying_asset.md). The quanto adjustment introduces an additional term to account for [correlation](../c/correlation.md).
+\[ F_d=S_0 e^{(r_f-q-\rho\sigma_S\sigma_X)T} \]
+
+<!-- formula-chart: quanto-option -->
+
+\[ C_{\rm quanto}=\bar X e^{-r_dT}\bigl(F_d\Phi(d_1)-K\Phi(d_2)\bigr) \]
+
+<!-- formula-chart: quanto-option -->
+
+\[ d_1=\frac{\ln(F_d/K)+\sigma_S^2 T/2}{\sigma_S\sqrt T},\qquad d_2=d_1-\sigma_S\sqrt T \]
+
+\(r_d\) and \(r_f\) are domestic and foreign rates. The volatilities are \(\sigma_S\) and \(\sigma_X\), and \(\rho\) is the correlation of their shocks. \(\bar X\) is the fixed conversion rate.
+
+{% include formula_chart.html id="quanto-option" %}
 
 ## Risks and Considerations
 

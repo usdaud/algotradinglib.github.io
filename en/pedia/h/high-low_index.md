@@ -4,19 +4,23 @@ The High-Low [Index](../i/index_instrument.md) is a technical [indicator](../i/i
 
 ### Concept Overview
 
-The High-Low [Index](../i/index_instrument.md) is typically calculated over a fixed period, commonly 10 days. The formula involves creating a ratio of the number of new highs to the number of new lows, and then smoothing this ratio using a simple moving average (SMA). The interpretation of the [index](../i/index_instrument.md) is straightforward:
+The High-Low [Index](../i/index_instrument.md) is typically calculated over a fixed period, commonly 10 days. The formula involves creating the share of new highs among all new highs and lows, and then smoothing this ratio using a simple moving average (SMA). The interpretation of the [index](../i/index_instrument.md) is straightforward:
 - When the [index](../i/index_instrument.md) is above 50, it suggests that more [stocks](../s/stock.md) are reaching new highs compared to new lows, indicating a potential bullish [trend](../t/trend.md).
 - Conversely, an [index](../i/index_instrument.md) below 50 suggests a greater number of new lows, indicating a potential bearish [trend](../t/trend.md).
 
 ### Calculation
 
-To compute the High-Low [Index](../i/index_instrument.md), traders follow these steps:
-1. **Count the Number of New Highs and Lows:** Identify the number of [stocks](../s/stock.md) that form new 52-week highs and lows.
-2. **Calculate the Ratio:** Divide the number of new highs by the total number of new highs and lows.
-3. **Smooth the Ratio:** Apply a simple moving average (SMA) to the ratio, typically over a period of 10 days.
+Let \(H_t\) and \(L_t\) be the numbers of stocks reaching new 52-week highs and lows in session \(t\). The daily Record High Percent \(R_t\) is smoothed over \(n\) sessions, usually ten.
 
-Mathematically, the High-Low [Index](../i/index_instrument.md) \( HLI \) for a period \( n \) can be expressed as:
-\[ HLI_n = SMA_{10} \left( \frac{\text{New Highs}}{\text{New Highs} + \text{New Lows}} \times 100 \right) \]
+<!-- formula-chart: high-low-breadth -->
+
+\[
+R_t=100\frac{H_t}{H_t+L_t},\qquad HLI_t=\frac{1}{n}\sum_{j=0}^{n-1} R_{t-j}.
+\]
+
+{% include formula_chart.html id="high-low-breadth" %}
+
+The editable rows represent successive sessions for one group of stocks. If a session has no new highs or lows, the ratio is undefined and any average containing that session is omitted. [StockCharts calculation](https://chartschool.stockcharts.com/table-of-contents/market-indicators/high-low-index)
 
 ### Application in Algorithmic Trading
 

@@ -6,12 +6,22 @@ Golden Cross is a popular [technical analysis](../t/technical_analysis.md) patte
 
 ### Simple Moving Average (SMA)
 The Simple Moving Average is calculated by taking the [arithmetic mean](../a/arithmetic_mean.md) of a given set of prices over a specified number of periods. For example, a 50-day SMA sums up the closing prices for the past 50 days and divides by 50. The formula is straightforward:
+<!-- formula-chart: sma -->
+
 \[ \text{SMA} = \frac{\sum_{i=1}^{n} P_i}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 where \( P_i \) is the price at day \( i \), and \( n \) is the number of periods.
 
 ### Exponential Moving Average (EMA)
 The Exponential Moving Average gives more weight to the most recent prices, making it more responsive to new information. The calculation involves an [exponential smoothing](../e/exponential_smoothing.md) [factor](../f/factor.md), \( k \):
+<!-- formula-chart: ema -->
+
 \[ \text{EMA}_t = P_t \cdot k + \text{EMA}_{t-1} \cdot (1 - k) \]
+
+{% include indicator_chart.html id="ema" %}
+
 where the smoothing constant \( k \) is defined as:
 \[ k = \frac{2}{n + 1} \]
 

@@ -8,7 +8,9 @@ The Gini [Index](../i/index_instrument.md), also known as the Gini Coefficient o
 
 The Gini [Index](../i/index_instrument.md) is calculated based on the [Lorenz Curve](../l/lorenz_curve.md), which plots the proportion of total [income](../i/income.md) (or [wealth](../w/wealth.md)) of the population (y-axis) that is cumulatively owned by the bottom x% of the population. The Gini [Index](../i/index_instrument.md), G, is then defined as the ratio of the area that lies between the line of equality (the 45-degree line) and the [Lorenz Curve](../l/lorenz_curve.md) over the total area under the line of equality. Mathematically, it is often represented as:
 
-\[ G = \frac{A}{A + B} \]
+<!-- formula-chart: lorenz-curve -->
+
+\[ G=\frac{A}{A+B} \]
 
 Where:
 - \( A \) is the area between the [Lorenz Curve](../l/lorenz_curve.md) and the line of equality.
@@ -16,12 +18,16 @@ Where:
 
 Alternatively, the Gini Coefficient can also be computed using statistical methods with equations involving the cumulative [income](../i/income.md) [distribution](../d/distribution.md):
 
-\[ G = 1 - \sum_{i=1}^{n} (X_i - X_{i-1})(Y_i + Y_{i-1}) \]
+<!-- formula-chart: lorenz-curve -->
+
+\[ G=1-\sum_{i=1}^{n}(X_i-X_{i-1})(Y_i+Y_{i-1}) \]
 
 Where:
 - \( n \) is the number of [income](../i/income.md) recipients.
 - \( X_i \) are cumulative proportions of the population (e.g., 1/n, 2/n,..., n/n).
 - \( Y_i \) are cumulative proportions of [income](../i/income.md) earned.
+
+For nonnegative amounts with a positive total, the equal-weight sample coefficient is at most \(1-1/n\). That bound is attained when only one amount is positive.
 
 ### Interpreting the Gini Index
 
@@ -100,27 +106,21 @@ Using [robust](../r/robust.md) statistical methods and techniques like bootstrap
 
 ### Example with Discrete Data
 
-Suppose five individuals have annual incomes of $10,000, $20,000, $30,000, $40,000, and $50,000. The Gini [Index](../i/index_instrument.md) can be approximated as follows:
+Consider five incomes of $10,000, $20,000, $30,000, $40,000 and $50,000. Include the origin when forming the Lorenz curve.
 
-1. **Rank and Proportion of [Income](../i/income.md)**:
- | Individual | [Income](../i/income.md) | Cumulative Proportion of [Income](../i/income.md) |
- |------------|--------|--------------------------------|
- | 1 | 10,000 | 6.67% (0.067) |
- | 2 | 20,000 | 20% (0.20) |
- | 3 | 30,000 | 40% (0.40) |
- | 4 | 40,000 | 66.67% (0.667) |
- | 5 | 50,000 | 100% (1.0) |
+<!-- formula-chart: lorenz-curve -->
 
-2. **[Lorenz Curve](../l/lorenz_curve.md) Values**:
- Assume each 20% of the population (since we have 5 individuals) holds the cumulative proportion of [income](../i/income.md) as shown above. The [Lorenz Curve](../l/lorenz_curve.md) points are:
- \[ L = [(0.2, 0.067), (0.4, 0.20), (0.6, 0.40), (0.8, 0.667), (1.0, 1.0)] \]
+\[ \{(0,0),(1/5,1/15),(2/5,1/5),(3/5,2/5),(4/5,2/3),(1,1)\} \]
 
-3. **Calculate Gini [Index](../i/index_instrument.md)**:
- Use the [Lorenz Curve](../l/lorenz_curve.md) coordinates to find the area and then the Gini [Index](../i/index_instrument.md). Assuming a continuous approximation between points:
- \[ A = \sum_{i} (y_i - y_{i-1}) (x_i + x_{i-1})/2 \]
- \[ G = 1 - 2A \]
+<!-- formula-chart: lorenz-curve -->
 
- After computations, this results in approximating a Gini [Index](../i/index_instrument.md) for the given data.
+\[ B=\frac12\sum_{i=1}^{n}(X_i-X_{i-1})(Y_i+Y_{i-1})=\frac{11}{30} \]
+
+<!-- formula-chart: lorenz-curve -->
+
+\[ G=1-2B=\frac{4}{15}\approx0.266667 \]
+
+{% include formula_chart.html id="lorenz-curve" %}
 
 ### Computational Tools
 

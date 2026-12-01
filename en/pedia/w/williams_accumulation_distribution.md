@@ -1,25 +1,23 @@
 # Williams Accumulation/Distribution
 
-Williams Accumulation/[Distribution](../d/distribution.md) (WAD), frequently attributed to world-renowned [trader](../t/trader.md) and [technical analyst](../t/technical_analyst.md) Larry Williams, is a critical and widely-utilized technical [indicator](../i/indicator.md) in the realm of [algorithmic trading](../a/algorithmic_trading.md) and financial [market](../m/market.md) analysis. The primary function of WAD is to measure the [underlying](../u/underlying.md) buying and selling pressure by evaluating both price and [volume](../v/volume.md) data concurrently. Unlike other indicators that rely heavily on price movements alone, WAD provides a more holistic view of [market dynamics](../m/market_dynamics.md) by incorporating [volume](../v/volume.md) into the analysis, [offering](../o/offering.md) traders a more informed perspective on [market sentiment](../m/market_sentiment.md) and potential future price movements.
+Williams Accumulation/Distribution is a cumulative indicator based on closing-price changes and the true high or low of each period. Its direction and divergences can be compared with the price series.
 
 ## Fundamentals of Williams Accumulation/Distribution
 
 ### Calculation Methodology
 
-At its core, WAD compares the closing price of a [security](../s/security.md) to its [range](../r/range.md) throughout the day to establish an "accumulation" or "[distribution](../d/distribution.md)" [value](../v/value.md). This [value](../v/value.md) is then adjusted by the [volume](../v/volume.md) for the same period. The formula for WAD is as follows:
+Start the running sum at zero. Compare the current close \(C_t\) with \(C_{t-1}\). The true low is the lesser of the current low \(L_t\) and \(C_{t-1}\). The true high is the greater of the current high \(H_t\) and \(C_{t-1}\). [Barchart](https://docs.barchart.com/cmdtyview-docs/charts/indicators/accumulation-distribution-williams/)
 
-```plaintext
-WAD(t) = WAD(t-1) + [Volume](../v/volume.md) * (Close - [Open](../o/open.md))
-```
+<!-- formula-chart: WilliamsAccumulationDistribution -->
 
-Where:
-- `WAD(t)` is the [indicator](../i/indicator.md) [value](../v/value.md) at time `t`.
-- `WAD(t-1)` is the [indicator](../i/indicator.md) [value](../v/value.md) at the previous time step.
-- `[Volume](../v/volume.md)` represents the trading [volume](../v/volume.md) for the period.
-- `Close` is the closing price.
-- `[Open](../o/open.md)` is the [opening price](../o/opening_price.md).
+\[ \mathrm{WAD}_t=\mathrm{WAD}_{t-1}+
+\begin{cases}
+ C_t-\min(L_t,C_{t-1}),&C_t>C_{t-1}\\
+ C_t-\max(H_t,C_{t-1}),&C_t<C_{t-1}\\
+ 0,&C_t=C_{t-1}
+\end{cases} \]
 
-The principle behind this formula is to emphasize the relationship between price movements and trading [volume](../v/volume.md). An increase in WAD indicates accumulation, suggesting that traders are actively buying the [security](../s/security.md), while a drop in WAD shows [distribution](../d/distribution.md), where traders are selling off their [holdings](../h/holdings.md).
+{% include indicator_chart.html id="WilliamsAccumulationDistribution" %}
 
 ### Interpretation of WAD
 
@@ -55,7 +53,7 @@ While WAD is a powerful tool, traders must be aware of its limitations and consi
 
 1. **[False Signals](../f/false_signals_in_trading.md):** Like any technical [indicator](../i/indicator.md), WAD is not immune to [false signals](../f/false_signals_in_trading.md), especially in choppy or sideways markets. Traders should use confirmatory signals and [risk management](../r/risk_management.md) techniques to mitigate this [risk](../r/risk.md).
 2. **[Market](../m/market.md) Conditions:** The effectiveness of WAD can vary based on [market](../m/market.md) conditions. For instance, WAD might perform differently in highly volatile markets compared to stable ones. Traders need to adapt their strategies accordingly.
-3. **[Volume](../v/volume.md) Data Accuracy:** Reliable and accurate [volume](../v/volume.md) data is crucial for calculating WAD. Any discrepancies or inaccuracies in [volume](../v/volume.md) data can lead to erroneous interpretations and trading decisions.
+3. **Price data:** Use consistent high, low and close data. A split or adjustment applied inconsistently can create an artificial jump in the cumulative line.
 
 ## Conclusion
 

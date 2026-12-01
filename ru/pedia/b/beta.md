@@ -17,7 +17,10 @@
 
 Формула:
 
+<!-- formula-chart: RollingBeta -->
 \[ \beta = \frac{COV(R_a, R_m)}{VAR(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Где:
 - \( COV(R_a, R_m) \) — это ковариация между доходностью актива \( R_a \) и рыночной доходностью \( R_m \).
@@ -37,7 +40,12 @@
 
 Бета является важным исходным значением при определении стоимости акционерного капитала с использованием формулы CAPM:
 
+<!-- formula-chart: capm -->
+
 \[ R_e = R_f + \beta (R_m - R_f) \]
+
+{% include formula_chart.html id="capm" %}
+
 
 Где:
 - \( R_e \) — ожидаемая доходность собственного капитала.

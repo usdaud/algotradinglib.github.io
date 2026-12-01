@@ -15,9 +15,21 @@
 3. Рассчитайте кумулятивную долю дохода или богатства.
 4. Отобразите эти кумулятивные доли на графике, чтобы сформировать кривую Лоренца.
 
+Обозначим через \(z_{(j)}\) \(j\)-е по возрастанию неотрицательное значение из \(n\) наблюдений с одинаковым весом. Точки соединяются прямыми отрезками.
+
+<!-- formula-chart: lorenz-curve -->
+
+\[ X_i=\frac{i}{n},\qquad Y_i=\frac{\sum_{j=1}^{i}z_{(j)}}{\sum_{j=1}^{n}z_{(j)}},\qquad (X_0,Y_0)=(0,0) \]
+
+{% include formula_chart.html id="lorenz-curve" inputs='{"sampleObservations":[10,20,30,40,50,60,70,80,90,100]}' %}
+
 ## Коэффициент Джини
 
-Коэффициент Джини выводится из кривой Лоренца и служит мерой неравенства. Он рассчитывается как отношение площади между линией равенства и кривой Лоренца к общей площади под линией равенства. Коэффициент Джини варьируется от 0 до 1, где 0 соответствует совершенному равенству (каждый имеет одинаковый доход или богатство) и 1 соответствует совершенному неравенству (одно лицо имеет весь доход или богатство, и все остальные имеют ничего).
+Коэффициент равен удвоенной площади между линией равенства и кривой Лоренца. Для \(n\) наблюдений с одинаковым весом максимум \(1-1/n\) достигается, когда вся сумма приходится на одно наблюдение.
+
+<!-- formula-chart: lorenz-curve -->
+
+\[ G=1-\sum_{i=1}^{n}(X_i-X_{i-1})(Y_i+Y_{i-1}) \]
 
 ## Приложения
 
@@ -39,35 +51,23 @@
 
 ## Практические шаги для создания кривой Лоренца с использованием программного обеспечения
 
-Вот основной обзор с использованием Python и библиотек, таких как NumPy и Matplotlib:
+Код использует те же десять значений, что и график. Кривая начинается в точке (0, 0).
 
-1. **Подготовка данных**: Сбор и сортировка данных о доходе или богатстве.
- ```python
- import numpy as np
+~~~python
+import matplotlib.pyplot as plt
+import numpy as np
 
- # Пример данных: Доход в тысячах
- income = np.array([10, 20, 30, 40, 50, 60, 70, 80, 90, 100])
- income.sort()
- ```
+income = np.sort(np.arange(10, 101, 10, dtype=float))
+population_share = np.arange(income.size + 1) / income.size
+income_share = np.r_[0, np.cumsum(income)] / income.sum()
 
-2. **Расчет кумулятивных долей**: Вычисление кумулятивных долей населения и дохода.
- ```python
- cum_population = np.arange(1, len(income) + 1) / len(income)
- cum_income = np.cumsum(income) / sum(income)
- ```
-
-3. **Отображение кривой Лоренца**: Используйте Matplotlib для отображения данных.
- ```python
- import matplotlib.pyplot as plt
-
- fig, ax = plt.subplots()
- ax.plot(cum_population, cum_income, label='Lorenz Curve')
- ax.plot([0, 1], [0, 1], label='Equality Line', linestyle='--')
- ax.set_xlabel('Cumulative Share of Population')
- ax.set_ylabel('Cumulative Share of Income')
- ax.legend()
- plt.show()
- ```
+fig, ax = plt.subplots()
+ax.plot(population_share, income_share, label='Lorenz curve')
+ax.plot([0, 1], [0, 1], '--', label='Equality')
+ax.set(xlabel='Cumulative population share', ylabel='Cumulative income share')
+ax.legend()
+plt.show()
+~~~
 
 ## Ограничения и преимущества
 

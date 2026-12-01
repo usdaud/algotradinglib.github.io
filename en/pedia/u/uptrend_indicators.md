@@ -10,7 +10,12 @@ Moving averages are one of the most widely used indicators in the identification
 
 The Simple Moving Average smoothes out price data by creating a constantly updated average price over a specific period:
 
+<!-- formula-chart: sma -->
+
 \[ \text{SMA} = \frac{P_1 + P_2 + \cdots + P_n}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 
 Where \( P \) is price and \( n \) is the number of periods.
 
@@ -18,7 +23,12 @@ Where \( P \) is price and \( n \) is the number of periods.
 
 The Exponential Moving Average gives more weight to recent prices, making it more responsive to new information:
 
+<!-- formula-chart: ema -->
+
 \[ \text{EMA}_t = P_t \cdot \left(\frac{2}{n + 1}\right) + \text{EMA}_{t-1} \cdot \left(1 - \frac{2}{n + 1}\right) \]
+
+{% include indicator_chart.html id="ema" %}
+
 
 Where \( P_t \) is the price at time \( t \) and \( n \) is the number of periods.
 
@@ -32,7 +42,12 @@ A [trendline](../t/trendline.md) that connects successively higher lows is an [u
 
 The [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md) (RSI) measures the speed and change of price movements. It oscillates between 0 and 100 and is typically used to identify [overbought](../o/overbought.md) or [oversold](../o/oversold.md) conditions:
 
+<!-- formula-chart: rsi -->
+
 \[ \text{RSI} = 100 - \left(\frac{100}{1 + RS}\right) \]
+
+{% include indicator_chart.html id="rsi" %}
+
 
 Where \( RS \) is the average of \( n \) days' up closes divided by the average of \( n \) days' down closes. Values above 70 typically suggest [overbought](../o/overbought.md) conditions, while those below 30 suggest [oversold](../o/oversold.md) conditions.
 
@@ -40,8 +55,12 @@ Where \( RS \) is the average of \( n \) days' up closes divided by the average 
 
 MACD shows the relationship between two moving averages of a [security](../s/security.md)’s price. It is calculated by subtracting the 26-period EMA from the 12-period EMA. The result of this calculation is the MACD line. A nine-day EMA of the MACD, called the "signal line," is then plotted on top of the MACD line:
 
-\[ \text{MACD} = \text{EMA}_{12} - \text{EMA}_{26} \]
-\[ \text{Signal Line} = \text{EMA}_9(\text{MACD}) \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 A bullish signal occurs when the MACD line crosses above the signal line.
 
@@ -49,13 +68,27 @@ A bullish signal occurs when the MACD line crosses above the signal line.
 
 The ADX quantifies the strength of a [trend](../t/trend.md). It ranges between 0 and 100, with higher values indicating a stronger [trend](../t/trend.md). An ADX above 20 often suggests a strong [trend](../t/trend.md), whether it is up or down:
 
-\[ \text{ADX} = 100 \times \left(\frac{n \text{-day smoothed moving average of } |DI_{14}^+ - DI_{14}^-|}{\text{True [Range](../r/range.md)}(TR)}\right) \]
+ADX is the Wilder-smoothed average of the directional index \(\mathrm{DX}_t\). The first value is the mean of the first \(n\) DX values. [TA-Lib ADX formula](https://ta-lib.org/functions/adx.html)
 
-Where \( DI_{14}^+ \) and \( DI_{14}^- \) are the directional indicators.
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{DX}_t=100\cdot\frac{\lvert\mathrm{DI}^+_t-\mathrm{DI}^-_t\rvert}{\mathrm{DI}^+_t+\mathrm{DI}^-_t}
+\]
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{ADX}_t=\frac{(n-1)\cdot\mathrm{ADX}_{t-1}+\mathrm{DX}_t}{n}
+\]
+
+{% include indicator_chart.html id="AverageDirectionalIndex" %}
 
 ## On-Balance Volume (OBV)
 
 OBV uses [volume](../v/volume.md) flow to predict changes in stock price. The theory is that [volume](../v/volume.md) precedes price movement:
+
+<!-- formula-chart: OnBalanceVolume -->
 
 \[ \text{OBV} = \text{Previous OBV} + \text{Current [Volume](../v/volume.md)} \times \begin{cases}
 +1 & \text{if Close} > \text{Previous Close} \\
@@ -63,13 +96,21 @@ OBV uses [volume](../v/volume.md) flow to predict changes in stock price. The th
 -1 & \text{if Close} < \text{Previous Close}
 \end{cases} \]
 
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
+
 A rising OBV typically precedes an increase in stock price.
 
 ## Bollinger Bands
 
 [Bollinger Bands](../b/bollinger_bands.md) consist of a middle band being a n-period moving average, an upper band at K times an n-period [standard deviation](../s/standard_deviation.md) above the middle band, and a lower band at K times an n-period [standard deviation](../s/standard_deviation.md) below the middle band:
 
+<!-- formula-chart: bollinger -->
+
 \[ \text{Upper Band} = MA + (K \times \sigma) \]
+
+{% include indicator_chart.html id="bollinger" %}
+
 \[ \text{Lower Band} = MA - (K \times \sigma) \]
 
 Where \( MA \) is the moving average, \( K \) is the number of standard deviations, and \( \sigma \) is the [standard deviation](../s/standard_deviation.md).

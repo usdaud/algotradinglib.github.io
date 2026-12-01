@@ -28,7 +28,7 @@ Several key factors determine the [market](../m/market.md) [value](../v/value.md
 \[ \text{[Market Capitalization](../m/market_capitalization.md)} = \text{Share Price} \times \text{Total Number of Outstanding [Shares](../s/shares.md)} \]
 
 **Example**: If a company has 1,000,000 [shares](../s/shares.md) outstanding and the current share price is $50, the [market capitalization](../m/market_capitalization.md) would be:
-\[ 1,000,000 \times 50 = $50,000,000 \]
+\[ 1,000,000 \times 50 = \$50,000,000 \]
 
 ### Bond Market Value
 
@@ -63,7 +63,11 @@ This method involves comparing the [market](../m/market.md) [value](../v/value.m
 ### Discounted Cash Flow (DCF) Analysis
 
 By calculating the [present value](../p/present_value.md) of expected future cash flows, DCF analysis offers a more intrinsic approach to [valuation](../v/valuation.md). The formula is:
-\[ \text{DCF} = \sum \left( \frac{CF_t}{(1 + r)^t} \right) \]
+<!-- formula-chart: discounted-cash-flow-value -->
+
+\[ V=\sum_{t=1}^n\frac{CF_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" inputs='{"valuationTerminalValue":0}' %}
 where \( CF_t \) is the [cash flow](../c/cash_flow.md) at time \( t \), and \( r \) is the [discount rate](../d/discount_rate.md).
 
 ### Market Multiples

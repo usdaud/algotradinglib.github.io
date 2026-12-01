@@ -12,7 +12,14 @@ In traditional [finance](../f/finance.md), moving averages serve as a fundamenta
 
 A Vector Moving Average is a linear transformation of a vector of [time series](../t/time_series.md) data. Consider a vector \( \mathbf{x}_t \) where \( \mathbf{x}_t = (x_{1,t}, x_{2,t}, \ldots, x_{n,t})^T \). The VMA of [order](../o/order.md) \( q \), denoted as \( \mathbf{VMA}(q) \), can be expressed as:
 
-\[ \mathbf{y}_t = \mathbf{C}_{0} \mathbf{x}_t + \mathbf{C}_{1} \mathbf{x}_{t-1} + \cdots + \mathbf{C}_{q} \mathbf{x}_{t-q} \]
+<!-- formula-chart: vector-moving-average-sample -->
+
+\[ \mathbf y_t=\boldsymbol\mu+\sum_{j=0}^q C_j\mathbf x_{t-j} \]
+
+{% include formula_chart.html id="vector-moving-average-sample" %}
+
+Each input row has two components. Enter (C_0,ldots,C_q) as one row per lag, listing the entries of each two-by-two matrix row by row. Outputs start when all selected lags are available.
+
 
 where \( \mathbf{C}_j \) (\( j=0, \ldots, q \)) are matrices of coefficients that need to be estimated, and \( \mathbf{y}_t \) is the output vector at time \( t \).
 

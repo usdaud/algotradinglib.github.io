@@ -13,8 +13,14 @@ Optimization, in the context of trading and [finance](../f/finance.md), refers t
 
 ### 1. Linear Programming (LP)
 [Linear programming](../l/linear_programming_in_trading.md) involves optimization problems where the objective function and constraints are linear. LP is widely used for resource allocation problems and can be solved efficiently even for large-scale problems. The general form of an LP problem is:
+<!-- formula-chart: linear-program-two-variables -->
+
 \[ \text{Maximize or Minimize } c^T x \]
+
+{% include formula_chart.html id="linear-program-two-variables" %}
 Subject to:
+<!-- formula-chart: linear-program-two-variables -->
+
 \[ Ax \leq b \]
 \[ x \geq 0 \]
 Where \( c \) is the cost vector, \( x \) is the vector of decision variables, and \( A \) and \( b \) represent the constraints.

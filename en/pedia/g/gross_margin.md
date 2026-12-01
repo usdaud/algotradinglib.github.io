@@ -6,9 +6,7 @@ Gross [margin](../m/margin.md) is a key financial metric that measures a company
 
 Gross [margin](../m/margin.md) is calculated as:
 
-```
-Gross [Margin](../m/margin.md) = ([Revenue](../r/revenue.md) - Cost of Goods Sold) / [Revenue](../r/revenue.md)
-```
+\[ \text{Gross Margin} = (\text{Revenue} - \text{Cost of Goods Sold}) / \text{Revenue} \]
 
 Where:
 

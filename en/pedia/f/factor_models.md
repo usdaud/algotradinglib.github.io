@@ -10,7 +10,12 @@
 
 A [factor](../f/factor.md) model can typically be expressed in the following form:
 
+<!-- formula-chart: factor-realized-return -->
+
 \[ R_i = \[alpha](../a/alpha.md) + \beta_1 F_1 + \beta_2 F_2 +... + \beta_n F_n + \epsilon_i \]
+
+{% include formula_chart.html id="factor-realized-return" %}
+
 
 Here,
 
@@ -26,7 +31,7 @@ Here,
 
 The single-[factor](../f/factor.md) model, notably the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM), is one of the simplest and most foundational models. CAPM posits that a [security](../s/security.md)'s [return](../r/return.md) is linearly related to the [return](../r/return.md) of the [market portfolio](../m/market_portfolio.md).
 
-\[ R_i = \[alpha](../a/alpha.md) + \[beta](../b/beta.md) (R_M - R_f) + \epsilon_i \]
+\[ R_i = \alpha + \beta\cdot (R_M - R_f) + \epsilon_i \]
 
 Where \( R_M \) is the [market](../m/market.md) [return](../r/return.md), and \( R_f \) is the [risk](../r/risk.md)-free rate.
 
@@ -42,7 +47,11 @@ Where \( R_M \) is the [market](../m/market.md) [return](../r/return.md), and \(
 
 A popular [multi-factor model](../m/multi-factor_model.md) includes the Fama-French Three-[Factor](../f/factor.md) Model, which adds size and [value](../v/value.md) factors to the [market risk](../m/market_risk.md) [factor](../f/factor.md):
 
-\[ R_i = \[alpha](../a/alpha.md) + \beta_M R_M + \beta_{SMB} SMB + \beta_{HML} HML + \epsilon_i \]
+<!-- formula-chart: fama-french-realized -->
+
+\[ R_i-R_f=\alpha+\beta_M\cdot(R_M-R_f)+\beta_{SMB}\cdot SMB+\beta_{HML}\cdot HML+\epsilon_i \]
+
+{% include formula_chart.html id="fama-french-realized" model="factor-realized-return" inputs='{"factorBaseReturn":0,"factorPremia":[[1.2,5],[0.5,2],[0.3,3]],"factorIncluded":3}' %}
 
 Here,
 
@@ -53,7 +62,11 @@ Here,
 
 This model adds a [momentum factor](../m/momentum_factor.md) to the Fama-French Three-[Factor](../f/factor.md) Model:
 
-\[ R_i = \[alpha](../a/alpha.md) + \beta_M R_M + \beta_{SMB} SMB + \beta_{HML} HML + \beta_{MOM} MOM + \epsilon_i \]
+<!-- formula-chart: carhart-realized -->
+
+\[ R_i-R_f=\alpha+\beta_M\cdot(R_M-R_f)+\beta_{SMB}\cdot SMB+\beta_{HML}\cdot HML+\beta_{MOM}\cdot MOM+\epsilon_i \]
+
+{% include formula_chart.html id="carhart-realized" model="factor-realized-return" inputs='{"factorBaseReturn":0,"factorPremia":[[1.2,5],[0.5,2],[0.3,3],[0.2,4]],"factorIncluded":4}' %}
 
 Here, \( MOM \) ([Momentum](../m/momentum.md)): Reflects the tendency of [stocks](../s/stock.md) that have performed well in the past to continue performing well in the short-term, and vice versa.
 

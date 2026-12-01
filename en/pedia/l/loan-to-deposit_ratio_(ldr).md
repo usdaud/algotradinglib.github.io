@@ -47,7 +47,7 @@ Assume [Bank](../b/bank.md) A has the following figures:
 
 The LDR would be calculated as follows:
 
-\[ \text{LDR} = \frac{500 \, \text{million}}{750 \, \text{million}} = 0.67 \, \text{or} \, 67\% \]
+\[ \text{LDR} = \frac{500 \, \text{million}}{750 \, \text{million}} \approx 0.67 \, \text{or} \, 67\% \]
 
 ## Factors Affecting LDR
 

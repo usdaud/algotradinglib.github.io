@@ -13,7 +13,11 @@ To explain the substitution effect, it is essential to consider a consumer's dec
 In mathematical terms, the substitution effect can be identified by analyzing the consumer's [budget](../b/budget.md) constraint and indifference curves. The [budget](../b/budget.md) constraint represents the combinations of goods that a consumer can afford. An [indifference curve](../i/indifference_curve.md) illustrates different combinations of goods that provide the consumer with the same level of satisfaction or [utility](../u/utility.md).
 
 Given two goods, X and Y, the [budget](../b/budget.md) constraint can be represented as:
+<!-- formula-chart: cobb-douglas-consumer-choice -->
+
 \[ P_X \cdot X + P_Y \cdot Y = I \]
+
+{% include formula_chart.html id="cobb-douglas-consumer-choice" %}
 where:
 - \( P_X \) is the price of good X,
 - \( P_Y \) is the price of good Y,

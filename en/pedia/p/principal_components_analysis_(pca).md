@@ -14,7 +14,11 @@ PCA relies on eigenvectors and eigenvalues:
 - **Eigenvalues** define their magnitude, indicating the importance or variance of the data along the eigenvector direction.
 
 For a dataset represented by a matrix **X** with zero mean, the [covariance](../c/covariance.md) matrix is found as:
-\[ C = \frac{1}{n-1} X^\top X \]
+<!-- formula-chart: principal-components-sample -->
+
+\[ C=\frac{X_c^\top X_c}{n-1},\qquad Cv_j=\lambda_jv_j \]
+
+{% include formula_chart.html id="principal-components-sample" %}
 Eigenvectors and eigenvalues of this [covariance](../c/covariance.md) matrix are then computed, where the eigenvectors represent the [principal components](../p/principal_components_in_trading.md).
 
 ### Implementation in PCA

@@ -34,7 +34,7 @@ Where:
 
  If the [mutual fund](../m/mutual_fund.md) has 10 million [shares](../s/shares.md) outstanding:
  \[
- \text{NAV} = \frac{($280 million - $20 million)}{10 million} = \frac{$260 million}{10 million} = $26
+ \text{NAV} = \frac{(\$280 million - \$20 million)}{10 million} = \frac{\$260 million}{10 million} = \$26
  \]
 
 The NAV, in this case, would be $26 per share.

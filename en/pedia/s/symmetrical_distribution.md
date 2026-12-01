@@ -6,17 +6,24 @@ In the context of [finance](../f/finance.md) and trading, **symmetrical [distrib
 
 ### Definition
 
-A [distribution](../d/distribution.md) is said to be symmetrical if the series of data points it represents are evenly distributed around the mean. This essentially means that for any [value](../v/value.md) on the left side of the mean, there is a mirror image [value](../v/value.md) at an equal distance on the right side of the mean.
+A [distribution](../d/distribution.md) is symmetric when values at equal distances on either side of its center have the same density or probability mass. If the mean exists, it equals the center.
 
 Mathematically, a [distribution](../d/distribution.md) \( f(x) \) is symmetrical around a point \( \mu \) if:
-\[ f(\mu - x) = f(\mu + x) \]
+<!-- formula-chart: normal-density -->
+
+\[ f(\mu-x)=f(\mu+x) \]
 
 ### Common Types of Symmetrical Distributions
 
 #### Normal Distribution
 
 The most commonly known symmetrical [distribution](../d/distribution.md) is the [normal distribution](../n/normal_distribution_in_trading.md), also known as the [Gaussian distribution](../g/gaussian_distribution.md). Its probability density function is given by:
+
+<!-- formula-chart: normal-density -->
 \[ f(x | \mu, \sigma^2) = \frac{1}{\sqrt{2 \pi \sigma^2}} e^{-\frac{(x - \mu)^2}{2 \sigma^2}} \]
+
+{% include formula_chart.html id="normal-density" %}
+
 Where:
 - \( \mu \) is the mean,
 - \( \sigma \) is the [standard deviation](../s/standard_deviation.md).
@@ -26,7 +33,11 @@ The [normal distribution](../n/normal_distribution_in_trading.md) is symmetrical
 #### Student's T-Distribution
 
 Another symmetrical [distribution](../d/distribution.md) is the Student's T-[distribution](../d/distribution.md), often used in statistical inference. Its probability density function is:
-\[ f(x | \nu) = \frac{\[Gamma](../g/gamma.md)((\nu+1)/2)}{\sqrt{\nu \pi} \[Gamma](../g/gamma.md) (\nu/2)} \left(1 + \frac{x^2}{\nu}\right)^{-(\nu+1)/2} \]
+<!-- formula-chart: student-t-density -->
+
+\[ f(x | \nu) = \frac{\Gamma((\nu+1)/2)}{\sqrt{\nu \pi} \Gamma (\nu/2)} \left(1 + \frac{x^2}{\nu}\right)^{-(\nu+1)/2} \]
+
+{% include formula_chart.html id="student-t-density" %}
 Where:
 - \( \nu \) is the degree of freedom.
 

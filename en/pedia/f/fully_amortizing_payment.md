@@ -19,7 +19,11 @@ With fully amortizing loans, each [payment](../p/payment.md) is allocated to bot
 
 The calculation of a fully amortizing [payment](../p/payment.md) can be performed using the [present value of an annuity](../p/present_value_of_an_annuity.md) formula. The formula takes into account the [loan](../l/loan.md) amount ([principal](../p/principal.md)), the [interest rate](../i/interest_rate.md), and the [loan](../l/loan.md) term. The general formula for a fully amortizing monthly [payment](../p/payment.md) is:
 
-\[ P = \frac{rPV}{1 - (1 + r)^{-n}} \]
+<!-- formula-chart: loan-amortization -->
+
+\[ P=\frac{r\,PV}{1-(1+r)^{-n}} \]
+
+{% include formula_chart.html id="loan-amortization" inputs='{"loanAnnualRate":4.5,"principal":200000,"loanTerm":360}' %}
 
 Where:
 - \(P\) is the monthly [payment](../p/payment.md).
@@ -51,7 +55,9 @@ Suppose a borrower takes a $200,000 [mortgage](../m/mortgage.md) [loan](../l/loa
 
 Using the amortization formula:
 
-\[ P = \frac{0.00375 \times 200,000}{1 - (1 + 0.00375)^{-360}} \approx \$1013.37 \]
+<!-- formula-chart: loan-amortization -->
+
+\[ P=\frac{0.00375\cdot 200000}{1-(1+0.00375)^{-360}}\approx 1013.37 \]
 
 Thus, the borrower’s monthly [payment](../p/payment.md) is approximately $1013.37.
 

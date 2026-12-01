@@ -8,7 +8,9 @@ Understanding gross exposure is fundamental for investors, [fund](../f/fund.md) 
 
 The formula for calculating gross exposure is:
 
-\[ \text{Gross Exposure} = \sum(\text{Absolute [Value](../v/value.md) of Long Positions}) + \sum(\text{Absolute [Value](../v/value.md) of Short Positions}) \]
+<!-- formula-chart: position-exposure -->
+
+\[ E_{\rm gross}=\sum_{i=1}^n |V_i| \]
 
 Here’s a practical breakdown of the formula:
 
@@ -26,9 +28,13 @@ To illustrate, consider a [hedge fund](../h/hedge_fund.md) with the following po
  - $20 million in [stocks](../s/stock.md) of Company C.
  - $10 million in bonds of Company D.
 
-The gross exposure of the [fund](../f/fund.md) would be:
+Each \(V_i\) is the signed position value. The example uses USD millions.
 
-\[ \text{Gross Exposure} = |$50M| + |$30M| + |$20M| + |$10M| = $110M \]
+<!-- formula-chart: position-exposure -->
+
+\[ E_{\rm gross}=|50|+|30|+|-20|+|-10|=110 \]
+
+{% include formula_chart.html id="position-exposure" %}
 
 ## Importance in Investment Strategies
 
@@ -46,7 +52,9 @@ Gross exposure is a crucial metric for several reasons:
 
 Gross exposure should not be confused with [net exposure](../n/net_exposure.md). [Net exposure](../n/net_exposure.md) is the difference between a portfolio's long and short positions, providing a directionally adjusted measure of [market risk](../m/market_risk.md). The formula for [net exposure](../n/net_exposure.md) is:
 
-\[ \text{[Net Exposure](../n/net_exposure.md)} = \sum(\text{Long Positions}) - \sum(\text{Short Positions}) \]
+<!-- formula-chart: position-exposure -->
+
+\[ E_{\rm net}=\sum_{i=1}^n V_i \]
 
 For instance, using the previous example:
 
@@ -55,7 +63,9 @@ For instance, using the previous example:
 
 [Net exposure](../n/net_exposure.md) would be:
 
-\[ \text{[Net Exposure](../n/net_exposure.md)} = $80M - $30M = $50M \]
+<!-- formula-chart: position-exposure -->
+
+\[ E_{\rm net}=50+30-20-10=50 \]
 
 While gross exposure focuses on the total amount of [capital](../c/capital.md) at [risk](../r/risk.md), [net exposure](../n/net_exposure.md) provides an insight into the directional bias of the portfolio (long or short).
 

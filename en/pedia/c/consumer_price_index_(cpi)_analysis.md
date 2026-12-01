@@ -12,7 +12,11 @@ The methodology of calculating CPI involves several key steps:
 2. **Data Collection**: Prices are collected periodically from various retail outlets, service establishments, rental units, and hospitals.
 3. **Weight [Assignment](../a/assignment.md)**: Each item in the basket is assigned a weight reflecting its share in total consumer expenditure. This weight is derived from household spending surveys.
 4. **[Index](../i/index_instrument.md) Calculation**: The current price of each item is compared to a base period price, and a [weighted average](../w/weighted_average.md) is used to produce the overall [index](../i/index_instrument.md). The formula for CPI is typically:
- \[ \text{CPI} = \left( \frac{\sum (P_n \times Q_0)}{\sum (P_0 \times Q_0)} \right) \times 100 \]
+<!-- formula-chart: fixed-basket-price-index -->
+
+\[ \text{CPI} = \left( \frac{\sum (P_n \times Q_0)}{\sum (P_0 \times Q_0)} \right) \times 100 \]
+
+{% include formula_chart.html id="fixed-basket-price-index" %}
  Where:
  * \( P_n \) = Price of the item in the current period
  * \( P_0 \) = Price of the item in the base period

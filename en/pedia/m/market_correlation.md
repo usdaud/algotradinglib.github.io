@@ -15,9 +15,12 @@ There are two primary types of [market](../m/market.md) [correlation](../c/corre
 
 1. **Pearson [Correlation Coefficient](../c/correlation_coefficient.md) (ρ)**: This metric ranges from -1 to 1. A [value](../v/value.md) of 1 implies a perfect [positive correlation](../p/positive_correlation.md), -1 implies a perfect [negative correlation](../n/negative_correlation.md), and 0 implies no [correlation](../c/correlation.md).
 
+<!-- formula-chart: RollingReturnCorrelation -->
  \[
  \[rho](../r/rho.md) = \frac{ \text{Cov}(A, B) }{ \sigma_A \sigma_B }
  \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
  where:
  - \(\text{Cov}(A, B)\) is the [covariance](../c/covariance.md) between assets A and B.
@@ -25,9 +28,12 @@ There are two primary types of [market](../m/market.md) [correlation](../c/corre
 
 2. **Spearman Rank [Correlation](../c/correlation.md)**: This non-parametric measure assesses how well the relationship between two assets can be described using a monotonic function. It is useful when the data does not necessarily follow a [linear relationship](../l/linear_relationship.md).
 
- \[
- \[rho](../r/rho.md) = 1 - \frac{6 \sum d_i^2}{n(n^2 - 1)}
- \]
+The rank-difference shortcut uses \(d_i\), the difference within each pair, and requires both samples to have distinct values. With ties, compute Pearson correlation on average ranks. [NIST rank correlation](https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/rankcorr.htm)
+
+<!-- formula-chart: RollingReturnSpearman -->
+\[ \rho_s=1-\frac{6\sum_{i=1}^{n} d_i^2}{n(n^2-1)} \]
+
+{% include indicator_chart.html id="RollingReturnSpearman" %}
 
  where:
  - \(d_i\) is the difference in ranks between the i-th pair of variables.

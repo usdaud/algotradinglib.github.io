@@ -12,7 +12,9 @@ The HJM framework models the [forward rate](../f/forward_rate.md) curve, which r
 
 The HJM framework is based on the assumption that the forward rates evolve according to a set of [stochastic processes](../s/stochastic_processes.md). Mathematically, it is represented as:
 
-\[ df(t, T) = \mu(t, T)dt + \sigma(t, T)dW_T(t) \]
+<!-- formula-chart: hjm-forward-rate -->
+
+\[ df(t,T)=\mu(t,T)dt+\sigma(t,T)dW_t^{\mathbb Q} \]
 
 where:
 - \( f(t, T) \) is the instantaneous [forward rate](../f/forward_rate.md) at time \( t \) for a contract maturing at time \( T \),
@@ -24,13 +26,27 @@ where:
 
 The key insight provided by the HJM framework is that the drift term \( \mu(t, T) \) is not arbitrary and must satisfy a specific condition to prevent [arbitrage opportunities](../a/arbitrage_opportunities.md). This condition is given by:
 
-\[ \mu(t, T) = \sigma(t, T) \int_t^T \sigma(t, u) \, du \]
+<!-- formula-chart: hjm-forward-rate -->
+
+\[ \mu(t,T)=\sigma(t,T)\cdot\int_t^T\sigma(t,u)\,du \]
 
 This condition ensures that the pricing of securities in the model is free of [arbitrage](../a/arbitrage.md).
 
 ### Volatility Specification
 
-The [volatility](../v/volatility.md) term \( \sigma(t, T) \) can take various forms, which makes the HJM model highly flexible. It can be constant, deterministic, or stochastic, depending on the specific needs of the model. The choice of [volatility](../v/volatility.md) function greatly influences the behavior of the forward rates and the shape of the [yield](../y/yield.md) curves.
+The calculator chooses a one-factor specification under the risk-neutral measure. Here \(a\) is the decay rate and \(\sigma_0\) scales the volatility.
+
+<!-- formula-chart: hjm-forward-rate -->
+
+\[ \sigma(t,T)=\sigma_0 e^{-a(T-t)} \]
+
+<!-- formula-chart: hjm-forward-rate -->
+
+\[ \operatorname{Var}_{0}[f(t,T)]=\int_0^t \sigma(u,T)^2\,du \]
+
+The initial rate for maturity \(T\) is the value of \(f(0,T)\). The chart shows the distribution through time for that maturity. [Heath, Jarrow and Morton](https://ecommons.cornell.edu/entities/publication/222464e3-2ac1-42b1-8ad3-a61e023be805)
+
+{% include formula_chart.html id="hjm-forward-rate" %}
 
 ## Advantages and Disadvantages
 

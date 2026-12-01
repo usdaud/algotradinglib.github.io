@@ -1,0 +1,30 @@
+{% assign formula_labels = page.locale.formula_chart %}
+{% if include.id %}
+  {% assign formula_model = include.model | default: include.id %}
+  {% assign formula_title = formula_labels[include.id] | default: formula_labels[formula_model] %}
+  {% assign formula_note_key = formula_model | append: '-note' %}
+  {% assign formula_example_note_key = include.id | append: '-note' %}
+  {% assign formula_note = formula_labels[formula_example_note_key] | default: formula_labels[formula_note_key] %}
+{% else %}
+  {% assign formula_title = formula_labels.explore %}
+{% endif %}
+<figure class="indicator-chart formula-chart"
+        {% if include.id %}id="formula-example-{{ include.id | escape }}" data-formula-example="{{ formula_model | escape }}"{% endif %}
+        {% if include.inputs %}data-example-inputs="{{ include.inputs | escape }}"{% endif %}>
+  <figcaption class="indicator-chart__caption">
+    {% if include.id and formula_title %}<strong>{{ formula_title | escape }}</strong>{% endif %}
+    <a href="https://github.com/StockSharp/JS-Charts" rel="noopener noreferrer" target="_blank">StockSharp JS-Charts</a>
+  </figcaption>
+  {% unless include.id %}
+  <p class="formula-chart__note">{{ formula_labels.sample_inputs | escape }}</p>
+  <p class="formula-chart__note" data-formula-series-note hidden>{{ formula_labels.series_inputs | escape }}</p>
+  {% endunless %}
+  {% if include.id and formula_note %}
+  <p class="formula-chart__note">{{ formula_note | escape }}</p>
+  {% endif %}
+  <div class="indicator-chart__controls" data-formula-controls hidden></div>
+  <div class="indicator-chart__values" data-formula-values aria-live="polite" hidden></div>
+  <div class="indicator-chart__plot" data-formula-plot role="img" aria-label="{{ formula_title | default: formula_labels.explore | escape }}" hidden></div>
+  <p class="formula-chart__axis" data-formula-axis hidden></p>
+  <p class="indicator-chart__status" data-formula-status data-error="{{ formula_labels.unavailable | escape }}" role="status">{{ formula_labels.loading }}</p>
+</figure>

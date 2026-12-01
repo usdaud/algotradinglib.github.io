@@ -31,9 +31,18 @@ One of the key tools in deriving a [risk](../r/risk.md)-[neutral](../n/neutral.m
 
 Given a probability space \( (\[Omega](../o/omega.md), \mathcal{F}, \mathbb{P}) \) with a filtration \( \{ \mathcal{F}_t \}_{t \ge 0} \), let \( W_t \) be a Brownian motion under \( \mathbb{P} \). Suppose there exists a process \( \theta_t \) (adapted and sufficiently integrable) such that the dynamics of \( W_t \) under \( \mathbb{P} \) are given by:
 
-\[ dW_t = dW_t^\mathbb{Q} + \theta_t dt \]
+<!-- formula-chart: risk-neutral-measure-example -->
+
+\[ dW_t^{\mathbb{Q}}=dW_t+\theta_t\,dt \]
+
+{% include formula_chart.html id="risk-neutral-measure-example" %}
+
+For constant drift and positive volatility, \(\theta=(\mu-r)/\sigma\). The example displays the density of \(W_T\) under each measure and calculates its likelihood ratio \(e^{-\theta W_T-\theta^2T/2}\). Under \(\mathbb Q\), the shifted variable \(W_T^{\mathbb Q}=W_T+\theta T\) is centered.
+
 
 Then, \( W_t^\mathbb{Q} \) is a Brownian motion under some new measure \( \mathbb{Q} \), where
+
+<!-- formula-chart: risk-neutral-measure-example -->
 
 \[ \frac{d\mathbb{Q}}{d\mathbb{P}} = \exp\left(-\int_0^T \theta_s dW_s - \frac{1}{2} \int_0^T \theta_s^2 ds \right) \]
 
@@ -43,9 +52,9 @@ This exponential term is known as the Radon-Nikodym [derivative](../d/derivative
 
 To ensure that the discounted [asset](../a/asset.md) price \( e^{-rt} S_t \) is a martingale under the [risk](../r/risk.md)-[neutral](../n/neutral.md) measure \( \mathbb{Q} \), one checks:
 
-\[
-\mathbb{E}^\mathbb{Q}[S_T | \mathcal{F}_t] = e^{r(T-t)} S_t
-\]
+<!-- formula-chart: risk-neutral-measure-example -->
+
+\[ \mathbb{E}^\mathbb{Q}[S_T | \mathcal{F}_t] = e^{r(T-t)} S_t \]
 
 This property ensures that there are no [arbitrage opportunities](../a/arbitrage_opportunities.md), an essential condition for any coherent financial model.
 
@@ -59,9 +68,14 @@ One of the most well-known applications of [risk](../r/risk.md)-[neutral](../n/n
 
 Assume the stock price \( S_t \) follows a [geometric Brownian motion](../g/geometric_brownian_motion.md) under the real-world measure \( \mathbb{P} \):
 
+<!-- formula-chart: geometric-brownian-motion -->
 \[ dS_t = \mu S_t dt + \sigma S_t dW_t \]
 
+{% include formula_chart.html id="geometric-brownian-motion" %}
+
 Applying Girsanov's theorem, under the [risk](../r/risk.md)-[neutral](../n/neutral.md) measure \( \mathbb{Q} \), the stock price dynamics become:
+
+<!-- formula-chart: risk-neutral-measure-example -->
 
 \[ dS_t = r S_t dt + \sigma S_t dW_t^\mathbb{Q} \]
 

@@ -18,7 +18,11 @@ The Up [Volume](../v/volume.md) metric is an essential tool used to measure [mar
 
 Up [Volume](../v/volume.md) is calculated by adding the total [volume](../v/volume.md) traded over periods where the [security](../s/security.md)’s closing price is higher than its [opening price](../o/opening_price.md). The formula can be simplified as:
 
-\[ \text{Up [Volume](../v/volume.md)} = \sum_{i=1}^{n} (\text{[Volume](../v/volume.md)}_i \; \text{if} \; \text{Close}_i > \text{[Open](../o/open.md)}_i) \]
+<!-- formula-chart: UpCandleVolume -->
+
+\[ U_t=\sum_{i=t-n+1}^{t} V_i\,\mathbf{1}_{\{C_i>O_i\}} \]
+
+{% include indicator_chart.html id="UpCandleVolume" %}
 
 Where:
 - \( \text{[Volume](../v/volume.md)}_i \) is the trading [volume](../v/volume.md) for period \( i \).
@@ -41,7 +45,12 @@ VPT combines both price and [volume](../v/volume.md) in a single [indicator](../
 
 OBV is a [momentum](../m/momentum.md) [indicator](../i/indicator.md) that uses [volume](../v/volume.md) flow to predict stock price movements. A high Up [Volume](../v/volume.md) indicates adding to the positive OBV, suggesting a stronger upward price movement.
 
+<!-- formula-chart: OnBalanceVolume -->
+
 \[ \text{OBV} = \text{Previous OBV} + \text{Current [Volume](../v/volume.md)} \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 (when the closing price is higher than the previous close).
 
 ## Implications for Algorithmic Trading

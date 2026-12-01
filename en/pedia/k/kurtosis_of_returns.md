@@ -14,7 +14,16 @@ In the realm of [financial markets](../f/financial_market.md) and trading, under
 
 The [kurtosis](../k/kurtosis.md) of a dataset is calculated using the fourth central moment divided by the square of the variance, typically standardized by subtracting 3, the [kurtosis](../k/kurtosis.md) of the [normal distribution](../n/normal_distribution_in_trading.md):
 
-\[ \text{[Kurtosis](../k/kurtosis.md)} = \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum_{i=1}^{n} \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n-1)^2}{(n-2)(n-3)} \]
+<!-- formula-chart: RollingSampleKurtosis -->
+
+\[
+G_2 = \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum_{i=1}^{n} \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n-1)^2}{(n-2)(n-3)}
+\]
+
+Here \(G_2\) is adjusted excess kurtosis, with \(s\) computed using \(n-1\). Each chart point uses a window of daily BTC/USD returns. [SciPy kurtosis documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kurtosis.html)
+
+{% include indicator_chart.html id="RollingSampleKurtosis" %}
+
 
 Where:
 

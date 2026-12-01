@@ -24,15 +24,15 @@ To calculate the millage rate, the local governing body first determines the tot
 
 Suppose a local government needs to raise $10 million to [fund](../f/fund.md) its budgetary requirements, and the total [assessed value](../a/assessed_value.md) of properties in the jurisdiction is $1 billion. The millage rate would be calculated as follows:
 
-\[
-\text{Millage Rate} = \left( \frac{10,000,000}{1,000,000,000} \right) \times 1000 = 10 \text{ mills or 1%}
-\]
+<!-- formula-inputs: {"inputs":{"T":10000000,"V":1000000000}} -->
+
+\[ m=1000\cdot T/V \]
 
 If a property within this jurisdiction has an [assessed value](../a/assessed_value.md) of $200,000, the [property tax](../p/property_tax.md) owed by the owner would be calculated by multiplying the [mill rate](../m/mill_rate.md) by the [assessed value](../a/assessed_value.md):
 
-\[
-\text{[Property Tax](../p/property_tax.md)} = 10 \text{ mills} \times \$200,000 / 1,000 = \$2,000
-\]
+<!-- formula-inputs: {"inputs":{"m":10,"V":200000}} -->
+
+\[ T=m\cdot V/1000 \]
 
 ### Variation in Millage Rates
 

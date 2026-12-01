@@ -8,11 +8,19 @@
 
 For example, if we have two events - Event A: "Stock price of Company X increases" and Event B: "Stock price of Company Y decreases," the [joint](../j/joint.md) probability P(A ∩ B) would be the probability that both of these events happen at the same time.
 
-Mathematically:
-\[ P(A \cap B) = \frac{P(A \cap B)}{P(A)P(B)} \]
-if A and B are independent events. Otherwise:
-\[ P(A \cap B) = P(A)P(B|A) \]
-where \( P(B|A) \) is the [conditional probability](../c/conditional_probability.md) of B given A has occurred.
+For independent events, the probability of their intersection equals the product of their probabilities.
+
+<!-- formula-chart: joint-probabilities -->
+\[ P(A\cap B)=P(A)\cdot P(B) \]
+
+When \(P(A)>0\), the joint probability can be expressed using the conditional probability of \(B\) given \(A\).
+
+<!-- formula-chart: joint-probabilities -->
+\[ P(A\cap B)=P(A)\cdot P(B\mid A) \]
+
+The first row is \(A\) and the second row its complement. The first column is \(B\) and the second column its complement.
+
+{% include formula_chart.html id="joint-probabilities" inputs='{"probabilityTable":[[20,10],[10,60]]}' %}
 
 ## Importance in Algorithmic Trading
 
@@ -32,9 +40,25 @@ In the context of [risk management](../r/risk_management.md), [joint](../j/joint
 
 The [joint](../j/joint.md) probability can be calculated analytically if the [probability distributions](../p/probability_distributions_in_trading.md) of the individual events are known and the relationship between these events is well defined. This involves the use of probability density functions (PDFs) and cumulative [distribution](../d/distribution.md) functions (CDFs).
 
-For two continuous variables X and Y:
-\[ f_{X,Y}(x,y) = \frac{\partial^2}{\partial x \partial y} F_{X,Y}(x,y) \]
-where \( f_{X,Y}(x,y) \) is the [joint](../j/joint.md) PDF and \( F_{X,Y}(x,y) \) is the [joint](../j/joint.md) CDF.
+The example uses two jointly normal variables with editable means, standard deviations and correlation. The joint cumulative probability is the chance that both variables lie below the specified thresholds.
+
+<!-- formula-chart: bivariate-normal-cdf -->
+
+\[
+F_{X,Y}(x,y)=P(X\leq x,\ Y\leq y)
+\]
+
+Change the upper and lower limits to measure the probability of a rectangle. The joint cumulative probability uses Plackett’s identity for the correlation derivative of the normal integral. [Plackett’s paper](https://doi.org/10.1093/biomet/41.3-4.351)
+
+{% include formula_chart.html id="bivariate-normal-cdf" %}
+
+<!-- formula-chart: bivariate-normal-density -->
+
+\[
+f_{X,Y}(x,y)=\frac{\partial^2 F_{X,Y}(x,y)}{\partial x\,\partial y}
+\]
+
+{% include formula_chart.html id="bivariate-normal-density" %}
 
 ### Empirical Method
 

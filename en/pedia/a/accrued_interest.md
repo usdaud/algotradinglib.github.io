@@ -15,7 +15,14 @@ Accrued [interest](../i/interest.md) is the [interest](../i/interest.md) that ha
 ### Formula to Calculate Accrued Interest
 
 The general formula for computing accrued [interest](../i/interest.md) is:
-\[ \text{Accrued Interest} = \frac{\text{Annual [Interest Rate](../i/interest_rate.md)} \times \text{[Principal](../p/principal.md) Amount} \times \text{Days Since Last [Payment](../p/payment.md)}}{365 \text{ or } 360} \]
+<!-- formula-chart: simple-accrued-interest -->
+
+\[ I=P\,r\,\frac{d}{B},\qquad B\in\{360,365\} \]
+
+{% include formula_chart.html id="simple-accrued-interest" %}
+
+Here \(P\) is principal, \(r\) is the annual rate as a decimal, \(d\) is the day count under the selected convention, and \(B\) is its year basis.
+
 
 The denominator can be either 365 or 360 depending on the [market](../m/market.md) standard. For example, corporate bonds generally use a 360-day year while Treasury bonds use a 365-day year.
 
@@ -61,7 +68,11 @@ For the borrower:
 
 Imagine you own a [corporate bond](../c/corporate_bond.md) with a [face value](../f/face_value.md) of $1,000, an annual [interest rate](../i/interest_rate.md) of 5%, and coupon payments made semi-annually. If you decide to sell the [bond](../b/bond.md) 90 days after the last coupon [payment](../p/payment.md), the buyer [will](../w/will.md) owe you for the [interest](../i/interest.md) that has accrued over those 90 days.
 
-\[ \text{Accrued [Interest](../i/interest.md)} = \frac{0.05 \times 1,000 \times 90}{360} = \$12.50 \]
+<!-- formula-chart: accrued-interest-360-days -->
+
+\[ \text{Accrued Interest} = \frac{0.05 \times 1,000 \times 90}{360} = \$12.50 \]
+
+{% include formula_chart.html id="accrued-interest-360-days" model="simple-accrued-interest" inputs='{"principal":1000,"accrualAnnualRate":5,"accrualDays":90,"accrualBasis":"accrual360"}' %}
 
 Thus, the buyer [will](../w/will.md) pay you $12.50 as accrued [interest](../i/interest.md) on top of the clean price of the [bond](../b/bond.md).
 
@@ -69,7 +80,11 @@ Thus, the buyer [will](../w/will.md) pay you $12.50 as accrued [interest](../i/i
 
 Suppose you took out a [loan](../l/loan.md) with a [principal](../p/principal.md) amount of $10,000 at an annual [interest rate](../i/interest_rate.md) of 6%, and you need to calculate the accrued [interest](../i/interest.md) after 30 days:
 
-\[ \text{Accrued [Interest](../i/interest.md)} = \frac{0.06 \times 10,000 \times 30}{365} = \$49.32 \]
+<!-- formula-chart: accrued-interest-365-days -->
+
+\[ \text{Accrued Interest} = \frac{0.06 \times 10,000 \times 30}{365} \approx \$49.32 \]
+
+{% include formula_chart.html id="accrued-interest-365-days" model="simple-accrued-interest" inputs='{"principal":10000,"accrualAnnualRate":6,"accrualDays":30,"accrualBasis":"accrual365"}' %}
 
 You [will](../w/will.md) [accrue](../a/accrue.md) $49.32 in [interest](../i/interest.md) over 30 days.
 

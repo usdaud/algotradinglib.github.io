@@ -14,57 +14,65 @@ The Directional Movement [Index](../i/index_instrument.md) is comprised of three
 
 ### Calculating the DI Lines
 
-The calculations for the +DI and -DI lines are relatively straightforward and consist of several steps:
+Let \(H_t\), \(L_t\), and \(C_t\) denote each candle’s high, low, and close. Calculate true range and the upward and downward changes for candles with a previous close.
 
-1. **True [Range](../r/range.md) (TR)**: The true [range](../r/range.md) is the greatest of the following:
- - Current high minus current low
- - Absolute [value](../v/value.md) of the current high minus the previous close
- - Absolute [value](../v/value.md) of the current low minus the previous close
+<!-- formula-chart: DirectionalIndex -->
 
- \[
- TR = \max[(\text{current high} - \text{current low}), \|(\text{current high} - \text{previous close})\|, \|(\text{current low} - \text{previous close})\|]
- \]
+\[
+\begin{aligned}
+\mathrm{TR}_t &= \max(H_t-L_t,\lvert H_t-C_{t-1}\rvert,\lvert L_t-C_{t-1}\rvert) \\
+u_t &= H_t-H_{t-1} \\
+d_t &= L_{t-1}-L_t
+\end{aligned}
+\]
 
-2. **Directional Movement (DM)**:
- - Positive Directional Movement (+DM): If the current high minus the previous high is greater than the previous low minus the current low, and greater than zero, then +DM is the current high minus the previous high. Otherwise, +DM is zero.
- - Negative Directional Movement (-DM): If the previous low minus the current low is greater than the current high minus the previous high, and greater than zero, then -DM is the previous low minus the current low. Otherwise, -DM is zero.
+Only the larger positive change contributes to directional movement. If the changes are equal, both components are zero.
 
- \[
- +DM = (\text{current high} - \text{previous high}) \, \text{(if \, it too \, is \, greater \, than \, the \, other)}
- \]
+<!-- formula-chart: DirectionalIndex -->
 
- \[
- -DM = (\text{previous low} - \text{current low}) \, \text{(if \, it \, is \, greater \, than \, the \, other)}
- \]
+\[
+\mathrm{DM}^+_t=\begin{cases}u_t&u_t>\max(0,d_t)\\0&\text{otherwise}\end{cases},
+\qquad
+\mathrm{DM}^-_t=\begin{cases}d_t&d_t>\max(0,u_t)\\0&\text{otherwise}\end{cases}
+\]
 
-3. **Smoothen the DI**: Calculate the smooth average of the Directional Movement over a set period (usually 14 days):
+Apply Wilder’s smoothing to each of \(X=\mathrm{TR},\mathrm{DM}^+,\mathrm{DM}^-\). Start with the sum of the first \(n-1\) values and apply the recurrence from the \(n\)-th value. The usual period is 14 candles.
 
- \[
- +DI = 100 \times (\operatorname{Smoothed +DM}/\operatorname{ATR})
- \]
+<!-- formula-chart: DirectionalIndex -->
 
- \[
- -DI = 100 \times (\operatorname{Smoothed -DM}/\operatorname{ATR})
- \]
+\[
+S_t(X)=S_{t-1}(X)-\frac{S_{t-1}(X)}{n}+X_t
+\]
 
- Where ATR ([Average True Range](../a/average_true_range_(atr).md)) is the smoothened True [Range](../r/range.md) over the same period.
+Divide each smoothed directional movement by the smoothed true range to obtain \(\mathrm{DI}^+\) and \(\mathrm{DI}^-\). If the smoothed range is zero, both indices are set to zero.
 
-### Calculating the ADX
+<!-- formula-chart: DirectionalIndex -->
 
-After obtaining +DI and -DI, the ADX itself can be calculated through the following steps:
+\[
+\mathrm{DI}^+_t=100\cdot\frac{S_t(\mathrm{DM}^+)}{S_t(\mathrm{TR})},
+\qquad
+\mathrm{DI}^-_t=100\cdot\frac{S_t(\mathrm{DM}^-)}{S_t(\mathrm{TR})}
+\]
 
-1. **Directional Movement (DX)**: This computes the absolute difference between the +DI and -DI lines, divided by the sum of the +DI and -DI lines, then multiplied by 100:
+Compute DX from the two dimensionless indices. When their sum is zero, carry forward the previous DX, starting at zero.
 
- \[
- DX = \frac{\left|(+DI) - (-DI)\right|}{(+DI) + (-DI)} \times 100
- \]
+<!-- formula-chart: AverageDirectionalIndex -->
 
-2. **Average DX (ADX)**:
- Smooth the DX values over a set period ([default](../d/default.md) is usually 14 days). The ADX values indicate the strength of the [trend](../t/trend.md):
+\[
+\mathrm{DX}_t=100\cdot\frac{\lvert\mathrm{DI}^+_t-\mathrm{DI}^-_t\rvert}{\mathrm{DI}^+_t+\mathrm{DI}^-_t}
+\]
 
- \[
- ADX = \operatorname{Smooth\ Average\ of\ } DX
- \]
+The first ADX is the average of the first \(n\) DX values. Update it using Wilder’s smoothing for each subsequent value. [TA-Lib ADX formula](https://ta-lib.org/functions/adx.html)
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{ADX}_t=\frac{(n-1)\cdot\mathrm{ADX}_{t-1}+\mathrm{DX}_t}{n}
+\]
+
+{% include indicator_chart.html id="DirectionalIndex" %}
+
+{% include indicator_chart.html id="AverageDirectionalIndex" %}
 
 ## Interpreting ADX Values
 

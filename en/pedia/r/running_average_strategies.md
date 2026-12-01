@@ -9,7 +9,12 @@ Running average strategies, often referred to as [moving average strategies](../
 The Simple Moving Average (SMA) is one of the most straightforward forms of moving averages. It is calculated by summing up the prices over a certain period and then dividing by that period.
 
 **Formula**:
+<!-- formula-chart: sma -->
+
 \[ \text{SMA}_n = \frac{P_1 + P_2 +... + P_n}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 
 Where \( P \) represents the price at a given time point, and \( n \) is the time period.
 
@@ -18,7 +23,12 @@ Where \( P \) represents the price at a given time point, and \( n \) is the tim
 The Exponential Moving Average (EMA) is a type of moving average that gives more weight to recent prices. This makes it more responsive to new information compared to the SMA.
 
 **Formula**:
+<!-- formula-chart: ema -->
+
 \[ \text{EMA}_t = P_t \cdot \[alpha](../a/alpha.md) + \text{EMA}_{t-1} \cdot (1 - \[alpha](../a/alpha.md)) \]
+
+{% include indicator_chart.html id="ema" %}
+
 
 Where \( \[alpha](../a/alpha.md) \) is the smoothing [factor](../f/factor.md) calculated as:
 \[ \[alpha](../a/alpha.md) = \frac{2}{n+1} \]
@@ -28,15 +38,26 @@ Where \( \[alpha](../a/alpha.md) \) is the smoothing [factor](../f/factor.md) ca
 The [Weighted](../w/weighted.md) Moving Average (WMA) assigns a different weight to each price point within the period. The most recent price gets the highest weight, and weights decrease in a linear fashion.
 
 **Formula**:
+<!-- formula-chart: WeightedMovingAverage -->
+
 \[ \text{WMA} = \frac{n \cdot P_1 + (n-1) \cdot P_2 +... + 1 \cdot P_n}{\sum_{i=1}^n i} \]
+
+The chart assigns weight 1 to the oldest close and weight n to the newest close.
+
+{% include indicator_chart.html id="WeightedMovingAverage" %}
+
 
 ### Moving Average Convergence Divergence (MACD)
 
 Although MACD is not a moving average per se, it is derived from the difference between the 26-period EMA and 12-period EMA. The MACD line is then contrasted with a 9-period EMA of itself to generate buy and sell signals.
 
 **Formula**:
-\[ \text{MACD} = \text{EMA}_{12} - \text{EMA}_{26} \]
-\[ \text{Signal Line} = \text{EMA}_{9}(\text{MACD}) \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 ## Application in Trading Strategies
 

@@ -12,10 +12,12 @@ A Levy process \((L_t)_{t \geq 0}\) is a stochastic process that satisfies the f
 2. **Independent Increments**: The increments are independent for any disjoint intervals.
 3. **Càdlàg Paths**: The process is right-continuous with left limits.
 4. **Levy-Khintchine Formula**: The characteristic function of \(L_t\) can be represented as
- \[
- \mathbb{E}[e^{iuL_t}] = \exp\left( t (iu\[gamma](../g/gamma.md) - \frac{1}{2}\sigma^2 u^2 + \int_{\mathbb{R}} (e^{iuy} - 1 - iuy\mathbf{1}_{|y|<1}) \nu(dy) ) \right)
- \]
- where \(\[gamma](../g/gamma.md) \in \mathbb{R}\), \(\sigma^2 \geq 0\), and \(\nu\) is a measure called the Lévy measure.
+<!-- formula-chart: levy-characteristic-function -->
+
+\[ \varphi_t(u)=\mathbb E[e^{iuL_t}]=\exp\left(t\left[iu\gamma-\frac{\sigma^2u^2}{2}+\int_{\mathbb R}\big(e^{iuy}-1-iuy\,\mathbf 1_{\{|y|<1\}}\big)\nu(dy)\right]\right) \]
+
+{% include formula_chart.html id="levy-characteristic-function" %}
+The example represents the Lévy measure \(\nu\) by a finite sum of point masses. The remaining terms use drift \(\gamma\) and Brownian coefficient \(\sigma\). The displayed magnitude is \(|\varphi_t(u)|\).
 
 ### Common Levy Processes
 
@@ -36,10 +38,12 @@ One of the primary applications of Levy processes in [finance](../f/finance.md) 
 #### Example: The Merton Jump-Diffusion Model
 
 This model extends the Black-Scholes framework by incorporating jumps in the stock price. The stock price \( S_t \) under the [Merton model](../m/merton_model.md) is given by:
-\[
-dS_t = \mu S_t dt + \sigma S_t dW_t + S_t dJ_t
-\]
-where \(W_t\) is a standard Brownian motion and \(J_t\) represents a Poisson jump process.
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ \frac{dS_t}{S_{t^-}}=(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+dJ_t,\qquad \kappa=\mathbb E[Y-1] \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
+Here \(W_t\) is Brownian motion and \(J_t\) accumulates relative jumps \(Y-1\) at Poisson arrivals of intensity \(\lambda\). The calculator takes lognormal jump multipliers \(Y\) and subtracts the mean jump contribution \(\lambda\kappa\) from the continuous drift so the price has expected growth rate \(\mu\).
 
 ### Option Pricing
 
@@ -48,10 +52,12 @@ Levy processes allow for the pricing of [financial derivatives](../f/financial_d
 #### Example: Variance Gamma Model
 
 The price of an option in a variance [gamma](../g/gamma.md) model can be found using characteristic functions. The process is defined as:
-\[
-S_t = S_0 \exp\left(rt + X_{G_t}\right)
-\]
-where \(X\) is a Brownian motion with drift and \(G_t\) follows a [gamma](../g/gamma.md) process, providing a better fit for empirical option prices.
+<!-- formula-chart: variance-gamma-price -->
+
+\[ S_t=S_0e^{(r+\omega)t+X_t},\qquad X_t=\theta G_t+\sigma W_{G_t},\qquad \omega=\nu^{-1}\log(1-\nu\theta-\nu\sigma^2/2) \]
+
+{% include formula_chart.html id="variance-gamma-price" %}
+The gamma clock has mean \(t\) and variance \(\nu t\). When \(1-\nu\theta-\nu\sigma^2/2>0\), the correction \(\omega\) gives \(\mathbb E[S_t]=S_0e^{rt}\) for a stock without dividends. The chart shows a simulated price path and this expected price.
 
 ### Risk Management
 

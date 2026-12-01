@@ -1,5 +1,7 @@
 # Noise Reduction Filters
 
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 [Algorithmic trading](../a/algorithmic_trading.md), the practice of using computer algorithms to execute [trading strategies](../t/trading_strategies.md), relies heavily on the accurate processing of financial data. However, [financial markets](../f/financial_market.md) are inherently noisy, with price movements influenced by a multitude of factors that create [volatility](../v/volatility.md) and irregular trading patterns. [Noise](../n/noise.md) reduction filters are essential tools that traders and quantitative analysts use to clean the data and extract meaningful signals from this [noise](../n/noise.md), ultimately aiding in the development and [execution](../e/execution.md) of [trading strategies](../t/trading_strategies.md).
 
 ## Types of Noise in Financial Markets
@@ -20,27 +22,47 @@ Moving average filters are among the simplest and most widely used [noise reduct
 The SMA is calculated by taking the [arithmetic mean](../a/arithmetic_mean.md) of a given set of prices over a specified number of periods.
 
 Formula:
+<!-- formula-chart: sma -->
+
 \[ \text{SMA}_t = \frac{1}{n} \sum_{i=0}^{n-1} P_{t-i} \]
+
+{% include indicator_chart.html id="sma" %}
+
 Where \( P_t \) is the price at time \( t \) and \( n \) is the number of periods.
 
 #### Exponential Moving Average (EMA)
 The EMA gives more weight to recent prices, which makes it more responsive to new information. This is particularly useful in capturing trends while reducing lag.
 
 Formula:
+<!-- formula-chart: ema -->
+
 \[ \text{EMA}_t = P_t \times \left( \frac{2}{n+1} \right) + \text{EMA}_{t-1} \times \left( 1 - \frac{2}{n+1} \right) \]
+
+{% include indicator_chart.html id="ema" %}
+
 
 ### 2. **Kalman Filters**
 Kalman filters are sophisticated recursive algorithms that estimate the state of a dynamic system from a series of incomplete and noisy measurements. They are particularly useful in [real-time trading systems](../r/real-time_trading_systems.md).
 
 Key Equations:
 1. **Prediction Step:**
- \[ \hat{x}_{k|k-1} = A \hat{x}_{k-1|k-1} + B u_{k-1} \]
- \[ P_{k|k-1} = A P_{k-1|k-1} A^T + Q \]
+ <!-- formula-chart: kalman-measurement-step -->
+
+\[ \hat{x}_{k|k-1} = A \hat{x}_{k-1|k-1} + B u_{k-1} \]
+ <!-- formula-chart: kalman-measurement-step -->
+
+\[ P_{k|k-1} = A P_{k-1|k-1} A^T + Q \]
 
 2. **Update Step:**
- \[ K_k = P_{k|k-1} H^T (H P_{k|k-1} H^T + R)^{-1} \]
- \[ \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k (z_k - H \hat{x}_{k|k-1}) \]
- \[ P_{k|k} = (I - K_k H) P_{k|k-1} \]
+ <!-- formula-chart: kalman-measurement-step -->
+
+\[ K_k = P_{k|k-1} H^T (H P_{k|k-1} H^T + R)^{-1} \]
+ <!-- formula-chart: kalman-measurement-step -->
+
+\[ \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k (z_k - H \hat{x}_{k|k-1}) \]
+ <!-- formula-chart: kalman-measurement-step -->
+
+\[ P_{k|k} = (I - K_k H) P_{k|k-1} \]
 
 Where:
 - \( \hat{x} \) is the state estimate.
@@ -63,9 +85,14 @@ Wavelet transforms decompose time-series data into different frequency component
 The Hodrick-Prescott filter is used to remove cyclical components of a [time series](../t/time_series.md), making it particularly useful for extracting the long-term [trend](../t/trend.md) from short-term [volatility](../v/volatility.md).
 
 #### Formula:
+<!-- formula-chart: HodrickPrescottTrend -->
+
 \[ \min_{ \{ \tau_t \} } \left( \sum_{t=1}^T (y_t - \tau_t)^2 + \[lambda](../l/lambda.md) \sum_{t=2}^{T-1} (( \tau_{t+1} - \tau_t) - (\tau_t - \tau_{t-1}))^2 \right) \]
 
 Where \( \tau_t \) is the [trend](../t/trend.md) component, and \( \[lambda](../l/lambda.md) \) is a smoothing parameter.
+
+{% include indicator_chart.html id="HodrickPrescottTrend" %}
+
 
 ## Applications of Noise Reduction Filters in Algorithmic Trading
 

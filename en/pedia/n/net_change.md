@@ -32,7 +32,7 @@ The [percentage change](../p/percentage_change.md) is derived from the net chang
 
 Using the previous example:
 
-\[ \text{[Percentage Change](../p/percentage_change.md)} = \left( \frac{5}{150} \right) \times 100 \approx 3.33\% \]
+\[ \text{[Percentage Change](../p/percentage_change.md)} = \left( \frac{5}{150} \right) \times 100\% \approx 3.33\% \]
 
 ### Importance in Trading and Investment
 

@@ -16,7 +16,10 @@ The calculation of the implied rate can vary depending on the [financial instrum
 
 In [options](../o/options.md) pricing, the implied rate can be derived from the [Black-Scholes model](../b/black-scholes_model.md) by rearranging the formula to solve for the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md):
 
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 \cdot N(d_1) - K \cdot e^{-rT} \cdot N(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 where:
 - \( C \) is the [call option](../c/call_option.md) price
@@ -32,7 +35,7 @@ By inputting the [market price](../m/market_price.md) of the [call option](../c/
 
 In the context of [futures contracts](../f/futures_contracts.md), the implied rate can be calculated using the cost-of-carry model, which relates the [futures](../f/futures.md) price to the [spot price](../s/spot_price.md) of the [underlying asset](../u/underlying_asset.md):
 
-\[ F = S(1 + rT) \]
+\[ F = S\cdot(1 + rT) \]
 
 where:
 - \( F \) is the [futures](../f/futures.md) price

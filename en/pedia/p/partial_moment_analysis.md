@@ -11,10 +11,11 @@ Partial moments are defined based on a specified threshold, and they measure the
 Lower partial moments focus on the [downside risk](../d/downside_risk.md)—returns that fall below a certain threshold. There are different orders of LPM:
 
 1. **First-[order](../o/order.md) LPM (LPM1)**: Measures the mean [shortfall](../s/shortfall.md) below the threshold.
-2. **Second-[order](../o/order.md) LPM (LPM2)**: Measures the variance of returns below the threshold.
+2. **Second-[order](../o/order.md) LPM (LPM2)**: Measures the expected squared shortfall below the threshold, counting all outcomes.
 3. **Higher-[order](../o/order.md) LPMs**: Capture more intricate aspects of the [downside risk](../d/downside_risk.md).
 
-\[ \text{LPM}_n(\tau) = \mathbb{E}[\max(0, \tau - R)^n] \]
+<!-- formula-chart: partial-moments -->
+\[ \operatorname{LPM}_n(\tau)=\mathbb E[(\max(0,\tau-R))^n],\quad n>0 \]
 
 Where \( \tau \) is the threshold [return](../r/return.md), \( R \) is the actual [return](../r/return.md), and \( n \) represents the [order](../o/order.md) of the moment.
 
@@ -23,10 +24,15 @@ Where \( \tau \) is the threshold [return](../r/return.md), \( R \) is the actua
 Upper partial moments focus on the [upside potential](../u/upside_potential_in_trading.md)—returns that exceed a certain threshold. Similar to LPMs, there are different orders of UPM:
 
 1. **First-[order](../o/order.md) UPM (UPM1)**: Measures the mean excess above the threshold.
-2. **Second-[order](../o/order.md) UPM (UPM2)**: Measures the variance of returns above the threshold.
+2. **Second-[order](../o/order.md) UPM (UPM2)**: Measures the expected squared excess above the threshold, counting all outcomes.
 3. **Higher-[order](../o/order.md) UPMs**: Analyze even finer aspects of the [upside potential](../u/upside_potential_in_trading.md).
 
-\[ \text{UPM}_n(\tau) = \mathbb{E}[\max(0, R - \tau)^n] \]
+<!-- formula-chart: partial-moments -->
+\[ \operatorname{UPM}_n(\tau)=\mathbb E[(\max(0,R-\tau))^n],\quad n>0 \]
+
+For a positive order, every outcome contributes its probability times the indicated power. At order zero, use the probability of a return strictly below or strictly above the threshold.
+
+{% include formula_chart.html id="partial-moments" %}
 
 Where \( \tau \) is the threshold [return](../r/return.md), \( R \) is the actual [return](../r/return.md), and \( n \) represents the [order](../o/order.md) of the moment.
 
@@ -37,7 +43,7 @@ Partial Moment Analysis is particularly valuable in the domain of [algorithmic t
 ### Risk Management
 
 - **[Tail Risk](../t/tail_risk.md) Assessment**: By focusing on the [downside risk](../d/downside_risk.md) through lower partial moments, traders can design strategies that are guarded against extreme negative returns.
-- **Conditional [Value](../v/value.md) at [Risk](../r/risk.md) (CVaR)**: LPM2 can be used to compute CVaR, a [risk](../r/risk.md) measure that captures the expected loss (beyond a specified quantile) under the worst conditions.
+- **Expected shortfall** averages losses in a specified tail. The second lower partial moment averages squared shortfalls around a selected return threshold.
 
 ### Strategy Optimization
 
@@ -53,8 +59,14 @@ Partial Moment Analysis is particularly valuable in the domain of [algorithmic t
 
 Let \( R \) be a random variable representing the [return](../r/return.md) of an [asset](../a/asset.md), and \( \tau \) be the threshold [return](../r/return.md). The nth-[order](../o/order.md) lower and upper partial moments are defined by:
 
-\[ \text{LPM}_n(\tau) = \int_{-\infty}^{\tau} (\tau - R)^n f(R) dR \]
-\[ \text{UPM}_n(\tau) = \int_{\tau}^{+\infty} (R - \tau)^n f(R) dR \]
+<!-- formula-chart: normal-partial-moments -->
+\[ \operatorname{LPM}_n(\tau)=\int_{-\infty}^{\tau}(\tau-r)^n f_R(r)\,\mathrm dr \]
+<!-- formula-chart: normal-partial-moments -->
+\[ \operatorname{UPM}_n(\tau)=\int_{\tau}^{\infty}(r-\tau)^n f_R(r)\,\mathrm dr \]
+
+The second example evaluates these integrals for a normal return distribution.
+
+{% include formula_chart.html id="normal-partial-moments" model="partial-moments" inputs='{"partialDistribution":"partialNormal"}' %}
 
 Where \( f(R) \) is the [probability density function](../p/probability_density_function.md) of \( R \).
 
@@ -65,23 +77,18 @@ Where \( f(R) \) is the [probability density function](../p/probability_density_
 [Algorithmic trading](../a/algorithmic_trading.md) systems can be programmed to compute partial moments using Python or other relevant programming languages. Here is a Python snippet demonstrating how to calculate first-[order](../o/order.md) LPM and UPM:
 
 ```python
-[import](../i/import.md) numpy as np
+import numpy as np
 
-def lower_partial_moment(returns, threshold, [order](../o/order.md)):
-    deviations = np.maximum(threshold - returns, 0)
-    [return](../r/return.md) np.mean(deviations**[order](../o/order.md))
+def partial_moments(returns, threshold, order):
+    returns = np.asarray(returns)
+    lower = threshold - returns
+    upper = -lower
+    if order == 0:
+        return (lower > 0).mean(), (upper > 0).mean()
+    return (np.maximum(lower, 0)**order).mean(), (np.maximum(upper, 0)**order).mean()
 
-def upper_partial_moment(returns, threshold, [order](../o/order.md)):
-    deviations = np.maximum(returns - threshold, 0)
-    [return](../r/return.md) np.mean(deviations**[order](../o/order.md))
-
-# Example usage
 returns = np.array([0.01, 0.02, -0.01, -0.03, 0.04])
-threshold = 0.01
-lpm1 = lower_partial_moment(returns, threshold, 1)  # First-[order](../o/order.md) LPM
-upm1 = upper_partial_moment(returns, threshold, 1)  # First-[order](../o/order.md) UPM
-
-print(f"LPM1: {lpm1}, UPM1: {upm1}")
+print(partial_moments(returns, 0.01, 1))
 ```
 
 ### Libraries and Tools

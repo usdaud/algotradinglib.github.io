@@ -24,7 +24,10 @@
 ### Авторегрессионные Модели (AR)
 
 В авторегрессионной модели будущее значение переменной предполагается как линейная функция нескольких предыдущих значений той же переменной. Авторегрессионная модель порядка `p` (AR(P)) может быть представлена как:
-\[ Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \ldots + \phi_p Y_{t-p} + \epsilon_t \]
+<!-- formula-chart: AutoregressiveForecast -->
+\[Y_t=c+\sum_{i=1}^{p}\phi_i Y_{t-i}+\epsilon_t\]
+
+{% include indicator_chart.html id="AutoregressiveForecast" %}
 
 Где:
 - \( Y_t \) — переменная в момент времени \( t \)
@@ -34,7 +37,8 @@
 ### Модели Скользящего Среднего (MA)
 
 Модель скользящего среднего использует прошлые ошибки прогноза в регрессионноподобной модели. Модель MA порядка `q` (MA(Q)) представлена как:
-\[ Y_t = \mu + \epsilon_t + \theta_1 \epsilon_{t-1} + \theta_2 \epsilon_{t-2} + \ldots + \theta_q \epsilon_{t-q} \]
+<!-- formula-chart: ArimaForecast -->
+\[Y_t=\mu+\epsilon_t+\sum_{j=1}^{q}\theta_j\epsilon_{t-j}\]
 
 Где:
 - \( Y_t \) — переменная в момент времени \( t \)
@@ -50,7 +54,12 @@
 - `q`: размер окна скользящего среднего (порядок скользящего среднего)
 
 Общая модель ARIMA представлена как:
-\[ Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \ldots + \phi_p Y_{t-p} + \epsilon_t + \theta_1 \epsilon_{t-1} + \theta_2 \epsilon_{t-2} + \ldots + \theta_q \epsilon_{t-q} \]
+<!-- formula-chart: ArimaForecast -->
+\[Z_t=c+\sum_{i=1}^{p}\phi_i Z_{t-i}+\sum_{j=1}^{q}\theta_j\epsilon_{t-j}+\epsilon_t\]
+
+Здесь \(Z_t\) — ряд после \(d\) разностей, \(c\) — константа. График показывает прогноз цены закрытия на следующий день. Для чистой модели MA очистите коэффициенты AR и установите \(d=0\).
+
+{% include indicator_chart.html id="ArimaForecast" %}
 
 ### Сезонная ARIMA (SARIMA)
 
@@ -68,12 +77,10 @@
 Модели Обобщенной Авторегрессионной Условной Гетероскедастичности (GARCH) используются в основном для моделирования данных временных рядов с кластеризацией волатильности, распространенной на финансовых рынках.
 
 Простая модель GARCH(1,1) может быть записана как:
-\[
-\begin{aligned}
- & Y_t = \sigma_t \epsilon_t \\
- & \sigma_t^2 = \alpha_0 + \alpha_1 Y_{t-1}^2 + \beta\sigma_{t-1}^2
-\end{aligned}
-\]
+<!-- formula-chart: GarchVolatility -->
+\[ h_t=\omega+\alpha\varepsilon_{t-1}^2+\beta h_{t-1},\qquad\varepsilon_t=\sqrt{h_t}\,z_t \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 Где:
 - \( Y_t \) — доходность в момент времени \( t \)

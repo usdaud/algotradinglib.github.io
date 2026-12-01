@@ -45,7 +45,9 @@ Where NOPAT is Net [Operating Profit](../o/operating_profit.md) After [Taxes](..
 ### Gross Value Added (GVA)
 [Gross Value Added](../g/gross_value_added.md) is the measure of the [value](../v/value.md) of goods and services produced in an area, [industry](../i/industry.md), or sector of an [economy](../e/economy.md). The formula is:
 
-\[ \text{GVA} = GDP + Subsidies - [Taxes](../t/taxes.md) \]
+<!-- formula-inputs: {"inputs":{"GDP":100,"S":3,"T":8}} -->
+
+\[ \mathrm{GVA}=\mathrm{GDP}+S-T \]
 
 This figure helps to gauge the contribution of a particular sector or entity to the [economy](../e/economy.md).
 

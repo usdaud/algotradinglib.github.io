@@ -2,6 +2,8 @@
 
 In the world of [financial markets](../f/financial_market.md) and trading, [technical analysis](../t/technical_analysis.md) plays a pivotal role in [forecasting](../f/forecasting.md) future price movements of assets by examining historical price data. Among the plethora of tools and methods available under [technical analysis](../t/technical_analysis.md), the Exponential Moving Average (EMA) holds a significant place. Specifically, the 8-period EMA is a popular choice among traders for its ability to quickly react to recent price changes, providing a smooth and responsive gauge of [market](../m/market.md) trends.
 
+{% include indicator_chart.html id="ema" length="8" %}
+
 ## Understanding EMA
 
 An Exponential Moving Average is a type of [weighted](../w/weighted.md) moving average that assigns greater significance to more recent data points. Unlike the Simple Moving Average (SMA), which treats all data points equally, the EMA emphasizes the latest prices, making it more sensitive to new information. This sensitivity allows traders to better identify trends and potential reversals in [market](../m/market.md) prices.
@@ -22,6 +24,7 @@ Where \( n \) is the number of periods in the EMA.
 
 3. **Calculate the EMA**: Using the first EMA [value](../v/value.md), subsequent EMA values are calculated using the following formula:
 
+<!-- formula-chart: ema -->
 \[ EMA_t = (C_t \times \text{[Multiplier](../m/multiplier.md)}) + (EMA_{t-1} \times (1 - \text{[Multiplier](../m/multiplier.md)})) \]
 
 Where \( C_t \) is the closing price at time \( t \), and \( EMA_{t-1} \) is the EMA [value](../v/value.md) from the previous period.
@@ -69,21 +72,31 @@ To illustrate the calculation of an 8-period EMA, let's assume we have the follo
 
 **Step 1: Calculate the initial SMA for the first 8 days.**
 
+<!-- formula-chart: moving-average-sample -->
+
 \[ SMA = \frac{10 + 12 + 14 + 13 + 15 + 17 + 16 + 18}{8} = 14.375 \]
 
 **Step 2: Calculate the [multiplier](../m/multiplier.md).**
 
-\[ \text{[Multiplier](../m/multiplier.md)} = \frac{2}{8 + 1} = \frac{2}{9} = 0.2222 \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \text{Multiplier} = \frac{2}{8 + 1} = \frac{2}{9} \approx 0.2222 \]
 
 **Step 3: Apply the EMA formula to calculate the subsequent EMA values.**
 
 For Day 9:
 
-\[ EMA_9 = (20 \times 0.2222) + (14.375 \times (1 - 0.2222)) = 4.444 + 11.1875 = 15.6315 \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ EMA_9 = (20 - 14.375) \times \frac{2}{9} + 14.375 = 15.625 \]
 
 For Day 10:
 
-\[ EMA_{10} = (19 \times 0.2222) + (15.6315 \times (1 - 0.2222)) = 4.222 + 12.1621 = 16.3841 \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ EMA_{10} = (19 - 15.625) \times \frac{2}{9} + 15.625 = 16.375 \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[10,12,14,13,15,17,16,18,20,19],"sampleAverageLength":8,"sampleAverageKind":"sampleExponentialAverage","observationNumber":10}' %}
 
 Thus, the 8-period EMA provides a dynamic and responsive measure of [market](../m/market.md) trends, adjusting quickly to new price data.
 

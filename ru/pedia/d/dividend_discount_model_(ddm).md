@@ -8,7 +8,10 @@
 
 Базовая формула DDM выражается как:
 
-\[ P_0 = \frac{D_1}{(1 + r)^1} + \frac{D_2}{(1 + r)^2} + \ldots + \frac{D_n}{(1 + r)^n} \]
+<!-- formula-chart: finite-dividend-stream -->
+\[ P_0=\sum_{t=1}^{n}\frac{D_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="finite-dividend-stream" model="discounted-cash-flow-value" inputs='{"valuationCashFlows":[1,1.2,1.5,1.8,2]}' %}
 
 Где:
 - \( P_0 \) = Текущая стоимость акции
@@ -21,7 +24,8 @@
 
 Наиболее широко признанной формой DDM является модель Гордона (GGM), которая предполагает, что дивиденды будут расти с постоянной скоростью \( g \). Это упрощает базовую формулу DDM, особенно для зрелых компаний со стабильными темпами роста дивидендов.
 
-\[ P_0 = \frac{D_0 \cdot (1 + g)}{r - g} = \frac{D_1}{r - g} \]
+<!-- formula-chart: constant-dividend-growth -->
+\[ P_0=\frac{D_0(1+g)}{r-g}=\frac{D_1}{r-g},\quad r>g \]
 
 Где:
 - \( D_0 \) = Последний выплаченный дивиденд
@@ -33,7 +37,10 @@
 
 Многоэтапная DDM полезна для оценки компаний, которые не соответствуют предположению о постоянном росте дивидендов. Компании часто испытывают различные фазы роста: начальный высокий рост, переход, а затем устойчивый рост. Многоэтапная DDM учитывает эти различные темпы роста на разных фазах:
 
-\[ P_0 = \sum_{t=1}^{T} \frac{D_t}{(1+r)^t} + \frac{P_T}{(1+r)^T} \]
+<!-- formula-chart: dividend-stream-and-sale -->
+\[ P_0=\sum_{t=1}^{T}\frac{D_t}{(1+r)^t}+\frac{P_T}{(1+r)^T} \]
+
+{% include formula_chart.html id="dividend-stream-and-sale" model="discounted-cash-flow-value" inputs='{"valuationCashFlows":[2,2.2,2.4,2.6,2.8],"valuationTerminalValue":50,"discountRate":8}' %}
 
 Где:
 - \( T \) = Время, когда темп роста стабилизируется
@@ -43,7 +50,8 @@
 
 H-модель — это гибрид, который предполагает высокий начальный темп роста, который линейно снижается до стабильного долгосрочного темпа роста. Эта модель особенно полезна для фирм, переходящих от высокого роста к более зрелой фазе.
 
-\[ P_0 = \frac{D_0 \cdot (1+g_L)}{r - g_L} + \frac{D_0 \cdot H \cdot (g_S - g_L)}{r - g_L} \]
+<!-- formula-chart: h-model-value -->
+\[ P_0=\frac{D_0(1+g_L)}{r-g_L}+\frac{D_0H(g_S-g_L)}{r-g_L} \]
 
 Где:
 - \( g_L \) = Долгосрочный темп роста
@@ -85,13 +93,16 @@ Johnson & Johnson является подходящим кандидатом д�
 - Темп роста (\( g \)): 5%
 - Требуемая норма доходности (\( r \)): 7%
 
-\[ P_0 = \frac{4,04 \cdot (1 + 0,05)}{0,07 - 0,05} = \frac{4,242}{0,02} = \$212,1 \]
+<!-- formula-chart: constant-dividend-growth -->
+\[ P_0=\frac{4{,}04(1+0{,}05)}{0{,}07-0{,}05}=212{,}10 \]
+
+{% include formula_chart.html id="constant-dividend-growth" model="dividend-growth-value" inputs='{"dividendLastPaid":4.04,"dividendStableGrowth":5,"dividendHighGrowthYears":0,"dividendDiscountRate":7}' %}
 
 ### Procter & Gamble (P&G)
 
 Procter & Gamble можно оценить с использованием многоэтапной DDM с учетом ее переходных фаз роста. Ранние более высокие темпы роста дивидендов, за которыми следует стабилизация, делают P&G идеальным кандидатом.
 
-Многоэтапная DDM для P&G:
+Условные параметры для P&G
 - Дивиденд (\( D_0 \)): $3,16
 - Период высокого роста (следующие 5 лет): 6%
 - Долгосрочный темп роста: 3%
@@ -99,7 +110,10 @@ Procter & Gamble можно оценить с использованием мн�
 
 1. Фаза высокого роста: Первые 5 лет
 
-\[ \sum_{t=1}^{5} \frac{D_t}{(1+r)^t} + \frac{D_5 \cdot (1+g_{L})}{(r - g_{L}) \cdot (1+r)^5} \]
+<!-- formula-chart: dividend-growth-value -->
+\[ P_0=\sum_{t=1}^5\frac{D_t}{(1+r)^t}+\frac{D_5(1+g_L)}{(r-g_L)(1+r)^5},\qquad D_t=3.16(1.06)^t \]
+
+{% include formula_chart.html id="dividend-growth-value" %}
 
 ### Применение H-модели
 
@@ -110,7 +124,10 @@ Procter & Gamble можно оценить с использованием мн�
 - Требуемая норма доходности: 9%
 - Период полураспада перехода (\( H \)): 3 года
 
+<!-- formula-chart: h-model-value -->
 \[ P_0 = \frac{1,50 \cdot (1+0,03)}{0,09 - 0,03} + \frac{1,50 \cdot 3 \cdot (0,10 - 0,03)}{0,09 - 0,03} \]
+
+{% include formula_chart.html id="h-model-value" model="dividend-growth-value" inputs='{"dividendValuationMethod":"dividendHModel","dividendLastPaid":1.5,"dividendInitialGrowth":10,"dividendStableGrowth":3,"dividendHighGrowthYears":6,"dividendDiscountRate":9}' %}
 
 ## Продвинутые темы и соображения
 

@@ -8,7 +8,11 @@ Fast Fourier Transform (FFT) is a mathematical technique used for transforming t
 
 The Fourier Transform is a mathematical operation that decomposes a function (often a [time series](../t/time_series.md)) into its constituent frequencies. The original time-domain signal can be reconstructed by summing these frequencies. The Fourier Transform's continuous kernel function is expressed as:
 
-\[ F(\[omega](../o/omega.md)) = \int_{-\infty}^{\infty} f(t) e^{-i \[omega](../o/omega.md) t} dt \]
+<!-- formula-chart: discrete-spectrum -->
+
+\[ F(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i \omega t} dt \]
+
+{% include formula_chart.html id="discrete-spectrum" %}
 
 Where:
 - \( F(\[omega](../o/omega.md)) \) is the Fourier Transform of \( f(t) \).
@@ -24,6 +28,8 @@ FFT is an efficient algorithm for computing the Discrete Fourier Transform (DFT)
 ### Mathematical Foundation
 
 Given a [time series](../t/time_series.md) \( x[n] \) of length \( N \), the DFT is defined as:
+
+<!-- formula-chart: discrete-spectrum -->
 
 \[ X[k] = \sum_{n=0}^{N-1} x[n] e^{-i 2 \pi k n / N} \]
 

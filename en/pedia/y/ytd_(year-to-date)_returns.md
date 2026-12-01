@@ -14,7 +14,7 @@ YTD returns provide investors with a way to gauge how well an investment or a po
 
 Suppose you own a [mutual fund](../m/mutual_fund.md) that was valued at $100 per share at the beginning of the year. If the current [value](../v/value.md) of the [mutual fund](../m/mutual_fund.md) is $120 per share, the [YTD return](../y/ytd_return_calculation.md) can be calculated as follows:
 
-\[ \text{YTD Returns} = \left( \frac{120 - 100}{100} \right) \times 100 = 20\% \]
+\[ \text{YTD Returns} = \left( \frac{120 - 100}{100} \right) \times 100\% = 20\% \]
 
 In this example, the [mutual fund](../m/mutual_fund.md) has produced a 20% [return](../r/return.md) since the beginning of the year.
 

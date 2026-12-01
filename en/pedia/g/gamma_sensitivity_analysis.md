@@ -6,7 +6,13 @@ In the dynamic realm of [algorithmic trading](../a/algorithmic_trading.md), it i
 
 [Gamma](../g/gamma.md) (Γ) is the second [derivative](../d/derivative.md) of the option price with respect to the [underlying asset](../u/underlying_asset.md) price. Mathematically, it is represented as:
 
-\[ \[Gamma](../g/gamma.md) = \frac{\partial^2 C}{\partial S^2} \]
+<!-- formula-chart: option-gamma-estimate -->
+
+\[ \Gamma = \frac{\partial^2 C}{\partial S^2} \]
+
+{% include formula_chart.html id="option-gamma-estimate" %}
+
+{% include formula_chart.html id="option-gamma" %}
 
 where \(C\) is the option price and \(S\) is the [underlying asset](../u/underlying_asset.md) price. [Gamma](../g/gamma.md) is significant because it provides insight into how an option's [Delta](../d/delta.md) is expected to change as the [underlying](../u/underlying.md) stock price moves. This is crucial for [options](../o/options.md) traders who seek to maintain a [delta](../d/delta.md)-[neutral](../n/neutral.md) portfolio, as changes in the [underlying asset](../u/underlying_asset.md)’s price can significantly impact the position's [Delta](../d/delta.md), thereby necessitating adjustments.
 
@@ -26,7 +32,9 @@ Algorithmic traders employ various computational techniques and tools to conduct
 
 A simple yet widely used numerical technique for [Gamma](../g/gamma.md) calculation is the Finite Difference Method. This method approximates [derivatives](../d/derivatives.md) by computing the difference quotient, which is practical in [algorithmic trading](../a/algorithmic_trading.md) where continuous data streams are available.
 
-\[ \Gamma \approx \frac{\[Delta](../d/delta.md)(S + h) - \[Delta](../d/delta.md)(S - h)}{2h} \]
+<!-- formula-chart: option-gamma-estimate -->
+
+\[ \Gamma \approx \frac{\Delta(S + h) - \Delta(S - h)}{2h} \]
 
 where \(h\) is a small change in the [underlying asset](../u/underlying_asset.md) price.
 

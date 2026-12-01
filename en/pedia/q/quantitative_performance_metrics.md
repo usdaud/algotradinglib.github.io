@@ -37,9 +37,11 @@ Quantitative [performance metrics](../p/performance_metrics.md) are numerical me
  \]
 
 - **[Value](../v/value.md) at [Risk](../r/risk.md) (VaR)**: Estimates the potential loss in [value](../v/value.md) of a portfolio over a defined period for a given [confidence interval](../c/confidence_interval.md).
- \[
- \text{VaR}_{\[alpha](../a/alpha.md)} = \text{E}[\min(R_t: R_t < \text{VaR}_{\[alpha](../a/alpha.md)})]
- \]
+<!-- formula-chart: sample-tail-risk -->
+
+\[ \mathrm{ES}_q=\frac{1}{1-q}\int_q^1 F_L^{-1}(u)\,du \]
+
+{% include formula_chart.html id="sample-tail-risk" %}
  where \(\[alpha](../a/alpha.md)\) is the confidence level.
 
 ### 2.3. **Risk-Adjusted Return Metrics**
@@ -62,24 +64,28 @@ Quantitative [performance metrics](../p/performance_metrics.md) are numerical me
  \]
 
 - **[Information Ratio](../i/information_ratio.md)**: Measures the performance of a portfolio relative to a [benchmark](../b/benchmark.md), considering the [excess return](../e/excess_return.md) per unit of [risk](../r/risk.md), defined as:
- \[
- \text{[Information Ratio](../i/information_ratio.md)} = \frac{R_p - R_b}{\sigma_{p-b}}
- \]
+<!-- formula-chart: RollingInformationRatio -->
+
+\[ a_i=R_{p,i}-R_{b,i},\qquad \mathrm{IR}=\frac{\bar a}{\sqrt{\frac{1}{n-1}\sum_{i=1}^n(a_i-\bar a)^2}} \]
+
+{% include indicator_chart.html id="RollingInformationRatio" %}
  where \(R_p\) is the portfolio [return](../r/return.md), \(R_b\) is the [benchmark](../b/benchmark.md) [return](../r/return.md), and \(\sigma_{p-b}\) is the [tracking error](../t/tracking_error.md) (the [standard deviation](../s/standard_deviation.md) of [return](../r/return.md) differences).
 
 ## 3. **Advanced Performance Metrics**
 
 ### 3.1. **Alpha and Beta**
 - **[Alpha](../a/alpha.md)**: Measures the [active return](../a/active_return.md) on investment, the performance of the strategy relative to a [market index](../m/market_index.md) or [benchmark](../b/benchmark.md).
- \[
- \[alpha](../a/alpha.md) = R_p - \left(R_f + \[beta](../b/beta.md) (R_m - R_f)\right)
- \]
+ \[ \alpha = R_p - \left(R_f + \beta\cdot (R_m - R_f)\right) \]
  where \(R_m\) is the [market](../m/market.md) [return](../r/return.md).
 
 - **[Beta](../b/beta.md)**: Measures a strategy’s sensitivity to [market](../m/market.md) movements. A [beta](../b/beta.md) greater than 1 indicates greater [volatility](../v/volatility.md) than the [market](../m/market.md), while less than 1 indicates less [volatility](../v/volatility.md).
+<!-- formula-chart: RollingBeta -->
  \[
  \[beta](../b/beta.md) = \frac{\text{Cov}(R_p, R_m)}{\sigma_m^2}
  \]
+
+{% include indicator_chart.html id="RollingBeta" %}
+
  where \(\sigma_m^2\) is the variance of [market](../m/market.md) returns.
 
 ### 3.2. **Treynor Ratio**
@@ -90,9 +96,7 @@ This ratio helps in evaluating the performance of a strategy with a respect to i
 
 ### 3.3. **Jensen’s Alpha**
 An extension of the [Alpha](../a/alpha.md) metric, Jensen’s [Alpha](../a/alpha.md) uses the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM) to assess a strategy's excess returns.
- \[
- \text{[Jensen's Alpha](../j/jensen's_alpha.md)} = R_p - \left(R_f + \[beta](../b/beta.md) (R_m - R_f)\right)
- \]
+ \[ \text{Jensen's Alpha} = R_p - \left(R_f + \beta\cdot (R_m - R_f)\right) \]
 
 ## 4. **Application of Metrics in Algorithmic Trading**
 

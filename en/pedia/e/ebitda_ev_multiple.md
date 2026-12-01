@@ -93,7 +93,9 @@ Given a [market capitalization](../m/market_capitalization.md) of $50 million, [
 \[ \text{EV} = 50,000,000 + 10,000,000 - 5,000,000 = 55,000,000 \]
 
 The EBITDA would be:
-\[ \text{EBITDA} = 10,000,000 + 2,000,000 + 3,000,000 + 2,000,000 = 17,000,000 \]
+<!-- formula-inputs: {"inputs":{"N":10000000,"I":2000000,"T":3000000,"D":2000000}} -->
+
+\[ \mathrm{EBITDA}=N+I+T+D \]
 
 Thus, the EBITDA/EV [multiple](../m/multiple.md) would be:
 \[ \text{EBITDA/EV [Multiple](../m/multiple.md)} = \frac{17,000,000}{55,000,000} \approx 0.309 \]

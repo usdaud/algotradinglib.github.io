@@ -8,14 +8,16 @@ In the world of [algorithmic trading](../a/algorithmic_trading.md), accurately c
 The simple price [return](../r/return.md) measures the [percentage change](../p/percentage_change.md) in the price of an [asset](../a/asset.md) over a given time period. It does not take into account any [income](../i/income.md) from dividends or [interest](../i/interest.md).
 
 **Formula:**
-\[ \text{Price [Return](../r/return.md)} = \frac{P_{\text{end}} - P_{\text{start}}}{P_{\text{start}}} \times 100 \]
+<!-- formula-chart: holding-period-return -->
+\[ R_\mathrm{price}=\frac{P_\mathrm{end}-P_\mathrm{start}}{P_\mathrm{start}} \]
 
 - \(P_{\text{end}}\): The price of the [asset](../a/asset.md) at the end of the period.
 - \(P_{\text{start}}\): The price of the [asset](../a/asset.md) at the start of the period.
 
 **Example:**
 If an [asset](../a/asset.md) is priced at $100 at the start and $120 at the end of the period, the price [return](../r/return.md) is:
-\[ \frac{120 - 100}{100} \times 100 = 20\% \]
+<!-- formula-chart: holding-period-return -->
+\[ R_\mathrm{price}=\frac{120-100}{100}=20\% \]
 
 **Pros:**
 - Easy to calculate.
@@ -31,7 +33,8 @@ If an [asset](../a/asset.md) is priced at $100 at the start and $120 at the end 
 [Total return](../t/total_return.md) calculates the overall [return](../r/return.md) of an investment, including both price appreciation and [income](../i/income.md) from dividends or [interest](../i/interest.md). This provides a more comprehensive measure of performance.
 
 **Formula:**
-\[ \text{[Total Return](../t/total_return.md)} = \frac{P_{\text{end}} - P_{\text{start}} + D}{P_{\text{start}}} \times 100 \]
+<!-- formula-chart: holding-period-return -->
+\[ R_\mathrm{total}=\frac{P_\mathrm{end}-P_\mathrm{start}+D}{P_\mathrm{start}} \]
 
 - \(P_{\text{end}}\): The price of the [asset](../a/asset.md) at the end of the period.
 - \(P_{\text{start}}\): The price of the [asset](../a/asset.md) at the start of the period.
@@ -39,7 +42,8 @@ If an [asset](../a/asset.md) is priced at $100 at the start and $120 at the end 
 
 **Example:**
 If an [asset](../a/asset.md) is priced at $100 at the start, $120 at the end, and pays $5 in dividends, the [total return](../t/total_return.md) is:
-\[ \frac{120 - 100 + 5}{100} \times 100 = 25\% \]
+<!-- formula-chart: holding-period-return -->
+\[ R_\mathrm{total}=\frac{120-100+5}{100}=25\% \]
 
 **Pros:**
 - Comprehensive, incorporates all sources of [return](../r/return.md).
@@ -49,12 +53,15 @@ If an [asset](../a/asset.md) is priced at $100 at the start, $120 at the end, an
 - Slightly more complex to calculate.
 - Requires accurate tracking of [income](../i/income.md) received.
 
+{% include formula_chart.html id="holding-period-return" %}
+
 ### 3. Compound Annual Growth Rate (CAGR)
 
 **Definition:**
 CAGR is a useful method to average the [annual return](../a/annual_return.md) of an investment over [multiple](../m/multiple.md) years, smoothening out fluctuations for a better long-term performance assessment.
 
 **Formula:**
+<!-- formula-chart: compound-growth -->
 \[ \text{CAGR} = \left( \frac{P_{\text{end}}}{P_{\text{start}}}\right)^{\frac{1}{n}} - 1 \]
 
 - \(P_{\text{end}}\): The price of the [asset](../a/asset.md) at the end of the period.
@@ -63,7 +70,8 @@ CAGR is a useful method to average the [annual return](../a/annual_return.md) of
 
 **Example:**
 If an [asset](../a/asset.md) grows from $100 to $120 over three years, the CAGR is:
-\[ \left( \frac{120}{100} \right)^{\frac{1}{3}} - 1 \approx 0.0632 \text{ or } 6.32\% \]
+<!-- formula-chart: compound-growth -->
+\[ \mathrm{CAGR}=\left(\frac{120}{100}\right)^{1/3}-1\approx6.27\% \]
 
 **Pros:**
 - Smoothes out annual performance, useful for [long-term investments](../l/long-term_investments.md).
@@ -73,13 +81,16 @@ If an [asset](../a/asset.md) grows from $100 to $120 over three years, the CAGR 
 - Does not reflect [volatility](../v/volatility.md) or irregular returns.
 - Requires a full multi-year period to apply.
 
+{% include formula_chart.html id="compound-growth" inputs='{"initialValue":100,"endingValue":120,"growthYears":3}' %}
+
 ### 4. Internal Rate of Return (IRR)
 
 **Definition:**
 IRR is the [discount rate](../d/discount_rate.md) that makes the net [present value](../p/present_value.md) (NPV) of all cash flows from an investment equal to zero, representing the annualized effective compounded [return](../r/return.md) rate.
 
 **Formula:**
-\[ 0 = NPV = \sum_{t=1}^{n} \frac{C_t}{(1+IRR)^t} \]
+<!-- formula-chart: periodic-irr -->
+\[ 0=\mathrm{NPV}(r)=\sum_{t=0}^{n}\frac{C_t}{(1+r)^t} \]
 
 - \(C_t\): [Cash flow](../c/cash_flow.md) at time \(t\).
 - \(t\): Time period.
@@ -96,19 +107,20 @@ If an [investor](../i/investor.md) outlays $1000 for an investment that returns 
 - Complex to calculate manually.
 - Potentially [multiple](../m/multiple.md) IRRs for non-standard cash flows.
 
+{% include formula_chart.html id="periodic-irr" inputs='{"cashFlows":"-1000\n200\n200\n200\n1400"}' %}
+
 ### 5. Money-Weighted Rate of Return
 
 **Definition:**
 The [money-weighted rate of return](../m/money-weighted_rate_of_return.md) (MWRR) is similar to the IRR but specifically measures the performance of an investment, [accounting](../a/accounting.md) for contributions and withdrawals.
 
 **Formula:**
-\[ 0 = \sum_{t=1}^n \frac{C_t}{(1+MWRR)^t} \]
+<!-- formula-chart: dated-money-weighted-return -->
+\[ 0=\mathrm{NPV}(r)=\sum_{i=0}^{n}\frac{C_i}{(1+r)^{d_i/365}} \]
 
-- \(C_t\): [Cash flow](../c/cash_flow.md) at time \(t\).
-- \(MWRR\): [Money-weighted rate of return](../m/money-weighted_rate_of_return.md).
+\(d_i\) is the elapsed number of days and \(C_i\) is the investor’s cash flow. Contributions are negative. Withdrawals and final portfolio value are positive.
 
-**Example:**
-If an [investor](../i/investor.md) deposits an extra $500 into an investment after 1 year and withdraws $600 in the second year, the MWRR would be calculated considering these cash flows.
+The calculator uses the dated example from the [money-weighted return article](../m/money-weighted_rate_of_return.md).
 
 **Pros:**
 - Adjusts for external cash flows.
@@ -118,19 +130,23 @@ If an [investor](../i/investor.md) deposits an extra $500 into an investment aft
 - Requires detailed [cash flow](../c/cash_flow.md) tracking.
 - Complex to calculate compared to [time-weighted returns](../t/time-weighted_returns.md).
 
+{% include formula_chart.html id="dated-money-weighted-return" %}
+
 ### 6. Time-Weighted Rate of Return (TWRR)
 
 **Definition:**
 TWRR measures the compound growth rate of $1 invested over time, eliminating the impacts of cash inflows and outflows.
 
 **Formula:**
-\[ \text{TWRR} = \left( \prod_{t=1}^n (1 + R_t) \right)^{\frac{1}{n}} - 1 \]
+<!-- formula-chart: linked-subperiod-returns -->
+\[ R_\mathrm{TWR}=\prod_{i=1}^{n}(1+R_i)-1,\qquad R_\mathrm{annual}=(1+R_\mathrm{TWR})^{1/Y}-1 \]
 
-Where \(R_t\) is the [return](../r/return.md) in each sub-period.
+Here \(R_i\) is the return in subperiod \(i\) and \(Y\) is the total elapsed years.
 
 **Example:**
-Given returns of 5%, 10%, and -3% over three periods, the TWRR is:
-\[ \left( (1 + 0.05) \times (1 + 0.10) \times (1 - 0.03) \right)^{\frac{1}{3}} - 1 \approx 3.69\% \]
+Given returns of 5%, 10%, and -3% over three years, the annualized TWR is:
+<!-- formula-chart: linked-subperiod-returns -->
+\[ R_\mathrm{annual}=\bigl(1.05\cdot1.10\cdot0.97\bigr)^{1/3}-1\approx3.86\% \]
 
 **Pros:**
 - Eliminates the effects of cash flows.
@@ -140,21 +156,21 @@ Given returns of 5%, 10%, and -3% over three periods, the TWRR is:
 - Does not account for the actual size of cash flows.
 - May differ significantly from [investor](../i/investor.md) experience.
 
+{% include formula_chart.html id="linked-subperiod-returns" %}
+
 ### 7. Total Return Index (TRI)
 
 **Definition:**
 A [Total Return Index](../t/total_return_index.md) (TRI) calculates the [total return](../t/total_return.md) of an investment, including reinvested dividends, often used in constructing performance benchmarks.
 
 **Formula:**
-\[ \text{TRI}_{t} = \text{TRI}_{t-1} \times \left( 1 + \frac{\text{Price Return}}{100} + \frac{\text{[Dividend Yield](../d/dividend_yield.md)}}{100} \right) \]
+\[ I_t=I_{t-1}\cdot(1+R_t+Y_t) \]
 
-- \(\text{TRI}_{t}\): [Total Return Index](../t/total_return_index.md) at time \(t\).
-- \(\text{Price [Return](../r/return.md)}\): Price [return](../r/return.md) of [asset](../a/asset.md).
-- \(\text{[Dividend Yield](../d/dividend_yield.md)}\): [Dividend yield](../d/dividend_yield.md) of [asset](../a/asset.md).
+Here \(I_t\) is the index at time \(t\), \(R_t\) is the price return, and \(Y_t\) is dividend income per unit of beginning value. Enter both rates as fractions.
 
 **Example:**
 If an [index](../i/index_instrument.md) starts at 1000, with a price [return](../r/return.md) of 2% and a [dividend yield](../d/dividend_yield.md) of 1%, the TRI at the next period is:
-\[ 1000 \times \left( 1 + \frac{2}{100} + \frac{1}{100} \right) = 1030 \]
+\[ I_t=1000\cdot(1+0.02+0.01)=1030 \]
 
 **Pros:**
 - Comprehensive reflection of investment returns.

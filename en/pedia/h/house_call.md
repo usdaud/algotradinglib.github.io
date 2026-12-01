@@ -54,7 +54,7 @@ Due to [market](../m/market.md) fluctuations, the [value](../v/value.md) of Alex
 
 The [equity](../e/equity.md) percentage is:
 
-\[ \text{[Equity](../e/equity.md) Percentage} = \left( \frac{\text{[Equity](../e/equity.md)}}{\text{Current [Value](../v/value.md) of Securities}} \right) \times 100 = \left( \frac{\$20,000}{\$70,000} \right) \times 100 \approx 28.57\% \]
+\[ \text{[Equity](../e/equity.md) Percentage} = \left( \frac{\text{[Equity](../e/equity.md)}}{\text{Current [Value](../v/value.md) of Securities}} \right) \times 100\% = \left( \frac{\$20,000}{\$70,000} \right) \times 100\% \approx 28.57\% \]
 
 Since the [equity](../e/equity.md) percentage (28.57%) is below the brokerage's house [maintenance margin](../m/maintenance_margin.md) requirement of 35%, a house call is triggered. The brokerage [firm](../f/firm.md) requires Alex to increase their [equity](../e/equity.md) percentage back to at least 35%.
 

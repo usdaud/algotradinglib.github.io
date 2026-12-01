@@ -2,6 +2,10 @@
 
 Фильтр Калмана, названный в честь Рудольфа Э. Кальмана, представляет собой алгоритм, который использует серию измерений, наблюдаемых с течением времени, содержащих статистический шум и другие неточности, и дает оценки неизвестных переменных, которые имеют тенденцию быть более точными, чем те, которые основаны на одном только измерении. Он широко используется в различных областях, таких как навигация, системы управления и обработка сигналов. В этом документе будут подробно рассмотрены детали реализации фильтра Калмана в контексте алгоритмической торговли.
 
+{% include indicator_chart.html id="KalmanPrice" %}
+
+{% include formula_chart.html id="kalman-measurement-step" %}
+
 ## Введение
 
 Целью алгоритмической торговли является разработка различных моделей для прогнозирования движения цен или других рыночных переменных. Эти модели могут значительно выиграть от использования фильтра Калмана благодаря его способности оценивать состояние процесса таким образом, чтобы минимизировать среднее квадратичной ошибки. В этом разделе рассматриваются основы фильтра Калмана, включая его математическую основу, прежде чем перейти к его конкретному применению в торговых алгоритмах.
@@ -13,20 +17,25 @@
 Алгоритм фильтра Калмана работает в два этапа: этапы **прогнозирования** и **обновления**. Два ключевых уравнения на этих этапах:
 
 1. **Предсказание:**
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \hat{x}_{k|k-1} = F_k \hat{x}_{k-1|k-1} + B_k u_k
  \]
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  P_{k|k-1} = F_k P_{k-1|k-1} F_k^T + Q_k
  \]
 
 2. **Обновление:**
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  K_k = P_{k|k-1} H_k^T (H_k P_{k|k-1} H_k^T + R_k)^{-1}
  \]
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  \hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k (z_k - H_k \hat{x}_{k|k-1})
  \]
+ <!-- formula-chart: kalman-measurement-step -->
  \[
  P_{k|k} = (I - K_k H_k) P_{k|k-1}
  \]
@@ -64,7 +73,9 @@
 import numpy as np
 
 # Initial state (e.g., starting price and velocity)
-x_initial = np.array([price, velocity])
+price_series = np.array([100.0, 101.0, 100.5, 102.0, 103.0])
+x_initial = np.array([price_series[0], 0.0])
+dt = 1.0
 ```
 
 #### Шаг 2. Определите матрицу перехода состояний
@@ -72,17 +83,10 @@ x_initial = np.array([price, velocity])
 Следующим шагом является определение матрицы перехода состояний (\( F_k \)), матрицы управления (\( B_k \)) и ковариационной матрицы процесса (\( Q_k \)).
 
 ```python
-# Define the state transition matrix for a simple Brownian motion with drift
-F_k = np.array[[1, dt],
-                [0, 1]])  # Adjust dt (delta time) for your granularity
-
-# Control-input model is often omitted if there's no control applied
-B_k = np.array[[0],
-                [0]])
-
-# Process covariance matrix
-Q_k = np.array[[1e-5, 0],
-                [0, 1e-5]])
+# Constant-velocity transition and process covariance
+F_k = np.array([[1.0, dt], [0.0, 1.0]])
+B_k = np.zeros((2, 1))
+Q_k = 1e-5 * np.eye(2)
 ```
 
 #### Шаг 3: Определите модель наблюдения
@@ -120,24 +124,30 @@ P_initial = np.eye(2)
 num_steps = len(price_series)
 x_estimates = np.zeros((num_steps, 2))
 P_estimates = np.zeros((num_steps, 2, 2))
+predicted_prices = np.full(num_steps, np.nan)
+x_estimates[0] = x_initial
+P_estimates[0] = P_initial
 
 # Initialize state and covariance
 x_current = x_initial
 P_current = P_initial
 
-for k in range(num_steps):
+for k in range(1, num_steps):
     # Prediction
     x_pred = F_k @ x_current + B_k @ np.zeros((1,))
     P_pred = F_k @ P_current @ F_k.T + Q_k
-    
+
     # Observation
     z = price_series[k]
-    
+    predicted_prices[k] = x_pred[0]
+
     # Update
-    K_k = P_pred @ H_k.T @ np.linalg.inv(H_k @ P_pred @ H_k.T + R_k)
+    S_k = H_k @ P_pred @ H_k.T + R_k
+    K_k = np.linalg.solve(S_k, H_k @ P_pred).T
     x_current = x_pred + K_k @ (z - H_k @ x_pred)
-    P_current = (np.eye(2) - K_k @ H_k) @ P_pred
-    
+    M_k = np.eye(2) - K_k @ H_k
+    P_current = M_k @ P_pred @ M_k.T + K_k @ R_k @ K_k.T
+
     x_estimates[k, :] = x_current
     P_estimates[k, :, :] = P_current
 ```
@@ -151,13 +161,14 @@ for k in range(num_steps):
 ```python
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-# Extract predicted prices from the state estimates
-predicted_prices = x_estimates[:, 0]
+# Compare the forecasts made before observing each price.
+actual = price_series[1:]
+forecast = predicted_prices[1:]
 
 # Calculate performance metrics
-mae = mean_absolute_error(price_series, predicted_prices)
-rmse = np.sqrt(mean_squared_error(price_series, predicted_prices))
-r_squared = r2_score(price_series, predicted_prices)
+mae = mean_absolute_error(actual, forecast)
+rmse = np.sqrt(mean_squared_error(actual, forecast))
+r_squared = r2_score(actual, forecast)
 
 print(f'MAE: {mae}')
 print(f'RMSE: {rmse}')

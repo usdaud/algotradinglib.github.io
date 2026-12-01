@@ -1,5 +1,7 @@
 # 3-Month Moving Average
 
+{% include indicator_chart.html id="sma" length="3" interval="month" %}
+
 ## Introduction
 
 The 3-Month Moving Average (3MMA) is a crucial tool in the realm of [technical analysis](../t/technical_analysis.md) and [algorithmic trading](../a/algorithmic_trading.md). It offers a smoothed representation of a [security](../s/security.md)'s price [trend](../t/trend.md) over a specified period, thereby reducing the [noise](../n/noise.md) from fluctuating data points. It is instrumental for traders who seek to [gain](../g/gain.md) insights into [market](../m/market.md) trends and make informed trading decisions.
@@ -9,6 +11,7 @@ The 3-Month Moving Average (3MMA) is a crucial tool in the realm of [technical a
 ### Calculation
 Calculating a 3-Month Moving Average involves taking the average closing prices of a [security](../s/security.md) over the past three months. The formula is straightforward:
 
+<!-- formula-chart: sma -->
 \[
 3MMA_t = \frac{P_{t} + P_{t-1} + P_{t-2}}{3}
 \]

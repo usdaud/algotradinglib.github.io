@@ -2,6 +2,8 @@
 
 The Vortex [Indicator](../i/indicator.md) (VI) is a [technical analysis](../t/technical_analysis.md) tool used in [financial markets](../f/financial_market.md), particularly in trading, to identify the start of new trends and to confirm the direction of existing trends. It was developed by Etienne Botes and Douglas Siepman and introduced in a 2010 edition of the *[Technical Analysis](../t/technical_analysis.md) of [Stocks](../s/stock.md) & Commodities* magazine. This [indicator](../i/indicator.md) is based on the concept of vortex motion, as seen in water and other natural phenomena, applied to price movements in the [market](../m/market.md). The Vortex [Indicator](../i/indicator.md) is made up of two lines: the positive vortex line (VI+) and the negative vortex line (VI-). These lines oscillate around a centerline, helping traders to spot [trend](../t/trend.md) formations and potential [reversal](../r/reversal.md) points.
 
+{% include indicator_chart.html id="VortexIndicator" %}
+
 ## Key Components
 
 ### Positive Vortex Line (VI+)
@@ -14,55 +16,33 @@ The negative vortex line (VI-) measures downward price movement, capturing signi
 
 ## Calculation of the Vortex Indicator
 
-The Vortex [Indicator](../i/indicator.md) is calculated using the following steps:
+For candle \(t\), \(H_t\), \(L_t\) and \(C_t\) are the high, low and close. True range includes any gap from the previous close.
 
-1. **Compute the True [Range](../r/range.md) (TR):**
- The True [Range](../r/range.md) is the greatest of the following:
+<!-- formula-chart: VortexIndicator -->
 
- - Current high minus the current low
- - Absolute [value](../v/value.md) of the current high minus the previous close
- - Absolute [value](../v/value.md) of the current low minus the previous close
+\[ TR_t=\max(H_t-L_t,\lvert H_t-C_{t-1}\rvert,\lvert L_t-C_{t-1}\rvert) \]
 
- \[
- TR_t = \max [(High_t - Low_t), |High_t - Close_{t-1}|, |Low_t - Close_{t-1}|]
- \]
+The positive and negative vortex movements compare the current high and low with the opposite extremes of the previous candle.
 
-2. **Compute Upward Movement (VM+):**
- The upward movement for the period is the absolute [value](../v/value.md) of the current high minus the previous low.
+<!-- formula-chart: VortexIndicator -->
 
- \[
- VM^+_t = |High_t - Low_{t-1}|
- \]
+\[ VM^+_t=\lvert H_t-L_{t-1}\rvert \]
 
-3. **Compute Downward Movement (VM-):**
- The downward movement for the period is the absolute [value](../v/value.md) of the current low minus the previous high.
+<!-- formula-chart: VortexIndicator -->
 
- \[
- VM^-_t = |Low_t - High_{t-1}|
- \]
+\[ VM^-_t=\lvert L_t-H_{t-1}\rvert \]
 
-4. **Sum these values over a specific period (n):**
- Sum the True [Range](../r/range.md), the Upward Movement, and the Downward Movement over 'n' periods.
+Sum these movements and true ranges over the last \(n\) candles and divide each movement sum by the range sum.
 
- \[
- TR_n = \sum_{i=1}^n TR_i
- \]
- \[
- VM^+_n = \sum_{i=1}^n VM^+_i
- \]
- \[
- VM^-_n = \sum_{i=1}^n VM^-_i
- \]
+<!-- formula-chart: VortexIndicator -->
 
-5. **Calculate VI+ and VI-:**
- Divide the summed values of VM+ and VM- by the sum of the True [Range](../r/range.md) over the chosen period.
+\[ VI^+_{n,t}=\frac{\sum_{i=t-n+1}^{t}VM^+_i}{\sum_{i=t-n+1}^{t}TR_i} \]
 
- \[
- VI^+_n = \frac{VM^+_n}{TR_n}
- \]
- \[
- VI^-_n = \frac{VM^-_n}{TR_n}
- \]
+<!-- formula-chart: VortexIndicator -->
+
+\[ VI^-_{n,t}=\frac{\sum_{i=t-n+1}^{t}VM^-_i}{\sum_{i=t-n+1}^{t}TR_i} \]
+
+The chart uses 14 candles by default. Its indicator implementation displays zero for both ratios when the range sum is zero.
 
 ## Interpretation and Use in Trading
 

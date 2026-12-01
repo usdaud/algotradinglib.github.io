@@ -6,7 +6,12 @@ Z-Scores are a popular statistical measure used in trading to identify the numbe
 
 In statistical terms, a [Z-Score](../z/z-score.md) (or standard score) indicates how many standard deviations an element is from the mean. The formula for calculating the [Z-score](../z/z-score.md) of a data point \( x \) is:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{(x - \mu)}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 where:
 - \( \mu \) is the mean of the dataset,

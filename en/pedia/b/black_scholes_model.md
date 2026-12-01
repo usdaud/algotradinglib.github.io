@@ -25,7 +25,13 @@ The model is based on several key assumptions:
 
 Under these assumptions, the Black-Scholes partial differential equation for the price of a European [call option](../c/call_option.md) \( C(S,t) \) is given by:
 
+<!-- formula-chart: black-scholes-pde -->
+
 \[ \frac{\partial C}{\partial t} + \frac{1}{2} \sigma^2 S^2 \frac{\partial^2 C}{\partial S^2} + r S \frac{\partial C}{\partial S} - r C = 0 \]
+
+The chart evaluates each term for the European call at the selected underlying price and time to expiry. The terms sum to zero.
+
+{% include formula_chart.html id="black-scholes-pde" %}
 
 where:
 - \( S \) is the current price of the [underlying asset](../u/underlying_asset.md).
@@ -37,22 +43,25 @@ The solution to this partial differential equation, known as the **Black-Scholes
 
 ### Call Option Price
 
-\[ C(S,t) = S_0 N(d_1) - X e^{-rT} N(d_2) \]
+<!-- formula-chart: black-scholes -->
+
+\[ C = S \Phi(d_1) - K e^{-rT} \Phi(d_2) \]
 
 ### Put Option Price
 
-\[ P(S,t) = X e^{-rT} N(-d_2) - S_0 N(-d_1) \]
+<!-- formula-chart: black-scholes -->
 
-where:
-- \( S_0 \) is the current stock price.
-- \( X \) is the [strike price](../s/strike_price.md).
-- \( T \) is the time to [maturity](../m/maturity.md).
-- \( N(\cdot) \) is the [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) of the standard [normal distribution](../n/normal_distribution_in_trading.md).
-- \( d_1 \) and \( d_2 \) are computed as:
+\[ P = K e^{-rT} \Phi(-d_2) - S \Phi(-d_1) \]
 
-\[ d_1 = \frac{\ln\left(\frac{S_0}{X}\right) + \left(r + \frac{\sigma^2}{2}\right)T}{\sigma \sqrt{T}} \]
+\[ d_1 = \frac{\ln(S/K) + \left(r + \sigma^2/2\right) \times T}{\sigma \times \sqrt{T}} \]
 
-\[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_2 = d_1 - \sigma \times \sqrt{T} \]
+
+`S` is the current underlying price and `K` is the strike. The formula assumes European exercise and an underlying asset without dividends.
+
+Here Φ is the cumulative standard normal distribution. The rate `r` is annual and continuously compounded, volatility `σ` is annual, and `T` is the time remaining in years.
+
+{% include formula_chart.html id="black-scholes" %}
 
 ## Implications of the Black-Scholes Model
 

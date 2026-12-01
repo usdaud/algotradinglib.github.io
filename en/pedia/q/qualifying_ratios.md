@@ -14,7 +14,7 @@ To calculate the [Housing Expense Ratio](../h/housing_expense_ratio.md), divide 
 
 For example, if an individual's monthly housing expenses are $2,000 and their gross monthly [income](../i/income.md) is $6,000, the [Housing Expense Ratio](../h/housing_expense_ratio.md) would be:
 
-\[ \text{[Housing Expense Ratio](../h/housing_expense_ratio.md)} = \frac{2000}{6000} = 0.33 \ or\ 33\% \]
+\[ \text{[Housing Expense Ratio](../h/housing_expense_ratio.md)} = \frac{2000}{6000} \approx 0.3333 \text{ or } 33.33\% \]
 
 ### Acceptable Limits
 
@@ -28,11 +28,11 @@ The [Debt](../d/debt.md)-to-[Income](../i/income.md) Ratio, or [Back-End Ratio](
 
 To calculate the [Debt](../d/debt.md)-to-[Income](../i/income.md) Ratio, divide the total monthly [debt](../d/debt.md) payments by the gross monthly [income](../i/income.md):
 
-\[ \text{Debt-to-[Income](../i/income.md) Ratio} = \frac{\text{Total Monthly [Debt](../d/debt.md) Payments}}{\text{Gross Monthly [Income](../i/income.md)}} \]
+\[ \text{Debt-to-Income Ratio} = \frac{\text{Total Monthly Debt Payments}}{\text{Gross Monthly Income}} \]
 
 For example, if an individual's total monthly [debt](../d/debt.md) payments are $3,000 and their gross monthly [income](../i/income.md) is $6,000, the [Debt](../d/debt.md)-to-[Income](../i/income.md) Ratio would be:
 
-\[ \text{Debt-to-[Income](../i/income.md) Ratio} = \frac{3000}{6000} = 0.50 \ or\ 50\% \]
+\[ \text{Debt-to-Income Ratio} = \frac{3000}{6000} = 0.50 \text{ or } 50\% \]
 
 ### Acceptable Limits
 

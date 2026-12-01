@@ -11,7 +11,11 @@
 Determining [intrinsic value](../i/intrinsic_value.md) is the cornerstone of [value investing](../v/value_investing.md). There are numerous methods to calculate [intrinsic value](../i/intrinsic_value.md), but Discounted [Cash Flow](../c/cash_flow.md) (DCF) analysis is one of the most prominent. DCF involves estimating the future free cash flows (FCFs) a company [will](../w/will.md) generate and [discounting](../d/discounting.md) them back to their [present value](../p/present_value.md) using an appropriate [discount rate](../d/discount_rate.md), typically the company's [weighted average](../w/weighted_average.md) [cost of capital](../c/cost_of_capital.md) (WACC).
 
 #### DCF Formula
-\[ \text{[Intrinsic Value](../i/intrinsic_value.md)} = \sum \frac{FCF_t}{(1 + r)^t} \]
+<!-- formula-chart: discounted-cash-flow-value -->
+
+\[ V=\sum_{t=1}^{n}\frac{CF_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" inputs='{"valuationTerminalValue":0}' %}
 Where:
 - \( FCF_t \) = Free [cash flow](../c/cash_flow.md) in year \( t \)
 - \( r \) = [Discount rate](../d/discount_rate.md) (WACC)

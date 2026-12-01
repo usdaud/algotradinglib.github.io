@@ -11,7 +11,9 @@ A forward price is the price at which an [asset](../a/asset.md) is agreed to be 
 ## Calculation of Forward Price
 
 The forward price (F) is calculated based on the [spot price](../s/spot_price.md) (S) of the [underlying asset](../u/underlying_asset.md), the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md) (r), and the time to [maturity](../m/maturity.md) (T). The formula can be expressed as:
-\[ F = S \times e^{rT} \]
+<!-- formula-inputs: {"inputs":{"S":100,"r":0.05,"T":1}} -->
+
+\[ F=S\cdot e^{r\cdot T} \]
 Here’s what each component represents:
 
 - **S**: The current [spot price](../s/spot_price.md) of the [asset](../a/asset.md)
@@ -22,7 +24,7 @@ Here’s what each component represents:
 ### Example
 
 Suppose the current [spot price](../s/spot_price.md) of an [asset](../a/asset.md) is $100, the [risk](../r/risk.md)-free rate is 5% per year, and the time to [maturity](../m/maturity.md) is 1 year. The forward price can be calculated as:
-\[ F = 100 \times e^{0.05 \times 1} \approx 100 \times 1.05127 = 105.13 \]
+\[ F = 100 \times e^{0.05 \times 1} \approx 105.13 \]
 Thus, the forward price for the [asset](../a/asset.md) one year from now would be approximately $105.13.
 
 ## Factors Influencing Forward Price

@@ -39,10 +39,11 @@ Traders can employ Z-tests as part of their [risk management](../r/risk_manageme
 ### 1. Define the Hypothesis
 
 Formulate the null (\(H_0\)) and alternative (\(H_A\)) hypotheses.
-\[
-H_0: \mu_1 - \mu_2 = 0 \\
-H_A: \mu_1 - \mu_2 \neq 0
-\]
+<!-- formula-chart: normal-test-p-value -->
+
+\[ H_0:\mu_1-\mu_2=0,\qquad H_A:\mu_1-\mu_2\ne0,\qquad p=2[1-\Phi(|z|)] \]
+
+{% include formula_chart.html id="normal-test-p-value" %}
 
 ### 2. Collect Data
 

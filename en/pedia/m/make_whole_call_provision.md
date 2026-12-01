@@ -17,7 +17,11 @@ The calculation of the make-whole amount involves several components and typical
 
 The formula for calculating the make-whole amount can typically be expressed as:
 
-\[ \text{Make-Whole Amount} = \left( \sum \frac{\text{Coupon Payment}}{(1 + \text{[Discount Rate](../d/discount_rate.md)})^t} \right) + \frac{\text{[Principal](../p/principal.md)}}{(1 + \text{[Discount Rate](../d/discount_rate.md)})^T} \]
+<!-- formula-chart: discounted-cash-flow-value -->
+
+\[ \text{Make-Whole Amount} = \left( \sum \frac{\text{Coupon Payment}}{(1 + \text{Discount Rate})^t} \right) + \frac{\text{Principal}}{(1 + \text{Discount Rate})^T} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" %}
 
 Where:
 - Coupon [Payment](../p/payment.md) = Periodic [interest](../i/interest.md) payments

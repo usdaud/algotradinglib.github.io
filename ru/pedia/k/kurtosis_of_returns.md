@@ -14,7 +14,16 @@
 
 Эксцесс набора данных рассчитывается с использованием четвертого центрального момента, деленного на квадрат дисперсии, обычно стандартизированного путем вычитания 3 — эксцесса нормального распределения:
 
-\[ \text{Эксцесс} = \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum_{i=1}^{n} \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n-1)^2}{(n-2)(n-3)} \]
+<!-- formula-chart: RollingSampleKurtosis -->
+
+\[
+G_2 = \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum_{i=1}^{n} \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n-1)^2}{(n-2)(n-3)}
+\]
+
+Здесь \(G_2\) — скорректированный эксцесс, а \(s\) рассчитывается со знаменателем \(n-1\). Каждая точка графика использует окно дневных доходностей BTC/USD. [Документация SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kurtosis.html)
+
+{% include indicator_chart.html id="RollingSampleKurtosis" %}
+
 
 Где:
 

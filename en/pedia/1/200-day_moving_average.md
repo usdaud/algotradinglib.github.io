@@ -2,9 +2,12 @@
 
 In the realm of [algorithmic trading](../a/algorithmic_trading.md) and [technical analysis](../t/technical_analysis.md), the 200-day moving average (200-DMA) stands out as one of the most widely observed indicators. It is known for its [utility](../u/utility.md) in assessing the general [trend](../t/trend.md) of the [market](../m/market.md) over a long period. The 200-DMA is calculated by averaging the closing prices of a [security](../s/security.md) for the past 200 days. This simple yet powerful [indicator](../i/indicator.md) helps traders and investors identify long-term trends and potential reversals.
 
+{% include indicator_chart.html id="sma" length="200" %}
+
 ## Calculation of the 200-Day Moving Average
 
 The calculation of the 200-day moving average is straightforward:
+<!-- formula-chart: sma -->
 \[
 \text{200-DMA} = \frac{P_1 + P_2 + \ldots + P_{200}}{200}
 \]

@@ -6,7 +6,7 @@ Long Short-Term Memory (LSTM) [neural networks](../n/neural_networks_in_trading.
 
 The LSTM architecture is designed specifically to avoid the long-term dependency problem faced by traditional RNNs. LSTMs introduce a unique structure known as memory cells, which are responsible for maintaining the cell state over time. Each memory cell consists of several key components:
 
-1. **Cell State ($C_t$)**: It is the main component that carries information across the network over [multiple](../m/multiple.md) timesteps. The cell state can be adjusted by various gates to retain or discard information.
+1. **Cell State ($c_t$)**: It is the main component that carries information across the network over [multiple](../m/multiple.md) timesteps. The cell state can be adjusted by various gates to retain or discard information.
 
 2. **Hidden State ($h_t$)**: It serves as a means to provide an output at each timestep and is also passed to the next timestep.
 
@@ -23,37 +23,42 @@ The gates are typically activated using sigmoid functions, whereas the cell stat
 The LSTM functionality can be broken down as follows for a given timestep $t$:
 
 1. **Forget Gate Activation**:
- \[
- f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)
- \]
- > The forget gate decides what information to discard from the cell state ($C_{t-1}$). Here, $W_f$ is the weight matrix, $h_{t-1}$ is the previous hidden state, $x_t$ is the current input, and $b_f$ is the bias vector.
+<!-- formula-chart: scalar-lstm-cell -->
+
+\[ f_t=\sigma(W_f x_t+U_f h_{t-1}+b_f) \]
+
+{% include formula_chart.html id="scalar-lstm-cell" %}
+
+The calculator shows the scalar version. For several units, \(\odot\) multiplies matching components. Each row uses an input coefficient from \(W\), a recurrent coefficient from \(U\), and a bias. [Deep Learning, chapter 10](https://www.deeplearningbook.org/contents/rnn.html)
+
+ > The forget gate decides what information to discard from the cell state ($c_{t-1}$). Here, $W_f$ is the input weight matrix, $U_f$ is the recurrent weight matrix, $h_{t-1}$ is the previous hidden state, $x_t$ is the current input, and $b_f$ is the bias vector.
 
 2. **Input Gate Activation and Candidate Cell State**:
- \[
- i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i)
- \]
+<!-- formula-chart: scalar-lstm-cell -->
+
+\[ i_t=\sigma(W_i x_t+U_i h_{t-1}+b_i) \]
  > The input gate determines what new information to store in the cell state.
 
- \[
- \tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)
- \]
- > The candidate cell state $\tilde{C}_t$ is formed using the tanh function.
+<!-- formula-chart: scalar-lstm-cell -->
+
+\[ \widetilde c_t=\tanh(W_c x_t+U_c h_{t-1}+b_c) \]
+ > The candidate cell state $\widetilde c_t$ is formed using the tanh function.
 
 3. **Cell State Update**:
- \[
- C_t = f_t * C_{t-1} + i_t * \tilde{C}_t
- \]
- > The cell state $C_t$ undergoes updates based on the forget gate and input gate activations.
+<!-- formula-chart: scalar-lstm-cell -->
+
+\[ c_t=f_t\odot c_{t-1}+i_t\odot\widetilde c_t \]
+ > The cell state $c_t$ undergoes updates based on the forget gate and input gate activations.
 
 4. **Output Gate Activation and Hidden State Update**:
- \[
- o_t = \sigma(W_o \cdot [h_{t-1}, x_t] + b_o)
- \]
+<!-- formula-chart: scalar-lstm-cell -->
+
+\[ o_t=\sigma(W_o x_t+U_o h_{t-1}+b_o) \]
  > The output gate decides the output from the current cell state.
 
- \[
- h_t = o_t * \tanh(C_t)
- \]
+<!-- formula-chart: scalar-lstm-cell -->
+
+\[ h_t=o_t\odot\tanh(c_t) \]
  > The hidden state $h_t$ is updated and forms the output for the current timestep.
 
 This series of operations ensures that relevant information can be retained over long sequences, addressing the problem of vanishing gradients found in traditional RNNs.

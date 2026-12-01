@@ -28,8 +28,10 @@ The model divides the time to expiration into N discrete time steps. At each ste
 
 The up and down factors are given by:
 
-\[ u = e^{\sigma \sqrt{\[Delta](../d/delta.md) t}} \]
-\[ d = e^{-\sigma \sqrt{\[Delta](../d/delta.md) t}} \]
+<!-- formula-chart: binomial-options -->
+\[ u = e^{\sigma \cdot \sqrt{\[Delta](../d/delta.md) t}} \]
+<!-- formula-chart: binomial-options -->
+\[ d = e^{-\sigma \cdot \sqrt{\[Delta](../d/delta.md) t}} \]
 
 where:
 - \( \sigma \) is the [volatility](../v/volatility.md) of the [underlying asset](../u/underlying_asset.md).
@@ -39,7 +41,8 @@ where:
 
 The [risk](../r/risk.md)-[neutral](../n/neutral.md) probability (\( p \)) helps in defining the probability of the [asset](../a/asset.md) price moving up in the binomial tree. This probability is determined in a way that eliminates [arbitrage opportunities](../a/arbitrage_opportunities.md) and ensures that the [expected return](../e/expected_return.md) of the [asset](../a/asset.md) matches the [risk](../r/risk.md)-free rate. It is given by:
 
-\[ p = \frac{e^{r \[Delta](../d/delta.md) t} - d}{u - d} \]
+<!-- formula-chart: binomial-options -->
+\[ p = \frac{e^{r \cdot \[Delta](../d/delta.md) t} - d}{u - d} \]
 
 where:
 - \( r \) is the [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md).
@@ -51,6 +54,7 @@ The binomial tree consists of nodes representing possible [asset](../a/asset.md)
 
 The price at a node \( (i, j) \) is given by:
 
+<!-- formula-chart: binomial-options -->
 \[ S_{ij} = S_0 \cdot u^j \cdot d^{(i-j)} \]
 
 where \( i \) is the time step and \( j \) is the number of up movements.
@@ -62,7 +66,8 @@ where \( i \) is the time step and \( j \) is the number of up movements.
 
 The [value](../v/value.md) at a node \( (i, j) \) is:
 
-\[ V_{ij} = e^{-r \[Delta](../d/delta.md) t} [p \cdot V_{i+1,j+1} + (1-p) \cdot V_{i+1,j}] \]
+<!-- formula-chart: binomial-options -->
+\[ V_{ij} = e^{-r \cdot \[Delta](../d/delta.md) t} [p \cdot V_{i+1,j+1} + (1-p) \cdot V_{i+1,j}] \]
 
 ### American Options
 
@@ -97,12 +102,18 @@ Suppose we wish to price a European [call option](../c/call_option.md) with the 
 
 First, we calculate the up and down factors and the [risk](../r/risk.md)-[neutral](../n/neutral.md) probability:
 
+<!-- formula-chart: binomial-options -->
 \[ \[Delta](../d/delta.md) t = \frac{1}{3} \]
-\[ u = e^{0.2 \sqrt{\frac{1}{3}}} \approx 1.1224 \]
-\[ d = e^{-0.2 \sqrt{\frac{1}{3}}} \approx 0.8912 \]
-\[ p = \frac{e^{0.05 \cdot \frac{1}{3}} - 0.8912}{1.1224 - 0.8912} \approx 0.5438 \]
+<!-- formula-chart: binomial-options -->
+\[ u = e^{0.2 \cdot \sqrt{\frac{1}{3}}} \approx 1.1224 \]
+<!-- formula-chart: binomial-options -->
+\[ d = e^{-0.2 \cdot \sqrt{\frac{1}{3}}} \approx 0.8909 \]
+<!-- formula-chart: binomial-options -->
+\[ p = \frac{e^{0.05 \cdot \frac{1}{3}} - 0.89094725}{1.12240090 - 0.89094725} \approx 0.5438 \]
 
-Next, we construct the binomial tree and calculate the option values through backward induction.
+Backward induction gives a European call value of $11.04387 for a stock that pays no dividends.
+
+{% include formula_chart.html id="binomial-options" inputs='{"volatility":20}' %}
 
 ## Conclusion
 

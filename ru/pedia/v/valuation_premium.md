@@ -20,7 +20,11 @@
 
 Анализ DCF включает прогнозирование будущих денежных потоков компании и дисконтирование их до текущей стоимости с использованием ставки дисконтирования. Формула для DCF:
 
-\[ \text{Внутренняя стоимость} = \sum \left( \frac{\text{Денежный поток}_t}{(1 + r)^t} \right) \]
+<!-- formula-chart: discounted-cash-flow-value -->
+
+\[ V=\sum_{t=1}^n\frac{CF_t}{(1+r)^t} \]
+
+{% include formula_chart.html id="discounted-cash-flow-value" inputs='{"valuationTerminalValue":0}' %}
 
 Где:
 - \( \text{Денежный поток}_t \) — ожидаемый денежный поток в момент времени \( t \).

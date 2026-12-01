@@ -61,9 +61,9 @@ The frequency at which [compounding](../c/compounding.md) occurs significantly i
 
 - **Annually**: \( \left(1 + \frac{0.10}{1}\right)^1 - 1 = 10.00\%\)
 - **Semi-Annually**: \( \left(1 + \frac{0.10}{2}\right)^2 - 1 = 10.25\%\)
-- **Quarterly**: \( \left(1 + \frac{0.10}{4}\right)^4 - 1 = 10.38\%\)
-- **Monthly**: \( \left(1 + \frac{0.10}{12}\right)^{12} - 1 = 10.47\%\)
-- **Daily**: \( \left(1 + \frac{0.10}{365}\right)^{365} - 1 = 10.52\%\)
+- **Quarterly**: \( \left(1 + \frac{0.10}{4}\right)^4 - 1 \approx 10.38\%\)
+- **Monthly**: \( \left(1 + \frac{0.10}{12}\right)^{12} - 1 \approx 10.47\%\)
+- **Daily**: \( \left(1 + \frac{0.10}{365}\right)^{365} - 1 \approx 10.52\%\)
 
 This demonstrates the powerful effect of more frequent [compounding](../c/compounding.md), highlighting why investors and traders need to be cognizant of the [compounding](../c/compounding.md) frequency when assessing potential investments.
 

@@ -23,7 +23,12 @@ In [algorithmic trading](../a/algorithmic_trading.md), the Information Coefficie
 
 Mathematically, the Information Coefficient is the Pearson [correlation coefficient](../c/correlation_coefficient.md) between the predicted returns (\(P\)) and the actual returns (\(A\)). The formula for calculating IC is given by:
 
-\[ IC = \frac{\text{Cov}(P, A)}{\sigma_P \sigma_A} \]
+<!-- formula-chart: information-coefficient-sample -->
+\[ \operatorname{IC}=\frac{\operatorname{Cov}(P,A)}{\sigma_P\sigma_A} \]
+
+Each row of the worked example contains a predicted return and the realized return for the same observation. The example uses the five pairs given below.
+
+{% include formula_chart.html id="information-coefficient-sample" model="paired-sample-statistics" inputs='{"pairedObservations":[[0.02,0.025],[0.015,0.02],[0.03,0.027],[0.01,0.012],[0.025,0.022]]}' %}
 
 Where:
 - \( \text{Cov}(P, A) \) is the [covariance](../c/covariance.md) between the predicted returns \(P\) and the actual returns \(A\).
@@ -48,37 +53,50 @@ Assume we have a series of predicted returns and the corresponding actual return
 
 1. **Calculate the Mean of Predicted and Actual Returns:**
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \bar{P} = \frac{0.02 + 0.015 + 0.03 + 0.01 + 0.025}{5} = 0.02 \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \bar{A} = \frac{0.025 + 0.02 + 0.027 + 0.012 + 0.022}{5} = 0.0212 \]
 
 2. **Calculate the [Covariance](../c/covariance.md):**
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \text{Cov}(P, A) = \frac{\sum_{i=1}^{5} (P_i - \bar{P})(A_i - \bar{A})}{n-1} \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \text{Cov}(P, A) = \frac{(0.02 - 0.02)(0.025 - 0.0212) + (0.015 - 0.02)(0.02 - 0.0212) + (0.03 - 0.02)(0.027 - 0.0212) + (0.01 - 0.02)(0.012 - 0.0212) + (0.025 - 0.02)(0.022 - 0.0212)}{4} \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \text{Cov}(P, A) = \frac{0 + (-0.005 \times -0.0012) + 0.01 \times 0.0058 + (-0.01 \times -0.0092) + 0.005 \times 0.0008}{4} \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \text{Cov}(P, A) = \frac{0 + 0.000006 + 0.000058 + 0.000092 + 0.000004}{4} = 0.00004 \]
 
 3. **Calculate the Standard Deviations:**
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \sigma_P = \sqrt{\frac{\sum_{i=1}^{5} (P_i - \bar{P})^2}{n-1}} \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \sigma_P = \sqrt{\frac{(0 + 0.005^2 + 0.01^2 + (-0.01)^2 + 0.005^2)}{4}} \]
 
-\[ \sigma_P = \sqrt{\frac{0 + 0.000025 + 0.0001 + 0.0001 + 0.000025}{4}} = \sqrt{0.0000625} = 0.0079 \]
+<!-- formula-chart: information-coefficient-sample -->
+\[ \sigma_P = \sqrt{\frac{0 + 0.000025 + 0.0001 + 0.0001 + 0.000025}{4}} = \sqrt{0.0000625} \approx 0.0079 \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \sigma_A = \sqrt{\frac{\sum_{i=1}^{5} (A_i - \bar{A})^2}{n-1}} \]
 
+<!-- formula-chart: information-coefficient-sample -->
 \[ \sigma_A = \sqrt{\frac{(0.025 - 0.0212)^2 + (0.02 - 0.0212)^2 + (0.027 - 0.0212)^2 + (0.012 - 0.0212)^2 + (0.022 - 0.0212)^2}{4}} \]
 
-\[ \sigma_A = \sqrt{\frac{0.00001444 + 0.00000144 + 0.00003364 + 0.00008464 + 0.00000064}{4}} = \sqrt{0.00003375} = 0.0058 \]
+<!-- formula-chart: information-coefficient-sample -->
+\[ \sigma_A = \sqrt{\frac{0.00001444 + 0.00000144 + 0.00003364 + 0.00008464 + 0.00000064}{4}} = \sqrt{0.0000337} \approx 0.0058 \]
 
 4. **Calculate the Information Coefficient:**
 
-\[ IC = \frac{\text{Cov}(P, A)}{\sigma_P \sigma_A} = \frac{0.00004}{0.0079 \times 0.0058} = \frac{0.00004}{0.00004582} \approx 0.87 \]
+<!-- formula-chart: information-coefficient-sample -->
+\[ IC = \frac{\text{Cov}(P, A)}{\sigma_P \sigma_A} = \frac{0.00004}{\sqrt{0.0000625} \cdot \sqrt{0.0000337}} \approx 0.87 \]
 
 ## Interpretation of the Information Coefficient
 

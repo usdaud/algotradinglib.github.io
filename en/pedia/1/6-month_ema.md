@@ -2,6 +2,8 @@
 
 The 6-Month Exponential Moving Average (EMA) is a popular technical [indicator](../i/indicator.md) used by traders and analysts in the [financial markets](../f/financial_market.md), particularly in [algorithmic trading](../a/algorithmic_trading.md). This [indicator](../i/indicator.md) helps to smooth out price data to identify trends more clearly by giving greater weight to more recent prices. In this detailed analysis, we [will](../w/will.md) explore the concept, calculation, applications, advantages, and limitations of the 6-Month EMA, along with its role in [algorithmic trading](../a/algorithmic_trading.md) strategies.
 
+{% include indicator_chart.html id="ema" length="180" %}
+
 ### Concept and Importance
 
 The 6-Month EMA is a type of moving average that places more significance on the latest price data compared to a simple moving average (SMA), which treats all price points equally. The core idea behind the EMA is that recent data is more relevant than older data, and thus, it should have a greater impact on the average. The "6-Month" part of the term signifies that the calculation considers the price data from the past six months.
@@ -25,6 +27,7 @@ The calculation of the 6-Month EMA involves several steps, starting with the cal
  The initial EMA is usually the simple moving average (SMA) over the first 180 days.
 
 3. **Apply the Recursive Formula:**
+ <!-- formula-chart: ema -->
  \[
  \text{EMA}_{\text{today}} = (\text{Price}_{\text{today}} \times \text{[Multiplier](../m/multiplier.md)}) + (\text{EMA}_{\text{yesterday}} \times (1 - \text{[Multiplier](../m/multiplier.md)}))
  \]

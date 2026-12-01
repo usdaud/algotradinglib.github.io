@@ -12,24 +12,26 @@ Several statistical and financial metrics are employed in outperformance analysi
 
 ### Alpha
 
-[Alpha](../a/alpha.md) represents the [excess return](../e/excess_return.md) of an investment relative to the [return](../r/return.md) of a [benchmark](../b/benchmark.md) [index](../i/index_instrument.md). It is a measure of [active return](../a/active_return.md) on an investment, and a positive [alpha](../a/alpha.md) indicates that the [trading strategy](../t/trading_strategy.md) has provided returns that exceed the [benchmark](../b/benchmark.md).
+[Alpha](../a/alpha.md) compares an investment’s realized return with the return implied by its exposure to a benchmark. A positive Jensen’s alpha means its realized return exceeded the CAPM prediction for that period.
 
-```math
-\[alpha](../a/alpha.md) = R_i - (R_f + \[beta](../b/beta.md) \times (R_m - R_f))
-```
+
+<!-- formula-inputs: {"inputs":{"R_i":0.12,"R_f":0.03,"β":1.2,"R_m":0.09},"result_format":"percent"} -->
+\[ \alpha=R_i-(R_f+\beta\cdot(R_m-R_f)) \]
+
 Where:
 - \(R_i\) is the [return](../r/return.md) of the investment.
 - \(R_f\) is the [risk](../r/risk.md)-free rate.
-- \(\[beta](../b/beta.md)\) is the investment’s [beta](../b/beta.md), which measures the sensitivity of the investment to movements in the [benchmark](../b/benchmark.md).
+- \(\beta\) is the investment’s [beta](../b/beta.md), which measures the sensitivity of the investment to movements in the [benchmark](../b/benchmark.md).
 - \(R_m\) is the [return](../r/return.md) of the [benchmark](../b/benchmark.md) [index](../i/index_instrument.md).
 
 ### Sharpe Ratio
 
 The [Sharpe Ratio](../s/sharpe_ratio.md) measures the performance of an investment compared to a [risk-free asset](../r/risk-free_asset.md), considering the [volatility](../v/volatility.md). It is used to understand the [return](../r/return.md) of an investment per unit of [risk](../r/risk.md).
 
-```math
-S = \frac{R_p - R_f}{\sigma_p}
-```
+
+<!-- formula-inputs: {"inputs":{"R_p":0.12,"R_f":0.03,"σ_p":0.2}} -->
+\[ S=\frac{R_p-R_f}{\sigma_p} \]
+
 Where:
 - \(R_p\) is the [return](../r/return.md) of the portfolio.
 - \(R_f\) is the [risk](../r/risk.md)-free rate.
@@ -39,9 +41,10 @@ Where:
 
 The [Information Ratio](../i/information_ratio.md) measures the ability of an investment [portfolio manager](../p/portfolio_manager.md) to generate excess returns relative to a [benchmark](../b/benchmark.md) and the consistency of the [portfolio manager](../p/portfolio_manager.md).
 
-```math
-IR = \frac{R_i - R_b}{\sigma_e}
-```
+
+<!-- formula-inputs: {"inputs":{"R_i":0.12,"R_b":0.09,"σ_e":0.05}} -->
+\[ \mathrm{IR}=\frac{R_i-R_b}{\sigma_e} \]
+
 Where:
 - \(R_i\) is the [return](../r/return.md) of the investment.
 - \(R_b\) is the [return](../r/return.md) of the [benchmark](../b/benchmark.md).
@@ -49,14 +52,17 @@ Where:
 
 ### Beta
 
-[Beta](../b/beta.md) measures the [volatility](../v/volatility.md) of an investment or portfolio compared to the overall [market](../m/market.md). A [beta](../b/beta.md) greater than 1 indicates higher [volatility](../v/volatility.md) than the [market](../m/market.md), while a [beta](../b/beta.md) less than 1 indicates less [volatility](../v/volatility.md).
+[Beta](../b/beta.md) is the slope of the regression of investment returns on benchmark returns. A beta above one means the fitted return moves more than one percentage point for a one-point move in the benchmark. Total investment volatility also depends on the residual returns.
 
-```math
-\[beta](../b/beta.md) = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)}
-```
+
+<!-- formula-chart: RollingBeta -->
+\[ \beta=\frac{\operatorname{Cov}(R_i,R_m)}{\operatorname{Var}(R_m)} \]
+
 Where:
 - \(\text{Cov}(R_i, R_m)\) is the [covariance](../c/covariance.md) of the investment [return](../r/return.md) and the [benchmark](../b/benchmark.md) [return](../r/return.md).
 - \(\text{Var}(R_m)\) is the variance of the [benchmark](../b/benchmark.md) [return](../r/return.md).
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 ## Techniques for Outperformance Analysis
 

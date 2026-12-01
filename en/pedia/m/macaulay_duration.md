@@ -6,6 +6,8 @@ Macaulay [Duration](../d/duration.md) is a well-established metric in [bond port
 
 Macaulay [Duration](../d/duration.md) is calculated by taking the present values of the [bond](../b/bond.md)'s future cash flows, weighing these present values by the times at which they are received, and then summing and averaging them. The formula for Macaulay [Duration](../d/duration.md) is:
 
+<!-- formula-chart: cash-flow-bond -->
+
 \[ D = \frac{\sum_{t=1}^{n} \frac{t \cdot C_t}{(1 + y)^t}}{\sum_{t=1}^{n} \frac{C_t}{(1 + y)^t}} \]
 
 Where:
@@ -41,38 +43,19 @@ In [portfolio optimization](../p/portfolio_optimization.md), utilizing Macaulay 
 
 ## Calculation Example
 
-Imagine a [bond](../b/bond.md) with the following cash flows, yielding 5%:
+A four-year bond pays $100 at the end of each year and repays $1,000 with the final coupon. The annual yield is 5%.
 
-| Year | [Cash Flow](../c/cash_flow.md) |
-| ---- | --------- |
-| 1 | $100 |
-| 2 | $100 |
-| 3 | $100 |
-| 4 | $1100 |
+<!-- formula-chart: cash-flow-bond -->
 
-First, we determine the [present value](../p/present_value.md) of each [cash flow](../c/cash_flow.md):
+\[ P=\frac{100}{1.05}+\frac{100}{1.05^2}+\frac{100}{1.05^3}+\frac{1100}{1.05^4}\approx1\,177.30 \]
 
-\[ \sum_{t=1}^{n} \frac{C_t}{(1 + y)^t} \]
+<!-- formula-chart: cash-flow-bond -->
 
-\[ = \frac{100}{(1 + 0.05)^1} + \frac{100}{(1 + 0.05)^2} + \frac{100}{(1 + 0.05)^3} + \frac{1100}{(1 + 0.05)^4} \]
+\[ D_{\mathrm M}=\frac{\sum_{t=1}^{4}t\cdot CF_t/1.05^t}{P}\approx3.52985 \]
 
-\[ = 95.24 + 90.70 + 86.39 + 902.77 \]
+The price is about $1,177.30 and the Macaulay duration is about 3.52985 years. The computation uses unrounded present values.
 
-\[ = 1175.10 \]
-
-Then, we calculate the [weighted](../w/weighted.md) time of each [cash flow](../c/cash_flow.md):
-
-\[ D = \frac{\sum_{t=1}^{n} \frac{t \cdot C_t}{(1 + y)^t}}{\sum_{t=1}^{n} \frac{C_t}{(1 + y)^t}} \]
-
-\[ = \frac{ \frac{1 \cdot 100}{(1 + 0.05)^1} + \frac{2 \cdot 100}{(1 + 0.05)^2} + \frac{3 \cdot 100}{(1 + 0.05)^3} + \frac{4 \cdot 1100}{(1 + 0.05)^4} } {1175.10} \]
-
-\[ = \frac{95.24 + 181.41 + 259.17 + 3611.10}{1175.10} \]
-
-\[ = \frac{4146.92}{1175.10} \]
-
-\[ = 3.53 \text{ years} \]
-
-Thus, the [bond](../b/bond.md)'s Macaulay [Duration](../d/duration.md) is approximately 3.53 years.
+{% include formula_chart.html id="cash-flow-bond" inputs='{"bondCashFlows":[100,100,100,1100],"bondYield":5}' %}
 
 ## Limitations of Macaulay Duration
 
@@ -88,7 +71,9 @@ To better understand [duration](../d/duration.md) in varied [market](../m/market
 
 [Modified Duration](../m/modified_duration.md) adjusts Macaulay [Duration](../d/duration.md) by considering changes in [yield](../y/yield.md), providing a more accurate representation of [bond](../b/bond.md) [price sensitivity](../p/price_sensitivity.md) to [interest rate](../i/interest_rate.md) changes:
 
-\[ \text{[Modified Duration](../m/modified_duration.md)} = \frac{ \text{Macaulay [Duration](../d/duration.md)} }{ 1 + \frac{ y }{ c } } \]
+<!-- formula-chart: cash-flow-bond -->
+
+\[ D_{\mathrm{mod}}=\frac{D_{\mathrm M}}{1+y/m} \]
 
 Where \( c \) is the number of [compounding](../c/compounding.md) periods per year.
 
@@ -96,7 +81,11 @@ Where \( c \) is the number of [compounding](../c/compounding.md) periods per ye
 
 [Effective Duration](../e/effective_duration.md) is used for bonds with embedded [options](../o/options.md), [accounting](../a/accounting.md) for changes in [cash flow](../c/cash_flow.md) patterns due to [interest rate](../i/interest_rate.md) movements:
 
-\[ \text{[Effective Duration](../e/effective_duration.md)} = \frac{ P_{\text{down}} - P_{\text{up}}}{ 2 \cdot P_0 \cdot (\[Delta](../d/delta.md) y)} \]
+<!-- formula-chart: effective-bond-risk -->
+
+\[ D_{\mathrm{eff}}=\frac{P_{-}-P_{+}}{2\cdot P_0\cdot \Delta y} \]
+
+{% include formula_chart.html id="effective-bond-risk" inputs='{"bondBasePrice":100,"bondLowerYieldPrice":104,"bondHigherYieldPrice":96,"bondYieldShock":100}' %}
 
 Where:
 - \( P_{\text{down}} \) is the [bond](../b/bond.md) price if [yield](../y/yield.md) decreases

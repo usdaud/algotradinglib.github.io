@@ -28,9 +28,14 @@ X-[Volume Analysis](../v/volume_analysis.md) is an advanced technique used in [a
  OBV is a [momentum](../m/momentum.md) [indicator](../i/indicator.md) that measures buying and selling pressure as a cumulative [indicator](../i/indicator.md), adding [volume](../v/volume.md) on up days and subtracting [volume](../v/volume.md) on down days. It helps in identifying potential [breakout](../b/breakout.md) points by examining divergences between the OBV and price.
 
  **Formula:**
+<!-- formula-chart: OnBalanceVolume -->
+
  \[
  OBV = OBV_{previous} + V
  \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
  \( OBV_{previous} \) is the previous period's OBV, and \( V \) is the current period's [volume](../v/volume.md). When the closing price is above the prior close, [volume](../v/volume.md) is added. If the close is below the prior close, the [volume](../v/volume.md) is subtracted.
 
 3. **Accumulation/[Distribution](../d/distribution.md) Line (A/D Line):**
@@ -43,35 +48,46 @@ X-[Volume Analysis](../v/volume_analysis.md) is an advanced technique used in [a
  \[
  MFV = MFM \times [Volume](../v/volume.md)
  \]
- \[
- A/D = A/D_{previous} + MFV
- \]
+<!-- formula-chart: AccumulationDistributionLine -->
+
+\[ \mathrm{ADL}_t=\mathrm{ADL}_{t-1}+m_tV_t,\qquad m_t=\frac{2C_t-H_t-L_t}{H_t-L_t} \]
+
+{% include indicator_chart.html id="AccumulationDistributionLine" %}
  Where \( MFM \) is the [Money Flow](../m/money_flow.md) [Multiplier](../m/multiplier.md) and \( MFV \) is the [Money Flow](../m/money_flow.md) [Volume](../v/volume.md).
 
 4. **Chaikin [Money Flow](../m/money_flow.md) (CMF):**
  CMF is an [indicator](../i/indicator.md) developed by Marc Chaikin that measures the [volume](../v/volume.md) flow over a specified period and helps in identifying buying and selling pressure. It examines the closing price to define the powerful shifts in [market](../m/market.md) [momentum](../m/momentum.md).
 
  **Formula:**
- \[
- CMF = \frac{ \sum_{i=1}^{n} (MFM \times Volume_i) }{ \sum_{i=1}^{n} Volume_i }
- \]
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF}_t=\frac{\sum_{i=t-n+1}^{t}m_i V_i}{\sum_{i=t-n+1}^{t}V_i} \]
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 5. **[Klinger Oscillator](../k/klinger_oscillator.md):**
  The [Klinger Volume Oscillator](../k/klinger_volume_oscillator.md) uses high, low, close prices and [volume](../v/volume.md) to create a [momentum](../m/momentum.md) [oscillator](../o/oscillator.md) that is effective for identifying long-term [money flow](../m/money_flow.md) trends. It aims to forecast price reversals by comparing the [volume](../v/volume.md) moving through a [security](../s/security.md) to its price movement.
 
  **Formula:**
- \[
- KO = EMA_{34}(Vforce) - EMA_{55}(Vforce)
- \]
- Where \( Vforce \) is the difference between the [volume](../v/volume.md) on an up day and the [volume](../v/volume.md) on a down day, adjusted over a specific period.
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{KVO}_t=\operatorname{EMA}_{34}(\mathrm{VF})_t-\operatorname{EMA}_{55}(\mathrm{VF})_t \]
+
+\(V_t\) is candle volume, \(\mathrm{DM}_t=H_t-L_t\) is its range, and \(\mathrm{CM}_t\) is the cumulative range. \(T_t\) follows the change in \(H_t+L_t+C_t\), keeping its previous value on ties. [Volume force definition](../k/klinger_volume_oscillator.md)
+
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{VF}_t=100\cdot V_t\cdot\left|2\cdot\frac{\mathrm{DM}_t}{\mathrm{CM}_t}-1\right|\cdot T_t \]
+
+{% include indicator_chart.html id="KlingerRangeVolume" %}
 
 6. **[Volume](../v/volume.md) Price [Trend](../t/trend.md) (VPT):**
  VPT assists in confirming the price [trend](../t/trend.md) directions and strength by adding or subtracting a proportion of the [volume](../v/volume.md) for up days or down days.
 
  **Formula:**
- \[
- VPT = VPT_{previous} + \frac{[Close - Close_{previous}]}{Close_{previous}} \times [Volume](../v/volume.md)
- \]
+<!-- formula-chart: PriceVolumeTrend -->
+
+\[ \mathrm{VPT}_t=\mathrm{VPT}_{t-1}+V_t\left(\frac{C_t}{C_{t-1}}-1\right) \]
+
+{% include indicator_chart.html id="PriceVolumeTrend" %}
 
 7. **Relative [Volume](../v/volume.md) (RVOL):**
  Relative [Volume](../v/volume.md), or RVOL, compares the current trading [volume](../v/volume.md) against the average [volume](../v/volume.md) for the same period in previous sessions. It provides a sense of how today's [volume](../v/volume.md) stands in relation to historical norms.

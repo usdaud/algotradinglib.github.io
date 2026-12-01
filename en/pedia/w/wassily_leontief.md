@@ -20,7 +20,11 @@ Leontief's most significant contribution to [economics](../e/economics.md) is hi
 
 Mathematically, the Leontief production function can be expressed as:
 
-\[ X = AX + Y \]
+<!-- formula-chart: leontief-input-output -->
+
+\[ \boldsymbol X=A\boldsymbol X+\boldsymbol Y \]
+
+{% include formula_chart.html id="leontief-input-output" %}
 
 Where:
 - \(X\) represents the vector of total outputs,
@@ -29,7 +33,9 @@ Where:
 
 This equation can be rearranged to find the output vector \(X\):
 
-\[ X = (I - A)^{-1} Y \]
+<!-- formula-chart: leontief-input-output -->
+
+\[ \boldsymbol X=(I-A)^{-1}\boldsymbol Y \]
 
 Where \(I\) represents the identity matrix. The inverse of the matrix \((I - A)\) is often called the Leontief inverse and shows how changes in final [demand](../d/demand.md) \(Y\) translate into changes in total output \(X\).
 

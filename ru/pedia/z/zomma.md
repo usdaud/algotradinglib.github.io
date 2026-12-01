@@ -32,9 +32,11 @@
 
 ### Расчет и Интерпретация
 - Зомма может быть представлена математически как:
- \[
- \text{Zomma} = \frac{\partial Gamma}{\partial \sigma}
- \]
+<!-- formula-chart: option-zomma -->
+
+\[ \operatorname{Zomma}=\frac{\partial\Gamma}{\partial\sigma}=\Gamma\frac{d_1d_2-1}{\sigma} \]
+
+{% include formula_chart.html id="option-zomma" %}
  где Gamma - это Гамма, а \(\sigma\) - волатильность базового актива.
 - Положительная Зомма указывает на то, что увеличение волатильности увеличит Гамму, в то время как отрицательная Зомма предполагает, что увеличение волатильности уменьшит Гамму.
 

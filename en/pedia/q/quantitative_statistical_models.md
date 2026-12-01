@@ -33,7 +33,12 @@ ARIMA models are particularly useful for capturing the [underlying](../u/underly
 
 [Linear regression](../l/linear_regression.md) models predict a dependent variable using one or more independent variables. The relationship is modeled through a linear equation:
 
+<!-- formula-chart: factor-linear-prediction -->
+
 \[ Y = \beta_0 + \beta_1X_1 + \beta_2X_2 +... + \beta_nX_n + \epsilon \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 - **Ordinary Least Squares (OLS)**: The most common method for estimating the coefficients, minimizing the sum of squared residuals.
 - **Application**: Applied to predict [asset](../a/asset.md) prices, returns based on [economic indicators](../e/economic_indicators.md), and factors affecting [market](../m/market.md) sentiments.
@@ -42,7 +47,11 @@ ARIMA models are particularly useful for capturing the [underlying](../u/underly
 
 [Logistic regression](../l/logistic_regression_in_trading.md) is used for predicting a binary outcome, typically modeled using a logistic function.
 
-\[ P(Y=1) = \frac{e^{\beta_0 + \beta_1X_1 + \beta_2X_2 +... + \beta_nX_n}}{1 + e^{\beta_0 + \beta_1X_1 + \beta_2X_2 +... + \beta_nX_n}} \]
+<!-- formula-chart: logistic-regression -->
+
+\[ p=P(Y=1\mid x)=\frac{1}{1+\exp(-\eta)},\qquad \eta=\beta_0+\sum_{j=1}^{m}\beta_j\cdot x_j \]
+
+{% include formula_chart.html id="logistic-regression" %}
 
 - **Application**: Commonly used in predicting [market](../m/market.md) movements (up/down), [credit](../c/credit.md) scoring, and [default risk](../d/default_risk.md) estimation.
 

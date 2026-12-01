@@ -44,7 +44,7 @@ Similarly, for [bond](../b/bond.md) allocation:
 A more sophisticated approach might use a non-linear function to represent a more gradual shift as the target date approaches. This could be modeled using exponential or logarithmic functions.
 
 For example, using an exponential decay function:
-\[ E(t) = E_0 \times e^{-\[lambda](../l/lambda.md) t} \]
+\[ E(t) = E_0 \times e^{-\lambda\cdot t} \]
 
 where \( \[lambda](../l/lambda.md) \) is the decay rate, which determines how quickly the shift from equities to bonds happens.
 

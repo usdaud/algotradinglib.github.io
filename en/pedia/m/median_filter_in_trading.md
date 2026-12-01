@@ -8,9 +8,11 @@ The [median](../m/median.md) filter is a non-linear digital filtering technique,
 
 2. **Mathematical Notation**: If the filter window size is `k`, then for each element `x[i]` in the [time series](../t/time_series.md) `X`, we consider the subset `X[i - (k-1)/2,..., i,..., i + (k-1)/2]`. The [median](../m/median.md) filter output `y[i]` is then:
 
- \[
- y[i] = \text{[median](../m/median.md)}(X[i - (k-1)/2], \ldots, X[i], \ldots, X[i + (k-1)/2])
- \]
+<!-- formula-chart: MedianPriceFilter -->
+
+\[ y_i=\operatorname{median}(X_{i-h},\ldots,X_i,\ldots,X_{i+h}),\qquad k=2h+1 \]
+
+{% include indicator_chart.html id="MedianPriceFilter" %}
 
 3. **Non-linearity**: Unlike linear filters, the [median](../m/median.md) filter does not weight the elements within the window in a proportional manner but selects the [median](../m/median.md) [value](../v/value.md). This property makes it particularly effective at preserving edges in time-series data, such as sharp price movements.
 

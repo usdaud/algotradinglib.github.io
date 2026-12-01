@@ -23,7 +23,9 @@ where:
 
 For a more precise calculation, the Fisher equation might also consider compounded [interest](../i/interest.md):
 
-\[ (1 + r) = \frac{(1 + i)}{(1 + \pi)} \]
+<!-- formula-inputs: {"inputs":{"i":0.06,"π":0.03},"result_format":"percent"} -->
+
+\[ r=\frac{i-\pi}{1+\pi} \]
 
 ## Importance in Algorithmic Trading
 

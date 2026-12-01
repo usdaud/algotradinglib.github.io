@@ -1,5 +1,7 @@
 # Joint Probability Models
 
+{% include formula_chart.html id="bivariate-normal-density" %}
+
 ## Introduction
 
 In the complex and dynamic world of [algorithmic trading](../a/algorithmic_trading.md), financial analysts and quants are invariably tasked with predicting and managing risks under uncertain conditions. One of the fundamental tools in their arsenal is the concept of [joint probability](../j/joint_probability.md) models, a sophisticated framework that provides a deeper understanding of how [multiple](../m/multiple.md) [random variables](../r/random_variables.md) interact with each other.
@@ -16,11 +18,15 @@ The [joint](../j/joint.md) [probability distribution](../p/probability_distribut
 
 The [joint](../j/joint.md) PDF for continuous variables X and Y is defined as:
 
+<!-- formula-chart: bivariate-normal-density -->
+
 \[ f_{X,Y}(x,y) = \frac{\partial^2}{\partial x \partial y} P(X \leq x, Y \leq y) \]
 
 For discrete variables, the [joint](../j/joint.md) PMF is:
 
-\[ P(X=x, Y=y) = P(X=x) \cdot P(Y=y | X=x) \]
+<!-- formula-chart: joint-probabilities -->
+
+\[ P(X=x,Y=y)=P(X=x)\,P(Y=y\mid X=x) \]
 
 Where \( P(Y=y | X=x) \) is the [conditional probability](../c/conditional_probability.md) of Y given X.
 
@@ -28,9 +34,12 @@ Where \( P(Y=y | X=x) \) is the [conditional probability](../c/conditional_proba
 
 The marginal probability of a single event, irrespective of the outcome of another event, can be derived from the [joint](../j/joint.md) [probability distribution](../p/probability_distribution.md). For instance, the marginal probability of X is:
 
-\[ P(X=x) = \sum_y P(X=x, Y=y) \]
+<!-- formula-chart: joint-probabilities -->
+\[ P(X=x)=\sum_y P(X=x,Y=y) \]
 
 Or in the case of continuous variables:
+
+<!-- formula-chart: bivariate-normal-density -->
 
 \[ f_X(x) = \int_{-\infty}^{\infty} f_{X,Y}(x,y) \, dy \]
 
@@ -38,21 +47,33 @@ Or in the case of continuous variables:
 
 [Conditional probability](../c/conditional_probability.md) extends the concept of [joint probability](../j/joint_probability.md) by focusing on the probability of one event occurring given that another event has already occurred. It's defined as:
 
-\[ P(Y=y | X=x) = \frac{P(X=x, Y=y)}{P(X=x)} \]
+<!-- formula-chart: joint-probabilities -->
+\[ P(Y=y\mid X=x)=\frac{P(X=x,Y=y)}{P(X=x)} \]
+
+The conditional probability is defined when \(P(X=x)>0\).
+
+{% include formula_chart.html id="joint-probabilities" %}
 
 In the context of independence, if X and Y are independent, then:
 
-\[ P(X=x, Y=y) = P(X=x) \cdot P(Y=y) \]
+<!-- formula-chart: joint-probabilities -->
+
+\[ P(X=x,Y=y)=P(X=x)\,P(Y=y)\qquad(X\perp Y) \]
 
 ### Covariance and Correlation
 
 [Covariance](../c/covariance.md) and [correlation](../c/correlation.md) are derived metrics that provide insights into the [linear relationship](../l/linear_relationship.md) between two [random variables](../r/random_variables.md). The [covariance](../c/covariance.md) of X and Y is:
 
+<!-- formula-chart: bivariate-normal-density -->
+
 \[ \text{Cov}(X, Y) = E[(X - \mu_X)(Y - \mu_Y)] \]
 
 [Correlation](../c/correlation.md), which normalizes the [covariance](../c/covariance.md), is given by:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ \text{Corr}(X, Y) = \frac{\text{Cov}(X, Y)}{\sigma_X \sigma_Y} \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 Where \( \mu_X \) and \( \mu_Y \) are the means of X and Y, and \( \sigma_X \) and \( \sigma_Y \) are the standard deviations.
 

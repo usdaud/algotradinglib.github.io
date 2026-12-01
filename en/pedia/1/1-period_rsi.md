@@ -8,19 +8,25 @@ The 1-Period [Relative Strength](../r/relative_strength.md) [Index](../i/index_i
 
 The RSI was originally developed by J. Welles Wilder Jr., and it measures the speed and change of price movements. Its values [range](../r/range.md) from 0 to 100, with traditionally accepted levels indicating [overbought](../o/overbought.md) (70 and above) and [oversold](../o/oversold.md) (30 and below) conditions. The formula for the RSI is:
 
-\[ RSI = 100 - \left( \frac{100}{1 + RS} \right) \]
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
 
 where RS ([Relative Strength](../r/relative_strength.md)) is the average [gain](../g/gain.md) of up periods during the specified time frame divided by the average loss of down periods over the same period.
 
 ### Calculation of 1-Period RSI
 
-For the 1-period RSI, the calculation is simplified as it only considers two values—the most recent up or down movement and the prior one. The formula can thus be rewritten for a single period as:
+The 1-period RSI uses the single price change between two consecutive closes.
 
-\[ RSI_{1} = 100 \times \frac{U}{U + D} \]
+<!-- formula-chart: rsi -->
+\[ RSI_{1} = 100 \cdot \frac{U}{U + D} \]
 
 where:
 - \( U \) = the magnitude of the up move (if the current price is higher than the previous close, else 0).
 - \( D \) = the magnitude of the down move (if the current price is lower than the previous close, else 0).
+
+A higher close gives 100. A lower or unchanged close gives 0.
+
+{% include indicator_chart.html id="rsi" length="1" %}
 
 Effectively, this results in an RSI that reacts immediately to the single recent price movement, without smoothing effects seen in longer-period RSI calculations.
 

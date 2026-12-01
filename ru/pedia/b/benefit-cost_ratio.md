@@ -6,7 +6,8 @@
 
 Соотношение выгод и затрат рассчитывается путем деления общих ожидаемых выгод от проекта на общие ожидаемые затраты:
 
-\[ BCR = \frac{\text{Общие выгоды}}{\text{Общие затраты}} \]
+<!-- formula-chart: discounted-benefit-cost -->
+\[ \mathrm{BCR}=\frac{\sum_{t=1}^{T}\frac{B_t}{(1+r)^t}}{C_0+\sum_{t=1}^{T}\frac{C_t}{(1+r)^t}} \]
 
 Где:
 - **Общие выгоды** относятся к совокупной денежной стоимости всех ожидаемых положительных результатов, полученных в результате реализации проекта.
@@ -59,19 +60,26 @@ BCR больше 1 указывает на то, что выгоды от про
 
 Предполагая, что срок реализации проекта составляет 10 лет, можно рассчитать общие выгоды и затраты.
 
+В числовых примерах исходная ставка дисконтирования равна нулю. При такой ставке приведённая стоимость равна сумме без дисконтирования. Измените ставку, чтобы учесть время годовых выплат.
+
 ### Общая выгода:
 
-\[ \text{Общая выгода} = (50 долларов США + 20 долларов США + 10 долларов США) \times 10 = 800 долларов США \text{миллион} \]
+<!-- formula-chart: discounted-benefit-cost -->
+\[ \text{Общая выгода}=(\$50\text{ млн}+\$20\text{ млн}+\$10\text{ млн})\times 10=\$800\text{ млн} \]
 
 ### Общие затраты:
 
-\[ \text{Общая стоимость} = 100 долларов США \text{миллион} + \left( $20 + $5 \right) \times 10 = $100 + $250 = $350 \text{миллион} \]
+<!-- formula-chart: discounted-benefit-cost -->
+\[ \text{Общие затраты}=\$100\text{ млн}+(\$20\text{ млн}+\$5\text{ млн})\times 10=\$350\text{ млн} \]
 
 ### Соотношение выгоды и затрат:
 
+<!-- formula-chart: discounted-benefit-cost -->
 \[ BCR = \frac{800}{350} \approx 2.29 \]
 
 Поскольку BCR больше 1, это указывает на то, что проект экономически выгоден жизнеспособный.
+
+{% include formula_chart.html id="discounted-benefit-cost" %}
 
 ## Проблемы и ограничения соотношения выгод и затрат
 
@@ -137,17 +145,22 @@ BCR, равный 4, предполагает, что стратегия ген�
 
 ### Общие выгоды:
 
-\[ \text{Общие выгоды} = \left(1 + 0,3 + 0,2\right) \times 30 = $45 \text{ миллиард} \]
+<!-- formula-chart: bcr-infrastructure-example -->
+\[ \text{Общие выгоды} = (\$1 \text{ млрд} + \$0.3 \text{ млрд} + \$0.2 \text{ млрд}) \times 30 = \$45 \text{ млрд} \]
 
 ### Общие затраты:
 
-\[ \text{Total Costs} = 10 + 1 \times 30 = $40 \text{ миллиард} \]
+<!-- formula-chart: bcr-infrastructure-example -->
+\[ \text{Total Costs} = \$10 \text{ млрд} + \$1 \text{ млрд} \times 30 = \$40 \text{ млрд} \]
 
 ### Соотношение выгод и затрат:
 
-\[ BCR = \frac{45}{40} = 1,125 \]
+<!-- formula-chart: bcr-infrastructure-example -->
+\[ BCR = \frac{45}{40} = 1.125 \]
 
 Значение BCR чуть выше 1 указывает на то, что проект незначительно выгоден, но дополнительные факторы, такие как стратегическая ценность и социальные выгоды, могут склонить решение в пользу.
+
+{% include formula_chart.html id="bcr-infrastructure-example" model="discounted-benefit-cost" inputs='{"annualBenefitItems":[1,0.3,0.2],"annualCostItems":[1],"benefitInitialCost":10,"benefitYears":30}' %}
 
 ### Корпоративный пример: запуск нового продукта
 
@@ -165,17 +178,22 @@ BCR, равный 4, предполагает, что стратегия ген�
 
 ### Общая выгода:
 
-\[ \text{Общая выгода} = (50 + 10) \times 5 = 300 долларов США \text{million} \]
+<!-- formula-chart: bcr-launch-example -->
+\[ \text{Общая выгода}=(\$50\text{ млн}+\$10\text{ млн})\times 5=\$300\text{ млн} \]
 
 ### Общие затраты:
 
-\[ \text{Total Costs} = 100 + 10 \times 5 = $150 \text{million} \]
+<!-- formula-chart: bcr-launch-example -->
+\[ \text{Total Costs} = \$100 \text{ млн} + \$10 \text{ млн} \times 5 = \$150 \text{ млн} \]
 
 ### Соотношение выгод и затрат:
 
+<!-- formula-chart: bcr-launch-example -->
 \[ BCR = \frac{300}{150} = 2 \]
 
 BCR, равный 2, указывает на то, что запуск продукта экономически обоснован, обещая прибыль удваивает затраты.
+
+{% include formula_chart.html id="bcr-launch-example" model="discounted-benefit-cost" inputs='{"annualBenefitItems":[50,10],"annualCostItems":[10],"benefitInitialCost":100,"benefitYears":5}' %}
 
 ## Заключение
 

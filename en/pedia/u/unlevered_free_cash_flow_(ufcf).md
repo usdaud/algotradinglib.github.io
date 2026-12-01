@@ -16,7 +16,9 @@ To calculate UFCF, one must start with [Operating Income](../o/operating_income.
 
 2. **[Tax Rate](../t/tax_rate.md):** Represents the [effective tax rate](../e/effective_tax_rate.md) that the company pays on its [income](../i/income.md). The formula incorporates the tax effect to convert EBIT to an after-tax amount.
 
- \[ \text{EBIT (1 - [Tax Rate](../t/tax_rate.md))} \]
+ <!-- formula-inputs: {"inputs":{"EBIT":550000,"t":20}} -->
+
+\[ \mathrm{NOPAT}=\mathrm{EBIT}\cdot(1-t/100) \]
 
 3. **Non-Cash Charges ([Depreciation](../d/depreciation.md) and Amortization):** These are added back because they are [accounting](../a/accounting.md) expenses not involving actual cash outflow.
 
@@ -24,11 +26,13 @@ To calculate UFCF, one must start with [Operating Income](../o/operating_income.
 
 4. **Change in Working [Capital](../c/capital.md):** This pertains to the [net change](../n/net_change.md) in [current assets](../c/current_assets.md) and [current liabilities](../c/current_liabilities.md), representing the short-term [liquidity](../l/liquidity.md) adjustments the company makes to [fund](../f/fund.md) its day-to-day operations.
 
- \[ \text{Change in Working Capital (Current Assets - [Current Liabilities](../c/current_liabilities.md))} \]
+ <!-- formula-inputs: {"inputs":{"A_1":510000,"L_1":210000,"A_0":440000,"L_0":190000}} -->
+
+\[ d_W=(A_1-L_1)-(A_0-L_0) \]
 
 5. **[Capital](../c/capital.md) Expenditures (CapEx):** These are funds used by a company to acquire or [upgrade](../u/upgrade.md) physical assets such as property, industrial buildings, or equipment.
 
- \[ \text{[Capital](../c/capital.md) Expenditures (CapEx)} \]
+ Capital expenditures enter the cash-flow formula as a cash outflow. Use operating current assets and liabilities when measuring the change in working capital.
 
 Once all these components are accurately computed and combined, the result is the UFCF, which indicates the amount of cash generated from [business](../b/business.md) operations that is available after making necessary investments in working [capital](../c/capital.md) and [capital](../c/capital.md) expenditures but before [debt](../d/debt.md) servicing.
 
@@ -78,9 +82,7 @@ To illustrate the concept of Unlevered Free [Cash Flow](../c/cash_flow.md), let'
  \[ 420,000 - 10,000 - 70,000 = 340,000 \]
 
 ### Result:
-\[
-\text{Unlevered Free [Cash Flow](../c/cash_flow.md) (UFCF)} = $340,000
-\]
+\(\text{Unlevered Free Cash Flow (UFCF)} = \$340,000\)
 
 Thus, the hypothetical company generates $340,000 of UFCF, which can be used for [reinvestment](../r/reinvestment.md) in the [business](../b/business.md), [debt](../d/debt.md) [repayment](../r/repayment.md), or [distribution](../d/distribution.md) to shareholders.
 

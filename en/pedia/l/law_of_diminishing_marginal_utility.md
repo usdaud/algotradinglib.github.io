@@ -9,7 +9,9 @@ The law of diminishing [marginal utility](../m/marginal_utility.md) is a fundame
 For example, consider a person eating slices of pizza. The first slice provides a high level of satisfaction. However, by the time they eat the fifth slice, the satisfaction derived from an additional slice is much less than the satisfaction from the first slice.
 
 Mathematically, if `U` is the [utility](../u/utility.md) derived from consuming a certain quantity `Q` of a good:
-\[ \text{[Marginal utility](../m/marginal_utility.md)} = \[Delta](../d/delta.md) U / \[Delta](../d/delta.md) Q \]
+<!-- formula-inputs: {"inputs":{"U_0":40,"U_1":55,"Q_0":3,"Q_1":5}} -->
+
+\[ \mathrm{MU}=\frac{U_1-U_0}{Q_1-Q_0} \]
 As `Q` increases, the [marginal utility](../m/marginal_utility.md) `\[Delta](../d/delta.md) U / \[Delta](../d/delta.md) Q` tends to decrease.
 
 ### Examples in Real Life
@@ -49,7 +51,9 @@ In consumption, satiation often leads to feelings of guilt or discomfort. This c
 ### Marginality and Utility Functions
 
 Economic theories often use [utility functions](../u/utility_functions_in_trading.md) to represent consumer preferences. For instance, a common [utility](../u/utility.md) function might look like:
-\[ U(Q) = aQ - bQ^2 \]
+<!-- formula-inputs: {"inputs":{"a":20,"b":0.8,"Q":8}} -->
+
+\[ U=a\cdot Q-b\cdot Q^2 \]
 where \(a\) and \(b\) are constants, and \(Q\) is the quantity of the good consumed. This quadratic function demonstrates that while [utility](../u/utility.md) increases with consumption, the rate of increase ([marginal utility](../m/marginal_utility.md)) diminishes as \(Q\) grows.
 
 ### Indifference Curves

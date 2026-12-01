@@ -13,7 +13,11 @@ LWMA is calculated by multiplying each price within the selected period by a pre
 
 The formula can be expressed as:
 
-\[ LWMA = \frac{\sum_{i=1}^{n} (Price_i \times Weight_i)}{\sum_{i=1}^{n} Weight_i} \]
+<!-- formula-chart: WeightedMovingAverage -->
+
+\[ \mathrm{LWMA}_t=\frac{\sum_{i=1}^n i\,C_{t-n+i}}{n(n+1)/2} \]
+
+{% include indicator_chart.html id="WeightedMovingAverage" %}
 
 where:
 * \( Price_i \) is the price at the ith position within the window.

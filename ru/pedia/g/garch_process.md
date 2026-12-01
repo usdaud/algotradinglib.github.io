@@ -7,8 +7,11 @@
 Наиболее часто используемой моделью GARCH является GARCH(1,1), где числа в скобках относятся к порядку членов GARCH и ARCH соответственно. Процесс GARCH(1,1) может быть выражен следующим набором уравнений:
 
 \[ r_t = \mu + \epsilon_t \]
-\[ \epsilon_t = \sigma_t z_t \]
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2 \]
+\[ \epsilon_t = \sigma_t\cdot z_t \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2 = \alpha_0 + \alpha_1\cdot \epsilon_{t-1}^2 + \beta_1\cdot \sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GarchVolatility" %}
 
 где:
 - \( r_t \) — доходность в момент времени \( t \),
@@ -37,23 +40,34 @@
 
 Модель GARCH-M включает условную дисперсию непосредственно в уравнение среднего. Модель выражается как:
 
-\[ r_t = \mu + \lambda \sigma_t^2 + \epsilon_t \]
+<!-- formula-chart: GarchInMean -->
+\[ r_t=\mu+\lambda\cdot\sigma_t^2+\epsilon_t \]
 
-где \( \lambda \) измеряет премию за риск. Эта модель используется, когда есть признаки того, что условная дисперсия оказывает прямое влияние на доходность.
+{% include indicator_chart.html id="GarchInMean" %}
+
+Здесь \(\lambda\) — чувствительность условной средней доходности к условной дисперсии.
 
 ### EGARCH (Экспоненциальная GARCH)
 
 Модель EGARCH, предложенная Нельсоном (1991), отличается тем, что моделирует логарифм дисперсии для обеспечения положительных условных дисперсий без наложения ограничений неотрицательности:
 
-\[ \log(\sigma_t^2) = \alpha_0 + \alpha | \frac{\epsilon_{t-1}}{\sigma_{t-1}} | + \gamma \frac{\epsilon_{t-1}}{\sigma_{t-1}} + \beta \log(\sigma_{t-1}^2) \]
+<!-- formula-chart: EgarchVolatility -->
+\[ \ln(\sigma_t^2)=\omega+\alpha\cdot(|z_{t-1}|-\sqrt{2/\pi})+\gamma\cdot z_{t-1}+\beta\cdot\ln(\sigma_{t-1}^2) \]
 
-### TGARCH (Пороговая GARCH)
+Здесь \(z_{t-1}=\epsilon_{t-1}/\sigma_{t-1}\). Член \(\sqrt{2/\pi}\) — среднее абсолютное значение стандартной нормальной инновации. [Модель EGARCH Нельсона](https://doi.org/10.2307/2938260)
 
-Модель пороговой GARCH вводит эффекты левериджа, которые позволяют модели асимметрично реагировать на положительные и отрицательные шоки. Она выражается как:
+{% include indicator_chart.html id="EgarchVolatility" %}
 
-\[ \sigma_t^2 = \alpha_0 + \alpha_1 \epsilon_{t-1}^2 + \gamma \epsilon_{t-1}^2 I_{t-1} + \beta \sigma_{t-1}^2 \]
+### GJR-GARCH
 
-где \( I_{t-1} \) — индикаторная функция, принимающая значение 1, если \( \epsilon_{t-1} \) отрицательно.
+В GJR-GARCH пороговый член позволяет условной дисперсии по-разному реагировать на положительные и отрицательные остатки.
+
+<!-- formula-chart: GjrGarchVolatility -->
+\[ \sigma_t^2=\omega+(\alpha+\gamma\cdot I_{t-1})\cdot\epsilon_{t-1}^2+\beta\cdot\sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="GjrGarchVolatility" %}
+
+\(I_{t-1}=1\) при отрицательном остатке. В остальных случаях индикатор равен нулю. [Глостен, Джаганнатан и Ранкл](https://doi.org/10.1111/j.1540-6261.1993.tb05128.x)
 
 ### Многомерная GARCH (MGARCH)
 

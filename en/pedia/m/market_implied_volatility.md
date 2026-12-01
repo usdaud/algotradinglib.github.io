@@ -17,7 +17,10 @@ The [Black-Scholes Model](../b/black-scholes_model.md) is one of the most common
 
 The formula for a European [call option](../c/call_option.md) is:
 
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - X e^{-rT} N(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 Where:
 - \( C \) = price of the [call option](../c/call_option.md)
@@ -34,8 +37,13 @@ Where:
 
 The [Heston Model](../h/heston_model.md) is another widely used method for pricing [options](../o/options.md). Unlike the [Black-Scholes model](../b/black-scholes_model.md), which assumes constant [volatility](../v/volatility.md), the [Heston model](../h/heston_model.md) captures the stochastic nature of [volatility](../v/volatility.md). The key equations for the [Heston model](../h/heston_model.md) include:
 
+<!-- formula-chart: heston-path -->
 \[ dS_t = \mu S_t dt + \sqrt{v_t} S_t dW_t^S \]
-\[ dv_t = \[kappa](../k/kappa.md) (\[theta](../t/theta.md) - v_t) dt + \sigma \sqrt{v_t} dW_t^v \]
+
+<!-- formula-chart: heston-path -->
+\[ dv_t = \kappa (\theta - v_t) dt + \sigma \sqrt{v_t} dW_t^v \]
+
+{% include formula_chart.html id="heston-path" %}
 
 Where:
 - \( dS_t \) = differential price of the [asset](../a/asset.md)

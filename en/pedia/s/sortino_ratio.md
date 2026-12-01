@@ -1,40 +1,32 @@
 # Sortino Ratio
 
-The Sortino Ratio is a modification of the [Sharpe Ratio](../s/sharpe_ratio.md) that differentiates harmful [volatility](../v/volatility.md) from total overall [volatility](../v/volatility.md) by using the [asset](../a/asset.md)'s [standard deviation](../s/standard_deviation.md) of negative [asset](../a/asset.md) returns—otherwise known as [downside deviation](../d/downside_deviation.md). The Sortino Ratio is a popular metric used by traders, investors, and portfolio managers in the field of [algorithmic trading](../a/algorithmic_trading.md) (algo-trading) to assess the [risk-adjusted return](../r/risk-adjusted_return.md) of an investment or [trading strategy](../t/trading_strategy.md).
+The Sortino Ratio measures mean return above a chosen target per unit of downside deviation. The Sortino Ratio is a popular metric used by traders, investors, and portfolio managers in the field of [algorithmic trading](../a/algorithmic_trading.md) (algo-trading) to assess the [risk-adjusted return](../r/risk-adjusted_return.md) of an investment or [trading strategy](../t/trading_strategy.md).
 
 ### Calculation of the Sortino Ratio
 
-The Sortino Ratio is calculated using the following formula:
+For observations \(R_1,\ldots,R_n\), use the same target \(T\) in both the numerator and the downside deviation. A risk-free rate can be chosen as that target.
 
-\[ \text{Sortino Ratio} = \frac{R_p - R_f}{\sigma_d} \]
+<!-- formula-chart: sample-performance-ratios -->
 
-where:
-- \( R_p \) is the [expected return](../e/expected_return.md) of the portfolio or investment.
-- \( R_f \) is the [risk-free rate of return](../r/risk-free_rate_of_return.md).
-- \( \sigma_d \) is the [downside deviation](../d/downside_deviation.md) of the portfolio or investment.
+\[ D_T=\sqrt{\frac{1}{n}\sum_{i=1}^n\min(0,R_i-T)^2} \]
 
-### Components of the Sortino Ratio
+<!-- formula-chart: sample-performance-ratios -->
 
-#### Expected Return ( \( R_p \) )
+\[ S_T=\frac{\bar R-T}{D_T} \]
 
-The [expected return](../e/expected_return.md) is the anticipated amount of returns that an investment or portfolio is projected to earn. In the context of [algorithmic trading](../a/algorithmic_trading.md), this would be the mean or [average return](../a/average_return.md) that the algorithm is expected to generate over a specified period.
+Returns at or above the target contribute zero squared shortfall. The denominator in the average includes all \(n\) observations. The ratio is undefined when the downside deviation is zero.
 
-#### Risk-Free Rate of Return ( \( R_f \) )
+{% include formula_chart.html id="sample-performance-ratios" %}
 
-The [risk](../r/risk.md)-free rate is the theoretical [return](../r/return.md) of an investment with zero [risk](../r/risk.md), which is typically represented by the [yield](../y/yield.md) on government bonds such as [U.S. Treasury](../u/u.s._treasury.md) bonds. This rate serves as a [benchmark](../b/benchmark.md) to compare the performance of a riskier investment.
+### Sortino ratio on BTC/USD
 
-#### Downside Deviation ( \( \sigma_d \) )
+The chart computes the ratio for each window of observed daily returns. Changing the annual target changes the corresponding daily threshold for all windows.
 
-The [downside deviation](../d/downside_deviation.md) measures the [volatility](../v/volatility.md) of negative returns. Unlike [standard deviation](../s/standard_deviation.md), which treats all deviations from the mean equally, [downside deviation](../d/downside_deviation.md) exclusively focuses on the negative deviations. This is particularly useful in [algorithmic trading](../a/algorithmic_trading.md), where minimizing losses can be as important, or even more important, than maximizing gains.
+<!-- formula-chart: RollingSortinoRatio -->
 
-[Downside deviation](../d/downside_deviation.md) is calculated as:
+\[ S_{T,t}=\frac{\bar R_{t,n}-T}{D_{T,t,n}} \]
 
-\[ \sigma_d = \sqrt{\frac{1}{n} \sum_{i=1}^{n} \min(0, R_i - R_t)^2} \]
-
-where:
-- \( R_i \) represents each [return](../r/return.md) in the data set.
-- \( R_t \) is the target or threshold [return](../r/return.md) (usually the [risk](../r/risk.md)-free rate).
-- \( n \) is the number of observations.
+{% include indicator_chart.html id="RollingSortinoRatio" %}
 
 ### Application in Algorithmic Trading
 

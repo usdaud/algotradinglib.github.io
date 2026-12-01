@@ -2,57 +2,35 @@
 
 The Ultimate [Oscillator](../o/oscillator.md) is a [technical analysis](../t/technical_analysis.md) tool used to measure [momentum](../m/momentum.md) across three different timeframes. Developed by Larry Williams in 1976, the Ultimate [Oscillator](../o/oscillator.md) aims to capture the advantages of various timeframes and minimize the drawbacks inherent to single time period oscillators. This tool combines short, intermediate, and long-term periods to create a single [value](../v/value.md) that attempts to be more accurate and less susceptible to [false signals](../f/false_signals_in_trading.md) than other [momentum indicators](../m/momentum_indicators.md).
 
+{% include indicator_chart.html id="UltimateOscillator" %}
+
 ## Components of the Ultimate Oscillator
 
 The Ultimate [Oscillator](../o/oscillator.md) is designed to blend short, medium, and long-term timeframes into a single [oscillator](../o/oscillator.md) [value](../v/value.md). The three time periods typically used are 7, 14, and 28 periods. The formula calculates a [weighted average](../w/weighted_average.md) of each of these periods to create a unified measure of [market](../m/market.md) [momentum](../m/momentum.md).
 
 ### Calculation of the Ultimate Oscillator
 
-The calculation of the Ultimate [Oscillator](../o/oscillator.md) involves several steps, which includes the True [Range](../r/range.md), Buying Pressure, and average Buying Pressure across three different timeframes. Below are the steps broken down:
+Let \(H_t,L_t,C_t\) be the high, low and close of candle \(t\). The previous close \(C_{t-1}\) extends the current range when the market gaps.
 
-1. **True [Range](../r/range.md) (TR)**:
- The True [Range](../r/range.md) is the highest [value](../v/value.md) of the following:
- - The current High minus the current Low.
- - The absolute [value](../v/value.md) of the current High minus the previous Close.
- - The absolute [value](../v/value.md) of the current Low minus the previous Close.
+<!-- formula-chart: UltimateOscillator -->
 
- \[
- TR = \max\left(\text{Current High} - \text{Current Low}, |\text{Current High} - \text{Previous Close}|, |\text{Current Low} - \text{Previous Close}|\right)
- \]
+\[ TR_t=\max(H_t,C_{t-1})-\min(L_t,C_{t-1}) \]
 
-2. **Buying Pressure (BP)**:
- The Buying Pressure is the difference between the Current Close and the Lesser of the Current Low or the Previous Close.
+<!-- formula-chart: UltimateOscillator -->
 
- \[
- BP = \text{Current Close} - \min(\text{Current Low}, \text{Previous Close})
- \]
+\[ BP_t=C_t-\min(L_t,C_{t-1}) \]
 
-3. **Average Buying Pressure (AvgBP)**:
- For each of the three different periods (typically 7, 14, and 28), calculate the Sum of Buying Pressures and the Sum of True Ranges:
- \[
- \text{AvgBP}_{7} = \sum_{i=1}^{7} BP_i, \quad \text{AvgTR}_{7} = \sum_{i=1}^{7} TR_i
- \]
- \[
- \text{AvgBP}_{14} = \sum_{i=1}^{14} BP_i, \quad \text{AvgTR}_{14} = \sum_{i=1}^{14} TR_i
- \]
- \[
- \text{AvgBP}_{28} = \sum_{i=1}^{28} BP_i, \quad \text{AvgTR}_{28} = \sum_{i=1}^{28} TR_i
- \]
+For a window of \(n\) candles, divide the sum of buying pressure by the sum of true range. The oscillator takes three of these ratios.
 
-4. **[Weighted Averages](../w/weighted_averages_in_trading.md)**:
- Calculate the [weighted average](../w/weighted_average.md) of these Buying Pressure averages and True [Range](../r/range.md) averages:
- \[
- BP_w = \frac{(4 \cdot \text{AvgBP}_{7} + 2 \cdot \text{AvgBP}_{14} + \text{AvgBP}_{28})}{(4 + 2 + 1)}
- \]
- \[
- TR_w = \frac{(4 \cdot \text{AvgTR}_{7} + 2 \cdot \text{AvgTR}_{14} + \text{AvgTR}_{28})}{(4 + 2 + 1)}
- \]
+<!-- formula-chart: UltimateOscillator -->
 
-5. **Ultimate [Oscillator](../o/oscillator.md) (UO)**:
- Finally, the Ultimate [Oscillator](../o/oscillator.md) [value](../v/value.md) is calculated as:
- \[
- UO = 100 \times \left(\frac{BP_w}{TR_w}\right)
- \]
+\[ A_{n,t}=\frac{\sum_{i=t-n+1}^{t}BP_i}{\sum_{i=t-n+1}^{t}TR_i} \]
+
+<!-- formula-chart: UltimateOscillator -->
+
+\[ UO_t=100\frac{4A_{n_s,t}+2A_{n_m,t}+A_{n_l,t}}{7} \]
+
+The short, middle and long periods \(n_s,n_m,n_l\) default to 7, 14 and 28. The chart applies the weights 4, 2 and 1 to the chosen periods in that order. A zero sum of true ranges in any of the three windows leaves a gap in the line.
 
 ### Interpretation of the Ultimate Oscillator
 

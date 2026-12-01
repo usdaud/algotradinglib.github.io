@@ -14,7 +14,11 @@ The Normal Copula, also known as the Gaussian Copula, is one of the simplest and
 
 Let \( Z = (Z_1, Z_2, \ldots, Z_n) \) be a vector of n standard normal variables whose [correlation](../c/correlation.md) matrix is given by \( \Sigma \). If \( \Phi_{\Sigma} \) denotes the [joint](../j/joint.md) [cumulative distribution function](../c/cumulative_distribution_function_in_trading.md) (CDF) of the multivariate [normal distribution](../n/normal_distribution_in_trading.md) with mean zero and [covariance](../c/covariance.md) matrix \( \Sigma \), and \( \Phi \) denotes the CDF of a standard [normal distribution](../n/normal_distribution_in_trading.md), then the Gaussian Copula \( C_{\Sigma} \) can be described as:
 
+<!-- formula-chart: gaussian-copula-cdf -->
+
 \[ C_{\Sigma}(u_1, u_2, \ldots, u_n) = \Phi_{\Sigma}(\Phi^{-1}(u_1), \Phi^{-1}(u_2), \ldots, \Phi^{-1}(u_n)) \]
+
+{% include formula_chart.html id="gaussian-copula-cdf" %}
 
 Here, \( u_1, u_2, \ldots, u_n \) are the uniform marginals derived from the standard normal CDF. The Gaussian Copula thus constructs a multivariate [distribution](../d/distribution.md) with specified marginal distributions and a dependence structure defined by the [correlation](../c/correlation.md) matrix \( \Sigma \).
 

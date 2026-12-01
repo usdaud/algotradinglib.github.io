@@ -17,7 +17,9 @@ There are different types of [duration](../d/duration.md):
 
 The portfolio [duration](../d/duration.md) is generally the [weighted average](../w/weighted_average.md) of the durations of the individual bonds in the portfolio, [weighted](../w/weighted.md) by their [market](../m/market.md) values. The formula is:
 
-\[ \text{Portfolio [Duration](../d/duration.md)} = \sum_{i=1}^{N} \left( \frac{MV_i}{MV_p} \times D_i \right) \]
+<!-- formula-chart: portfolio-weighted-duration -->
+
+\[ D_p=\sum_i w_iD_i,\qquad w_i=\frac{V_i}{\sum_j V_j} \]
 
 Where:
 - \( \sum \) denotes the sum for all securities \( N \) in the portfolio.
@@ -35,17 +37,23 @@ Assume a portfolio consisting of three bonds with the following characteristics:
 
 First, calculate the total [market value](../m/market_value.md) of the portfolio:
 
-\[ MV_p = 100,000 + 200,000 + 300,000 = 600,000 \]
+<!-- formula-chart: portfolio-weighted-duration -->
+
+\[ V_p=100000+200000+300000=600000 \]
 
 Next, compute the [weighted](../w/weighted.md) [duration](../d/duration.md) for each [bond](../b/bond.md):
 
-- For [Bond](../b/bond.md) A: \( \frac{100,000}{600,000} \times 5 = 0.833 \)
+- For [Bond](../b/bond.md) A: \( \frac{100,000}{600,000} \times 5 \approx 0.833 \)
 - For [Bond](../b/bond.md) B: \( \frac{200,000}{600,000} \times 3 = 1.000 \)
 - For [Bond](../b/bond.md) C: \( \frac{300,000}{600,000} \times 7 = 3.500 \)
 
 Finally, sum these [weighted](../w/weighted.md) durations to get the portfolio [duration](../d/duration.md):
 
-\[ \text{Portfolio [Duration](../d/duration.md)} = 0.833 + 1.000 + 3.500 = 5.333 \text{ years} \]
+<!-- formula-chart: portfolio-weighted-duration -->
+
+\[ D_p=\frac{100000\cdot5+200000\cdot3+300000\cdot7}{600000}\approx5.3333 \]
+
+{% include formula_chart.html id="portfolio-weighted-duration" %}
 
 ## Importance and Applications
 

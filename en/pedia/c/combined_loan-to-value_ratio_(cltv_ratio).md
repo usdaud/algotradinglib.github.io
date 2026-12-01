@@ -12,7 +12,7 @@ The CLTV ratio is a function of two main components: the total [loan](../l/loan.
 
 Assume a borrower needs two loans: one for $200,000 and another for $50,000, secured by a property worth $300,000. The CLTV ratio is calculated as follows:
 
-\[ \text{CLTV Ratio} = \left( \frac{\$200,000 + \$50,000}{\$300,000} \right) \times 100 = 83.33\% \]
+\[ \text{CLTV Ratio} = \left( \frac{\$200,000 + \$50,000}{\$300,000} \right) \times 100\% \approx 83.33\% \]
 
 ## Importance and Use in Lending
 

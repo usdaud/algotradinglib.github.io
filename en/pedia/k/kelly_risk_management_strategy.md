@@ -10,7 +10,11 @@ The [Kelly Criterion](../k/kelly_criterion.md) was originally outlined by John L
 
 The [Kelly Criterion](../k/kelly_criterion.md) formula can be expressed as:
 
-\[ f^* = \frac{bp - q}{b} \]
+<!-- formula-chart: kelly-growth -->
+
+\[ f^*=\frac{bp-q}{b} \]
+
+
 
 Where:
 - \( f^* \) is the fraction of the current bankroll to wager.
@@ -20,7 +24,11 @@ Where:
 
 Consider a simple coin toss scenario where the probability of winning (heads) is \( p = 0.5 \) and the [payout](../p/payout.md) of winning is even [money](../m/money.md) (1:1), the Kelly fraction \( f^* \) [will](../w/will.md) be:
 
-\[ f^* = \frac{(1*0.5) - (1-0.5)}{1} = 0 \]
+<!-- formula-chart: kelly-fair-coin-example -->
+
+\[ f^*=\frac{1\cdot 0.5-0.5}{1}=0 \]
+
+{% include formula_chart.html id="kelly-fair-coin-example" model="kelly-growth" inputs='{"winProbability":50,"winMultiple":1,"wagerFraction":0}' %}
 
 In this case, the [Kelly Criterion](../k/kelly_criterion.md) suggests not betting at all, which is consistent with the [expected value](../e/expected_value.md) being zero.
 
@@ -28,15 +36,15 @@ In this case, the [Kelly Criterion](../k/kelly_criterion.md) suggests not bettin
 
 In trading and investment, the [Kelly Criterion](../k/kelly_criterion.md) is used to manage portfolio positions and balance [risk](../r/risk.md) versus reward by suggesting a position size that maximizes the logarithm of [wealth](../w/wealth.md) over the long term. Here's a step-by-step procedure typically followed:
 
-1. **Determine the Edge ( \[ E \] )**: The expected [profit](../p/profit.md) from an investment or [trade](../t/trade.md), which is calculated as:
-\[ E = (O*P) - (1-P) \]
-where \( O \) stands for odds of the [trade](../t/trade.md), \( P \) stands for probability of winning.
+Start with the expected net payoff \(E\) for one unit wagered. If the permitted allocation is between zero and the entire bankroll, the Kelly fraction is \(f_+\). For fractional Kelly, multiply by a chosen scale \(c\) between zero and one.
 
-2. **Determine the Fraction to Invest ( \[ f \] )**: This is the Kelly fraction, essentially:
-\[ f = \frac{E}{O} \]
+<!-- formula-chart: kelly-growth -->
 
-3. **Adjust for Practical Application**: Since pure Kelly can lead to high [volatility](../v/volatility.md), traders often use a fractional Kelly strategy. For example, using half the Kelly fraction:
-\[ f = 0.5 * \frac{E}{O} \]
+\[ E=bp-(1-p) \]
+
+<!-- formula-chart: kelly-growth -->
+
+\[ f_+=\max\left(0,\frac{E}{b}\right),\qquad f_c=c f_+ \]
 
 ### Benefits
 
@@ -52,13 +60,17 @@ where \( O \) stands for odds of the [trade](../t/trade.md), \( P \) stands for 
 
 Suppose you have a [trading strategy](../t/trading_strategy.md) with a 60% chance of winning ( \( P = 0.6 \) ) and a reward-to-[risk](../r/risk.md) ratio of 2:1. Here's how you would compute the Kelly fraction:
 
-1. **Calculate Edge**:
-\[ E = (2*0.6) - 0.4 = 1.2 - 0.4 = 0.8 \]
+<!-- formula-chart: kelly-growth -->
 
-2. **Calculate Kelly Fraction**:
-\[ f = \frac{E}{Odds} = \frac{0.8}{2} = 0.4 \]
+\[ E=2\cdot0.60-0.40=0.80,\qquad f_+=\frac{0.80}{2}=40\% \]
 
-Therefore, according to the [Kelly Criterion](../k/kelly_criterion.md), you should allocate 40% of your [capital](../c/capital.md) to this [trading strategy](../t/trading_strategy.md). However, to account for [volatility](../v/volatility.md), you might use half-Kelly, which would recommend a 20% allocation.
+<!-- formula-chart: kelly-growth -->
+
+\[ f_{1/2}=20\% \]
+
+With the given probabilities and payoffs the full fraction is 40% and the half-Kelly fraction is 20%.
+
+{% include formula_chart.html id="kelly-growth" inputs='{"winMultiple":2,"wagerFraction":40}' %}
 
 ## Applications in Financial Markets
 

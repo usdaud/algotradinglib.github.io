@@ -6,7 +6,10 @@ Geometric Brownian Motion (GBM) is a continuous-time stochastic process in which
 
 Geometric Brownian Motion is represented by the following stochastic differential equation (SDE):
 
+<!-- formula-chart: geometric-brownian-motion -->
 \[ dS_t = \mu S_t \, dt + \sigma S_t \, dW_t \]
+
+{% include formula_chart.html id="geometric-brownian-motion" %}
 
 where:
 - \( S_t \) is the stock price at time \( t \).
@@ -15,12 +18,13 @@ where:
 - \( W_t \) is a standard Brownian motion or Wiener process.
 - \( dW_t \) represents the increment of the Brownian motion.
 
-The unique characteristic of GBM is that the relative change in the stock price (\( \frac{dS_t}{S_t} \)) depends only on the current price, making the process both Markovian and log-normal.
+With constant drift and volatility, the distribution of the future price depends on the current price and elapsed time. The log price has normally distributed increments.
 
 ### Solving the SDE
 
 To solve the SDE for \( S_t \), we apply Ito's Lemma, which gives:
 
+<!-- formula-chart: geometric-brownian-motion -->
 \[ S_t = S_0 \exp\left( \left( \mu - \frac{\sigma^2}{2} \right)t + \sigma W_t \right) \]
 
 where:
@@ -33,17 +37,20 @@ This solution shows that \( S_t \), the stock price, has a [log-normal distribut
 1. **[Log-Normal Distribution](../l/log-normal_distribution.md)**: The prices modeled by GBM are log-normally distributed, meaning that the logarithms of the prices are normally distributed.
 2. **Non-Negativity**: GBM ensures that prices remain non-negative, a critical property for modeling real-world financial instruments.
 3. **Markov Property**: GBM is a Markov process, implying that the future price prediction depends only on the current price and not on the past prices.
-4. **Stationarity**: The increments of a GBM process, when appropriately normalized, are stationary.
+4. **Stationary log returns**. For a fixed interval \(h\), the distribution of \(\log(S_{t+h}/S_t)\) depends on \(h\) and the model parameters.
 
 ### Applications of Geometric Brownian Motion
 
 1. **Option Pricing**: GBM is extensively used in the [Black-Scholes model](../b/black-scholes_model.md) to derive the pricing of European call and [put options](../p/put_options.md).
  - Black-Scholes Formula: To price a European [call option](../c/call_option.md), the Black-Scholes formula takes the form:
+<!-- formula-chart: black-scholes-call -->
  \[ C = S_0 N(d_1) - K e^{-rT} N(d_2) \]
 
+{% include formula_chart.html id="black-scholes-call" %}
+
  where:
- \[ d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma \sqrt{T}} \]
- \[ d_2 = d_1 - \sigma \sqrt{T} \]
+\[ d_1 = \frac{\ln(S_0/K) + (r+\sigma^2/2) \cdot T}{\sigma \cdot \sqrt{T}} \]
+\[ d_2 = d_1 - \sigma \cdot \sqrt{T} \]
  - \( C \) is the [call option](../c/call_option.md) price.
  - \( K \) is the [strike price](../s/strike_price.md).
  - \( T \) is the time to [maturity](../m/maturity.md).
@@ -58,41 +65,40 @@ This solution shows that \( S_t \), the stock price, has a [log-normal distribut
 
 #### Discretization Scheme
 
-To simulate GBM numerically, we need to discretize the continuous-time process. One common discretization scheme is the Euler-Maruyama method:
+The closed-form solution gives an exact transition over each time step. The transition uses an independent standard normal draw \(Z_t\) at each step.
 
-\[ S_{t+\[Delta](../d/delta.md) t} = S_t \exp\left( \left( \mu - \frac{\sigma^2}{2} \right)\[Delta](../d/delta.md) t + \sigma \sqrt{\[Delta](../d/delta.md) t} Z_t \right) \]
-
-where \( Z_t \) is a standard normal random variable.
+<!-- formula-chart: geometric-brownian-motion -->
+\[ S_{t+\Delta t} = S_t \exp\left( \left( \mu - \frac{\sigma^2}{2} \right)\Delta t + \sigma \sqrt{\Delta t}\, Z_t \right) \]
 
 #### Implementation Example
 
 Here is an example in Python to simulate GBM:
 
 ```python
-[import](../i/import.md) numpy as np
-[import](../i/import.md) matplotlib.pyplot as plt
+import numpy as np
+import matplotlib.pyplot as plt
 
 # Parameters
 S0 = 100  # initial stock price
 mu = 0.05  # drift
-sigma = 0.2  # [volatility](../v/volatility.md)
-T = 1.0  # [time horizon](../t/time_horizon.md)
+sigma = 0.2  # volatility
+T = 1.0  # time horizon in years
 N = 252  # number of time steps
 dt = T / N  # time step
-t = np.linspace(0, T, N)
+t = np.linspace(0, T, N + 1)
 np.random.seed(42)  # for reproducibility
 
 # Simulation
-S = np.zeros(N)
+S = np.zeros(N + 1)
 S[0] = S0
-for i in [range](../r/range.md)(1, N):
+for i in range(1, N + 1):
     Z = np.random.standard_normal()
     S[i] = S[i-1] * np.exp((mu - 0.5 * sigma**2) * dt + sigma * np.sqrt(dt) * Z)
 
 # Plotting
 plt.figure(figsize=(10, 6))
 plt.plot(t, S)
-plt.title('Geometric Brownian Motion [Simulation](../s/simulation_in_trading.md)')
+plt.title('Geometric Brownian Motion Simulation')
 plt.xlabel('Time')
 plt.ylabel('Stock Price')
 plt.show()

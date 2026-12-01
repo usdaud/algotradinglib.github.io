@@ -48,13 +48,13 @@ For individual investors, NAV [Return](../r/return.md) provides insights into ho
 
 Let's say you invest in a [mutual fund](../m/mutual_fund.md) and the NAV at the start of the year is $50. By the end of the year, the NAV has increased to $55, and the [fund](../f/fund.md) has paid out $2 in dividends during the year.
 
-\[ \text{NAV [Return](../r/return.md)} = \frac{55 - 50 + 2}{50} \times 100 = 14\% \]
+\[ \text{NAV [Return](../r/return.md)} = \frac{55 - 50 + 2}{50} \times 100\% = 14\% \]
 
 ### Example 2: Complex Scenario with Multiple Distributions
 
 Suppose a [fund](../f/fund.md) has a NAV of $100 at the beginning of the year. By the end of the year, the NAV has increased to $110. The [fund](../f/fund.md) has made four quarterly [dividend](../d/dividend.md) payments of $1 each.
 
-\[ \text{NAV [Return](../r/return.md)} = \frac{110 - 100 + (4 \times 1)}{100} \times 100 = 14\% \]
+\[ \text{NAV [Return](../r/return.md)} = \frac{110 - 100 + (4 \times 1)}{100} \times 100\% = 14\% \]
 
 ## Importance in Fund Selection
 

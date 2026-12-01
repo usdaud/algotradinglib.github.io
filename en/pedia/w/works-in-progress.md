@@ -45,8 +45,8 @@ Consider a furniture [manufacturing](../m/manufacturing.md) company:
 
 Using the formula:
 
-\[ \text{WIP [Value](../v/value.md)} = ($10,000 + $15,000 + $10,000 + $5,000) - $18,000 \]
-\[ \text{WIP [Value](../v/value.md)} = $30,000 - $18,000 = $12,000 \]
+\[ \text{WIP [Value](../v/value.md)} = (\$10,000 + \$15,000 + \$10,000 + \$5,000) - \$18,000 \]
+\[ \text{WIP [Value](../v/value.md)} = \$30,000 - \$18,000 = \$12,000 \]
 
 Hence, the WIP [value](../v/value.md) is $12,000, representing the cost associated with the unfinished furniture at the end of the [accounting](../a/accounting.md) period.
 

@@ -33,7 +33,10 @@ Style factors are based on specific characteristics of assets that have been emp
 
 CAPM is a single-factor model that describes the relationship between the [expected return](../e/expected_return.md) of an [asset](../a/asset.md) and its [risk](../r/risk.md), as measured by [beta](../b/beta.md). The formula is:
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \( E(R_i) \) is the [expected return](../e/expected_return.md) of [asset](../a/asset.md) \( i \)
@@ -45,7 +48,14 @@ Where:
 
 The Fama-French Three-Factor Model extends CAPM by adding two additional factors: size (SMB) and [value](../v/value.md) (HML). The formula is:
 
+<!-- formula-chart: fama-french-three -->
+
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) + s_i \cdot SMB + h_i \cdot HML \]
+
+Use the market excess return, SMB and HML as the three factor premia. [Kenneth French’s factor definitions](https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/Data_Library/f-f_factors.html)
+
+{% include formula_chart.html id="fama-french-three" model="factor-expected-return" inputs='{"factorBaseReturn":3,"factorPremia":[[1.2,5],[0.5,2],[0.3,3]],"factorIncluded":3}' %}
+
 
 Where:
 - \( SMB \) (Small Minus Big) is the size [premium](../p/premium.md)
@@ -56,7 +66,12 @@ Where:
 
 The Carhart Four-Factor Model further extends the Fama-French model by including the [momentum factor](../m/momentum_factor.md) (MOM). The formula is:
 
+<!-- formula-chart: carhart-four -->
+
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) + s_i \cdot SMB + h_i \cdot HML + m_i \cdot MOM \]
+
+{% include formula_chart.html id="carhart-four" model="factor-expected-return" inputs='{"factorBaseReturn":3,"factorPremia":[[1.2,5],[0.5,2],[0.3,3],[0.2,4]],"factorIncluded":4}' %}
+
 
 Where:
 - \( MOM \) is the [momentum factor](../m/momentum_factor.md)

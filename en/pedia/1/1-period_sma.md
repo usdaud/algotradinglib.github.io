@@ -2,6 +2,8 @@
 
 The 1-period Simple Moving Average (SMA) is a basic [technical analysis](../t/technical_analysis.md) tool commonly used in [algorithmic trading](../a/algorithmic_trading.md). The SMA represents the [arithmetic mean](../a/arithmetic_mean.md) of a specified number of data points, providing a smoother line that mitigates fluctuations and highlights trends. The 1-period SMA is unique in that it represents the average over a single period, which can be a day, hour, or any specified interval.
 
+{% include indicator_chart.html id="sma" length="1" %}
+
 ### Understanding SMA
 
 #### Definition:
@@ -13,6 +15,7 @@ Although a 1-period SMA is essentially the same as the price of the [asset](../a
 ### Mathematical Formula
 The formula for calculating the 1-period SMA is straightforward:
 
+<!-- formula-chart: sma -->
 \[ \text{SMA}_1 = \frac{P_t}{1} \]
 
 Where:

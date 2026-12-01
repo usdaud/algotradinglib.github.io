@@ -6,7 +6,13 @@ The VWAP Cross is a [trading strategy](../t/trading_strategy.md) and [indicator]
 
 The [Volume](../v/volume.md)-[Weighted Average](../w/weighted_average.md) Price (VWAP) is an average price a [security](../s/security.md) has traded at throughout the day, based on both [volume](../v/volume.md) and price. More formally, VWAP is calculated using the following formula:
 
-\[ \text{VWAP} = \frac{\sum (\text{Price} \times \text{[Volume](../v/volume.md)})}{\sum \text{[Volume](../v/volume.md)}} \]
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Here \(s\) is the start of the session. For exact trade VWAP, each price is a trade price and each volume is the corresponding trade size. The candle example uses the typical price (high + low + close) / 3. [VWAP calculation](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
 
 Where:
 - **Price** is the price of the [trade](../t/trade.md).

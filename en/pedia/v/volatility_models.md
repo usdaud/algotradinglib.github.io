@@ -24,9 +24,12 @@ Generalized Autoregressive Conditional [Heteroskedasticity](../h/heteroskedastic
 
 The standard form of the GARCH(p, q) model is:
 
-\[ \sigma_t^2 = \alpha_0 + \sum_{i=1}^p \alpha_i \epsilon_{t-i}^2 + \sum_{j=1}^q \beta_j \sigma_{t-j}^2 \]
+<!-- formula-chart: GarchVolatility -->
+\[ \sigma_t^2=\omega+\sum_{i=1}^{q}\alpha_i\cdot\epsilon_{t-i}^2+\sum_{j=1}^{p}\beta_j\cdot\sigma_{t-j}^2 \]
 
-where \( \sigma_t^2 \) is the conditional variance, \( \alpha_0 \) is a constant, \( \alpha_i \) are coefficients for past squared residuals, and \( \beta_j \) are coefficients for past variances.
+{% include indicator_chart.html id="GarchVolatility" %}
+
+where \( \sigma_t^2 \) is the conditional variance, \( \omega \) is a constant, \( \alpha_i \) are coefficients for past squared residuals, and \( \beta_j \) are coefficients for past variances.
 
 [GARCH models](../g/garch_models.md) are employed extensively to predict [volatility](../v/volatility.md) and understand [time series](../t/time_series.md) data with changing variance over time.
 
@@ -34,8 +37,13 @@ where \( \sigma_t^2 \) is the conditional variance, \( \alpha_0 \) is a constant
 -------------------------------------
 [Stochastic volatility models](../s/stochastic_volatility_models.md) assume that the [volatility](../v/volatility.md) of a [security](../s/security.md) is driven by [stochastic processes](../s/stochastic_processes.md), introducing randomness into [volatility](../v/volatility.md) predictions. One of the most prominent models is the [Heston model](../h/heston_model.md), which can capture the smile effect observed in [options](../o/options.md) markets. The [Heston model](../h/heston_model.md) is given by:
 
+<!-- formula-chart: heston-path -->
 \[ dS_t = \mu S_t dt + \sqrt{v_t} S_t dW_t^S \]
-\[ dv_t = \[kappa](../k/kappa.md) (\[theta](../t/theta.md) - v_t) dt + \sigma \sqrt{v_t} dW_t^v \]
+
+<!-- formula-chart: heston-path -->
+\[ dv_t = \kappa (\theta - v_t) dt + \sigma \sqrt{v_t} dW_t^v \]
+
+{% include formula_chart.html id="heston-path" %}
 
 where \( S_t \) is the [asset](../a/asset.md) price, \( v_t \) is the variance, \( \mu \) is the drift term, \( \[kappa](../k/kappa.md) \) is the [mean reversion](../m/mean_reversion.md) rate, \( \[theta](../t/theta.md) \) is the long-term variance, \( \sigma \) is the [volatility](../v/volatility.md) of the [volatility](../v/volatility.md), and \( W_t^S, W_t^v \) are correlated Brownian motions.
 
@@ -53,7 +61,10 @@ For more information, refer to the Cboe Global Markets, which created and mainta
 -----------------------------------------------------
 The Exponentially [Weighted](../w/weighted.md) Moving Average method is another technique to measure [historical volatility](../h/historical_volatility.md) that assigns exponentially decreasing weights to older data. This model reacts more swiftly to changes in [market](../m/market.md) conditions than the simple moving average. The EWMA [volatility](../v/volatility.md) is calculated as:
 
-\[ \sigma_t^2 = (1 - \[lambda](../l/lambda.md)) \epsilon_{t-1}^2 + \[lambda](../l/lambda.md) \sigma_{t-1}^2 \]
+<!-- formula-chart: EwmaVolatility -->
+\[ \sigma_t^2=(1-\lambda)\cdot\epsilon_{t-1}^2+\lambda\cdot\sigma_{t-1}^2 \]
+
+{% include indicator_chart.html id="EwmaVolatility" %}
 
 where \( \[lambda](../l/lambda.md) \) (decay [factor](../f/factor.md)) lies between 0 and 1, \( \epsilon_{t-1} \) is the [return](../r/return.md) at time \( t-1 \), and \( \sigma_{t-1} \) is the previous period's [volatility](../v/volatility.md).
 
@@ -65,7 +76,11 @@ Because the EWMA model rapidly adapts to new data, it is especially useful in vo
 
 One of the most notable [jump diffusion models](../j/jump_diffusion_models.md) is the [Merton model](../m/merton_model.md):
 
-\[ dS_t = \mu S_t dt + \sigma S_t dW_t + J S_t dq_t \]
+<!-- formula-chart: merton-jump-diffusion -->
+
+\[ \frac{dS_t}{S_{t^-}}=(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+(Y_t-1)\,dN_t,\qquad\kappa=\mathbb E[Y_t-1] \]
+
+{% include formula_chart.html id="merton-jump-diffusion" %}
 
 where \( S_t \) is the [asset](../a/asset.md) price, \( \mu \) is the drift [factor](../f/factor.md), \( \sigma \) is the [volatility](../v/volatility.md), \( W_t \) is a Wiener process, \( J \) is a jump size, and \( dq_t \) is a [Poisson process](../p/poisson_process_in_trading.md).
 
@@ -77,7 +92,11 @@ Multifractal models, such as the Multifractal Model of [Asset](../a/asset.md) Re
 
 The MMAR, developed by Benoît Mandelbrot, considers the scaling and self-similarity properties of [financial time series](../f/financial_time_series.md):
 
-\[ S(t) = S(0) \exp(M(t) + w(t)) \]
+<!-- formula-chart: geometric-brownian -->
+
+\[ S_t=S_0\exp[(\mu-\sigma^2/2)t+\sigma W_t] \]
+
+{% include formula_chart.html id="geometric-brownian" model="geometric-brownian-motion" %}
 
 where \( M(t) \) is a multifractal process and \( w(t) \) is a standard Brownian motion.
 

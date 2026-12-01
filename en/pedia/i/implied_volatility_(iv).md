@@ -20,7 +20,10 @@ Implied [Volatility](../v/volatility.md) is not directly observable in the [mark
 
 The [Black-Scholes Model](../b/black-scholes_model.md) is widely used for [European options](../e/european_options.md) pricing. Here is the formula:
 
+<!-- formula-chart: black-scholes-call -->
 \[ C = S_0 N(d_1) - X e^{-rt} N(d_2) \]
+
+{% include formula_chart.html id="black-scholes-call" %}
 
 Where:
 - \( C \) = [Call option](../c/call_option.md) price

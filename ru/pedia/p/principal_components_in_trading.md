@@ -49,6 +49,14 @@ PCA работает путем определения направления (�
 
 #### Практическая реализация PCA в торговле
 
+В примере используются четыре наблюдения из кода ниже. Каждая строка — период, каждый столбец — актив.
+
+<!-- formula-chart: principal-components-sample -->
+
+\[ Z_{ti}=\frac{X_{ti}-\bar X_i}{s_i},\qquad Y=ZP \]
+
+{% include formula_chart.html id="principal-components-sample" inputs='{"pairedObservations":[[0.02,0.01,-0.01,0.03],[0.03,0.06,0.04,0.05],[-0.01,-0.02,0.01,-0.03],[0.04,0.03,0.02,0.01]],"pcaScaling":"pcaCorrelationScaling"}' %}
+
 Для иллюстрации реализации PCA в торговле рассмотрим следующий пример на Python с использованием библиотеки `sklearn`.
 
 ```python
@@ -57,8 +65,8 @@ import pandas as pd
 from sklearn.decomposition import PCA
 import matplotlib.pyplot as plt
 
-# Sample financial dataset: rows represent assets, columns represent returns at different times
-data = pd.DataFrame{
+# Rows are periods and columns are assets.
+data = pd.DataFrame({
     'Asset1': [0.02, 0.03, -0.01, 0.04],
     'Asset2': [0.01, 0.06, -0.02, 0.03],
     'Asset3': [-0.01, 0.04, 0.01, 0.02],

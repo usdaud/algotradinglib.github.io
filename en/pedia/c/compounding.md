@@ -15,10 +15,12 @@ Compounding works by reinvesting [earnings](../e/earnings.md) rather than withdr
 
 The formula for [compound interest](../c/compound_interest_in_trading.md) is:
 
-\( A = P \left(1 + \frac{r}{n}\right)^{nt} \)
+<!-- formula-chart: compound-interest -->
+
+\[ A=P\left(1+\frac{r}{n}\right)^{n\cdot t} \]
 
 Where:
-- \( A \) is the amount of [money](../m/money.md) accumulated after n years, including [interest](../i/interest.md).
+- \( A \) is the amount of [money](../m/money.md) accumulated after t years, including [interest](../i/interest.md).
 - \( P \) is the [principal](../p/principal.md) amount (initial investment).
 - \( r \) is the annual [interest rate](../i/interest_rate.md) (decimal).
 - \( n \) is the number of times that [interest](../i/interest.md) is compounded per year.
@@ -30,7 +32,7 @@ In [algorithmic trading](../a/accountability.md), compounding can be harnessed b
 
 ### Example: Simple Compounding vs. Algorithmic Trading Compounding
 
-Consider a scenario where a [trader](../t/trader.md) invests $10,000 in a strategy that yields a 10% [annual return](../a/annual_return.md). Without compounding, the [trader](../t/trader.md) earns $1,000 each year, accumulating $50,000 over 5 years (ignoring [taxes](../t/taxes.md) and fees).
+Consider a scenario where a [trader](../t/trader.md) invests $10,000 in a strategy that yields a 10% [annual return](../a/annual_return.md). Without compounding, the [trader](../t/trader.md) earns $1,000 each year, earning $5,000 in interest over 5 years for a total of $15,000 (ignoring [taxes](../t/taxes.md) and fees).
 
 In contrast, with compounding, the returns from each year are reinvested:
 
@@ -38,9 +40,11 @@ In contrast, with compounding, the returns from each year are reinvested:
 - Year 2: $11,000 * 1.10 = $12,100
 - Year 3: $12,100 * 1.10 = $13,310
 - Year 4: $13,310 * 1.10 = $14,641
-- Year 5: $14,641 * 1.10 = $16,105
+- Year 5: $14,641 × 1.10 = $16,105.10
 
 The compounded total after 5 years is approximately $16,105, compared to $15,000 without compounding.
+
+{% include formula_chart.html id="compound-interest" inputs='{"principal":10000,"nominalRate":10,"compoundsPerYear":1,"growthYears":5}' %}
 
 ### In Algorithmic Trading
 

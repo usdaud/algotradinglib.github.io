@@ -10,7 +10,11 @@ The Kelly formula, also known as the [Kelly criterion](../k/kelly_criterion.md),
 
 The basic form of the Kelly formula is:
 
-\[ f^* = \frac{bp - q}{b} \]
+<!-- formula-chart: kelly-growth -->
+
+\[ f^*=\frac{bp-q}{b} \]
+
+
 
 Where:
 - \( f^* \) is the fraction of the current [capital](../c/capital.md) to wager
@@ -22,53 +26,29 @@ Where:
 
 The [Kelly criterion](../k/kelly_criterion.md) aims to find a balance between [risk](../r/risk.md) and reward. Betting too little can lead to suboptimal growth, while betting too much can significantly increase the [risk](../r/risk.md) of [bankruptcy](../b/bankruptcy.md). The formula evaluates the edge ([expected return](../e/expected_return.md)) and the odds to suggest the fraction of [capital](../c/capital.md) that should be risked on a given investment or bet.
 
-## Mathematical Foundation
+## Mathematical foundation
 
-The Kelly formula is derived from the concept of maximizing the expected logarithm of [wealth](../w/wealth.md). Here's the step-by-step derivation:
+With initial wealth \(W_0\), wager the fraction \(f\). A win adds \(bfW_0\), where \(b\) is the net payoff per unit staked. A loss costs \(fW_0\).
 
-1. **Expected Logarithmic Growth**:
- The [Kelly criterion](../k/kelly_criterion.md) focuses on maximizing the geometric rate of growth of the [capital](../c/capital.md), which translates to maximizing the [expected value](../e/expected_value.md) of the logarithm of [wealth](../w/wealth.md).
+<!-- formula-chart: kelly-growth -->
 
- If \( W_0 \) is the initial [wealth](../w/wealth.md) and \( f \) is the fraction of [wealth](../w/wealth.md) to bet, after one round the [wealth](../w/wealth.md) is:
+\[ W_{\mathrm{win}}=W_0(1+bf),\qquad W_{\mathrm{loss}}=W_0(1-f) \]
 
- \[
- W_1 = W_0 (1 + f b) \quad \text{(if win)}
- \]
+Use win probability \(p\) and loss probability \(q=1-p\). The expected log of final wealth equals \(\log W_0+G(f)\), where \(G\) is the expected log growth.
 
- \[
- W_1 = W_0 (1 - f) \quad \text{(if loss)}
- \]
+<!-- formula-chart: kelly-growth -->
 
- Considering the probabilities of winning \( p \) and losing \( q \):
+\[ G(f)=p\log(1+bf)+q\log(1-f) \]
 
- \[
- E[\log(W)] = p \log(W_0 (1 + f b)) + q \log(W_0 (1 - f))
- \]
+<!-- formula-chart: kelly-growth -->
 
-2. **Simplification**:
- \[
- E[\log(W)] = \log(W_0) + p \log(1 + f b) + q \log(1 - f)
- \]
+\[ G^\prime(f)=\frac{pb}{1+bf}-\frac{q}{1-f} \]
 
- Since \(\log(W_0)\) is a constant, we only need to maximize:
+For \(0<p<1\), the objective is strictly concave on the interior where both wealth outcomes are positive. Setting the derivative to zero gives \(f^*\). If the wager is restricted to a fraction in \([0,1]\), a negative \(f^*\) gives a zero wager. If \(p=1\), the maximizing wager is the full bankroll.
 
- \[
- E = p \log(1 + f b) + q \log(1 - f)
- \]
+<!-- formula-chart: kelly-growth -->
 
-3. **First [Order](../o/order.md) Condition**:
- To find the optimal \( f^* \), take the [derivative](../d/derivative.md) of \( E \) with respect to \( f \) and set it to zero:
-
- \[
- \frac{dE}{df} = \frac{p b}{1 + f b} - \frac{q}{1 - f} = 0
- \]
-
-4. **Solve for \( f \)**:
- \[
- f^* = \frac{p b - q}{b}
- \]
-
-This yields the Kelly formula as defined earlier.
+\[ f_+=\max(0,f^*) \]
 
 ## Practical Implementation
 
@@ -80,9 +60,9 @@ In [algorithmic trading](../a/algorithmic_trading.md), the [Kelly criterion](../
 
 Assume a [trading strategy](../t/trading_strategy.md) with a 60% win rate (\(p = 0.60\)) and a 1:1 [risk](../r/risk.md)-to-reward ratio (\(b = 1\)):
 
-\[
-f^* = \frac{1 \cdot 0.60 - 0.40}{1} = 0.20
-\]
+<!-- formula-chart: kelly-growth -->
+
+\[ f^*=\frac{1\cdot0.60-0.40}{1}=20\% \]
 
 This means that, according to the [Kelly criterion](../k/kelly_criterion.md), 20% of the [capital](../c/capital.md) should be allocated to each [trade](../t/trade.md) under these conditions.
 
@@ -92,9 +72,11 @@ This means that, according to the [Kelly criterion](../k/kelly_criterion.md), 20
 
 In practice, many traders use a fraction of the [Kelly criterion](../k/kelly_criterion.md), such as half-Kelly, to mitigate [risk](../r/risk.md) and avoid large drawdowns. This means they bet half of what the Kelly formula suggests.
 
-\[
-f_{\text{half-Kelly}} = \frac{f^*}{2}
-\]
+<!-- formula-chart: kelly-growth -->
+
+\[ f_c=c f_+,\qquad f_{1/2}=0.5 f_+ \]
+
+{% include formula_chart.html id="kelly-growth" %}
 
 #### Multiple Assets and Correlations
 

@@ -43,7 +43,7 @@ First, calculate the EBT:
 
 Next, calculate the pretax [profit margin](../p/profit_margin.md):
 \[
-\text{Pretax [Profit Margin](../p/profit_margin.md)} = \left( \frac{\$1,400,000}{\$5,000,000} \right) \times 100 = 28\%
+\text{Pretax [Profit Margin](../p/profit_margin.md)} = \left( \frac{\$1,400,000}{\$5,000,000} \right) \times 100\% = 28\%
 \]
 
 Company XYZ has a pretax [profit margin](../p/profit_margin.md) of 28%, indicating that 28 cents of every dollar of [revenue](../r/revenue.md) is [profit](../p/profit.md) before [taxes](../t/taxes.md).

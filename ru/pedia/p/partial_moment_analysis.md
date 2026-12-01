@@ -11,10 +11,11 @@
 Нижние частные моменты фокусируются на риске снижения — доходности, которая падает ниже определенного порога. Существуют различные порядки LPM:
 
 1. **Первого порядка LPM (LPM1)**: Измеряет среднюю недостачу ниже порога.
-2. **Второго порядка LPM (LPM2)**: Измеряет дисперсию доходности ниже порога.
+2. **Второго порядка LPM (LPM2)** показывает ожидаемый квадрат недополученной доходности с учётом всех исходов.
 3. **Более высокие порядки LPM**: Захватывают более сложные аспекты риска снижения.
 
-\[ \text{LPM}_n(\tau) = \mathbb{E}[\max(0, \tau - R)^n] \]
+<!-- formula-chart: partial-moments -->
+\[ \operatorname{LPM}_n(\tau)=\mathbb E[(\max(0,\tau-R))^n],\quad n>0 \]
 
 Где \( \tau \) — пороговая доходность, \( R \) — фактическая доходность, а \( n \) представляет порядок момента.
 
@@ -23,10 +24,15 @@
 Верхние частные моменты фокусируются на потенциале роста — доходности, которая превышает определенный порог. Аналогично LPM, существуют различные порядки UPM:
 
 1. **Первого порядка UPM (UPM1)**: Измеряет средний избыток выше порога.
-2. **Второго порядка UPM (UPM2)**: Измеряет дисперсию доходности выше порога.
+2. **Второго порядка UPM (UPM2)** показывает ожидаемый квадрат превышения порога с учётом всех исходов.
 3. **Более высокие порядки UPM**: Анализируют еще более тонкие аспекты потенциала роста.
 
-\[ \text{UPM}_n(\tau) = \mathbb{E}[\max(0, R - \tau)^n] \]
+<!-- formula-chart: partial-moments -->
+\[ \operatorname{UPM}_n(\tau)=\mathbb E[(\max(0,R-\tau))^n],\quad n>0 \]
+
+При положительном порядке вклад исхода равен произведению его вероятности на указанную степень отклонения. При нулевом порядке считаются вероятности доходности строго ниже и строго выше порога.
+
+{% include formula_chart.html id="partial-moments" %}
 
 Где \( \tau \) — пороговая доходность, \( R \) — фактическая доходность, а \( n \) представляет порядок момента.
 
@@ -37,7 +43,7 @@
 ### Управление рисками
 
 - **Оценка хвостового риска**: Фокусируясь на риске снижения через нижние частные моменты, трейдеры могут разрабатывать стратегии, защищенные от экстремальных отрицательных доходностей.
-- **Условная стоимость под риском (CVaR)**: LPM2 может использоваться для вычисления CVaR, меры риска, которая захватывает ожидаемую потерю (за пределами указанного квантиля) при наихудших условиях.
+- **Ожидаемый убыток (CVaR)** усредняет потери в заданном хвосте распределения. Второй нижний частный момент усредняет квадраты недополученной доходности относительно заданного порога.
 
 ### Оптимизация стратегии
 
@@ -53,8 +59,14 @@
 
 Пусть \( R \) — случайная переменная, представляющая доходность актива, а \( \tau \) — пороговая доходность. Частные моменты n-го порядка нижние и верхние определяются как:
 
-\[ \text{LPM}_n(\tau) = \int_{-\infty}^{\tau} (\tau - R)^n f(R) dR \]
-\[ \text{UPM}_n(\tau) = \int_{\tau}^{+\infty} (R - \tau)^n f(R) dR \]
+<!-- formula-chart: normal-partial-moments -->
+\[ \operatorname{LPM}_n(\tau)=\int_{-\infty}^{\tau}(\tau-r)^n f_R(r)\,\mathrm dr \]
+<!-- formula-chart: normal-partial-moments -->
+\[ \operatorname{UPM}_n(\tau)=\int_{\tau}^{\infty}(r-\tau)^n f_R(r)\,\mathrm dr \]
+
+Во втором примере эти интегралы вычисляются для нормального распределения доходности.
+
+{% include formula_chart.html id="normal-partial-moments" model="partial-moments" inputs='{"partialDistribution":"partialNormal"}' %}
 
 Где \( f(R) \) — функция плотности вероятности \( R \).
 
@@ -67,21 +79,16 @@
 ```python
 import numpy as np
 
-def lower_partial_moment(returns, threshold, order):
-    deviations = np.maximum(threshold - returns, 0)
-    return np.mean(deviations**order)
+def partial_moments(returns, threshold, order):
+    returns = np.asarray(returns)
+    lower = threshold - returns
+    upper = -lower
+    if order == 0:
+        return (lower > 0).mean(), (upper > 0).mean()
+    return (np.maximum(lower, 0)**order).mean(), (np.maximum(upper, 0)**order).mean()
 
-def upper_partial_moment(returns, threshold, order):
-    deviations = np.maximum(returns - threshold, 0)
-    return np.mean(deviations**order)
-
-# Пример использования
 returns = np.array([0.01, 0.02, -0.01, -0.03, 0.04])
-threshold = 0.01
-lpm1 = lower_partial_moment(returns, threshold, 1)  # LPM первого порядка
-upm1 = upper_partial_moment(returns, threshold, 1)  # UPM первого порядка
-
-print(f"LPM1: {lpm1}, UPM1: {upm1}")
+print(partial_moments(returns, 0.01, 1))
 ```
 
 ### Библиотеки и инструменты

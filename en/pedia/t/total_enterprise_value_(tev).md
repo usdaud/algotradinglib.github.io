@@ -78,7 +78,7 @@ Let's consider two fictional tech companies, TechA and TechB, with the following
 - [Minority Interest](../m/minority_interest.md): $40 million
 - Cash and Equivalents: $150 million
 
-\[ \text{TEV}_{\text{TechA}} = 800 + 200 + 50 + 40 - 150 = \$940 \, \text{million} \]
+\[ \text{TEV}_{\text{TechA}} = 800 \text{ million} + 200 \text{ million} + 50 \text{ million} + 40 \text{ million} - 150 \text{ million} = \$940 \, \text{million} \]
 
 **TechB**
 - [Market Capitalization](../m/market_capitalization.md): $1 billion
@@ -87,7 +87,7 @@ Let's consider two fictional tech companies, TechA and TechB, with the following
 - [Minority Interest](../m/minority_interest.md): $30 million
 - Cash and Equivalents: $200 million
 
-\[ \text{TEV}_{\text{TechB}} = 1000 + 100 + 0 + 30 - 200 = \$930 \, \text{million} \]
+\[ \text{TEV}_{\text{TechB}} = 1000 \text{ million} + 100 \text{ million} + 0 \text{ million} + 30 \text{ million} - 200 \text{ million} = \$930 \, \text{million} \]
 
 Despite TechB having a higher [market capitalization](../m/market_capitalization.md), TechA has a slightly higher TEV, highlighting the importance of considering [debt](../d/debt.md) and cash balances.
 
@@ -101,7 +101,7 @@ Consider two retail companies, RetailX and RetailY:
 - [Minority Interest](../m/minority_interest.md): $10 million
 - Cash and Equivalents: $50 million
 
-\[ \text{TEV}_{\text{RetailX}} = 500 + 300 + 20 + 10 - 50 = \$780 \, \text{million} \]
+\[ \text{TEV}_{\text{RetailX}} = 500 \text{ million} + 300 \text{ million} + 20 \text{ million} + 10 \text{ million} - 50 \text{ million} = \$780 \, \text{million} \]
 
 **RetailY**
 - [Market Capitalization](../m/market_capitalization.md): $450 million
@@ -110,7 +110,7 @@ Consider two retail companies, RetailX and RetailY:
 - [Minority Interest](../m/minority_interest.md): $5 million
 - Cash and Equivalents: $20 million
 
-\[ \text{TEV}_{\text{RetailY}} = 450 + 100 + 10 + 5 - 20 = \$545 \, \text{million} \]
+\[ \text{TEV}_{\text{RetailY}} = 450 \text{ million} + 100 \text{ million} + 10 \text{ million} + 5 \text{ million} - 20 \text{ million} = \$545 \, \text{million} \]
 
 RetailX's higher TEV despite a comparable [market](../m/market.md) cap reflects its higher [debt](../d/debt.md) [load](../l/load.md), a critical [factor](../f/factor.md) for investors to consider.
 

@@ -24,7 +24,10 @@ NAV [correlation analysis](../c/correlation_analysis.md) helps investors underst
 
 The [correlation coefficient](../c/correlation_coefficient.md) (often represented as \( \text{r} \)) can be calculated using the Pearson [correlation](../c/correlation.md) formula:
 
-\[ \text{r} = \frac{\sum (X_i - \overline{X})(Y_i - \overline{Y})}{\sqrt{\sum (X_i - \overline{X})^2 \sum (Y_i - \overline{Y})^2}} \]
+<!-- formula-chart: paired-sample-statistics -->
+\[ \rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y} \]
+
+{% include formula_chart.html id="paired-sample-statistics" %}
 
 Where:
 - \( X_i \) and \( Y_i \) are the individual NAV values of two different funds

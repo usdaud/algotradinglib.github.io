@@ -2,6 +2,8 @@
 
 **Volume in Trading and [Finance](../f/finance.md)**
 
+{% include indicator_chart.html id="VolumeIndicator" %}
+
 Volume in the context of trading and [finance](../f/finance.md) typically refers to the number of [shares](../s/shares.md), contracts, or units of a given [security](../s/security.md) that are traded during a specific period. It is a critical [indicator](../i/indicator.md) used by traders and investors to gauge the activity level and [momentum](../m/momentum.md) of a given [security](../s/security.md) or [market](../m/market.md). High volume often indicates a greater level of [interest](../i/interest.md) and frequently precedes significant price movements, while low volume can imply passivity or stability.
 
 ## Importance of Volume

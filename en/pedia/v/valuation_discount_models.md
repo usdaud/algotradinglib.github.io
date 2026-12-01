@@ -26,7 +26,9 @@ Where:
 The P/E ratio model is a popular relative [valuation](../v/valuation.md) technique that compares a company's current share price to its per-share [earnings](../e/earnings.md). This model is useful for comparing valuations of companies within the same [industry](../i/industry.md).
 
 **Formula:**
-\[ P/E \ Ratio = \frac{Market \ Price \ per \ Share}{[Earnings](../e/earnings.md) \ per \ Share} \]
+<!-- formula-inputs: {"inputs":{"P":48,"EPS":3}} -->
+
+\[ \mathrm{PE}=P/\mathrm{EPS} \]
 
 ### 3. Dividend Discount Model (DDM)
 

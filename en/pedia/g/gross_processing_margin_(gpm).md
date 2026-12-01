@@ -6,9 +6,7 @@ Gross Processing [Margin](../m/margin.md) (GPM) is a financial metric commonly u
 
 The formula to calculate GPM is straightforward:
 
-```
-GPM = [Revenue](../r/revenue.md) from Sold Products - Cost of [Raw Materials](../r/raw_materials.md)
-```
+\[ GPM = \text{Revenue from Sold Products} - \text{Cost of Raw Materials} \]
 
 To understand this better, let's break it down in a step-by-step manner:
 

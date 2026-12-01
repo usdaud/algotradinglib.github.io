@@ -84,11 +84,11 @@ Suppose the selling price per widget increases from $50 to $60, while the fixed 
 \text{New Breakeven Point (Units)} &= \frac{\text{Fixed Costs}}{\text{Selling Price per Unit} - \text{[Variable Cost](../v/variable_cost.md) per Unit}} \\
 &= \frac{\$10,000}{\$60 - \$30} \\
 &= \frac{\$10,000}{\$30} \\
-&= 333.33 \text{ units}
+&\approx 333.33 \text{ units}
 \end{aligned}
 \]
 
-With the increased selling price, the company now needs to sell fewer widgets (approximately 334 units) to reach the breakeven point.
+At the higher selling price, the company needs to sell at least 334 whole widgets to cover its costs.
 
 ### Example: Impact of Variable Cost Change on Breakeven Point
 
@@ -99,11 +99,11 @@ Suppose the [variable cost](../v/variable_cost.md) per widget increases from $30
 \text{New Breakeven Point (Units)} &= \frac{\text{Fixed Costs}}{\text{Selling Price per Unit} - \text{[Variable Cost](../v/variable_cost.md) per Unit}} \\
 &= \frac{\$10,000}{\$50 - \$35} \\
 &= \frac{\$10,000}{\$15} \\
-&= 666.67 \text{ units}
+&\approx 666.67 \text{ units}
 \end{aligned}
 \]
 
-With the increased [variable cost](../v/variable_cost.md), the company now needs to sell more widgets (approximately 667 units) to reach the breakeven point.
+At the higher [variable cost](../v/variable_cost.md), the company needs to sell at least 667 whole widgets to cover its costs.
 
 ## Application in Algorithmic Trading
 
@@ -168,7 +168,11 @@ For companies that sell [multiple](../m/multiple.md) products, the breakeven ana
 
 #### Weighted Average Contribution Margin
 
-\[ \text{Weighted Average [Contribution Margin](../c/contribution_margin.md)} = \sum \left(\text{[Contribution Margin](../c/contribution_margin.md) per Unit} \times \text{Sales Mix Percentage}\right) \]
+<!-- formula-chart: weighted-contribution-margin -->
+
+\[ \text{Weighted Average Contribution Margin} = \sum \left(\text{Contribution Margin per Unit} \times \text{Sales Mix Percentage}\right) \]
+
+{% include formula_chart.html id="weighted-contribution-margin" model="weighted-observations" inputs='{"weightedValues":[20,35,45],"weightedMasses":[25,45,30],"weightedObservation":3}' %}
 
 #### Breakeven Point (Multi-Product)
 

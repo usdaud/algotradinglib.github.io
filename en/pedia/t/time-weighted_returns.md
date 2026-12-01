@@ -8,25 +8,17 @@ Time-[Weighted Returns](../w/weighted_returns_in_trading.md) are used to evaluat
 
 #### Calculation Method
 
-The calculation of Time-[Weighted Returns](../w/weighted_returns_in_trading.md) involves a multi-step process:
+Let \(V_0\) be the initial value. Value the portfolio immediately before and after each external flow. If \(V_i\) is the valuation after the flow \(F_i\), then \(V_i-F_i\) is the value before the flow. Use a positive \(F_i\) for a contribution and a negative \(F_i\) for a withdrawal.
 
-1. **Segmentation into Sub-Periods**: The overall investment period is divided into sub-periods based on the timing of cash flows. Each sub-period represents the time between any two consecutive cash flows or the start and the end of the investment period.
+<!-- formula-chart: portfolio-time-weighted-return -->
 
-2. **Determining Sub-Period Returns**: For each sub-period, the [return](../r/return.md) is calculated as follows:
- \[
- R_i = \frac{(V_i - V_{i-1} - C_i)}{V_{i-1}}
- \]
- where:
- - \( R_i \) is the [return](../r/return.md) for sub-period \( i \)
- - \( V_i \) is the portfolio [value](../v/value.md) at the end of sub-period \( i \)
- - \( V_{i-1} \) is the portfolio [value](../v/value.md) at the beginning of sub-period \( i \)
- - \( C_i \) is the net [cash flow](../c/cash_flow.md) during sub-period \( i \)
+\[ R_i=\frac{V_i-F_i}{V_{i-1}}-1 \]
 
-3. **[Compounding](../c/compounding.md) Sub-Period Returns**: After calculating the returns for each sub-period, these returns are compounded to derive the overall Time-[Weighted](../w/weighted.md) [Return](../r/return.md) using the formula:
- \[
- TWR = (1 + R_1) \times (1 + R_2) \times \ldots \times (1 + R_n) - 1
- \]
- Here, \( R_1, R_2, \ldots, R_n \) are the sub-period returns, and \( n \) is the number of sub-periods.
+Multiply the gross returns \(1+R_i\). The denominator for each subperiod is the previous valuation after its external flow.
+
+<!-- formula-chart: portfolio-time-weighted-return -->
+
+\[ R_{\mathrm{TWR}}=\prod_{i=1}^{n}(1+R_i)-1 \]
 
 #### Example Calculation
 
@@ -38,40 +30,29 @@ Consider a portfolio with the following values and cash flows:
 - Portfolio [value](../v/value.md) at T3: $120,000 (no [cash flow](../c/cash_flow.md))
 - Portfolio [value](../v/value.md) at T4 (end): $130,000 (after [investing](../i/investing.md) an additional $10,000)
 
-Steps:
+The period starts at 100,000. The withdrawal makes the value before the second flow 115,000. The last contribution leaves the final pre-flow value at 120,000.
 
-1. Segmenting into sub-periods:
- - Period 1: T0 to T1
- - Period 2: T1 to T2
- - Period 3: T2 to T3
- - Period 4: T3 to T4
+<!-- formula-chart: portfolio-time-weighted-return -->
 
-2. Calculating sub-period returns:
- \[
- R_1 = \frac{(105,000 - 100,000)}{100,000} = 0.05 \, \text{(5%)}
- \]
- \[
- R_2 = \frac{(110,000 - 105,000 + 5,000)}{105,000} = 0.0952 \, \text{(9.52%)}
- \]
- \[
- R_3 = \frac{(120,000 - 110,000)}{110,000} = 0.0909 \, \text{(9.09%)}
- \]
- \[
- R_4 = \frac{(130,000 - 120,000 - 10,000)}{120,000} = 0 \, \text{(0%)}
- \]
+\[ R_1=\frac{105\,000}{100\,000}-1=5\% \]
 
-3. [Compounding](../c/compounding.md) returns:
- \[
- TWR = (1 + 0.05) \times (1 + 0.0952) \times (1 + 0.0909) \times (1 + 0) - 1
- \]
- \[
- TWR = 1.05 \times 1.0952 \times 1.0909 \times 1 - 1
- \]
- \[
- TWR = 1.2562 - 1 = 0.2562 \, \text{(25.62%)}
- \]
+<!-- formula-chart: portfolio-time-weighted-return -->
 
-Hence, the Time-[Weighted](../w/weighted.md) [Return](../r/return.md) for this portfolio over the entire period is 25.62%.
+\[ R_2=\frac{110\,000+5\,000}{105\,000}-1\approx9.52\% \]
+
+<!-- formula-chart: portfolio-time-weighted-return -->
+
+\[ R_3=\frac{120\,000}{110\,000}-1\approx9.09\% \]
+
+<!-- formula-chart: portfolio-time-weighted-return -->
+
+\[ R_4=\frac{130\,000-10\,000}{120\,000}-1=0\% \]
+
+<!-- formula-chart: portfolio-time-weighted-return -->
+
+\[ R_{\mathrm{TWR}}=\frac{105}{100}\frac{115}{105}\frac{120}{110}\cdot 1-1\approx25.45\% \]
+
+{% include formula_chart.html id="portfolio-time-weighted-return" %}
 
 #### Advantages and Disadvantages
 

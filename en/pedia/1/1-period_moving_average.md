@@ -1,5 +1,7 @@
 # 1-Period Moving Average (1PMA)
 
+{% include indicator_chart.html id="sma" length="1" %}
+
 ## Introduction
 A 1-Period Moving Average (1PMA) is perhaps the simplest form of moving average used in [technical analysis](../t/technical_analysis.md) of [financial markets](../f/financial_market.md). Essentially, it is a moving average calculated over a single period, making it identical to the closing price or the price of the [financial instrument](../f/financial_instrument.md) for that period. This technique is typically not useful on its own but serves as a building block to understand more complex moving average concepts and their applications in [algorithmic trading](../a/algorithmic_trading.md).
 
@@ -13,6 +15,7 @@ Before diving deep into the 1PMA, it’s crucial to grasp the general idea of mo
 ## Definition of 1PMA
 The 1-Period Moving Average is, quite simply, the non-averaged single closing price or the period's price [value](../v/value.md). In mathematical terms, the 1PMA for any period `t` is defined as:
 
+<!-- formula-chart: sma -->
 \[ \text{1PMA}_t = P_t \]
 
 Where:

@@ -32,7 +32,8 @@
 
 The theoretical [fair value](../f/fair_value.md) of an [index](../i/index_instrument.md) future is derived using the cost-of-carry model, which considers the [present value](../p/present_value.md) of the [index](../i/index_instrument.md) and the cost of holding the [index](../i/index_instrument.md) components. The formula for calculating the [fair value](../f/fair_value.md) (FV) is:
 
-\[ FV = S + (S \times R \times T) - D \]
+<!-- formula-chart: futures-cash-and-carry -->
+\[ F^*=S(1+rT)-D \]
 
 where:
 - **S**: Current [index](../i/index_instrument.md) level
@@ -44,7 +45,8 @@ where:
 
 The [basis](../b/basis.md) is the difference between the [futures](../f/futures.md) price and the [spot price](../s/spot_price.md) of the [underlying](../u/underlying.md) [index](../i/index_instrument.md). It can be expressed as:
 
-\[ \text{[Basis](../b/basis.md)} = F - S \]
+<!-- formula-chart: futures-cash-and-carry -->
+\[ \operatorname{Basis}=F-S \]
 
 where:
 - **F**: [Futures](../f/futures.md) price
@@ -56,34 +58,32 @@ The [basis](../b/basis.md) can be positive or negative, indicating whether the [
 
 ### Cash-and-Carry Arbitrage Example
 
-Consider an [index](../i/index_instrument.md) currently trading at 1,000 points. The [risk](../r/risk.md)-free [interest rate](../i/interest_rate.md) is 5% per annum, and the [index](../i/index_instrument.md) is expected to pay dividends of 2% over the next three months. The [fair value](../f/fair_value.md) of a three-month [index](../i/index_instrument.md) future can be calculated as:
+Take a spot index at 1,000, a 5% annual simple funding rate and 5 dividend points received at expiry in three months. The dividends correspond to a 2% annual yield prorated over the quarter.
 
-\[ FV = 1000 + (1000 \times \frac{0.05}{4}) - (1000 \times \frac{0.02}{4}) = 1000 + 12.5 - 5 = 1007.5 \]
+<!-- formula-chart: futures-cash-and-carry -->
 
-If the actual [futures](../f/futures.md) price is 1015, there is an [arbitrage](../a/arbitrage.md) opportunity. The [arbitrageur](../a/arbitrageur.md) can:
-1. Buy the [underlying](../u/underlying.md) [index](../i/index_instrument.md) [stocks](../s/stock.md) at 1,000.
-2. Sell the [index futures](../i/index_futures.md) at 1015.
-3. [Hold](../h/hold.md) the [stocks](../s/stock.md) for three months, receiving dividends.
-4. At expiration, deliver the [stocks](../s/stock.md) to settle the [futures contract](../f/futures_contract.md).
+\[ F^*=1000(1+0.05/4)-5=1007.5 \]
 
-The [profit](../p/profit.md) from the [arbitrage](../a/arbitrage.md) is:
 
-\[ 1015 - 1007.5 = 7.5 \text{ points} \]
+At a market futures price of 1,015, buying the basket and selling the cash-settled future gives a gross payoff of 7.5 points. At expiry the basket is sold and the futures position settles in cash.
 
-Minus [transaction costs](../t/transaction_costs.md) and any other fees involved.
+<!-- formula-chart: futures-cash-and-carry -->
+
+\[ \Pi_{\mathrm{carry}}=1015-1007.5=7.5 \]
+
+
+{% include formula_chart.html id="futures-cash-and-carry" %}
 
 ### Reverse Cash-and-Carry Arbitrage Example
 
-If the actual [futures](../f/futures.md) price is 995, an [arbitrageur](../a/arbitrageur.md) can:
-1. Sell the [underlying](../u/underlying.md) [index](../i/index_instrument.md) [stocks](../s/stock.md) at 1,000.
-2. Buy the [index futures](../i/index_futures.md) at 995.
-3. At expiration, buy back the [stocks](../s/stock.md) from the [market](../m/market.md) and deliver them to settle the [futures contract](../f/futures_contract.md).
+At a market futures price of 995 with the same assumptions, shorting the basket and buying the futures contract gives 12.5 points before fees, margin costs and stock borrow charges.
 
-The [profit](../p/profit.md) is:
+<!-- formula-chart: reverse-index-carry -->
 
-\[ 1000 - 995 = 5 \text{ points} \]
+\[ \Pi_{\mathrm{reverse}}=1007.5-995=12.5 \]
 
-Again, [transaction costs](../t/transaction_costs.md) should be considered.
+
+{% include formula_chart.html id="reverse-index-carry" model="futures-cash-and-carry" inputs='{"carryMarketFutures":995}' %}
 
 ## Risks and Constraints in Arbitrage
 

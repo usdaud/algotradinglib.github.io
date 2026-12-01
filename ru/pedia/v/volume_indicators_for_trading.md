@@ -12,7 +12,12 @@
 
 OBV рассчитывается путем добавления объема в дни роста (когда цена закрытия выше предыдущего закрытия) и вычитания объема в дни падения (когда цена закрытия ниже предыдущего закрытия).
 
-\[ OBV_{сегодня} = OBV_{вчера} \pm Объем_{сегодня} \]
+<!-- formula-chart: OnBalanceVolume -->
+
+\[ \mathrm{OBV}_t=\mathrm{OBV}_{t-1}+\operatorname{sgn}(C_t-C_{t-1})\cdot V_t \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 
 - Если цена закрытия выше предыдущего закрытия, добавьте объем дня к предыдущему OBV.
 - Если цена закрытия ниже предыдущего закрытия, вычтите объем дня из предыдущего OBV.
@@ -43,7 +48,11 @@ OBV используется для подтверждения ценовых т
 
 VPT рассчитывается путем добавления объема за день, скорректированного на процентное изменение цены закрытия от предыдущего дня к текущему дню.
 
-\[ VPT = VPT_{предыдущий} + Объем \times \frac{(Закрытие_{сегодня} - Закрытие_{вчера})}{Закрытие_{вчера}} \]
+<!-- formula-chart: PriceVolumeTrend -->
+
+\[ \mathrm{VPT}_t=\mathrm{VPT}_{t-1}+V_t\left(\frac{C_t}{C_{t-1}}-1\right) \]
+
+{% include indicator_chart.html id="PriceVolumeTrend" %}
 
 ### Применение
 
@@ -75,7 +84,11 @@ VPT используется для подтверждения силы трен
 
 \[ Объем \ денежного \ потока = Множитель \ денежного \ потока \times Объем \]
 
-\[ Линия \ A/D = Линия \ A/D_{предыдущая} + Объем \ денежного \ потока \]
+<!-- formula-chart: AccumulationDistributionLine -->
+
+\[ \mathrm{ADL}_t=\mathrm{ADL}_{t-1}+m_tV_t,\qquad m_t=\frac{2C_t-H_t-L_t}{H_t-L_t} \]
+
+{% include indicator_chart.html id="AccumulationDistributionLine" %}
 
 ### Применение
 
@@ -111,7 +124,11 @@ VPT используется для подтверждения силы трен
 
 CMF рассчитывается с использованием множителя денежного потока и суммы объема денежного потока за заданный период (обычно 21 день).
 
-\[ CMF = \frac{\sum (Множитель \ денежного \ потока \times Объем)}{\sum Объем} \]
+<!-- formula-chart: ChaikinMoneyFlow -->
+
+\[ \mathrm{CMF}_t=\frac{\sum_{i=t-n+1}^{t}m_i V_i}{\sum_{i=t-n+1}^{t}V_i} \]
+
+{% include indicator_chart.html id="ChaikinMoneyFlow" %}
 
 ### Применение
 
@@ -146,7 +163,13 @@ CMF рассчитывается с использованием множите�
 
 VWAP рассчитывается путем взятия кумулятивной суммы ценового объема (PV), деленной на кумулятивный объем за тот же период.
 
-\[ VWAP = \frac{\sum (Цена \times Объем)}{\sum Объем} \]
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Здесь \(s\) — начало сессии. Для расчёта VWAP по сделкам используются цена и объём каждой сделки. В примере со свечами берётся типичная цена (максимум + минимум + закрытие) / 3. [Расчёт VWAP](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
 
 ### Применение
 
@@ -169,7 +192,11 @@ VWAP используется в качестве торгового этало�
 - Кумулятивный PV: $50,000 + $78,000 + $61,200 = $189,200
 - Кумулятивный объем: 1000 + 1500 + 1200 = 3700
 
-\[ VWAP = \frac{189,200}{3700} = 51.135 \]
+<!-- formula-chart: vwap-sample -->
+
+\[\mathrm{VWAP}=\frac{189\,200}{3700}\approx 51{,}135\]
+
+{% include formula_chart.html id="vwap-sample" inputs='{"vwapTrades":[[50,1000],[52,1500],[51,1200]],"vwapPeriod":3}' %}
 
 ## 6. Klinger Oscillator (Осциллятор Клингера)
 
@@ -179,11 +206,15 @@ VWAP используется в качестве торгового этало�
 
 Осциллятор Клингера использует комбинацию диапазона максимум-минимум цены, объема и серию экспоненциальных скользящих средних (EMA) для определения краткосрочных и долгосрочных трендов.
 
-\[ KO = (EMA_{34} \ от \ V) - (EMA_{55} \ от \ V) \]
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{KVO}_t=\operatorname{EMA}_{34}(\mathrm{VF})_t-\operatorname{EMA}_{55}(\mathrm{VF})_t \]
 
-Где V - это сила объема:
+\(V_t\) — объём свечи, \(\mathrm{DM}_t=H_t-L_t\) — её диапазон, \(\mathrm{CM}_t\) — накопленный диапазон. Направление \(T_t\) определяется изменением \(H_t+L_t+C_t\) и сохраняется при равенстве. [Расчёт силы объёма](../k/klinger_volume_oscillator.md)
 
-\[ Сила \ объема \ (V) = (2 \times \ (Закрытие - Минимум - (Максимум - Закрытие))) \times Объем \]
+<!-- formula-chart: KlingerRangeVolume -->
+\[ \mathrm{VF}_t=100\cdot V_t\cdot\left|2\cdot\frac{\mathrm{DM}_t}{\mathrm{CM}_t}-1\right|\cdot T_t \]
+
+{% include indicator_chart.html id="KlingerRangeVolume" %}
 
 ### Применение
 

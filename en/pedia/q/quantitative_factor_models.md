@@ -27,7 +27,7 @@ Quantitative [factor models](../f/factor_models.md) can be broadly classified in
 
 The most famous single-[factor](../f/factor.md) model is the [Capital Asset](../c/capital_asset.md) Pricing Model (CAPM), which explains [asset](../a/asset.md) returns as a function of [market risk](../m/market_risk.md).
 
-\[ R_i = R_f + \beta_i (R_m - R_f) + \[alpha](../a/alpha.md) \]
+\[ R_i = R_f + \beta_i\cdot (R_m - R_f) + \alpha \]
 
 Where:
 - \( R_i \) is the [return](../r/return.md) of the [asset](../a/asset.md).
@@ -44,7 +44,14 @@ These models extend the CAPM by incorporating [multiple](../m/multiple.md) facto
 
 This model includes three factors: [market risk](../m/market_risk.md), size, and [value](../v/value.md).
 
+<!-- formula-chart: factor-realized-return -->
+
 \[ R_i = R_f + \beta_{i,M} (R_m - R_f) + \beta_{i,SMB} SMB + \beta_{i,HML} HML + \[alpha](../a/alpha.md) \]
+
+For the three- and four-factor formulas, use the sum of the risk-free rate and the intercept α as the base return.
+
+{% include formula_chart.html id="factor-realized-return" %}
+
 
 Where:
 - \( SMB \) (Small Minus Big) captures the size effect, i.e., the extra [return](../r/return.md) investors have historically received from holding smaller-cap [stocks](../s/stock.md).
@@ -53,6 +60,8 @@ Where:
 ##### Carhart Four-Factor Model
 
 This model adds [momentum](../m/momentum.md) to Fama-French Three-[Factor](../f/factor.md) Model.
+
+<!-- formula-chart: factor-realized-return -->
 
 \[ R_i = R_f + \beta_{i,M} (R_m - R_f) + \beta_{i,SMB} SMB + \beta_{i,HML} HML + \beta_{i,MOM} MOM + \[alpha](../a/alpha.md) \]
 

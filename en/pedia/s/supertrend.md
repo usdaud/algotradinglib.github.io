@@ -2,6 +2,8 @@
 
 Supertrend is a trend following indicator that uses average true range to plot a trailing stop line above or below price. It aims to identify trend direction and provide dynamic stop levels.
 
+{% include indicator_chart.html id="SuperTrend" %}
+
 ## Basic concept
 - When price is above the supertrend line, the trend is considered up.
 - When price is below the line, the trend is considered down.

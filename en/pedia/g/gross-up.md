@@ -37,7 +37,7 @@ Where:
 ## Practical Example
 
 Consider an employee who is supposed to receive a net bonus of $10,000 after a 25% [tax deduction](../t/tax_deduction.md):
-\[ \text{Gross Bonus} = \frac{\text{Net Bonus}}{1 - \text{[Tax Rate](../t/tax_rate.md)}} = \frac{10000}{1 - 0.25} = 13333.33 \]
+\[ \text{Gross Bonus} = \frac{\text{Net Bonus}}{1 - \text{[Tax Rate](../t/tax_rate.md)}} = \frac{10000}{1 - 0.25} \approx 13333.33 \]
 
 Therefore, the gross bonus before [tax deduction](../t/tax_deduction.md) is $13,333.33.
 

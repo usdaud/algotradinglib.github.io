@@ -6,7 +6,13 @@ VWAP Cross — это торговая стратегия и индикатор,
 
 Средневзвешенная по объему цена (VWAP) — это средняя цена, по которой ценная бумага торговалась в течение дня, основанная как на объеме, так и на цене. Более формально, VWAP рассчитывается по следующей формуле:
 
-\[ \text{VWAP} = \frac{\sum (\text{Цена} \times \text{Объем})}{\sum \text{Объем}} \]
+<!-- formula-chart: SessionVwap -->
+
+\[ \mathrm{VWAP}_t=\frac{\sum_{i=s}^{t}p_i\cdot V_i}{\sum_{i=s}^{t}V_i} \]
+
+Здесь \(s\) — начало сессии. Для расчёта VWAP по сделкам используются цена и объём каждой сделки. В примере со свечами берётся типичная цена (максимум + минимум + закрытие) / 3. [Расчёт VWAP](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
+
+{% include indicator_chart.html id="SessionVwap" interval="4h" %}
 
 Где:
 - **Цена** — это цена сделки.

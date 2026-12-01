@@ -18,12 +18,15 @@ Here's how a typical Forward [Exchange](../e/exchange.md) Contract works:
 
 1. **Agreement**: Two parties agree to [exchange](../e/exchange.md) a specific amount of [currency](../c/currency.md) at a predetermined rate on a future date.
 2. **Determining the [Forward Rate](../f/forward_rate.md)**: The [forward rate](../f/forward_rate.md) is derived based on the current [spot rate](../s/spot_rate.md) and incorporating [interest rate](../i/interest_rate.md) differentials between the two currencies. This calculation uses the [covered interest rate parity](../c/covered_interest_rate_parity.md) formula:
- \[
- F = S \left( \frac{1 + i_d}{1 + i_f} \right)
- \]
- where \( F \) is the [forward rate](../f/forward_rate.md), \( S \) is the [spot rate](../s/spot_rate.md), \( i_d \) is the domestic [interest rate](../i/interest_rate.md), and \( i_f \) is the foreign [interest rate](../i/interest_rate.md).
+ <!-- formula-chart: fx-forward-prices -->
+
+\[ F=S\cdot\frac{1+r_q\tau}{1+r_b\tau} \]
 3. **Contract [Duration](../d/duration.md)**: The [duration](../d/duration.md) of the contract can [range](../r/range.md) from days to several years, depending on the needs of the contracting parties.
 4. **Settlement**: On the [maturity date](../m/maturity_date.md), the currencies are exchanged at the agreed-upon [forward rate](../f/forward_rate.md), regardless of the [spot rate](../s/spot_rate.md) at that time.
+
+Quote the spot rate \(S\) and the forward rate \(F\) in units of quote currency per unit of base currency. The annual simple rates \(r_q\) and \(r_b\) belong to the quote and base currencies. The period \(\tau\) is in years.
+
+{% include formula_chart.html id="fx-forward-prices" inputs='{"fxYears":0.5}' %}
 
 ## Advantages
 
@@ -56,6 +59,12 @@ Speculators use [forward contracts](../f/forward_contracts.md) to bet on future 
 Consider a U.S. company, XYZ Inc., which has agreed to purchase machinery from a German supplier for €1,000,000, with [payment](../p/payment.md) due in six months. Concerned about the potential [depreciation](../d/depreciation.md) of the dollar against the [euro](../e/euro.md), XYZ Inc. enters into a [forward contract](../f/forward_contract.md) with its [bank](../b/bank.md) to buy €1,000,000 at a [forward rate](../f/forward_rate.md) of 1.10 USD/EUR.
 
 Six months later, regardless of the prevailing [spot rate](../s/spot_rate.md), XYZ Inc. pays the [bank](../b/bank.md) $1,100,000 (1,000,000 * 1.10) to receive €1,000,000. This ensures that XYZ Inc. has avoided any unfavorable [currency](../c/currency.md) movements and knows exactly how much the machinery purchase [will](../w/will.md) cost in U.S. dollars.
+
+In the example, \(Q\) is the euro amount and \(K\) is the agreed dollar price per euro.
+
+<!-- formula-inputs: {"inputs":{"Q":1000000,"K":1.10}} -->
+
+\[ \mathrm{Payment}=Q\cdot K \]
 
 ## The Role of Financial Institutions
 

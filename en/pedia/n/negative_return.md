@@ -26,7 +26,9 @@ If the share price falls to $45, the ending [value](../v/value.md) is:
 
 The [return](../r/return.md) can be calculated as:
 
-\[ \text{[Return](../r/return.md)} = \left( \frac{450 - 500}{500} \right) \times 100\% = -10\% \]
+<!-- formula-inputs: {"inputs":{"P_1":450,"P_0":500},"result_format":"percent"} -->
+
+\[ r=\frac{P_1-P_0}{P_0} \]
 
 This -10% is the negative [return](../r/return.md).
 

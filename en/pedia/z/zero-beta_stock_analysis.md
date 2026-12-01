@@ -18,7 +18,10 @@ Zero-[beta](../b/beta.md) [stocks](../s/stock.md) are securities that theoretica
 
 [Beta](../b/beta.md) is calculated using the following formula:
 
+<!-- formula-chart: RollingBeta -->
 \[ \[beta](../b/beta.md) = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Where:
 - \( R_i \) = [Return](../r/return.md) of the individual stock

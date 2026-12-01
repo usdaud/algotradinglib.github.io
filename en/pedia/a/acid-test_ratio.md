@@ -2,7 +2,7 @@
 
 The acid-test ratio, also known as the [quick ratio](../q/quick_ratio.md), is a financial metric used to evaluate a company's short-term [liquidity](../l/liquidity.md) and ability to meet its immediate [obligations](../o/obligation.md) without relying on the [sale](../s/sale.md) of [inventory](../i/inventory.md). It is a stringent measure that includes only the most [liquid](../l/liquid.md) assets—those that can be quickly converted into cash. The formula for the acid-test ratio is:
 
-\[ \text{Acid-Test Ratio} = \frac{\text{(Cash \& Cash Equivalents + [Marketable Securities](../m/marketable_securities.md) + Accounts [Receivable](../r/receivable.md))}}{\text{[Current Liabilities](../c/current_liabilities.md)}} \]
+\[ \text{Acid-Test Ratio} = \frac{(\text{Cash \& Cash Equivalents}+\text{Marketable Securities}+\text{Accounts Receivable})}{\text{Current Liabilities}} \]
 
 ## Components of the Acid-Test Ratio
 

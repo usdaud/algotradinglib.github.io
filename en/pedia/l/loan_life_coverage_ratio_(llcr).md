@@ -66,7 +66,7 @@ The NPV of cash flows is:
 
 LLCR is:
 
-\[ \text{LLCR} = \frac{6,710,081}{5,000,000} = 1.34 \]
+\[ \text{LLCR} = \frac{6,710,081}{5,000,000} \approx 1.34 \]
 
 This LLCR of 1.34 indicates that the project generates 1.34 times the [cash flow](../c/cash_flow.md) needed to meet its [debt](../d/debt.md) [obligations](../o/obligation.md) over the life of the [loan](../l/loan.md), reflecting a sound ability to service its [debt](../d/debt.md).
 

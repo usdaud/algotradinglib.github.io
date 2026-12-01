@@ -16,37 +16,33 @@ Here’s a detailed breakdown of these steps:
 
 #### Step 1: Sub-period Division
 
-Whenever a [cash flow](../c/cash_flow.md) occurs, [note](../n/note.md) the portfolio [value](../v/value.md) immediately before the [cash flow](../c/cash_flow.md). This allows you to segment the total period into smaller sub-periods. For instance, if a year is under review and deposits or withdrawals occurred four times during the year, the evaluation period [will](../w/will.md) be divided into these four specific sub-periods.
+Value the portfolio immediately before each external deposit or withdrawal. That valuation closes one sub-period. Add the signed cash flow to obtain the starting value for the next sub-period. Four cash flows strictly inside the evaluation period create five sub-periods.
 
 #### Step 2: Sub-period Returns
 
-For each sub-period, the [return](../r/return.md) is calculated as follows:
+Let \(E_i\) be the ending value before the next cash flow and \(B_i\) the starting value after any cash flow at the opening boundary.
 
-\[ R_i = \frac{V_{i+1} - V_i - CF_i}{V_i} \]
+<!-- formula-chart: portfolio-time-weighted-return -->
+\[ R_i = \frac{E_i}{B_i} - 1 \]
 
-where:
-- \( R_i \) = [Return](../r/return.md) for sub-period i
-- \( V_i \) = Portfolio [value](../v/value.md) at the start of sub-period i
-- \( V_{i+1} \) = Portfolio [value](../v/value.md) at the end of sub-period i before [accounting](../a/accounting.md) for the next [cash flow](../c/cash_flow.md)
-- \( CF_i \) = [Cash flow](../c/cash_flow.md) during sub-period i
+Suppose the portfolio starts at $100,000. It reaches $105,000 before a $10,000 deposit, so the next sub-period starts at $115,000. At the final valuation, the portfolio is worth $120,000 before a $5,000 withdrawal.
 
-Let's consider an example with data:
-- [Value](../v/value.md) at start of period (V0): $100,000
-- [Value](../v/value.md) at end of first sub-period (V1): $105,000, with a cash inflow of $10,000 at this time
-- [Value](../v/value.md) at end of second sub-period (V2): $120,000, with a cash outflow of $5,000 at this time
-
-The returns for the sub-periods would be calculated as:
-1. \( R_1 = \frac{105000 - 100000 - 0}{100000} = 5\% \)
-2. \( R_2 = \frac{120000 - (105000 + 10000) - 5000}{105000 + 10000} \approx 4.55\% \)
+1. \( R_1 = \frac{E}{B} - 1 = \frac{105\,000}{100\,000} - 1 = 5\% \).
+2. \( R_2 = \frac{E}{B} - 1 = \frac{120\,000}{115\,000} - 1 \approx 4.35\% \).
 
 #### Step 3: Geometric Linking
 
-The overall TWR is obtained by linking these sub-period returns geometrically:
+Multiply the sub-period growth factors and subtract one.
 
+<!-- formula-chart: portfolio-time-weighted-return -->
 \[ TWR = \left( \prod_{i=1}^{n} (1 + R_i) \right) - 1 \]
 
-Continuing from the previous sub-period returns:
-\[ TWR = (1 + 0.05) \times (1 + 0.0455) - 1 \approx 10.47\% \]
+The example uses the exact sub-period returns in the product.
+
+<!-- formula-chart: portfolio-time-weighted-return -->
+\[ TWR = (1 + R_1) \times (1 + R_2) - 1 = (1 + 0.05) \times (1 + \frac{5}{115}) - 1 \approx 9.57\% \]
+
+{% include formula_chart.html id="portfolio-time-weighted-return" inputs='{"returnStartValue":100000,"returnValuations":"115000 10000\n120000 0","returnSubperiod":2}' %}
 
 ## Importance and Use Cases
 
@@ -60,7 +56,7 @@ TWR allows for an apples-to-apples comparison between [multiple](../m/multiple.m
 
 ### Industry Standard
 
-Given its comprehensive nature, TWR is mandated by the Global Investment Performance Standards (GIPS), ensuring standardized and comparable reporting across different investment firms and funds.
+The [GIPS Standards Handbook for Firms](https://www.gipsstandards.org/standards/gips-standards-for-firms/gips-standards-handbook-for-firms/) describes the use of portfolio valuations and geometrically linked sub-period returns in performance reporting.
 
 ## Limitations of TWR
 

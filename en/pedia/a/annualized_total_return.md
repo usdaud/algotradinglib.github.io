@@ -4,22 +4,25 @@ In the realm of [algorithmic trading](../a/accountability.md) and broader [finan
 
 ## Defining Annualized Total Return
 
-**Annualized [Total Return](../t/total_return.md)** represents the geometric average amount of [money](../m/money.md) earned by an investment each year over a given time period. It smooths out the effects of [volatility](../v/volatility.md) and discrete [compounding](../c/compounding.md) periods to present an annual rate, thereby enabling fair comparison across different time frames. This metric is especially useful for investors aiming to gauge the consistency and reliability of returns over time.
+**Annualized [Total Return](../t/total_return.md)** is the constant annual rate that compounds the beginning value to the ending value. It smooths out the effects of [volatility](../v/volatility.md) and discrete [compounding](../c/compounding.md) periods to present an annual rate, thereby enabling fair comparison across different time frames. This metric is especially useful for investors aiming to gauge the consistency and reliability of returns over time.
 
 ### Formula and Calculation
 
 The formula to compute the annualized [total return](../t/total_return.md) is as follows:
 
-\[ Annualized\ Total\ [Return](../r/return.md) = \left( \frac{Ending\ [Value](../v/value.md)}{Beginning\ [Value](../v/value.md)} \right) ^\frac{1}{n} - 1 \]
+<!-- formula-chart: compound-growth -->
 
-where:
-- `Ending [Value](../v/value.md)` is the [value](../v/value.md) of the investment at the end of the period.
-- `Beginning [Value](../v/value.md)` is the [value](../v/value.md) of the investment at the start of the period.
-- `n` is the number of years over which the investment has been held.
+\[ g=\left(\frac{V_f}{V_0}\right)^{1/t}-1 \]
+
+Here \(V_f\) is the ending value including reinvested distributions, \(V_0\) is the beginning value, and \(t\) is the time in years. This calculation assumes no external deposits or withdrawals.
 
 For example, if an investment grows from $1,000 to $1,500 over a 3-year period, the annualized [total return](../t/total_return.md) would be:
 
-\[ \left( \frac{1500}{1000} \right) ^\frac{1}{3} - 1 \approx 0.1447 \text{ or } 14.47\% \]
+<!-- formula-chart: compound-growth -->
+
+\[ g=\left(\frac{1500}{1000}\right)^{1/3}-1\approx14.47\% \]
+
+{% include formula_chart.html id="compound-growth" inputs='{"initialValue":1000,"endingValue":1500,"growthYears":3}' %}
 
 ### Significance in Algorithmic Trading
 

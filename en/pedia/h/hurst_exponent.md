@@ -2,6 +2,8 @@
 
 The Hurst exponent, denoted as H, is a measure used to classify a [time series](../t/time_series.md) as either a random walk, a [trend](../t/trend.md)-reinforcing series, or an anti-persistent series. It was originally introduced by Harold Edwin Hurst, a British hydrologist, in his study of the long-term storage capacity of reservoirs.
 
+{% include indicator_chart.html id="HurstExponent" %}
+
 ### Definition and Calculation
 
 The Hurst exponent H varies between 0 and 1, and is calculated from the rescaled [range](../r/range.md) (R/S) analysis developed by Hurst. It can be interpreted as follows:

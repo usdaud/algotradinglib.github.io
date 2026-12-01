@@ -6,13 +6,14 @@ In the realm of [quantitative finance](../q/quantitative_finance.md), specifical
 
 Expected [Return](../r/return.md) (\(E(R)\)) represents the [weighted average](../w/weighted_average.md) of all possible returns from an investment, where the weights correspond to the probabilities of each outcome occurring. Mathematically, it can be expressed as:
 
+<!-- formula-inputs: {"inputs":{"n":3},"series":{"P":[0.3,0.5,0.2],"R":[0.10,0.05,-0.02]},"result_format":"percent"} -->
 \[ E(R) = \sum_{i=1}^{n} P_i \cdot R_i \]
 
 where:
 - \(E(R)\) is the Expected [Return](../r/return.md),
 - \(P_i\) is the probability of the \(i\)-th [return](../r/return.md),
 - \(R_i\) is the \(i\)-th potential [return](../r/return.md),
-- \(n\) is the number of potential returns.
+- \(n\) is the number of potential returns. The probabilities are nonnegative and add up to one.
 
 ## Importance of Expected Return in Algo Trading
 
@@ -57,7 +58,7 @@ For investments with discrete outcomes, Expected [Return](../r/return.md) can be
 
 The Expected [Return](../r/return.md) would be:
 
-\[ E(R) = (0.3 \cdot 10\%) + (0.5 \cdot 5\%) + (0.2 \cdot (-2\%)) = 4.3\% \]
+\[ E(R) = (0.3 \cdot 10\%) + (0.5 \cdot 5\%) + (0.2 \cdot (-2\%)) = 5.1\% \]
 
 ### Dividend Discount Model
 
@@ -74,12 +75,15 @@ where:
 
 The CAPM is another widely used model to estimate Expected [Return](../r/return.md), particularly in the context of diversified portfolios. It describes the relationship between [systematic risk](../s/systematic_risk.md) and Expected [Return](../r/return.md):
 
-\[ E(R) = R_f + \[beta](../b/beta.md)(E(R_m) - R_f) \]
+<!-- formula-chart: capm -->
+\[ E(R) = R_f + \beta \cdot (E(R_m) - R_f) \]
 
 where:
 - \(R_f\) is the [risk](../r/risk.md)-free rate,
-- \(\[beta](../b/beta.md)\) is the [beta](../b/beta.md) of the investment (a measure of its [volatility](../v/volatility.md) relative to the [market](../m/market.md)),
+- \(\beta\) is the investment's [beta](../b/beta.md), which measures sensitivity to market excess returns,
 - \(E(R_m)\) is the expected [market](../m/market.md) [return](../r/return.md).
+
+{% include formula_chart.html id="capm" %}
 
 ## Application in Algorithmic Trading
 

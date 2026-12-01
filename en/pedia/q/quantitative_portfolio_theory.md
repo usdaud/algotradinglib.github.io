@@ -27,7 +27,10 @@ The goal is to maximize the [Sharpe Ratio](../s/sharpe_ratio.md), which implies 
 
 #### CAPM
 
+<!-- formula-chart: capm -->
 \[ E(R_i) = R_f + \beta_i (E(R_m) - R_f) \]
+
+{% include formula_chart.html id="capm" %}
 
 Where:
 - \( R_f \) is the [risk](../r/risk.md)-free rate
@@ -37,7 +40,12 @@ Where:
 
 #### Fama-French Three-Factor Model
 
+<!-- formula-chart: factor-realized-return -->
+
 \[ R_i = R_f + \[beta](../b/beta.md) (R_m - R_f) + s \cdot \text{SMB} + h \cdot \text{HML} + \epsilon \]
+
+{% include formula_chart.html id="factor-realized-return" %}
+
 
 Where:
 - \( R_i \) is the [return](../r/return.md) of [asset](../a/asset.md) \(i\)

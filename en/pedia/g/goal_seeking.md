@@ -42,16 +42,22 @@ Several algorithms and techniques are commonly used for goal seeking in [algorit
 A popular method for finding roots of real-valued functions, the Newton-Raphson method can be used for goal seeking by iteratively adjusting input values based on the [derivatives](../d/derivatives.md) of the objective function.
 
 #### Formula
-\[ x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} \]
+<!-- formula-chart: goal-seeking-iterations -->
+
+\[ x_{n+1}=x_n-\frac{f(x_n)}{f^\prime(x_n)},\qquad f(x)=x^2-a \]
+
+{% include formula_chart.html id="goal-seeking-iterations" %}
 
 ### Gradient Descent
 Gradient descent is an [optimization](../o/optimization.md) algorithm that can be used for goal seeking by iteratively moving towards the minimum or maximum of a function. In the context of goal seeking, it adjusts the input variables to reduce the error between the actual output and the target [value](../v/value.md).
 
 #### Formula
-\[ x_{n+1} = x_n - \[alpha](../a/alpha.md) \cdot \nabla f(x_n) \]
+<!-- formula-chart: goal-seeking-iterations -->
+
+\[ x_{n+1}=x_n-\eta\,g^\prime(x_n),\qquad g(x)=\tfrac12[f(x)]^2 \]
 Where:
-- \( \[alpha](../a/alpha.md) \): Learning rate.
-- \( \nabla f(x_n) \): Gradient of the function at \( x_n \).
+- \(\eta\) is the step size.
+- \(g^\prime(x_n)\) is the derivative of the squared-error objective at \(x_n\).
 
 ### Genetic Algorithms
 [Genetic algorithms](../g/genetic_algorithms_in_trading.md) mimic the process of natural selection and can be used for goal seeking by evaluating and evolving a population of potential solutions. They are particularly useful for complex, multi-dimensional problems.

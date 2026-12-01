@@ -11,13 +11,20 @@ At its basic form, Bollinger Bands consist of three lines: a middle band and two
 
 2. **Upper Band:**
  The upper band is computed by adding two standard deviations to the middle band. The formula is as follows:
+<!-- formula-chart: bollinger -->
+
  \[
  \text{Upper Band} = \text{SMA} + (k \times \text{[Standard Deviation](../s/standard_deviation.md)})
  \]
+
+{% include indicator_chart.html id="bollinger" %}
+
  Here, "k" is a constant, typically set to 2.
 
 3. **Lower Band:**
  The lower band is calculated by subtracting two standard deviations from the middle band. The formula is:
+<!-- formula-chart: bollinger -->
+
  \[
  \text{Lower Band} = \text{SMA} - (k \times \text{[Standard Deviation](../s/standard_deviation.md)})
  \]

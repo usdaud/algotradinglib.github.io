@@ -8,11 +8,16 @@ In [algorithmic trading](../a/algorithmic_trading.md), one of the most widely us
 
 To understand the 3-period RSI, it is crucial first to grasp the standard calculation of the RSI. The RSI is calculated using the following formula:
 
-\[ RSI = 100 - \left( \frac{100}{1 + RS} \right) \]
+<!-- formula-chart: rsi -->
+\[ RSI = 100 - \frac{100}{1 + RS} \]
 
 where RS ([Relative Strength](../r/relative_strength.md)) is the average of 'N' days' up closes divided by the average of 'N' days' down closes:
 
-\[ RS = \frac{\text{Average [Gain](../g/gain.md) over } N \text{ periods}}{\text{Average Loss over } N \text{ periods}} \]
+\[ RS = \frac{\text{Average gain}}{\text{Average loss}} \]
+
+The initial averages use \(N\) price changes, including unchanged closes. The chart updates subsequent averages with Wilder smoothing. If both averages are zero, the chart shows an RSI of 0.
+
+{% include indicator_chart.html id="rsi" length="3" %}
 
 ### Calculation Steps for the 3-Period RSI
 
@@ -32,24 +37,14 @@ where RS ([Relative Strength](../r/relative_strength.md)) is the average of 'N' 
 
 ### Example Calculation
 
-Suppose we have the following closing prices for an [asset](../a/asset.md) over four days: $50, $52, $51, and $53.
+The initial RSI uses 3 price changes \(d_i\) from 4 closing prices. Closing prices in the example are 50, 52, 51, 53.
 
-1. Calculate the daily price changes:
- - Day 1 to Day 2: $52 - $50 = +2 (Up Day)
- - Day 2 to Day 3: $51 - $52 = -1 (Down Day)
- - Day 3 to Day 4: $53 - $51 = +2 (Up Day)
+<!-- formula-inputs: {"inputs":{"n":3},"series":{"d":[2,-1,2]}} -->
+\[ RSI_{0} = 100 \cdot \frac{\sum_{i=1}^{n} \max(d_i, 0)}{\sum_{i=1}^{n} |d_i|} \]
 
-2. Calculate the average [gain](../g/gain.md) and average loss:
- - Average [Gain](../g/gain.md) = (2 + 2) / 3 = 1.33
- - Average Loss = 1 / 3 = 0.33
+The price changes are \(2, -1, 2\). Gains total 4 and the magnitudes of losses total 1. The mean gain is \(4/3\) and the mean loss is \(1/3\).
 
-3. Compute the [Relative Strength](../r/relative_strength.md) (RS):
- - RS = 1.33 / 0.33 ≈ 4.03
-
-4. Calculate the RSI:
- - RSI = 100 - (100 / (1 + 4.03)) ≈ 80.1
-
-Thus, the 3-period RSI in this example is approximately 80.1.
+Substitution gives \(RSI_{0} = 100 \cdot \frac{4}{4 + 1} = 80\).
 
 ## Application in Algorithmic Trading
 

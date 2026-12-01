@@ -10,22 +10,18 @@ The primary purpose of the Durbin-Watson statistic is to test the [null hypothes
 
 The Durbin-Watson statistic is calculated using the differences between successive residuals. The formula is:
 
-\[ DW = \frac{\sum_{t=2}^{n} (e_t - e_{t-1})^2}{\sum_{t=1}^{n} e_t^2} \]
+<!-- formula-chart: durbin-watson -->
+\[ \mathrm{DW}=\frac{\sum_{t=2}^{n}(e_t-e_{t-1})^2}{\sum_{t=1}^{n}e_t^2} \]
+
+{% include formula_chart.html id="durbin-watson" %}
 
 Where:
 - \(e_t\) is the residual at time \(t\)
 - \(n\) is the number of observations
 
-The DW statistic ranges from 0 to 4:
-- A [value](../v/value.md) near 2 indicates non-[autocorrelation](../a/autocorrelation.md).
-- A [value](../v/value.md) toward 0 indicates positive [autocorrelation](../a/autocorrelation.md).
-- A [value](../v/value.md) toward 4 indicates negative [autocorrelation](../a/autocorrelation.md).
+### Interpreting the statistic
 
-### Interpretation of Durbin-Watson Values
-
-- **0 to <2:** Indicates positive [autocorrelation](../a/autocorrelation.md). The closer the [value](../v/value.md) is to 0, the stronger the positive [autocorrelation](../a/autocorrelation.md).
-- **2:** No [autocorrelation](../a/autocorrelation.md) (the residuals are uncorrelated).
-- **>2 to 4:** Indicates negative [autocorrelation](../a/autocorrelation.md). The closer the [value](../v/value.md) is to 4, the stronger the negative [autocorrelation](../a/autocorrelation.md).
+The statistic lies between 0 and 4. Values below 2 tend to accompany positive serial correlation of residuals. Values above 2 tend to accompany negative serial correlation. In the classical test, the decision uses critical bounds that depend on the sample size and the number of regressors.
 
 ## Steps to Perform Durbin-Watson Test
 

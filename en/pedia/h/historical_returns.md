@@ -17,7 +17,7 @@ Where:
 
 Consider an [asset](../a/asset.md) that was purchased at $100 and sold at $150, with $5 received in dividends during the [holding period](../h/holding_period.md). The historical [return](../r/return.md) can be calculated as follows:
 
-\[ R = \frac{(150 - 100 + 5)}{100} \times 100 = 55\% \]
+\[ R = \frac{(150 - 100 + 5)}{100} \times 100\% = 55\% \]
 
 ### Annualized Historical Returns
 

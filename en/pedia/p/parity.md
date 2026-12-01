@@ -59,7 +59,11 @@ Relative PPP takes into account the changes in price levels and suggests that th
 
 #### Formula for Relative PPP
 
-\[ \frac{S_1 - S_0}{S_0} = \pi_d - \pi_f \]
+<!-- formula-inputs: {"inputs":{"π_d":4,"π_f":2},"result_format":"percent"} -->
+
+\[ g=\frac{1+\pi_d/100}{1+\pi_f/100}-1 \]
+
+Let \(S\) be the domestic currency price of one unit of foreign currency. Under relative PPP, the growth of \(S\) is the ratio of the two inflation factors minus one. The difference in inflation rates approximates this change.
 
 Where:
 - \( S_0 \) = Initial [exchange rate](../e/exchange_rate.md)
@@ -77,7 +81,11 @@ The [put-call parity](../p/put-call_parity.md) theorem establishes that the pric
 
 #### Formula for Put-Call Parity
 
-\[ C + PV(K) = P + S \]
+<!-- formula-inputs: {"inputs":{"P":5,"S":100,"K":105,"r":4,"T":1}} -->
+
+\[ C=P+S-K\cdot e^{-r\cdot T/100} \]
+
+The example assumes European options and a nondividend-paying asset. \(r\) is the continuously compounded annual rate in percent.
 
 Where:
 - \( C \) = Price of the [call option](../c/call_option.md)

@@ -37,9 +37,7 @@ Consider a company with the following financial details for a given period:
 
 The [Variable Cost](../v/variable_cost.md) Ratio is calculated as:
 
-```
-VCR = ($400,000 / $1,000,000) * 100% = 40%
-```
+\[ VCR = (\$400,000 / \$1,000,000) \cdot 100\% = 40\% \]
 
 This indicates that 40% of the company’s [revenue](../r/revenue.md) is consumed by variable costs, leaving 60% to cover fixed costs and contribute to [profit](../p/profit.md).
 

@@ -25,19 +25,30 @@
 
 A basic way to calculate [bid](../b/bid.md)-ask imbalance is to subtract the total size of ask orders from the total size of [bid](../b/bid.md) orders at a given [price level](../p/price_level.md) or aggregated over [multiple](../m/multiple.md) price levels.
 
-\[ \text{Bid-Ask Imbalance} = \sum \text{[Bid Size](../b/bid_size.md)} - \sum \text{Ask Size} \]
+<!-- formula-chart: book-imbalance-sample -->
+
+\[ I_K=\sum_{i=1}^K B_i-\sum_{i=1}^K A_i \]
+
+{% include formula_chart.html id="book-imbalance-sample" %}
+
+For an order book with \(K\) levels, \(B_i,A_i\) are the bid and ask sizes and \(b_i,a_i\) are their prices. The example uses an editable order-book snapshot.
+
 
 ### Normalization
 
 To make the imbalance metric more interpretable and comparable across different [stocks](../s/stock.md) or time periods, normalization techniques can be used:
 
-\[ \text{Normalized Bid-Ask Imbalance} = \frac{\sum \text{[Bid Size](../b/bid_size.md)} - \sum \text{Ask Size}}{\sum \text{[Bid Size](../b/bid_size.md)} + \sum \text{Ask Size}} \]
+<!-- formula-chart: book-imbalance-sample -->
+
+\[ I_K^{\mathrm{norm}}=\frac{\sum_{i=1}^K B_i-\sum_{i=1}^K A_i}{\sum_{i=1}^K B_i+\sum_{i=1}^K A_i} \]
 
 ### Weighted Imbalance
 
 Some algorithms give more weight to orders closer to the current [market price](../m/market_price.md), reflecting their higher probability of being executed:
 
-\[ \text{Weighted Imbalance} = \sum \left( \frac{\text{[Bid Size](../b/bid_size.md)} \times 1}{\text{Price - Best [Bid](../b/bid.md)}} - \frac{\text{Ask Size} \times 1}{\text{Best Ask - Price}} \right) \]
+<!-- formula-chart: book-imbalance-sample -->
+
+\[ I_K^{\mathrm{weighted}}=\sum_{i=1}^K\left(B_i\frac{s}{m-b_i}-A_i\frac{s}{a_i-m}\right),\qquad m=\frac{a_1+b_1}{2},\quad s=\frac{a_1-b_1}{2} \]
 
 ## Applications in Algorithmic Trading
 

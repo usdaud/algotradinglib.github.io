@@ -12,7 +12,12 @@ The Bell Curve is a symmetric, bell-shaped curve that represents the [distributi
 4. **Asymptotic:** The tails of the Bell Curve approach the horizontal axis but never touch it, meaning the [distribution](../d/distribution.md) extends infinitely in both directions.
 
 Mathematically, the probability density function (PDF) of a [normal distribution](../n/normal_distribution_in_trading.md) is given by:
+
+<!-- formula-chart: normal-density -->
 \[ f(x | \mu, \sigma) = \frac{1}{\sigma \sqrt{2\pi}} e^{ -\frac{1}{2} \left(\frac{x-\mu}{\sigma}\right)^2 } \]
+
+{% include formula_chart.html id="normal-density" %}
+
 where:
 - \( \mu \) is the mean,
 - \( \sigma \) is the [standard deviation](../s/standard_deviation.md),

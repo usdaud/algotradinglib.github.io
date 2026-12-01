@@ -4,16 +4,15 @@ The Stochastic RSI (StochRSI) is a [technical analysis](../t/technical_analysis.
 
 ## Calculation of Stochastic RSI
 
-The StochRSI is calculated using the following formula:
+Compute Wilder’s RSI first. Over the last `n` available RSI values, find the minimum and maximum, including the current value.
 
-\[ \text{StochRSI} = \frac{\text{RSI} - \text{Lowest RSI}}{\text{Highest RSI} - \text{Lowest RSI}} \]
+<!-- formula-chart: StochasticRSI -->
 
-Where:
-- **RSI** is the current [value](../v/value.md) of the [Relative Strength](../r/relative_strength.md) [Index](../i/index_instrument.md).
-- **Lowest RSI** is the lowest [value](../v/value.md) of RSI over the look-back period.
-- **Highest RSI** is the highest [value](../v/value.md) of RSI over the look-back period.
+\[ \mathrm{StochRSI}_t = \frac{\mathrm{RSI}_t - \mathrm{RSI}_{\min}}{\mathrm{RSI}_{\max} - \mathrm{RSI}_{\min}} \]
 
-The result of the StochRSI calculation is a [value](../v/value.md) that ranges between 0 and 1, which is often scaled to [range](../r/range.md) between 0 and 100 for easier interpretation.
+The chart uses the 0–1 scale. Both the RSI period and the lookback start at 14 candles. When the RSI window is flat the denominator is zero, so there is no value for that candle.
+
+{% include indicator_chart.html id="StochasticRSI" %}
 
 ## Interpretation of Stochastic RSI
 
@@ -75,15 +74,13 @@ Traders also employ the StochRSI to identify potential entry and exit points bas
 ### Example Calculation
 
 Consider a stock where the 14-day RSI values over a certain period are as follows:
-\[ \text{RSI values} = [25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90] \]
+The editable series starts at 25 and increases in steps of five to 90. With all 14 values in the window, the last RSI equals the maximum and Stochastic RSI is 1.
 
-To calculate the 14-day StochRSI:
-- **Lowest RSI** over 14 days: 25
-- **Highest RSI** over 14 days: 90
-- Current RSI: 90
+<!-- formula-chart: stochastic-rsi-sample -->
 
-Using the formula:
-\[ \text{StochRSI} = \frac{90 - 25}{90 - 25} = \frac{65}{65} = 1 \]
+\[ S_t=\frac{\operatorname{RSI}_t-\min(\operatorname{RSI}_{t-n+1:t})}{\max(\operatorname{RSI}_{t-n+1:t})-\min(\operatorname{RSI}_{t-n+1:t})} \]
+
+{% include formula_chart.html id="stochastic-rsi-sample" %}
 
 ### Practical Usage Example
 

@@ -29,12 +29,18 @@ The formal mathematical representation of a Walrasian [market](../m/market.md) i
 
 #### Budget Constraints
 - Each agent's consumption must not exceed their [budget](../b/budget.md), which is determined by the prices of commodities and their initial endowments. This can be expressed as:
- \[ p \cdot x_i \leq p \cdot \omega_i \]
+<!-- formula-chart: two-good-exchange -->
+
+\[ p \cdot x_i \leq p \cdot \omega_i \]
+
+{% include formula_chart.html id="two-good-exchange" %}
  where \( p \) is the price vector of commodities.
 
 #### Market Clearing Conditions
 - The [supply](../s/supply.md) and [demand](../d/demand.md) for each [commodity](../c/commodity.md) must be in balance at [equilibrium](../e/equilibrium.md) prices:
- \[ \sum_{i=1}^{m} x_{ij}(p) = \sum_{i=1}^{m} \omega_{ij} \]
+<!-- formula-chart: two-good-exchange -->
+
+\[ \sum_{i=1}^{m} x_{ij}(p) = \sum_{i=1}^{m} \omega_{ij} \]
  for all \( j = 1, 2, \ldots, n \).
 
 ### Computational Approaches

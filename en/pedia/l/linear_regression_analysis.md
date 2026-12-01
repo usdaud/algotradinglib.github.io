@@ -10,7 +10,12 @@
 
 ### The Linear Regression Model
 The basic form of a [linear regression](../l/linear_regression.md) model is:
+
+<!-- formula-chart: simple-linear-fit -->
 \[ Y = \beta_0 + \beta_1 X + \epsilon \]
+
+{% include formula_chart.html id="simple-linear-fit" %}
+
 where:
 - \( Y \) is the dependent variable.
 - \( X \) is the independent variable.
@@ -27,19 +32,33 @@ Several key assumptions underpin the [linear regression](../l/linear_regression.
 
 ## Estimation of Coefficients
 The coefficients \( \beta_0 \) and \( \beta_1 \) are estimated using the method of least squares, which minimizes the sum of the squared residuals:
+
+<!-- formula-chart: simple-linear-fit -->
 \[ \text{minimize} \sum_{i=1}^{n} (Y_i - (\beta_0 + \beta_1 X_i))^2 \]
+
+
 
 ### Calculating the Coefficients
 The estimates for the coefficients are given by:
-\[ \hat{\beta_1} = \frac{\sum_{i=1}^{n} (X_i - \bar{X})(Y_i - \bar{Y})}{\sum_{i=1}^{n} (X_i - \bar{X})^2} \]
-\[ \hat{\beta_0} = \bar{Y} - \hat{\beta_1} \bar{X} \]
+
+<!-- formula-chart: simple-linear-fit -->
+\[ \hat{\beta}_1 = \frac{\sum_{i=1}^{n} (X_i - \bar{X})(Y_i - \bar{Y})}{\sum_{i=1}^{n} (X_i - \bar{X})^2} \]
+
+<!-- formula-chart: simple-linear-fit -->
+\[ \hat{\beta}_0 = \bar{Y} - \hat{\beta}_1 \bar{X} \]
+
+
 where \( \bar{X} \) and \( \bar{Y} \) are the mean values of \( X \) and \( Y \), respectively.
 
 ## Model Evaluation
 
 ### Coefficient of Determination (R²)
 R² measures the proportion of variance in the dependent variable that is predictable from the independent variable:
+
+<!-- formula-chart: simple-linear-fit -->
 \[ R^2 = 1 - \frac{\sum_{i=1}^{n} (Y_i - \hat{Y}_i)^2}{\sum_{i=1}^{n} (Y_i - \bar{Y})^2} \]
+
+
 
 ### Residual Analysis
 Residuals, the differences between observed and predicted values, are analyzed to [check](../c/check.md) the assumptions of [linear regression](../l/linear_regression.md):

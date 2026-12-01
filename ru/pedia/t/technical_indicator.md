@@ -11,7 +11,12 @@
 **Описание:** Простое скользящее среднее (SMA) рассчитывается путем усреднения установленного количества прошлых цен закрытия. Оно сглаживает ценовые данные для определения направления тренда.
 
 **Формула:**
+<!-- formula-chart: sma -->
+
 \[ \text{SMA}(n) = \frac{P_1 + P_2 +... + P_n}{n} \]
+
+{% include indicator_chart.html id="sma" %}
+
 Где:
 - \( n \) = количество периодов
 - \( P_i \) = цена в каждом периоде
@@ -23,7 +28,12 @@
 **Описание:** Экспоненциальное скользящее среднее (EMA), в отличие от SMA, придает больший вес последним ценам, что делает его более чувствительным к новой информации.
 
 **Формула:**
+<!-- formula-chart: ema -->
+
 \[ \text{EMA}_t = P_t \cdot k + \text{EMA}_{t-1} \cdot (1 - k) \]
+
+{% include indicator_chart.html id="ema" %}
+
 Где:
 - \( P_t \) = текущая цена
 - \( k = \frac{2}{n+1} \) (коэффициент сглаживания)
@@ -38,7 +48,12 @@
 **Описание:** Индекс относительной силы (RSI) измеряет скорость и изменение ценовых движений. Он колеблется между 0 и 100.
 
 **Формула:**
+<!-- formula-chart: rsi -->
+
 \[ \text{RSI} = 100 - \frac{100}{1 + RS} \]
+
+{% include indicator_chart.html id="rsi" %}
+
 \[ \text{RS} = \frac{\text{Средний прирост}}{\text{Средняя потеря}} \]
 
 **Применение:** Значения RSI выше 70 могут указывать на перекупленность, в то время как значения ниже 30 могут указывать на перепроданность.
@@ -48,8 +63,12 @@
 **Описание:** MACD — это осциллятор импульса, следующий за трендом. Он показывает взаимосвязь между двумя скользящими средними цены ценной бумаги.
 
 **Формула:**
-\[ \text{MACD} = \text{EMA}_{12} - \text{EMA}_{26} \]
-\[ \text{Сигнальная линия} = \text{EMA}_9 \text{ MACD} \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{MACD}_t = \operatorname{EMA}_{12}(C)_t-\operatorname{EMA}_{26}(C)_t \]
+<!-- formula-chart: MovingAverageConvergenceDivergenceHistogram -->
+\[ \mathrm{Signal}_t = \operatorname{EMA}_{9}(\mathrm{MACD})_t \]
+
+{% include indicator_chart.html id="MovingAverageConvergenceDivergenceHistogram" %}
 
 **Применение:** Когда линия MACD пересекает сигнальную линию сверху, она генерирует сигнал покупки. И наоборот, когда она пересекает снизу, она генерирует сигнал продажи.
 
@@ -60,8 +79,14 @@
 **Описание:** Полосы Боллинджера состоят из средней полосы (SMA), верхней полосы (SMA + 2 стандартных отклонения) и нижней полосы (SMA - 2 стандартных отклонения).
 
 **Формула:**
-\[ \text{Верхняя полоса} = \text{SMA}(n) + 2 \cdot \text{SD}(n) \]
-\[ \text{Нижняя полоса} = \text{SMA}(n) - 2 \cdot \text{SD}(n) \]
+<!-- formula-chart: bollinger -->
+
+\[ U_t=\operatorname{SMA}_n(C)_t+k\sigma_{n,t} \]
+<!-- formula-chart: bollinger -->
+
+\[ L_t=\operatorname{SMA}_n(C)_t-k\sigma_{n,t} \]
+
+{% include indicator_chart.html id="bollinger" %}
 
 **Применение:** Цены имеют тенденцию отскакивать внутри полос. Когда цены превышают полосы, это подразумевает перекупленность/перепроданность.
 
@@ -72,12 +97,17 @@
 **Описание:** OBV использует поток объема для прогнозирования движений цены акции. Он добавляет объем в дни роста и вычитает объем в дни падения.
 
 **Формула:**
+<!-- formula-chart: OnBalanceVolume -->
+
 \[ \text{OBV}_t = \begin{cases}
  \text{OBV}_{t-1} + V_t & \text{если } P_t > P_{t-1} \\
  \text{OBV}_{t-1} - V_t & \text{если } P_t < P_{t-1} \\
  \text{OBV}_{t-1} & \text{если } P_t = P_{t-1}
 \end{cases}
 \]
+
+{% include indicator_chart.html id="OnBalanceVolume" %}
+
 Где:
 - \( P_t \) = текущая цена
 - \( V_t \) = объем
@@ -91,7 +121,21 @@
 **Описание:** ADX количественно определяет силу тренда. Он объединяет положительное направленное движение (+DI) и отрицательное направленное движение (-DI).
 
 **Формула:**
-\[ \text{ADX} = 100 \cdot \text{EMA}_{n} \left( \frac{|\text{+DI} - \text{-DI}|}{\text{+DI} + \text{-DI}} \right) \]
+ADX — среднее индекса направленного движения \(\mathrm{DX}_t\) со сглаживанием Уайлдера. Первое значение равно среднему первых \(n\) значений DX. [Формула ADX в TA-Lib](https://ta-lib.org/functions/adx.html)
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{DX}_t=100\cdot\frac{\lvert\mathrm{DI}^+_t-\mathrm{DI}^-_t\rvert}{\mathrm{DI}^+_t+\mathrm{DI}^-_t}
+\]
+
+<!-- formula-chart: AverageDirectionalIndex -->
+
+\[
+\mathrm{ADX}_t=\frac{(n-1)\cdot\mathrm{ADX}_{t-1}+\mathrm{DX}_t}{n}
+\]
+
+{% include indicator_chart.html id="AverageDirectionalIndex" %}
 
 **Применение:** Значения ADX выше 25 указывают на сильный тренд, в то время как ниже 20 указывают на слабый тренд.
 

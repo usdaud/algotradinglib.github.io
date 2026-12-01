@@ -2,6 +2,8 @@
 
 Осциллятор Aroon - популярный технический индикатор, используемый в биржевой торговле и анализе финансовых рынков. Разработанный Тушаром Чанде в 1995 году, осциллятор Aroon предназначен для измерения силы и направления тренда. Термин "Aroon" происходит от санскритского слова, означающего "рассвет", символизируя начало нового тренда или завершение существующего. Осциллятор Aroon объединяет два индикатора - Aroon Up и Aroon Down - чтобы дать трейдеру целостное представление о рыночном импульсе.
 
+{% include indicator_chart.html id="AroonOscillator" %}
+
 ## Компоненты осциллятора Aroon
 
 Осциллятор Aroon строится на двух индикаторах:
@@ -11,7 +13,10 @@
 
 Оба индикатора колеблются в диапазоне от 0 до 100. Осциллятор Aroon рассчитывается как разница между Aroon Up и Aroon Down:
 
-\[ \text{Aroon Oscillator} = \text{Aroon Up} - \text{Aroon Down} \]
+<!-- formula-chart: AroonOscillator -->
+
+\[ \mathrm{AroonOsc}=\mathrm{Aroon}_{\mathrm{up}}-\mathrm{Aroon}_{\mathrm{down}} \]
+
 
 Значение осциллятора также колеблется в диапазоне от -100 до 100, предоставляя показатель силы и направления тренда.
 
@@ -19,24 +24,36 @@
 
 Чтобы понять работу осциллятора, важно разобрать вычисления:
 
-### Aroon Up и Aroon Down
+### Aroon Up / Aroon Down
 
-- **Расчет Aroon Up**:
- \[ \text{Aroon Up} = \left( \frac{n - \text{число периодов с момента максимума}}{n} \right) \times 100 \]
- где \( n \) - число периодов.
+Здесь \(n\) — максимальное расстояние до экстремума. Окно поиска включает текущую и \(n\) предшествующих свечей.
 
-- **Расчет Aroon Down**:
- \[ \text{Aroon Down} = \left( \frac{n - \text{число периодов с момента минимума}}{n} \right) \times 100 \]
+{% include indicator_chart.html id="Aroon" %}
+
+<!-- formula-chart: Aroon -->
+
+\[ \mathrm{Aroon}_{\mathrm{up}}=100\cdot\frac{n-h}{n} \]
+
+<!-- formula-chart: Aroon -->
+
+\[ \mathrm{Aroon}_{\mathrm{down}}=100\cdot\frac{n-l}{n} \]
+
+Переменные \(h\) и \(l\) — число свечей с последнего максимума и минимума соответственно.
 
 ### Расчет осциллятора Aroon
 
 После определения Aroon Up и Aroon Down вычисляется осциллятор:
 
-\[ \text{Aroon Oscillator} = \text{Aroon Up} - \text{Aroon Down} \]
+<!-- formula-chart: AroonOscillator -->
+
+\[ \mathrm{AroonOsc}=\mathrm{Aroon}_{\mathrm{up}}-\mathrm{Aroon}_{\mathrm{down}} \]
+
 
 Например, если Aroon Up равен 70, а Aroon Down равен 30, то:
 
-\[ \text{Aroon Oscillator} = 70 - 30 = 40 \]
+<!-- formula-inputs: {"inputs":{"U":70,"D":30}} -->
+
+\[ \mathrm{AroonOsc}=U-D \]
 
 ## Интерпретация осциллятора Aroon
 

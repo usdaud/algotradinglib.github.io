@@ -13,7 +13,11 @@ For instance, if you repeatedly draw samples from a population and calculate the
 2. **Center:** The mean of a [sampling](../s/sampling.md) [distribution](../d/distribution.md) (also known as the [expected value](../e/expected_value.md)) of a statistic is typically equal to the population parameter being estimated. For instance, the mean of the [sampling](../s/sampling.md) [distribution](../d/distribution.md) of the sample mean, \( \bar{X} \), is equal to the population mean, \( \mu \).
 
 3. **Spread:** The [variability](../v/variability.md) or spread of the [sampling](../s/sampling.md) [distribution](../d/distribution.md) depends on the sample size and is quantified by the [standard error](../s/standard_error.md). The [standard error](../s/standard_error.md) of a statistic gives an indication of how much the sample statistic is expected to vary from the population parameter. For the sample mean, the [standard error](../s/standard_error.md) is given by:
-\[ \text{SE}_{\bar{x}} = \frac{\sigma}{\sqrt{n}} \]
+<!-- formula-chart: normal-sample-mean -->
+
+\[ \operatorname{SE}(\bar X)=\frac{\sigma}{\sqrt n} \]
+
+{% include formula_chart.html id="normal-sample-mean" %}
 where \( \sigma \) is the population [standard deviation](../s/standard_deviation.md) and \( n \) is the sample size.
 
 ## Central Limit Theorem (CLT)

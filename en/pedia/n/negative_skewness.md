@@ -18,9 +18,11 @@ Negative [skewness](../s/skewness.md), also known as left-[skewness](../s/skewne
 
 [Skewness](../s/skewness.md) is mathematically defined as the third standardized moment of the [distribution](../d/distribution.md):
 
-\[
-\text{[Skewness](../s/skewness.md)} = \frac{E[(X - \mu)^3]}{\sigma^3}
-\]
+<!-- formula-chart: sample-shape -->
+
+\[ \text{Skewness} = \frac{E[(X - \mu)^3]}{\sigma^3} \]
+
+{% include formula_chart.html id="sample-shape" %}
 
 Where:
 - \(E\) is the [expected value](../e/expected_value.md) operator.

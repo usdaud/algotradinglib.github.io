@@ -9,7 +9,11 @@
 [Gross profit margin](../g/gross_profit_margin.md) measures the percentage of [revenue](../r/revenue.md) that exceeds the cost of goods sold (COGS). It is calculated by subtracting COGS from total [revenue](../r/revenue.md) and dividing the result by total [revenue](../r/revenue.md), then multiplying by 100 to convert it to a percentage.
 
 Formula:
-\[ \text{[Gross Profit Margin](../g/gross_profit_margin.md)} = \left( \frac{\text{[Revenue](../r/revenue.md)} - \text{COGS}}{\text{[Revenue](../r/revenue.md)}} \right) \times 100 \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Gross Profit Margin} = \left( \frac{\text{Revenue} - \text{COGS}}{\text{Revenue}} \right) \]
+
+{% include formula_chart.html id="profit-margins" %}
 
 This metric is critical for assessing the [efficiency](../e/efficiency.md) of a company in producing its goods or services, as it indicates how well the company can produce and sell its products while controlling [production costs](../p/production_costs.md).
 
@@ -18,7 +22,9 @@ This metric is critical for assessing the [efficiency](../e/efficiency.md) of a 
 [Operating profit](../o/operating_profit.md) [margin](../m/margin.md) goes a step further by including operating expenses, which encompasses selling, general, and administrative (SG&A) expenses. This [margin](../m/margin.md) measures the percentage of [revenue](../r/revenue.md) left after all operating expenses are deducted from [gross profit](../g/gross_profit.md).
 
 Formula:
-\[ \text{Operating Profit Margin} = \left( \frac{\text{[Operating Income](../o/operating_income.md)}}{\text{[Revenue](../r/revenue.md)}} \right) \times 100 \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Operating Profit Margin} = \left( \frac{\text{Operating Income}}{\text{Revenue}} \right) \]
 
 [Operating income](../o/operating_income.md) is calculated by subtracting operating expenses from [gross profit](../g/gross_profit.md). This metric offers insights into the core [operational efficiency](../o/operational_efficiency_in_trading.md) of the company excluding non-operational factors like tax and [interest](../i/interest.md) payments.
 
@@ -27,7 +33,9 @@ Formula:
 [Net profit margin](../n/net_profit_margin.md) is perhaps the most comprehensive measure of profitability as it includes all expenses, including [interest](../i/interest.md), [taxes](../t/taxes.md), and one-time items, in addition to operating costs. It represents the percentage of [revenue](../r/revenue.md) left after all expenses have been deducted, effectively showing the final profitability of the company.
 
 Formula:
-\[ \text{[Net Profit Margin](../n/net_profit_margin.md)} = \left( \frac{\text{Net [Income](../i/income.md)}}{\text{[Revenue](../r/revenue.md)}} \right) \times 100 \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Net Profit Margin} = \left( \frac{\text{Net Income}}{\text{Revenue}} \right) \]
 
 Net [income](../i/income.md) is the total [profit](../p/profit.md) of a company after all expenses are deducted from total [revenue](../r/revenue.md). This is often referred to as the "[bottom line](../b/bottom_line.md)" and is usually the main [indicator](../i/indicator.md) used by investors to measure a company's profitability.
 
@@ -57,19 +65,37 @@ To calculate any type of [profit](../p/profit.md) [margin](../m/margin.md), you 
 Suppose a company has total [revenue](../r/revenue.md) of $1,000,000, COGS of $600,000, operating expenses of $200,000, and [taxes](../t/taxes.md) and [interest](../i/interest.md) amounting to $50,000.
 
 1. Calculate [Gross Profit](../g/gross_profit.md):
-\[ \text{[Gross Profit](../g/gross_profit.md)} = \text{[Revenue](../r/revenue.md)} - \text{COGS} \]
-\[ \text{[Gross Profit](../g/gross_profit.md)} = \$1,000,000 - \$600,000 = \$400,000 \]
-\[ \text{[Gross Profit Margin](../g/gross_profit_margin.md)} = \left( \frac{\$400,000}{\$1,000,000} \right) \times 100 = 40\% \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Gross Profit} = \text{Revenue} - \text{COGS} \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Gross Profit} = \$1,000,000 - \$600,000 = \$400,000 \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Gross Profit Margin} = \left( \frac{\$400,000}{\$1,000,000} \right) = 40\% \]
 
 2. Calculate [Operating Profit](../o/operating_profit.md):
-\[ \text{[Operating Profit](../o/operating_profit.md)} = \text{[Gross Profit](../g/gross_profit.md)} - \text{Operating Expenses} \]
-\[ \text{[Operating Profit](../o/operating_profit.md)} = \$400,000 - \$200,000 = \$200,000 \]
-\[ \text{[Operating Profit](../o/operating_profit.md) [Margin](../m/margin.md)} = \left( \frac{\$200,000}{\$1,000,000} \right) \times 100 = 20\% \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Operating Profit} = \text{Gross Profit} - \text{Operating Expenses} \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Operating Profit} = \$400,000 - \$200,000 = \$200,000 \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Operating Profit Margin} = \left( \frac{\$200,000}{\$1,000,000} \right) = 20\% \]
 
 3. Calculate Net [Profit](../p/profit.md):
-\[ \text{Net Profit} = \text{[Operating Profit](../o/operating_profit.md)} - \text{[Taxes](../t/taxes.md) and [Interest](../i/interest.md)} \]
-\[ \text{Net [Profit](../p/profit.md)} = \$200,000 - \$50,000 = \$150,000 \]
-\[ \text{[Net Profit Margin](../n/net_profit_margin.md)} = \left( \frac{\$150,000}{\$1,000,000} \right) \times 100 = 15\% \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Net Profit} = \text{Operating Profit} - \text{Taxes and Interest} \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Net Profit} = \$200,000 - \$50,000 = \$150,000 \]
+<!-- formula-chart: profit-margins -->
+
+\[ \text{Net Profit Margin} = \left( \frac{\$150,000}{\$1,000,000} \right) = 15\% \]
 
 ## Factors Affecting Profit Margin
 

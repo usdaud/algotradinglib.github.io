@@ -8,9 +8,8 @@ Positive expectancy is a mathematical formula used by traders to determine wheth
 
 Expectancy is essentially the average amount you can expect to win or lose per [trade](../t/trade.md). It's an important metric because it provides traders with a clear understanding of the effectiveness of their [trading strategies](../t/trading_strategies.md). Formulaically, expectancy can be expressed as follows:
 
-```
-Expectancy = (Probability of Win * Average Win) - (Probability of Loss * Average Loss)
-```
+<!-- formula-inputs: {"inputs":{"Probability of Win":0.55,"Average Win":120,"Probability of Loss":0.45,"Average Loss":100}} -->
+\[ \text{Expectancy} = (\text{Probability of Win} \cdot \text{Average Win}) - (\text{Probability of Loss} \cdot \text{Average Loss}) \]
 
 In this equation:
 - The **Probability of Win (Pw)** is the proportion of trades that are winners.

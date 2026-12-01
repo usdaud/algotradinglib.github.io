@@ -16,7 +16,9 @@ Marginal benefit refers to the additional satisfaction or [utility](../u/utility
 
 Marginal Benefit (MB) can be represented mathematically using the [derivative](../d/derivative.md):
 
-\[ MB = \frac{\[Delta](../d/delta.md) TU}{\[Delta](../d/delta.md) Q} \]
+<!-- formula-inputs: {"inputs":{"U_0":170,"U_1":230,"Q_0":15,"Q_1":20}} -->
+
+\[ \mathrm{MB}=\frac{U_1-U_0}{Q_1-Q_0} \]
 
 Where:
 - \( \[Delta](../d/delta.md) TU \) is the change in [total utility](../t/total_utility.md).

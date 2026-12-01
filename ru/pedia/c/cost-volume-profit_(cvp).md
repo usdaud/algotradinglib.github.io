@@ -66,7 +66,11 @@
 
 Чтобы выполнить анализ CVP для нескольких продуктов, компании рассчитывают средневзвешенную маржинальную прибыль, которая учитывает долю каждого продукта в общем объеме продаж.
 
+<!-- formula-chart: weighted-contribution-margin -->
+
 \[ \text{Средневзвешенная маржа вклада} = \sum (\text{Маржа вклада на единицу} \times \text{Процент продаж}) \]
+
+{% include formula_chart.html id="weighted-contribution-margin" model="weighted-observations" inputs='{"weightedValues":[20,35,45],"weightedMasses":[25,45,30],"weightedObservation":3}' %}
 
 ### Общая точка безубыточности
 

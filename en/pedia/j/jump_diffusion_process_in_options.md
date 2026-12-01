@@ -13,43 +13,48 @@ In traditional models like Black-Scholes, the assumption of continuous price pat
 ## Mathematical Framework
 
 ### Stochastic Differential Equation
-A jump diffusion process is typically described by a stochastic differential equation (SDE) that combines a standard Brownian motion with a jump component. Formally, the SDE for a jump diffusion process \( S_t \) is given by:
 
-\[ dS_t = \mu S_t dt + \sigma S_t dW_t + S_t dJ_t \]
+Let \(N_t\) be a Poisson process with intensity \(\lambda\). Its independent log jump sizes \(Y_i\) are normal with mean \(m_J\) and variance \(s_J^2\), and are independent of the Brownian motion. A jump multiplies the stock price immediately before it, \(S_{t^-}\), by \(e^{Y_i}\).
 
-where:
-- \( \mu \) is the drift term (average [rate of return](../r/rate_of_return.md)),
-- \( \sigma \) is the [volatility](../v/volatility.md),
-- \( W_t \) is a standard Brownian motion,
-- \( J_t \) is a jump process, often modeled as a compound [Poisson process](../p/poisson_process_in_trading.md).
+<!-- formula-chart: merton-jump-diffusion -->
 
-### Compound Poisson Process
-The jump component \( J_t \) is usually modeled using a compound [Poisson process](../p/poisson_process_in_trading.md), which captures the frequency and magnitude of the jumps. The compound [Poisson process](../p/poisson_process_in_trading.md) \( J_t \) can be expressed as:
+\[ J_t=\sum_{i=1}^{N_t}(e^{Y_i}-1),\qquad\kappa=\mathbf E[e^{Y_i}-1]=e^{m_J+s_J^2/2}-1 \]
 
-\[ J_t = \sum_{i=1}^{N_t} Y_i \]
+In the physical model, \(\mu\) describes the expected stock price growth rate including jumps.
 
-where:
-- \( N_t \) is a [Poisson process](../p/poisson_process_in_trading.md) with intensity \( \[lambda](../l/lambda.md) \) (the average number of jumps per unit time),
-- \( Y_i \) are i.i.d. [random variables](../r/random_variables.md) representing the jump sizes, often assumed to follow a [normal distribution](../n/normal_distribution_in_trading.md) \( N(\mu_J, \sigma_J^2) \).
+<!-- formula-chart: merton-jump-diffusion -->
 
-### Merton’s Jump Diffusion Model
-Merton's model is a specific instance of the jump diffusion process where the jump sizes \( Y_i \) follow a [log-normal distribution](../l/log-normal_distribution.md), inspired by the multiplicative nature of [asset](../a/asset.md) price changes. The SDE in Merton’s model is:
+\[ \frac{dS_t}{S_{t^-}}=(\mu-\lambda\kappa)\,dt+\sigma\,dW_t+dJ_t \]
 
-\[ dS_t = \mu S_t dt + \sigma S_t dW_t + S_t (e^{Y_i} - 1) dN_t \]
+{% include formula_chart.html id="merton-jump-diffusion" %}
 
 ## Pricing Options with Jump Diffusion Models
 
-### Risk-Neutral Valuation
-The fundamental principle in [options](../o/options.md) pricing under [jump diffusion models](../j/jump_diffusion_models.md) is [risk](../r/risk.md)-[neutral](../n/neutral.md) [valuation](../v/valuation.md). Under the [risk](../r/risk.md)-[neutral](../n/neutral.md) measure \( \mathbb{Q} \), the discounted expected payoff of an option can be used to derive its price. The [risk](../r/risk.md)-[neutral](../n/neutral.md) dynamics for the jump diffusion process change the drift term \( \mu \) to \( r \) (the [risk](../r/risk.md)-free rate), leading to the following SDE:
+For pricing, specify the jump law under the risk-neutral measure \(\mathbb Q\). With a continuous dividend yield \(q\), the expected growth rate of the stock price is \(r-q\). The drift of the continuous component subtracts the expected jump return \(\lambda\kappa\).
 
-\[ dS_t = r S_t dt + \sigma S_t dW_t^{\mathbb{Q}} + S_t dJ_t^{\mathbb{Q}} \]
+<!-- formula-chart: jump-option-prices -->
 
-### Partial Integro-Differential Equation (PIDE)
-Unlike the [Black-Scholes model](../b/black-scholes_model.md), which leads to a partial differential equation (PDE), [jump diffusion models](../j/jump_diffusion_models.md) lead to a partial integro-differential equation (PIDE) due to the jump component. The PIDE for a European [call option](../c/call_option.md) \( C(S, t) \) is given by:
+\[ \frac{dS_t}{S_{t^-}}=(r-q-\lambda\kappa)\,dt+\sigma\,dW_t^{\mathbb Q}+dJ_t^{\mathbb Q} \]
 
-\[ \frac{\partial C}{\partial t} + rS \frac{\partial C}{\partial S} + \frac{1}{2}\sigma^2S^2 \frac{\partial^2 C}{\partial S^2} - rC + \[lambda](../l/lambda.md) \left[ \int_{-\infty}^{\infty} C(S e^y, t)f_Y(y) dy - C(S, t) \right] = 0 \]
+### Pricing equation
 
-where \( f_Y(y) \) is the [probability density function](../p/probability_density_function.md) of the jump sizes.
+A European call with strike \(K\) has terminal value \(C(T,S)=\max(S-K,0)\). The pricing equation includes the change in option value at a jump, integrated over the risk-neutral jump law \(F_Y\).
+
+<!-- formula-chart: jump-option-prices -->
+
+\[ C_t+(r-q-\lambda\kappa)SC_S+\frac12\sigma^2S^2C_{SS}-rC+\lambda\int_{\mathbb R}\bigl[C(t,Se^y)-C(t,S)\bigr]\,dF_Y(y)=0 \]
+
+<!-- formula-chart: jump-option-prices -->
+
+\[ \log S_T\mid N_T=n\ \sim\ \mathcal N\bigl(\log S_0+(r-q-\lambda\kappa-\sigma^2/2)T+nm_J,\ \sigma^2T+ns_J^2\bigr) \]
+
+<!-- formula-chart: jump-option-prices -->
+
+\[ V_0=e^{-rT}\sum_{n=0}^{\infty}e^{-\lambda T}\frac{(\lambda T)^n}{n!}\,\mathbf E^{\mathbb Q}\bigl[g(S_T)\mid N_T=n\bigr] \]
+
+The calculator conditions on the number of jumps by expiry. Each conditional log price is normal and yields a closed-form expectation of the call or put payoff \(g\). Average these expectations using the Poisson probabilities and discount at the risk-free rate. [Merton's original paper](https://doi.org/10.1016/0304-405X(76)90022-2)
+
+{% include formula_chart.html id="jump-option-prices" %}
 
 ### Numerical Methods
 Solving PIDEs analytically is often intractable, necessitating [numerical methods](../n/numerical_methods_in_trading.md) for practical implementation. Common numerical techniques include:

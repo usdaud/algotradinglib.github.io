@@ -31,7 +31,13 @@ The [Nasdaq](../n/nasdaq.md) Composite is a [market](../m/market.md)-[capitaliza
 ## Calculation
 
 The [index](../i/index_instrument.md) level for the [Nasdaq](../n/nasdaq.md) Composite is calculated using a [capitalization](../c/capitalization.md)-[weighted](../w/weighted.md) methodology:
-\[ \text{Index Level} = \frac{\sum (\text{[Market](../m/market.md) Cap of Company} \times \text{Stock Price})}{\text{Divisor}} \]
+<!-- formula-chart: divisor-weighted-index -->
+
+\[ \mathrm{COMP}=\frac{\sum_{i=1}^{n}P_i q_i}{D} \]
+
+{% include formula_chart.html id="divisor-weighted-index" %}
+
+Each term uses the security price multiplied by its index share count. The calculator starts with illustrative prices and factors. [Index methodology](https://indexes.nasdaqomx.com/docs/methodology_COMP.pdf)
 
 The divisor is subject to periodic adjustments based on corporate actions to maintain the [index](../i/index_instrument.md)'s continuity.
 

@@ -10,9 +10,7 @@ Overhead costs encompass all the ongoing [business](../b/business.md) expenses n
 
 Before delving into underapplied overhead, it is essential to understand the predetermined [overhead rate](../o/overhead_rate.md). This rate is calculated at the beginning of an [accounting](../a/accounting.md) period based on budgeted overhead costs and an expected level of activity (e.g., machine hours, labor hours). The formula is as follows:
 
-```
-Predetermined [Overhead Rate](../o/overhead_rate.md) = Budgeted Overhead Costs / Expected Activity Level
-```
+\[ \text{Predetermined Overhead Rate} = \text{Budgeted Overhead Costs} / \text{Expected Activity Level} \]
 
 ### Applied Overhead
 

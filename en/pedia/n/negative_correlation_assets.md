@@ -28,7 +28,10 @@ For example, during periods of economic [uncertainty](../u/uncertainty_in_tradin
 
 Calculating [correlation](../c/correlation.md) involves a statistical formula that produces a [correlation coefficient](../c/correlation_coefficient.md). The formula for [correlation](../c/correlation.md) (denoted as \( r \)) between two variables \( X \) and \( Y \) is:
 
+<!-- formula-chart: RollingReturnCorrelation -->
 \[ r = \frac{ \sum {(X_i - \bar{X})(Y_i - \bar{Y})} }{ \sqrt{\sum {(X_i - \bar{X})^2} \sum {(Y_i - \bar{Y})^2}} } \]
+
+{% include indicator_chart.html id="RollingReturnCorrelation" %}
 
 Where:
 - \( X_i \) and \( Y_i \) are the individual [asset](../a/asset.md) returns.

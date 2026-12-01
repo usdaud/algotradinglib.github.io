@@ -6,7 +6,12 @@
 
 The [Z-score](../z/z-score.md) formula is relatively straightforward:
 
+<!-- formula-chart: RollingPriceZScore -->
+
 \[ Z = \frac{X - \mu}{\sigma} \]
+
+{% include indicator_chart.html id="RollingPriceZScore" %}
+
 
 Where:
 - \( Z \) = [Z-score](../z/z-score.md)

@@ -35,7 +35,7 @@ Accretion in convertible bonds is calculated using the effective [interest](../i
 
 When dealing with the mathematical aspect of accretion, especially in [finance](../f/finance.md), the concept is closely tied to the principles of [time value](../t/time_value.md) of [money](../m/money.md) (TVM) and [discounting](../d/discounting.md). The formula used to determine the accreted [value](../v/value.md) at a given point is primarily captured by:
 
-\[ A = P(1 + r/n)^{nt} \]
+\[ A = P\cdot(1 + r/n)^{nt} \]
 
 Where:
 - \( A \) is the amount of [money](../m/money.md) accrued after n years, including [interest](../i/interest.md).

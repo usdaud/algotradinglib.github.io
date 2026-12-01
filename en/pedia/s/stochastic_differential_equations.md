@@ -19,9 +19,9 @@ A differential equation is an equation involving a function and its [derivatives
 
 An SDE generally takes the form:
 
-$$
-dX_t = \mu(X_t, t)dt + \sigma(X_t, t)dW_t
-$$
+<!-- formula-chart: geometric-sde-path -->
+
+\[ dX_t=a(X_t,t)\,dt+b(X_t,t)\,dW_t \]
 
 where \(X_t\) is the unknown stochastic process, \(\mu\) is the drift term, \(\sigma\) is the diffusion term, and \(W_t\) represents a Wiener process.
 
@@ -42,9 +42,9 @@ SDEs can be interpreted using different types of stochastic integrals:
 
 A fundamental result in [stochastic calculus](../s/stochastic_calculus.md), Ito's Lemma, provides a rule for differentiating functions of [stochastic processes](../s/stochastic_processes.md). Given a function \(f(X_t, t)\), Ito's Lemma states:
 
-$$
-df(X_t, t) = \left(\frac{\partial f}{\partial t} + \mu \frac{\partial f}{\partial x} + \frac{1}{2} \sigma^2 \frac{\partial^2 f}{\partial x^2}\right)dt + \sigma \frac{\partial f}{\partial x} dW_t
-$$
+<!-- formula-chart: geometric-sde-path -->
+
+\[ df(X_t,t)=\left(f_t+a f_x+\tfrac12 b^2 f_{xx}\right)dt+b f_x\,dW_t \]
 
 ## Applications of SDEs
 
@@ -52,9 +52,12 @@ $$
 
 SDEs play a critical role in [mathematical finance](../m/mathematical_finance.md), particularly in the modeling of [asset](../a/asset.md) prices and [derivatives](../d/derivatives.md). The [Black-Scholes Model](../b/black-scholes_model.md), for instance, is an SDE representing the evolution of stock prices. Given \(S_t\), the stock price at time \(t\):
 
+<!-- formula-chart: geometric-brownian-motion -->
 $$
 dS_t = \mu S_t dt + \sigma S_t dW_t
 $$
+
+{% include formula_chart.html id="geometric-brownian-motion" %}
 
 Here, \(\mu\) is the drift rate of the stock ([expected return](../e/expected_return.md)), and \(\sigma\) is the [volatility](../v/volatility.md) ([standard deviation](../s/standard_deviation.md) of returns).
 
@@ -78,9 +81,9 @@ Analytical solutions to SDEs are rare, necessitating numerical approaches for pr
 
 An extension of the Euler method for ODEs, the Euler-Maruyama method approximates solutions to SDEs through discrete-time steps:
 
-$$
-X_{t+dt} \approx X_t + \mu(X_t, t)dt + \sigma(X_t, t)\[Delta](../d/delta.md) W_t
-$$
+<!-- formula-chart: geometric-sde-path -->
+
+\[ X_{n+1}=X_n+a(X_n,t_n)h+b(X_n,t_n)\Delta W_n,\qquad \Delta W_n=W_{t_{n+1}}-W_{t_n} \]
 
 where \(\[Delta](../d/delta.md) W_t\) represents the increments of the Wiener process over discrete time intervals \(dt\).
 
@@ -88,9 +91,19 @@ where \(\[Delta](../d/delta.md) W_t\) represents the increments of the Wiener pr
 
 An improvement over the Euler-Maruyama method, the Milstein method incorporates higher-[order](../o/order.md) terms for better accuracy:
 
-$$
-X_{t+dt} \approx X_t + \mu(X_t, t)dt + \sigma(X_t, t)\[Delta](../d/delta.md) W_t + \frac{1}{2} \sigma(X_t, t) \frac{\partial \sigma}{\partial x}(X_t, t)((\[Delta](../d/delta.md) W_t)^2 - dt)
-$$
+<!-- formula-chart: geometric-sde-path -->
+
+\[ X_{n+1}=X_n+a_n h+b_n\Delta W_n+\tfrac12 b_n\,\partial_x b(X_n,t_n)\left[(\Delta W_n)^2-h\right] \]
+
+Write \(h=t_{n+1}-t_n\) and \(b_n=b(X_n,t_n)\). The displayed Milstein method uses the spatial derivative of \(b\) and one Brownian driver.
+
+The example specializes the coefficients to geometric Brownian motion. The exact, Euler and Milstein prices use the same simulated Brownian path. [Higham (2001)](https://doi.org/10.1137/S0036144500378302)
+
+<!-- formula-chart: geometric-sde-path -->
+
+\[ S_t=S_0\exp!\left[(\mu-\tfrac12\sigma^2)t+\sigma W_t\right] \]
+
+{% include formula_chart.html id="geometric-sde-path" %}
 
 ### Runge-Kutta Methods
 

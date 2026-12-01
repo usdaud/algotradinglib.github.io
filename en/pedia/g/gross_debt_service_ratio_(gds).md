@@ -27,7 +27,7 @@ Assuming the following annual figures for an individual:
 - **[Gross Income](../g/gross_income.md):** $80,000
 
 The GDS calculation would be:
-\[ \text{GDS} = \left( \frac{18000 + 3000 + 1200 + 2400}{80000} \right) \times 100 \approx 31.25\% \]
+\[ \text{GDS} = \left( \frac{18000 + 3000 + 1200 + 2400}{80000} \right) \times 100\% = 30.75\% \]
 
 ## GDS Guidelines
 Different lenders have varying thresholds for acceptable GDS ratios, but generally, a GDS ratio below 32% is considered acceptable for most traditional lending institutions, including banks and [credit](../c/credit.md) unions. A lower GDS ratio indicates a lower [risk](../r/risk.md) for the [lender](../l/lender.md), as the borrower has a greater capacity to afford their housing expenses in relation to their overall [income](../i/income.md).

@@ -17,7 +17,11 @@ Several techniques are commonly used in JSA to extract and analyze frequency-dom
 #### Fourier Transform
 The Fourier Transform decomposes a [time series](../t/time_series.md) into its frequency components. For a given [time series](../t/time_series.md) \( X(t) \), the Fourier Transform \( X(f) \) is given by:
 
+<!-- formula-chart: discrete-spectrum -->
+
 \[ X(f) = \int_{-\infty}^{\infty} X(t) e^{-j2\pi ft} dt \]
+
+{% include formula_chart.html id="discrete-spectrum" %}
 
 This transform allows us to move from the time domain to the frequency domain, revealing the predominant cycles present in the data.
 
@@ -27,12 +31,25 @@ The [Wavelet Transform](../w/wavelet_transform_in_trading.md) is another powerfu
 #### Cross-Spectral Density
 Cross-Spectral Density (CSD) measures the spectral relationship between two [time series](../t/time_series.md). It is defined as the Fourier Transform of the cross-[covariance](../c/covariance.md) function of the two series. Mathematically, for two [time series](../t/time_series.md) \( X(t) \) and \( Y(t) \), the CSD \( S_{XY}(f) \) is given by:
 
+<!-- formula-chart: welch-coherence -->
+
 \[ S_{XY}(f) = \int_{-\infty}^{\infty} \gamma_{XY}(\tau) e^{-j2\pi f \tau} d\tau \]
+
+{% include formula_chart.html id="welch-coherence" %}
+
+For equally spaced pairs, Welch's method averages the cross products of the windowed segment transforms. This example uses \(J\) segments, a periodic Hann window \(h_n\), and the same one-sided weights \(w_k\) as the periodogram.
+
+<!-- formula-chart: welch-coherence -->
+
+\[ \widehat S_{XY}(f_k)=\frac{w_k\Delta t}{J\sum_n h_n^2}\sum_{j=1}^{J}\overline{X_j[k]}Y_j[k] \]
+
 
 where \( \gamma_{XY}(\tau) \) is the cross-[covariance](../c/covariance.md) function.
 
 #### Coherence
 Coherence is a normalized measure of the cross-spectral density, indicating the degree of [correlation](../c/correlation.md) between two [time series](../t/time_series.md) at each frequency. It ranges from 0 to 1, with 1 indicating perfect [correlation](../c/correlation.md). Coherence is defined as:
+
+<!-- formula-chart: welch-coherence -->
 
 \[ C_{XY}(f) = \frac{|S_{XY}(f)|^2}{S_{XX}(f) S_{YY}(f)} \]
 

@@ -14,7 +14,10 @@ At its core, [beta](../b/beta.md) is a statistical measure indicating how much a
 
 [Beta](../b/beta.md) is calculated using [regression analysis](../r/regression_analysis.md), which evaluates the relationship between the returns of the [security](../s/security.md) and the returns of the [market index](../m/market_index.md). Mathematically, it can be expressed as:
 
+<!-- formula-chart: RollingBeta -->
 \[ \beta_i = \frac{Cov(R_i, R_m)}{Var(R_m)} \]
+
+{% include indicator_chart.html id="RollingBeta" %}
 
 Where:
 - \( \beta_i \) is the [beta](../b/beta.md) of the [security](../s/security.md).

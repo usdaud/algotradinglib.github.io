@@ -8,7 +8,10 @@ Tracking error, in its simplest form, represents the [standard deviation](../s/s
 
 Mathematically, tracking error can be defined as:
 
-\[ \text{Tracking Error} = \sqrt{\frac{1}{n - 1} \sum_{t=1}^{n} \left( R_{p,t} - R_{b,t} - \overline{R_{p} - R_{b}} \right)^2 } \]
+<!-- formula-chart: RollingTrackingError -->
+\[ s_a=\sqrt{\frac{1}{n-1}\sum_{t=1}^n(a_t-\overline a)^2},\qquad a_t=R_{p,t}-R_{b,t} \]
+
+{% include indicator_chart.html id="RollingTrackingError" %}
 
 Where:
 - \( R_{p,t} \) = [Return](../r/return.md) of the portfolio at time t
@@ -89,9 +92,14 @@ Several factors can influence the tracking error of a portfolio:
 
 Tracking error is often used in conjunction with other metrics, such as the [Information Ratio](../i/information_ratio.md) (IR), which compares the portfolio returns above the [benchmark](../b/benchmark.md) to the tracking error. The formula for the [Information Ratio](../i/information_ratio.md) is:
 
-\[ \text{[Information Ratio](../i/information_ratio.md)} = \frac{\alpha_p}{\text{Tracking Error}} \]
+<!-- formula-chart: paired-active-returns -->
+\[ \mathrm{IR}=\frac{\overline a}{s_a},\qquad a_t=R_{p,t}-R_{b,t} \]
 
-Where \( \alpha_p \) is the [active return](../a/active_return.md) of the portfolio (portfolio [return](../r/return.md) minus the [benchmark](../b/benchmark.md) [return](../r/return.md)). A higher [Information Ratio](../i/information_ratio.md) indicates a more efficient use of [risk](../r/risk.md) by the [portfolio manager](../p/portfolio_manager.md) to achieve returns above the [benchmark](../b/benchmark.md).
+The active return is the difference between portfolio and benchmark returns in the same period. Tracking error is the sample standard deviation of those differences.
+
+{% include formula_chart.html id="paired-active-returns" %}
+
+The numerator \( \overline a \) is the mean [active return](../a/active_return.md) over the same periods used for the tracking error.
 
 ### Benchmark Selection
 

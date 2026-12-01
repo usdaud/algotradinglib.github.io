@@ -10,13 +10,15 @@ Downside Deviation is a [risk](../r/risk.md) measurement tool that quantifies th
 
 Downside Deviation is calculated using the following formula:
 
-\[ \text{Downside Deviation} = \sqrt{\frac{1}{N} \sum_{t=1}^{N} \min(0, R_t - \text{MAR})^2 } \]
+<!-- formula-chart: sample-performance-ratios -->
+
+\[ D_T=\sqrt{\frac{1}{n}\sum_{i=1}^n\min(0,R_i-T)^2} \]
 
 where:
 
 - \( N \) is the number of observations (usually days or months depending on the dataset)
 - \( R_t \) is the [return](../r/return.md) at time period \( t \)
-- \( \text{MAR} \) is the minimum acceptable [return](../r/return.md)
+- \( T \) is the minimum acceptable [return](../r/return.md)
 
 ## Calculation Steps
 
@@ -40,33 +42,13 @@ where:
 
 ## Example Calculation
 
-Assume a portfolio with a set of weekly returns over the last 5 weeks as follows:
+Use the five weekly returns 1%, −2%, 0.5%, −1.5% and −0.5%, with a target of 0%. The second, fourth and fifth weeks contribute positive squared shortfalls. Average over all five weeks.
 
-- Week 1: +1%
-- Week 2: -2%
-- Week 3: +0.5%
-- Week 4: -1.5%
-- Week 5: -0.5%
+<!-- formula-chart: sample-performance-ratios -->
 
-If we consider the MAR to be 0%, the downside deviations are calculated as follows:
+\[ D_0=\sqrt{\frac{0^2+(-2)^2+0^2+(-1.5)^2+(-0.5)^2}{5}}\ \%\;=\sqrt{1.3}\ \%\;\approx1.14\% \]
 
-1. Identify downside returns (returns < MAR):
- - Week 2: -2%
- - Week 4: -1.5%
- - Week 5: -0.5%
-
-2. Calculate squared deviations:
- - Week 2: \(( \min(0, -2) )^2 = 4 \)
- - Week 4: \(( \min(0, -1.5) )^2 = 2.25 \)
- - Week 5: \(( \min(0, -0.5) )^2 = 0.25 \)
-
-3. Sum and average:
- \[ \frac{4 + 2.25 + 0.25}{5} = 1.3 \]
-
-4. Square root:
- \[ \sqrt{1.3} \approx 1.14 \]
-
-Thus, the downside deviation for this period is approximately 1.14%.
+{% include formula_chart.html id="sample-performance-ratios" inputs='{"sampleObservations":"1\n-2\n0.5\n-1.5\n-0.5","sampleCount":5,"performanceRiskFree":0,"performanceTarget":0}' %}
 
 ## Applications in Algorithmic Trading
 

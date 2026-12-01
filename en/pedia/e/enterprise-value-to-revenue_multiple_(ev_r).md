@@ -6,9 +6,7 @@ The Enterprise-[Value](../v/value.md)-to-[Revenue](../r/revenue.md) [multiple](.
 
 Enterprise [Value](../v/value.md) (EV) represents the comprehensive [valuation](../v/valuation.md) of a company. It includes its [market capitalization](../m/market_capitalization.md), [debt](../d/debt.md), [minority interest](../m/minority_interest.md), preferred [shares](../s/shares.md), and any [cash equivalents](../c/cash_equivalents.md) the company may possess. The formula to calculate EV is:
 
-```
-EV = [Market Capitalization](../m/market_capitalization.md) + Total [Debt](../d/debt.md) + Preferred [Shares](../s/shares.md) + [Minority Interest](../m/minority_interest.md) - Cash and [Cash Equivalents](../c/cash_equivalents.md)
-```
+\[ EV = \text{Market Capitalization} + \text{Total Debt} + \text{Preferred Shares} + \text{Minority Interest} - \text{Cash and Cash Equivalents} \]
 
 This formula ensures that the EV metric accounts for all financial [obligations](../o/obligation.md) and financial flexibility of a company, making it a more holistic measure than [market capitalization](../m/market_capitalization.md) alone.
 

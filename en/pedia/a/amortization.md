@@ -23,7 +23,7 @@ Understanding these components is essential for borrowers to grasp how their [lo
 
 To understand how an amortization schedule is created, it's essential to start with the formula for calculating the monthly [payment](../p/payment.md) on a fixed-rate [loan](../l/loan.md). The formula for the monthly [payment](../p/payment.md) is:
 
-\[ M = \frac{P \times r(1 + r)^n}{(1 + r)^n - 1} \]
+\[ M = \frac{P \times r\cdot(1 + r)^n}{(1 + r)^n - 1} \]
 
 Where:
 - \( M \) = Total monthly [payment](../p/payment.md)

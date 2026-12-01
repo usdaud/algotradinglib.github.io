@@ -2,9 +2,17 @@
 
 The positive volume index is a momentum indicator that focuses on days when volume increases. It assumes that informed traders are more active on higher volume days.
 
+{% include indicator_chart.html id="PositiveVolumeIndex" %}
+
 ## Calculation
-- If volume is higher than the previous day, update the PVI by the percentage price change.
-- If volume is lower, PVI remains unchanged.
+
+Start at 1,000 on the first candle and apply the closing-price return on candles with strictly higher volume than the preceding candle. Equal or lower volume leaves the index at its previous value.
+
+<!-- formula-chart: PositiveVolumeIndex -->
+
+\[ \mathrm{PVI}_t=\begin{cases}\mathrm{PVI}_{t-1}\cdot\frac{C_t}{C_{t-1}},&V_t>V_{t-1}\\ \mathrm{PVI}_{t-1},&V_t\le V_{t-1}\end{cases} \]
+
+Here \(C_t\) and \(V_t\) are closing price and volume for candle \(t\).
 
 ## Interpretation
 A rising PVI suggests accumulation on higher volume days. Traders often compare the PVI to a moving average to identify trend direction.

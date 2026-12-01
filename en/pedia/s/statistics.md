@@ -12,9 +12,14 @@ Central tendency measures provide insights into the central point around which d
 
 1. **Mean (Arithmetic Average)**:
  The mean is the sum of all data points divided by the number of data points. It is highly sensitive to outliers.
+<!-- formula-chart: descriptive-statistics -->
+
  \[
  \text{Mean} = \frac{\sum_{i=1}^{n} x_i}{n}
  \]
+
+{% include formula_chart.html id="descriptive-statistics" %}
+
 
 2. **[Median](../m/median.md)**:
  The [median](../m/median.md) is the middle [value](../v/value.md) of a data set when it is ordered. If the number of observations is even, the [median](../m/median.md) is the average of the two middle numbers.
@@ -28,27 +33,38 @@ Central tendency measures provide insights into the central point around which d
 
 1. **[Range](../r/range.md)**:
  The [range](../r/range.md) is the difference between the maximum and minimum values in the data set.
+<!-- formula-chart: descriptive-statistics -->
+
  \[
  \text{[Range](../r/range.md)} = \max(x_i) - \min(x_i)
  \]
 
 2. **Variance**:
  Variance measures the average degree to which each point differs from the mean.
+<!-- formula-chart: descriptive-statistics -->
+
  \[
  \text{Variance} (\sigma^2) = \frac{\sum_{i=1}^{n} (x_i - \mu)^2}{n}
  \]
 
 3. **[Standard Deviation](../s/standard_deviation.md)**:
  The [standard deviation](../s/standard_deviation.md) is the square root of the variance and provides a measure of the amount of variation or [dispersion](../d/dispersion.md) in a set of values.
+<!-- formula-chart: descriptive-statistics -->
+
  \[
  \text{[Standard Deviation](../s/standard_deviation.md)} (\sigma) = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \mu)^2}{n}}
  \]
 
 4. **Interquartile [Range](../r/range.md) (IQR)**:
  The IQR measures the spread of the middle 50% of the data and is the difference between the first [quartile](../q/quartile.md) (Q1) and the third [quartile](../q/quartile.md) (Q3).
+<!-- formula-chart: sample-quantiles -->
+
  \[
  \text{IQR} = Q3 - Q1
  \]
+
+{% include formula_chart.html id="sample-quantiles" %}
+
 
 ### Skewness and Kurtosis
 
@@ -56,15 +72,24 @@ These measures describe the shape of the data [distribution](../d/distribution.m
 
 1. **[Skewness](../s/skewness.md)**:
  [Skewness](../s/skewness.md) quantifies how asymmetrical the [distribution](../d/distribution.md) of data is around the mean. Positive skew indicates a [distribution](../d/distribution.md) with a long right tail, while negative skew indicates a long left tail.
+<!-- formula-chart: sample-shape -->
+
  \[
- \text{[Skewness](../s/skewness.md)} = \frac{n}{(n-1)(n-2)} \sum_{i=1}^{n} \left( \frac{x_i - \bar{x}}{\sigma} \right)^3
- \]
+\text{Skewness} = \frac{n}{(n-1)(n-2)} \sum_{i=1}^{n} \left( \frac{x_i - \bar{x}}{s} \right)^3
+\]
+
+The chart uses the entered observations as the empirical distribution. For the adjusted excess kurtosis \(G_2\), \(s\) is the sample standard deviation with denominator \(n-1\). [NIST handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm)
+
+{% include formula_chart.html id="sample-shape" %}
+
 
 2. **[Kurtosis](../k/kurtosis.md)**:
  [Kurtosis](../k/kurtosis.md) measures the "peakedness" of the [distribution](../d/distribution.md). High [kurtosis](../k/kurtosis.md) means more of the variance is due to infrequent extreme deviations.
+<!-- formula-chart: sample-shape -->
+
  \[
- \text{[Kurtosis](../k/kurtosis.md)} = \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum_{i=1}^{n} \left( \frac{x_i - \bar{x}}{\sigma} \right)^4 - \frac{3(n-1)^2}{(n-2)(n-3)}
- \]
+G_2 = \frac{n(n+1)}{(n-1)(n-2)(n-3)} \sum_{i=1}^{n} \left( \frac{x_i - \bar{x}}{s} \right)^4 - \frac{3(n-1)^2}{(n-2)(n-3)}
+\]
 
 ## Inferential Statistics
 
@@ -74,21 +99,27 @@ Inferential statistics allow us to make inferences and predictions about a popul
 
 1. **[Normal Distribution](../n/normal_distribution_in_trading.md)**:
  The [normal distribution](../n/normal_distribution_in_trading.md), also known as [Gaussian distribution](../g/gaussian_distribution.md), is a bell-shaped curve that is symmetrical around the mean. Many financial models assume that returns are normally distributed.
- \[
- f(x|\mu, \sigma) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{ -\frac{(x-\mu)^2}{2\sigma^2} }
- \]
+
+<!-- formula-chart: normal-density -->
+\[ f(x|\mu, \sigma) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{ -\frac{(x-\mu)^2}{2\sigma^2} } \]
+
+{% include formula_chart.html id="normal-density" %}
 
 2. **[Binomial Distribution](../b/binomial_distribution.md)**:
  The [binomial distribution](../b/binomial_distribution.md) models the number of successes in a fixed number of independent Bernoulli trials.
- \[
- P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}
- \]
+
+<!-- formula-chart: binomial-distribution -->
+\[ P(X = k) = \binom{n}{k} p^k (1-p)^{n-k} \]
+
+{% include formula_chart.html id="binomial-distribution" %}
 
 3. **[Poisson Distribution](../p/poisson_distribution_in_trading.md)**:
  The [Poisson distribution](../p/poisson_distribution_in_trading.md) models the number of events occurring within a given interval of time or space.
- \[
- P(X = k) = \frac{\[lambda](../l/lambda.md)^k e^{-\[lambda](../l/lambda.md)}}{k!}
- \]
+
+<!-- formula-chart: poisson-distribution -->
+\[ P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!} \]
+
+{% include formula_chart.html id="poisson-distribution" %}
 
 4. **[Log-Normal Distribution](../l/log-normal_distribution.md)**:
  In [finance](../f/finance.md), [asset](../a/asset.md) prices are often modeled as log-normally distributed, which implies that the logarithm of the [asset](../a/asset.md) price is normally distributed.
@@ -111,13 +142,15 @@ Inferential statistics allow us to make inferences and predictions about a popul
 
 ### Confidence Intervals
 
-[Confidence intervals](../c/confidence_intervals.md) provide a [range](../r/range.md) of values which is likely to contain the population parameter with a certain level of confidence (e.g., 95%).
+If the sampling distribution of the mean is normal and the population standard deviation is known, the following interval procedure covers the population mean in a fraction \(1-\alpha\) of repeated samples.
 
-\[
-\text{[Confidence Interval](../c/confidence_interval.md)} = \bar{x} \pm Z_{\frac{\[alpha](../a/alpha.md)}{2}} \left( \frac{\sigma}{\sqrt{n}} \right)
-\]
+<!-- formula-chart: mean-z-interval -->
 
-Where \( \bar{x} \) is the sample mean, \( Z_{\frac{\[alpha](../a/alpha.md)}{2}} \) is the critical [value](../v/value.md) from the standard [normal distribution](../n/normal_distribution_in_trading.md), \( \sigma \) is the population [standard deviation](../s/standard_deviation.md), and \( n \) is the sample size.
+\[ \bar x\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n} \]
+
+{% include formula_chart.html id="mean-z-interval" %}
+
+Here \(\bar x\) is the sample mean, \(z_{1-\alpha/2}\) is the standard normal quantile, \(\sigma\) is the population standard deviation, and \(n\) is the sample size.
 
 ### Regression Analysis
 
@@ -130,9 +163,14 @@ Where \( \bar{x} \) is the sample mean, \( Z_{\frac{\[alpha](../a/alpha.md)}{2}}
  Where \( y \) is the dependent variable, \( x \) is the independent variable, \( \beta_0 \) is the intercept, \( \beta_1 \) is the slope, and \( \epsilon \) is the [error term](../e/error_term.md).
 
 2. **[Multiple](../m/multiple.md) Regression**:
+<!-- formula-chart: factor-linear-prediction -->
+
  \[
  y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 +... + \beta_p x_p + \epsilon
  \]
+
+{% include formula_chart.html id="factor-linear-prediction" %}
+
 
 ### Time Series Analysis
 
@@ -140,18 +178,26 @@ Where \( \bar{x} \) is the sample mean, \( Z_{\frac{\[alpha](../a/alpha.md)}{2}}
 
 1. **[Autocorrelation](../a/autocorrelation.md)**:
  Measures the similarity between current data points and their past values.
- \[
- \[rho](../r/rho.md)(k) = \frac{\sum_{t=1}^{n-k} (x_t - \mu)(x_{t+k} - \mu)}{\sum_{t=1}^{n} (x_t - \mu)^2}
- \]
+
+
+<!-- formula-chart: RollingAutocorrelation -->
+\[ \rho(k)=\frac{\sum_{t=1}^{n-k}(x_t-\bar{x})\cdot(x_{t+k}-\bar{x})}{\sum_{t=1}^{n}(x_t-\bar{x})^2} \]
+
+Here \(\bar x\) is the mean of all \(n\) observations.
+
+{% include indicator_chart.html id="RollingAutocorrelation" %}
+
 
 2. **Moving Averages**:
  Smoothing techniques to investigate trends in the data.
 
 3. **ARIMA Models**:
  AutoRegressive Integrated Moving Average models are used to predict future points in a [time series](../t/time_series.md) by considering past values and past forecast errors.
- \[
- ARIMA(p, d, q)
- \]
+<!-- formula-chart: ArimaForecast -->
+
+\[ \mathrm{ARIMA}(p,d,q) \]
+
+{% include indicator_chart.html id="ArimaForecast" %}
  Where \( p \) is the [order](../o/order.md) of the autoregressive part, \( d \) is the degree of differencing, and \( q \) is the [order](../o/order.md) of the moving average part.
 
 ## Applications in Trading and Finance
@@ -159,16 +205,18 @@ Where \( \bar{x} \) is the sample mean, \( Z_{\frac{\[alpha](../a/alpha.md)}{2}}
 ### Risk Management
 
 1. **[Value](../v/value.md) at [Risk](../r/risk.md) (VaR)**:
- Measures the potential loss in [value](../v/value.md) of a portfolio over a defined period for a given [confidence interval](../c/confidence_interval.md).
- \[
- \text{VaR}_{\[alpha](../a/alpha.md)} = \inf \{ x \in \mathbb{R}: P(Loss > x) \leq \[alpha](../a/alpha.md) \}
- \]
+ The \(\alpha\)-quantile of the portfolio loss \(L\) over a chosen horizon.
+<!-- formula-chart: HistoricalTailRisk -->
+
+\[ \operatorname{VaR}_\alpha(L)=\inf\{x\in\mathbb R:P(L\le x)\ge\alpha\} \]
 
 2. **Expected [Shortfall](../s/shortfall.md) (ES)**:
- The [expected value](../e/expected_value.md) of losses given that the loss is beyond the VaR threshold.
- \[
- ES_{\[alpha](../a/alpha.md)} = E[ Loss \,|\, Loss > \text{VaR}_{\[alpha](../a/alpha.md)} ]
- \]
+ The average of the worst \(1-\alpha\) fraction of losses. With a discrete loss distribution, include just enough probability at the cutoff to fill that fraction.
+<!-- formula-chart: HistoricalTailRisk -->
+
+\[ \operatorname{ES}_\alpha(L)=\frac{1}{1-\alpha}\int_\alpha^1\operatorname{VaR}_u(L)\,du \]
+
+{% include indicator_chart.html id="HistoricalTailRisk" %}
 
 ### Portfolio Optimization
 

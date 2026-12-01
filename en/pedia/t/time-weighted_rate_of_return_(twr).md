@@ -5,75 +5,57 @@ The Time-[Weighted](../w/weighted.md) [Rate of Return](../r/rate_of_return.md) (
 ## Key Components
 
 ### Definition
-The TWR is calculated by dividing the portfolio period into sub-periods that correspond to the times when there are external cash flows. Each sub-period calculates the [rate of return](../r/rate_of_return.md), and these rates are then geometrically linked to produce the annualized [return](../r/return.md).
+Divide the evaluation period at each external cash flow. Calculate the return within each sub-period and link those returns geometrically to obtain the cumulative return for the full period.
 
 ### Formula
-The formula to compute TWR can be summarized as:
 
-\[ TWR = \prod_{t=1}^{n} (1 + R_t)^{w_t} - 1 \]
+<!-- formula-chart: portfolio-time-weighted-return -->
+\[ TWR = \prod_{t=1}^{n} (1 + R_t) - 1 \]
 
-where:
-- \( R_t \) is the [return](../r/return.md) for each sub-period, computed as:
-\[ R_t = \frac{V_t - V_{t-1} - CF_t }{V_{t-1} + CF_t} \]
-- \( V_t \) is the [value](../v/value.md) of the portfolio at the end of the sub-period.
-- \( V_{t-1} \) is the [value](../v/value.md) of the portfolio at the beginning of the sub-period.
-- \( CF_t \) is the [cash flow](../c/cash_flow.md) at the beginning of the sub-period.
-- \( w_t \) is the weight of each sub-period.
+For sub-period \(t\), let \(B_t\) be the starting portfolio value after the opening cash flow, and \(E_t\) the ending value before the next cash flow.
+
+<!-- formula-chart: portfolio-time-weighted-return -->
+\[ R_t = \frac{E_t}{B_t} - 1 \]
 
 ## Calculation Steps
 
-1. **Segment the Period**: Split the total period into individual sub-periods based on external cash flows.
-2. **Compute the Sub-period Returns**: For each sub-period, calculate the [return](../r/return.md) considering the portfolio [value](../v/value.md) before and after the [cash flow](../c/cash_flow.md).
-3. **Geometrically Chain the Returns**: Multiply each of these sub-period returns together in a geometric series.
-4. **[Annualize](../a/annualize.md) the [Return](../r/return.md)**: If the total period is longer than a year, [annualize](../a/annualize.md) the [return](../r/return.md) by taking the compound result to the power of the inverse of the number of years.
+1. **Segment the period.** Use a portfolio valuation at every external cash flow.
+2. **Calculate each sub-period return.** Start from the valuation after any opening cash flow and end at the valuation before the next one.
+3. **Link the returns.** Multiply the growth factors \(1+R_t\) and subtract one.
+4. **Annualize a multi-year return when needed.** Raise the cumulative growth factor \(1+\mathrm{TWR}\) to the inverse of the number of years and subtract one.
 
 ## Example Calculation
 
-Consider an investment portfolio that experiences the following changes over a year:
+The portfolio has the following valuations immediately before each external cash flow.
 
-| Date | Portfolio [Value](../v/value.md) | External [Cash Flow](../c/cash_flow.md) |
-|------------|-----------------|--------------------|
-| Jan 1, 2021| $100,000 | $0 |
-| Apr 1, 2021| $120,000 | +$10,000 |
-| Jul 1, 2021| $115,000 | -$5,000 |
-| Oct 1, 2021| $130,000 | +$20,000 |
-| Dec 31, 2021|$140,000 | $0 |
+| Date | Portfolio value before flow | External cash flow |
+|---|---:|---:|
+| Jan 1, 2021 | $100,000 | $0 |
+| Apr 1, 2021 | $120,000 | +$10,000 |
+| Jul 1, 2021 | $115,000 | −$5,000 |
+| Oct 1, 2021 | $130,000 | +$20,000 |
+| Dec 31, 2021 | $140,000 | $0 |
 
-The calculation would proceed as follows:
+Use the starting value of $100,000 and the post-flow values of $130,000, $110,000 and $150,000 for the remaining three quarters.
 
-1. **Calculate Sub-period Returns**:
- - [Return](../r/return.md) for Q1:
- \[
- R_1 = \frac{120,000 - 100,000}{100,000} = 0.20
- \]
- - [Return](../r/return.md) for Q2:
- \[
- R_2 = \frac{115,000 - (120,000 + 10,000)}{130,000} = -0.1154
- \]
- - [Return](../r/return.md) for Q3:
- \[
- R_3 = \frac{130,000 - 115,000 + 5,000}{110,000} = 0.1364
- \]
- - [Return](../r/return.md) for Q4:
- \[
- R_4 = \frac{140,000 - (130,000 + 20,000)}{150,000} = 0.0667
- \]
+<!-- formula-chart: portfolio-time-weighted-return -->
+\[ R_1 = \frac{E}{B} - 1 = \frac{120\,000}{100\,000} - 1 = 20\% \]
 
-2. **Geometrically Link Returns**:
- \[
- TWR = (1 + R_1) \times (1 + R_2) \times (1 + R_3) \times (1 + R_4) - 1
- \]
+<!-- formula-chart: portfolio-time-weighted-return -->
+\[ R_2 = \frac{E}{B} - 1 = \frac{115\,000}{130\,000} - 1 \approx -11.54\% \]
 
- Simplifying this:
- \[
- TWR = (1 + 0.20) \times (1 - 0.1154) \times (1 + 0.1364) \times (1 + 0.0667) - 1
- \]
- \[
- TWR = 1.20 \times 0.8846 \times 1.1364 \times 1.0667 - 1 \approx 0.2854
- \]
+<!-- formula-chart: portfolio-time-weighted-return -->
+\[ R_3 = \frac{E}{B} - 1 = \frac{130\,000}{110\,000} - 1 \approx 18.18\% \]
 
-3. **[Annualize](../a/annualize.md) the [Return](../r/return.md) (if necessary)**:
- Since the period is one year, the TWR for the year is 28.54%.
+<!-- formula-chart: portfolio-time-weighted-return -->
+\[ R_4 = \frac{E}{B} - 1 = \frac{140\,000}{150\,000} - 1 \approx -6.67\% \]
+
+Linking the exact growth factors gives the return for the year.
+
+<!-- formula-chart: portfolio-time-weighted-return -->
+\[ TWR = (1+R_1) \times (1+R_2) \times (1+R_3) \times (1+R_4) - 1 = (1 + 0.20) \times (1 + (\frac{115}{130} - 1)) \times (1 + (\frac{130}{110} - 1)) \times (1 + (\frac{140}{150} - 1)) - 1 \approx 17.09\% \]
+
+{% include formula_chart.html id="portfolio-time-weighted-return" inputs='{"returnStartValue":100000,"returnValuations":"130000 10000\n110000 -5000\n150000 20000\n140000 0","returnSubperiod":4}' %}
 
 ## Advantages
 1. **Neutralizes Cash Flows**: TWR removes the impact of external cash flows, making it a fair assessment of the [portfolio manager](../p/portfolio_manager.md)'s performance.

@@ -19,7 +19,11 @@ The weights of these currencies were originally based on their share of internat
 
 The USDX is computed using a [weighted](../w/weighted.md) [geometric mean](../g/geometric_mean_in_trading.md) of the [exchange](../e/exchange.md) rates of the included currencies. The formula for calculating the U.S. Dollar [Index](../i/index_instrument.md) is:
 
-\[ USDX = 50.14348112 \times (EUR/USD)^{-0.576} \times (USD/JPY)^{0.136} \times (GBP/USD)^{-0.119} \times (USD/CAD)^{0.091} \times (USD/SEK)^{0.042} \times (USD/CHF)^{0.036} \]
+<!-- formula-inputs: {"inputs":{"EUR/USD":1.1,"USD/JPY":150,"GBP/USD":1.26,"USD/CAD":1.35,"USD/SEK":10.5,"USD/CHF":0.9}} -->
+
+\[ \mathrm{USDX}=50.14348112 \times \text{EUR/USD}^{-0.576} \times \text{USD/JPY}^{0.136} \times \text{GBP/USD}^{-0.119} \times \text{USD/CAD}^{0.091} \times \text{USD/SEK}^{0.042} \times \text{USD/CHF}^{0.036} \]
+
+Use positive exchange rates in the displayed quote directions. [ICE Dollar Index methodology](https://www.ice.com/publicdocs/data/ICE_FX_Indexes_Methodology.pdf)
 
 In this formula:
 - The constant 50.14348112 is a scaling [factor](../f/factor.md) used to normalize the [index](../i/index_instrument.md) to a [baseline](../b/baseline.md) [value](../v/value.md) of 100.

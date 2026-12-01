@@ -74,7 +74,9 @@ Economists use various methods to estimate potential output, including statistic
 ### Okun's Law
 
 One commonly used relationship to estimate the impact of the [output gap](../o/output_gap.md) on [unemployment](../u/unemployment.md) is [Okun's Law](../o/okun's_law.md). It describes a predictive relationship between output and [unemployment](../u/unemployment.md):
-\[ \[Delta](../d/delta.md) Y / Y = k - (c \times \[Delta](../d/delta.md) U) \]
+<!-- formula-inputs: {"inputs":{"k":3,"c":2,"d_U":0.5}} -->
+
+\[ g=k-c\cdot d_U \]
 where:
 - \( \[Delta](../d/delta.md) Y \) is the change in actual output
 - \( Y \) is the potential output

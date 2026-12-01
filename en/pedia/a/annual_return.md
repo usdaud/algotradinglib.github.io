@@ -12,17 +12,19 @@ For investors, accurately gauging annual returns helps in assessing whether an i
 
 ### Simple Annual Return
 
-The simplest calculation for annual [return](../r/return.md) is through the formula:
+For a holding with no external contributions or withdrawals, let \(V_0\) be the beginning value and \(V_1\) the ending value. Include distributions retained in cash as \(C\). Any distributions reinvested in the holding are already part of \(V_1\).
 
-\[ \text{Annual [Return](../r/return.md)} = \frac{\text{Ending [Value](../v/value.md)} - \text{Beginning [Value](../v/value.md)}}{\text{Beginning [Value](../v/value.md)}} \times 100 \]
+<!-- formula-chart: holding-period-return -->
 
-This formula is straightforward for direct [holdings](../h/holdings.md) in [stocks](../s/stock.md), bonds, or other similar investments where the starting and ending values are readily available.
+\[ R=\frac{V_1+C-V_0}{V_0} \]
 
 ### Compound Annual Growth Rate (CAGR)
 
 For a more accurate reflection of performance over [multiple](../m/multiple.md) periods, especially for investments held for several years, the Compound Annual Growth Rate (CAGR) is used. The formula for CAGR is:
 
-\[ CAGR = \left( \frac{\text{Ending [Value](../v/value.md)}}{\text{Beginning [Value](../v/value.md)}} \right)^{\frac{1}{n}} - 1 \]
+<!-- formula-chart: annual-compound-example -->
+
+\[ \operatorname{CAGR}=\left(\frac{V_1+C}{V_0}\right)^{1/n}-1 \]
 
 where \( n \) is the number of years. The CAGR smoothens out the annual [return](../r/return.md) by considering the effect of [compounding](../c/compounding.md), providing a clearer picture of an investment's [efficiency](../e/efficiency.md) over time.
 
@@ -60,12 +62,20 @@ Several leading companies and platforms provide tools and services for calculati
 Consider an initial investment of $10,000 in a stock, which grows to $12,000 by the year's end, with additional dividends amounting to $200.
 
 **Simple Annual [Return](../r/return.md)**:
-\[ \text{Annual [Return](../r/return.md)} = \frac{12,000 + 200 - 10,000}{10,000} \times 100 = 22\% \]
+<!-- formula-chart: holding-period-return -->
 
-If this investment period is extended over three years, with an ending [value](../v/value.md) of $14,000 and cumulative dividends of $600.
+\[ R=\frac{12000+200-10000}{10000}=22\% \]
+
+{% include formula_chart.html id="holding-period-return" inputs='{"returnStartValue":10000,"returnEndValue":12000,"returnIncome":200,"returnYears":1}' %}
+
+For a three-year holding, assume an ending value of $14,000 and $600 of distributions retained as cash without interest.
 
 **CAGR**:
-\[ CAGR = \left( \frac{14,000 + 600}{10,000} \right)^{\frac{1}{3}} - 1 = 13.4\% \]
+<!-- formula-chart: annual-compound-example -->
+
+\[ \operatorname{CAGR}=\left(\frac{14000+600}{10000}\right)^{1/3}-1\approx13.44\% \]
+
+{% include formula_chart.html id="annual-compound-example" model="holding-period-return" inputs='{"returnStartValue":10000,"returnEndValue":14000,"returnIncome":600,"returnYears":3}' %}
 
 This CAGR indicates a smoother and more representative annual [return](../r/return.md) over the multi-year period.
 

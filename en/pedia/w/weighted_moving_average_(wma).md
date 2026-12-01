@@ -2,15 +2,13 @@
 
 The [Weighted](../w/weighted.md) Moving Average (WMA) is a type of moving average that places a greater weight and significance on the most recent data points. This is in contrast to the simple moving average (SMA), which allocates [equal weight](../e/equal_weight.md) to all data points in the period. The WMA is often favored in [financial analysis](../f/financial_analysis.md) and [algorithmic trading](../a/algorithmic_trading.md) due to its ability to respond more quickly to price changes.
 
+{% include indicator_chart.html id="WeightedMovingAverage" %}
+
 ## Calculation of WMA
 
-The WMA assigns a linear weight to the closing prices, giving more importance to the most recent prices. The formula for the WMA is:
+Order the last `n` closing prices from the oldest `C₁` to the newest `Cₙ`. Give each price a weight equal to its position in that window.
 
-\[ WMA = \frac{nP_1 + (n-1)P_2 +... + 2P_{(n-1)} + P_n}{n + (n-1) +... + 2 + 1} \]
-
-Where:
-- \( P_1, P_2,..., P_n \) are the closing prices.
-- \( n \) is the number of periods.
+`WMA = (1 × C₁ + 2 × C₂ + … + n × Cₙ) / (1 + 2 + … + n)`
 
 ### Example Calculation
 

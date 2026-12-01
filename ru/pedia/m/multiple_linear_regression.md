@@ -8,7 +8,10 @@
 
 Общая форма уравнения множественной линейной регрессии:
 
+<!-- formula-chart: multiple-linear-fit -->
 \[ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_n X_n + \epsilon \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Где:
 - \( Y \) — зависимая переменная.

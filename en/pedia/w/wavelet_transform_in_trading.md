@@ -9,9 +9,11 @@ Wavelet transform can be divided into two main categories: continuous wavelet tr
 1. **Continuous Wavelet Transform (CWT)**:
  - CWT analyzes the signal at every possible scale and translation, providing a highly detailed 2D representation of the signal.
  - It is defined as follows:
- \[
- W(a, b) = \int_{-\infty}^{\infty} x(t) \psi^* \left( \frac{t - b}{a} \right) dt
- \]
+<!-- formula-chart: continuous-wavelet -->
+
+\[ W(a,b)=\frac{1}{\sqrt a}\int_{-\infty}^{\infty}x(t)\overline{\psi\!\left(\frac{t-b}{a}\right)}\,dt,\qquad a>0 \]
+
+{% include formula_chart.html id="continuous-wavelet" %}
  where \(W(a, b)\) is the wavelet coefficient, \(x(t)\) is the signal, \(\psi(t)\) is the wavelet function, \(a\) is the scaling [factor](../f/factor.md), and \(b\) is the translation [factor](../f/factor.md).
  - CWT is computationally intensive and often used for detailed analysis and research.
 

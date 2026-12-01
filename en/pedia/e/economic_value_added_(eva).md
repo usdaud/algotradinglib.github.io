@@ -34,9 +34,7 @@ Companies use EVA as a performance measurement tool to assess managerial effecti
 ### Net Operating Profit After Taxes (NOPAT)
 
 NOPAT is an [indicator](../i/indicator.md) of a company’s [operational efficiency](../o/operational_efficiency_in_trading.md) and its ability to generate [profit](../p/profit.md) from core operations. It is calculated as follows:
-```
-NOPAT = [Operating Income](../o/operating_income.md) * (1 - [Tax Rate](../t/tax_rate.md))
-```
+\[ NOPAT = \text{Operating Income} \cdot (1 - \text{Tax Rate}) \]
 The [operating income](../o/operating_income.md) reflects [earnings](../e/earnings.md) before [interest](../i/interest.md) and [taxes](../t/taxes.md) (EBIT), and it’s adjusted to reflect the tax impact.
 
 ### Capital

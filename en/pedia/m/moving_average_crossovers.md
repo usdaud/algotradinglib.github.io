@@ -7,9 +7,14 @@ In the realm of [algorithmic trading](../a/algorithmic_trading.md), moving avera
 Before delving into the technicalities of moving average crossovers, it's imperative to comprehend the fundamentals of moving averages. A moving average (MA) is primarily used to smooth out price data to create a reliable reference point that indicates the [trend](../t/trend.md) direction of an [asset](../a/asset.md). There are various types of moving averages, each with its unique method of calculation, but the two most common types are:
 
 1. **Simple Moving Average (SMA):** Calculated by dividing the sum of the closing prices for a certain number of periods by the number of periods. The formula for an \(n\)-day SMA is:
+<!-- formula-chart: sma -->
+
  \[
  SMA = \frac{P_1 + P_2 + \ldots + P_n}{n}
  \]
+
+{% include indicator_chart.html id="sma" %}
+
  where \(P_i\) represents the price of the [asset](../a/asset.md) at day \(i\).
 
 2. **Exponential Moving Average (EMA):** Places more weight on the most recent prices, making it more responsive to new information. The weighting [factor](../f/factor.md) for the most recent price is calculated using the formula:
@@ -17,9 +22,14 @@ Before delving into the technicalities of moving average crossovers, it's impera
  \[alpha](../a/alpha.md) = \frac{2}{n + 1}
  \]
  where \(n\) represents the number of periods. The EMA is then computed using the previous period's EMA with:
+<!-- formula-chart: ema -->
+
  \[
  EMA_t = (P_t \cdot \[alpha](../a/alpha.md)) + (EMA_{t-1} \cdot (1 - \[alpha](../a/alpha.md)))
  \]
+
+{% include indicator_chart.html id="ema" %}
+
  where \(P_t\) is the price at time \(t\).
 
 ### Moving Average Crossovers

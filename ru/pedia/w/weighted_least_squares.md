@@ -9,7 +9,11 @@
 ### Обычный метод наименьших квадратов (OLS)
 
 В OLS-регрессии целью является оценка параметров линейного уравнения:
+
+<!-- formula-chart: multiple-linear-fit -->
 \[ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \ldots + \beta_p X_p + \epsilon \]
+
+{% include formula_chart.html id="multiple-linear-fit" %}
 
 Где:
 - \(Y\) - зависимая переменная,
@@ -18,7 +22,11 @@
 - а \(\epsilon\) представляет ошибку.
 
 Метод OLS минимизирует сумму квадратов разностей между наблюдаемыми и прогнозируемыми значениями:
-\[ \min \sum_{i=1}^{n} (Y_i - \hat{Y_i})^2 \]
+
+<!-- formula-chart: multiple-linear-fit -->
+\[ \min \sum_{i=1}^{n} (Y_i - \hat{Y}_i)^2 \]
+
+
 
 ### Предположения OLS
 
@@ -41,22 +49,35 @@ WLS особенно полезен, когда предположение о г
 ## Концепция взвешенного метода наименьших квадратов
 
 В отличие от OLS, который обрабатывает все точки данных одинаково, WLS назначает веса каждой точке данных в соответствии с обратной величиной их дисперсии:
+
+<!-- formula-chart: weighted-linear-fit -->
 \[ \mathbf{W} = \text{diag}\left(\frac{1}{\sigma_1^2}, \frac{1}{\sigma_2^2}, \ldots, \frac{1}{\sigma_n^2}\right) \]
 
+{% include formula_chart.html id="weighted-linear-fit" %}
+
 Оценка WLS минимизирует взвешенную сумму квадратов остатков:
-\[ \min \sum_{i=1}^{n} w_i (Y_i - \hat{Y_i})^2 \]
+
+<!-- formula-chart: weighted-linear-fit -->
+\[ \min \sum_{i=1}^{n} w_i (Y_i - \hat{Y}_i)^2 \]
+
+
 
 Где каждый вес \( w_i \) обычно равен \( \frac{1}{\sigma_i^2} \), где \( \sigma_i^2 \) - дисперсия остатка \( i \)-го наблюдения.
 
 ## Математическая формулировка WLS
 
 Рассмотрим модель линейной регрессии:
+<!-- formula-chart: weighted-linear-fit -->
 \[ \mathbf{Y} = \mathbf{X} \boldsymbol{\beta} + \boldsymbol{\epsilon} \]
 
 Где \( \mathbf{Y} \) - вектор наблюдаемых значений, \( \mathbf{X} \) - матрица независимых переменных, \( \boldsymbol{\beta} \) - вектор коэффициентов регрессии, а \( \boldsymbol{\epsilon} \) - остатки.
 
 WLS оценивает \( \boldsymbol{\beta} \) путем решения:
+
+<!-- formula-chart: weighted-linear-fit -->
 \[ \left( \mathbf{X}^\top \mathbf{W} \mathbf{X} \right) \boldsymbol{\beta} = \mathbf{X}^\top \mathbf{W} \mathbf{Y} \]
+
+
 
 Где \( \mathbf{W} \) - диагональная матрица весов.
 

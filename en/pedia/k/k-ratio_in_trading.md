@@ -8,18 +8,15 @@ The K-Ratio measures the linearity of the [equity](../e/equity.md) curve, or the
 
 ### Calculation of K-Ratio
 
-To calculate the K-Ratio, follow these steps:
+For compounded returns, regress the natural logarithm of positive equity on the observation number \(x_i=i-1\). To calculate Kestner's excess-return measure, use equity formed from excess returns relative to the risk-free rate.
 
-1. **Calculate the [equity](../e/equity.md) curve:** Plot the cumulative returns of the [trading strategy](../t/trading_strategy.md) or portfolio over time.
-2. **[Linear regression](../l/linear_regression.md):** Perform a [linear regression](../l/linear_regression.md) analysis on the [equity](../e/equity.md) curve to determine the slope of the regression line. The slope indicates the average [rate of return](../r/rate_of_return.md).
-3. **Calculate residuals:** Determine the residuals or deviations of the actual returns from the regression line.
-4. **[Standard error](../s/standard_error.md) of the slope:** Calculate the [standard error](../s/standard_error.md) of the slope, which measures the [standard deviation](../s/standard_deviation.md) of the residuals.
-5. **K-Ratio formula:** Finally, compute the K-Ratio using the formula:
+<!-- formula-chart: equity-trend-ratio -->
 
-\[ \text{K-Ratio} = \frac{\text{slope of the regression line}}{\text{[standard error](../s/standard_error.md) of the slope}} \]
+\[ K_{\mathrm{raw}}=\frac{b}{\operatorname{SE}(b)},\qquad K_{2013}=K_{\mathrm{raw}}\frac{\sqrt m}{n} \]
 
-A higher K-Ratio suggests a steadier and more predictable [equity](../e/equity.md) growth, while a lower K-Ratio indicates higher [volatility](../v/volatility.md) and less reliable performance.
+{% include formula_chart.html id="equity-trend-ratio" inputs='{"equityTrendValues":[102,104,106,108,110],"equityObservationsPerYear":12,"observationNumber":5}' %}
 
+The slope is \(b\), \(\operatorname{SE}(b)\) is its standard error, \(m\) is the sampling frequency per year, and \(n\) is the number of observations. [Kestner (2013)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2230949)
 ### Practical Application of the K-Ratio
 
 #### Evaluating Trading Strategies
@@ -66,24 +63,13 @@ To illustrate the calculation of the K-Ratio, consider a hypothetical [trading s
  | 4 | 8% |
  | 5 | 10% |
 
-2. **Plotting the [equity](../e/equity.md) curve:**
- The x-axis represents time (months), and the y-axis represents cumulative returns.
+Starting with equity of 100, the table corresponds to balances of 102, 104, 106, 108 and 110. Fit a line to their logarithms at equally spaced monthly observations. The fitted slope is approximately 0.018876, and its standard error is approximately 0.00012170.
 
-3. **[Linear regression](../l/linear_regression.md):**
- Perform a [linear regression](../l/linear_regression.md) on the data points to find the slope (let's assume the slope is 2).
+<!-- formula-chart: equity-trend-ratio -->
 
-4. **Calculate residuals:**
- Determine the deviations of actual returns from the regression line.
+\[ K_{\mathrm{raw}}\approx155.10,\qquad K_{2013}\approx107.45 \]
 
-5. **[Standard error](../s/standard_error.md) of the slope:**
- Calculate the [standard error](../s/standard_error.md) of the slope (assume it is 0.1).
-
-6. **K-Ratio calculation:**
- Using the formula:
- \[ \text{K-Ratio} = \frac{2}{0.1} = 20 \]
-
-This example demonstrates a high K-Ratio, indicating a smooth and consistent [equity](../e/equity.md) growth.
-
+This short, nearly linear sample illustrates the calculation. Both displayed ratios use the unrounded regression results.
 ### Conclusion
 
 The K-Ratio is a powerful metric for assessing the reliability and consistency of [trading strategies](../t/trading_strategies.md). By providing insights beyond mere returns, it aids traders and investors in refining their approaches, managing [risk](../r/risk.md) effectively, and making informed decisions. While it has its limitations, understanding and applying the K-Ratio can significantly enhance performance evaluation in the complex and dynamic world of trading. Whether you're an algorithmic [trader](../t/trader.md), a discretionary [investor](../i/investor.md), or a [risk](../r/risk.md) manager, the K-Ratio serves as a vital tool in your analytical arsenal.

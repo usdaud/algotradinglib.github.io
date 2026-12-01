@@ -36,17 +36,25 @@ Returns in [venture capital](../v/venture_capital.md) are determined mainly thro
 1. **Internal [Rate of Return](../r/rate_of_return.md) (IRR)**:
  - This is the [annualized rate of return](../a/annualized_rate_of_return.md) on an investment that accounts for the [time value](../t/time_value.md) of [money](../m/money.md). It is one of the most common metrics used to assess [venture capital performance](../v/venture_capital_performance.md).
  - **Calculation Example**:
- ```math
- IRR = ∑ [Cash Inflow / (1 + rate)^n] - Initial Investment = 0
- ```
+
+<!-- formula-chart: periodic-irr -->
+\[ \operatorname{NPV}(r)=\sum_{t=1}^{n}\frac{R_t}{(1+r)^t}-C \]
+
+{% include formula_chart.html id="periodic-irr" inputs='{"cashFlows":[-100,0,0,172.8]}' %}
+
+\(r\) is the discount rate per period, \(R_t\) is the net cash flow in period \(t\), \(C\) is the initial investment, and \(n\) is the number of periods. With annual periods, the IRR is the annual rate that makes this NPV zero. Some cash-flow patterns have several roots or no root.
+
  - IRR includes all cash flows (both positive and negative) and helps in comparing the profitability of different investments over time.
 
 2. **[Multiple](../m/multiple.md) on [Invested Capital](../i/invested_capital.md) (MOIC)**:
  - This is a [multiple](../m/multiple.md) determining the [return](../r/return.md) on an investment relative to the amount of [capital](../c/capital.md) invested.
  - **Formula**:
- ```math
- MOIC = Total [Value](../v/value.md) Created / Total [Capital](../c/capital.md) Raised
- ```
+
+<!-- formula-inputs: {"inputs":{"D":60,"V":112.8,"C":100}} -->
+\[ \mathrm{MOIC}=\frac{D+V}{C} \]
+
+\(D\) is the cash distributed to investors, \(V\) is the remaining value of the holdings, and \(C\) is invested capital.
+
 
 ## Industry Benchmarks
 

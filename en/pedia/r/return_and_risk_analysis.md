@@ -42,7 +42,11 @@
 3. **[Beta Coefficient](../b/beta_coefficient.md) (β)**
  - Measures a portfolio's [volatility](../v/volatility.md) in relation to the overall [market](../m/market.md).
  - Calculation:
+<!-- formula-chart: RollingBeta -->
  $$ \[beta](../b/beta.md) = \frac{\text{Cov}(R_p, R_m)}{\sigma_m^2} $$
+
+{% include indicator_chart.html id="RollingBeta" %}
+
  - $\[beta](../b/beta.md)$ = [Beta coefficient](../b/beta_coefficient.md)
  - $R_p$ = [Return](../r/return.md) of the portfolio
  - $R_m$ = [Return](../r/return.md) of the [market](../m/market.md)

@@ -41,7 +41,7 @@ Consider a company, XYZ Corp., with the following financial details:
 Here’s the step-by-step calculation:
 
 1. Calculate the [interest rate](../i/interest_rate.md) before tax:
-\[ \frac{$500,000}{$5,000,000} = 0.10, \text{ or } 10\% \]
+\[ \frac{\$500,000}{\$5,000,000} = 0.10, \text{ or } 10\% \]
 
 2. Adjust for the [tax shield](../t/tax_shield.md):
 \[ 10\% \times (1 - 0.30) = 10\% \times 0.70 = 7\% \]

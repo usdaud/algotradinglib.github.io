@@ -8,9 +8,15 @@ Co-integration is a statistical property of a collection of [time series](../t/t
 
 Co-integration differs from simple [correlation](../c/correlation.md). While [correlation](../c/correlation.md) measures the degree to which two variables move together in the short term, co-integration ensures that any [divergence](../d/divergence.md) between two co-integrated series is mean-reverting over the long term. Essentially, if two or more series are co-integrated, there exists a linear combination of these series that is stationary, even if the individual series themselves are non-stationary.
 
-Mathematically, suppose \( X_t \) and \( Y_t \) are two non-stationary [time series](../t/time_series.md). They are co-integrated if there exists a parameter \( \[beta](../b/beta.md) \) such that:
-\[ Z_t = Y_t - \[beta](../b/beta.md) X_t \]
-is stationary. Here, \( Z_t \) is the residual of the series, and if \( Z_t \) is stationary, it means that \( Y_t \) and \( X_t \) move together in the long term.
+Suppose two nonstationary time series are integrated of order one. They are cointegrated if a nonzero linear combination is stationary.
+
+<!-- formula-chart: engle-granger-cointegration -->
+\[ \widehat e_t=Y_t-\widehat a-\widehat b X_t \]
+
+For two series that are individually integrated of order one, the Engle–Granger example first fits a levels regression with an intercept. It then tests the residuals for a unit root using critical values for the fitted regression.
+
+{% include formula_chart.html id="engle-granger-cointegration" %}
+
 
 ## Testing for Co-integration
 

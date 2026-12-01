@@ -6,7 +6,11 @@ The [Weighted Average](../w/weighted_average.md) [Loan](../l/loan.md) Age (WALA)
 
 WALA is the [weighted average](../w/weighted_average.md) of the number of months since the [origination](../o/origination.md) of the loans in a portfolio. It is typically expressed in months and calculated using the following formula:
 
-\[ WALA = \frac{\sum_{i=1}^{n} ([Loan](../l/loan.md)\_Age_i \times Balance_i)}{\sum_{i=1}^{n} Balance_i} \]
+<!-- formula-chart: weighted-loan-age -->
+
+\[ \mathrm{WALA}=\frac{\sum_{i=1}^n A_i B_i}{\sum_{i=1}^n B_i} \]
+
+{% include formula_chart.html id="weighted-loan-age" model="weighted-observations" inputs='{"weightedValues":[12,36,24],"weightedMasses":[100000,200000,150000],"weightedObservation":3}' %}
 
 Where:
 - \( [Loan](../l/loan.md)\_Age_i \) is the age in months of [loan](../l/loan.md) \( i \).
@@ -29,7 +33,9 @@ Consider a pool of three loans with the following properties:
 
 The WALA can be calculated as follows:
 
-\[ WALA = \frac{(12 \times 100,000) + (36 \times 200,000) + (24 \times 150,000)}{100,000 + 200,000 + 150,000} = \frac{1,200,000 + 7,200,000 + 3,600,000}{450,000} = \frac{12,000,000}{450,000} = 26.67 \text{ months} \]
+<!-- formula-chart: weighted-loan-age -->
+
+\[ WALA = \frac{(12 \times 100,000) + (36 \times 200,000) + (24 \times 150,000)}{100,000 + 200,000 + 150,000} = \frac{1,200,000 + 7,200,000 + 3,600,000}{450,000} = \frac{12,000,000}{450,000} \approx 26.67 \text{ months} \]
 
 Thus, the WALA for this pool of loans is 26.67 months.
 

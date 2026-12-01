@@ -1,5 +1,7 @@
 # Historical Price Volatility
 
+{% include formula_chart.html id="descriptive-statistics" %}
+
 Historical price [volatility](../v/volatility.md) (HPV) is a statistical measure used in [finance](../f/finance.md) to capture the extent of price movements in a [financial instrument](../f/financial_instrument.md) over a specified period. It reflects the degree of variation of a trading price series over time, indicating how much the price of an [asset](../a/asset.md), such as a stock, [commodity](../c/commodity.md), or [currency](../c/currency.md), fluctuates over a particular timeframe. In the context of [algorithmic trading](../a/algorithmic_trading.md), understanding and measuring historical price [volatility](../v/volatility.md) is crucial for constructing [trading strategies](../t/trading_strategies.md), [risk management](../r/risk_management.md), and pricing [derivatives](../d/derivatives.md).
 
 ## Definition and Basics
@@ -31,9 +33,9 @@ The process for calculating historical price [volatility](../v/volatility.md) in
  \]
 
 5. **[Standard Deviation](../s/standard_deviation.md):** Take the square root of the variance to get the [standard deviation](../s/standard_deviation.md) (annualized [volatility](../v/volatility.md) if desired):
- \[
- \sigma = \sqrt{\sigma^2}
- \]
+ <!-- formula-chart: descriptive-statistics -->
+
+\[ \sigma = \sqrt{\sigma^2} \]
  If annualizing [volatility](../v/volatility.md):
  \[
  \sigma_a = \sigma \sqrt{252}

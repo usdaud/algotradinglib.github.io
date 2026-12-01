@@ -17,24 +17,40 @@ There are several statistical methods used to measure dispersion. Some key metho
 
 ### 1. **Range:**
 The [range](../r/range.md) is the simplest measure of dispersion and is defined as the difference between the maximum and minimum values in a dataset.
+<!-- formula-chart: descriptive-statistics -->
+
 \[ \text{[Range](../r/range.md)} = \text{Max [Value](../v/value.md)} - \text{Min [Value](../v/value.md)} \]
+
+{% include formula_chart.html id="descriptive-statistics" %}
+
 
 ### 2. **Variance:**
 Variance measures the average squared deviations from the mean. It provides an understanding of the spread of the numbers relative to the mean of the dataset.
+<!-- formula-chart: descriptive-statistics -->
+
 \[ \sigma^2 = \frac{1}{N} \sum_{i=1}^{N}(x_i - \mu)^2 \]
 where \( \sigma^2 \) is the variance, \( N \) is the number of observations, \( x_i \) is each individual observation, and \( \mu \) is the mean.
 
 ### 3. **Standard Deviation:**
 [Standard deviation](../s/standard_deviation.md) is the square root of variance and provides a measure of the dispersion in the same units as the original data, making it more interpretable.
+<!-- formula-chart: descriptive-statistics -->
+
 \[ \sigma = \sqrt{\sigma^2} \]
 
 ### 4. **Interquartile Range (IQR):**
 The interquartile [range](../r/range.md) measures the [range](../r/range.md) within which the central 50% of the values lie, providing a measure of dispersion that is resistant to outliers.
+<!-- formula-chart: sample-quantiles -->
+
 \[ \text{IQR} = Q3 - Q1 \]
+
+{% include formula_chart.html id="sample-quantiles" %}
+
 where \( Q3 \) is the third [quartile](../q/quartile.md) and \( Q1 \) is the first [quartile](../q/quartile.md).
 
 ### 5. **Mean Absolute Deviation (MAD):**
 The [mean absolute deviation](../m/mean_absolute_deviation.md) measures the average distance between each data point and the mean.
+<!-- formula-chart: descriptive-statistics -->
+
 \[ \text{MAD} = \frac{1}{N} \sum_{i=1}^{N} |x_i - \mu| \]
 
 ## Implications in Trading

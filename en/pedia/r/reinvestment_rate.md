@@ -35,7 +35,9 @@ The [reinvestment](../r/reinvestment.md) rate influences [shareholder value](../
 ## Reinvestment Rate in Valuation
 In [corporate finance](../c/corporate_finance.md), the [reinvestment](../r/reinvestment.md) rate is crucial for [valuation models](../v/valuation_models.md), particularly Discounted [Cash Flow](../c/cash_flow.md) (DCF) analysis. It affects the forecasted free cash flows and [growth rates](../g/growth_rates_in_trading.md), impacting the [present value](../p/present_value.md) of future cash flows.
 
-\[ \text{-Free Cash Flow (FCF)} = \text{Net Income} \times (1 - \text{[Reinvestment](../r/reinvestment.md) Rate}) \]
+<!-- formula-inputs: {"inputs":{"N":100,"r":45}} -->
+
+\[ \mathrm{FCFE}=N\cdot(1-r/100) \]
 
 The growth rate in DCF models is often derived from the [reinvestment](../r/reinvestment.md) rate and the [return](../r/return.md) on [invested capital](../i/invested_capital.md) (ROIC):
 

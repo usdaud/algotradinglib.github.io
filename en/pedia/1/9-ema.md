@@ -2,19 +2,29 @@
 
 The 9-EMA, or 9-day Exponential Moving Average, is a fundamental [technical analysis](../t/technical_analysis.md) tool used extensively in [algorithmic trading](../a/algorithmic_trading.md) and other forms of [market](../m/market.md) analysis. Unlike the simple moving average (SMA), which assigns [equal weight](../e/equal_weight.md) to all observations over a given period, the exponential moving average gives more significance to the most recent data points, making it more responsive to new information and short-term price fluctuations.
 
+{% include indicator_chart.html id="ema" length="9" %}
+
 ### Concept and Calculation
 
 The formula for calculating the 9-EMA is more complex than that of a simple moving average. It uses a smoothing [factor](../f/factor.md), which is typically derived from the formula:
 
-\[ Smoothing [Factor](../f/factor.md) (α) = \frac{2}{N + 1} \]
+<!-- formula-chart: moving-average-sample -->
+
+\[ \alpha=\frac2{N+1} \]
 
 For a 9-day EMA, \(N = 9\), so the smoothing [factor](../f/factor.md) would be:
+
+<!-- formula-chart: moving-average-sample -->
 
 \[ α = \frac{2}{9 + 1} = 0.2 \]
 
 The EMA is calculated using the following formula:
 
-\[ EMA_t = (P_t \times α) + (EMA_{t-1} \times (1 - α)) \]
+<!-- formula-chart: ema -->
+
+\[ \mathrm{EMA}_t=\alpha P_t+(1-\alpha)\mathrm{EMA}_{t-1} \]
+
+{% include formula_chart.html id="moving-average-sample" inputs='{"sampleAveragePrices":[50,51,52,51,53,55,54,57,56,58,60,59],"sampleAverageLength":9,"sampleAverageKind":"sampleExponentialAverage","observationNumber":12}' %}
 
 Where:
 - \( EMA_t \) is the Exponential Moving Average at time \(t\).

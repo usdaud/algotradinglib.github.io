@@ -2,6 +2,8 @@
 
 Vector Autoregression (VAR) is a statistical model used in [econometrics](../e/econometrics_in_trading.md) and [financial modeling](../f/financial_modeling.md) to capture the linear interdependencies among [multiple](../m/multiple.md) [time series](../t/time_series.md) data. This method extends the univariate autoregressive model by allowing for more than one evolving variable. VAR models are adept at [forecasting](../f/forecasting.md) systems of interrelated [time series](../t/time_series.md) and analyzing the dynamic impact of random disturbances on the system of variables.
 
+{% include indicator_chart.html id="RollingVectorAutoregression" %}
+
 #### Key Components of VAR
 
 VAR models consist of several key components that must be understood to fully [leverage](../l/leverage.md) their capabilities:
@@ -18,14 +20,18 @@ VAR models consist of several key components that must be understood to fully [l
 
 A simple VAR model with two variables \( y_t \) and \( z_t \) and one lag (VAR(1)) can be formulated as:
 
+<!-- formula-chart: vector-autoregression-fit -->
 \[ y_t = a_{0y} + a_{1yy} y_{t-1} + a_{1yz} z_{t-1} + \epsilon_{yt} \]
 
+<!-- formula-chart: vector-autoregression-fit -->
 \[ z_t = a_{0z} + a_{1zy} y_{t-1} + a_{1zz} z_{t-1} + \epsilon_{zt} \]
 
 Where:
 - \( a_{0y}, a_{0z} \) are intercept terms.
 - \( a_{1yy}, a_{1yz}, a_{1zy}, a_{1zz} \) are coefficients for the lagged values.
 - \( \epsilon_{yt}, \epsilon_{zt} \) are the error terms.
+
+{% include formula_chart.html id="vector-autoregression-fit" %}
 
 #### Estimation and Identification
 
