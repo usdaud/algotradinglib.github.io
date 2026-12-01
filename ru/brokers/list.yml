@@ -354,3 +354,9 @@
   website: https://www.finam.ru/
   pedia_link: /ru/pedia/f/finam.html
   filters: [Акции, Форекс, Фьючерсы]
+
+- name: TMGM Australia
+  description: Австралийский брокер для торговли на рынке Форекс и CFD
+  website: 'https://portal.tmgm.com/register?language=en'
+  pedia_link: /ru/pedia/t/tmgm_australia.html
+  filters: [Форекс, CFD]

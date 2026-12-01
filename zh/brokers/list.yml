@@ -354,3 +354,9 @@
   website: https://www.finam.ru/
   pedia_link: /zh/pedia/f/finam.html
   filters: [股票, 外汇, 期货]
+
+- name: TMGM Australia
+  description: 澳大利亚外汇与差价合约经纪商
+  website: 'https://portal.tmgm.com/register?language=en'
+  pedia_link: /zh/pedia/t/tmgm_australia.html
+  filters: [外汇, 差价合约]

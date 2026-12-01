@@ -879,3 +879,9 @@
   website: https://www.valr.com/
   pedia_link: /en/pedia/v/valr.html
   filters: [Crypto]
+
+- name: TMGM Australia
+  description: Australian forex and CFD broker
+  website: 'https://portal.tmgm.com/register?language=en'
+  pedia_link: /en/pedia/t/tmgm_australia.html
+  filters: [Forex, CFD]
