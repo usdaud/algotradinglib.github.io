@@ -16,7 +16,7 @@ title: "Catalog submission: "
 
 ## Listing condition
 
-- [ ] I will display an AlgoTradingLib banner on my website.
+- [ ] I will link to AlgoTradingLib from my website. A text link or a linked banner is accepted, including links marked `rel="nofollow"`.
 
 ## What the product does
 

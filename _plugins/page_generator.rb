@@ -1,4 +1,5 @@
 require 'json'
+require 'nokogiri'
 
 module Jekyll
   class AlgoTradingPageGenerator < Generator
@@ -13,10 +14,10 @@ module Jekyll
       @page_cache = {}
       @processed_pages = Set.new
       base_url = site.config['url'] || ''
+      @markdown = site.find_converter_instance(Jekyll::Converters::Markdown)
+      locales = LANGUAGES.to_h { |lang| [lang, load_locale(site, lang)] }
 
-      LANGUAGES.each do |lang|
-        locale = load_locale(site, lang)
-
+      locales.each do |lang, locale|
         process_root_page(site, lang, locale, base_url)
         process_subscribe_page(site, lang, locale, base_url)
         process_submission_page(site, lang, locale, base_url)
@@ -31,11 +32,20 @@ module Jekyll
         end
       end
 
+      site.pages.each do |page|
+        next unless page.data['layout'] == 'software_guide'
+
+        page.data['locale'] = locales.fetch(page.data['lang'])
+      end
+
+      language_versions = index_language_versions(site)
+      connect_catalogs(site)
+
       landing = site.pages.find { |page| page.path == 'index.html' }
       if landing
-        landing.data['locale'] = load_locale(site, 'en')
+        landing.data['locale'] = locales.fetch('en')
         landing.data['canonical_url'] = "#{base_url}/"
-        landing.data['hreflang_urls'] = generate_hreflang_urls(base_url, '/', nil)
+        landing.data['language_versions'] = language_versions.fetch('/', [])
       end
     end
 
@@ -49,12 +59,38 @@ module Jekyll
       end
     end
 
-    def generate_hreflang_urls(base_url, path, current_lang)
-      LANGUAGES.reject { |lang| lang == current_lang }.map do |lang|
-        {
-          'lang' => lang,
-          'url' => "#{base_url}/#{lang}#{path}"
-        }
+    def index_language_versions(site)
+      localized_pages = site.pages.select { |page| LANGUAGES.include?(page.data['lang']) && page.url != '/' }
+      groups = localized_pages.group_by { |page| page.url.delete_prefix("/#{page.data['lang']}") }
+      groups.transform_values do |pages|
+        versions = pages.sort_by { |page| LANGUAGES.index(page.data['lang']) }.map do |page|
+          { 'lang' => page.data['lang'], 'path' => page.url }
+        end
+        pages.each { |page| page.data['language_versions'] = versions }
+        versions
+      end
+    end
+
+    def connect_catalogs(site)
+      articles = site.pages.select { |page| page.url.include?('/pedia/') && page.data['layout'] == 'base' }
+                     .to_h { |page| [page.url, page] }
+      site.pages.each do |page|
+        next unless page.data['layout'] == 'catalog_index'
+
+        lang = page.data['lang']
+        page.data['catalog'].each do |item|
+          path = item['pedia_link']
+          next unless path
+
+          article = articles[path] || articles[path.sub(%r{\A/#{lang}/}, '/en/')]
+          next unless article
+
+          item['article_url'] = article.url
+          item['article_language'] = article.data['lang']
+          if page.data['section'] == 'soft' && lang == item['article_language']
+            article.data['software'] = item
+          end
+        end
       end
     end
 
@@ -71,6 +107,7 @@ module Jekyll
         page.data['title'] = locale['subscribe']
         site.pages << page
       end
+      page.data['description'] ||= locale['subscribe_intro']
       localize_page(page, lang, locale, base_url, '/subscribe/')
     end
 
@@ -91,7 +128,6 @@ module Jekyll
       page.data['locale'] = locale
       page.data['permalink'] = "/#{lang}#{path}"
       page.data['canonical_url'] = "#{base_url}#{page.data['permalink']}"
-      page.data['hreflang_urls'] = generate_hreflang_urls(base_url, path, lang)
     end
 
     def process_section(site, lang, section, section_path, locale, base_url)
@@ -163,7 +199,7 @@ module Jekyll
             url = "/#{lang}/#{section}/#{letter}/#{File.basename(file, '.md')}.html"
             all_articles << { 'title' => title, 'url' => url }
           end
-          process_markdown_file(site, file, lang, locale, base_url)
+          process_markdown_file(site, file, title, lang, locale, base_url)
         end
       end
 
@@ -171,19 +207,22 @@ module Jekyll
       site.pages << PediaIndexPage.new(site, site.source, lang, section, letters, locale, base_url)
     end
 
-    def process_markdown_file(site, file, lang, locale, base_url)
+    def process_markdown_file(site, file, title, lang, locale, base_url)
       return if @processed_pages.include?(file)
-      
-      content = File.read(file, encoding: 'utf-8')
-      title = extract_title_from_content(content)
 
       page = Jekyll::Page.new(site, site.source, File.dirname(file), File.basename(file))
+      slug = File.basename(file, '.md')
       page.data['layout'] = 'base'
-      page.data['title'] = title if title
+      page.data['title'] ||= title || slug.tr('_-', ' ')
       page.data['lang'] = lang
       page.data['locale'] = locale
       page.data['permalink'] = "/#{file.sub(site.source + '/', '').sub('.md', '.html')}"
       page.data['canonical_url'] = "#{base_url}#{page.data['permalink']}"
+
+      metadata = site.data.dig('article_metadata', slug, lang) || {}
+      page.data['seo_title'] = metadata['title'] if metadata['title']
+      page.data['description'] ||= metadata['description'] || extract_description(page.content)
+      page.data['description'] ||= locale.dig('seo', 'article').sub('%title%') { page.data['title'] }
 
       site.pages << page
       @processed_pages.add(file)
@@ -192,9 +231,28 @@ module Jekyll
     end
 
     def extract_title_from_content(content)
-      clean = content.sub(/\A\xEF\xBB\xBF/, '')
+      clean = content.sub(/\A\uFEFF/, '')
       match = clean.match(/^#\s*(.+)$/)
       match ? match[1].strip : nil
+    end
+
+    def extract_description(content)
+      intro = content[0, 8_000].to_s.gsub(/<!--.*?-->|\{%.*?%\}|^\s*[~\x60]{3,}[^\n]*\n.*?^\s*[~\x60]{3,}[^\n]*$/m, '')
+      intro.split(/\r?\n[ \t]*\r?\n/).each do |block|
+        block = block.sub(/\A\uFEFF/, '').strip
+        next unless block.match?(/\A[\p{L}\p{N}\[*_"“«]/)
+
+        paragraph = Nokogiri::HTML.fragment(@markdown.convert(block)).at_css('p')
+        next unless paragraph
+
+        text = paragraph.text.gsub(/[[:space:]]+/, ' ').strip
+        next unless text.scan(/\p{L}/).size >= 25
+        return text if text.length <= 160
+
+        prefix = text[0, 157]
+        return "#{prefix.sub(/\s+\S*\z/, '').rstrip}…"
+      end
+      nil
     end
 
     def count_posts(site, lang, section, letter, letter_path)
@@ -228,6 +286,7 @@ module Jekyll
 
       self.data['layout'] = 'letter_index'
       self.data['title'] = letter.upcase
+      self.data['description'] = locale.dig('seo', 'letter').sub('%letter%', letter.upcase)
       self.data['letter'] = letter
       self.data['lang'] = lang
       self.data['locale'] = locale
@@ -259,12 +318,12 @@ module Jekyll
                            when 'zh' then "算法百科"
                            end
       self.data['letters'] = letters
+      self.data['description'] = locale.dig('seo', 'pedia')
       self.data['lang'] = lang
       self.data['locale'] = locale
       self.data['section'] = section
       self.data['permalink'] = "/#{lang}/#{section}/"
       self.data['canonical_url'] = "#{base_url}#{self.data['permalink']}"
-      self.data['hreflang_urls'] = AlgoTradingPageGenerator.new.generate_hreflang_urls(base_url, "/#{section}/", lang)
     end
   end
 
@@ -304,13 +363,13 @@ module Jekyll
       self.data['layout'] = 'catalog_index'
       category = site.data['catalog_sections'].find { |entry| entry['slug'] == section }
       self.data['title'] = locale[category['label']]
+      self.data['description'] = locale.dig('catalog_intro', section)
       self.data['catalog'] = catalog_data
       self.data['lang'] = lang
       self.data['locale'] = locale
       self.data['section'] = section
       self.data['permalink'] = "/#{lang}/#{section}/"
       self.data['canonical_url'] = "#{base_url}#{self.data['permalink']}"
-      self.data['hreflang_urls'] = AlgoTradingPageGenerator.new.generate_hreflang_urls(base_url, "/#{section}/", lang)
 
       special_filters_file = File.join(base, lang, section, 'special_filters.yml')
       if File.exist?(special_filters_file)

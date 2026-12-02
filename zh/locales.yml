@@ -234,7 +234,10 @@ formula_chart:
 home_page:
   title: 算法交易
   accent: 工具与百科
-  description: 查找交易软件、经纪商和市场数据。在算法百科中了解系统化交易的概念和方法。
+  description: 在真实行情图上调节技术指标，比较交易软件，并了解系统化交易的概念和方法。
+  find_software: 查找交易软件
+  open_chart: 打开完整图表（英语）
+  demo_title: 试用随机相对强弱指标
   search: 搜索算法百科
   catalog: 浏览目录
   pedia: 为算法交易打造的开放百科全书，涵盖订单类型、指标、策略回测和风险管理。
@@ -244,12 +247,24 @@ catalog_intro:
   brokers: 提供市场接入和订单执行的经纪商与交易所。
   market-data: 历史数据、实时报价和市场数据 API。
   community: 面向系统化交易者的论坛、群组和资源。
+seo:
+  pedia: "在算法交易百科中查找技术指标、订单类型、策略回测和风险模型。"
+  letter: "浏览算法百科中以 %letter% 开头的算法交易术语。"
+  article: "在算法交易百科中了解 %title%。"
+software_details:
+  heading: 软件概览
+  platforms: 支持平台
+  languages: 编程语言
+  backtest: 策略回测
+  features: 功能
+  guides: 软件比较指南
 submission:
   title: 提交产品
   intro: 向算法交易目录推荐工具或资源。请提供公开链接，便于我们审核。
   details: 产品信息
   listing_condition: 收录条件
-  listing_banner: 我会在自己的网站上展示 AlgoTradingLib 横幅。
+  listing_banner: 我会在自己的网站上添加指向 AlgoTradingLib 的链接。
+  listing_link_help: "接受文字链接或带链接的横幅。链接可以标记为 rel=\"nofollow\"。"
   name: 产品名称
   website: 产品网站
   category: 目录分类
@@ -275,7 +290,7 @@ submission:
   publish_title: 撰写条目
   publish: 审核通过后，我们根据公开资料撰写目录条目。
   open_telegram: 打开 Telegram
-  fallback: 请通过 Telegram 发送产品信息，并确认会在您的网站上展示横幅。
+  fallback: "请通过 Telegram 发送产品信息，并确认会在您的网站上添加指向 AlgoTradingLib 的链接。链接可以标记为 rel=\"nofollow\"。"
   draft_label: 申请草稿
   draft_hint: 复制草稿并在 Telegram 聊天中发送。
   text_required: 请填写此字段。

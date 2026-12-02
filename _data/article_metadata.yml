@@ -1,0 +1,82 @@
+metatrader4:
+  en:
+    title: "MetaTrader 4 features, MQL4 and the Strategy Tester"
+    description: "Explore MetaTrader 4, see its terminal and learn how to backtest MQL4 Expert Advisors."
+    specs:
+      platforms: "Desktop, web and mobile"
+      languages: "MQL4 for Expert Advisors and custom indicators"
+      backtest: "Single-threaded Strategy Tester"
+  ru:
+    title: "MetaTrader 4, язык MQL4 и тестер стратегий"
+    description: "Посмотрите интерфейс MetaTrader 4 и узнайте, как работают советники MQL4 и тестер стратегий."
+    specs:
+      platforms: "Компьютеры, браузер и мобильные устройства"
+      languages: "MQL4 для советников и пользовательских индикаторов"
+      backtest: "Однопоточный тестер стратегий"
+metatrader5:
+  en:
+    title: "MetaTrader 5 features, MQL5 and the Strategy Tester"
+    description: "See MetaTrader 5 screenshots and review its MQL5 Expert Advisors, multi-currency Strategy Tester and market depth."
+    specs:
+      platforms: "Windows, macOS and Linux desktop, plus web and mobile"
+      languages: "MQL5 for Expert Advisors and custom indicators"
+      backtest: "Multi-threaded, multi-currency Strategy Tester"
+  ru:
+    title: "MetaTrader 5, язык MQL5 и тестер стратегий"
+    description: "Посмотрите интерфейс MetaTrader 5 и узнайте, как работают советники MQL5, мультивалютный тестер стратегий и стакан цен."
+    specs:
+      platforms: "Windows, macOS и Linux, а также браузер и мобильные устройства"
+      languages: "MQL5 для советников и пользовательских индикаторов"
+      backtest: "Многопоточный мультивалютный тестер стратегий"
+backtrader:
+  en:
+    title: "Backtrader for Python strategy backtesting"
+    description: "See a Backtrader backtest and learn how to run Python strategies with Cerebro, historical data feeds and analyzers."
+    specs:
+      platforms: "Local Python environment"
+      languages: "Python"
+      backtest: "Cerebro runs strategies on historical data feeds"
+  ru:
+    title: "Backtrader для бэктестинга стратегий на Python"
+    description: "Посмотрите пример бэктеста в Backtrader и узнайте, как проверять стратегии на Python с помощью Cerebro, исторических данных и анализаторов."
+    specs:
+      platforms: "Локальное окружение Python"
+      languages: "Python"
+      backtest: "Cerebro запускает стратегии на исторических данных"
+nautilustrader:
+  en:
+    title: "NautilusTrader for event-driven backtesting"
+    description: "Explore NautilusTrader's event-driven backtesting, historical market data and shared components for simulated and live execution."
+    specs:
+      platforms: "Local Python environment"
+      languages: "Python strategy API"
+      backtest: "Event-driven simulation with the same core components as live trading"
+  ru:
+    title: "NautilusTrader для событийного бэктестинга"
+    description: "Узнайте, как NautilusTrader воспроизводит рыночные события и использует общие компоненты в симуляции и реальной торговле."
+    specs:
+      platforms: "Локальное окружение Python"
+      languages: "Python API для стратегий"
+      backtest: "Событийная симуляция с теми же основными компонентами, что и в реальной торговле"
+quantconnect:
+  en:
+    title: "QuantConnect and LEAN for strategy backtesting"
+    description: "See how QuantConnect and the LEAN engine run Python and C# strategies in the cloud or locally through the LEAN CLI."
+    specs:
+      platforms: "QuantConnect cloud or local LEAN CLI with Docker"
+      languages: "Python and C#"
+      backtest: "LEAN engine with data feeds and configurable trading models"
+  ru:
+    title: "QuantConnect и LEAN для бэктестинга стратегий"
+    description: "Узнайте, как проверять стратегии на Python и C# в облаке QuantConnect или локально через LEAN CLI."
+    specs:
+      platforms: "Облако QuantConnect или локальный LEAN CLI с Docker"
+      languages: "Python и C#"
+      backtest: "Движок LEAN с источниками данных и настраиваемыми моделями торговли"
+"stochastic_rsi_(stochrsi)":
+  en:
+    title: "Stochastic RSI formula, settings and interactive chart"
+    description: "Calculate Stochastic RSI and adjust the RSI period and window length on an interactive chart of BTC/USD history."
+  ru:
+    title: "Стохастический RSI на графике BTC/USD — формула и настройки"
+    description: "Разберите формулу StochRSI и измените период RSI и длину окна на интерактивном графике BTC/USD с историческими котировками."

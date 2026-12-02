@@ -2849,7 +2849,10 @@ formula_chart:
 home_page:
   title: Algorithmic
   accent: trading library.
-  description: Explore trading software, brokers and market data. Look up the concepts behind systematic trading in Algopedia.
+  description: Explore trading indicators on real market data, compare trading software and look up the methods behind systematic trading.
+  find_software: Find trading software
+  open_chart: Open full chart
+  demo_title: Try Stochastic RSI
   search: Search Algopedia
   catalog: Explore the catalog
   pedia: An open encyclopedia of algorithmic trading, from order types and indicators to backtesting and risk.
@@ -2859,12 +2862,24 @@ catalog_intro:
   brokers: Brokers and exchanges for market access and execution.
   market-data: Historical data, real-time feeds and market-data APIs.
   community: Forums, groups and resources for systematic traders.
+seo:
+  pedia: "Look up indicators, order types, backtesting methods and risk models in the algorithmic trading encyclopedia."
+  letter: "Algorithmic trading terms beginning with %letter%. Browse the Algopedia index for this letter."
+  article: "Learn about %title% in Algopedia, the algorithmic trading encyclopedia."
+software_details:
+  heading: Software overview
+  platforms: Platforms
+  languages: Languages
+  backtest: Backtesting
+  features: Features
+  guides: Software comparison guides
 submission:
   title: Submit a product
   intro: Suggest a tool or resource for the algorithmic trading catalog. Include public links so we can review it.
   details: Product details
   listing_condition: Listing requirement
-  listing_banner: I will display an AlgoTradingLib banner on my website.
+  listing_banner: I will link to AlgoTradingLib from my website.
+  listing_link_help: "A text link or a linked banner is accepted. You can mark the link rel=\"nofollow\"."
   name: Product name
   website: Product website
   category: Catalog section
@@ -2890,7 +2905,7 @@ submission:
   publish_title: Prepare the listing
   publish: We write the catalog entry from public sources if the product passes review.
   open_telegram: Open Telegram
-  fallback: Send us the product details and confirm the banner placement in Telegram.
+  fallback: "Send us the product details in Telegram and confirm that you will link to AlgoTradingLib. You can use rel=\"nofollow\"."
   draft_label: Your submission
   draft_hint: Copy this draft and send it in the Telegram chat.
   text_required: Enter a value.

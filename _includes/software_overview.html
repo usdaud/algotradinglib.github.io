@@ -1,0 +1,28 @@
+{% assign software = page.software %}
+{% assign details = page.locale.software_details %}
+{% assign software_key = page.url | split: '/' | last | remove: '.html' %}
+{% assign specs = site.data.article_metadata[software_key][page.lang].specs %}
+<section class="software-overview{% if include.preview %} software-overview-with-preview{% endif %}" aria-label="{{ details.heading }}">
+  <div>
+    <p class="software-overview-description">{{ software.description | escape }}</p>
+    {% if specs %}
+    <dl class="software-specs">
+      <div><dt>{{ details.platforms }}</dt><dd>{{ specs.platforms | escape }}</dd></div>
+      <div><dt>{{ details.languages }}</dt><dd>{{ specs.languages | escape }}</dd></div>
+      <div><dt>{{ details.backtest }}</dt><dd>{{ specs.backtest | escape }}</dd></div>
+    </dl>
+    {% endif %}
+    <ul class="item-filters software-overview-filters" aria-label="{{ details.features }}">
+      {% for filter in software.filters %}<li class="filter-chip">{{ filter | escape }}</li>{% endfor %}
+    </ul>
+    {% if software.website and software.website != '' %}
+    <a class="text-link" href="{{ software.website | escape }}" rel="noopener noreferrer" target="_blank">{{ page.locale.website }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    {% endif %}
+  </div>
+  {% if include.preview %}
+  <a class="software-overview-preview" href="#software-screenshots">
+    {% include software_thumbnail.html screenshot=include.preview %}
+    <span>{{ page.locale.interface.screenshots }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></span>
+  </a>
+  {% endif %}
+</section>

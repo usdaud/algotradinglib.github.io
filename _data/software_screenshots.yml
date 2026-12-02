@@ -1,5 +1,6 @@
 amibroker:
   - image: "/assets/images/software-screenshots/amibroker/workspace.gif"
+    preview: "/assets/images/software-screenshots/amibroker/workspace-preview.webp"
     source: "https://www.amibroker.com/guide/h_sheets.html"
     width: 647
     height: 516
@@ -8,6 +9,7 @@ amibroker:
       ru: "Рабочее пространство с несколькими графиками"
       zh: "包含多个图表的工作区"
   - image: "/assets/images/software-screenshots/amibroker/chart-tabs.gif"
+    preview: "/assets/images/software-screenshots/amibroker/chart-tabs-preview.webp"
     source: "https://www.amibroker.com/guide/h_sheets.html"
     width: 459
     height: 161
@@ -18,6 +20,7 @@ amibroker:
 
 atas:
   - image: "/assets/images/software-screenshots/atas/chart-window.png"
+    preview: "/assets/images/software-screenshots/atas/chart-window-preview.webp"
     source: "https://help.atas.net/en/support/solutions/articles/72000602255"
     width: 1920
     height: 1031
@@ -26,6 +29,7 @@ atas:
       ru: "Окно свечного графика"
       zh: "K 线图窗口"
   - image: "/assets/images/software-screenshots/atas/instrument-comparison.png"
+    preview: "/assets/images/software-screenshots/atas/instrument-comparison-preview.webp"
     source: "https://help.atas.net/en/support/solutions/articles/72000602255"
     width: 1920
     height: 1030
@@ -36,6 +40,7 @@ atas:
 
 backtrader:
   - image: "/assets/images/software-screenshots/backtrader/backtest.png"
+    preview: "/assets/images/software-screenshots/backtrader/backtest-preview.webp"
     source: "https://www.backtrader.com/docu/plotting/plotting/"
     width: 1920
     height: 993
@@ -46,6 +51,7 @@ backtrader:
 
 blueshift:
   - image: "/assets/images/software-screenshots/blueshift/strategy-editor.png"
+    preview: "/assets/images/software-screenshots/blueshift/strategy-editor-preview.webp"
     source: "https://blueshift.quantinsti.com/docs/quickstart/"
     width: 960
     height: 419
@@ -56,6 +62,7 @@ blueshift:
 
 chartiq:
   - image: "/assets/images/software-screenshots/chartiq/candlestick-demo.png"
+    preview: "/assets/images/software-screenshots/chartiq/candlestick-demo-preview.webp"
     source: "https://demo.chartiq.com/"
     width: 1350
     height: 800
@@ -66,6 +73,7 @@ chartiq:
 
 cqg:
   - image: "/assets/images/software-screenshots/cqg/trading-workspace.jpg"
+    preview: "/assets/images/software-screenshots/cqg/trading-workspace-preview.webp"
     source: "https://news.cqg.com/workspaces/2017/08/building-your-first-page-cqg-integrated-client"
     width: 678
     height: 497
@@ -76,6 +84,7 @@ cqg:
 
 ctrader:
   - image: "/assets/images/software-screenshots/ctrader/web-workspace.png"
+    preview: "/assets/images/software-screenshots/ctrader/web-workspace-preview.webp"
     source: "https://help.ctrader.com/ctrader-web/interface/basics-and-layouts/"
     width: 1265
     height: 739
@@ -84,6 +93,7 @@ ctrader:
       ru: "Рабочее пространство веб-терминала"
       zh: "网页交易工作区"
   - image: "/assets/images/software-screenshots/ctrader/trade-watch.png"
+    preview: "/assets/images/software-screenshots/ctrader/trade-watch-preview.webp"
     source: "https://help.ctrader.com/ctrader/interface/trade-watch/"
     width: 1090
     height: 254
@@ -94,6 +104,7 @@ ctrader:
 
 deltix:
   - image: "/assets/images/software-screenshots/deltix/quantoffice-console.png"
+    preview: "/assets/images/software-screenshots/deltix/quantoffice-console-preview.webp"
     source: "https://www.deltixlab.com/quantoffice/architecture/trading-console"
     width: 1001
     height: 440
@@ -104,6 +115,7 @@ deltix:
 
 dxtrade:
   - image: "/assets/images/software-screenshots/dxtrade/web-terminal.png"
+    preview: "/assets/images/software-screenshots/dxtrade/web-terminal-preview.webp"
     source: "https://dx.trade/dxtrade-xt/dxtrade-xt-web-trader/"
     width: 1328
     height: 674
@@ -114,6 +126,7 @@ dxtrade:
 
 esignal:
   - image: "/assets/images/software-screenshots/esignal/chart-trading.png"
+    preview: "/assets/images/software-screenshots/esignal/chart-trading-preview.webp"
     source: "https://www.esignal.com/features/widgets"
     width: 1199
     height: 899
@@ -124,6 +137,7 @@ esignal:
 
 genesis:
   - image: "/assets/images/software-screenshots/genesis/genesis-create-grid.png"
+    preview: "/assets/images/software-screenshots/genesis/genesis-create-grid-preview.webp"
     source: "https://learn.genesis.global/docs/develop/development-environment/launchpad/genesis-create/"
     width: 1361
     height: 558
@@ -134,6 +148,7 @@ genesis:
 
 gocharting:
   - image: "/assets/images/software-screenshots/gocharting/multi-chart-layout.webp"
+    preview: "/assets/images/software-screenshots/gocharting/multi-chart-layout-preview.webp"
     source: "https://gocharting.com/blog/gocharting-news/gocharting-terminal-v2-now-available"
     width: 2048
     height: 1179
@@ -142,6 +157,7 @@ gocharting:
       ru: "Два синхронизированных графика в Terminal V2"
       zh: "Terminal V2 中的两张同步图表"
   - image: "/assets/images/software-screenshots/gocharting/footprint-replay.webp"
+    preview: "/assets/images/software-screenshots/gocharting/footprint-replay-preview.webp"
     source: "https://gocharting.com/blog/gocharting-news/gocharting-terminal-v2-now-available"
     width: 1920
     height: 1106
@@ -152,6 +168,7 @@ gocharting:
 
 ibridgepy:
   - image: "/assets/images/software-screenshots/ibridgepy/python-backtest-example.jpg"
+    preview: "/assets/images/software-screenshots/ibridgepy/python-backtest-example-preview.webp"
     source: "https://www.interactivebrokers.com/campus/wp-content/uploads/sites/2/2024/01/2024-WB-0026-IBridgePy-February-12-2024-v2.pdf#page=9"
     width: 1770
     height: 1028
@@ -162,6 +179,7 @@ ibridgepy:
 
 jforex:
   - image: "/assets/images/software-screenshots/jforex/jforex4-workspace.png"
+    preview: "/assets/images/software-screenshots/jforex/jforex4-workspace-preview.webp"
     source: "https://www.dukascopy.com/land/JForex4/?lang=en"
     width: 1226
     height: 706
@@ -172,6 +190,7 @@ jforex:
 
 jigsaw_trading:
   - image: "/assets/images/software-screenshots/jigsaw_trading/candlestick-chart.jpg"
+    preview: "/assets/images/software-screenshots/jigsaw_trading/candlestick-chart-preview.webp"
     source: "https://daytradr.jigsawtrading.com/charts.html"
     width: 1797
     height: 1197
@@ -180,6 +199,7 @@ jigsaw_trading:
       ru: "Свечной график Daytradr"
       zh: "Daytradr K 线图"
   - image: "/assets/images/software-screenshots/jigsaw_trading/depth-and-sales.jpg"
+    preview: "/assets/images/software-screenshots/jigsaw_trading/depth-and-sales-preview.webp"
     source: "https://daytradr.jigsawtrading.com/dands.html"
     width: 703
     height: 689
@@ -190,6 +210,7 @@ jigsaw_trading:
 
 kite_zerodha:
   - image: "/assets/images/software-screenshots/kite_zerodha/order-entry.png"
+    preview: "/assets/images/software-screenshots/kite_zerodha/order-entry-preview.webp"
     source: "https://kite.trade/docs/kite/orders/"
     width: 497
     height: 392
@@ -200,6 +221,7 @@ kite_zerodha:
 
 lightweight_charts:
   - image: "/assets/images/software-screenshots/lightweight_charts/candlesticks-and-volume.png"
+    preview: "/assets/images/software-screenshots/lightweight_charts/candlesticks-and-volume-preview.webp"
     source: "https://tradingview.github.io/lightweight-charts/tutorials/demos/volume-overlay"
     width: 1260
     height: 700
@@ -210,6 +232,7 @@ lightweight_charts:
 
 livevol:
   - image: "/assets/images/software-screenshots/livevol/analytics-workspace.jpg"
+    preview: "/assets/images/software-screenshots/livevol/analytics-workspace-preview.webp"
     source: "https://www.youtube.com/watch?v=QNfc2P2y4MQ"
     width: 1280
     height: 720
@@ -220,6 +243,7 @@ livevol:
 
 marketcetera:
   - image: "/assets/images/software-screenshots/marketcetera/platform-architecture.jpg"
+    preview: "/assets/images/software-screenshots/marketcetera/platform-architecture-preview.webp"
     source: "https://www.itmedia.co.jp/enterprise/articles/0901/15/news080.html"
     width: 427
     height: 271
@@ -230,6 +254,7 @@ marketcetera:
 
 metastock:
   - image: "/assets/images/software-screenshots/metastock/chart-and-indicators.jpg"
+    preview: "/assets/images/software-screenshots/metastock/chart-and-indicators-preview.webp"
     source: "https://cdn.metastock.com/i/ms-brochure-0520.pdf#page=6"
     width: 599
     height: 374
@@ -238,6 +263,7 @@ metastock:
       ru: "График и панели индикаторов MetaStock"
       zh: "MetaStock 图表和指标面板"
   - image: "/assets/images/software-screenshots/metastock/system-test-results.jpg"
+    preview: "/assets/images/software-screenshots/metastock/system-test-results-preview.webp"
     source: "https://cdn.metastock.com/i/ms-brochure-0520.pdf#page=5"
     width: 599
     height: 374
@@ -248,6 +274,7 @@ metastock:
 
 metatrader4:
   - image: "/assets/images/software-screenshots/metatrader4/terminal.png"
+    preview: "/assets/images/software-screenshots/metatrader4/terminal-preview.webp"
     source: "https://www.metatrader4.com/en/trading-platform/help/beginning/overview"
     width: 792
     height: 711
@@ -256,6 +283,7 @@ metatrader4:
       ru: "Рабочее пространство терминала с графиком"
       zh: "交易终端工作区和图表"
   - image: "/assets/images/software-screenshots/metatrader4/one-click-trading.png"
+    preview: "/assets/images/software-screenshots/metatrader4/one-click-trading-preview.webp"
     source: "https://www.metatrader4.com/en/trading-platform/help/positions/trading_chart"
     width: 544
     height: 324
@@ -266,6 +294,7 @@ metatrader4:
 
 metatrader5:
   - image: "/assets/images/software-screenshots/metatrader5/terminal.png"
+    preview: "/assets/images/software-screenshots/metatrader5/terminal-preview.webp"
     source: "https://www.metatrader5.com/en/terminal/help/startworking/interface"
     width: 1800
     height: 1350
@@ -274,6 +303,7 @@ metatrader5:
       ru: "Терминал с графиком и обзором рынка"
       zh: "含图表和市场报价的交易终端"
   - image: "/assets/images/software-screenshots/metatrader5/strategy-tester.png"
+    preview: "/assets/images/software-screenshots/metatrader5/strategy-tester-preview.webp"
     source: "https://www.metatrader5.com/en/trading-platform"
     width: 2360
     height: 1536
@@ -284,6 +314,7 @@ metatrader5:
 
 motivewave:
   - image: "/assets/images/software-screenshots/motivewave/footprint-chart.png"
+    preview: "/assets/images/software-screenshots/motivewave/footprint-chart-preview.webp"
     source: "https://www.motivewave.com/"
     width: 1900
     height: 1208
@@ -292,6 +323,7 @@ motivewave:
       ru: "Кластерный график с объёмами Bid и Ask"
       zh: "显示买卖成交量的足迹图"
   - image: "/assets/images/software-screenshots/motivewave/elliott-wave.png"
+    preview: "/assets/images/software-screenshots/motivewave/elliott-wave-preview.webp"
     source: "https://www.motivewave.com/"
     width: 2742
     height: 1744
@@ -302,6 +334,7 @@ motivewave:
 
 multicharts:
   - image: "/assets/images/software-screenshots/multicharts/price-range.webp"
+    preview: "/assets/images/software-screenshots/multicharts/price-range-preview.webp"
     source: "https://www.multicharts.com/"
     width: 860
     height: 510
@@ -310,6 +343,7 @@ multicharts:
       ru: "Свечной график с измерением диапазона цен"
       zh: "带有价格区间测量功能的 K 线图"
   - image: "/assets/images/software-screenshots/multicharts/backtest-performance.webp"
+    preview: "/assets/images/software-screenshots/multicharts/backtest-performance-preview.webp"
     source: "https://www.multicharts.com/"
     width: 2216
     height: 926
@@ -320,6 +354,7 @@ multicharts:
 
 nautilustrader:
   - image: "/assets/images/software-screenshots/nautilustrader/backtest-report.png"
+    preview: "/assets/images/software-screenshots/nautilustrader/backtest-report-preview.webp"
     source: "https://nautilustrader.io/docs/latest/concepts/visualization/"
     width: 1260
     height: 940
@@ -330,6 +365,7 @@ nautilustrader:
 
 neuroshell:
   - image: "/assets/images/software-screenshots/neuroshell/forecast-chart.png"
+    preview: "/assets/images/software-screenshots/neuroshell/forecast-chart-preview.webp"
     source: "https://www.nstsupport.wardsystemsgroup.com/support/files/NSTRDHLP.pdf#page=322"
     width: 640
     height: 456
@@ -340,6 +376,7 @@ neuroshell:
 
 ninjatrader:
   - image: "/assets/images/software-screenshots/ninjatrader/desktop-chart.png"
+    preview: "/assets/images/software-screenshots/ninjatrader/desktop-chart-preview.webp"
     source: "https://static.ninjatrader.com/support/helpGuides/nt8/creating_a_chart.htm"
     width: 739
     height: 422
@@ -350,6 +387,7 @@ ninjatrader:
 
 optuma:
   - image: "/assets/images/software-screenshots/optuma/etf-overview.png"
+    preview: "/assets/images/software-screenshots/optuma/etf-overview-preview.webp"
     source: "https://www.optuma.com/"
     width: 1200
     height: 768
@@ -358,6 +396,7 @@ optuma:
       ru: "Сводка рынка ETF"
       zh: "ETF 市场概览"
   - image: "/assets/images/software-screenshots/optuma/market-regime.png"
+    preview: "/assets/images/software-screenshots/optuma/market-regime-preview.webp"
     source: "https://www.optuma.com/"
     width: 960
     height: 615
@@ -368,6 +407,7 @@ optuma:
 
 quantconnect:
   - image: "/assets/images/software-screenshots/quantconnect/strategy-editor.png"
+    preview: "/assets/images/software-screenshots/quantconnect/strategy-editor-preview.webp"
     source: "https://www.quantconnect.com/docs/v2/cloud-platform/projects/ide"
     width: 1406
     height: 952
@@ -376,6 +416,7 @@ quantconnect:
       ru: "Облачный редактор стратегий"
       zh: "云端策略编辑器"
   - image: "/assets/images/software-screenshots/quantconnect/backtest-results.png"
+    preview: "/assets/images/software-screenshots/quantconnect/backtest-results-preview.webp"
     source: "https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/results"
     width: 1063
     height: 643
@@ -386,6 +427,7 @@ quantconnect:
 
 quanthouse:
   - image: "/assets/images/software-screenshots/quanthouse/product-architecture.jpg"
+    preview: "/assets/images/software-screenshots/quanthouse/product-architecture-preview.webp"
     source: "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Connectivity/Hosting-Services/Subscriber-Notices-and-Guidance-Note/Julien-Wilk-Current-global-move-to-Asia.pdf#page=4"
     width: 710
     height: 343
@@ -396,6 +438,7 @@ quanthouse:
 
 quantlib:
   - image: "/assets/images/software-screenshots/quantlib/bond-accrual-example.png"
+    preview: "/assets/images/software-screenshots/quantlib/bond-accrual-example-preview.webp"
     source: "https://www.quantlibguide.com/Vanilla%20bonds.html"
     width: 1439
     height: 675
@@ -406,6 +449,7 @@ quantlib:
 
 quantrocket:
   - image: "/assets/images/software-screenshots/quantrocket/moonshot-backtest-output.png"
+    preview: "/assets/images/software-screenshots/quantrocket/moonshot-backtest-output-preview.webp"
     source: "https://github.com/quantrocket-codeload/moonshot-intro/blob/master/intro_moonshot/Part5-Moonshot-Backtest.ipynb"
     width: 752
     height: 494
@@ -416,6 +460,7 @@ quantrocket:
 
 quantshare:
   - image: "/assets/images/software-screenshots/quantshare/chart-and-indicators.gif"
+    preview: "/assets/images/software-screenshots/quantshare/chart-and-indicators-preview.webp"
     source: "https://www.quantshare.com/"
     width: 380
     height: 205
@@ -424,6 +469,7 @@ quantshare:
       ru: "Окно графика с индикаторами"
       zh: "带指标的图表窗口"
   - image: "/assets/images/software-screenshots/quantshare/simulation-report.gif"
+    preview: "/assets/images/software-screenshots/quantshare/simulation-report-preview.webp"
     source: "https://www.quantshare.com/"
     width: 380
     height: 245
@@ -434,6 +480,7 @@ quantshare:
 
 rithmic:
   - image: "/assets/images/software-screenshots/rithmic/chart-trading.jpg"
+    preview: "/assets/images/software-screenshots/rithmic/chart-trading-preview.webp"
     source: "https://deepdiscounttrading.com/files/R-Trader_Pro_User_Guide.pdf#page=16"
     width: 1238
     height: 525
@@ -444,6 +491,7 @@ rithmic:
 
 scichart:
   - image: "/assets/images/software-screenshots/scichart/financial-chart.jpg"
+    preview: "/assets/images/software-screenshots/scichart/financial-chart-preview.webp"
     source: "https://www.scichart.com/javascript-stock-charts/"
     width: 1739
     height: 968
@@ -452,6 +500,7 @@ scichart:
       ru: "Финансовый график с техническими индикаторами"
       zh: "带技术指标的金融图表"
   - image: "/assets/images/software-screenshots/scichart/stock-chart-workspace.png"
+    preview: "/assets/images/software-screenshots/scichart/stock-chart-workspace-preview.webp"
     source: "https://www.scichart.com/javascript-stock-charts/"
     width: 1607
     height: 1041
@@ -462,6 +511,7 @@ scichart:
 
 sierra_chart:
   - image: "/assets/images/software-screenshots/sierra_chart/chart-dom.png"
+    preview: "/assets/images/software-screenshots/sierra_chart/chart-dom-preview.webp"
     source: "https://www.sierrachart.com/index.php?page=doc%2FChartTrading.html"
     width: 1484
     height: 784
@@ -470,6 +520,7 @@ sierra_chart:
       ru: "Панель Chart DOM и меню заявки"
       zh: "Chart DOM 面板和下单菜单"
   - image: "/assets/images/software-screenshots/sierra_chart/attached-order-window.png"
+    preview: "/assets/images/software-screenshots/sierra_chart/attached-order-window-preview.webp"
     source: "https://www.sierrachart.com/index.php?page=doc%2FChartTrading.html"
     width: 500
     height: 699
@@ -480,6 +531,7 @@ sierra_chart:
 
 simul8or:
   - image: "/assets/images/software-screenshots/simul8or/trading-simulator.png"
+    preview: "/assets/images/software-screenshots/simul8or/trading-simulator-preview.webp"
     source: "https://www.simul8or.com/TradingGameLanding.php"
     width: 1280
     height: 720
@@ -490,6 +542,7 @@ simul8or:
 
 sterling_trader:
   - image: "/assets/images/software-screenshots/sterling_trader/routing-settings.png"
+    preview: "/assets/images/software-screenshots/sterling_trader/routing-settings-preview.webp"
     source: "https://portal.sterlingtradingtech.com/product-tutorials/sterling-trader-pro/level-2-window-default-settings"
     width: 1200
     height: 899
@@ -500,6 +553,7 @@ sterling_trader:
 
 stocksharp:
   - image: "/assets/images/software-screenshots/stocksharp/designer-workspace.png"
+    preview: "/assets/images/software-screenshots/stocksharp/designer-workspace-preview.webp"
     source: "https://doc.stocksharp.com/en/topics/designer/quick_start"
     width: 1440
     height: 860
@@ -508,6 +562,7 @@ stocksharp:
       ru: "Схема стратегии в StockSharp Designer"
       zh: "StockSharp Designer 中的策略流程图"
   - image: "/assets/images/software-screenshots/stocksharp/terminal-workspace.png"
+    preview: "/assets/images/software-screenshots/stocksharp/terminal-workspace-preview.webp"
     source: "https://doc.stocksharp.com/en/topics/terminal/quick_start"
     width: 1440
     height: 860
@@ -518,6 +573,7 @@ stocksharp:
 
 stocksharp_js_charts:
   - image: "/assets/images/software-screenshots/stocksharp_js_charts/candlesticks-and-indicators.png"
+    preview: "/assets/images/software-screenshots/stocksharp_js_charts/candlesticks-and-indicators-preview.webp"
     source: "https://github.com/StockSharp/JS-Charts"
     width: 1051
     height: 736
@@ -526,6 +582,7 @@ stocksharp_js_charts:
       ru: "Свечи, объём и индикаторы в примере терминала"
       zh: "示例终端中的 K 线、成交量和指标"
   - image: "/assets/images/software-screenshots/stocksharp_js_charts/order-levels.png"
+    preview: "/assets/images/software-screenshots/stocksharp_js_charts/order-levels-preview.webp"
     source: "https://github.com/StockSharp/JS-Charts"
     width: 1051
     height: 694
@@ -536,6 +593,7 @@ stocksharp_js_charts:
 
 thinkorswim:
   - image: "/assets/images/software-screenshots/thinkorswim/order-gadget.png"
+    preview: "/assets/images/software-screenshots/thinkorswim/order-gadget-preview.webp"
     source: "https://toslc.thinkorswim.com/center/howToTos/thinkManual/Trade/Order-Entry-Tools/Order-Gadget"
     width: 2032
     height: 1318
@@ -546,6 +604,7 @@ thinkorswim:
 
 tradestation:
   - image: "/assets/images/software-screenshots/tradestation/chart-analysis.png"
+    preview: "/assets/images/software-screenshots/tradestation/chart-analysis-preview.webp"
     source: "https://help.tradestation.com/10_00/eng/tradestationhelp/chart_analysis/about_chart_analysis.htm"
     width: 826
     height: 345
@@ -556,6 +615,7 @@ tradestation:
 
 trading_technologies:
   - image: "/assets/images/software-screenshots/trading_technologies/tt-chart.png"
+    preview: "/assets/images/software-screenshots/trading_technologies/tt-chart-preview.webp"
     source: "https://library-staging.tradingtechnologies.com/trade/analytics/charts/description-charts/chart-overview/"
     width: 652
     height: 485
@@ -564,6 +624,7 @@ trading_technologies:
       ru: "График TT с панелью торговли"
       zh: "带交易控件的 TT 图表"
   - image: "/assets/images/software-screenshots/trading_technologies/md-trader.png"
+    preview: "/assets/images/software-screenshots/trading_technologies/md-trader-preview.webp"
     source: "https://library-staging.tradingtechnologies.com/trade/basic-order-entry/md-trader/task-md-trader/configuring-md-trader/"
     width: 694
     height: 557
@@ -574,6 +635,7 @@ trading_technologies:
 
 tradingview:
   - image: "/assets/images/software-screenshots/tradingview/layout-selector.png"
+    preview: "/assets/images/software-screenshots/tradingview/layout-selector-preview.webp"
     source: "https://www.tradingview.com/support/solutions/43000629990-leveraging-multi-chart-layouts-in-your-analysis/"
     width: 2560
     height: 1600
@@ -582,6 +644,7 @@ tradingview:
       ru: "Выбор раскладки графиков"
       zh: "图表布局选择器"
   - image: "/assets/images/software-screenshots/tradingview/multi-chart-layout.png"
+    preview: "/assets/images/software-screenshots/tradingview/multi-chart-layout-preview.webp"
     source: "https://www.tradingview.com/support/solutions/43000629990-leveraging-multi-chart-layouts-in-your-analysis/"
     width: 2560
     height: 1600
@@ -592,6 +655,7 @@ tradingview:
 
 volfix:
   - image: "/assets/images/software-screenshots/volfix/chart-settings.jpg"
+    preview: "/assets/images/software-screenshots/volfix/chart-settings-preview.webp"
     source: "https://help.volfix.net/hc/en-us/articles/360011815177-Chart-settings-Activation-of-additional-elements-on-the-chart"
     width: 2732
     height: 2000
@@ -602,6 +666,7 @@ volfix:
 
 wyden:
   - image: "/assets/images/software-screenshots/wyden/order-entry.png"
+    preview: "/assets/images/software-screenshots/wyden/order-entry-preview.webp"
     source: "https://www.wyden.io/news/wyden-6-5-is-released/"
     width: 891
     height: 135

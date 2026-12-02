@@ -48,7 +48,7 @@ submission.addEventListener('submit', event => {
     'Publisher reference — ' + getValue('publisher-url'),
     'Documentation, demo or trial — ' + getValue('review-url'),
     'Submitted by — ' + relationship,
-    'Listing condition — I will display an AlgoTradingLib banner on my website.',
+    'Listing condition — I will link to AlgoTradingLib from my website.',
     '',
     'What the product does',
     getValue('purpose')

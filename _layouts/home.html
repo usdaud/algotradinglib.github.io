@@ -8,10 +8,18 @@ layout: base
 {% assign localized_pages = site.pages | where: 'lang', page.lang %}
 {% assign catalogs = localized_pages | where: 'layout', 'catalog_index' %}
 {% assign pedia = localized_pages | where: 'layout', 'section_index' | first %}
+{% assign demo_url = lang_root | append: 'pedia/s/stochastic_rsi_(stochrsi).html' %}
+{% if page.lang == 'zh' %}
+  {% assign demo_url = '/en/pedia/s/stochastic_rsi_(stochrsi).html' %}
+{% endif %}
 <section class="home-hero" aria-labelledby="home-title">
   <div class="hero-copy">
     <h1 id="home-title">{{ home.title }} <span>{{ home.accent }}</span></h1>
     <p>{{ home.description }}</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ lang_root | append: 'soft/' | relative_url }}">{{ home.find_software }}</a>
+      <a class="button button-secondary" href="{{ demo_url | relative_url }}#formula-example-StochasticRSI"{% if page.lang == 'zh' %} hreflang="en"{% endif %}>{{ home.open_chart }}</a>
+    </div>
     <form class="hero-search" action="{{ pedia_url | relative_url }}" method="get" role="search">
       <label class="sr-only" for="home-search">{{ home.search }}</label>
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
@@ -19,9 +27,10 @@ layout: base
       <button class="button" type="submit">{{ locale.search }}</button>
     </form>
   </div>
-  <div class="hero-art">
-    <img src="{{ '/assets/images/market-candles.jpg' | relative_url }}" alt="" width="1536" height="1024" fetchpriority="high">
-  </div>
+  <section class="home-chart" aria-labelledby="home-chart-title">
+    <h2 id="home-chart-title">{{ home.demo_title }}</h2>
+    {% include indicator_chart.html id="StochasticRSI" compact=true title=home.demo_title %}
+  </section>
 </section>
 
 <section class="home-section" id="catalog" aria-labelledby="catalog-title">

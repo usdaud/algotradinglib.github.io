@@ -20,7 +20,8 @@ layout: base
       <div class="form-grid">
         <fieldset class="listing-options field-full">
           <legend>{{ labels.listing_condition }}</legend>
-          <label><input type="checkbox" name="listing-banner" required> {{ labels.listing_banner }}</label>
+          <label><input type="checkbox" name="listing-banner" aria-describedby="listing-link-help" required> {{ labels.listing_banner }}</label>
+          <p class="field-help" id="listing-link-help">{{ labels.listing_link_help }}</p>
         </fieldset>
         <div class="field">
           <label for="product-name">{{ labels.name }}</label>

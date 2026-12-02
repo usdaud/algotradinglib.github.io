@@ -10,7 +10,7 @@
   {% assign interval_label = chart_labels.four_hour %}
   {% assign history_url = '/assets/data/market/kraken/btc-usd/4h.json' %}
 {% endif %}
-<figure class="indicator-chart"
+<figure class="indicator-chart{% if include.compact %} indicator-chart--compact{% endif %}"
         id="formula-example-{{ include.id | escape }}"
         data-indicator-chart="{{ indicator.kind | default: include.id | escape }}"
         data-chart-parameters="{{ indicator.parameters | jsonify | escape }}"
@@ -28,7 +28,7 @@
     </div>
     <a href="https://github.com/StockSharp/JS-Charts" rel="noopener noreferrer" target="_blank">StockSharp JS-Charts</a>
   </figcaption>
-  {% if indicator.note %}
+  {% if indicator.note and include.compact != true %}
   <p class="formula-chart__note">{{ chart_labels[indicator.note] | escape }}</p>
   {% endif %}
   <div class="indicator-chart__controls" data-chart-controls hidden></div>
@@ -36,6 +36,6 @@
     <time data-chart-time></time>
     <span>{{ chart_labels.close }} <strong data-chart-close></strong></span>
   </div>
-  <div class="indicator-chart__plot" data-chart-plot role="img" aria-label="{{ page.title | escape }} · BTC/USD" hidden></div>
+  <div class="indicator-chart__plot" data-chart-plot role="img" aria-label="{{ include.title | default: page.title | escape }} · BTC/USD" hidden></div>
   <p class="indicator-chart__status" data-chart-status data-error="{{ chart_labels.unavailable | escape }}" role="status">{{ chart_labels.loading }}</p>
 </figure>

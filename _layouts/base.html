@@ -4,6 +4,7 @@
 {% assign path_parts = page.url | split: '/' %}
 {% assign current_section = path_parts[2] %}
 {% assign description = page.description | default: locale.home_page.description %}
+{% assign seo_title = page.seo_title | default: page.title | default: locale.title %}
 {% assign canonical = page.canonical_url | default: page.url | absolute_url %}
 {% assign repo_url = 'https://github.com/' | append: site.repository %}
 <!DOCTYPE html>
@@ -11,18 +12,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | default: locale.title | escape }}{% unless page.layout == 'home' %} · AlgoTradingLib{% endunless %}</title>
+  <title>{{ seo_title | escape }}{% unless page.layout == 'home' %} · AlgoTradingLib{% endunless %}</title>
   <meta name="description" content="{{ description | escape }}">
-  <link rel="canonical" href="{{ canonical }}">
-  {% for alternate in page.hreflang_urls %}
-  <link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ alternate.url }}">
+  <link rel="canonical" href="{{ canonical | escape }}">
+  {% for alternate in page.language_versions %}
+  <link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ alternate.path | absolute_url | escape }}">
   {% endfor %}
   {% if page.layout == 'home' %}
   <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
   {% endif %}
   <meta property="og:type" content="{% if page.layout == 'base' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ canonical }}">
-  <meta property="og:title" content="{{ page.title | default: locale.title | escape }}">
+  <meta property="og:title" content="{{ seo_title | escape }}">
   <meta property="og:description" content="{{ description | escape }}">
   <meta property="og:image" content="{{ '/assets/images/github_preview.png' | absolute_url }}">
   <meta property="og:site_name" content="AlgoTradingLib">
@@ -103,6 +104,7 @@
       </nav>
 
       <div class="header-actions">
+        {% if page.language_versions.size > 1 %}
         <details class="language-menu">
           <summary aria-label="{{ locale.interface.language }}">
             <i class="fa-solid fa-globe" aria-hidden="true"></i>
@@ -110,17 +112,17 @@
             <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
           </summary>
           <ul>
-            {% assign languages = 'en,ru,zh' | split: ',' %}
-            {% for code in languages %}
-              {% capture language_url %}/{{ code }}/{% if current_section %}{{ current_section }}/{% endif %}{% endcapture %}
+            {% for alternate in page.language_versions %}
+              {% assign code = alternate.lang %}
               <li>
-                <a href="{{ language_url | relative_url }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == language %} aria-current="true"{% endif %}>
+                <a href="{{ alternate.path | relative_url | escape }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == language %} aria-current="true"{% endif %}>
                   {% case code %}{% when 'en' %}English{% when 'ru' %}Русский{% when 'zh' %}中文{% endcase %}
                 </a>
               </li>
             {% endfor %}
           </ul>
         </details>
+        {% endif %}
         <button class="icon-button theme-toggle" type="button" aria-label="{{ locale.interface.dark_mode }}" aria-pressed="false" hidden>
           <i class="fa-regular fa-moon" aria-hidden="true"></i>
           <i class="fa-regular fa-sun" aria-hidden="true"></i>
@@ -142,12 +144,18 @@
     {% endunless %}
     {% if page.layout == 'base' %}
     <article class="prose">
-      {{ content }}
-      {% if page.url contains '/pedia/' %}
-        {% assign screenshot_key = page.url | split: '/' | last | remove: '.html' %}
-        {% assign screenshots = site.data.software_screenshots[screenshot_key] %}
-        {% if screenshots %}{% include software_screenshots.html screenshots=screenshots %}{% endif %}
+      {% assign screenshot_key = page.url | split: '/' | last | remove: '.html' %}
+      {% assign screenshots = site.data.software_screenshots[screenshot_key] %}
+      {% if page.software and content contains '</h1>' %}
+        {% assign heading = content | split: '</h1>' | first %}
+        {{ heading }}</h1>
+        {% include software_overview.html preview=screenshots.first %}
+        {{ content | remove_first: heading | remove_first: '</h1>' }}
+      {% else %}
+        {% if page.software %}{% include software_overview.html preview=screenshots.first %}{% endif %}
+        {{ content }}
       {% endif %}
+      {% if screenshots %}{% include software_screenshots.html screenshots=screenshots %}{% endif %}
     </article>
     {% else %}
       {{ content }}

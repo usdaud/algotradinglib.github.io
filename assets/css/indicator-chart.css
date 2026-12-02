@@ -87,6 +87,20 @@
 .indicator-chart__plot canvas { touch-action: pan-y !important; }
 .prose .indicator-chart__status { margin: .75rem 1rem; }
 
+.indicator-chart--compact {
+  --preview-plot-height: clamp(14.5rem, 35vw, 17rem);
+  min-height: calc(var(--preview-plot-height) + 8.5rem);
+  margin: 0;
+  box-shadow: var(--shadow);
+}
+
+.indicator-chart--compact .indicator-chart__plot { height: var(--preview-plot-height); }
+.indicator-chart--compact .indicator-chart__controls:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.indicator-chart--compact .indicator-chart__status { margin: .75rem 1rem; }
+
 .formula-chart [data-formula-output] { color: var(--indicator-line); }
 .formula-chart [data-formula-output="put"],
 .formula-chart [data-formula-output="europeanPut"],
