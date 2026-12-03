@@ -20,6 +20,7 @@ amibroker:
 
 freqtrade:
   - image: "/assets/images/software-screenshots/freqtrade/trade-pane.png"
+    preview: "/assets/images/software-screenshots/freqtrade/trade-pane-preview.webp"
     source: "https://www.freqtrade.io/en/stable/freq-ui/#trade-view"
     width: 1902
     height: 958
@@ -30,6 +31,7 @@ freqtrade:
 
 hummingbot:
   - image: "/assets/images/software-screenshots/hummingbot/backtest.png"
+    preview: "/assets/images/software-screenshots/hummingbot/backtest-preview.webp"
     source: "https://hummingbot.org/dashboard/backtest/#run-backtesting"
     width: 1323
     height: 863
