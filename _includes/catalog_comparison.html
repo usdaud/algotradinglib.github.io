@@ -1,0 +1,26 @@
+{% assign catalog_labels = page.locale.catalog %}
+<aside class="catalog-selection" data-selection aria-label="{{ catalog_labels.comparison | escape }}" hidden>
+  <div class="catalog-selection-inner">
+    <div class="catalog-selection-summary">
+      <p role="status" data-selection-count></p>
+      <div class="catalog-selected-items" data-selected-items></div>
+    </div>
+    <div class="catalog-selection-actions">
+      <button class="text-button" type="button" data-clear-comparison>{{ catalog_labels.clear_selection | escape }}</button>
+      <button class="button button-primary" type="button" data-open-comparison aria-haspopup="dialog" aria-controls="catalog-compare-dialog" disabled>
+        <i class="fa-solid fa-code-compare" aria-hidden="true"></i> {{ catalog_labels.compare | escape }}
+      </button>
+    </div>
+  </div>
+</aside>
+
+<dialog id="catalog-compare-dialog" class="catalog-dialog catalog-compare-dialog" aria-labelledby="catalog-compare-title">
+  <div class="catalog-dialog-header">
+    <h2 id="catalog-compare-title">{{ catalog_labels.comparison | escape }}</h2>
+    <form method="dialog">
+      <button class="icon-button" type="submit" aria-label="{{ catalog_labels.close | escape }}" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </form>
+  </div>
+  <div class="catalog-comparison-scroll" data-comparison-table role="region" aria-labelledby="catalog-compare-title" tabindex="0"></div>
+  <p class="catalog-comparison-note" data-comparison-note hidden><span aria-hidden="true">—</span> {{ catalog_labels.missing | escape }}</p>
+</dialog>

@@ -1,0 +1,128 @@
+{% assign product = include.item %}
+{% assign catalog_locale = page.locale %}
+{% assign catalog_labels = catalog_locale.catalog %}
+{% assign root = include.lang_root %}
+{% assign heading = include.heading %}
+{% assign article = product.article_url %}
+{% assign screenshot = nil %}
+{% if page.section == 'soft' and article %}
+  {% assign screenshot = site.data.software_screenshots[product.catalog_id] | first %}
+  {% assign screenshot_url = article | append: '#software-screenshots' | relative_url %}
+{% endif %}
+{% assign screenshot_label = product.name | append: ' · ' | append: catalog_labels.screenshots %}
+{% assign relation_query = product.name | url_encode %}
+<article class="catalog-item{% if screenshot and product.catalog_kind == 'application' %} catalog-item--illustrated{% endif %}{% if product.catalog_kind == 'library' %} catalog-item--library{% endif %}"
+         data-catalog-id="{{ product.catalog_id | escape }}"
+         data-catalog-name="{{ product.name | escape }}"
+         data-catalog-search="{{ product.catalog_search | escape }}"
+         data-catalog-tags="{{ product.catalog_tags | jsonify | escape }}"
+         data-catalog-facts="{{ product.catalog_facts | jsonify | escape }}"
+         data-catalog-source="{{ product.catalog_source | escape }}"
+         data-supported-brokers="{{ product.supported_brokers | jsonify | escape }}"
+         data-supported-data-providers="{{ product.supported_data_providers | jsonify | escape }}"
+         data-supported-software="{{ product.supported_software | jsonify | escape }}">
+  {% if screenshot and product.catalog_kind == 'application' %}
+  <a class="catalog-preview" href="{{ screenshot_url | escape }}" aria-label="{{ screenshot_label | escape }}">
+    {% include software_thumbnail.html screenshot=screenshot %}
+    <span class="catalog-preview-caption"><i class="fa-regular fa-image" aria-hidden="true"></i> {{ catalog_labels.screenshots | escape }}</span>
+  </a>
+  {% endif %}
+  <div class="catalog-card-body">
+    <div class="catalog-card-heading">
+      <span class="catalog-logo" aria-hidden="true">
+        {% if product.logo and product.logo != '' %}
+          <img src="{{ product.logo | relative_url | escape }}" alt="" width="40" height="40" loading="lazy" decoding="async">
+        {% else %}
+          {{ product.name | slice: 0, 1 | upcase | escape }}
+        {% endif %}
+      </span>
+      <div class="catalog-card-title">
+        <{{ heading }}>
+          {% if article %}
+            <a data-catalog-product-link href="{{ article | relative_url | escape }}"{% if product.article_language != page.lang %} hreflang="{{ product.article_language | escape }}"{% endif %}>{{ product.name | escape }}</a>
+            {% if product.article_language != page.lang %}<span class="catalog-article-language">{{ product.article_language | upcase | escape }}</span>{% endif %}
+          {% elsif product.website and product.website != '' %}
+            <a data-catalog-product-link href="{{ product.website | escape }}" target="_blank" rel="noopener noreferrer">{{ product.name | escape }}</a>
+          {% else %}
+            {{ product.name | escape }}
+          {% endif %}
+        </{{ heading }}>
+      </div>
+      {% if screenshot and product.catalog_kind == 'library' %}
+        <a class="catalog-library-preview" href="{{ screenshot_url | escape }}" aria-label="{{ screenshot_label | escape }}">
+          {% include software_thumbnail.html screenshot=screenshot %}
+        </a>
+      {% endif %}
+    </div>
+
+    {% unless page.section == 'community' and product.catalog_card_facts.topic %}
+      {% if product.catalog_summary %}<p class="catalog-description">{{ product.catalog_summary | escape }}</p>{% endif %}
+    {% endunless %}
+
+    {% if product.catalog_badges.size > 0 %}
+    <div class="catalog-card-tags" aria-label="{{ catalog_labels.facts.purpose | escape }}">
+      {% for tag in product.catalog_badges %}
+      <button class="filter-chip" type="button" data-filter="{{ tag.id | escape }}" aria-pressed="false">{{ tag.label | escape }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if product.catalog_card_facts.size > 0 %}
+      <dl class="catalog-facts">
+        {% for fact in product.catalog_card_facts %}
+        {% assign fact_key = fact[0] %}
+        <div>
+          <dt>{{ catalog_labels.facts[fact_key] | escape }}</dt>
+          <dd>
+            {% if product.catalog_source and fact_key == 'test_environment' or product.catalog_source and fact_key == 'history' %}
+              <a href="{{ product.catalog_source | escape }}" target="_blank" rel="noopener noreferrer">{{ fact[1] | escape }}</a>
+            {% else %}
+              {{ fact[1] | escape }}
+            {% endif %}
+          </dd>
+        </div>
+        {% endfor %}
+      </dl>
+    {% endif %}
+
+    {% capture related_links %}
+      {% if page.section == 'soft' %}
+        {% if product.supported_data_providers.size > 0 %}
+        <a href="{{ root | append: 'market-data/' | relative_url }}?software={{ relation_query }}"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> {{ catalog_locale.marketdata | escape }}</a>
+        {% endif %}
+        {% if product.supported_brokers.size > 0 %}
+        <a href="{{ root | append: 'brokers/' | relative_url }}?software={{ relation_query }}"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> {{ catalog_locale.brokers | escape }}</a>
+        {% endif %}
+      {% elsif page.section == 'market-data' and product.supported_software.size > 0 %}
+        <a href="{{ root | append: 'soft/' | relative_url }}?data-provider={{ relation_query }}"><i class="fa-solid fa-code" aria-hidden="true"></i> {{ catalog_labels.facts.software | escape }}</a>
+      {% elsif page.section == 'brokers' and product.supported_software.size > 0 %}
+        <a href="{{ root | append: 'soft/' | relative_url }}?broker={{ relation_query }}"><i class="fa-solid fa-code" aria-hidden="true"></i> {{ catalog_labels.facts.software | escape }}</a>
+      {% endif %}
+    {% endcapture %}
+    {% assign related_links = related_links | strip %}
+    {% if related_links != '' %}<div class="catalog-related">{{ related_links }}</div>{% endif %}
+
+    <div class="catalog-card-actions">
+      {% if article %}
+        <a class="catalog-review" href="{{ article | relative_url | escape }}"{% if product.article_language != page.lang %} hreflang="{{ product.article_language | escape }}"{% endif %} aria-label="{{ catalog_labels.review | escape }} · {{ product.name | escape }}">{{ catalog_labels.review | escape }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      {% endif %}
+      {% if product.catalog_example %}
+        {% assign example_first = product.catalog_example | slice: 0, 1 %}
+        {% if example_first == '/' %}
+          <a class="catalog-link" href="{{ product.catalog_example | relative_url | escape }}" download><i class="fa-solid fa-code" aria-hidden="true"></i> {{ catalog_labels.code_example | escape }}</a>
+        {% else %}
+          <a class="catalog-link" href="{{ product.catalog_example | escape }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code" aria-hidden="true"></i> {{ catalog_labels.code_example | escape }}</a>
+        {% endif %}
+      {% endif %}
+      {% if product.website and product.website != '' %}
+        <a class="catalog-link" href="{{ product.website | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ catalog_locale.website | escape }} · {{ product.name | escape }}">{{ catalog_locale.website | escape }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      {% endif %}
+      {% if product.github and product.github != '' %}
+        <a class="catalog-link catalog-link-icon" href="{{ product.github | escape }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub · {{ product.name | escape }}" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+      {% endif %}
+      <button class="catalog-compare-button" type="button" data-compare-entry aria-pressed="false" aria-label="{{ catalog_labels.compare | escape }} · {{ product.name | escape }}" hidden>
+        <i class="fa-solid fa-plus" aria-hidden="true"></i><i class="fa-solid fa-check" aria-hidden="true"></i> {{ catalog_labels.compare | escape }}
+      </button>
+    </div>
+  </div>
+</article>

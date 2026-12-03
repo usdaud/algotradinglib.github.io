@@ -53,7 +53,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% assign catalog_cache = '' %}
+  {% if page.layout == 'catalog_index' %}{% assign catalog_cache = site.time | date: '%s' | prepend: '?v=' %}{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}{{ catalog_cache }}">
+  {% if catalog_cache != '' %}<link rel="stylesheet" href="{{ '/assets/css/catalog.css' | relative_url }}{{ catalog_cache }}">{% endif %}
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
   {% if content contains 'data-indicator-chart=' or content contains 'data-formula-example=' or content contains 'data-formula-expression=' or content contains 'data-worked-chart=' %}
   <link rel="stylesheet" href="{{ '/assets/css/indicator-chart.css' | relative_url }}">
@@ -135,7 +138,7 @@
           <i class="fa-regular fa-moon" aria-hidden="true"></i>
           <i class="fa-regular fa-sun" aria-hidden="true"></i>
         </button>
-        <a class="button header-submit" href="{{ lang_root | append: 'submit-tool/' | relative_url }}" aria-label="{{ locale.submission.title }}"{% if page.layout == 'submit_tool' %} aria-current="page"{% endif %}>
+        <a class="button header-submit" href="{{ lang_root | append: 'submit-tool/' | relative_url }}{% if page.layout == 'catalog_index' %}?category={{ page.section | url_encode }}{% endif %}" aria-label="{{ locale.submission.title }}"{% if page.layout == 'submit_tool' %} aria-current="page"{% endif %}>
           <i class="fa-solid fa-plus" aria-hidden="true"></i>
           <span>{{ locale.submission.title }}</span>
         </a>

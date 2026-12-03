@@ -1,0 +1,51 @@
+{% assign catalog_labels = page.locale.catalog %}
+<div class="catalog-controls" data-catalog-controls hidden>
+  <div class="catalog-toolbar">
+    <div class="search-control" role="search">
+      <label class="sr-only" for="catalog-search">{{ catalog_labels.search_label | escape }}</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" id="catalog-search" placeholder="{{ page.locale.search | escape }}" autocomplete="off">
+    </div>
+    {% if page.catalog_filter_groups.size > 0 %}
+    <button class="catalog-filter-open button button-secondary" type="button" data-open-filters aria-haspopup="dialog" aria-controls="catalog-filter-dialog">
+      <i class="fa-solid fa-sliders" aria-hidden="true"></i> {{ catalog_labels.filters | escape }}
+      <span class="catalog-filter-count" data-filter-count hidden></span>
+    </button>
+    {% endif %}
+  </div>
+  {% if page.catalog_quick_filters.size > 0 %}
+  <div class="catalog-quick-filters" aria-label="{{ catalog_labels.filters | escape }}">
+    {% for filter in page.catalog_quick_filters %}
+    <button class="filter-chip" type="button" data-filter="{{ filter.id | escape }}" data-quick-filter aria-pressed="false">{{ filter.label | escape }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="catalog-active-filters" aria-label="{{ catalog_labels.active_filters | escape }}" data-active-filters hidden></div>
+</div>
+
+{% if page.catalog_filter_groups.size > 0 %}
+<dialog id="catalog-filter-dialog" class="catalog-dialog catalog-filter-dialog" aria-labelledby="catalog-filter-title">
+  <div class="catalog-dialog-header">
+    <h2 id="catalog-filter-title">{{ catalog_labels.filters | escape }}</h2>
+    <form method="dialog">
+      <button class="icon-button" type="submit" aria-label="{{ catalog_labels.close | escape }}" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </form>
+  </div>
+  <div class="catalog-filter-groups">
+    {% for group in page.catalog_filter_groups %}
+    <fieldset>
+      <legend>{{ catalog_labels.groups[group.id] | escape }}</legend>
+      <div class="catalog-options">
+        {% for filter in group.tags %}
+        <button class="filter-chip" type="button" data-filter="{{ filter.id | escape }}" data-filter-aliases="{{ filter.aliases | jsonify | escape }}" aria-pressed="false">{{ filter.label | escape }}</button>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+  </div>
+  <form method="dialog" class="catalog-dialog-footer">
+    <button class="text-button" type="button" data-reset-filters>{{ page.locale.interface.reset | escape }}</button>
+    <button class="button button-primary" type="submit">{{ catalog_labels.show_results | escape }} <span data-dialog-result-count></span></button>
+  </form>
+</dialog>
+{% endif %}

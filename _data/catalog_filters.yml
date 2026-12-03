@@ -1,0 +1,69 @@
+# The first labels are displayed in English, Russian and Chinese. Aliases keep
+# older filter URLs working and supply common search terms.
+sections:
+  soft:
+    groups: [kind, purpose, programming, markets, feeds, connectivity, access]
+    quick: [backtesting, charting, open-source]
+  brokers:
+    groups: [markets, regions, connectivity, purpose]
+    quick: [api, stocks, crypto]
+  market-data:
+    groups: [markets, feeds, connectivity, access]
+    quick: [historical, realtime, api]
+  community:
+    groups: [platforms, languages]
+    quick: [forum, reddit, english]
+groups:
+  kind:
+    application: { labels: [Platform, Платформа, 平台], aliases: [application, terminal, терминал] }
+    library: { labels: [Library or SDK, Библиотека или SDK, 库或 SDK], aliases: [library, framework, SDK, библиотека, фреймворк, 框架] }
+  purpose:
+    backtesting: { labels: [Backtesting, Бэктестинг, 回测], aliases: [backtest, strategy testing, тестирование стратегий, бектестинг] }
+    charting: { labels: [Charting, Графики, 图表绘制], aliases: [Чартинг, chart, график, 图表] }
+    live-trading: { labels: [Live trading, Реальная торговля, 实时交易], aliases: [Реал торги] }
+    paper: { labels: [Paper trading, Демо-торговля, 模拟交易], aliases: [Демо торги, demo, testnet, песочница] }
+  programming:
+    python: { labels: [Python, Python, Python] }
+    javascript: { labels: [JavaScript, JavaScript, JavaScript], aliases: [JS] }
+    java: { labels: [Java, Java, Java] }
+    c-sharp: { labels: ['C#', 'C#', 'C#'], aliases: [CSharp] }
+    cpp: { labels: ['C++', 'C++', 'C++'], aliases: [CPP] }
+    custom-language: { labels: [Custom scripting, Свой язык, 自定义脚本], aliases: [Custom lang] }
+  markets:
+    stocks: { labels: [Stocks, Акции, 股票], aliases: [Stock, equities] }
+    crypto: { labels: [Crypto, Криптовалюты, 加密货币], aliases: [Криптовалюта, Cryptocurrency, крипта] }
+    forex: { labels: [Forex, Форекс, 外汇] }
+    cfd: { labels: [CFDs, CFD, 差价合约], aliases: [CFD] }
+    futures: { labels: [Futures, Фьючерсы, 期货] }
+    options: { labels: [Options, Опционы, 期权] }
+    etfs: { labels: [ETFs, ETF, ETF], aliases: [ETF] }
+    funds: { labels: [Funds, Фонды, 基金] }
+    commodities: { labels: [Commodities, Товары, 商品] }
+    indexes: { labels: [Indexes, Индексы, 指数] }
+    bonds: { labels: [Bonds, Облигации, 债券] }
+  regions:
+    us: { labels: [US market, Рынок США, 美国市场] }
+    india: { labels: [India, Индия, 印度市场], aliases: [Indian Market] }
+    asia: { labels: [Asian markets, Азиатские рынки, 亚洲市场] }
+    russia: { labels: [Russian market, Россия, 俄罗斯市场] }
+  feeds:
+    historical: { labels: [Historical data, История, 历史数据], aliases: [archive, исторические данные] }
+    realtime: { labels: [Real-time data, Реалтайм, 实时数据], aliases: [Realtime data, Реал-тайм, live feed] }
+    market-data: { labels: [Market data, Рыночные данные, 市场数据] }
+    news: { labels: [News, Новости, 新闻] }
+  connectivity:
+    api: { labels: [API, API, API] }
+  access:
+    open-source: { labels: [Open source, Открытый код, 开源], aliases: [OpenSource, Исходные коды] }
+    free: { labels: [Free, Бесплатно, 免费] }
+  platforms:
+    forum: { labels: [Forum, Форум, 论坛] }
+    reddit: { labels: [Reddit, Reddit, Reddit] }
+    telegram: { labels: [Telegram, Telegram, Telegram] }
+  languages:
+    english: { labels: [English, Английский, 英语] }
+    russian: { labels: [Russian, Русский, 俄语] }
+    chinese: { labels: [Chinese, Китайский, 中文] }
+    italian: { labels: [Italian, Итальянский, 意大利语] }
+    spanish: { labels: [Spanish, Испанский, 西班牙语] }
+    french: { labels: [French, Французский, 法语] }

@@ -235,7 +235,10 @@ module Jekyll
         end
       end
 
-      site.pages << CatalogIndexPage.new(site, site.source, lang, section, catalog_data, locale, base_url)
+      page = CatalogIndexPage.new(site, site.source, lang, section, catalog_data, locale, base_url)
+      presentation = CatalogPresentation.new(site.data, lang, section)
+      page.data.merge!(presentation.build(catalog_data, page.data.fetch('special_filters')))
+      site.pages << page
     end
 
     def load_catalog_data(site, section_path)

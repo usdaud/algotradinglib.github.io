@@ -1,0 +1,140 @@
+# Shared metadata keyed by the Algopedia article slug. Localized values use the
+# English, Russian, Chinese order. Sources support additional product facts.
+soft:
+  atas:
+    summary: [Volume analysis and order-flow charts, Графики и анализ объёма, 成交量和订单流分析图表]
+    keywords: [order book, стакан, стаканы, DOM, 订单簿, 市场深度]
+  jigsaw_trading:
+    summary: [Order flow and depth of market, Поток ордеров и биржевой стакан, 订单流和市场深度]
+    keywords: [order book, стакан, стаканы, DOM, 订单簿, 市场深度]
+  sierra_chart:
+    keywords: [order book, стакан, стаканы, DOM, 订单簿, 市场深度]
+  backtrader:
+    kind: library
+    example: /assets/downloads/backtest-three-engines.py
+  chartiq:
+    kind: library
+    example: https://documentation.chartiq.com/tutorial-Quick%20Start.html
+  ibridgepy:
+    kind: library
+    example: https://ibridgepy.com/documentation/
+  lightweight_charts:
+    kind: library
+    example: https://tradingview.github.io/lightweight-charts/tutorials/customization/creating-a-chart
+  nautilustrader:
+    kind: library
+    example: https://nautilustrader.io/docs/latest/getting_started/backtest_high_level/
+  quantlib:
+    kind: library
+    example: https://github.com/lballabio/QuantLib-SWIG/blob/master/Python/examples/bonds.py
+  scichart:
+    kind: library
+    example: https://www.scichart.com/documentation/js/current/2d-charts/chart-types/fast-candlestick-renderable-series/
+  stocksharp_js_charts:
+    kind: library
+    example: https://github.com/StockSharp/JS-Charts#quick-start
+
+brokers:
+  alpaca:
+    tags: [paper]
+    connection: REST API
+    test_environment: [Paper trading API, API демоторговли, 模拟交易 API]
+    source: https://docs.alpaca.markets/us/docs/paper-trading
+  interactive_brokers:
+    tags: [paper]
+    connection: TWS API, Web API
+    test_environment: [IBKR paper account, Демо-счёт IBKR, IBKR 模拟账户]
+    source: https://ibkrcampus.com/campus/glossary-terms/paper-trading-account/
+  oanda:
+    tags: [paper]
+    connection: REST API v20
+    test_environment: fxTrade Practice
+    source: https://developer.oanda.com/rest-live-v20/development-guide/
+  tradier:
+    tags: [paper]
+    connection: REST API
+    test_environment: [Paper trading with delayed quotes, Демо с задержкой котировок, 使用延迟行情的模拟交易]
+    source: https://docs.tradier.com/brokerage-api/overview/endpoints
+  binance:
+    tags: [api, paper]
+    connection: REST API, WebSocket
+    test_environment: Spot Testnet
+    source: https://developers.binance.com/en/docs/products/spot/testnet
+  okx:
+    tags: [api, paper]
+    connection: REST API, WebSocket
+    test_environment: OKX Demo Trading
+    source: https://www.okx.com/docs-v5/en/#overview-demo-trading-services
+  coinbase:
+    tags: [api]
+    connection: Advanced Trade API
+    test_environment: [Static API sandbox, Песочница API со статичными ответами, 静态响应 API 沙盒]
+    source: https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox
+  kraken:
+    tags: [api, paper]
+    connection: [REST and WebSocket for derivatives, REST и WebSocket для деривативов, 衍生品 REST 和 WebSocket]
+    test_environment: [Derivatives demo, Демо для деривативов, 衍生品模拟环境]
+    source: https://docs.kraken.com/exchange/guides/futures/introduction#api-testing-environment
+
+market-data:
+  algoseek:
+    tags: [api]
+    connection: REST API, CSV
+    history: [US equities since 2007, Акции США с 2007 года, 美国股票自 2007 年起]
+    source: https://algoseek.com/docs/rest-api/reference/equity
+  barchart:
+    connection: REST API, CSV, JSON, XML
+    history: [Ticks and minute or daily bars, Тики и минутные или дневные бары, 逐笔数据及分钟或日线]
+    source: https://www.barchart.com/ondemand/api/getHistory
+  coingecko:
+    connection: REST API
+    history: [Up to 365 days on the public plan, До 365 дней на публичном тарифе, 公开方案最多 365 天]
+    source: https://support.coingecko.com/articles/5723073761-what-granularity-do-you-support-for-historical-data
+  quandl:
+    connection: Tables API, CSV, JSON
+    history: [Varies by dataset, Зависит от набора данных, 因数据集而异]
+    source: https://data.nasdaq.com/databases/SEP/documentation?anchor=sample-data
+
+community:
+  algorithmic_trading_reddit:
+    topic: [Algorithmic trading, Алгоритмическая торговля, 算法交易]
+  big_mike_trading:
+    topic: [Futures and trading platforms, Фьючерсы и торговые платформы, 期货和交易平台]
+  elite_trader:
+    topic: [Trading and automation, Трейдинг и автоматизация, 交易与自动化]
+  finanzaonline:
+    topic: [Investing and financial markets, Инвестиции и финансовые рынки, 投资与金融市场]
+  forum_bourse_trading:
+    topic: [Trading and investing, Трейдинг и инвестиции, 交易与投资]
+  home_investor:
+    topic: [Financial automation and data analysis, Финансовая автоматизация и анализ данных, 金融自动化与数据分析]
+  gelonghui:
+    topic: [Financial markets and strategies, Финансовые рынки и стратегии, 金融市场和交易策略]
+  investireoggi:
+    topic: [Investing and trading, Инвестиции и трейдинг, 投资与交易]
+  osengine:
+    platform: [Project site and blog, Сайт проекта и блог, 项目网站与博客]
+    topic: [Open-source trading engine, Торговый движок с открытым кодом, 开源交易引擎]
+  quantconnect:
+    topic: [QuantConnect strategies and platform, Стратегии и платформа QuantConnect, QuantConnect 策略与平台]
+  quantnet:
+    topic: [Quantitative finance, Количественные финансы, 量化金融]
+  quantitative_finance_reddit:
+    topic: [Quantitative finance, Количественные финансы, 量化金融]
+  quantitative_finance_stack_exchange:
+    platform: Stack Exchange
+    topic: [Quantitative finance questions, Вопросы по количественным финансам, 量化金融问答]
+  rankia:
+    topic: [Markets and investing, Рынки и инвестиции, 金融市场与投资]
+  smart_lab:
+    topic: [Trading and investing, Трейдинг и инвестиции, 交易与投资]
+  trade2win:
+    topic: [Trading and quantitative methods, Трейдинг и количественные методы, 交易与量化方法]
+  tradingview:
+    platform: [TradingView community, Сообщество TradingView, TradingView 社区]
+    language: [Multiple languages, Несколько языков, 多语言]
+    topic: [Charts and trading ideas, Графики и торговые идеи, 图表和交易观点]
+  x_trader_net:
+    topic: [Trading and strategy development, Трейдинг и разработка стратегий, 交易与策略开发]
+  xueqiu:
+    topic: [Investing and finance, Инвестиции и финансы, 投资与金融]
