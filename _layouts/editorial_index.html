@@ -20,9 +20,15 @@ layout: base
   <ul class="editorial-list">
     {% for article in group.articles %}
     <li>
-      <h3><a href="{{ article.url | relative_url | escape }}">{{ article.title | escape }}</a></h3>
-      {% if article.description %}<p>{{ article.description | escape }}</p>{% endif %}
-      {% if article.author %}<p class="article-byline">{{ article.author | escape }}{% if article.reviewed %} · <time datetime="{{ article.reviewed | date: '%Y-%m-%d' }}">{{ article.reviewed | date: page.locale.editorial.date_format }}</time>{% endif %}</p>{% endif %}
+      {% capture title_id %}guide-{{ group.id }}-{{ forloop.index }}{% endcapture %}
+      <a class="editorial-card{% if article.thumbnail %} editorial-with-thumbnail{% endif %}" href="{{ article.url | relative_url | escape }}" aria-labelledby="{{ title_id }}">
+        {% if article.thumbnail %}{% include editorial_thumbnail.html path=article.thumbnail %}{% endif %}
+        <div class="editorial-summary">
+          <h3 id="{{ title_id }}">{{ article.title | escape }}</h3>
+          {% if article.description %}<p>{{ article.description | escape }}</p>{% endif %}
+          {% if article.author %}<p class="article-byline">{{ article.author | escape }}{% if article.reviewed %} · <time datetime="{{ article.reviewed | date: '%Y-%m-%d' }}">{{ article.reviewed | date: page.locale.editorial.date_format }}</time>{% endif %}</p>{% endif %}
+        </div>
+      </a>
     </li>
     {% endfor %}
   </ul>

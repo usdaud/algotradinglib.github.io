@@ -58,7 +58,12 @@ module Jekyll
 
     def process_editorial_pages(site, locales, base_url)
       guides = site.pages.select { |page| %w[software_guide editorial_article].include?(page.data['layout']) }
-      guides.each { |page| page.data['locale'] = locales.fetch(page.data['lang']) }
+      thumbnails = site.data.fetch('editorial_thumbnails', {})
+      guides.each do |page|
+        page.data['locale'] = locales.fetch(page.data['lang'])
+        thumbnail = thumbnails[File.basename(page.url)]
+        page.data['editorial_thumbnail'] = "/assets/images/editorial-thumbnails/#{thumbnail}.webp" if thumbnail
+      end
       connect_author_profiles(site, locales, base_url)
 
       guides.group_by { |page| page.data['lang'] }.each do |lang, pages|
@@ -112,6 +117,7 @@ module Jekyll
         {
           'title' => page.data['title'],
           'url' => page.url,
+          'thumbnail' => page.data['editorial_thumbnail'],
           'author' => page.data.dig('author_profile', 'name'),
           'description' => page.data['description'],
           'reviewed' => page.data['reviewed']

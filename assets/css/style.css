@@ -387,7 +387,7 @@ i[aria-hidden="true"] { flex: none; }
 .category-card h3 { margin-block: 1.1rem .42rem; font-size: 1.24rem; }
 .category-card p { color: var(--text); }
 .home-editorial-card { display: block; max-width: 55rem; }
-.home-editorial-card h3 { margin-block-start: 0; }
+.home-editorial-card h3 { margin: 0; }
 
 .pedia-callout {
   display: grid;
@@ -611,19 +611,35 @@ i[aria-hidden="true"] { flex: none; }
   list-style: none;
 }
 
-.editorial-list li {
+.editorial-card {
   display: grid;
-  gap: .45rem;
   padding: clamp(.9rem, 2.4vw, 1.3rem);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.editorial-list h3 { font-size: clamp(1.1rem, 2.5vw, 1.35rem); }
-.editorial-list h3 a { color: var(--ink); text-decoration: none; }
-.editorial-list h3 a:hover { color: var(--accent); text-decoration: underline; }
-.editorial-list li p { color: var(--text); }
+.editorial-card:hover { border-color: var(--accent); }
+.editorial-card h3 { font-size: clamp(1.1rem, 2.5vw, 1.35rem); }
+.editorial-card:hover h3 { color: var(--accent); text-decoration: underline; }
+.editorial-summary { display: grid; gap: .45rem; min-width: 0; }
+.editorial-summary p:not(.article-byline) { color: var(--text); }
+.editorial-with-thumbnail {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: start;
+  gap: .55rem 1rem;
+}
+.editorial-thumbnail {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .65rem;
+  background: var(--surface-soft);
+}
+
 .editorial-article td { min-width: 9rem; }
 .software-screenshots { margin-top: 2.3rem; scroll-margin-top: 6rem; }
 .screenshot-grid {
@@ -787,6 +803,10 @@ i[aria-hidden="true"] { flex: none; }
   .category-card { padding: .85rem; }
   .category-card h3 { font-size: 1.1rem; }
   .category-count { font-size: .875rem; }
+  .editorial-with-thumbnail { grid-template-columns: 4.25rem minmax(0, 1fr); column-gap: .7rem; }
+  .editorial-with-thumbnail .editorial-summary { display: contents; }
+  .editorial-with-thumbnail .editorial-summary h3 { align-self: center; }
+  .editorial-with-thumbnail .editorial-summary p { grid-column: 1 / -1; }
   .letter-grid { grid-template-columns: repeat(auto-fill, minmax(3.8rem, 1fr)); }
 }
 
