@@ -9,6 +9,7 @@ topic: platforms
 editorial_order: 1
 featured: true
 reviewed: "2026-12-02"
+worked_example: {"title": "Same-size fill across four sample order books", "columns": ["Book", "Fee (bp)", "VWAP (USD)", "Price impact + spread (USD)", "Fee (USD)", "Total (USD)", "Total (bp)"], "equation": "\\begin{gathered}C_{\\mathrm{total}}=q(\\bar p-p_{\\mathrm{mid}})+q\\,\\bar p\\,r\\\\C_{\\mathrm{bp}}=10{,}000\\,\\frac{C_{\\mathrm{total}}}{q\\,p_{\\mathrm{mid}}}\\end{gathered}", "expression": "Execution cost = quantity × (VWAP − decision midpoint) + quantity × VWAP × fee rate.", "chart": [5], "chart_title": "Cost to buy 0.05 BTC at the same reference price", "chart_type": "bar"}
 ---
 Start with the pair you need and what your client must do. **Kraken Pro** and **Coinbase Advanced** are options for BTC/USD data. **Binance Spot Testnet** and **OKX Demo Trading** let developers rehearse order workflows with virtual funds.
 
@@ -59,3 +60,25 @@ Demo Trading lets you test placing and cancelling orders through the API. Use se
 Use the [brokers and exchanges catalog](/en/brokers/) to find more venues. The [Python backtesting guide](/en/soft/python-backtesting/) compares ways to test a strategy using historical data.
 
 For a closer comparison, see [Kraken and Coinbase on BTC/USD](/en/articles/kraken-vs-coinbase-btc-usd/) and [Binance Spot Testnet vs OKX Demo Trading](/en/articles/binance-testnet-vs-okx-demo/).
+
+## A venue comparison you can reproduce
+
+The public API requests above answer one question. Can the client see the last trade for the intended instrument? To select a venue for a strategy that takes liquidity, add an order-book experiment. Choose one quote currency, a fixed amount in base units and a timestamp rule. Download both sides of the book, retain the venue timestamp when available and stamp local receipt in UTC. Record a row even when a venue times out or returns too little depth. Otherwise the worst periods silently drop out of the comparison.
+
+Here we isolate one purchase. The four lettered books and the fee inputs are synthetic. They demonstrate how to compare the real venues once you have the same pair and account rates. The reference price is 60,000 USD and the order buys 0.05 BTC. In book A the best ask offers 0.02 BTC at 60,015, so the remaining 0.03 must fill at 60,060. The notional is 1,200.30 + 1,801.80 = 3,002.10 USD. The decision-time reference for the same quantity is 3,000 USD. The gap between the two captures the spread paid relative to that reference and the cost of crossing deeper levels.
+
+{% include editorial_example.html %}
+
+### What changes the result
+
+Book B has a better average execution price than A. Its 25 bp commission raises the total to about 8.10 USD, compared with 5.10 USD on A. This is a useful sensitivity check for rankings based only on a fee or spread. The script charges each venue's assumed fee on the executed notional. At larger size, extend the visible depth or report incomplete execution separately. Do the same calculation on bids for an exit. A maker-order study needs observed fill rates and time in queue, since a quote on the book alone gives no fill guarantee.
+
+{% include editorial_example_code.html %}
+
+### Turn the example into a test plan
+
+- Compare eligible account tiers with the official schedules and capture the fee currency. Convert a fee paid in a third asset at the corresponding execution time.
+- Run a small set of order sizes from the actual strategy. Save the spread, VWAP, fee, fill coverage and failure reason. Compare median and 95th-percentile costs over matching intervals.
+- For a software rollout, exercise rejected price or size, a filled order, a partial fill and a lost acknowledgement in the supported demo environment. Check market-data connectivity and trading state separately.
+
+The site’s [Kraken and Coinbase order-book analysis](/en/articles/kraken-vs-coinbase-btc-usd/) goes one step further and varies the order size on the same pair.

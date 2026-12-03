@@ -2880,6 +2880,15 @@ home_page:
   open_pedia: Открыть Алгопедию
 articles: Разборы
 editorial:
+  example_navigation: "Переход к практическому примеру"
+  example_jump: "К расчёту"
+  code_jump: "Код на Python"
+  example_results: "Результаты примера"
+  example_chart_unavailable: "График недоступен. Значения приведены в таблице выше."
+  code_heading: "Как повторить расчёт на Python"
+  download_python: "Скачать скрипт Python"
+  download_example_data: "Скачать свечи (CSV)"
+  example_data_hint: "Сохрани скрипт и CSV в одной папке, затем запусти скрипт через Python 3."
   description: "Практические разборы и сравнения криптобирж, инструментов бэктестинга и торговых платформ."
   all: "Все разборы"
   author_description: "Публикации %name% на AlgoTradingLib."

@@ -55,12 +55,17 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
-  {% if content contains 'data-indicator-chart=' or content contains 'data-formula-example=' or content contains 'data-formula-expression=' %}
+  {% if content contains 'data-indicator-chart=' or content contains 'data-formula-example=' or content contains 'data-formula-expression=' or content contains 'data-worked-chart=' %}
   <link rel="stylesheet" href="{{ '/assets/css/indicator-chart.css' | relative_url }}">
   {% endif %}
-  {% if content contains 'data-indicator-chart=' or content contains 'data-formula-example=' %}
+  {% if content contains 'data-indicator-chart=' or content contains 'data-formula-example=' or content contains 'data-worked-chart=' %}
   {% include chart_assets.html %}
+  {% endif %}
+  {% if content contains 'data-indicator-chart=' or content contains 'data-formula-example=' %}
   <script src="{{ '/assets/js/indicator-calculations.js' | relative_url }}" defer></script>
+  {% endif %}
+  {% if content contains 'data-worked-chart=' %}
+  <script src="{{ '/assets/js/editorial-results-chart.js' | relative_url }}" defer></script>
   {% endif %}
   {% if content contains 'data-indicator-chart=' %}
   <script src="https://cdn.jsdelivr.net/npm/@stocksharp/chart@2.6.3/dist/sschartui.js" integrity="sha384-ZFDde3MALcXwUCom9x52X5xtOv+naGR4wA1/jlCxZX7tQV30CXlavp6aUUPVzNbG" crossorigin="anonymous" defer></script>

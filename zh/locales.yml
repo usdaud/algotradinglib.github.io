@@ -265,6 +265,15 @@ home_page:
   open_pedia: 打开算法百科
 articles: 实用指南
 editorial:
+  example_navigation: "实算示例导航"
+  example_jump: "计算示例"
+  code_jump: "Python 示例"
+  example_results: "示例计算结果"
+  example_chart_unavailable: "图表暂时无法显示。计算值见上方表格。"
+  code_heading: "用 Python 复现结果"
+  download_python: "下载 Python 脚本"
+  download_example_data: "下载 K 线数据（CSV）"
+  example_data_hint: "将脚本与 CSV 文件保存在同一文件夹，然后用 Python 3 运行。"
   description: "交易实用指南，以及加密货币交易所、回测工具和交易平台的比较。"
   all: "全部指南"
   author_description: "%name% 为 AlgoTradingLib 撰写的文章。"

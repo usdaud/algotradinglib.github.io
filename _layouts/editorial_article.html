@@ -2,9 +2,20 @@
 layout: base
 ---
 <article class="prose software-guide editorial-article">
-  <header class="article-heading">
-    <h1>{{ page.title | escape }}</h1>
-    {% include article_byline.html %}
+  <header class="article-heading{% if page.editorial_thumbnail %} article-heading--illustrated{% endif %}">
+    <div>
+      <h1>{{ page.title | escape }}</h1>
+      {% include article_byline.html %}
+    </div>
+    {% if page.editorial_thumbnail %}
+    <img class="article-cover" src="{{ page.editorial_thumbnail | relative_url | escape }}" width="288" height="288" alt="" decoding="async">
+    {% endif %}
   </header>
+  {% if page.worked_example %}
+  <nav class="editorial-jump" aria-label="{{ page.locale.editorial.example_navigation | escape }}">
+    <a href="#worked-example">{{ page.locale.editorial.example_jump | escape }}</a>
+    <a href="#worked-code">{{ page.locale.editorial.code_jump | escape }}</a>
+  </nav>
+  {% endif %}
   {{ content }}
 </article>

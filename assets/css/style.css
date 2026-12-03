@@ -641,6 +641,40 @@ i[aria-hidden="true"] { flex: none; }
 }
 
 .editorial-article td { min-width: 9rem; }
+.article-heading--illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 19vw, 12rem);
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+.article-cover { width: 100%; height: auto; border-radius: var(--radius); }
+.editorial-jump { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; margin-block-end: 1.6rem; font-size: .9rem; }
+.editorial-example, .editorial-code { scroll-margin-top: 6rem; }
+.editorial-example .formula-math--display { font-size: clamp(.94rem, 4vw, 1.06rem); }
+.editorial-results-scroll { max-width: 100%; overflow-x: auto; }
+.editorial-results-details { margin-block: 1rem; }
+.editorial-results-details summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.editorial-results-details .editorial-results-scroll { max-height: 22rem; }
+.prose .editorial-results { display: table; max-width: none; }
+.editorial-article .editorial-results td,
+.editorial-article .editorial-results th { min-width: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.editorial-results caption { caption-side: top; padding: .5rem .75rem; text-align: start; font-size: .875rem; color: var(--muted); }
+.editorial-results-chart .indicator-chart__plot { height: clamp(14rem, 42vw, 20rem); }
+.editorial-code {
+  margin-block: 1.55rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.editorial-code__links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; font-size: .875rem; }
+.prose .editorial-code__hint { font-size: .875rem; color: var(--muted); }
+.editorial-code figure.highlight { margin-inline: 0; }
+.editorial-code pre { max-height: 32rem; tab-size: 4; }
+.editorial-code .highlight :is(.k, .kn, .kd, .nb) { color: var(--accent); }
+.editorial-code .highlight :is(.s, .s1, .s2, .sd, .sa) { color: light-dark(#8a325c, #f5afd1); }
+.editorial-code .highlight :is(.mi, .mf, .mb) { color: light-dark(#825013, #f0bf79); }
+.editorial-code .highlight :is(.c, .c1, .cm) { color: var(--muted); }
 .software-screenshots { margin-top: 2.3rem; scroll-margin-top: 6rem; }
 .screenshot-grid {
   display: grid;
@@ -807,6 +841,9 @@ i[aria-hidden="true"] { flex: none; }
   .editorial-with-thumbnail .editorial-summary { display: contents; }
   .editorial-with-thumbnail .editorial-summary h3 { align-self: center; }
   .editorial-with-thumbnail .editorial-summary p { grid-column: 1 / -1; }
+  .article-heading--illustrated { grid-template-columns: minmax(0, 1fr) 5rem; align-items: start; gap: .75rem; }
+  .article-heading--illustrated h1 { font-size: clamp(1.62rem, 6.5vw, 2.2rem); }
+  .editorial-code { padding: .65rem; }
   .letter-grid { grid-template-columns: repeat(auto-fill, minmax(3.8rem, 1fr)); }
 }
 

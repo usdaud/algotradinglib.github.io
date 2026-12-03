@@ -59,10 +59,20 @@ module Jekyll
     def process_editorial_pages(site, locales, base_url)
       guides = site.pages.select { |page| %w[software_guide editorial_article].include?(page.data['layout']) }
       thumbnails = site.data.fetch('editorial_thumbnails', {})
+      example_rows = site.data.fetch('editorial_worked_examples', {})
+      example_sources = {}
       guides.each do |page|
         page.data['locale'] = locales.fetch(page.data['lang'])
-        thumbnail = thumbnails[File.basename(page.url)]
+        slug = File.basename(page.url)
+        thumbnail = thumbnails[slug]
         page.data['editorial_thumbnail'] = "/assets/images/editorial-thumbnails/#{thumbnail}.webp" if thumbnail
+        next unless page.data['worked_example']
+
+        rows = example_rows.fetch(slug)
+        example_path = "assets/downloads/editorial/#{slug}.py"
+        page.data['worked_example_rows'] = rows
+        page.data['worked_example_path'] = "/#{example_path}"
+        page.data['worked_example_code'] = example_sources[slug] ||= File.read(File.join(site.source, example_path), encoding: 'UTF-8').rstrip
       end
       connect_author_profiles(site, locales, base_url)
 

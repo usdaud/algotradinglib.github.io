@@ -8,6 +8,7 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 6
 reviewed: "2026-12-03"
+worked_example: {"title": "The order size at which the lower fee stops helping", "columns": ["Notional", "B price bp", "A total bp", "B total bp", "A cash", "B cash"], "equation": "\\begin{gathered}C_{\\mathrm{bp}}=r_{\\mathrm{bp}}+s_{\\mathrm{bp}}\\\\C_{\\mathrm{cash}}\\simeq N\\frac{C_{\\mathrm{bp}}}{10^4}\\\\s_B^\\star=r_A+s_A-r_B=12+4-7=9\\ \\mathrm{bp}\\end{gathered}", "expression": "Total bp = fee bp + price cost bp. At the assumed rates, B ties A if B's price cost is 9 bp.", "chart": [2, 3], "chart_title": "Cost in basis points against order notional", "chart_type": "line"}
 ---
 Compare the cost of a fixed side and quantity, with the same quote currency and decision time. For a buy, execution price cost is the filled quantity multiplied by fill price minus the reference price per unit. For a sell, reverse the price difference. Add the commission translated to the quote currency if it was deducted in another asset.
 
@@ -22,3 +23,19 @@ For a 1,000-unit order, a 10 bp fee costs 1.00. An execution price cost of 5 bp 
 Evaluate entry and exit separately. Compute the execution price cost against each side’s decision-time midpoint so the spread already present in that cost is counted once. If an order consumes multiple levels, use its volume-weighted fill price and keep any unfilled quantity visible. For a resting limit compare fill rate and waiting time in addition to the maker fee.
 
 Verify the pair’s current fee with the venue. Use [the Kraken and Coinbase BTC/USD example](/en/articles/kraken-vs-coinbase-btc-usd/) for order-book inputs and [the exchange comparison](/en/articles/best-crypto-exchanges/) for links to fee schedules.
+
+## Find the break-even impact before picking a venue
+
+Suppose A charges 12 basis points and adds about 4 through execution price over the sizes you care about. B has a lower fee of 7 basis points, but its depth is uneven. Build a size grid and estimate price cost relative to a consistent decision midpoint. These numbers are a hypothetical input, not rates for the venues listed in the comparison. At 1,000 units of quote notional and 1 basis point of price cost, B costs 0.80 units versus 1.60 at A. At 10,000 and 15 basis points of impact, B costs 22 while A costs 16. The fee saving is 5 basis points, so B can absorb up to 9 total basis points of price cost and still tie A.
+
+The convenient basis-point sum is an approximation when the commission is charged on actual executed notional. For exact post-trade accounting, store the benchmark and actual fill cashflows per fill plus the actual fee, then compare. A negative price cost can correctly represent price improvement against the chosen benchmark.
+
+{% include editorial_example.html %}
+
+### Keep the benchmark consistent
+
+For a buy, compare average paid price to the midpoint observed before you route the order. For a sell, reverse the sign. If you benchmark to the best ask or bid you have moved the half-spread outside the price-cost term. Add it only if your chosen measure requires it. Incomplete fills need a coverage column, and remainders routed elsewhere may add delay and a separate fee. Report entry and exit independently before adding their expenses.
+
+{% include editorial_example_code.html %}
+
+Replace the synthetic B column with depth-walk results from multiple snapshots, then calculate several percentiles for each size. Net results can be highly sensitive to a few large orders. [Walk the ask ladder for four sizes](/en/articles/kraken-vs-coinbase-btc-usd/).

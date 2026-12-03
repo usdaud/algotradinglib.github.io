@@ -1,0 +1,12 @@
+{% assign labels = page.locale.editorial %}
+<section class="editorial-code" id="worked-code" aria-labelledby="worked-code-title">
+  <h3 id="worked-code-title">{{ labels.code_heading | escape }}</h3>
+  <div class="editorial-code__links">
+    <a href="{{ page.worked_example_path | relative_url | escape }}" download>{{ labels.download_python | escape }}</a>
+    {% if page.worked_example.dataset %}
+    <a href="{{ '/assets/downloads/editorial/kraken-daily-sample.csv' | relative_url }}" download>{{ labels.download_example_data | escape }}</a>
+    {% endif %}
+  </div>
+  {% if page.worked_example.dataset %}<p class="editorial-code__hint">{{ labels.example_data_hint | escape }}</p>{% endif %}
+  {% highlight python %}{{ page.worked_example_code }}{% endhighlight %}
+</section>

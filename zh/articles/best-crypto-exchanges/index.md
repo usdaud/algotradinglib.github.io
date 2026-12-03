@@ -9,6 +9,7 @@ topic: platforms
 editorial_order: 1
 featured: true
 reviewed: "2026-12-02"
+worked_example: {"title": "对四组样本订单簿执行相同数量的买单", "columns": ["订单簿", "费率（基点）", "VWAP（USD）", "价格成本（USD）", "手续费（USD）", "合计（USD）", "合计（基点）"], "equation": "\\begin{gathered}C_{\\mathrm{total}}=q(\\bar p-p_{\\mathrm{mid}})+q\\,\\bar p\\,r\\\\C_{\\mathrm{bp}}=10{,}000\\,\\frac{C_{\\mathrm{total}}}{q\\,p_{\\mathrm{mid}}}\\end{gathered}", "expression": "Execution cost = quantity × (VWAP − decision midpoint) + quantity × VWAP × fee rate.", "chart": [5], "chart_title": "在相同基准价格上买入 0.05 BTC 的成本", "chart_type": "bar"}
 ---
 先确定所需交易对和需要验证的操作。**Kraken Pro** 和 **Coinbase Advanced** 都提供 BTC/USD 市场数据。**Binance Spot Testnet** 和 **OKX Demo Trading** 可以使用虚拟资金测试订单流程。
 
@@ -59,3 +60,25 @@ Demo Trading 支持用模拟凭据测试下单与撤单。为模拟环境和生�
 可以在[经纪商与交易所目录](/zh/brokers/)查找更多交易场所，再从 [Python 回测工具比较](/zh/soft/python-backtesting/)中选择仿真工具。
 
 进一步查看 [Kraken 与 Coinbase 的 BTC/USD 深度比较](/zh/articles/kraken-vs-coinbase-btc-usd/)及 [Binance Spot Testnet 与 OKX Demo Trading 对比](/zh/articles/binance-testnet-vs-okx-demo/)。
+
+## 怎样亲自比较订单执行
+
+上面的公开请求可以验证客户端能否读取目标品种的最新成交。若策略主动取走流动性，还应比较订单簿。统一报价货币、基础币数量与时间戳对齐规则。保存买卖两侧以及交易所事件时间，同时记录本地接收 UTC 时间。超时或深度不足也应留下结果，否则执行最困难的时段会被遗漏。
+
+以下四组标为 A 至 D 的盘口及费率均用于教学；同样流程可用来对照有相同交易对和实际费率的场所。决策时的基准为 60,000 USD，买入 0.05 BTC。A 的卖一挂量 0.02 BTC、价格 60,015，剩余 0.03 BTC 需要按 60,060 取得。成交额为 **1,200.30 + 1,801.80 = 3,002.10 USD**，按基准计算则为 3,000 USD。差值包含相对中间价支付的点差，以及跨档成交造成的额外成本。
+
+{% include editorial_example.html %}
+
+### 提取最有用的差异
+
+B 的成交均价更低，但 25 基点的手续费令其总成本约为 8.10 USD，A 约为 5.10 USD。脚本按成交金额收取假设手续费。订单增大后应使用更深的盘口，并单独记录无法成交的数量。卖出时沿买盘计算。被动挂单还需观察排队时间与成交比例。
+
+{% include editorial_example_code.html %}
+
+### 将示例用到实际验证
+
+- 核对账户档位、适用交易对与扣费币种，用成交时点汇率把第三种资产费用换算。
+- 按实际策略测量多个数量，保存价差、VWAP、费用、成交比例及失败原因。对相同时段比较中位数与 95 分位成本。
+- 利用适用的模拟环境测试错误的价格与数量、完全成交、部分成交和确认丢失。分开检查市场行情与订单状态。
+
+[Kraken 与 Coinbase 的盘口对比](/zh/articles/kraken-vs-coinbase-btc-usd/)继续比较同一交易对上的多个订单数量。

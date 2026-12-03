@@ -8,6 +8,7 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 3
 reviewed: "2026-12-03"
+worked_example: {"title": "四个客户端限价单校验用例", "columns": ["场景", "限价", "数量（BTC）", "样本 A", "样本 B"], "equation": "\\begin{gathered}p\\bmod\\Delta_p=0,\\quad q\\bmod\\Delta_q=0\\\\q\\ge q_{\\min},\\quad pq\\ge N_{\\min}\\end{gathered}", "expression": "Check price increment, quantity step, minimum quantity and the configured minimum notional."}
 ---
 先用模拟环境测试客户端能否在下单前正确读取价格与数量约束。两平台连接模拟环境的方式各有要求。
 
@@ -33,3 +34,19 @@ reviewed: "2026-12-03"
 比较客户端如何处理事件。成交价与成交频率受各环境订单簿影响。[Binance Spot Testnet 文档](https://developers.binance.com/en/docs/products/spot/testnet/general-info) · [OKX 模拟交易 API](https://www.okx.com/docs-v5/en/#overview-demo-trading-services)
 
 后续可运行[市价单和限价单测试场景](/zh/articles/market-vs-limit-orders-sandbox/)。
+
+## 发送模拟订单前验证舍入规则
+
+本文前面的接口请求会获取当前品种信息。将所需规则固定为小型测试样本。A 的价格步长为 0.01、数量步长为 0.00001 BTC，最小名义金额为 5。B 的价格步长为 0.1、数量步长为 0.00000001 BTC，最小数量为 0.00002 BTC。这个离线 B 样本未启用最小名义金额检查。实际账户可能还有其他限制。`OK` 表示通过本示例所检查的规则。
+
+场景 2 以 60,000.03 买 0.0001 BTC。价格在 A 的分位网格上，但处于 B 的两个有效价位之间。场景 3 的名义金额为 **60,000 × 0.00005 = 3**，数量满足 A 的步进，金额低于 5。场景 4 名义金额达到 5.46，此时单独触发 A 的数量步长检查。
+
+{% include editorial_example.html %}
+
+### 是否应自动舍入
+
+使用十进制或交易所定义的整数刻度。买单价格向上舍入会提高用户授权的限价，数量向下舍入可能再次低于最小金额。保留原始参数，返回清楚的拒绝原因，由策略选择新价格或数量。记录规则获取时间，并在收到相关拒绝时刷新。余额、市场状态、订单类型与价格范围仍由场所校验。
+
+{% include editorial_example_code.html %}
+
+四个用例可以离线运行。连接模拟环境后，将场所返回与本地结果并排记录。[Binance 现货过滤器](https://developers.binance.com/en/docs/products/spot/filters) · [市价与限价测试](/zh/articles/market-vs-limit-orders-sandbox/)

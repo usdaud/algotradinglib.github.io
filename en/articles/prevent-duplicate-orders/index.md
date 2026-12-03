@@ -8,6 +8,7 @@ author: gromo-zeka
 topic: execution
 editorial_order: 5
 reviewed: "2026-12-03"
+worked_example: {"title": "Single order intent across a lost acknowledgement", "columns": ["Checkpoint", "Local state", "Venue orders", "Venue filled units"], "equation": "N_{\\mathrm{submit}}(\\mathrm{intent})=1", "expression": "One claimed intent produces one submission in the lost-acknowledgement replay."}
 ---
 A timed-out submission can have an unknown outcome. The exchange may have accepted an order even though the client saw no response. Persist the intent and its client order identifier before the call. Tie the intent to the account, venue, instrument and direction.
 
@@ -18,3 +19,17 @@ Suppose the client sends a buy with client ID `paper-1042`. The exchange accepts
 Use one process or transactional claim for each pending intent. Record the terminal outcome once, with the exchange’s order ID when known. On restart load unapplied outcomes and reconcile them before retrying. Treat temporarily missing query results as uncertain and follow the venue’s rules for any safe retry. [Binance timeouts and execution status](https://developers.binance.com/en/docs/products/spot/rest-api) · [Kraken client order identifiers](https://docs.kraken.com/exchange/guides/general/clordid)
 
 Test an ambiguous response after both an accepted resting order and an immediate fill. In both cases the ledger should represent one intended order and the actual executed inventory. [Process partial fills](/en/articles/partial-fills/).
+
+## Reproduce a timeout after the venue already filled the order
+
+Use SQLite for the internal intent and a Python dictionary as a fake venue. First reserve a stable key and client ID. Claim the record with a conditional update from `new` to `submitting`, then commit before attempting the simulated submission. The venue fills one unit and the response is lost. On timeout, the ledger records `unknown`. A second worker using the same conditional update affects zero rows, so no second submission occurs.
+
+{% include editorial_example.html %}
+
+### Reconcile the unknown outcome by identity
+
+The fixture finds the original fill via the stored client ID, and the ledger ends in `filled` with one position unit. Without the guard, a retry with a freshly generated client ID could produce another one-unit order. The table distinguishes local state from observed venue executions. This makes it possible to test an unresolved operation even when the strategy process cannot see the result immediately.
+
+{% include editorial_example_code.html %}
+
+The in-memory database stands in for a durable database on restart. Production recovery should inspect both `submitting` and `unknown` after a crash. A status query that returns no match can itself be delayed. Only schedule another submission when the documented venue policy and reconciliation provide enough evidence to do so.

@@ -2880,6 +2880,15 @@ home_page:
   open_pedia: Open Algopedia
 articles: Guides
 editorial:
+  example_navigation: "Worked example navigation"
+  example_jump: "Worked calculation"
+  code_jump: "Python example"
+  example_results: "Results from the example"
+  example_chart_unavailable: "Chart unavailable. The table above shows the calculated values."
+  code_heading: "Reproduce the result in Python"
+  download_python: "Download Python script"
+  download_example_data: "Download candle data (CSV)"
+  example_data_hint: "Save the script and the CSV in the same folder, then run the script in Python 3."
   description: "Trading guides and comparisons of exchanges, backtesting tools and platforms."
   all: "All guides"
   author_description: "Articles by %name% on AlgoTradingLib."
