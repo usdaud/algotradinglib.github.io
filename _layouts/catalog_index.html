@@ -20,6 +20,7 @@ layout: base
       {% if page.section == 'brokers' %}
         <a href="{{ lang_root | append: 'articles/best-crypto-exchanges/' | relative_url }}">{{ locale.editorial.exchange_comparison | escape }}</a>
       {% elsif page.section == 'soft' %}
+        <a href="{{ lang_root | append: 'articles/#software' | relative_url }}">{{ locale.editorial.topics.software | escape }}</a>
         {% assign guides = site.pages | where: 'layout', 'software_guide' | where: 'lang', page.lang %}
         {% for guide in guides %}<a href="{{ guide.url | relative_url }}">{{ guide.title | escape }}</a>{% endfor %}
       {% endif %}

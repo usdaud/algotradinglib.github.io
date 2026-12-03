@@ -9,7 +9,7 @@
           {% include software_thumbnail.html screenshot=screenshot %}
         </a>
         <figcaption>
-          <span>{{ caption | escape }}</span>
+          <span>{% if screenshot.product %}<strong>{{ screenshot.product | escape }}</strong> · {% endif %}{{ caption | escape }}</span>
           <a href="{{ screenshot.source | escape }}" target="_blank" rel="noopener noreferrer">{{ page.locale.interface.screenshot_source }}</a>
         </figcaption>
       </figure>

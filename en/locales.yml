@@ -2898,6 +2898,7 @@ editorial:
   exchange_comparison: "Compare crypto exchanges"
   topics_label: "Guide topics"
   topics:
+    software: "Trading software"
     platforms: "Exchanges and platforms"
     market-data: "Market data"
     indicators: "Technical indicators"

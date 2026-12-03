@@ -283,6 +283,7 @@ editorial:
   exchange_comparison: "比较加密货币交易所"
   topics_label: "指南主题"
   topics:
+    software: "交易软件"
     platforms: "交易所与平台"
     market-data: "市场数据"
     indicators: "技术指标"

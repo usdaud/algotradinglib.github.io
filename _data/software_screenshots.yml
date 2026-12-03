@@ -18,6 +18,26 @@ amibroker:
       ru: "Вкладки листов графиков"
       zh: "图表工作表标签"
 
+freqtrade:
+  - image: "/assets/images/software-screenshots/freqtrade/trade-pane.png"
+    source: "https://www.freqtrade.io/en/stable/freq-ui/#trade-view"
+    width: 1902
+    height: 958
+    caption:
+      en: "FreqUI chart and trade monitoring view"
+      ru: "График и панель наблюдения за сделками в FreqUI"
+      zh: "FreqUI 的图表与成交监控界面"
+
+hummingbot:
+  - image: "/assets/images/software-screenshots/hummingbot/backtest.png"
+    source: "https://hummingbot.org/dashboard/backtest/#run-backtesting"
+    width: 1323
+    height: 863
+    caption:
+      en: "Example controller report in Hummingbot Dashboard"
+      ru: "Пример отчёта контроллера в Hummingbot Dashboard"
+      zh: "Hummingbot Dashboard 中的控制器报告示例"
+
 atas:
   - image: "/assets/images/software-screenshots/atas/chart-window.png"
     preview: "/assets/images/software-screenshots/atas/chart-window-preview.webp"

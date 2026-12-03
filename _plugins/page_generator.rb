@@ -59,6 +59,7 @@ module Jekyll
     def process_editorial_pages(site, locales, base_url)
       guides = site.pages.select { |page| %w[software_guide editorial_article].include?(page.data['layout']) }
       thumbnails = site.data.fetch('editorial_thumbnails', {})
+      screenshots = site.data.fetch('software_screenshots', {})
       example_rows = site.data.fetch('editorial_worked_examples', {})
       example_sources = {}
       guides.each do |page|
@@ -66,6 +67,11 @@ module Jekyll
         slug = File.basename(page.url)
         thumbnail = thumbnails[slug]
         page.data['editorial_thumbnail'] = "/assets/images/editorial-thumbnails/#{thumbnail}.webp" if thumbnail
+        if page.data['software_screens']
+          page.data['editorial_screenshots'] = page.data['software_screens'].map do |screen|
+            screenshots.fetch(screen.fetch('key')).fetch(screen.fetch('index', 0)).merge('product' => screen.fetch('product'))
+          end
+        end
         next unless page.data['worked_example']
 
         rows = example_rows.fetch(slug)

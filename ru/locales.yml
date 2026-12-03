@@ -2898,6 +2898,7 @@ editorial:
   exchange_comparison: "Сравнить криптобиржи"
   topics_label: "Темы разборов"
   topics:
+    software: "Торговый софт"
     platforms: "Биржи и платформы"
     market-data: "Рыночные данные"
     indicators: "Технические индикаторы"
