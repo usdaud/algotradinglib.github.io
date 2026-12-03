@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: backtesting
 editorial_order: 5
 reviewed: "2026-12-03"
-worked_example: {"title": "相同 BTC/USD 历史上的九组 SMA 参数", "columns": ["快线 / 慢线", "成交次数", "费率 0.10% 时收益，%", "费率 0.25% 时收益，%", "基准回撤，%", "最终 BTC"], "equation": "\\begin{gathered}I_{t+1}=\\mathbf{1}\\{SMA_{\\mathrm{fast},t}>SMA_{\\mathrm{slow},t}\\}\\\\R=100\\left(\\frac{E_{\\mathrm{end}}}{E_{\\mathrm{start}}}-1\\right)\\end{gathered}", "expression": "After each close, set next-open long state if fast SMA is above slow SMA. Return% = 100 × (end equity / start equity − 1).", "chart": [2, 3], "chart_title": "不同 SMA 周期与手续费下的净收益", "chart_type": "line", "dataset": true}
+worked_example: {"title": "相同 BTC/USD 历史上的九组 SMA 参数", "columns": ["快线 / 慢线", "成交次数", "费率 0.10% 时收益，%", "费率 0.25% 时收益，%", "基准回撤，%", "最终 BTC"]}
 ---
+
+一个参数排在首位，旁边两个却亏钱。先用相邻值排查[过拟合（英文）](../../../en/pedia/o/overfitting.md)，再把同一条规则放到[后一个时间窗口（英文）](../../../en/pedia/w/walk_forward_analysis.md)验证。
+
 参数搜索中，某个设置可能特别高而周围结果较弱。用相同样本、成交规则和费用对比相邻设置，保存成交次数、换手与回撤。
 
 ## 查看一张小网格
@@ -40,6 +43,6 @@ worked_example: {"title": "相同 BTC/USD 历史上的九组 SMA 参数", "colum
 
 手续费按每次成交收取。均线参数的小幅变化可能改变交叉日期，进而改变成交次数。将基础费率收益、高费率收益和按日收盘计算的回撤一起比较。如果某组收益很高而相邻参数的路径明显不同，可以逐笔核对成交日。
 
-{% include editorial_example_code.html %}
+[下载 Python 校验脚本](../../../assets/downloads/editorial/parameter-sensitivity-backtest.py) · [示例日线数据（CSV）](../../../assets/downloads/editorial/kraken-daily-sample.csv)
 
 这段历史较短，用于检查计算。比较参数时对每组使用同一个首个交易日和价格文件。进行样本外验证时，在下一个评估窗口打开前冻结参数。

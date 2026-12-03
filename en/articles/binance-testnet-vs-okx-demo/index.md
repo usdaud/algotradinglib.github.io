@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 3
 reviewed: "2026-12-03"
-worked_example: {"title": "Four client-side limit-order validation cases", "columns": ["Case", "Limit price", "Quantity (BTC)", "Fixture A", "Fixture B"], "equation": "\\begin{gathered}p\\bmod\\Delta_p=0,\\quad q\\bmod\\Delta_q=0\\\\q\\ge q_{\\min},\\quad pq\\ge N_{\\min}\\end{gathered}", "expression": "Check price increment, quantity step, minimum quantity and the configured minimum notional."}
 ---
+
+Send one very small [limit order](../../pedia/l/limit_order.md) on each demo. Record what the [trading API](../../pedia/a/api_trading.md) returns for the accepted quantity, order ID and status after a cancel or fill.
+
 The first useful sandbox test checks whether the client can read price and quantity rules before it submits an order. The platforms configure demo traffic differently.
 
 | Check | Binance Spot Testnet | OKX Demo Trading |
@@ -41,12 +43,10 @@ The instrument requests in the article provide live metadata. Copy selected rule
 
 Case 2 is 60,000.03 for 0.0001 BTC. The amount is above the configured minimum in A and the price is on its cent grid. The same price misses the 0.1 grid in B. Case 3 would cost 3 quote units at the limit, below A’s notional floor even though the quantity itself is on the grid. Case 4 isolates the quantity-step rule. Its notional is 5.46, while its 0.000091 quantity fails A’s step of 0.00001.
 
-{% include editorial_example.html %}
-
 ### What to verify before you round anything
 
 Use decimals or exchange-defined integer ticks. Rounding a buy towards a higher price changes the limit the caller authorized, and rounding down on size can drop the amount below the minimum. Keep the original request and return a distinct reason so the user or strategy can pick a revised limit. Store the instrument rules with a retrieval time and refresh on a rule rejection. Price, size and notional validation still leave checks for balances, market state, order type and price bands to the venue.
 
-{% include editorial_example_code.html %}
+[Download the Python check](../../../assets/downloads/editorial/binance-testnet-vs-okx-demo.py)
 
 The four local cases can run in a unit test without a demo key. Start the connected demo test after these checks make sense. Save the venue response next to the local decision and compare fields on each failure. [Binance spot filters](https://developers.binance.com/en/docs/products/spot/filters) · [Market and limit test scenarios](/en/articles/market-vs-limit-orders-sandbox/)

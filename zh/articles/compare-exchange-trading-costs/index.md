@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 6
 reviewed: "2026-12-03"
-worked_example: {"title": "低手续费在什么订单规模下失去优势", "columns": ["名义金额", "B 价格基点", "A 总基点", "B 总基点", "A 金额成本", "B 金额成本"], "equation": "\\begin{gathered}C_{\\mathrm{bp}}=r_{\\mathrm{bp}}+s_{\\mathrm{bp}}\\\\C_{\\mathrm{cash}}\\simeq N\\frac{C_{\\mathrm{bp}}}{10^4}\\\\s_B^\\star=r_A+s_A-r_B=12+4-7=9\\ \\mathrm{bp}\\end{gathered}", "expression": "Total bp = fee bp + price cost bp. At the assumed rates, B ties A if B's price cost is 9 bp.", "chart": [2, 3], "chart_title": "各名义金额下的总成本（基点）", "chart_type": "line"}
+worked_example: {"title": "低手续费在什么订单规模下失去优势", "columns": ["名义金额", "B 价格基点", "A 总基点", "B 总基点", "A 金额成本", "B 金额成本"]}
 ---
+
+手续费表很容易对比。再记录两边的[买卖价差（英文）](../../../en/pedia/b/bid-ask_spread.md)以及满足整笔数量的价格，才能比较一笔实际可执行交易的[交易成本（英文）](../../../en/pedia/t/trading_costs.md)。
+
 统一方向、数量、报价币种与决策时间。买入的执行价格成本为成交数量乘以成交单价减基准单价。卖出时反转价差。手续费若以另一种资产收取，要换算成报价币种。
 
 ## 尝试两家假设平台
@@ -35,7 +38,5 @@ worked_example: {"title": "低手续费在什么订单规模下失去优势", "c
 ### 统一成本基准
 
 买入均价对照路由前的中间价，卖出反转价差。如果用买一或卖一做参考，半价差会落在该价格成本之外。按预定义口径计入一次。部分成交单列完成比例，转发剩余订单产生的延迟与费用另计。买卖两边分别估算后再合计。
-
-{% include editorial_example_code.html %}
 
 用多个订单簿快照的跨档结果替换教学 B 列，再按规模比较分位数。[对照四种数量的盘口成交](/zh/articles/kraken-vs-coinbase-btc-usd/)。

@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: backtesting
 editorial_order: 4
 reviewed: "2026-12-03"
-worked_example: {"title": "三个滚动折中的可用两步标签", "columns": ["折", "训练 K 线", "训练标签数", "验证 K 线", "验证标签数", "测试 K 线", "测试标签数"], "equation": "\\begin{gathered}y_i=\\frac{P_{i+h}}{P_i}-1\\\\ a\\leq i,\\quad i+h<b\\qquad\\text{for }[a,b)\\end{gathered}", "expression": "For a half-open block [a, b), retain i if a ≤ i and i + horizon < b."}
 ---
+
+先标出能够选择参数的日期，把之后的结果放在线的另一边。这是进行[向前滚动验证（英文）](../../../en/pedia/w/walk_forward_analysis.md)、判断结果是否依赖[过拟合（英文）](../../../en/pedia/o/overfitting.md)的起点。
+
 每一轮先用当时已有的数据训练，再在后面的验证期选择参数，冻结设置后进入下一测试窗口。查看结果前应预先约定窗口长度和选择指标。
 
 | 轮次 | 训练 | 验证 | 测试 |
@@ -25,16 +27,10 @@ worked_example: {"title": "三个滚动折中的可用两步标签", "columns": 
 
 明确仓位如何跨窗口处理。连续模拟承接仓位及费用，独立重置则应按独立样本解释。保存各轮参数、笔数、费用与回撤，便于定位贡献最大的市场阶段。[TimeSeriesSplit 与 gap 参数](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) · [检测前视偏差](/zh/articles/detect-look-ahead-bias/)。
 
-## 在训练前先数清可用标签
+## 跟踪跨过边界的两个标签
 
-构造 26 根从 0 开始编号的 K 线。每折用 10 根训练、4 根验证、4 根测试，下一折整体右移四根。标签取从当前到两根之后的收益。第一折的训练 K 线 7 的标签在 9 结束，可以使用。K 线 8 的标签在 10 结束，已进入验证块。脚本仅保留起点和终点都落在各自区块内的标签。
+第一折在第 9 根 K 线结束训练，第 10 根开始验证。第 7 根的标签取到第 9 根的变化，训练结束时已经可知。第 8 根的标签需要第 10 根收盘价，应留在训练块之外，并记下原因。小例子往往就能发现大数据集中切分错误。
 
-{% include editorial_example.html %}
+冻结的模型仍可在四根测试 K 线上都给出预测。若目标看未来两根 K 线，且结果必须在同一个测试块内完成，那么只有前两项可以评分。后两条留在信号日志里，并排除在这项指标之外。
 
-### 将预测日期与可评估日期分开
-
-冻结的模型仍能在每个测试块的四个日期给出预测。若要求结果在该测试块内发生，只有前两项有可评分的两步收益。后两项可以保留在信号记录中，并从这项指标去除。脚本还检查三折测试块的预测日期互不重叠。
-
-{% include editorial_example_code.html %}
-
-扩展或滚动窗口可以在历史观测成熟后重新使用它们。对一折选择参数时，等到验证指标所用的所有标签都成熟以后，再使用该指标。
+窗口继续移动后，旧观测可进入训练历史。选择一组参数之前，先等构成验证分数的目标都已实现。

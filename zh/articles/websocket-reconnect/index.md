@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: execution
 editorial_order: 2
 reviewed: "2026-12-03"
-worked_example: {"title": "断线与重新同步过程中的九个事件", "columns": ["步", "代次", "事件", "事件序号", "已应用（1 = 是）", "处理后状态", "可信序号"], "equation": "\\begin{gathered}g=g_{\\mathrm{active}},\\qquad \\mathrm{state}=\\mathrm{ready}\\\\s_{\\mathrm{incoming}}=s_{\\mathrm{last}}+1\\end{gathered}", "expression": "Accept contiguous deltas only for the active generation after a compatible snapshot."}
+worked_example: {}
 ---
+
+套接字显示已连接，本地[订单簿（英文）](../../../en/pedia/o/order_book.md)却仍有缺口。恢复订阅并确认簿状态后，机器人才能再次用[实时行情（英文）](../../../en/pedia/r/real-time_market_data.md)决策。
+
 重连先恢复传输。继续消费事件前，还要恢复订阅并重建有效状态。对连接中、订阅已受理、同步中及就绪分别标记。
 
 ## 回放更新过程中断线
@@ -26,8 +29,6 @@ worked_example: {"title": "断线与重新同步过程中的九个事件", "colu
 ## 重放两种不同的故障
 
 样本使用一个假想协议，增量序号连续，快照包含完整状态。第 1 代连接更新到 105 后断开。第 2 代既拒绝来自旧连接的回调，也拒绝订阅确认之前收到的增量。随后接收 110 的快照并应用 111。缺少 112 而收到 113 时，状态重新进入等待快照。
-
-{% include editorial_example.html %}
 
 ### 区分连接存活与本地状态有效
 

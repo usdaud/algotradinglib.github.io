@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 8
 reviewed: "2026-12-03"
 software_screens: [{"key": "ninjatrader", "product": "NinjaTrader"}, {"key": "sierra_chart", "product": "Sierra Chart"}]
-worked_example: {"title": "Three accounting methods for the same synthetic rollover", "columns": ["Case", "Price points", "Gross, USD", "Fees, USD", "Net, USD"], "equation": "\\begin{gathered}\\Pi_{\\mathrm{gross}}=M\\sum_c(P_{\\mathrm{exit},c}-P_{\\mathrm{entry},c})\\\\\\Pi_{\\mathrm{net}}=\\Pi_{\\mathrm{gross}}-N_{\\mathrm{fills}}f\\end{gathered}", "expression": "Add the movement within each traded contract, multiply by point value, then subtract all fill fees.", "chart": [4], "chart_title": "Net result under three accounting methods", "chart_type": "bar"}
 ---
+
+During a replay, check whether the price movement came from a real trade or from a switch between contracts. Keep the dates for the [rollover](../../pedia/f/futures_rollover.md) and the prices of both fills. That makes it possible to diagnose [slippage](../../pedia/s/slippage.md) separately.
 
 Before choosing a futures replay tool, record the exchange, expiry month and replay data type. Historical ticks can reproduce a sequence of prints. A depth-sensitive strategy also needs the book history for the tested contract and session. Inspect that history before deciding how much execution fidelity the replay can offer.
 
@@ -32,14 +33,10 @@ The calculation below uses 50 USD per price point, the standard E-mini S&P 500 m
 
 ## Reconcile a futures rollover from individual fills
 
-{% include editorial_example.html %}
-
 The old contract is held from 4,298 to 4,300 and the new one from 4,306 to 4,308. Case A reads the unadjusted stitched chart as a single ten-point trade. Case B removes the six-point roll gap and still charges only two fills. Case C reconciles the actual two round trips including all four fees of 2.25 USD. It produces 191 USD. The raw stitched shortcut overstates it by 304.50 USD.
 
 ### Keep the contract calendar with the replay
 
 Check which expiry the software selects on the transition session, especially if the data provider and chart use different volume-roll rules. Save both contract symbols, session time and a per-fill fee. If a continuous series creates an entry signal on rollover day, verify what changed on the execution series before counting that event as a market move.
 
-{% include editorial_example_code.html %}
-
-Change the roll gap, fee or multiplier and rerun. If the size or direction changes at rollover, replay each contract's fills directly. [Compare next-open and close fills](/en/articles/close-vs-next-open/) · [Model commissions and slippage](/en/articles/backtesting-fees-and-slippage/).
+Check the roll gap, fees and multiplier against the contracts in your own replay. If the size or direction changes at rollover, replay each contract's fills directly. [Compare next-open and close fills](/en/articles/close-vs-next-open/) · [Model commissions and slippage](/en/articles/backtesting-fees-and-slippage/).

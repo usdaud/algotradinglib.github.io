@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 6
 reviewed: "2026-12-03"
 software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5"}]
-worked_example: {"title": "六条合成消息中接受三条意图", "columns": ["事件", "收盘，毫秒", "接收，毫秒", "年龄，毫秒", "判定", "累计接受"], "equation": "\\begin{gathered}A=t_{\\mathrm{receive}}-t_{\\mathrm{close}}\\\\0\\le A\\le A_{\\max},\\qquad k\\notin K_{\\mathrm{seen}}\\end{gathered}", "expression": "Accept a fresh intent once if receive time minus bar close is within the configured limit."}
 ---
+
+只发出一次模拟信号，然后追踪到经纪商确认结果。使用[交易 API（英文）](../../../en/pedia/a/api_trading.md)时检查提醒与接收服务日志。使用 EA 时沿终端的[执行事件（英文）](../../../en/pedia/e/execution.md)找到同一笔订单。
 
 在 TradingView 中，条件常以 Pine 脚本写在图表上。用 webhook 时，接收、映射标的及提交订单由连接的程序处理。MetaTrader 5 的 EA 则在终端接收事件并通过账户连接提交请求。两条路径都需要决策日志，日志位置取决于执行流程。
 
@@ -30,16 +31,10 @@ Webhook 接收端可以先可靠地记录，再把实际提交交给独立处理
 
 {% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
-## 回放迟到或重复的信号
+## 一个信号，三条消息
 
-{% include editorial_example.html %}
+举例设定收盘后两秒的有效期。第一条提醒在 950 毫秒后到达，进入订单队列。重试带着相同的策略、K 线和方向，留在投递日志即可。另一条提醒在其 K 线结束 3.1 秒后才来，已超过有效期。
 
-样例保护期限是收盘后 2,000 毫秒。E1 在 950 毫秒送达，符合条件。E2 重用了相同策略、收盘和方向，是重复消息。E3 迟到 3,100 毫秒，E5 早于所引用的收盘。E6 正好到达允许边界。本表记录接受意图的结果，成交还需另行核对。
+在 TradingView 路径上，将提醒 ID、接收程序的决策与经纪商订单对应起来。在 MetaTrader 中，从 EA 的日志追踪到交易事件。接受信号只是核对的开始，接着确认经纪商实际收到了哪一笔订单。
 
-### 重启后保留意图标识
-
-一个进程处理多个上下文时，将场所、标的、周期和策略修订版纳入键。示例在内存中演示状态切换。实际集成中持久化这个键及意图，并在重启或提交超时后对账。
-
-{% include editorial_example_code.html %}
-
-调整年龄上限重放同一序列，将分类输出和信号定义一起保存。[成交事件与接收时间](/zh/articles/trade-event-vs-receive-time/) · [防止重复提交订单](/zh/articles/prevent-duplicate-orders/)。
+持久保存信号 ID、场所、标的、周期与策略版本。重启后若再次收到相同提醒，就能查到此前订单的状态。[事件与接收时间](/zh/articles/trade-event-vs-receive-time/) · [处理重复提交](/zh/articles/prevent-duplicate-orders/)

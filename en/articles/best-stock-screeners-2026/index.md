@@ -9,19 +9,13 @@ topic: "software"
 editorial_order: 13
 reviewed: "2026-12-03"
 software_screens: [{"key":"finviz","product":"Finviz"},{"key":"tradingview","product":"TradingView Stock Screener","index":2},{"key":"stockcharts","product":"StockCharts Scan Workbench","index":1}]
-worked_example: {"title":"Cumulative volume at 10:00 against two reference values","columns":["Symbol","Shares by 10:00","Mean shares by 10:00","Relative volume at time","Ratio to full-day mean","Pass (1/0)"],"equation":"\\operatorname{RVOL}_{t}=\\frac{V_t}{\\frac{1}{n}\\sum_{i=1}^{n} V_{t-i}(h)},\\qquad V_t=V_{\\mathrm{current}}(h)","expression":"Divide today's accumulated volume by the mean accumulated volume at the same time on earlier sessions.","chart":[3],"chart_title":"Relative volume by symbol at 10:00","chart_type":"bar"}
 ---
 
+At 10:00 a stock can be unusually active for the time of day and still sit below its average full-day volume. A [stock screener](../../pedia/s/stock_screener.md) will show only the column you chose. Check which definition of [relative volume](../../pedia/r/relative_volume.md) is behind it before throwing the stock out.
+
+{% include software_screenshots.html screenshots=page.editorial_screenshots %}
+
 Finviz is a practical starting point for fast visual scans. TradingView works when you want to take a candidate straight into a chart, StockCharts makes a stored scan easy to review, and thinkorswim Stock Hacker fits a workflow built around study filters. The results become comparable once the screeners agree on the stock universe, the observation time and what each column measures.
-
-## A shortlist by task
-
-| Screener | Useful workflow | Detail to verify |
-| --- | --- | --- |
-| Finviz | Narrow a list with descriptive, fundamental and technical filters | Quote delay and the definition of your volume column. |
-| TradingView Stock Screener | Move from a market view to the corresponding chart | Relative Volume versus Relative Volume at Time and the chosen trading session. |
-| StockCharts Scan Workbench | Save and revisit the exact scan conditions | Scan syntax, a fixed date offset and how recent the data is. |
-| thinkorswim Stock Hacker | Combine criteria and platform studies in a saved scan | Study aggregation and whether extended hours enter the input. |
 
 Select the same market and security type in each tool. Distinguish common stocks, ETFs and other listings if they would change the comparison. Export or record the matching symbols and top metrics before looking at later prices. The screenshot of a moving screener is most useful with its timestamp and filters attached.
 
@@ -43,18 +37,12 @@ The StockCharts Scan Workbench is useful when a scan is part of a repeatable rev
 
 Stock Hacker can combine filters with thinkorswim studies. Confirm the study aggregation and session treatment on your own scan. A daily close rule and a five-minute study may change on different schedules. Record both settings if you mix them. [Scan Workbench tutorial](https://help.stockcharts.com/scanning-and-alerts/scan-writing-resource-center/scanning-tutorials/scan-workbench-tutorial) · [Schwab's Stock Hacker guide](https://www.schwab.com/learn/story/scanning-stocks-with-stock-hacker-tool)
 
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
+## How one stock reads 2.0× and 0.4× at the same time
 
-## Reproduce a volume screen at 10:00
-
-The fixture compares shares traded by 10:00 with the mean at 10:00 over five complete prior observations. It also shows the ratio to an earlier **full-day** mean. The example passes a symbol at 1.5× relative volume and at least 50,000 shares already traded.
-
-{% include editorial_example.html %}
+Here we compare shares traded by 10:00 with the mean at 10:00 over five complete prior observations. It also shows the ratio to an earlier **full-day** mean. The example passes a symbol at 1.5× relative volume and at least 50,000 shares already traded.
 
 ALFA has traded 240,000 shares versus a 120,000-share same-time average. It passes at 2.0×. Against its 600,000-share full-day average it reads 0.4×. GAMA also reads 2.0× at the matched time and misses the liquidity floor at 30,000 shares. DELT passes at exactly 1.5×. BETA trades enough shares but only reaches 0.8×.
 
-Try `--min-rvol 2 --min-shares 20000` and compare the passing symbols. When checking a vendor column, allow for its actual lookback and aggregation. Take the same timestamp from each prior session and retain the observations used to form the baseline.
-
-{% include editorial_example_code.html %}
+Raise the relative-volume threshold to 2 and lower the minimum to 20,000 shares. ALFA and GAMA now pass. When checking a vendor column, allow for its actual lookback and aggregation. Take the same timestamp from each prior session and retain the observations used to form the baseline.
 
 Before using results in a backtest, save the historical universe and filter settings at each decision time. That makes it possible to see which securities were actually available to the strategy. [Look-ahead bias checks](/en/articles/detect-look-ahead-bias/) · [Technical analysis software](/en/articles/best-technical-analysis-software-2026/)

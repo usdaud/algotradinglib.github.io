@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: execution
 editorial_order: 4
 reviewed: "2026-12-03"
-worked_example: {"title": "在同一卖盘上独立测试五笔订单", "columns": ["订单", "已成交", "仍挂单", "已取消", "实付", "均价"], "equation": "\\begin{gathered}Q_{\\mathrm{filled}}=\\sum_i q_i\\\\Q_{\\mathrm{remain}}=Q-Q_{\\mathrm{filled}}\\\\P_{\\mathrm{avg}}=\\frac{\\sum_i q_ip_i}{Q_{\\mathrm{filled}}}\\end{gathered}", "expression": "Remaining quantity = requested − executed. Average paid price = executed notional / executed quantity.", "chart": [1, 2, 3], "chart_title": "逐单比较可成交数量和剩余数量", "chart_type": "line"}
 ---
+
+给同一个模拟订单簿的两个副本输入相同买量。[市价单（英文）](../../../en/pedia/m/market_order.md)可以直接使用可得价格，[限价单（英文）](../../../en/pedia/l/limit_order.md)则需要关注下一档报价超过限价时还剩多少。
+
 市价单按平台规则立即寻求可用流动性。限价买单可在限价以内成交，剩余量取决于有效期、深度及平台规则。先用隔离的固定样本验证结果，再在模拟环境检查订单状态。
 
 ## 比较相同买入数量
@@ -28,12 +30,10 @@ worked_example: {"title": "在同一卖盘上独立测试五笔订单", "columns
 
 卖盘有两单位报价 101、三单位报价 102。每行都从相同深度开始。市价买三单位共支付 304。限价 101 只能以 202 买两单位，最后一单位交由有效期规则处理。数量使用基础资产单位，价格和支付金额使用报价资产单位。
 
-{% include editorial_example.html %}
-
 ### 分别检查状态和现金
 
 限价 100 没有立即成交，所以均价留空。市价买六单位耗尽五单位的可用量，示例按即时执行规则取消余量。检查每行已成交、挂单和取消数量之和是否等于申请数量。即使均价计算正确，这个等式仍能发现状态映射错误。
 
-{% include editorial_example_code.html %}
+[下载 Python 校验脚本](../../../assets/downloads/editorial/market-vs-limit-orders-sandbox.py)
 
 示例订单簿是静态的，没有模拟买方排队和新流入委托。可以在模拟环境自己的订单簿上复测状态处理。比较之前确认场所的有效期规则和成交保护价。

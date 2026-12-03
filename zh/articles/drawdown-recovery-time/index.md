@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: risk
 editorial_order: 2
 reviewed: "2026-12-03"
-worked_example: {"title": "两个已恢复片段与一个尚未恢复片段", "columns": ["峰值编号", "谷底编号", "恢复编号", "峰值至恢复或样本末尾", "谷底至恢复", "深度，%"], "equation": "\\begin{gathered}T_{\\mathrm{peak}}=t_{\\mathrm{recover}}-t_{\\mathrm{peak}}\\\\ T_{\\mathrm{trough}}=t_{\\mathrm{recover}}-t_{\\mathrm{trough}}\\end{gathered}", "expression": "Recovery duration = recovery index minus peak or trough index. An open spell has no recovery index."}
 ---
+
+两个账户都回到旧高点。一个跌得更深却一周内恢复，另一个在高点下方停留了数月。[回撤（英文）](../../../en/pedia/d/drawdown.md)和[最大回撤（英文）](../../../en/pedia/m/maximum_drawdown_%28mdd%29.md)描述下跌幅度。用资金曲线上的两个时间点可以补充恢复耗时。
+
 权益回到此前高点时完成恢复。报告应注明从高点还是谷底起算，以及单位是观测间隔、日历时间还是交易时段。
 
 ## 跟踪一次已完成的恢复
@@ -22,16 +24,8 @@ worked_example: {"title": "两个已恢复片段与一个尚未恢复片段", "c
 
 若样本结束时还低于峰值，单独报告开放区间持续到目前的时间。比较策略时统一时间单位，并同时给出深度与持续时间。[计算最大回撤](/zh/articles/maximum-drawdown-equity/)。
 
-## 处理平台期、恰好恢复和未结束回撤
+## 曲线在旧高点下结束，报告怎么写？
 
-合成权益路径含 14 个等间距观测。首次下跌前两次到达 120，到第六项又回到 120。取最近一次等高的第 3 项为峰值，回到相同值就算恢复。脚本还找出每段的最低观测。谷底到恢复的时长比峰值到恢复少了下跌阶段。
+第 11 个观测时账户升到 135，之后跌到 121，样本在 128 结束。报告记下自高点已过去三个区间，并保留未恢复的状态。谷底到最终恢复的时长还无法确定。
 
-{% include editorial_example.html %}
-
-### 单独展示未完成的时长
-
-最后一段从第 11 项的 135 开始，第 13 项到 121，样本结束于 128。经历三个间隔仍无恢复日期。表中记录已过的三个间隔，谷底到恢复留空。如果把第 14 项当作恢复，就会凭空多出一次已完成的回撤。
-
-{% include editorial_example_code.html %}
-
-使用真实日期或日内时间时，保存完整时间戳并以统一单位计算差值。计算已完成回撤的平均时长时，同时列出尚未结束的回撤和目前已经过去的时长。
+恰好回到旧高点也算恢复。若下跌前有两项权益都是 120，就从后一次开始计时。按天或分钟报告时使用实际时间戳。把仍在进行的回撤与已完成的恢复一起列出，并给出前者已持续多久。

@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 4
 reviewed: "2026-12-03"
 software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "scichart", "product": "SciChart", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
-worked_example: {"title": "SMA(20) overlay on 120 daily BTC/USD closes", "columns": ["Visible candles", "SMA from all closes, points", "SMA from visible closes, points", "Latest full SMA, USD", "Latest sliced SMA, USD"], "equation": "\\begin{gathered}SMA_t=\\frac{1}{n}\\sum_{i=0}^{n-1}C_{t-i}\\\\V_{\\mathrm{slice}}=\\max(0,m-n+1)\\end{gathered}", "expression": "SMA is the mean of the last n closes. Recomputing on a slice of m candles yields max(0, m − n + 1) valid values.", "dataset": true, "chart": [1, 2], "chart_title": "Indicator points retained when zooming", "chart_type": "line"}
 ---
+
+A trading chart is easiest to judge while you zoom back through [candles](../../pedia/c/candlestick.md) and a live update arrives. Check that the viewport stays where you left it. Then verify where the data source starts each [trading session](../../pedia/t/trading_session.md) before you put an indicator on it.
 
 A trading chart needs predictable handling of closed candles, price format, overlays and separate panes. A research report may prioritize portable figures with richer annotation. Choose the test page before choosing the library. Pin the source, examples and license requirements for the exact version you plan to distribute.
 
@@ -38,14 +39,10 @@ Try changing the moving-average period directly on this example.
 
 ## Calculate the indicator before slicing the window
 
-{% include editorial_example.html %}
-
-The download uses the same 120 daily Kraken BTC/USD closes as the reproducible data examples on this site. With 10 candles visible, calculating the 20-day average on only that slice produces zero points. The same view contains 10 valid values if its candles inherit a precomputed series. With 40 visible candles the counts are 21 and 40. On the 120-candle view, both paths show 101.
+Take the 120 daily Kraken BTC/USD closes used in this example. With 10 candles visible, calculating the 20-day average on only that slice produces zero points. The same view contains 10 valid values if its candles inherit a precomputed series. With 40 visible candles the counts are 21 and 40. On the 120-candle view, both paths show 101.
 
 ### Make the historical and live paths agree
 
 Keep a single ordered history for the calculation. Keep display range, chart viewport and data availability as separate settings. On an append, update the latest indicator from the rolling history. On a revision to an earlier candle, invalidate and recompute all affected downstream values. A chart-library upgrade should preserve these results within your stated rounding tolerance.
-
-{% include editorial_example_code.html %}
 
 Use the fixed table to check a prototype without loading exchange data live. [SMA and EMA on the same prices](/en/articles/sma-vs-ema/) · [Detect gaps in OHLCV](/en/articles/find-ohlcv-gaps/).

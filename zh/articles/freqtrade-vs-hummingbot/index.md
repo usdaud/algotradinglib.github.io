@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 7
 reviewed: "2026-12-03"
 software_screens: [{"key": "freqtrade", "product": "Freqtrade"}, {"key": "hummingbot", "product": "Hummingbot"}]
-worked_example: {"title": "OHLC 相同，成交和头寸不同", "columns": ["场景", "买入笔数", "卖出笔数", "期末数量", "估值损益，USD"], "equation": "\\begin{gathered}I_t=I_{t-1}+q_{\\mathrm{buy}}-q_{\\mathrm{sell}}\\\\E_t=C_t+P_{\\mathrm{close}}I_t\\end{gathered}", "expression": "Inventory changes with fills. Ending equity is cash plus the value of any remaining inventory."}
 ---
+
+有的人需要在 K 线收盘时触发信号，有的人需要维持双边报价。这是两种[交易机器人（英文）](../../../en/pedia/a/automated_trading_bots.md)的任务。第二种属于[做市（英文）](../../../en/pedia/m/market_making_algorithms.md)，测试时要保留成交到达顺序。
 
 比较之前先确认策略会响应什么事件。收盘高于均值的信号可以等到 K 线结束。双边报价需要知道第一笔成交何时发生、库存多少以及卖单何时真正生效。
 
@@ -30,8 +31,6 @@ worked_example: {"title": "OHLC 相同，成交和头寸不同", "columns": ["�
 
 ## 一根 K 线能说明两张限价单的顺序吗
 
-{% include editorial_example.html %}
-
 样例起初空仓，在 99.90 USD 买十单位，成交后才允许按 100.10 USD 卖出。每边费用 5 基点。A 先到低点，双边成交，净收益 1 USD。B 的高点先到，OHLC 相同，但当时卖单还未激活。到收盘仍有十单位，以 100 估值后的损益为 0.5005 USD。
 
 C 沿用 A 的路径，但要求成交价严格穿过限价。仅触价时两单均不成交。D 向两侧各穿过一美分，恢复为两笔成交。成交记在限价上。挂单深度、队列优先级和网络延迟需要另外用事件数据验证。
@@ -39,7 +38,5 @@ C 沿用 A 的路径，但要求成交价严格穿过限价。仅触价时两单
 ### 提高仓位前按事件核对
 
 对齐决策时间、活动订单 ID、成交价、数量和费用。若两边都在一根 K 线中成交，查明卖单是否有足够时间在买入后激活，以及历史输入是否足以证明这一顺序。
-
-{% include editorial_example_code.html %}
 
 调整代码中的路径，再对照每次成交后的头寸。[按工作流程选择加密机器人框架](/zh/articles/best-crypto-bot-frameworks-2026/) · [模拟中的市价与限价订单](/zh/articles/market-vs-limit-orders-sandbox/)。

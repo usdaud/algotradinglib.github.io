@@ -9,8 +9,11 @@ topic: "software"
 editorial_order: 9
 reviewed: "2026-12-03"
 software_screens: [{"key": "atas", "product": "ATAS"}, {"key": "sierra_chart", "product": "Sierra Chart"}, {"key": "jigsaw_trading", "product": "Jigsaw Trading"}]
-worked_example: {"title": "Aggressor coverage and possible delta by price", "columns": ["Price", "Ask-side size", "Bid-side size", "Unclassified", "Known delta", "Lowest possible", "Highest possible"], "equation": "\\begin{gathered}\\Delta=V_{\\mathrm{ask}}-V_{\\mathrm{bid}}\\\\\\Delta_{\\mathrm{possible}}\\in[\\Delta-U,\\Delta+U]\\end{gathered}", "expression": "Delta is classified ask-side volume minus bid-side volume. Unclassified volume U bounds the range."}
 ---
+
+Take a footprint where the colors show unusually strong buying and pull up the trades behind it. This is an easier way to compare [order-flow views](../../pedia/o/order_flow_analysis.md) than counting available indicators. Check how each panel builds its [cumulative delta](../../pedia/c/cumulative_volume_delta.md) before treating a different number as a different market.
+
+{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 A footprint shows volume classified at each price. The order book shows resting interest, and time and sales records actual trades. Choose a platform by which of those views matters and confirm that your feed supplies the necessary information for the same instrument and session.
 
@@ -26,18 +29,8 @@ A footprint shows volume classified at each price. The order book shows resting 
 
 Export a 30-second interval around a known burst. Match contract month, session, timezone, tick size and any volume threshold. Include price, size, trade ID and the available aggressor classification. Check classification coverage after reconnect and after importing history. A provider can deliver every trade size even when the direction of a subset is unavailable. A buy and a sell at the same price can therefore produce different displays under different classification policies.
 
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
+## When a green footprint is still ambiguous
 
-## Audit delta against the original tape
+The sample contains fifteen units assigned to the ask and eleven to the bid. That gives a known delta of +4. There are five units left without a side. If they all came from the bid, total delta would be −1. If they all came from the ask, it would be +9.
 
-{% include editorial_example.html %}
-
-The synthetic tape has 15 units classified as ask-side, 11 as bid-side and 5 without a direction. The known delta is +4. If all unclassified units were bid-side, the total could be −1. If they were ask-side, it could be +9. At 100.25, direction is robust under either assignment. Its range is −6 to −4, even though the aggregate range crosses zero.
-
-### Make the acceptance rule explicit
-
-Keep the unclassified count in your comparisons. If a signal requires positive delta, distinguish “known delta positive” from “positive under every plausible classification.” When a platform uses an inference rule, document it and test whether the feed actually supplied flags for your selected data.
-
-{% include editorial_example_code.html %}
-
-Change the unknown trade sizes and rerun the bounds. [Rebuild the order book from events](/en/articles/rebuild-order-book/) · [Futures replay and contract changes](/en/articles/ninjatrader-vs-sierra-chart-futures-replay/).
+Zoom in on the level at 100.25. Its delta is between −6 and −4 under either classification. That is something you can use the footprint to check directly. Save the unclassified volume with the tape, and ask whether a platform used exchange-supplied flags or inferred the side. [Rebuild the order book from events](/en/articles/rebuild-order-book/) · [Futures replay and contract changes](/en/articles/ninjatrader-vs-sierra-chart-futures-replay/)

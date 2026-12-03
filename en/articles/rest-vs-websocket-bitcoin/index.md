@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: execution
 editorial_order: 1
 reviewed: "2026-12-03"
-worked_example: {"title": "Arrival log replayed at 500 ms polling intervals", "columns": ["Poll, ms", "Last trade ID", "Last price, USD", "New stream trades", "Trades missed by polling", "Snapshot age, ms"], "equation": "\\begin{gathered}j(t)=\\max\\{i:r_i\\leq t\\}\\\\\\mathrm{age}(t)=t-r_{j(t)}\\end{gathered}", "expression": "At poll t take the last trade received by t. Its snapshot age equals poll time − trade arrival time.", "chart": [3, 4], "chart_title": "New arrivals and those invisible to polling", "chart_type": "line"}
 ---
+
+Try polling through a busy minute, then put the results beside the event stream. That is an easy way to compare two routes through a [trading API](../../pedia/a/api_trading.md) for [live market data](../../pedia/r/real-time_market_data.md).
+
 A REST ticker is a useful snapshot when a process starts or a visitor opens a page. A WebSocket subscription delivers changes while the connection stays open. Use the same venue, pair and price fields when testing them.
 
 ## Start with these public requests
@@ -30,14 +32,10 @@ Use REST for a bounded read and implement freshness, reconnect and reconciliatio
 
 ## Compare snapshot coverage against a full event log
 
-This controlled replay contains seven invented trades with locally observed arrival times. The model polls the last-trade state every 500 milliseconds over the same clock. At a poll it knows the latest trade available at that moment. If two events share a timestamp, the fixture breaks the tie by increasing ID. It assigns no network delay to the poll, so the experiment isolates what periodic snapshots can lose even in an ideal transport.
-
-{% include editorial_example.html %}
+This controlled replay contains seven invented trades with locally observed arrival times. The model polls the last-trade state every 500 milliseconds over the same clock. At a poll it knows the latest trade available at that moment. If two events share a timestamp, this example applies the lower trade ID first. It assigns no network delay to the poll, so the experiment isolates what periodic snapshots can lose even in an ideal transport.
 
 ### Separate an old snapshot from a new event
 
 The stream observes seven trades. The polls expose four distinct IDs and skip three trades. At both 1,500 and 2,000 ms, the snapshot shows ID 106. It is 70 ms old on the first read and 570 ms old on the second. Count distinct events and stale repeats separately if you are estimating update coverage. One poll returning a value does not imply one intervening trade.
-
-{% include editorial_example_code.html %}
 
 When repeating on a public feed, use IDs from the trade channel rather than price changes to track repeats. Choose separate measurements for sampling coverage, server response time and staleness at the point of decision.

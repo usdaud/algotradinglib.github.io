@@ -9,19 +9,13 @@ topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
 software_screens: [{"key":"tradingview","product":"TradingView","index":1},{"key":"trendspider","product":"TrendSpider"},{"key":"stockcharts","product":"StockCharts"},{"key":"stocksharp","product":"StockSharp Terminal","index":1}]
-worked_example: {"title":"Price above a lagged SMA intrabar and at the close","columns":["Bar end","Lagged SMA","High","Close","Intrabar alert","Close alert"],"equation":"L_t=\\frac{1}{n}\\sum_{i=1}^{n} C_{t-i},\\qquad A_t^{\\mathrm{high}}=\\mathbf{1}[H_t>L_t],\\quad A_t^{\\mathrm{close}}=\\mathbf{1}[C_t>L_t]","expression":"Average the previous closed candles. Compare the current high and close independently against that fixed level.","chart":[1,2,3],"chart_title":"High, close and the threshold known before each bar","chart_type":"line"}
 ---
 
+At 09:45 your alert fires, and by the time you open the chart the candle has closed back below the line. That is a practical starting point for comparing [technical analysis](../../pedia/t/technical_analysis.md) tools. The same question gets harder when the line comes from [a higher timeframe](../../pedia/m/multi_timeframe_analysis.md).
+
+{% include software_screenshots.html screenshots=page.editorial_screenshots %}
+
 TradingView is a good starting point for scripted indicators and browser alerts. TrendSpider is worth a look if you annotate the same market on multiple timeframes. StockCharts fits a repeatable chart review across a watchlist, and StockSharp Terminal puts charts beside a connected order book. The shortlist depends on what you need to do after opening the chart.
-
-## Compare the tools by workflow
-
-| Software | Where it fits | What to reproduce |
-| --- | --- | --- |
-| TradingView | Browser charts, Pine Script and alerts | Run one condition on a live candle and again at its close. |
-| TrendSpider | Overlay analysis from a higher timeframe on the current chart | Verify which levels came from a completed higher-timeframe candle. |
-| StockCharts SharpCharts | Review a list of securities with the same saved chart settings | Apply one ChartStyle to two symbols and inspect the adjustment settings. |
-| StockSharp Terminal | Analyze quotes and orders from a connected market | Check that the chart, instrument list and depth panel use the same instrument and connection. |
 
 Start with an instrument and timeframe you actually follow. Record the exchange, trading session, time zone, indicator settings and data entitlement before comparing screens. A daily equity chart and an extended-hours intraday chart can legitimately show different values even when their indicator labels match.
 
@@ -49,19 +43,13 @@ The Terminal workspace includes charts, instruments, a depth panel and views for
 
 For a fair comparison, note whether your reference is a candle close, the last trade or the best bid or offer. A quote can move while the last trade remains unchanged. Record the same price field and timestamp when validating the display. [StockSharp Terminal quick start](https://doc.stocksharp.com/en/topics/terminal/quick_start)
 
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
-
-## Run the same alert on six candles
+## Why did the alert arrive if the candle closed below the line?
 
 Use the average of the three previous **closed** candles as a level known before the next bar opens. The exercise records whether the current high exceeded the level and whether the close finished above it. Each bar is evaluated independently. There is one result per rule and bar.
 
-{% include editorial_example.html %}
-
 The 09:45 candle reaches 103 against a threshold of 100 and closes at 99. The intrabar rule fires and the close rule stays clear. The 10:45 candle reaches and closes at 101, exactly its threshold, so a strict greater-than rule produces zero. Across the six bars, five reach above their threshold and three close above it.
 
-The high in this fixture can establish that the level was exceeded within the bar. To reconstruct the precise notification time, save the intrabar updates. Run the download with `--period 5` to compare a different averaging period using the same bars.
-
-{% include editorial_example_code.html %}
+The high tells you the price exceeded the level at some point before the close. To reconstruct the precise notification time, save the intrabar updates.
 
 ## What to verify before choosing a plan
 

@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 6
 reviewed: "2026-12-03"
-worked_example: {"title": "A small delay sample with a dropped event", "columns": ["Sequence", "Apparent age (ms)", "Local queue (ms)"], "equation": "\\begin{gathered}D=t_{\\mathrm{recv}}^{\\mathrm{UTC}}-t_{\\mathrm{event}}^{\\mathrm{UTC}}\\\\Q=t_{\\mathrm{handle}}^{\\mathrm{mono}}-t_{\\mathrm{read}}^{\\mathrm{mono}}\\\\P_p=x_{(\\lceil pn\\rceil)}\\\\\\mathrm{Coverage}=7/8=87.5\\%\\end{gathered}", "expression": "Compute event age and local queue time on their respective clocks. Use the nearest-rank percentile of observed values and show coverage separately.", "chart": [1, 2], "chart_title": "Event age and local queue time on the same messages", "chart_type": "line"}
+worked_example: {"title": "A small delay sample with a dropped event", "columns": ["Sequence", "Apparent age (ms)", "Local queue (ms)"]}
 ---
+
+Your dashboard shows a delay spike. Check when the venue stamped the [market data](../../pedia/r/real-time_market_data.md) and when your receiver processed it. Keeping those two measurements separate helps localize the [latency](../../pedia/l/latency_measurement.md) before you blame the route.
+
 Pick one venue, product, channel and observation window. Record exchange event time when documented, local UTC receive time and a local monotonic receive timestamp. Calibrate the local clock and retain its measured uncertainty. A difference across two clocks includes the true delay and their offset.
 
 ## Split the measurements
@@ -36,7 +39,5 @@ If you discard the high-latency event, p95 on the remaining six becomes 20 ms, w
 ### Locate the source of delay
 
 Compute client queue time from two monotonic stamps on your host. Compute apparent age from exchange and receive UTC stamps and store your clock-offset estimate. A negative apparent age can signal incompatible clock fields or clock drift. It is a diagnostic, not evidence of negative network time. Review pre-parser arrival times, ack time and heartbeat continuity. When you switch from polling to streaming, measure end-to-end availability and sequence gaps separately.
-
-{% include editorial_example_code.html %}
 
 Run the example with the slow observation removed and note how much the reported percentile changes. A longer run should report both the observation window and any lost intervals. [Trade time versus receive time](/en/articles/trade-event-vs-receive-time/).

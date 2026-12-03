@@ -9,8 +9,10 @@ topic: "software"
 editorial_order: 15
 reviewed: "2026-12-03"
 software_screens: [{"key":"thinkorswim","product":"thinkorswim","index":1},{"key":"tastytrade","product":"tastytrade"},{"key":"livevol","product":"Cboe LiveVol"}]
-worked_example: {"title":"一组 100/110 看涨价差的到期收益","columns":["到期标的价，USD","多头内在价值，USD","空头负债，USD","开仓净支出，USD","净盈亏，USD"],"equation":"\\Pi_T=M\\big[\\max(S_T-K_1,0)-\\max(S_T-K_2,0)-(p_1-p_2)\\big]-F","expression":"用多头内在价值减去空头内在价值与净权利金，乘以合约乘数后减去费用。","chart":[4],"chart_title":"不同到期价格对应的净盈亏","chart_type":"line"}
+worked_example: {"title": "一组 100/110 看涨价差的到期收益", "columns": ["到期标的价，USD", "多头内在价值，USD", "空头负债，USD", "开仓净支出，USD", "净盈亏，USD"], "chart": [4], "chart_title": "不同到期价格对应的净盈亏", "chart_type": "line"}
 ---
+
+用同一个[看涨价差（英文）](../../../en/pedia/b/bull_call_spread.md)逐一试用平台。到期收益有清晰的形状。把分析日期往前移几天，再观察[隐含波动率（英文）](../../../en/pedia/i/implied_volatility_%28iv%29.md)如何改变估值。
 
 OptionStrat 便于直观搭建价差并查看到期曲线。thinkorswim 与 tastytrade 可以结合平台上的其他数据检查风险情景。Cboe LiveVol 则适合从波动率、成交与报价入手研究期权。
 
@@ -41,16 +43,14 @@ LiveVol 提供期权市场分析，包括波动率和成交分析。使用同一
 
 {% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
-## 计算一组看涨借记价差
+## 看涨价差的收益在哪个价格封顶
 
 以 5.20 买入行权价 100 的看涨期权，同时以 1.80 卖出行权价 110 的看涨期权。乘数为 100，开仓净支出为 340 USD。样例另计 1.30 USD 开仓费用，并用到期内在价值计算结果。与工具核对时输入相同的单位权利金和组合费用。
 
-{% include editorial_example.html %}
+{% include editorial_example.html chart_only=true %}
 
-标的价格为 105 时，多头内在价值 500 USD，空头无内在价值，扣除支出和费用后盈利 158.70 USD。价格达到 110 后，组合到期价值上限为 1,000 USD，净收益上限为 658.70 USD。价格在 100 或以下时亏损 341.30 USD。盈亏平衡价为 103.413 USD。用 `--fees 2.60` 重算另一种费用。
-
-{% include editorial_example_code.html %}
+标的价格为 105 时，多头内在价值 500 USD，空头无内在价值，扣除支出和费用后盈利 158.70 USD。价格达到 110 后，组合到期价值上限为 1,000 USD，净收益上限为 658.70 USD。价格在 100 或以下时亏损 341.30 USD。盈亏平衡价为 103.413 USD。费用升到 2.60 USD 时，曲线上每个价格对应的净盈亏都会再少 1.30 USD。
 
 ## 用订单和成交核对图表
 
-保存组合报价、实际成交和费用。分析提前退出时，保留那天的隐含波动率和剩余期限。到期表用于验证行权价与现金流，情景图用于查看其他日期的估值变化。[核对部分成交](/zh/articles/partial-fills/) · [交易日志软件比较](/zh/articles/best-trading-journal-software-2026/)
+保存组合报价、实际成交和费用。分析提前退出时，保留那天的隐含波动率和剩余期限。用到期收益曲线核对行权价和现金流，再用情景曲线查看其他日期的估值。[核对部分成交](/zh/articles/partial-fills/) · [交易日志软件比较](/zh/articles/best-trading-journal-software-2026/)

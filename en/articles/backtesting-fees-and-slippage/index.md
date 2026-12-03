@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: backtesting
 editorial_order: 3
 reviewed: "2026-12-03"
-worked_example: {"title": "Five scenarios for the same 10-unit trade", "columns": ["Case", "Fee per side, %", "Adverse slip per unit", "Fill-based gross", "Commission", "Net profit"], "equation": "\\begin{gathered}F=q(P_{\\mathrm{buy}}+P_{\\mathrm{sell}})f\\\\P_{\\mathrm{net}}=q(P_{\\mathrm{sell}}-P_{\\mathrm{buy}})-F\\end{gathered}", "expression": "Fee = quantity × total executed unit prices × rate. Net = gross executed profit − fee.", "chart": [5], "chart_title": "Net round-trip profit across scenarios", "chart_type": "bar"}
+worked_example: {"title": "Five scenarios for the same 10-unit trade", "columns": ["Case", "Fee per side, %", "Adverse slip per unit", "Fill-based gross", "Commission", "Net profit"], "equation": "\\begin{gathered}F=q(P_{\\mathrm{buy}}+P_{\\mathrm{sell}})f\\\\P_{\\mathrm{net}}=q(P_{\\mathrm{sell}}-P_{\\mathrm{buy}})-F\\end{gathered}", "expression": "Fee = quantity × total executed unit prices × rate. Net = gross executed profit − fee."}
 ---
+
+A strategy makes one dollar per trade before costs. Start with one buy and one sell and account for the [fees](../../pedia/t/transaction_costs.md) and [slippage](../../pedia/s/slippage.md) on both. That short ledger can explain why an entire backtest changed sign.
+
 Keep a reference price, simulated fill price and fee for each execution. The reference may be the midpoint when the order decision occurs. Fill prices can model spread, delay and depth. Compute explicit commissions on actual simulated notional per fill.
 
 ## Reconcile a round trip
@@ -41,7 +44,5 @@ Re-run the synthetic trade at five combinations of per-side commission and adver
 ### Compare cases D and E
 
 The two fills total 201 per unit in either case. With slippage of 0.25 per unit on each side, gross profit is 0.50 per unit. Break-even fee is 0.50 / 201, about 0.249% per side. At 0.20% the trade earns 0.98 on ten units. At 0.30% it loses 1.03. In the grid this shift comes from fees alone.
-
-{% include editorial_example_code.html %}
 
 The example uses decimal arithmetic and excludes tier changes, variable spread and order-book depth. On a set of real trades, tag each fill’s cost model and export realized turnover. A change in average trade size can invalidate a cost estimate derived from trade count alone.

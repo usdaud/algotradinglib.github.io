@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: backtesting
 editorial_order: 6
 reviewed: "2026-12-03"
-worked_example: {"title": "Full-history and as-of decisions", "columns": ["Bar index", "Trailing mean", "Trailing signal", "Centered mean, full run", "Centered signal, full run", "Centered mean as of close"], "equation": "\\begin{gathered}T_t=\\frac{P_{t-2}+P_{t-1}+P_t}{3}\\\\C_t=\\frac{P_{t-1}+P_t+P_{t+1}}{3}\\end{gathered}", "expression": "Trailing average uses only closes ≤ t. Centered average includes the close at t + 1.", "chart": [1, 3], "chart_title": "Trailing and centered averages in the full-history run", "chart_type": "line"}
+worked_example: {}
 ---
+
+Cover up every bar after a decision and rerun that one line of the [backtest](../../pedia/b/backtesting.md). If the decision moves, you have narrowed the search for [look-ahead bias](../../pedia/l/look-ahead_bias.md) to the information arriving after that date.
+
 Look-ahead bias occurs when a historical decision consumes information that would arrive later. Frequent sources include the same bar’s future high, centered windows, a future-shifted column and fundamentals joined by period end instead of publication time.
 
 ## Run the same decision with less data
@@ -33,8 +36,6 @@ Future returns can be target labels for training. Keep them out of live features
 ## Make the leak obvious with one future shock
 
 Test closes of 100, 101, 102, 150, 110, 109 and 111. The rule signals 1 if the close is above its average and 0 otherwise. At index 2 the trailing average over 100, 101 and 102 is 101, so the rule signals 1. In a full historical array the centered average also uses 150 from the next bar and reaches 117.67. That rule incorrectly appears to have signaled 0 before the shock occurred.
-
-{% include editorial_example.html %}
 
 ### Re-run each checkpoint with only the available prefix
 

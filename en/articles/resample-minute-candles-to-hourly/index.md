@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 3
 reviewed: "2026-12-03"
-worked_example: {"title": "A valid hour versus one missing minute", "columns": ["Start UTC", "Minutes", "Open", "High", "Low", "Close", "Volume"], "equation": "\\begin{gathered}O_h=O_0,\\quad H_h=\\max_i H_i,\\quad L_h=\\min_i L_i\\\\ C_h=C_{59},\\qquad V_h=\\sum_{i=0}^{59}V_i\\end{gathered}", "expression": "Hourly open/close use the first/last minute. High and low are extrema, volume is the sum."}
 ---
+
+Build one hourly [candle](../../pedia/c/candlestick.md) by hand from the minute rows. Watch when its high is first known and when the last close becomes available. Then use the same rule when you [resample](../../pedia/r/resampling_techniques_in_trading.md) the whole file.
+
 Group by half-open UTC intervals. The 12:00 hour contains minute starts from 12:00 through 12:59. The row at 13:00 starts the next hour. Within the hour, take the earliest open, largest high, smallest low, final close and sum of minute volumes.
 
 ## Verify the aggregation on three minutes
@@ -34,12 +36,10 @@ Generate two UTC hours of sample minutes. The first minute opens at 100 and each
 
 Remove 01:11 in the second hour. The other 59 rows can still produce extrema and an apparent close, but the aggregator reports that final OHLCV as missing. It verifies the exact set of required minute starts. Counting 60 rows without deduplicating would allow a second copy of 01:10 to hide the absence of 01:11.
 
-{% include editorial_example.html %}
-
 ### Publish only when the input is available
 
 Use UTC or an explicit session calendar before creating the bins. A bar anchored at 00:00 can be indexed by its start, but its completed values need the interval end and feed delay to be available. For replay, store this separate availability timestamp. On a market with breaks use the scheduled starts in the bucket instead of demanding 60 minutes everywhere. If a provider fills known empty intervals, model that rule explicitly and distinguish it from gaps you could not explain.
 
-{% include editorial_example_code.html %}
+[Download the Python check](../../../assets/downloads/editorial/resample-minute-candles-to-hourly.py)
 
 Try moving the omitted minute into the first hour. The withheld row should move with it, without changing the definition of the aggregate. [Check alignment in the CSV export](/en/articles/download-kraken-ohlcv-csv/).

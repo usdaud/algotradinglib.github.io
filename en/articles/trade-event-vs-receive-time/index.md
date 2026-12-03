@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: execution
 editorial_order: 6
 reviewed: "2026-12-03"
-worked_example: {"title": "Two versions of each one-second candle", "columns": ["As of, ms", "Bucket start, UTC", "Open", "High", "Low", "Close", "Volume"], "equation": "\\begin{gathered}b=\\left\\lfloor\\frac{t_{\\mathrm{event}}}{1000}\\right\\rfloor\\\\\\mathcal{T}_b(T)=\\{i:\\ b_i=b,\\ t_{\\mathrm{recv},i}\\le T\\}\\end{gathered}", "expression": "Bucket by event time. At decision time T, include only trades received by T."}
 ---
+
+A trade belongs to the 12:00 [candle](../../pedia/c/candlestick.md) but reaches the bot well after that bucket closes. Keep both timestamps so you can examine [latency](../../pedia/l/latency_measurement.md) and reconstruct what the strategy actually saw at decision time.
+
 An exchange timestamp describes a documented event, such as when a trade happened. Local receive time describes when the client could first consume it. Store both. Include a monotonic receive offset or sequence for a faithful replay when the system clock changes.
 
 ## Inspect two merged observations
@@ -25,16 +27,11 @@ For each channel, record the timestamp’s meaning, precision and source. Equal 
 
 When late information revises a recorded candle, store the revision’s own availability time. This preserves what was known before and after the update. [Measure feed delay and coverage](/en/articles/measure-market-data-latency/).
 
-## Revise a candle without granting the strategy hindsight
+## The candle changed after the bot made its decision
 
-The synthetic stream starts at 12:00:00 UTC. A trade at event offset 990 ms arrives at 1,080 ms, while the next event at 1,005 ms arrives earlier, at 1,030 ms. Assign a candle by event time and use the receipt time as a visibility filter. At 1,050 ms the earlier bucket shows close 100 and volume 1. At 1,150 ms the same bucket has close 102 and volume 3. The late observation had a 90 ms delay and belongs to the prior bucket.
+At 12:00:00.990 a trade belongs to the earlier bucket. It reaches the bot at 12:00:01.080. The trade with event time 12:00:01.005 arrives sooner, at 12:00:01.030, and goes into the next bucket.
 
-{% include editorial_example.html %}
+- At 12:00:01.050 the bot sees close 100 and volume 1 in the earlier candle.
+- At 12:00:01.150, the same candle shows close 102 and volume 3.
 
-### Store the revision as a separate fact
-
-Keep the first result as a version available before the late trade, then append the updated result with its own availability time. A historical chart can show the latest candle version. A latency-aware replay needs to use the version known at the chosen decision time. The following bucket has its own evolution and is not affected by the prior bucket’s revision.
-
-{% include editorial_example_code.html %}
-
-For feeds with equal timestamps, the code orders trade IDs numerically as a fixture rule. Review the documented sequence rules for the chosen feed before using that order in a production reconstruction.
+Both versions are valid for their observation times. Keep the first version and append the correction with its own arrival time. That lets you replay the earlier decision with the information the bot actually had. If two trades share an event timestamp, use the order documented by that feed.

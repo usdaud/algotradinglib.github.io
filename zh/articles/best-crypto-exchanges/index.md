@@ -9,8 +9,10 @@ topic: platforms
 editorial_order: 1
 featured: true
 reviewed: "2026-12-02"
-worked_example: {"title": "对四组样本订单簿执行相同数量的买单", "columns": ["订单簿", "费率（基点）", "VWAP（USD）", "价格成本（USD）", "手续费（USD）", "合计（USD）", "合计（基点）"], "equation": "\\begin{gathered}C_{\\mathrm{total}}=q(\\bar p-p_{\\mathrm{mid}})+q\\,\\bar p\\,r\\\\C_{\\mathrm{bp}}=10{,}000\\,\\frac{C_{\\mathrm{total}}}{q\\,p_{\\mathrm{mid}}}\\end{gathered}", "expression": "Execution cost = quantity × (VWAP − decision midpoint) + quantity × VWAP × fee rate.", "chart": [5], "chart_title": "在相同基准价格上买入 0.05 BTC 的成本", "chart_type": "bar"}
 ---
+
+把交易对页面与 API 文档并排打开。找到需要的[现货市场（英文）](../../../en/pedia/s/spot_market.md)后，继续核对[交易 API（英文）](../../../en/pedia/a/api_trading.md)是否提供所需数据和订单状态。
+
 先确定所需交易对和需要验证的操作。**Kraken Pro** 和 **Coinbase Advanced** 都提供 BTC/USD 市场数据。**Binance Spot Testnet** 和 **OKX Demo Trading** 可以使用虚拟资金测试订单流程。
 
 ## 交易所比较
@@ -67,13 +69,9 @@ Demo Trading 支持用模拟凭据测试下单与撤单。为模拟环境和生�
 
 以下四组标为 A 至 D 的盘口及费率均用于教学；同样流程可用来对照有相同交易对和实际费率的场所。决策时的基准为 60,000 USD，买入 0.05 BTC。A 的卖一挂量 0.02 BTC、价格 60,015，剩余 0.03 BTC 需要按 60,060 取得。成交额为 **1,200.30 + 1,801.80 = 3,002.10 USD**，按基准计算则为 3,000 USD。差值包含相对中间价支付的点差，以及跨档成交造成的额外成本。
 
-{% include editorial_example.html %}
-
 ### 提取最有用的差异
 
-B 的成交均价更低，但 25 基点的手续费令其总成本约为 8.10 USD，A 约为 5.10 USD。脚本按成交金额收取假设手续费。订单增大后应使用更深的盘口，并单独记录无法成交的数量。卖出时沿买盘计算。被动挂单还需观察排队时间与成交比例。
-
-{% include editorial_example_code.html %}
+B 的成交均价更低，但 25 基点的手续费令其总成本约为 8.10 USD，A 约为 5.10 USD。按实际成交金额乘以样例中的费率。订单增大后应使用更深的盘口，并单独记录无法成交的数量。卖出时沿买盘计算。被动挂单还需观察排队时间与成交比例。
 
 ### 将示例用到实际验证
 

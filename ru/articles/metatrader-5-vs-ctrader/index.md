@@ -8,8 +8,13 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 4
 reviewed: "2026-12-03"
-worked_example: {"title": "Сверка одной сделки EUR/USD из двух выгрузок", "columns": ["Прогон", "Единицы EUR", "Bid выхода", "До комиссий (USD)", "Комиссии (USD)", "Чистый итог (USD)"], "equation": "\\begin{gathered}G=N_{\\mathrm{EUR}}(p_{\\mathrm{sell,bid}}-p_{\\mathrm{buy,ask}})\\\\\\mathrm{PnL}_{\\mathrm{USD}}=G-C_{\\mathrm{in}}-C_{\\mathrm{out}}\\end{gathered}", "expression": "Net EUR/USD profit = base units × (exit bid − entry ask) − entry fee − exit fee.", "chart": [5], "chart_title": "Результат после сверки объёма и комиссии", "chart_type": "bar"}
+software_screens: [{"key": "metatrader5", "product": "MetaTrader 5"}, {"key": "ctrader", "product": "cTrader"}]
 ---
+
+Для стратегии на [форексе](../../pedia/f/foreign_exchange.md) положите рядом два отчёта тестера и одну строку из выписки брокера. Сверьте её время, объём и расходы. С этих трёх полей удобно начать сравнение [бэктестов](../../pedia/b/backtesting.md).
+
+{% include software_screenshots.html screenshots=page.editorial_screenshots %}
+
 В MetaTrader 5 советники пишут на MQL5. Для cBots в cTrader доступны серверные тики, свечи и тестирование на минутных данных из CSV. Начни с брокера и инструмента, затем сравни режимы данных и исполнения. [Тестер MetaTrader 5](https://www.metatrader5.com/en/terminal/help/algotrading/testing) · [Настройки тестирования cTrader](https://help.ctrader.com/ctrader-algo/backtesting-and-optimizing-cbots/)
 
 | Что согласовать | Что записать |
@@ -33,12 +38,8 @@ worked_example: {"title": "Сверка одной сделки EUR/USD из д�
 
 Теперь меняем по одному условию. Другой поток даёт выход по 1,1016, итог уменьшается до 12,50 USD. Ошибка в объёме 0,01 лота вместо 0,10 уменьшает всю позицию в десять раз: результат 1,45 USD. В первом случае разные цены при одинаковом объёме. Во втором случае пропорционально меняются и прибыль, и комиссия.
 
-{% include editorial_example.html %}
-
 ### По каким полям искать первое расхождение
 
 Выгрузи время сигнала, отправки и исполнения, направление, единицы и валюту по первой разошедшейся сделке. Если сигнал уже другой, разбирай построение свечи и начальное значение индикатора. Если изменилось только исполнение, сверь bid/ask, порядок тиков и режим спреда. При одинаковых ценах и объёмах проверь, включает ли поле комиссии обе стороны. Пересчитывай валюту отчёта по курсу на зафиксированный момент. Условные 75 USD в примере — один способ задать комиссию; в тестере своего брокера проверяй базу расчёта и валюту счёта.
-
-{% include editorial_example_code.html %}
 
 Используй этот пример как контрольную сделку перед переносом советника или cBot на длинную историю. После сверки исполнений сравни просадку и экспозицию во времени, а не только финальный баланс. [Один сценарий в трёх Python-движках](/ru/articles/one-strategy-three-python-engines/).

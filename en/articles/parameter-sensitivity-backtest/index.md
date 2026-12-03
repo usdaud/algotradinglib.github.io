@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: backtesting
 editorial_order: 5
 reviewed: "2026-12-03"
-worked_example: {"title": "Nine SMA settings on the same BTC/USD history", "columns": ["Fast / slow", "Fills", "Return at 0.10% fee, %", "Return at 0.25% fee, %", "Base drawdown, %", "Final BTC"], "equation": "\\begin{gathered}I_{t+1}=\\mathbf{1}\\{SMA_{\\mathrm{fast},t}>SMA_{\\mathrm{slow},t}\\}\\\\R=100\\left(\\frac{E_{\\mathrm{end}}}{E_{\\mathrm{start}}}-1\\right)\\end{gathered}", "expression": "After each close, set next-open long state if fast SMA is above slow SMA. Return% = 100 × (end equity / start equity − 1).", "chart": [2, 3], "chart_title": "Net returns across SMA settings and fees", "chart_type": "line", "dataset": true}
+worked_example: {"title": "Nine SMA settings on the same BTC/USD history", "columns": ["Fast / slow", "Fills", "Return at 0.10% fee, %", "Return at 0.25% fee, %", "Base drawdown, %", "Final BTC"]}
 ---
+
+One setting tops the report while its two neighbors lose money. That is a good reason to check for [overfitting](../../pedia/o/overfitting.md) with nearby values and then rerun the rule on a [later window](../../pedia/w/walk_forward_analysis.md).
+
 A parameter search can produce a high result at one point even when nearby settings are weak. Examine a neighborhood using the same data, fill rules and fee assumptions. Save trade count, turnover and drawdown alongside the objective.
 
 ## Read a small example grid
@@ -40,6 +43,6 @@ The 15/40 row returns 9.55% in the baseline, but changing the slow period to 30 
 
 Commission rates apply per fill and vary by scenario. The number of fills can differ across settings because small changes in the averages alter crossing dates. Compare each base return with its higher-cost version and its daily close-to-close drawdown. A high row whose neighboring choices produce very different trajectories calls for a trade-level comparison.
 
-{% include editorial_example_code.html %}
+[Download the Python check](../../../assets/downloads/editorial/parameter-sensitivity-backtest.py) · [Sample daily candles (CSV)](../../../assets/downloads/editorial/kraken-daily-sample.csv)
 
 This short period is a shared sample for calculation checks. Reuse the same first eligible bar for all combinations and compare fills on the same price file before changing the search region. For an out-of-sample test, freeze the setting before its next evaluation window.

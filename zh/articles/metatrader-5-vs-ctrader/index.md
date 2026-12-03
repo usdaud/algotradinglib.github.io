@@ -8,8 +8,13 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 4
 reviewed: "2026-12-03"
-worked_example: {"title": "对照两份报表中的一笔 EUR/USD 往返", "columns": ["运行", "EUR 单位", "退出买价", "毛盈亏 USD", "费用 USD", "净盈亏 USD"], "equation": "\\begin{gathered}G=N_{\\mathrm{EUR}}(p_{\\mathrm{sell,bid}}-p_{\\mathrm{buy,ask}})\\\\\\mathrm{PnL}_{\\mathrm{USD}}=G-C_{\\mathrm{in}}-C_{\\mathrm{out}}\\end{gathered}", "expression": "Net EUR/USD profit = base units × (exit bid − entry ask) − entry fee − exit fee.", "chart": [5], "chart_title": "统一数量与费用后的净结果", "chart_type": "bar"}
+software_screens: [{"key": "metatrader5", "product": "MetaTrader 5"}, {"key": "ctrader", "product": "cTrader"}]
 ---
+
+对两个终端上的[外汇（英文）](../../../en/pedia/f/foreign_exchange.md)策略，把测试报告与经纪商账单中的一笔成交并排核对。先查成交时间、数量和费用，再比较[回测（英文）](../../../en/pedia/b/backtesting.md)结果。
+
+{% include software_screenshots.html screenshots=page.editorial_screenshots %}
+
 MetaTrader 5 的 EA 使用 MQL5。cTrader 的 cBot 可使用服务器逐笔数据、K 线或本地分钟 CSV 回测。先确认经纪商和交易品种，再对齐两个模拟器的数据与执行规则。[MetaTrader 5 策略测试器](https://www.metatrader5.com/en/terminal/help/algotrading/testing) · [cTrader 回测设置](https://help.ctrader.com/ctrader-algo/backtesting-and-optimizing-cbots/)
 
 | 项目 | 要对齐的信息 |
@@ -33,12 +38,8 @@ EUR/USD 持仓 10,000 单位，价格每变化 0.0001，持仓价值变化 1 USD
 
 每次只改一项。另一报价流的退出价为 1.1016 时，净收益降至 12.50 USD。若错把 0.10 手写成 0.01 手，仓位只有十分之一，净收益为 1.45 USD。第一类差异表现为同数量的成交价不同，第二类会成比例地改变盈亏与费用。
 
-{% include editorial_example.html %}
-
 ### 从信号一路定位到费用
 
 导出第一笔不同交易的信号时点、提交时点、成交时点、方向、数量及币种。信号不同，检查 K 线取样与指标初始化。若仅成交不同，核对买卖价选择、逐笔顺序及点差模式。价格与数量一致时，核对费用字段按单边还是双边报告，并记录币种转换时点。75 USD 是样本输入，实际应读取经纪商佣金单位与账户货币。
 
-{% include editorial_example_code.html %}
-
-迁移 EA 或 cBot 前可用该脚本核对已知交易。成交一致后，再对照逐时回撤与风险暴露。[同一策略在三种 Python 引擎中的实验](/zh/articles/one-strategy-three-python-engines/)。
+迁移 EA 或 cBot 前，保留这笔已知成交来核对两个导出的报表。成交一致后，再对照逐时回撤与风险暴露。[同一策略在三种 Python 引擎中的实验](/zh/articles/one-strategy-three-python-engines/)。

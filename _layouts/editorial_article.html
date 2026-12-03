@@ -11,10 +11,14 @@ layout: base
     <img class="article-cover" src="{{ page.editorial_thumbnail | relative_url | escape }}" width="288" height="288" alt="" decoding="async">
     {% endif %}
   </header>
-  {% if page.worked_example %}
+  {% if content contains 'id="worked-example"' or content contains 'id="worked-code"' %}
   <nav class="editorial-jump" aria-label="{{ page.locale.editorial.example_navigation | escape }}">
+    {% if content contains 'id="worked-example"' %}
     <a href="#worked-example">{{ page.locale.editorial.example_jump | escape }}</a>
+    {% endif %}
+    {% if content contains 'id="worked-code"' %}
     <a href="#worked-code">{{ page.locale.editorial.code_jump | escape }}</a>
+    {% endif %}
   </nav>
   {% endif %}
   {{ content }}

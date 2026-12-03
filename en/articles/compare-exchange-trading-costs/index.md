@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 6
 reviewed: "2026-12-03"
-worked_example: {"title": "The order size at which the lower fee stops helping", "columns": ["Notional", "B price bp", "A total bp", "B total bp", "A cash", "B cash"], "equation": "\\begin{gathered}C_{\\mathrm{bp}}=r_{\\mathrm{bp}}+s_{\\mathrm{bp}}\\\\C_{\\mathrm{cash}}\\simeq N\\frac{C_{\\mathrm{bp}}}{10^4}\\\\s_B^\\star=r_A+s_A-r_B=12+4-7=9\\ \\mathrm{bp}\\end{gathered}", "expression": "Total bp = fee bp + price cost bp. At the assumed rates, B ties A if B's price cost is 9 bp.", "chart": [2, 3], "chart_title": "Cost in basis points against order notional", "chart_type": "line"}
+worked_example: {"title": "The order size at which the lower fee stops helping", "columns": ["Notional", "B price bp", "A total bp", "B total bp", "A cash", "B cash"]}
 ---
+
+A fee schedule is easy to compare. Now write down the [spread](../../pedia/b/bid-ask_spread.md) and the prices available for the full order size at both venues. You can then compare [trading costs](../../pedia/t/trading_costs.md) for a trade the bot could actually make.
+
 Compare the cost of a fixed side and quantity, with the same quote currency and decision time. For a buy, execution price cost is the filled quantity multiplied by fill price minus the reference price per unit. For a sell, reverse the price difference. Add the commission translated to the quote currency if it was deducted in another asset.
 
 ## Try two hypothetical venues
@@ -35,7 +38,5 @@ The convenient basis-point sum is an approximation when the commission is charge
 ### Keep the benchmark consistent
 
 For a buy, compare average paid price to the midpoint observed before you route the order. For a sell, reverse the sign. If you benchmark to the best ask or bid you have moved the half-spread outside the price-cost term. Add it only if your chosen measure requires it. Incomplete fills need a coverage column, and remainders routed elsewhere may add delay and a separate fee. Report entry and exit independently before adding their expenses.
-
-{% include editorial_example_code.html %}
 
 Replace the synthetic B column with depth-walk results from multiple snapshots, then calculate several percentiles for each size. Net results can be highly sensitive to a few large orders. [Walk the ask ladder for four sizes](/en/articles/kraken-vs-coinbase-btc-usd/).

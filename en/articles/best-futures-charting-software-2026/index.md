@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 14
 reviewed: "2026-12-03"
 software_screens: [{"key":"sierra_chart","product":"Sierra Chart"},{"key":"ninjatrader","product":"NinjaTrader"},{"key":"motivewave","product":"MotiveWave"}]
-worked_example: {"title":"Raw splice and additive back adjustment across one roll","columns":["Session","Raw continuous price","Adjusted price","Raw change, points","Adjusted change, points","P&L at point value, USD"],"equation":"g=F_{\\mathrm{new}}(t_r)-F_{\\mathrm{old}}(t_r),\\qquad P_t^{\\mathrm{adj}}=\\begin{cases}F_{\\mathrm{old}}(t)+g,&t\\le t_r\\\\F_{\\mathrm{new}}(t),&t>t_r\\end{cases}","expression":"At the roll, measure both contracts on the same date. Add the new-minus-old gap to the older segment, then append the new contract.","chart":[1,2],"chart_title":"Two ways of stitching the same futures history","chart_type":"line"}
 ---
+
+The alert in your morning review says price jumped three points. Open yesterday’s [futures contract](../../pedia/f/futures_contract.md) and the new one side by side. The [roll](../../pedia/f/futures_rollover.md) may explain the move before you change a single indicator setting.
 
 Choose a futures charting platform by how clearly it explains the history you see. Sierra Chart exposes detailed continuous contract rules. NinjaTrader gives desktop users named merge policies. TradingView is convenient for viewing continuous charts in a browser, and MotiveWave is useful when you already have a data connection and need to check contract history and backfill.
 
@@ -39,15 +40,11 @@ In MotiveWave, inspect the continuous contract and backfill settings available f
 
 {% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
-## Reproduce a roll gap on six sessions
+## Did the contract rise or did the chart switch months?
 
 On D3 the old contract settles at 101 and the next contract settles at 105. Switch to the new contract after D3. Its D4 price is 104. The raw splice appears to rise from 101 to 104, while the selected contract falls from 105 to 104 over that interval. The example adds a four-point adjustment to the older segment and leaves the new segment at the quoted prices.
 
-{% include editorial_example.html %}
-
-At 50 USD per point, the raw change on D4 implies +150 USD. The comparable move in the new contract is −1 point, or −50 USD before fees. The 200 USD difference comes from the change of contract. Use `--point-value 5` to see the same price moves at a different multiplier.
-
-{% include editorial_example_code.html %}
+At 50 USD per point, the raw change on D4 implies +150 USD. The comparable move in the new contract is −1 point, or −50 USD before fees. The 200 USD difference comes from the change of contract. At 5 USD per point, the same one-point decline is a 5 USD loss.
 
 ## Check which history each calculation needs
 

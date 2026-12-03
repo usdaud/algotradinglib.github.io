@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 5
 reviewed: "2026-12-03"
 software_screens: [{"key": "quantconnect", "product": "QuantConnect"}, {"key": "stocksharp", "product": "StockSharp Designer"}]
-worked_example: {"title": "买入后按 51,000 USD 退出的组合数据", "columns": ["场景", "可用 BTC", "已售 BTC", "剩余 BTC", "现金，USD", "估值损益，USD"], "equation": "\\begin{gathered}Q_{\\mathrm{sell}}=h\\left\\lfloor\\frac{Q-F_{\\mathrm{base}}}{h}\\right\\rfloor\\\\E=C_{\\mathrm{end}}+P_{\\mathrm{mark}}Q_{\\mathrm{remain}}\\end{gathered}", "expression": "Subtract any base-asset fee before rounding the sell size down. Equity adds marked inventory to cash."}
 ---
+
+用同一套 C# 策略和一笔分批成交的订单试用两种[算法交易平台（英文）](../../../en/pedia/a/algorithmic_trading_platforms.md)。即使事件格式不同，也可以从[订单管理记录（英文）](../../../en/pedia/o/order_management_systems_%28oms%29.md)核对数量、费用和头寸。
 
 C# 团队可以从 LEAN 算法模型出发，也可用连接器将策略集成到 .NET 交易程序中。两种方式都应先核对事件、手续费币种和可成交手数如何进入账本。与其只查集成列表，不如在所需场所追踪一笔完整交易。
 
@@ -32,12 +33,10 @@ C# 团队可以从 LEAN 算法模型出发，也可用连接器将策略集成�
 
 ## 用 Python 与 C# 核对同一个账本
 
-{% include editorial_example.html %}
-
 样例以 50,000 USD 买入 0.10 BTC，以 51,000 作为卖出和估值价格。每侧费率是 0.10%，卖出费用始终用 USD。A 的买入费用为 5 USD，全部 0.10 BTC 可售。B 的买入费用是 0.0001 BTC，只能卖出 0.0999 BTC。C 使用相同计费方式，并把手数步长改为 0.001 BTC。此时只卖出 0.099 BTC，剩余 0.0009 BTC，估值为 45.90 USD。
 
 卖出更少的样例显示略高的权益，因为剩余持仓还未支付卖出费用。若要检验已实现损益或全量退出，应另行测试平仓和剩余头寸。
 
-{% include editorial_example_code.html %}
+[下载 Python 校验脚本](../../../assets/downloads/editorial/lean-vs-stocksharp-csharp.py)
 
 [C# 版样例](/assets/downloads/editorial/lean-vs-stocksharp-csharp.cs) 使用 `decimal` 并断言相同结果。可在 .NET 10 上运行 `dotnet run --file lean-vs-stocksharp-csharp.cs`。两份脚本均在平台外检查账本。[部分成交核对](/zh/articles/partial-fills/) · [按策略选择交易软件](/zh/articles/best-algorithmic-trading-software-2026/)。

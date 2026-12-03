@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 12
 reviewed: "2026-12-03"
 software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "quantrocket", "product": "QuantRocket"}]
-worked_example: {"title": "Equity returns with historical membership or current survivors", "columns": ["Day", "Historical universe", "Current survivors", "Historical day, %", "Survivor day, %", "Historical cumulative, %", "Survivor cumulative, %"], "equation": "\\begin{gathered}r_t=\\frac{1}{|U_t|}\\sum_{i\\in U_t}r_{i,t}\\\\R=\\prod_t(1+r_t)-1\\end{gathered}", "expression": "Equal-weight return averages over the universe available at the decision time. Compound the daily returns.", "chart": [5, 6], "chart_title": "Cumulative returns under two universe definitions", "chart_type": "line"}
 ---
+
+A delisted stock is missing from today’s symbol search, even though the portfolio held it on the day it fell. That is how [survivorship bias](../../pedia/s/survivorship_bias.md) can change a research result. Record when each historical list was available to avoid giving your strategy [future information](../../pedia/l/look-ahead_bias.md).
 
 An equity research platform must show which instruments and fields were available when the strategy made its decision. QuantConnect offers LEAN's event-based workflow and a research environment. QuantRocket's Moonshot uses a vectorized, pandas-based model for cross-sectional research. StockSharp API replays stored market data through `HistoryEmulationConnector`. All three workflows need dated universe membership and a consistent corporate-action policy.
 
@@ -30,14 +31,10 @@ Take three symbols and record their eligibility at the beginning of each period.
 
 ## Rebalance two universes on the same synthetic dates
 
-{% include editorial_example.html %}
-
 The three synthetic sessions start equally weighted across available symbols each day. A, B and C begin in the historical universe. B returns −28% on D2 and is absent at the start of D3. The retrospective version uses only A and C from the beginning. On D2, the historical portfolio loses 8.3333%, while the survivor portfolio gains 1.5%. After compounding, the totals are −7.5756% and +2.5074%. The fixture omits fees and uses simple daily returns.
 
 ### Match the first differing row across reports
 
 Print the security set, factors and expected order for the first differing date. Check whether any run used information published after the decision. If the last price or delisting cash flow is missing, record the exact data policy and reconcile it independently.
 
-{% include editorial_example_code.html %}
-
-Change B's last return and rerun. Keep point-in-time eligibility separate from current security status in future sweeps. [Look-ahead bias acceptance checks](/en/articles/detect-look-ahead-bias/) · [Split training and testing periods in order](/en/articles/walk-forward-testing/).
+Keep point-in-time eligibility separate from current security status in future sweeps. [Look-ahead bias acceptance checks](/en/articles/detect-look-ahead-bias/) · [Split training and testing periods in order](/en/articles/walk-forward-testing/).

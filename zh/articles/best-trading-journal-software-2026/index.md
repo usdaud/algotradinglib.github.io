@@ -9,19 +9,11 @@ topic: "software"
 editorial_order: 17
 reviewed: "2026-12-03"
 software_screens: [{"key":"tradervue","product":"Tradervue"},{"key":"tradezella","product":"TradeZella"}]
-worked_example: {"title":"按逐笔成交核对四笔已平仓交易","columns":["交易","形态","毛盈亏，USD","费用，USD","净盈亏，USD","累计净盈亏，USD"],"equation":"\\Pi_{\\mathrm{net}}=\\sum_{i\\in\\mathrm{sells}}q_i p_i-\\sum_{j\\in\\mathrm{buys}}q_j p_j-\\sum_k f_k","expression":"仓位已归零时，用所有卖出收入减去所有买入支出与成交费用。","chart":[5],"chart_title":"汇总部分成交后的累计净盈亏","chart_type":"line"}
 ---
 
+账单上有四次成交，你记得的是一笔交易。试用[交易日志（英文）](../../../en/pedia/t/trading_journals.md)时，先看它如何合并这些成交，再用账单核对[盈亏（英文）](../../../en/pedia/p/profit_and_loss_%28p%26l%29_analysis.md)。
+
 选择交易日志时，先检查它能否准确复原成交，以及能帮助回答什么复盘问题。Tradervue 文档明确区分导入和估算的佣金。TradeZella 提供初次导入分析。TraderSync 可以按条件筛选报告，Edgewonk 便于一起复盘形态和实际决策。
-
-## 对比导入与复盘方式
-
-| 日志 | 适合的流程 | 应核对的项目 |
-| --- | --- | --- |
-| Tradervue | 明确记录佣金和其他费用 | 费用来自经纪商文件还是日志设置。 |
-| TradeZella | 检查新账号的首次导入 | 成交分组、重复导入、毛盈亏和净盈亏。 |
-| TraderSync | 按交易方式查看表现报告 | 标签的一致性和经纪商导入方法。 |
-| Edgewonk | 对照入场形态和执行决策 | 形态命名方式以及哪些标签出现在报告中。 |
 
 先选一段能取得经纪商账单的时间，包括一笔部分退出的仓位、一笔小亏损及一项明确的交易费用。在设置图表或添加笔记前，核对头寸、时间、币种和现金流。这样可以先找出导入误差。
 
@@ -39,15 +31,11 @@ TradeZella 的 First Import Analysis 用于检查上传的初始数据。核对�
 
 {% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
-## 核对包含部分成交的四笔交易
+## 四次成交如何归成一笔交易
 
 B1 以 100 买入 60 股，再以 100.25 买入 40 股。分别以 101 和 101.20 各卖出 50 股。买入共 10,010 USD，卖出共 10,110 USD。四次成交每次费用 0.65 USD，100 USD 毛盈利扣费后为 97.40 USD。
 
-{% include editorial_example.html %}
-
-P1 毛亏损 8 USD，扣除三次成交费用后亏损 9.95 USD。四笔的毛盈亏合计 102 USD，费用共 7.15 USD，净盈亏 94.85 USD。两笔突破交易净赚 56.10 USD，两笔回调交易净赚 38.75 USD。用 `--fee-per-fill 1.00` 计算每次成交费用为一美元时的结果。
-
-{% include editorial_example_code.html %}
+P1 毛亏损 8 USD，扣除三次成交费用后亏损 9.95 USD。四笔的毛盈亏合计 102 USD，费用共 7.15 USD，净盈亏 94.85 USD。两笔突破交易净赚 56.10 USD，两笔回调交易净赚 38.75 USD。若每次成交费用为 1 USD，这四笔交易的净盈亏为 91 USD。
 
 ## 检查重复导入和成交分组
 

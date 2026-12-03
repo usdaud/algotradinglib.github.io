@@ -8,8 +8,13 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 4
 reviewed: "2026-12-03"
-worked_example: {"title": "Reconcile one EUR/USD round trip from two exports", "columns": ["Run", "EUR units", "Exit bid", "Gross USD", "Fees USD", "Net USD"], "equation": "\\begin{gathered}G=N_{\\mathrm{EUR}}(p_{\\mathrm{sell,bid}}-p_{\\mathrm{buy,ask}})\\\\\\mathrm{PnL}_{\\mathrm{USD}}=G-C_{\\mathrm{in}}-C_{\\mathrm{out}}\\end{gathered}", "expression": "Net EUR/USD profit = base units × (exit bid − entry ask) − entry fee − exit fee.", "chart": [5], "chart_title": "Net result after unit and fee normalization", "chart_type": "bar"}
+software_screens: [{"key": "metatrader5", "product": "MetaTrader 5"}, {"key": "ctrader", "product": "cTrader"}]
 ---
+
+For a [forex](../../pedia/f/foreign_exchange.md) strategy on these two terminals, keep one line from the broker statement beside the two tester reports. Check its time, size and fees first. Those three fields give you a concrete starting point for comparing a [backtest](../../pedia/b/backtesting.md).
+
+{% include software_screenshots.html screenshots=page.editorial_screenshots %}
+
 MetaTrader 5 EAs use MQL5. cTrader Algo runs cBots and offers server-tick, bar and local CSV test data options. Start with the broker and symbol you intend to test, then match the venue data and simulator settings on both platforms. [MetaTrader 5 Strategy Tester](https://www.metatrader5.com/en/terminal/help/algotrading/testing) · [cTrader backtesting settings](https://help.ctrader.com/ctrader-algo/backtesting-and-optimizing-cbots/)
 
 | Choice | What to record |
@@ -33,12 +38,8 @@ Build a comparison around one price path and two intentionally small exports. In
 
 We deliberately change one thing at a time. An exit at 1.1016 in a second feed gives 12.50 USD after the same charges. A volume typo of 0.01 lots leaves only a tenth of the position and the net becomes 1.45 USD. These are signatures to look for in a report: one discrepancy shifts the price while size matches, the other scales all cashflows by the same factor.
 
-{% include editorial_example.html %}
-
 ### Read the journal from signal to balance
 
 Export normalized signal time, order submission time, fill time, direction, units and currency for the first mismatching trade. When the signal is already different, compare the bar construction and indicator initialization. When only the fill changes, check bid/ask selection, tick sequence and spread mode. If the price and quantity match, check whether the fee field describes one side of execution or the whole round trip. Apply any currency conversion at a documented timestamp. The commission convention above is an explicit input; read the unit basis and account currency from your own tester.
 
-{% include editorial_example_code.html %}
-
-The script can serve as a golden trade test before you move an EA or cBot to a large history. Once the exports agree, compare drawdown and exposure by time rather than matching only final balances. [Cross-check three Python engines](/en/articles/one-strategy-three-python-engines/).
+Save that one known trade to check the two exports before running a longer history. Once the exports agree, compare drawdown and exposure by time rather than matching only final balances. [Cross-check three Python engines](/en/articles/one-strategy-three-python-engines/).

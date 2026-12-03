@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 1
 reviewed: "2026-12-03"
-worked_example: {"title": "Audit the last six BTC/USD days from the sample", "columns": ["UTC day", "Close (USD)", "Range (USD)", "Close change (%)", "Volume (BTC)"], "equation": "\\begin{gathered}R_t=100\\left(\\frac{C_t}{C_{t-1}}-1\\right)\\\\\\mathrm{Range}_t=H_t-L_t\\end{gathered}", "expression": "Daily return (%) = 100 × (today's close / previous close − 1). Daily range = high − low.", "chart": [1], "chart_title": "BTC/USD closes from the checked-in sample", "chart_type": "line", "dataset": true}
 ---
+
+Open the downloaded CSV and inspect its first and last completed [candles](../../pedia/c/candlestick.md). This is a small five-minute check before you start [working with historical data](../../pedia/h/historical_data_analysis.md) and commit to a backtest period.
+
 An OHLCV row stores the open, high, low, close and base-asset volume for an interval. Use closed candles in a historical test. Kraken’s OHLC response appends the still-forming interval, so its last row can change between requests. [Kraken OHLC reference](https://docs.kraken.com/api-reference/market-data/get-ohlc-data)
 
 ## Export a new file
@@ -36,12 +38,10 @@ The reproducible input here contains 120 closed UTC days from 2026-08-02 to 2026
 
 Read each date, verify that the next row advances exactly one UTC day on this continuous market, and check that both the open and close lie inside the high–low range. Record volume in BTC. A dollar turnover estimate needs execution prices for the trades or a clearly labelled approximation. The return here uses two closes, while the range uses high and low inside the same day. For the last sample, high 60,933.10 minus low 58,200.00 gives 2,733.10 USD. The closing price is 59,953.90 USD. Large intraday movement can coexist with a small close-to-close change.
 
-{% include editorial_example.html %}
-
 ### Package a dataset that someone else can rerun
 
 Save the exchange, pair, granularity, UTC convention, retrieval timestamp and sample start and end. Fetch overlap on incremental updates and merge closed rows by timestamp. Preserve a newly received revision of a candle if you need point-in-time replays. When you join files, align BTC and ETH by timestamp rather than using row number, because an omitted candle in one series would otherwise shift every later observation.
 
-{% include editorial_example_code.html %}
+[Download the Python check](../../../assets/downloads/editorial/download-kraken-ohlcv-csv.py) · [Sample daily candles (CSV)](../../../assets/downloads/editorial/kraken-daily-sample.csv)
 
 Keep the CSV next to the script. For a failure check, copy the CSV and remove one nonfinal row. The gap check will stop before the next day’s percentage is silently interpreted as one day. [Diagnose gaps](/en/articles/find-ohlcv-gaps/) · [Aggregate minute data to hours](/en/articles/resample-minute-candles-to-hourly/).

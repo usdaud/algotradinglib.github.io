@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 11
 reviewed: "2026-12-03"
 software_screens: [{"key": "quantconnect", "product": "QuantConnect"}, {"key": "ctrader", "product": "cTrader"}, {"key": "freqtrade", "product": "Freqtrade"}]
-worked_example: {"title": "单个策略的月成本样例", "columns": ["自建维护分钟数", "自建固定成本，USD", "维护工时成本，USD", "自建合计，USD", "托管合计，USD", "自建减托管，USD"], "equation": "\\begin{gathered}C=C_{\\mathrm{compute}}+C_{\\mathrm{data}}+wt\\\\t_*=\\frac{C_{\\mathrm{hosted}}-C_{\\mathrm{self,fixed}}}{w}\\end{gathered}", "expression": "Monthly cost adds compute, data and hours of operating work at rate w.", "chart": [3, 4], "chart_title": "不同维护时间下的月成本", "chart_type": "line"}
 ---
+
+想象升级时还有一张活动订单。无论用哪种[托管方式（英文）](../../../en/pedia/c/cloud_computing_in_trading.md)，都要清楚[订单状态（英文）](../../../en/pedia/o/order_management_systems_%28oms%29.md)存在哪里，哪一个实例有权发出后续请求。
 
 托管方案决定谁维护进程、日志存放在哪里以及重启后的控制范围。先确定所需连接器和运行依赖，再选择比较托管运行、自建部署或两者。
 
@@ -31,14 +32,10 @@ worked_example: {"title": "单个策略的月成本样例", "columns": ["自建�
 
 ## 把维护机器人的时间计入成本
 
-{% include editorial_example.html %}
-
 示例价格为假设的美元月成本。托管运行 55、数据两边各 25、托管维护半小时按每小时 30 计，合计 95。自建实例 20，加相同数据费后固定成本为 45。每月维护 100 分钟时也达到 95，三小时时为 135。
 
 ### 用演练测得的时间来估价
 
 分别度量例行升级和恢复。按需要计入备份存储和额外的数据连接。若升级期间需要第二副本，同时计入运行成本与防止重复提交的工作量。应先确认可用的恢复流程，再比较同一策略在不同环境的费用。
-
-{% include editorial_example_code.html %}
 
 把样例替换成自己的费用和时间。[恢复期间漏过的决策](/zh/articles/best-algorithmic-trading-software-2026/) · [超时后的重复提交](/zh/articles/prevent-duplicate-orders/)。

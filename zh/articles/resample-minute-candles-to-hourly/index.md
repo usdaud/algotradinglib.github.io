@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 3
 reviewed: "2026-12-03"
-worked_example: {"title": "完整小时与少一分钟的小时", "columns": ["UTC 起点", "分钟数量", "开盘", "最高", "最低", "收盘", "成交量"], "equation": "\\begin{gathered}O_h=O_0,\\quad H_h=\\max_i H_i,\\quad L_h=\\min_i L_i\\\\ C_h=C_{59},\\qquad V_h=\\sum_{i=0}^{59}V_i\\end{gathered}", "expression": "Hourly open/close use the first/last minute. High and low are extrema, volume is the sum."}
 ---
+
+手工用分钟记录拼出一根小时[蜡烛图](../../pedia/c/%E8%9C%A1%E7%83%9B%E5%9B%BE.md)。留意最高价何时出现、最终收盘价何时可用。再按相同规则对整个文件[重采样（英文）](../../../en/pedia/r/resampling_techniques_in_trading.md)。
+
 用左闭右开 UTC 区间分组。12:00 的小时包含起始时间 12:00 至 12:59 的分钟，13:00 开始下一组。取首分钟的开盘、最大的最高价、最小的最低价、最后一分钟收盘和各分钟成交量之和。
 
 ## 用三分钟数据核对
@@ -34,12 +36,10 @@ worked_example: {"title": "完整小时与少一分钟的小时", "columns": ["U
 
 去掉第二小时中的 01:11，其余 59 行仍算得出部分极值，不能表明整小时完整。示例会留下分钟数并把最终 OHLCV 置空。应验证分钟起点集合，单纯数行可能让重复的 01:10 掩盖缺失的 01:11。
 
-{% include editorial_example.html %}
-
 ### 记录聚合行情何时可用
 
 预先确定 UTC 或交易时段。00:00 可用作索引，完成值需在该小时结束并收到全部数据后使用。回放应另存可用时间。有午休或提前收市时，应由交易所日历确定所需分钟集合。区分提供商定义的零成交分钟及未知缺口。
 
-{% include editorial_example_code.html %}
+[下载 Python 校验脚本](../../../assets/downloads/editorial/resample-minute-candles-to-hourly.py)
 
 把被删分钟移到第一小时，观察置空行随之变化。[在真实 CSV 中核对时间间隔](/zh/articles/download-kraken-ohlcv-csv/)。

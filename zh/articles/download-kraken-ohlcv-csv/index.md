@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 1
 reviewed: "2026-12-03"
-worked_example: {"title": "审核样本中最后六根 BTC/USD 日线", "columns": ["UTC 日", "收盘（USD）", "波幅（USD）", "收盘涨跌（%）", "成交量（BTC）"], "equation": "\\begin{gathered}R_t=100\\left(\\frac{C_t}{C_{t-1}}-1\\right)\\\\\\mathrm{Range}_t=H_t-L_t\\end{gathered}", "expression": "Daily return (%) = 100 × (today's close / previous close − 1). Daily range = high − low.", "chart": [1], "chart_title": "固定样本中的 BTC/USD 收盘价", "chart_type": "line", "dataset": true}
 ---
+
+打开下载的 CSV，检查第一根和最后一根已经结束的[蜡烛图数据](../../pedia/c/%E8%9C%A1%E7%83%9B%E5%9B%BE.md)。在开始[历史数据分析（英文）](../../../en/pedia/h/historical_data_analysis.md)前花几分钟核对，能确认可用的回测区间。
+
 一行 OHLCV 记录区间内的开盘价、最高价、最低价、收盘价和基础币种成交量。历史测试应使用已收盘的数据。Kraken 的公开 OHLC 接口把正在形成的 K 线附在末尾，这一行会随交易变化。[Kraken OHLC 文档](https://docs.kraken.com/api-reference/market-data/get-ohlc-data)
 
 ## 导出新文件
@@ -36,12 +38,10 @@ python kraken-ohlcv.py --pair XBTUSD --interval 1440 --output btc-usd-1d.csv
 
 检查日期是否按连续市场的日历逐日推进，并验证开盘、收盘落在最高与最低之间。成交量单位是 BTC，估计美元交易额需要成交价或明确假设。日收益对比两个收盘价，日内波幅只看同一根日线的高低。样本最后一天 **60,933.10 − 58,200.00 = 2,733.10 USD**，收盘为 59,953.90 USD。较大的日内波幅可以伴随较小的收盘变化。
 
-{% include editorial_example.html %}
-
 ### 记录数据版本
 
 保存交易所、交易对、周期、时区、拉取时间及实际范围。增量查询时允许日期重叠，并按时间合并完成的 K 线。需要按当时可见信息回放时，要保留每次修订的到达时间。合并 BTC 与 ETH 时应用日期作为键，避免单个缺口导致之后各行错位。
 
-{% include editorial_example_code.html %}
+[下载 Python 校验脚本](../../../assets/downloads/editorial/download-kraken-ohlcv-csv.py) · [示例日线数据（CSV）](../../../assets/downloads/editorial/kraken-daily-sample.csv)
 
 将 CSV 和脚本放在一起运行。复制样本并删除中间一行作为失败检查，脚本将在计算下一日收益前报告缺口。[检查 K 线缺口](/zh/articles/find-ohlcv-gaps/) · [分钟线聚合为小时线](/zh/articles/resample-minute-candles-to-hourly/)。

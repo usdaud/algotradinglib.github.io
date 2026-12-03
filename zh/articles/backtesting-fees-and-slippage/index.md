@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: backtesting
 editorial_order: 3
 reviewed: "2026-12-03"
-worked_example: {"title": "同一笔十单位交易的五个成本场景", "columns": ["场景", "单边费率，%", "单位不利滑点", "按成交价计算的毛利润", "手续费", "净利润"], "equation": "\\begin{gathered}F=q(P_{\\mathrm{buy}}+P_{\\mathrm{sell}})f\\\\P_{\\mathrm{net}}=q(P_{\\mathrm{sell}}-P_{\\mathrm{buy}})-F\\end{gathered}", "expression": "Fee = quantity × total executed unit prices × rate. Net = gross executed profit − fee.", "chart": [5], "chart_title": "不同成本下的往返净利润", "chart_type": "bar"}
+worked_example: {"title": "同一笔十单位交易的五个成本场景", "columns": ["场景", "单边费率，%", "单位不利滑点", "按成交价计算的毛利润", "手续费", "净利润"], "equation": "\\begin{gathered}F=q(P_{\\mathrm{buy}}+P_{\\mathrm{sell}})f\\\\P_{\\mathrm{net}}=q(P_{\\mathrm{sell}}-P_{\\mathrm{buy}})-F\\end{gathered}", "expression": "Fee = quantity × total executed unit prices × rate. Net = gross executed profit − fee."}
 ---
+
+策略每笔交易的费用前收益是一美元。先写下一次买卖，逐笔加上[交易成本（英文）](../../../en/pedia/t/transaction_costs.md)与[滑点（英文）](../../../en/pedia/s/slippage.md)。短短几行就可能解释整个回测为何由盈转亏。
+
 为每次成交保存参考价、模拟成交价与费用。参考价可用决策时的盘口中间价，成交价可包含价差、延迟与深度影响。比例手续费按该次模拟成交的名义金额计算。
 
 ## 手算一进一出
@@ -42,6 +45,4 @@ worked_example: {"title": "同一笔十单位交易的五个成本场景", "colu
 
 两种情况的单位买卖价格相加同为 201。每边滑点为 0.25 时，单位毛利润为 0.50。盈亏平衡单边费率为 0.50 / 201，约 0.249%。费率 0.20% 时十单位赚取 0.98，费率 0.30% 时亏损 1.03。这两行之间只有手续费变化。
 
-{% include editorial_example_code.html %}
-
-脚本使用十进制运算。对实际成交，应记录每次成交的成本模型和实际成交额。平均交易规模变化时，只看成交次数会低估或高估成本。
+计算价格与费用时保留十进制精度。对实际成交，应记录每次成交的成本模型和实际成交额。平均交易规模变化时，只看成交次数会低估或高估成本。

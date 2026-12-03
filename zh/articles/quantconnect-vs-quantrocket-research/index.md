@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 12
 reviewed: "2026-12-03"
 software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "quantrocket", "product": "QuantRocket"}]
-worked_example: {"title": "按历史成分与当前幸存者计算权益", "columns": ["日期", "历史标的数", "幸存标的数", "历史日收益，%", "幸存日收益，%", "历史累计，%", "幸存累计，%"], "equation": "\\begin{gathered}r_t=\\frac{1}{|U_t|}\\sum_{i\\in U_t}r_{i,t}\\\\R=\\prod_t(1+r_t)-1\\end{gathered}", "expression": "Equal-weight return averages over the universe available at the decision time. Compound the daily returns.", "chart": [5, 6], "chart_title": "两种标的池定义下的累计收益", "chart_type": "line"}
 ---
+
+退市股票今天已无法搜索，但在它大跌那天，组合可能还持有它。这就是[幸存者偏差（英文）](../../../en/pedia/s/survivorship_bias.md)影响结果的方式。记下历史成分表实际可用的时间，也能发现[前视偏差（英文）](../../../en/pedia/l/look-ahead_bias.md)。
 
 研究股票策略时，要先确定决策时可以看到哪些股票和字段。QuantConnect 提供 LEAN 的事件模型及研究环境。QuantRocket 的 Moonshot 用 pandas 矩阵计算截面策略。StockSharp API 通过 `HistoryEmulationConnector` 回放已保存的行情。三种工作流都需要逐日保存的标的池成分和统一的公司行动处理规则。
 
@@ -30,14 +31,10 @@ worked_example: {"title": "按历史成分与当前幸存者计算权益", "colu
 
 ## 在同样的日期对两个标的池调仓
 
-{% include editorial_example.html %}
-
 例子为三个合成交易日，每日起点在当时可用的标的间等权调仓。历史池起初为 A、B、C。B 在 D2 跌 28%，D3 开始时已退出。回溯筛选从第一天就只用 A、C。D2 历史组合亏 8.3333%，幸存者组合赚 1.5%。复合总收益分别为 −7.5756% 和 +2.5074%。示例取简单日收益并忽略费用。
 
 ### 查找第一天不一致的记录
 
 在首个结果不同的日期输出成分、因子与预期订单。检查数据调整是否发生在决策之后。若缺少最后成交价或退市支付，要明确缺失值政策并做单独验证。
-
-{% include editorial_example_code.html %}
 
 修改 B 的最后一日收益再运行。新的参数扫描中应把历史资格与当前状态存为独立字段。[未来数据泄漏验收](/zh/articles/detect-look-ahead-bias/) · [按时间拆分训练与测试](/zh/articles/walk-forward-testing/)。

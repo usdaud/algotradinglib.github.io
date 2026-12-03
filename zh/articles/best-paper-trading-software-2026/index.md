@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 10
 reviewed: "2026-12-03"
 software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "stocksharp", "product": "StockSharp Designer"}, {"key": "ninjatrader", "product": "NinjaTrader"}, {"key": "freqtrade", "product": "Freqtrade"}]
-worked_example: {"title": "四种激活延迟下的成交数量", "columns": ["延迟，毫秒", "已成交", "剩余", "成交均价，USD", "成交金额，USD"], "equation": "\\begin{gathered}Q=\\sum_i q_i\\\\\\bar P={\\sum_i q_ip_i\\over Q}\\end{gathered}", "expression": "Mean fill price equals filled notional divided by quantity. An order with no fills has no mean price.", "chart": [1], "chart_title": "订单过期前成交的数量", "chart_type": "bar"}
 ---
+
+开始[模拟交易（英文）](../../../en/pedia/p/paper_trading.md)时，先用一笔容易暴露问题的订单。发生[部分成交（英文）](../../../en/pedia/p/partial_fill.md)后撤掉剩余数量，观察另一笔成交同时到达时平台怎么记录。
 
 模拟交易可以检验策略对时间和订单状态的处理。经纪商模拟、dry-run 与历史回放使用不同报价来源和成交规则。先定义打算验证的故障。
 
@@ -32,14 +33,10 @@ worked_example: {"title": "四种激活延迟下的成交数量", "columns": ["�
 
 ## 用可复现的延迟样例验收订单
 
-{% include editorial_example.html %}
-
 合成买单请求十单位，限价 100.15 USD，信号后 500 毫秒过期。仅使用激活后可得的机会。100.18 超过限价，830 毫秒的报价已经超时。零延迟可成交十单位，均价 100.091。延迟 100 毫秒会错过首批四单位，只成交六单位。200 毫秒时只剩三单位。600 毫秒时订单已过期。
 
 ### 一起保留未成交数量
 
 每次记录剩余量、可见报价和时间。如果模拟工具以单一价格成交全部数量，把这个模型假设写入对照表。验证选定场所时，再用符合该场所规则的数据检查价格和可成交量。
-
-{% include editorial_example_code.html %}
 
 修改限价和有效时间再运行一次。为信号、订单接受和实际成交分别保留证据。[部分成交账本](/zh/articles/partial-fills/) · [验证市价与限价单](/zh/articles/market-vs-limit-orders-sandbox/)。

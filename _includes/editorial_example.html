@@ -2,33 +2,37 @@
 {% assign labels = page.locale.editorial %}
 <div class="editorial-example" id="worked-example">
   <h3>{{ example.title | escape }}</h3>
-  <div class="formula-math--display" data-formula-tex="{{ example.equation | escape }}"><code>{{ example.expression | escape }}</code></div>
-  {% if page.worked_example_rows.size > 12 %}
-  <details class="editorial-results-details">
-    <summary>{{ labels.example_results | escape }} ({{ page.worked_example_rows.size }})</summary>
+  {% if example.equation %}
+    <div class="formula-math--display" data-formula-tex="{{ example.equation | escape }}"><code>{{ example.expression | escape }}</code></div>
   {% endif %}
-  <div class="editorial-results-scroll" tabindex="0" role="region" aria-label="{{ labels.example_results | escape }}">
-    <table class="editorial-results">
-      <caption{% if page.worked_example_rows.size > 12 %} class="sr-only"{% endif %}>{{ labels.example_results | escape }}</caption>
-      <thead>
-        <tr>{% for column in example.columns %}<th scope="col">{{ column | escape }}</th>{% endfor %}</tr>
-      </thead>
-      <tbody>
-        {% for row in page.worked_example_rows %}
-        <tr>
-          {% for cell in row %}
-          {% if forloop.first %}
-          <th scope="row">{{ cell | escape }}</th>
-          {% else %}
-          <td>{% if cell == nil %}—{% else %}{{ cell | escape }}{% endif %}</td>
-          {% endif %}
+  {% unless include.chart_only %}
+    {% if page.worked_example_rows.size > 12 %}
+    <details class="editorial-results-details">
+      <summary>{{ labels.example_results | escape }} ({{ page.worked_example_rows.size }})</summary>
+    {% endif %}
+    <div class="editorial-results-scroll" tabindex="0" role="region" aria-label="{{ labels.example_results | escape }}">
+      <table class="editorial-results">
+        <caption{% if page.worked_example_rows.size > 12 %} class="sr-only"{% endif %}>{{ labels.example_results | escape }}</caption>
+        <thead>
+          <tr>{% for column in example.columns %}<th scope="col">{{ column | escape }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {% for row in page.worked_example_rows %}
+          <tr>
+            {% for cell in row %}
+            {% if forloop.first %}
+            <th scope="row">{{ cell | escape }}</th>
+            {% else %}
+            <td>{% if cell == nil %}—{% else %}{{ cell | escape }}{% endif %}</td>
+            {% endif %}
+            {% endfor %}
+          </tr>
           {% endfor %}
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% if page.worked_example_rows.size > 12 %}</details>{% endif %}
+        </tbody>
+      </table>
+    </div>
+    {% if page.worked_example_rows.size > 12 %}</details>{% endif %}
+  {% endunless %}
   {% if example.chart %}
   <figure class="indicator-chart editorial-results-chart"
           data-worked-chart="{{ example.chart | jsonify | escape }}"

@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 10
 reviewed: "2026-12-03"
 software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "stocksharp", "product": "StockSharp Designer"}, {"key": "ninjatrader", "product": "NinjaTrader"}, {"key": "freqtrade", "product": "Freqtrade"}]
-worked_example: {"title": "Fill quantities at four order activation delays", "columns": ["Delay, ms", "Units filled", "Units remaining", "Mean fill price, USD", "Executed value, USD"], "equation": "\\begin{gathered}Q=\\sum_i q_i\\\\\\bar P={\\sum_i q_ip_i\\over Q}\\end{gathered}", "expression": "Mean fill price equals filled notional divided by quantity. An order with no fills has no mean price.", "chart": [1], "chart_title": "How many units fill before the deadline", "chart_type": "bar"}
 ---
+
+Start a [paper trading](../../pedia/p/paper_trading.md) session with an order that fills in pieces. Ask what the platform shows after a [partial fill](../../pedia/p/partial_fill.md), especially if you cancel the rest while another trade is on its way.
 
 A paper trading session can test how a strategy handles clocks and order status without using live capital. The source of the quotes and the component that simulates fills determine which claims a session can support. Start with the failure mode you need to verify.
 
@@ -32,14 +33,10 @@ Test an order rejection, partial fill, cancel with a late event, and reconnect w
 
 ## Turn order delay into a repeatable acceptance case
 
-{% include editorial_example.html %}
-
 A synthetic buy requests ten units, caps price at 100.15 USD and expires 500 ms after the signal. The ledger can use quoted opportunities at or after order activation. The 100.18 offer exceeds the cap. The quote at 830 ms is already too late. At zero delay, ten units fill at a mean of 100.091. A 100 ms delay misses the first four units, so only six fill. At 200 ms the order finds three. At 600 ms it expires before it can start.
 
 ### Keep the pending state in the comparison
 
 Record the remaining size, prevailing quote and timestamps after each simulated fill. When a paper tool fills the entire quantity at one price, lead with that model assumption when you compare the result against the exercise. Use a real feed with the chosen venue's rules to test whether the opportunity is actually available.
-
-{% include editorial_example_code.html %}
 
 Try a different price cap and deadline. Capture separate evidence for the signal, acceptance and each fill. [Partial fill ledger](/en/articles/partial-fills/) · [Test market versus limit orders](/en/articles/market-vs-limit-orders-sandbox/).

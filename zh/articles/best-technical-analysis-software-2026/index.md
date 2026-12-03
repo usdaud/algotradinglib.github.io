@@ -9,19 +9,13 @@ topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
 software_screens: [{"key":"tradingview","product":"TradingView","index":1},{"key":"trendspider","product":"TrendSpider"},{"key":"stockcharts","product":"StockCharts"},{"key":"stocksharp","product":"StockSharp Terminal","index":1}]
-worked_example: {"title":"盘中与收盘分别突破滞后均线","columns":["K 线结束","滞后均线","最高价","收盘价","盘中提醒","收盘提醒"],"equation":"L_t=\\frac{1}{n}\\sum_{i=1}^{n} C_{t-i},\\qquad A_t^{\\mathrm{high}}=\\mathbf{1}[H_t>L_t],\\quad A_t^{\\mathrm{close}}=\\mathbf{1}[C_t>L_t]","expression":"用此前已经收盘的 K 线计算均线，再分别比较当前最高价与收盘价。","chart":[1,2,3],"chart_title":"每根 K 线的最高价、收盘价和预先已知的阈值","chart_type":"line"}
 ---
 
+09:45 收到提醒，打开图表时，K 线已经收回到水平线下。用这个场景试用[技术分析（英文）](../../../en/pedia/t/technical_analysis.md)工具很直观。若水平线来自[更高周期（英文）](../../../en/pedia/m/multi_timeframe_analysis.md)，还要核对它何时才真正确定。
+
+{% include software_screenshots.html screenshots=page.editorial_screenshots %}
+
 TradingView 适合在浏览器里编写指标和配置提醒。TrendSpider 适合把高周期分析放在当前图表。StockCharts 便于用同一套参数检查自选股，而 StockSharp Terminal 可同时显示接入市场的图表与订单簿。根据打开图表后要做的事情选工具。
-
-## 按工作流程比较
-
-| 软件 | 适合的场景 | 应复核的结果 |
-| --- | --- | --- |
-| TradingView | 浏览器图表、Pine Script 与提醒 | 同一条件在 K 线形成期间和收盘时分别是否触发。 |
-| TrendSpider | 在主图叠加高周期分析 | 核对叠加值对应的高周期 K 线是否已经结束。 |
-| StockCharts SharpCharts | 用一致的参数浏览多个标的 | 在两只股票上复用样式，并核对复权设置。 |
-| StockSharp Terminal | 对照已连接市场的图表、深度和成交 | 核对各面板中的标的与行情连接。 |
 
 先选一个熟悉的标的和一个周期，记录交易所、时段、时区、指标参数和数据权限。即使指标名称一样，日线与包含盘前盘后的分钟线也可能给出不同信号。
 
@@ -49,19 +43,13 @@ Terminal 的工作区包括图表、标的列表、订单簿和订单及成交�
 
 核对价位前先定义价格字段，例如收盘价、最后成交价、最优买价或最优卖价。两笔成交之间报价也可能变化。复核时使用相同字段和时间戳。[StockSharp Terminal 快速开始](https://doc.stocksharp.com/en/topics/terminal/quick_start)
 
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
-
-## 用六根 K 线复现一个提醒
+## 价格收回线下后，为什么还会收到提醒？
 
 用此前三根已结束 K 线的收盘均价作阈值。下一根开始前就可确定这一价位。对每根 K 线分别记录最高价和收盘价是否严格高于阈值。
 
-{% include editorial_example.html %}
-
 09:45 的最高价为 103，高于阈值 100，收盘为 99，因此只记录盘中触发。10:45 的最高价与收盘价都是 101，恰等于阈值，严格大于的规则均为零。六根 K 线中有五根盘中超过阈值，三根收盘超过阈值。
 
-最高价可以说明该价位在 K 线期间被超过。若需重建提醒的准确时刻，保留盘中更新。下载样例后用 `--period 5` 在同一批 K 线上更换均线周期。
-
-{% include editorial_example_code.html %}
+最高价可以说明该价位在 K 线期间被超过。若需重建提醒的准确时刻，保留盘中更新。
 
 ## 选择方案前核对什么
 

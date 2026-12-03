@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: backtesting
 editorial_order: 6
 reviewed: "2026-12-03"
-worked_example: {"title": "完整历史与决策时点的对照", "columns": ["K 线索引", "后向均值", "后向信号", "完整序列中心均值", "完整序列中心信号", "收盘时可得中心均值"], "equation": "\\begin{gathered}T_t=\\frac{P_{t-2}+P_{t-1}+P_t}{3}\\\\C_t=\\frac{P_{t-1}+P_t+P_{t+1}}{3}\\end{gathered}", "expression": "Trailing average uses only closes ≤ t. Centered average includes the close at t + 1.", "chart": [1, 3], "chart_title": "完整历史中的后向与中心平均", "chart_type": "line"}
+worked_example: {}
 ---
+
+隐藏决策时点之后所有 K 线，只重跑这一行[回测（英文）](../../../en/pedia/b/backtesting.md)。如果决策发生变化，就可以从之后到达的数据查找[前视偏差（英文）](../../../en/pedia/l/look-ahead_bias.md)。
+
 历史决策若读到后来才知道的信息，就会产生前视偏差。常见来源包括尚未收盘 K 线的最高价、居中窗口、前移的未来数据，以及按财务报告期末而非发布日期关联数据。
 
 ## 用截断数据重复决策
@@ -33,8 +36,6 @@ for decision_time in checkpoints:
 ## 用一个未来跳价暴露泄漏
 
 构造收盘价 100、101、102、150、110、109 和 111。若当前收盘价高于均值，规则输出 1，否则输出 0。索引 2 时，后向平均使用 100、101、102，均值为 101，信号为 1。完整历史里的中心平均却引入下一根的 150，得到约 117.67，于是信号像是在跳价前已变成了 0。
-
-{% include editorial_example.html %}
 
 ### 只保留决策时已经存在的数据，再逐点重跑
 

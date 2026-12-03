@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 5
 reviewed: "2026-12-03"
-worked_example: {"title": "Что видит стратегия на разных стадиях сборки стакана", "columns": ["Номер", "Лучший bid", "Лучший ask", "Объём на bid", "Действие"], "equation": "\\begin{gathered}s_{\\mathrm{next}}=s_{\\mathrm{last}}+1\\\\q(p)=0\\quad\\Longrightarrow\\quad p\\notin\\mathcal B\\end{gathered}", "expression": "For this sequence fixture, accept the next consecutive update. Absolute zero quantity deletes the level.", "chart": [1, 2], "chart_title": "Лучшие цены до и после восстановления", "chart_type": "line"}
+worked_example: {"title": "Что видит стратегия на разных стадиях сборки стакана", "columns": ["Номер", "Лучший bid", "Лучший ask", "Объём на bid", "Действие"]}
 ---
+
+Снимок — это фотография [стакана](../../pedia/o/order_book.md). Дальше сообщения меняют его уровни. Пропустите одно удаление, и в вашей [глубине рынка](../../pedia/m/market_depth.md) останется цена, которая на площадке уже исчезла.
+
 Снимок L2 содержит количество по каждой цене, обновления меняют отдельные уровни. Порядок обновлений и смысл количества определяет протокол площадки. В Kraken WebSocket v2 нулевое количество удаляет уровень. Локальный стакан обрезают до глубины подписки, а контрольную сумму можно сверять по верхним десяти уровням. [Контрольная сумма стакана Kraken](https://docs.kraken.com/exchange/guides/websockets/book-checksum-v2)
 
 ## Проверь небольшое изменение вручную

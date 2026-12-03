@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: backtesting
 editorial_order: 1
 reviewed: "2026-12-03"
-worked_example: {"title": "四次成交的独立账本", "columns": ["成交编号", "价格", "手续费", "持仓单位", "按成交价计值的权益", "现金"], "equation": "\\begin{gathered}C_i=C_{i-1}-q_iP_i-\\lvert q_i\\rvert P_i f\\\\E_i=C_i+Q_iP_i\\end{gathered}", "expression": "Cash after fill = previous cash − signed quantity × price − commission. Equity = cash + marked inventory.", "chart": [4], "chart_title": "以各次成交价计值的账户权益", "chart_type": "line"}
 ---
+
+比较期末余额前，先挑一笔[回测（英文）](../../../en/pedia/b/backtesting.md)订单，在三个引擎中对齐信号时间与[执行时间（英文）](../../../en/pedia/e/execution.md)。一根 K 线的偏差可能大于费用或数量取整的影响。
+
 先用结果可手算的小样本对齐实现，再比较引擎或策略。实验使用 12 根合成日线与 1,000 初始资金。最多持有一单位资产，每次成交按名义金额收取 0.10% 手续费，滑点为零，杠杆为一倍。
 
 ## 统一信号与成交时点
@@ -43,12 +45,10 @@ python backtest-three-engines.py
 
 三个引擎报告相同的期末权益。独立账本可以展示每笔成交的资金变化。从 1,000 现金起步，买入数量记 +1，卖出记 −1，每次按实际成交额收取 0.10%。还有持仓时按当前成交价估值。持仓归零时，权益等于现金。
 
-{% include editorial_example.html %}
-
 ### 将差异定位到具体一行
 
 将卖出手续费设为零。成交价格和数量仍然相同，第一次卖出后账上多出 0.100，第二次再多出 0.102，期末一共高出 0.202。逐笔记录现金和头寸能区分漏计费用与成交价差异，即使总报告只显示整数。
 
-{% include editorial_example_code.html %}
+[下载 Python 校验脚本](../../../assets/downloads/editorial/one-strategy-three-python-engines.py)
 
 先运行上方完整的三引擎示例，再运行下方账本。如果成交时机不一致，先找出首个方向、价格或数量不同的成交，再比较余额。

@@ -9,8 +9,11 @@ topic: "software"
 editorial_order: 9
 reviewed: "2026-12-03"
 software_screens: [{"key": "atas", "product": "ATAS"}, {"key": "sierra_chart", "product": "Sierra Chart"}, {"key": "jigsaw_trading", "product": "Jigsaw Trading"}]
-worked_example: {"title": "逐价格的方向覆盖率与 Delta 上下界", "columns": ["价格", "卖价侧量", "买价侧量", "未分类", "已知 Delta", "可能的下界", "可能的上界"], "equation": "\\begin{gathered}\\Delta=V_{\\mathrm{ask}}-V_{\\mathrm{bid}}\\\\\\Delta_{\\mathrm{possible}}\\in[\\Delta-U,\\Delta+U]\\end{gathered}", "expression": "Delta is classified ask-side volume minus bid-side volume. Unclassified volume U bounds the range."}
 ---
+
+在足迹图里找一个买方明显占优的价位，再去成交记录核对。用这个动作比较[订单流分析（英文）](../../../en/pedia/o/order_flow_analysis.md)工具，比单看指标数量更直接。若两边数字不同，先确认[累积成交量差（英文）](../../../en/pedia/c/cumulative_volume_delta.md)从何时开始计算。
+
+{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 足迹图按成交价显示分类成交量。订单簿反映挂单，逐笔成交显示实际交易。先看哪个视图支持策略的决策，再确认同一标的、同一时段的数据源能提供所需内容。
 
@@ -26,18 +29,8 @@ worked_example: {"title": "逐价格的方向覆盖率与 Delta 上下界", "col
 
 在一段明显的成交活动附近导出 30 秒数据。对齐合约月份、交易时段、时区、最小价位与成交量过滤。保留成交价、数量、ID 和可用的主动方信息。重连与导入历史后都应检查分类覆盖。数据源可以传来完整数量，同时缺少一部分方向标记。不同推断规则会让相同成交在图上呈现不同结果。
 
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
+## 绿色的足迹图也可能有两种解释
 
-## 用原始成交清单核对 Delta
+样例里有 15 个单位归到卖价侧，11 个归到买价侧，已知 Delta 为 +4。另有五个单位方向未知。若全部归买价侧，总 Delta 为 −1；若全归卖价侧，则为 +9。
 
-{% include editorial_example.html %}
-
-教学样本中有 15 单位归到卖价侧、11 单位归到买价侧、5 单位方向未知。已知 Delta 为 +4。五单位全归买价侧时可低至 −1，全归卖价侧时可高至 +9。100.25 价位的区间为 −6 到 −4，即使全体样本的区间跨过零，该价位仍为负。
-
-### 明确验收条件
-
-比较时记录未分类数量。要求正 Delta 的规则可以分别测试“已知部分为正”与“所有可能分类下都为正”。若平台推断主动方，检查所用数据是否真的包含原始方向标记。
-
-{% include editorial_example_code.html %}
-
-调整未知方向的数量，再计算区间。[从消息重建订单簿](/zh/articles/rebuild-order-book/) · [期货回放与合约切换](/zh/articles/ninjatrader-vs-sierra-chart-futures-replay/)。
+放大 100.25 价位。无论采用哪种归类，该价位的 Delta 都在 −6 到 −4。这个结论可以拿足迹图和原始成交一起检查。保留方向未知的成交量，同时核对成交方向是交易所提供的，还是软件自行推断的。[按事件重建订单簿](/zh/articles/rebuild-order-book/) · [期货回放与换月](/zh/articles/ninjatrader-vs-sierra-chart-futures-replay/)

@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: risk
 editorial_order: 3
 reviewed: "2026-12-03"
-worked_example: {"title": "Daily and weekly Sharpe on the same observations", "columns": ["Interval", "Returns", "Benchmark per period, %", "Mean excess, %", "Sample deviation, %", "Period Sharpe", "Annualized Sharpe"], "equation": "\\begin{gathered}f_h=(1+0.04)^{h/365}-1\\\\x_t=r_t-f_h\\\\S_h=\\frac{\\overline{x}}{s(x)}\\\\S_{\\mathrm{year}}\\approx S_h\\sqrt{\\frac{365}{h}}\\end{gathered}", "expression": "Convert the annual benchmark to the period. Sharpe = mean excess return / sample standard deviation.", "chart": [6], "chart_title": "Annualized Sharpe at two sampling frequencies", "chart_type": "bar", "dataset": true}
+worked_example: {"title": "Daily and weekly Sharpe on the same observations", "columns": ["Interval", "Returns", "Benchmark per period, %", "Mean excess, %", "Sample deviation, %", "Period Sharpe", "Annualized Sharpe"]}
 ---
+
+A report turns daily data into a [Sharpe ratio](../../pedia/s/sharpe_ratio.md). The next report uses weekly observations. Compare the dates and the scaling convention before treating them as two estimates of the same [risk-adjusted return](../../pedia/r/risk-adjusted_return.md).
+
 Historical Sharpe estimates the mean of excess returns divided by their standard deviation. Excess returns are measured against the chosen benchmark or risk-free series at the same frequency. Specify which convention you use and whether the figure is per period or annualized. [William Sharpe’s description](https://web.stanford.edu/~wfsharpe/art/sr/sr.htm)
 
 {% include indicator_chart.html id="RollingSharpeRatio" %}
@@ -34,6 +37,4 @@ Use the fixed Kraken BTC/USD sample. The first observation on 2 August supplies 
 
 The same total compounded return is represented by both series. Recomputing the average and deviation after grouping produces a daily annualized estimate of about −0.310 and a weekly one of about −0.155. The square-root calculation is an annualization assumption. Sequence effects, compounding and a small weekly sample can change the estimate. The weekly estimate uses just 17 observations and should be read with that count attached.
 
-{% include editorial_example_code.html %}
-
-Before diagnosing an annualization discrepancy, compare the first and last price and the calendar boundaries. The script checks that compounding all periods gives the same total return for both frequencies.
+Before diagnosing an annualization discrepancy, compare the first and last price and the calendar boundaries. Compounding all periods should give the same total return at both frequencies.

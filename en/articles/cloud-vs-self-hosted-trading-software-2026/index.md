@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 11
 reviewed: "2026-12-03"
 software_screens: [{"key": "quantconnect", "product": "QuantConnect"}, {"key": "ctrader", "product": "cTrader"}, {"key": "freqtrade", "product": "Freqtrade"}]
-worked_example: {"title": "Example monthly costs for one strategy", "columns": ["Self-host support, min", "Fixed self-host cost, USD", "Self-host labor, USD", "Self-host total, USD", "Managed total, USD", "Self-host minus managed, USD"], "equation": "\\begin{gathered}C=C_{\\mathrm{compute}}+C_{\\mathrm{data}}+wt\\\\t_*=\\frac{C_{\\mathrm{hosted}}-C_{\\mathrm{self,fixed}}}{w}\\end{gathered}", "expression": "Monthly cost adds compute, data and hours of operating work at rate w.", "chart": [3, 4], "chart_title": "Monthly cost compared with self-hosted support time", "chart_type": "line"}
 ---
+
+Picture an update with an order still working. Whichever [hosting option](../../pedia/c/cloud_computing_in_trading.md) you choose, you need to know where the [order state](../../pedia/o/order_management_systems_%28oms%29.md) lives and which copy of the bot may send the next request.
 
 Hosting determines who keeps the process running, where logs are retained and how much you can control during a restart. Start with the target connector and any dependencies the strategy needs. Then decide whether to compare a managed runtime, a self-hosted deployment or both.
 
@@ -31,14 +32,10 @@ Run on a demo account, interrupt the process with an open order, and time the ne
 
 ## Count the time spent operating the bot
 
-{% include editorial_example.html %}
-
 The example prices are assumptions in USD per month, not vendor quotes. The managed runtime costs 55, data costs 25 in either option, and half an hour of managed support is valued at 30 per hour. The total is 95 USD. Self-hosting starts with a 20 instance and the same data, so its fixed cost is 45. At 100 minutes of monthly work it reaches the same 95. At three hours it reaches 135.
 
 ### Price the work measured during the rehearsal
 
 Measure routine upgrades and recovery separately. Add backup storage and extra data connections if the deployment requires them. If a low-cost configuration necessitates a second live process during an upgrade, include the extra runtime and the work of preventing duplicate submissions. Cost comparisons are useful once the operating procedures are feasible for the same strategy.
-
-{% include editorial_example_code.html %}
 
 Change the price and support inputs before applying the break-even formula. [Recovery and missing decisions](/en/articles/best-algorithmic-trading-software-2026/) · [Prevent repeat submissions after timeouts](/en/articles/prevent-duplicate-orders/).

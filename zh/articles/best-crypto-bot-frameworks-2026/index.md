@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 3
 reviewed: "2026-12-03"
 software_screens: [{"key": "freqtrade", "product": "Freqtrade"}, {"key": "hummingbot", "product": "Hummingbot"}, {"key": "nautilustrader", "product": "NautilusTrader"}]
-worked_example: {"title": "同一场景中的点差、费用和单边头寸", "columns": ["报价点差，基点", "毛损益，USD", "费用，USD", "两笔都成交，USD", "只买入后估值，USD"], "equation": "\\begin{gathered}P_{\\mathrm{net}}=q(P_{\\mathrm{sell}}-P_{\\mathrm{buy}})\\\\\\quad-qf(P_{\\mathrm{sell}}+P_{\\mathrm{buy}})\\end{gathered}", "expression": "Net round trip = sold value − bought value − fees on both fills.", "chart": [3, 4], "chart_title": "双边成交与单边买入的净结果", "chart_type": "line"}
 ---
+
+收盘后买入的策略和在订单簿两侧挂单的策略，需要不同的数据。比较框架前，先明确[交易机器人（英文）](../../../en/pedia/a/automated_trading_bots.md)要读取什么。测试[做市（英文）](../../../en/pedia/m/market_making_algorithms.md)时，可以从只有一侧报价成交后的行为开始。
 
 先判断什么事件会改变下一次决策。趋势信号经常可以用已收盘 K 线触发。做市报价需要在 K 线内更新头寸和挂单。依赖市场微观结构的策略还要求历史输入包含订单簿事件。
 
@@ -32,14 +33,10 @@ worked_example: {"title": "同一场景中的点差、费用和单边头寸", "c
 
 ## 压力测试双边报价的账面结果
 
-{% include editorial_example.html %}
-
 示例在 100 USD 两侧等距报价，每边 50 单位。每笔成交手续费为成交额的 8 基点。双边均成交时，盈亏平衡报价点差是 16 基点。25 基点时毛收益 12.50 USD，扣费后 4.50 USD。如果只买入并在 99.80 作市值估算，则为 −7.745 USD，包括买入费用。该列仍保留头寸，未假设有平仓成交。
 
 ### 为头寸设定上限
 
 净结果取决于成交路径。预先规定不完整配对的处理方式，例如调整下一档报价、在限额内保留头寸，或发出单独对冲。日志保留具体动作，改价还可能改变队列优先级。先用样例核对账本，再解读回测中的成交模型。
 
-{% include editorial_example_code.html %}
-
-可以修改脚本中的费率和成交后估值点，观察结果如何变化。[避免重复记录部分成交](/zh/articles/partial-fills/) · [单笔成交成本](/zh/articles/compare-exchange-trading-costs/)。
+在模拟环境中，分别核对成交费用与成交后的报价。[避免重复记录部分成交](/zh/articles/partial-fills/) · [单笔成交成本](/zh/articles/compare-exchange-trading-costs/)。

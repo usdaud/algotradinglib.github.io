@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 14
 reviewed: "2026-12-03"
 software_screens: [{"key":"sierra_chart","product":"Sierra Chart"},{"key":"ninjatrader","product":"NinjaTrader"},{"key":"motivewave","product":"MotiveWave"}]
-worked_example: {"title":"同一次换月的原始拼接与向后调整","columns":["交易日","原始连续价格","调整价格","原始变动，点","调整后变动，点","按点值计算的盈亏，USD"],"equation":"g=F_{\\mathrm{new}}(t_r)-F_{\\mathrm{old}}(t_r),\\qquad P_t^{\\mathrm{adj}}=\\begin{cases}F_{\\mathrm{old}}(t)+g,&t\\le t_r\\\\F_{\\mathrm{new}}(t),&t>t_r\\end{cases}","expression":"在同一换月时刻用新合约价格减旧合约价格，将差值加到旧历史，再拼接新合约。","chart":[1,2],"chart_title":"同一组期货历史的两种拼接结果","chart_type":"line"}
 ---
+
+早上的图表突然跳了三点。先把昨天的[期货合约（英文）](../../../en/pedia/f/futures_contract.md)和新合约并排打开。[换月（英文）](../../../en/pedia/f/futures_rollover.md)本身就可能解释这个跳变。
 
 选择期货图表工具时，先查看它如何解释历史价格。Sierra Chart 提供细致的换月设置。NinjaTrader 提供多个历史合并模式。TradingView 适合在浏览器对照连续合约与交割月，MotiveWave 则便于检查已经接入的数据源和历史回补。
 
@@ -39,15 +40,11 @@ TradingView 的连续期货图支持调整历史。分别查看开启和关闭�
 
 {% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
-## 用六个交易日复现换月差
+## 期货上涨了，还是图表换月了？
 
 D3 旧合约结算价 101，下一合约结算价 105。D3 结束后换成新合约，D4 新合约价格为 104。原始拼接显示 101 升到 104，而新合约本身从 105 跌至 104。样例将四点差值加到旧历史，新合约用报价直接拼接。
 
-{% include editorial_example.html %}
-
-按每点 50 USD，原始拼接的 D4 变动相当于 +150 USD。以新合约价格对照则下跌一点，费用前为 −50 USD。相差 200 USD，源于切换合约。用 `--point-value 5` 计算另一种点值。
-
-{% include editorial_example_code.html %}
+按每点 50 USD，原始拼接的 D4 变动相当于 +150 USD。以新合约价格对照则下跌一点，费用前为 −50 USD。相差 200 USD，源于切换合约。若每点价值为 5 USD，同样下跌一点将亏损 5 USD。
 
 ## 为每种计算保留合适的价格序列
 

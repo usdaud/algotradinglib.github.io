@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 2
 reviewed: "2026-12-03"
-worked_example: {"title": "Size changes which ask side is cheaper", "columns": ["Buy (BTC)", "A VWAP", "A cost (bp)", "A unfilled BTC", "B VWAP", "B cost (bp)", "B unfilled BTC"], "equation": "\\begin{gathered}\\bar p(q)=\\frac{\\sum_i p_iq_i}{\\sum_iq_i}\\\\S_{\\mathrm{bp}}=10^4\\left(\\frac{\\bar p(q)}{p_{\\mathrm{mid}}}-1\\right)\\end{gathered}", "expression": "VWAP = sum(fill price × fill size) / filled size. Price cost in bp = 10,000 × (VWAP / midpoint − 1).", "chart": [2, 5], "chart_title": "Price cost relative to 60,000 USD, before fees", "chart_type": "line"}
+worked_example: {"title": "Size changes which ask side is cheaper", "columns": ["Buy (BTC)", "A VWAP", "A cost (bp)", "A unfilled BTC", "B VWAP", "B cost (bp)", "B unfilled BTC"], "chart": [2, 5], "chart_title": "Price cost relative to 60,000 USD, before fees", "chart_type": "line"}
 ---
+
+Open both BTC/USD [order books](../../pedia/o/order_book.md) at the same moment. The venue with the tighter [spread](../../pedia/b/bid-ask_spread.md) can still cost more once an order consumes several price levels. Walk through the depth with the size you would use.
+
 The two spot markets use the same quote currency. That makes a same-time BTC/USD order-book comparison possible. Start with the public REST depth responses and keep fees as a separate input from each account.
 
 | Field | Kraken | Coinbase Advanced |
@@ -34,12 +37,10 @@ The example uses two fictional BTC/USD books with the same reference price of 60
 
 At 0.02 BTC, A fills entirely at its first level. At 0.05 BTC, A pays 60,010 for the first 0.03 and 60,040 for the next 0.02. The sum of the fills is 3,001.10 USD, so the average is 60,022. B still fills all 0.05 BTC at 60,020. At 0.12 BTC, A offers only 0.09 BTC in the recorded levels. Treat that outcome as incomplete. It belongs in a separate coverage statistic and should never enter a median as a zero-cost fill.
 
-{% include editorial_example.html %}
+{% include editorial_example.html chart_only=true %}
 
 ### Collect a comparable real sample
 
 For the live study save a row for each observation with the symbol, book depth, source timestamp, local receive time and both sides. Predefine the maximum time difference between two samples and count how many observations it rejects. Take the top-of-book midpoint from each actual snapshot when estimating that venue’s slippage relative to its own price. To compare the two executable prices directly, choose a common benchmark and convert fees to the same quote currency. Quote size may disappear between observation and arrival, so a replay provides an estimate of depth and latency sensitivity.
 
-{% include editorial_example_code.html %}
-
-Change the quantity in the script first. Then map the two APIs to the same decimal price-and-size records and replay the synthetic case before replacing those rows. [Compare fees and price costs together](/en/articles/compare-exchange-trading-costs/).
+Pick a different order size on the depth curve and compare the fill price. Then map the two APIs to the same decimal price-and-size records and replay the synthetic case before replacing those rows. [Compare fees and price costs together](/en/articles/compare-exchange-trading-costs/).

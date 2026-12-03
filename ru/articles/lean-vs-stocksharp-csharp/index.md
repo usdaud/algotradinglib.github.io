@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 5
 reviewed: "2026-12-03"
 software_screens: [{"key": "quantconnect", "product": "QuantConnect"}, {"key": "stocksharp", "product": "StockSharp Designer"}]
-worked_example: {"title": "Портфель после покупки и продажи по 51 000 USD", "columns": ["Случай", "Доступно BTC", "Продано BTC", "Остаток BTC", "Деньги, USD", "Капитал минус старт, USD"], "equation": "\\begin{gathered}Q_{\\mathrm{sell}}=h\\left\\lfloor\\frac{Q-F_{\\mathrm{base}}}{h}\\right\\rfloor\\\\E=C_{\\mathrm{end}}+P_{\\mathrm{mark}}Q_{\\mathrm{remain}}\\end{gathered}", "expression": "Subtract any base-asset fee before rounding the sell size down. Equity adds marked inventory to cash."}
 ---
+
+Сравните обе [платформы алготрейдинга](../../pedia/a/algorithmic_trading_platforms.md) на одной стратегии на C# и заявке, которая исполняется частями. Сверка [состояния ордера](../../pedia/o/order_management_systems_%28oms%29.md) покажет объём, комиссии и итоговую позицию, даже если события у платформ выглядят по-разному.
 
 Команда C# может начать с модели алгоритма LEAN или встроить торговую логику в .NET-приложение через коннектор. В обоих случаях сначала стоит проверить, как сообщение о сделке, валюта комиссии и доступный объём попадают в журнал портфеля. Один проверенный маршрут заявки помогает принять решение лучше общего списка интеграций.
 
@@ -32,12 +33,10 @@ worked_example: {"title": "Портфель после покупки и про�
 
 ## Сверяем один расчёт в Python и C#
 
-{% include editorial_example.html %}
-
 Учебный прогон покупает 0,10 BTC по 50 000 USD и оценивает выход по 51 000. Ставка комиссии 0,10%, на выходе всегда в долларах. В варианте A при входе списывается 5 USD, поэтому продать можно все 0,10 BTC. В B площадка списывает 0,0001 BTC, для выхода доступно 0,0999 BTC. В C действует такой же сбор, но шаг объёма 0,001 BTC. Продать можно 0,099 BTC. Остаток 0,0009 BTC оценивается в 45,90 USD.
 
 В строке с меньшей продажей итоговый капитал чуть выше, поскольку с открытого остатка ещё не брали комиссию за выход. Для проверки реализованной прибыли и полного закрытия добавьте отдельный тест ликвидации.
 
-{% include editorial_example_code.html %}
+[Скачать проверку на Python](../../../assets/downloads/editorial/lean-vs-stocksharp-csharp.py)
 
 [Версия стенда на C#](/assets/downloads/editorial/lean-vs-stocksharp-csharp.cs) использует `decimal` и проверяет те же числа. Запуск на .NET 10 — `dotnet run --file lean-vs-stocksharp-csharp.cs`. Оба скрипта проверяют учёт независимо от торговых платформ. [Сверка частичных исполнений](/ru/articles/partial-fills/) · [Подборка платформ по задачам](/ru/articles/best-algorithmic-trading-software-2026/).

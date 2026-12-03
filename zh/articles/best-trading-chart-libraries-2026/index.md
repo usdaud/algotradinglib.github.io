@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 4
 reviewed: "2026-12-03"
 software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "scichart", "product": "SciChart", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
-worked_example: {"title": "120 根 BTC/USD 日线上的 SMA(20)", "columns": ["可见 K 线", "全历史 SMA 点数", "可视切片 SMA 点数", "全历史最后值，USD", "切片最后值，USD"], "equation": "\\begin{gathered}SMA_t=\\frac{1}{n}\\sum_{i=0}^{n-1}C_{t-i}\\\\V_{\\mathrm{slice}}=\\max(0,m-n+1)\\end{gathered}", "expression": "SMA is the mean of the last n closes. Recomputing on a slice of m candles yields max(0, m − n + 1) valid values.", "dataset": true, "chart": [1, 2], "chart_title": "缩放时保留的指标点数", "chart_type": "line"}
 ---
+
+回看旧的[蜡烛图](../../pedia/c/%E8%9C%A1%E7%83%9B%E5%9B%BE.md)时，让图表继续接收实时更新。先看视窗能否停留在当前区域，再核对行情源怎样划分[交易时段（英文）](../../../en/pedia/t/trading_session.md)。
 
 交易图表需要稳定处理收盘 K 线、价格单位、叠加指标和分面。研究报告上则可能需要多种图形与标注。先做同一套验收页，固定数据源、软件版本和发布时的许可要求。
 
@@ -38,14 +39,10 @@ worked_example: {"title": "120 根 BTC/USD 日线上的 SMA(20)", "columns": ["�
 
 ## 先计算指标，再截取可视窗口
 
-{% include editorial_example.html %}
-
-下载示例包含同一份 120 根 Kraken BTC/USD 日线。若只显示十根，此时才开始计算二十日均线，会得到零个点。先用全历史计算，十根可视 K 线就能全部获得指标值。显示四十根时两种方案分别为 21 和 40 点。在完整样本中都得到 101 点。
+取样例中的 120 根 Kraken BTC/USD 日线。若只显示十根，此时才开始计算二十日均线，会得到零个点。先用全历史计算，十根可视 K 线就能全部获得指标值。显示四十根时两种方案分别为 21 和 40 点。在完整样本中都得到 101 点。
 
 ### 保持历史和实时更新一致
 
 计算使用单一有序历史序列。显示范围、画布位置与可用数据各自独立。追加时从滚动窗口更新均值，修订旧 K 线时重算受影响的后续值。升级图表库后可用同一输入核对显示前的数据。
-
-{% include editorial_example_code.html %}
 
 可用这组固定数据验收原型，无需实时连接交易所。[相同价格上的 SMA 与 EMA](/zh/articles/sma-vs-ema/) · [查找 OHLCV 缺口](/zh/articles/find-ohlcv-gaps/)。

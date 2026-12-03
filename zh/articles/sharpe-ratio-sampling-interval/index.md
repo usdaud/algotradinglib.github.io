@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: risk
 editorial_order: 3
 reviewed: "2026-12-03"
-worked_example: {"title": "同一时段的日频与周频 Sharpe", "columns": ["间隔", "收益样本数", "每期基准，%", "超额均值，%", "样本标准差，%", "每期 Sharpe", "年化 Sharpe"], "equation": "\\begin{gathered}f_h=(1+0.04)^{h/365}-1\\\\x_t=r_t-f_h\\\\S_h=\\frac{\\overline{x}}{s(x)}\\\\S_{\\mathrm{year}}\\approx S_h\\sqrt{\\frac{365}{h}}\\end{gathered}", "expression": "Convert the annual benchmark to the period. Sharpe = mean excess return / sample standard deviation.", "chart": [6], "chart_title": "两种采样频率的年化 Sharpe", "chart_type": "bar", "dataset": true}
+worked_example: {"title": "同一时段的日频与周频 Sharpe", "columns": ["间隔", "收益样本数", "每期基准，%", "超额均值，%", "样本标准差，%", "每期 Sharpe", "年化 Sharpe"]}
 ---
+
+一份报告用日数据计算[夏普比率（英文）](../../../en/pedia/s/sharpe_ratio.md)，另一份使用周数据。比较[风险调整后收益（英文）](../../../en/pedia/r/risk-adjusted_return.md)前，先核对日期范围和换算方式。
+
 历史夏普比率为平均超额收益除以标准差。超额收益以同频率的基准或无风险收益计算，报告时应注明口径、观测周期与是否年化。[William Sharpe 的说明](https://web.stanford.edu/~wfsharpe/art/sr/sr.htm)
 
 {% include indicator_chart.html id="RollingSharpeRatio" %}
@@ -34,6 +37,4 @@ worked_example: {"title": "同一时段的日频与周频 Sharpe", "columns": ["
 
 两个序列代表同一总复合收益。分组后重新计算均值和波动，按日估计的年化 Sharpe 约 −0.310，按周约 −0.155。平方根缩放是一项年化假设，收益顺序、复合效应和周样本较小都可能影响结果。这里周频只有 17 个观测，应连同数量一起阅读。
 
-{% include editorial_example_code.html %}
-
-排查年化差异时，先核对起止价格和周分组边界。脚本检查两种频率连乘后的总复合收益相同。
+排查年化差异时，先核对起止价格和周分组边界。两种频率的收益因子连乘后，总复合收益应一致。

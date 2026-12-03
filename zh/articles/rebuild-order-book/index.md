@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 5
 reviewed: "2026-12-03"
-worked_example: {"title": "每次订单簿状态改变后可见的数据", "columns": ["序号", "买一", "卖一", "买一数量", "动作"], "equation": "\\begin{gathered}s_{\\mathrm{next}}=s_{\\mathrm{last}}+1\\\\q(p)=0\\quad\\Longrightarrow\\quad p\\notin\\mathcal B\\end{gathered}", "expression": "For this sequence fixture, accept the next consecutive update. Absolute zero quantity deletes the level.", "chart": [1, 2], "chart_title": "更新和重新同步前后的最优价", "chart_type": "line"}
+worked_example: {"title": "每次订单簿状态改变后可见的数据", "columns": ["序号", "买一", "卖一", "买一数量", "动作"]}
 ---
+
+把快照看成[订单簿（英文）](../../../en/pedia/o/order_book.md)的一张照片。之后每条更新会修改价位。漏掉一条删除消息，本地[市场深度（英文）](../../../en/pedia/m/market_depth.md)里就可能保留实际已消失的价格。
+
 L2 快照给出按价格聚合的数量，增量消息改写后续档位。更新顺序、数量含义与恢复流程须遵循交易所协议。Kraken WebSocket v2 中，数量为零表示删除该档。客户端裁剪到订阅深度，并可校验前十档的校验和。[Kraken 订单簿校验指南](https://docs.kraken.com/exchange/guides/websockets/book-checksum-v2)
 
 ## 手动回放一个小例子

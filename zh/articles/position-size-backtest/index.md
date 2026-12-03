@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: risk
 editorial_order: 6
 reviewed: "2026-12-03"
-worked_example: {"title": "固定数量与权益风险定仓", "columns": ["交易", "单位损益", "风险定仓数量", "五单位权益", "十单位权益", "风险定仓权益"], "equation": "\\begin{gathered}q_t=\\left\\lfloor\\frac{0.03E_{t-1}}{d}\\right\\rfloor\\\\E_t=E_{t-1}+q_t p_t\\end{gathered}", "expression": "Risk-sized quantity = floor(3% × prior equity / stop distance). Equity adds quantity × per-unit P&L.", "chart": [3, 4, 5], "chart_title": "三种定仓规则的逐笔权益", "chart_type": "line"}
+worked_example: {"title": "固定数量与权益风险定仓", "columns": ["交易", "单位损益", "风险定仓数量", "五单位权益", "十单位权益", "风险定仓权益"], "equation": "\\begin{gathered}q_t=\\left\\lfloor\\frac{0.03E_{t-1}}{d}\\right\\rfloor\\\\E_t=E_{t-1}+q_t p_t\\end{gathered}", "expression": "Risk-sized quantity = floor(3% × prior equity / stop distance). Equity adds quantity × per-unit P&L."}
 ---
+
+计算结果是 2.7 手，经纪商却只接受整数。这一条约束会改变[仓位大小（英文）](../../../en/pedia/p/position_sizing.md)和风险金额。做[风险管理（英文）](../../../en/pedia/r/risk_management.md)时，按平台实际能接受的数量复核一遍。
+
 固定进出场以单独研究仓位。初始权益为 1,000，每单位的四笔交易结果是 +4、−6、−3、+7。例中四笔都使用固定数量，没有额外费用或复利调仓。
 
 | 数量 | 权益路径 | 净结果 | 最大回撤 |
@@ -34,7 +37,5 @@ worked_example: {"title": "固定数量与权益风险定仓", "columns": ["交�
 ### 同时观察恢复和最大跌幅
 
 动态方案期末为 1,006，最大回撤 4.12%。固定五单位期末为 1,010、回撤 4.41%，固定十单位期末为 1,020、回撤 8.65%。动态方案减少了第三笔损失，也减少了第四笔盈利。查看整条路径可以看到这两方面的变化。
-
-{% include editorial_example_code.html %}
 
 止损距离在示例中是定仓参数。用于真实建模时，还应计算合约乘数和数量步长，并考虑跳空越过止损价后的成交。

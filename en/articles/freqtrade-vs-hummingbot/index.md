@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 7
 reviewed: "2026-12-03"
 software_screens: [{"key": "freqtrade", "product": "Freqtrade"}, {"key": "hummingbot", "product": "Hummingbot"}]
-worked_example: {"title": "Identical OHLC with different fills and inventory", "columns": ["Case", "Buy fills", "Sell fills", "Ending units", "Marked P&L, USD"], "equation": "\\begin{gathered}I_t=I_{t-1}+q_{\\mathrm{buy}}-q_{\\mathrm{sell}}\\\\E_t=C_t+P_{\\mathrm{close}}I_t\\end{gathered}", "expression": "Inventory changes with fills. Ending equity is cash plus the value of any remaining inventory."}
 ---
+
+One trader wants the bot to check a signal when a candle closes. Another wants a pair of quotes to stay in the book. Those are two different assignments for [trading bots](../../pedia/a/automated_trading_bots.md). The second one needs a [market-making](../../pedia/m/market_making_algorithms.md) test that can replay the order in which trades arrive.
 
 Choose the workflow by how a strategy reacts between closes. A signal such as closing above an average can be evaluated on completed candles. A two-sided quoting model needs to know whether an entry filled, how much inventory remains and whether the offer can be placed before the next market event.
 
@@ -30,9 +31,7 @@ Two sequences can have the same open, high, low and close. The order in which tw
 
 ## Ask what one candle can prove about two limit orders
 
-{% include editorial_example.html %}
-
-The fixture begins flat and buys ten units at 99.90 USD. It may offer those units at 100.10 USD once the buy fills. Both sides pay 5 basis points. In A the low comes first and both orders fill. The result is 1 USD after fees. In B the high comes first, with the same OHLC. The sell was not yet active. The position ends at ten units and a marked result of 0.5005 USD at the 100 close.
+Here the bot starts without a position and buys ten units at 99.90 USD. It may offer those units at 100.10 USD once the buy fills. Both sides pay 5 basis points. In A the low comes first and both orders fill. The result is 1 USD after fees. In B the high comes first, with the same OHLC. The sell was not yet active. The position ends at ten units and a marked result of 0.5005 USD at the 100 close.
 
 C repeats A and only fills when a trade moves strictly beyond the price. Neither touch qualifies. D moves one cent through both limits and produces the same two fills as A. The test uses the limit price for each fill. Validate depth, queue position and latency separately when you have event data.
 
@@ -40,6 +39,4 @@ C repeats A and only fills when a trade moves strictly beyond the price. Neither
 
 Use the same decision timestamp, active order ID, fill price, quantity and fee. If one run fills both sides on the same candle, check whether both orders were active in the required order and whether the input had enough temporal detail to establish it.
 
-{% include editorial_example_code.html %}
-
-Change the trade sequence and compare inventory after each event. [Crypto bot frameworks by workflow](/en/articles/best-crypto-bot-frameworks-2026/) · [How market and limit orders behave in a fixture](/en/articles/market-vs-limit-orders-sandbox/).
+Record the remaining inventory after each change in the sequence. [Crypto bot frameworks by workflow](/en/articles/best-crypto-bot-frameworks-2026/) · [How market and limit orders behave in a fixture](/en/articles/market-vs-limit-orders-sandbox/).

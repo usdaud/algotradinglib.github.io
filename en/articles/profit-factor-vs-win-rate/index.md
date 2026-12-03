@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: risk
 editorial_order: 4
 reviewed: "2026-12-03"
-worked_example: {"title": "Cost sweep for two sets of ten trades", "columns": ["Cost per trade", "Profit factor A", "Profit factor B", "Win rate A, %", "Win rate B, %", "Net A", "Net B"], "equation": "\\begin{gathered}x_i=g_i-c,\\qquad W=\\frac{\\sum_i\\mathbf{1}\\{x_i>0\\}}{N}\\\\PF=\\frac{\\sum_i\\max(x_i,0)}{\\sum_i\\max(-x_i,0)}\\end{gathered}", "expression": "Classify each trade after costs. Profit factor divides positive net outcomes by absolute negative net outcomes.", "chart": [1, 2], "chart_title": "Profit factor as the round-trip cost increases", "chart_type": "line"}
 ---
+
+Look at two trading logs with the same [win rate](../../pedia/w/win_rate.md). If one earns a few dollars on wins and gives them back on a single loss, its [profit factor](../../pedia/p/profit_factor.md) will make that pattern visible.
+
 Win rate measures the fraction of trades with positive results. Profit factor divides the sum of gains by the magnitude of the sum of losses. For either metric, define a trade consistently and apply execution costs before classifying wins and losses.
 
 ## Compare two sets of ten trades
@@ -29,12 +31,8 @@ Also report trade count and the largest gain and loss. The ratio is sensitive to
 
 Start with samples A and B above. Deduct a fixed round-trip cost from every outcome before constructing either metric. Run four costs per trade, from zero through one quote unit. The denominator counts the absolute sum of all negative trades. A trade that reaches exactly zero remains in the win-rate denominator and contributes zero to both profit factor totals.
 
-{% include editorial_example.html %}
-
 ### Find the point where a profitable set tips over
 
 Sample B has gross net profit of six across ten trades, so at 0.60 per trade it breaks even. Its four wins stay positive, giving a win rate of 40% and profit factor exactly one. At one unit of cost every small winner in sample A reaches zero. It then has nine break-even trades, one loss of 11, win rate zero and profit factor zero. The same fee can affect systems very differently depending on the sizes of their marginal winners.
-
-{% include editorial_example_code.html %}
 
 When comparing reports, align the definition of a trade and use fees and slippage from the same fill ledger. The code leaves profit factor blank when the loss total is zero.

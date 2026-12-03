@@ -9,8 +9,10 @@ topic: "software"
 editorial_order: 15
 reviewed: "2026-12-03"
 software_screens: [{"key":"thinkorswim","product":"thinkorswim","index":1},{"key":"tastytrade","product":"tastytrade"},{"key":"livevol","product":"Cboe LiveVol"}]
-worked_example: {"title":"Expiration payoff for one 100/110 call spread","columns":["Underlying at expiry, USD","Long call value, USD","Short call liability, USD","Opening debit, USD","Net P&L, USD"],"equation":"\\Pi_T=M\\big[\\max(S_T-K_1,0)-\\max(S_T-K_2,0)-(p_1-p_2)\\big]-F","expression":"Subtract the short call's intrinsic value and opening debit from the long call's intrinsic value. Apply the multiplier and subtract the fee.","chart":[4],"chart_title":"Profit or loss across expiration prices","chart_type":"line"}
+worked_example: {"title": "Expiration payoff for one 100/110 call spread", "columns": ["Underlying at expiry, USD", "Long call value, USD", "Short call liability, USD", "Opening debit, USD", "Net P&L, USD"], "chart": [4], "chart_title": "Profit or loss across expiration prices", "chart_type": "line"}
 ---
+
+Start with one [call spread](../../pedia/b/bull_call_spread.md) you can rebuild in every tool. At expiration the payoff has a clear shape. Open a date before expiration and you can see where [implied volatility](../../pedia/i/implied_volatility_%28iv%29.md) starts to matter.
 
 The right options analysis tool depends on where you are in the decision. OptionStrat is a visual way to assemble a spread and explore its payoff. The thinkorswim risk profile and tastytrade Analysis Mode help inspect a modeled position alongside the rest of the platform. Cboe LiveVol is useful when your research starts with options volatility, trades and quotes.
 
@@ -41,16 +43,14 @@ LiveVol is a market analysis platform for options data, including volatility and
 
 {% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
-## Reproduce a call debit spread at expiration
+## Where one call spread stops earning more
 
-The exercise buys the 100 call at 5.20 and sells the 110 call at 1.80. At a multiplier of 100, the opening debit is 340 USD. The example adds 1.30 USD in opening fees and evaluates intrinsic value at expiration. Use the same per-share premiums and per-spread fees if you compare your tool against the table.
+Buy the 100 call at 5.20 and sell the 110 call at 1.80. At a multiplier of 100, the opening debit is 340 USD. The example adds 1.30 USD in opening fees and evaluates intrinsic value at expiration. Use the same per-share premiums and per-spread fees to compare your tool with this payoff curve.
 
-{% include editorial_example.html %}
+{% include editorial_example.html chart_only=true %}
 
-At 105 the long call has 500 USD of intrinsic value and the short call has none, giving 158.70 USD after debit and fees. At 110 or above the spread is worth 1,000 USD before costs, so net profit caps at 658.70 USD. At 100 or below the total debit and fees produce a loss of 341.30 USD. The break-even is 103.413 USD. Run with `--fees 2.60` to see the effect of a different fee assumption.
-
-{% include editorial_example_code.html %}
+At 105 the long call has 500 USD of intrinsic value and the short call has none, giving 158.70 USD after debit and fees. At 110 or above the spread is worth 1,000 USD before costs, so net profit caps at 658.70 USD. At 100 or below the total debit and fees produce a loss of 341.30 USD. The break-even is 103.413 USD. If the fees rise to 2.60 USD, subtract another 1.30 USD from every point on the curve.
 
 ## Reconcile the chart with the order
 
-When comparing a modeled spread with an order, record the quoted combination price, actual fills and fees. If you test an early exit, preserve that day's implied volatility and time to expiry. The expiration table provides a check on the strikes and cash flows, while a scenario curve answers what the position could be worth earlier. [Reconcile partial fills](/en/articles/partial-fills/) · [Trading journals compared](/en/articles/best-trading-journal-software-2026/)
+When comparing a modeled spread with an order, record the quoted combination price, actual fills and fees. If you test an early exit, preserve that day's implied volatility and time to expiry. Use the expiration curve to check the strikes and cash flows. For an earlier date, use the scenario curve with that day's input values. [Reconcile partial fills](/en/articles/partial-fills/) · [Trading journals compared](/en/articles/best-trading-journal-software-2026/)

@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 2
 reviewed: "2026-12-03"
-worked_example: {"title": "同时发现一个缺口和一个重复时点", "columns": ["UTC 起点", "收盘", "记录数", "有效小时收益（%）"], "equation": "\\begin{gathered}T_{\\mathrm{missing}}=T_{\\mathrm{expected}}\\setminus T_{\\mathrm{observed}}\\\\R_t=100\\left(\\frac{C_t}{C_{t-1}}-1\\right)\\end{gathered}", "expression": "Missing hours = expected timestamps minus observed timestamps. Compute a one-hour return only across adjacent samples.", "chart": [1], "chart_title": "小时行情中的缺口", "chart_type": "line"}
+worked_example: {}
 ---
+
+[时间序列（英文）](../../../en/pedia/t/time_series.md)中的两行之间少了一小时。补数据前，核对当时是否开市、成交量是否为零，以及下载范围是否包含那段时间。这三项[数据质量检查（英文）](../../../en/pedia/d/data_quality_management.md)适合分别记录。
+
 先定义预期时间表。连续交易的 BTC/USD 每个 UTC 小时有一个预期窗口。股票分钟线则要依据交易所的时段和节假日。检查已收盘 K 线的**起始时间**与预期索引。
 
 ## 看一个缺失小时
@@ -29,8 +32,6 @@ worked_example: {"title": "同时发现一个缺口和一个重复时点", "colu
 样本中 00:00 收盘 100，01:00 收盘 102 的记录有两条，03:00 收盘 108，04:00 收盘 107。五行并不等同于五个不同小时，其中一小时重复，另一小时缺失。00:00 到 01:00 的收盘涨幅为 2%。108/102 − 1 约为 5.88%，但覆盖两小时。补回 02:00 以前，03:00 的单小时收益未定义。
 
 完全相同的记录可保留一份并登记重复次数。价格冲突可能是后续修订，应保存来源和到达时间。脚本将冲突视为错误。连续市场每个 UTC 窗口均有预期记录，有交易时段的市场则依赖交易所日历。
-
-{% include editorial_example.html %}
 
 ### 前向填补如何影响下游
 

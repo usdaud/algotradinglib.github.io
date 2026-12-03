@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 3
 reviewed: "2026-12-03"
 software_screens: [{"key": "freqtrade", "product": "Freqtrade"}, {"key": "hummingbot", "product": "Hummingbot"}, {"key": "nautilustrader", "product": "NautilusTrader"}]
-worked_example: {"title": "Spread, fees and one-sided inventory in the same fixture", "columns": ["Quoted spread, bp", "Gross, USD", "Fees, USD", "Both fills, USD", "Buy only at later mark, USD"], "equation": "\\begin{gathered}P_{\\mathrm{net}}=q(P_{\\mathrm{sell}}-P_{\\mathrm{buy}})\\\\\\quad-qf(P_{\\mathrm{sell}}+P_{\\mathrm{buy}})\\end{gathered}", "expression": "Net round trip = sold value − bought value − fees on both fills.", "chart": [3, 4], "chart_title": "Net outcome with two fills or a single buy", "chart_type": "line"}
 ---
+
+A bot that buys after a candle closes and one that keeps two quotes in the book need different inputs. Decide what your [trading bot](../../pedia/a/automated_trading_bots.md) has to see before you compare frameworks. A test of [market making](../../pedia/m/market_making_algorithms.md), for example, starts with what the bot does after only one quote fills.
 
 Choose a bot framework by which event changes the next decision. A completed candle often suffices for trend signals. A quoting strategy needs updates to inventory and working orders while the candle remains open. A custom event-driven model may need the order book as part of the historical input.
 
@@ -32,14 +33,10 @@ The dashboards below illustrate the products. Their displayed metrics are separa
 
 ## Stress-test the economics of a two-sided quote
 
-{% include editorial_example.html %}
-
 The synthetic order quotes symmetrically around 100 USD for 50 units on each side. Each fill costs 8 basis points of its own notional. With both orders filled, break-even spread is 16 basis points. At 25 basis points the gross capture is 12.50 USD and the net is 4.50 USD. If only the buy fills and the market is marked at 99.80, the same quote shows −7.745 USD after the one fee. The last column includes that mark-to-market change and assumes no closing fill.
 
 ### Save an inventory limit beside the signal
 
 A two-sided outcome is conditional on the fills. Decide whether an incomplete pair should leave the inventory exposed, amend the next quote, or trigger a separate hedge in your test. Include the actual policy of the strategy and log which route was taken. Changing a quote when the market moves may change its queue priority. Use the exercise as a check on the ledger before interpreting any historical fill model.
 
-{% include editorial_example_code.html %}
-
-Vary the fee and the post-fill mark in the script to find the sensitivity for your own inputs. [Track partial fills without double-counting](/en/articles/partial-fills/) · [Measure the cost of a fill](/en/articles/compare-exchange-trading-costs/).
+Check the fee and the price after a fill on your demo feed. [Track partial fills without double-counting](/en/articles/partial-fills/) · [Measure the cost of a fill](/en/articles/compare-exchange-trading-costs/).

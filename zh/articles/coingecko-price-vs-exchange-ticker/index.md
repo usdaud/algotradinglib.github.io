@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 4
 reviewed: "2026-12-03"
-worked_example: {"title": "换算报价币种会反转首个差异的正负", "columns": ["UTC", "聚合 USD", "平台 USD", "换算后 USD", "原差额（基点）", "换算差额（基点）"], "equation": "\\begin{gathered}P_{\\mathrm{USD}}=P_{\\mathrm{USDT}}\\cdot Q_{\\mathrm{USDT/USD}}\\\\ \\Delta_{\\mathrm{bp}}=10^4\\left(P_{\\mathrm{USD}}/P_{\\mathrm{reference}}-1\\right)\\end{gathered}", "expression": "Convert the rate to USD first. The relative difference in bp is 10,000 × (converted/reference − 1).", "chart": [1, 2, 3], "chart_title": "统一为美元后的报价", "chart_type": "line"}
 ---
+
+聚合页和交易所[现货市场（英文）](../../../en/pedia/s/spot_market.md)显示不同价格。打开该市场的最优买卖价并记下时刻。执行订单时，屏幕价格和[价差（英文）](../../../en/pedia/b/bid-ask_spread.md)都需要考虑。
+
 CoinGecko 提供聚合参考价。其方法会过滤异常行情，再按成交量加权。Kraken 最新成交字段来自一个特定平台与交易对。买卖报价对应当时的订单簿及可用数量。日线收盘价对应历史窗口结束。[CoinGecko 方法](https://www.coingecko.com/en/methodology) · [Kraken 行情字段](https://docs.kraken.com/api-reference/market-data/get-ticker-information)
 
 ## 使用一致的比较条件
@@ -26,12 +28,8 @@ CoinGecko 提供聚合参考价。其方法会过滤异常行情，再按成交�
 
 换算后仍可能有差异。聚合价来自多个市场，场内最后成交可能落后于盘口，更新时间也可能不同。第一行 60,030 对聚合价高 5 基点；能否以该价买入所需数量，要检查可成交深度。
 
-{% include editorial_example.html %}
-
 ### 保存可复现的对照字段
 
 记录币种标识、交易对、价格字段、来源时间与接收时间。汇率也有自己的时间戳，按事先定好的容忍度处理时差。提前选定最新成交、中间价或按某一侧深度计算的成交价。聚合方法及异常行情筛选可见 [CoinGecko 方法文档](https://www.coingecko.com/en/methodology)。
-
-{% include editorial_example_code.html %}
 
 把第一行换算系数改成 1，观察两列差额如何对齐，再用错开的时间检验影响。[测量行情延迟](/zh/articles/measure-market-data-latency/)。

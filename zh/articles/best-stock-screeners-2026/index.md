@@ -9,19 +9,13 @@ topic: "software"
 editorial_order: 13
 reviewed: "2026-12-03"
 software_screens: [{"key":"finviz","product":"Finviz"},{"key":"tradingview","product":"TradingView Stock Screener","index":2},{"key":"stockcharts","product":"StockCharts Scan Workbench","index":1}]
-worked_example: {"title":"10:00 累计成交量与两种基准对比","columns":["代码","10:00 已成交股数","历史同期均量","同期相对量","占全日均量","通过 (1/0)"],"equation":"\\operatorname{RVOL}_{t}=\\frac{V_t}{\\frac{1}{n}\\sum_{i=1}^{n} V_{t-i}(h)},\\qquad V_t=V_{\\mathrm{current}}(h)","expression":"当天截至某时刻的累计量除以过去几个交易日的同期平均累计量。","chart":[3],"chart_title":"各股票 10:00 的同期相对量","chart_type":"bar"}
 ---
 
+上午十点，一只股票可能比平时同一时刻活跃，却还没达到平均全天成交量。[筛选器（英文）](../../../en/pedia/s/stock_screener.md)只会显示所选字段。剔除标的前，先确认它使用哪一种[相对成交量（英文）](../../../en/pedia/r/relative_volume.md)。
+
+{% include software_screenshots.html screenshots=page.editorial_screenshots %}
+
 Finviz 适合快速缩小列表，TradingView 方便从筛选结果打开图表，StockCharts 便于保留并复查筛选规则，thinkorswim Stock Hacker 则能把平台指标作为条件。比较前先统一市场范围、观察时间和各列的定义。
-
-## 按任务选筛选器
-
-| 工具 | 常用方式 | 应核对的项目 |
-| --- | --- | --- |
-| Finviz | 用基本资料、基本面和技术条件缩小名单 | 行情延迟和所选成交量字段的定义。 |
-| TradingView | 从市场列表切换到对应图表 | Relative Volume 与 Relative Volume at Time 的计算和交易时段。 |
-| StockCharts Scan Workbench | 保留可重复运行的筛选表达式 | 条件语法、日期偏移和数据更新时间。 |
-| thinkorswim Stock Hacker | 把筛选条件与平台指标组合 | 指标周期以及是否包含延长时段。 |
 
 两边选相同市场和证券类型。若某列表包含 ETF 或其他证券，在比较前记下来。连同筛选参数、排名和时间一起保存结果，便于重建当时看见的候选名单。
 
@@ -43,18 +37,12 @@ TradingView 文档分别说明 Relative Volume 和 Relative Volume at Time 的�
 
 Stock Hacker 能在普通筛选条件之外使用平台指标。日线收盘条件和五分钟指标在不同时点更新。混合使用时，把指标周期和交易时段都写进记录。[Scan Workbench 教程](https://help.stockcharts.com/scanning-and-alerts/scan-writing-resource-center/scanning-tutorials/scan-workbench-tutorial) · [Schwab Stock Hacker 指南](https://www.schwab.com/learn/story/scanning-stocks-with-stock-hacker-tool)
 
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
-
-## 复现 10:00 的放量筛选
+## 同一只股票为何同时显示 2.0 倍和 0.4 倍
 
 用五个过去交易日 10:00 的平均累计量作为基准。旁边同时给出累计量占**全日平均量**的比例。样例条件是同期相对量至少 1.5 倍，且已经成交至少 50,000 股。
 
-{% include editorial_example.html %}
-
 ALFA 已成交 240,000 股，同期均量 120,000 股，结果为 2.0 倍。若用 600,000 股的全日均量直接比较，则只得 0.4 倍。GAMA 同样达到 2.0 倍，但 30,000 股低于成交量门槛。DELT 恰好达到 1.5 倍，BETA 虽然股数足够，比例只有 0.8 倍。
 
-运行 `--min-rvol 2 --min-shares 20000` 比较新的结果。与供应商字段核对时使用该字段实际的周期和窗口，并保存计算基准的每个历史观测。
-
-{% include editorial_example_code.html %}
+把同期相对量门槛提高到 2 倍，最低成交量降到 20,000 股，ALFA 和 GAMA 就会通过。与供应商字段核对时使用该字段实际的周期和窗口，并保存计算基准的每个历史观测。
 
 为回测保存每个决策时点的有效标的范围和过滤器参数，才能追溯当时实际可选的股票。[前视偏差检查](/zh/articles/detect-look-ahead-bias/) · [技术分析软件推荐](/zh/articles/best-technical-analysis-software-2026/)

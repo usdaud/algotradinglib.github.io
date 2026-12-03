@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: risk
 editorial_order: 5
 reviewed: "2026-12-03"
-worked_example: {"title": "日期匹配与故意错开一天的 BTC/ETH 配对", "columns": ["窗口", "同日 Pearson", "ETH 提前一天", "首个 BTC 收益日期", "最后 BTC 收益日期"], "equation": "\\begin{gathered}u_i=x_i-\\bar x,\\quad v_i=y_i-\\bar y\\\\\\rho_{X,Y}=\\frac{\\sum_i u_iv_i}{\\sqrt{\\sum_i u_i^2\\sum_i v_i^2}}\\end{gathered}", "expression": "Pearson correlation = centered cross-products divided by the product of the two centered norms.", "chart": [1, 2], "chart_title": "日期对齐方式变化时，各窗口的相关系数", "chart_type": "line", "dataset": true}
 ---
+
+先按相同 UTC 日期对齐两条收益序列。[相关性（英文）](../../../en/pedia/c/correlation.md)跳变可能来自市场，也可能来自日期配对错误。任一序列的[波动率（英文）](../../../en/pedia/v/volatility.md)也会影响短窗口是否稳定。
+
 相关性衡量成对收益如何共同变化。图表对齐 BTC/USD 与 ETH/USD 日线，按相同日期的简单收益计算 Pearson 相关。统一缺失处理方式。价格水平可以同向长期走动，而短期收益的相关性仍然不高。
 
 {% include indicator_chart.html id="RollingReturnCorrelation" %}
@@ -24,14 +26,10 @@ worked_example: {"title": "日期匹配与故意错开一天的 BTC/ETH 配对",
 
 使用截至 2026 年 11 月 29 日的同一 Kraken 日线文件。每个收益由两个收盘价计算，30 个收益需要 31 个价格。固定每组 BTC 的日期，计算两次 Pearson。第一次匹配同日截止的 BTC 和 ETH 收益，第二次故意使用早一天的 ETH 收益。样本量不变，但日期配对发生变化。
 
-{% include editorial_example.html %}
-
 30 日窗口中，同日配对的系数为 0.9402，把 ETH 提前一天后变为 −0.1991。两列的样本数和 BTC 日期相同。若一侧序列缺少一根 K 线，按行号拼接就可能产生此类错配。
 
 ### 同时检查系数和日期键
 
-错开的一列度量的是另一种关系，在此可用来识别联接时的日期偏差。表格列出 BTC 收益窗口的第一个和最后一个日期。解释相关性变化前，检查两边的 UTC K 线边界和前收盘价处理方法。只保存系数和样本数时，日期错位很难发现。
+用人为错开一天的结果作为参照，检查自己的数据是否也发生了日期错位。把 BTC 收益窗口的起止日期和结果一起保存。相关系数突然变化时，核对两边的 UTC K 线边界与用于计算收益的前收盘价。只记录系数和样本数，日期错位很难发现。
 
-{% include editorial_example_code.html %}
-
-脚本验证日期连续、样本等长，并处理零方差。数据不全时，同一收益的开始和结束时间在两个资产中都应一致，再将其配成一对。
+先核对日期连续、样本等长，以及两个序列都存在变化。数据不全时，同一收益的开始和结束时间在两个资产中都应一致，再将其配成一对。

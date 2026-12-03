@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 2
 reviewed: "2026-12-03"
 software_screens: [{"key": "backtrader", "product": "Backtrader"}, {"key": "nautilustrader", "product": "NautilusTrader"}]
-worked_example: {"title": "Minimum memory for three float64 arrays per configuration", "columns": ["Configurations", "Bars", "Arrays", "Configs per 512 MiB", "Arrays, MiB"], "equation": "B=n_{\\mathrm{bars}}\\,n_{\\mathrm{configs}}\\,n_{\\mathrm{arrays}}\\cdot 8", "expression": "Estimated array bytes = bars × configurations × number of float64 arrays × eight bytes.", "chart": [4], "chart_title": "Array memory by grid size", "chart_type": "bar"}
 ---
+
+Run one tiny [backtest](../../pedia/b/backtesting.md) before you pick a faster library. Write down the bar that creates the signal and the first price the strategy can actually use. This catches [look-ahead bias](../../pedia/l/look-ahead_bias.md) before speed turns it into thousands of convincing trades.
 
 A short notebook, a 256-setting search and a replay of level-two quote updates call for different tools. The shortlist below is ordered by workflow. Start by making two engines produce the same fills on a small fixture. Then scale the version whose execution and data model matches your strategy.
 
@@ -33,14 +34,12 @@ Once the fixture passes, partition by an axis that preserves strategy semantics.
 
 ## Estimate the size of a parameter sweep
 
-{% include editorial_example.html %}
-
 Assume 200,000 bars and three dense float64 arrays per configuration. A grid of 64 consumes about 293 MiB for those arrays. A grid of 256 consumes about 1,172 MiB. At a 512 MiB array budget, at most 111 configurations fit in a batch. This is a byte count for the specified arrays. Peak process memory also includes the Python runtime, signals, data frames, intermediate copies and the ledger.
 
 ### Measure a representative pilot
 
 On the intended machine, time compilation or warm-up separately from a repeated run and measure peak resident memory. Save the input shape and software versions. Then compare fills and peak memory over at least two grid sizes. Fast vector operations can help with search, while event-level fidelity needs the right market data and fill model.
 
-{% include editorial_example_code.html %}
+[Download the Python check](../../../assets/downloads/editorial/best-python-backtesting-libraries-2026.py)
 
 Use the generated batch size as a bound for the stated arrays. Leave room for other allocations and recheck if you enable more indicators or change precision. [Parameter sensitivity on a fixed dataset](/en/articles/parameter-sensitivity-backtest/).

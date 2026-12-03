@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: execution
 editorial_order: 3
 reviewed: "2026-12-03"
-worked_example: {"title": "Inventory and fees through a cancellation race", "columns": ["Event", "Confirmed fill quantity", "Live remainder", "Weighted fill price", "Cumulative fees", "Missing fill quantity"], "equation": "\\begin{gathered}Q=\\sum_i q_i,\\quad \\bar p=\\frac{\\sum_i q_ip_i}{Q}\\\\C=\\sum_i q_ip_i+\\sum_i f_i\\end{gathered}", "expression": "Weighted price = sum(q × price) / executed quantity. Cash used includes fees.", "chart": [1, 2], "chart_title": "Confirmed inventory and live remainder", "chart_type": "line"}
 ---
+
+> The cancel report arrives first. Your bot thinks the order is over. An execution arrives a moment later. Follow this [limit order](../../pedia/l/limit_order.md) through its [partial fills](../../pedia/p/partial_fill.md) and see where the local position can go out of sync.
+
 An acknowledgement says the exchange accepted a request. Each fill changes inventory. Maintain an order record with requested size, settled fills and current venue status. A cancelled remainder can coexist with earlier fills.
 
 ## Follow an order for ten units
@@ -24,16 +26,10 @@ Play back fill A, fill B, duplicate B, then a cancellation acknowledgement. The 
 
 See [how to prevent duplicate order submissions](/en/articles/prevent-duplicate-orders/).
 
-## Reconcile a late execution after the cancel report
+## Read the three messages around the cancel
 
-The synthetic order requests ten units. Fills A and B execute four at 100 and three at 101. A repeated B arrives with the same execution ID. The cancel report says total executed quantity is eight. At that point the local fills account for seven, so there is one unit of missing execution detail and no live remainder. Fill C arrives later with one at 102. All fees are in the quote currency.
+1. The first two fills bring the position to seven units. A duplicate arrives with the same execution ID and the confirmed size stays at seven.
+2. The cancel report says eight units were executed and the order has no live remainder. The report exposes a one-unit gap in the local fills.
+3. A late fill supplies the missing execution at 102. The position is now eight units, the average fill price is 100.625 and the total fee is 0.805 in the quote currency.
 
-{% include editorial_example.html %}
-
-### Close the gap before trusting inventory
-
-After A and B the volume-weighted price is 100.4286 and fees total 0.703. After C, confirmed inventory is eight, weighted price is 100.625 and fees total 0.805. Two units were cancelled, and the total cash used is 805.805. The cancel report carried the summary, while the late fill supplied the price and fee of the eighth unit. The fixture checks both the duplicate and missing-fill case.
-
-{% include editorial_example_code.html %}
-
-If a venue publishes only cumulative quantity, retain the separately reconciled totals and fetch individual fills whenever the two views diverge. In a production ledger also detect execution IDs that repeat with conflicting quantities or fees.
+The final cash outlay is 805.805, and two of the ten requested units were cancelled. When the execution list and cumulative count diverge, record the gap and fetch the individual fills. If an execution ID returns with different quantities or fees, start a reconciliation before making a new decision on the position.

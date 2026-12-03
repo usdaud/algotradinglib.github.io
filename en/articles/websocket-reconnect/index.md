@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: execution
 editorial_order: 2
 reviewed: "2026-12-03"
-worked_example: {"title": "Nine events through disconnect and resynchronization", "columns": ["Step", "Generation", "Event", "Sequence on event", "Applied (1 = yes)", "State after event", "Trusted sequence"], "equation": "\\begin{gathered}g=g_{\\mathrm{active}},\\qquad \\mathrm{state}=\\mathrm{ready}\\\\s_{\\mathrm{incoming}}=s_{\\mathrm{last}}+1\\end{gathered}", "expression": "Accept contiguous deltas only for the active generation after a compatible snapshot."}
+worked_example: {}
 ---
+
+The socket reconnects and prints “connected”, but the local [order book](../../pedia/o/order_book.md) still has a gap. The bot can use [live market data](../../pedia/r/real-time_market_data.md) for decisions again after its subscriptions and trusted book state have been restored.
+
 A reconnect restores transport first. Before consuming events again, restore subscriptions and rebuild usable state. Keep distinct states for connecting, subscribed, synchronizing and ready.
 
 ## Replay a disconnect in the middle of an update
@@ -26,8 +29,6 @@ Test silence, socket close and a stalled acknowledgement separately. An open soc
 ## Replay two distinct failure modes
 
 This fixture uses a hypothetical venue with consecutive delta numbers and full snapshots. Generation 1 was ready at sequence 105. After it disconnects, generation 2 rejects a callback from the old connection and a delta that arrived before the subscription was acknowledged. It accepts the snapshot at 110 and applies 111. The deliberate jump to 113 then puts it back into a state that requires a snapshot.
-
-{% include editorial_example.html %}
 
 ### Separate the live socket from valid state
 

@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 6
 reviewed: "2026-12-03"
-worked_example: {"title": "含一条缺失事件的短延迟样本", "columns": ["序号", "表观年龄（ms）", "本地队列（ms）"], "equation": "\\begin{gathered}D=t_{\\mathrm{recv}}^{\\mathrm{UTC}}-t_{\\mathrm{event}}^{\\mathrm{UTC}}\\\\Q=t_{\\mathrm{handle}}^{\\mathrm{mono}}-t_{\\mathrm{read}}^{\\mathrm{mono}}\\\\P_p=x_{(\\lceil pn\\rceil)}\\\\\\mathrm{Coverage}=7/8=87.5\\%\\end{gathered}", "expression": "Compute event age and local queue time on their respective clocks. Use the nearest-rank percentile of observed values and show coverage separately.", "chart": [1, 2], "chart_title": "同一批消息的表观年龄与队列时间", "chart_type": "line"}
+worked_example: {"title": "含一条缺失事件的短延迟样本", "columns": ["序号", "表观年龄（ms）", "本地队列（ms）"]}
 ---
+
+看板突然出现延迟尖峰。对照交易所给[行情数据（英文）](../../../en/pedia/r/real-time_market_data.md)打的时间戳与接收端处理时间。分别[测量延迟（英文）](../../../en/pedia/l/latency_measurement.md)可以更快定位问题。
+
 选定交易所、交易对、频道和观测窗口。记录文档定义的交易所事件时间、本地 UTC 接收时间和本地单调时钟。校准本地时钟并保留误差范围。两台时钟的差值包含网络与处理延迟，也包含时钟偏移。
 
 ## 分开统计指标
@@ -36,7 +39,5 @@ worked_example: {"title": "含一条缺失事件的短延迟样本", "columns": 
 ### 追踪时间花在何处
 
 用一台机器上的单调时间戳测队列，用 UTC 源时间与接收时间算表观年龄，并记录时钟偏移估计。负值可能暴露字段差异或同步问题。核对进入解析器前的读取时点、订阅确认和心跳。比较轮询与推送时，把可用时点和消息完整性分开。
-
-{% include editorial_example_code.html %}
 
 移除最慢观测后再跑一次，观察高分位的变化。长测应记录计划时段与断连区间。[事件时间和接收时间](/zh/articles/trade-event-vs-receive-time/)。

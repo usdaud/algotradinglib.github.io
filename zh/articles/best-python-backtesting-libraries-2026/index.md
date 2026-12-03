@@ -9,8 +9,9 @@ topic: "software"
 editorial_order: 2
 reviewed: "2026-12-03"
 software_screens: [{"key": "backtrader", "product": "Backtrader"}, {"key": "nautilustrader", "product": "NautilusTrader"}]
-worked_example: {"title": "每组参数三个 float64 数组的内存", "columns": ["参数组数", "K 线数", "数组数", "512 MiB 内的组数", "数组，MiB"], "equation": "B=n_{\\mathrm{bars}}\\,n_{\\mathrm{configs}}\\,n_{\\mathrm{arrays}}\\cdot 8", "expression": "Estimated array bytes = bars × configurations × number of float64 arrays × eight bytes.", "chart": [4], "chart_title": "参数组数对数组大小的影响", "chart_type": "bar"}
 ---
+
+比较库的速度前，先跑一个很小的[回测（英文）](../../../en/pedia/b/backtesting.md)。标明信号出现在哪根 K 线，以及策略最早可用的价格。这样可以在批量测试前发现[前视偏差（英文）](../../../en/pedia/l/look-ahead_bias.md)。
 
 简短的 Notebook、256 组参数扫描与二级行情回放需要不同工具。先用固定小样本核对成交，再放大满足数据和执行要求的实现。
 
@@ -33,14 +34,12 @@ worked_example: {"title": "每组参数三个 float64 数组的内存", "columns
 
 ## 估算参数网格的大小
 
-{% include editorial_example.html %}
-
 样例取 200,000 根 K 线，每组参数保存三个密集 float64 数组。64 组约需 293 MiB，256 组约需 1,172 MiB。数组预算为 512 MiB 时，每批最多 111 组。这个数字只描述指定的数组，Python 进程、数据副本、信号和成交流水还会用额外空间。
 
 ### 在目标机器上运行一个小样本
 
 将首次编译或预热的时间与重复运行分开记录。同时保存输入形状、库版本和峰值驻留内存。选择至少两组不同网格，比较成交一致性和资源变化。对执行要求较细的任务还应单独核对真实事件来源与成交规则。
 
-{% include editorial_example_code.html %}
+[下载 Python 校验脚本](../../../assets/downloads/editorial/best-python-backtesting-libraries-2026.py)
 
 增加指标或改用另一种精度时，重新计算分批数量。[用相同历史检验参数稳定性](/zh/articles/parameter-sensitivity-backtest/)。

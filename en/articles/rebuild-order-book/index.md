@@ -8,8 +8,11 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 5
 reviewed: "2026-12-03"
-worked_example: {"title": "What readers can see at each book transition", "columns": ["Sequence", "Best bid", "Best ask", "Best bid size", "Action"], "equation": "\\begin{gathered}s_{\\mathrm{next}}=s_{\\mathrm{last}}+1\\\\q(p)=0\\quad\\Longrightarrow\\quad p\\notin\\mathcal B\\end{gathered}", "expression": "For this sequence fixture, accept the next consecutive update. Absolute zero quantity deletes the level.", "chart": [1, 2], "chart_title": "Best prices across updates and resynchronization", "chart_type": "line"}
+worked_example: {"title": "What readers can see at each book transition", "columns": ["Sequence", "Best bid", "Best ask", "Best bid size", "Action"]}
 ---
+
+Think of a snapshot as a photograph of the [order book](../../pedia/o/order_book.md). Each update changes one or more levels. Missing a single deletion can leave a price in your [market depth](../../pedia/m/market_depth.md) that disappeared from the venue seconds ago.
+
 An L2 snapshot gives quantities aggregated by price. Incremental messages update later levels. The meaning of a quantity, update order and resynchronization procedure come from the venue protocol. In Kraken WebSocket v2, a quantity of zero removes a level. The subscriber trims each side to the requested depth and can verify the checksum over the top ten levels. [Kraken book checksum guide](https://docs.kraken.com/exchange/guides/websockets/book-checksum-v2)
 
 ## Reproduce a small update by hand

@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 5
 reviewed: "2026-12-03"
-worked_example: {"title": "Which evaluation criteria change the shortlist?", "columns": ["Candidate", "Reproducibility", "Execution", "Operations", "Research score", "Execution score"], "equation": "\\begin{gathered}S=w_R R+w_E E+w_O O\\\\w_R+w_E+w_O=1\\end{gathered}", "expression": "Weighted score = reproducibility × its weight + execution fidelity × its weight + ease of operation × its weight.", "chart": [4, 5], "chart_title": "Scores under two research priorities", "chart_type": "line"}
 ---
+
+Start the shortlist with the market you can actually connect to. If a candidate [platform](../../pedia/a/algorithmic_trading_platforms.md) can run your strategy on historical data, give its [trading API](../../pedia/a/api_trading.md) a separate test with one instrument and one order.
+
 Start the shortlist with the market and event type you need. A daily equity strategy, a crypto order-book strategy and a broker FX robot have different requirements. The examples below give a starting point for a small, comparable test.
 
 | Market and task | Starting point | First thing to verify |
@@ -27,18 +29,16 @@ For equities, pick a split or dividend date and trace how price and position siz
 
 Then test the migration on a single strategy with a short known dataset. Once its fills match, decide which differences in scaling, hosted execution and maintenance are material. [Run one strategy in three Python engines](/en/articles/one-strategy-three-python-engines/) · [Browse the software catalog](/en/soft/).
 
-## Build a shortlist with a hard requirement and a score
+## Two candidates can win two different trials
 
-Write down the first strategy you plan to validate. For an equity rotation model it could be a monthly rebalance ordered after the last completed close. For a crypto market-making prototype the first test might be to rebuild the order book after a gap and reconcile fills. The platform needs the target instrument and source at the required granularity. Test this as a yes-or-no gate. A high score for dashboards or ease of deployment provides little value when that input is missing.
+For a monthly equity rotation, the first exercise might be rebuilding the same dataset and arriving at the same trade list twice. For a market-making bot, cut the feed while one quote is active and check that the platform restores the book and positions. Rule out a candidate early if it lacks the instrument or data granularity either exercise requires.
 
-The model uses three fictional candidates. A prioritizes repeatable offline data. B has stronger event execution tests but takes more work to operate. C has high ratings for its available assets and fails access to the required dataset. Rate each eligible option from 0 to 5 on reproducibility, fill simulation fidelity and ease of operating the environment. A research project weights these 60/20/20. An execution project uses 25/60/15. Candidate A scores 4.20 and B 3.80 on research. On execution the same ratings yield 3.05 for A and 4.30 for B.
+Suppose candidate A is easier to reproduce offline and candidate B handles execution cases well. An illustrative score that gives 60% weight to reproducibility puts A ahead at 4.20 to 3.80. Change the exercise to execution and weight fill handling at 60%, and B leads 4.30 to 3.05. The priorities moved because the job changed.
 
-{% include editorial_example.html %}
+If the shortlist is close, ask both tools the same three questions.
 
-### Replace ratings with evidence
+- Can someone download the same sample and obtain the same trades?
+- Can you see a lot-size rejection, a partial fill and a delayed acknowledgement in the log?
+- How much work does it take to restart the strategy and inspect the previous session?
 
-Turn the rating into a question the team can test independently. For reproducibility, can you pin history and obtain the same fill log after a fresh checkout? For execution, can you exhibit a rejected lot, partial fill, a fee and a delayed acknowledgment? For operating effort, record steps and duration to deploy, resume and review one overnight run. A high-fidelity simulator still needs a separate demo comparison. Introduce a second hard requirement for production when an official live adapter is mandatory. The result should remain tied to this particular workload.
-
-{% include editorial_example_code.html %}
-
-Rerun the table with weights chosen before looking at the scores. If a small weight change flips the selection, repeat the acceptance checks and keep both candidates on the shortlist. [Compare MetaTrader 5 and cTrader](/en/articles/metatrader-5-vs-ctrader/) · [One strategy across Python engines](/en/articles/one-strategy-three-python-engines/).
+Save the answers with the strategy you used. [Compare MetaTrader 5 and cTrader](/en/articles/metatrader-5-vs-ctrader/) · [One strategy across Python engines](/en/articles/one-strategy-three-python-engines/)

@@ -8,8 +8,10 @@ author: gromo-zeka
 topic: backtesting
 editorial_order: 4
 reviewed: "2026-12-03"
-worked_example: {"title": "Usable two-step labels in three rolling folds", "columns": ["Fold", "Training bars", "Train labels", "Validation bars", "Validation labels", "Test bars", "Test labels"], "equation": "\\begin{gathered}y_i=\\frac{P_{i+h}}{P_i}-1\\\\ a\\leq i,\\quad i+h<b\\qquad\\text{for }[a,b)\\end{gathered}", "expression": "For a half-open block [a, b), retain i if a ≤ i and i + horizon < b."}
 ---
+
+Mark the day you would have picked a setting. Draw a line there and keep all subsequent outcomes on the other side. That is the useful starting point for [walk-forward testing](../../pedia/w/walk_forward_analysis.md) and checking how much a promising result depends on [overfitting](../../pedia/o/overfitting.md).
+
 A walk-forward test repeats the sequence of training on available history, choosing parameters on a later validation window and running the frozen choice on the next test window. Decide the window lengths and selection score before inspecting test results.
 
 | Fold | Training | Validation | Test |
@@ -25,16 +27,10 @@ If a target uses the next five bars, end training early enough that those future
 
 Define position handling at the boundary. A continuous simulation carries positions and transaction costs through each transition, while an independently reset fold should count that reset in its interpretation. Record the chosen parameters, trade count, costs and drawdown per fold to see which regime drives the result. [TimeSeriesSplit and its gap parameter](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) · [Detect look-ahead bias](/en/articles/detect-look-ahead-bias/).
 
-## Count the usable labels before training
+## Follow two labels across the boundary
 
-Use 26 synthetic bars indexed from 0. Each fold reserves 10 bars for training, four for validation and four for the test. Move the origin four bars between folds. A label is the return from a bar to two bars later. The label for training bar 7 ends on bar 9 and is valid in fold 1. The label for bar 8 ends on bar 10, when validation has already started. The script keeps only labels whose start and end lie inside the respective block.
+In one fold, training ends at bar 9 and validation starts at bar 10. The label for bar 7 uses the move through bar 9, so it is available by the end of training. The label for bar 8 needs the close of bar 10. Leave it out of training and record why. This tiny example is often enough to find a leak in a much larger split.
 
-{% include editorial_example.html %}
+The frozen model can still issue four predictions during the four-bar test. With a two-bar target and a rule that outcomes must finish within that block, only the first two can be scored. Keep the later predictions in the signal log and leave them out of that metric.
 
-### Keep prediction dates separate from label dates
-
-Each test block still has four dates on which a frozen model could emit a prediction. The two-step target can be scored on two of them per fold when the scoring rule requires the outcome to finish inside that same block. The last two predictions remain visible in a signal log and can be excluded from that metric. The test confirms that prediction dates in the three test blocks are distinct.
-
-{% include editorial_example_code.html %}
-
-An expanding or rolling training window may reuse observations when they become historical. When selecting parameters for a given fold, make the fold's validation metrics available only after every target used to compute them has matured.
+When a rolling or expanding window moves forward, older observations become available for training. Before picking a setting, wait until the outcomes used in its validation score have had time to occur.
