@@ -309,7 +309,6 @@ i[aria-hidden="true"] { flex: none; }
 .home-market h2 { font-size: .95rem; }
 .home-market-quote { display: block; min-height: 9.8rem; }
 .home-market-source { font-size: .82rem; }
-.home-editorial-card { max-width: 55rem; min-height: auto; }
 .home-chart h2 { margin-bottom: .55rem; font-size: clamp(1.1rem, 2vw, 1.4rem); }
 .software-guides { margin-bottom: 1rem; }
 
@@ -387,6 +386,8 @@ i[aria-hidden="true"] { flex: none; }
 }
 .category-card h3 { margin-block: 1.1rem .42rem; font-size: 1.24rem; }
 .category-card p { color: var(--text); }
+.home-editorial-card { display: block; max-width: 55rem; }
+.home-editorial-card h3 { margin-block-start: 0; }
 
 .pedia-callout {
   display: grid;
