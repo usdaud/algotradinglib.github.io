@@ -25,6 +25,6 @@ The columns are `time_utc,open,high,low,close,volume_base,trades`. The timestamp
 
 ## Verify the date range
 
-The request on December 3, 2026 returned 720 closed daily rows from December 13, 2024 through December 2, 2026. The REST endpoint serves a bounded recent window. The `since` cursor helps obtain new rows, and Kraken provides an archive for older periods. Store each received closed candle by pair, interval and UTC time. [Kraken historical market data](https://www.kraken.com/features/historical-data)
+The request on December 3, 2026 returned 720 closed daily rows from December 13, 2024 through December 2, 2026. The REST endpoint serves a bounded recent window. The `since` cursor helps obtain new rows, and Kraken provides an archive for older periods. Store each received closed candle by pair, interval and UTC time. [Kraken OHLCVT downloads](https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data)
 
 Check time spacing before calculating returns. A missing record and a known zero-volume bar carry different information. [Flag gaps in OHLCV](/en/articles/find-ohlcv-gaps/).

@@ -25,6 +25,6 @@ python kraken-ohlcv.py --pair XBTUSD --interval 1440 --output btc-usd-1d.csv
 
 ## 核对样本范围
 
-2026 年 12 月 3 日的请求返回 720 条已收盘日线，覆盖 2024 年 12 月 13 日至 2026 年 12 月 2 日。接口仅提供最近一段数据。`since` 游标适合获取新增记录，更早的数据可查档案。持续保存时，使用交易对、周期和 UTC 时间作为记录键。[Kraken 历史市场数据档案](https://www.kraken.com/features/historical-data)
+2026 年 12 月 3 日的请求返回 720 条已收盘日线，覆盖 2024 年 12 月 13 日至 2026 年 12 月 2 日。接口仅提供最近一段数据。`since` 游标适合获取新增记录，更早的数据可查档案。持续保存时，使用交易对、周期和 UTC 时间作为记录键。[Kraken OHLCVT 历史档案](https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data)
 
 计算收益前检查时间间隔。缺失记录和已知零成交量的记录含义不同。[查找 OHLCV 时间缺口](/zh/articles/find-ohlcv-gaps/)。
