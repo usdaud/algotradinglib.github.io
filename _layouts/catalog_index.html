@@ -14,6 +14,12 @@ layout: base
   </a>
 </header>
 
+{% if page.section == 'brokers' %}
+  <nav class="software-guides" aria-label="{{ locale.articles }}">
+    <a class="button button-secondary" href="{{ lang_root | append: 'articles/best-crypto-exchanges/' | relative_url }}">{{ locale.editorial.exchange_comparison }}</a>
+  </nav>
+{% endif %}
+
 {% if page.section == 'soft' %}
   {% assign guides = site.pages | where: 'layout', 'software_guide' | where: 'lang', page.lang %}
   {% if guides.size > 0 %}

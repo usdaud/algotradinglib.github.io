@@ -1,6 +1,7 @@
 {% assign locale = page.locale %}
 {% assign language = page.lang | default: 'en' %}
 {% assign lang_root = '/' | append: language | append: '/' %}
+{% assign articles_url = lang_root | append: 'articles/' %}
 {% assign path_parts = page.url | split: '/' %}
 {% assign current_section = path_parts[2] %}
 {% assign description = page.description | default: locale.home_page.description %}
@@ -21,7 +22,7 @@
   {% if page.layout == 'home' %}
   <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
   {% endif %}
-  <meta property="og:type" content="{% if page.layout == 'base' %}article{% else %}website{% endif %}">
+  <meta property="og:type" content="{% if page.layout == 'base' or page.layout == 'editorial_article' or page.layout == 'software_guide' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:title" content="{{ seo_title | escape }}">
   <meta property="og:description" content="{{ description | escape }}">
@@ -29,6 +30,7 @@
   <meta property="og:site_name" content="AlgoTradingLib">
   <meta property="og:locale" content="{% case language %}{% when 'ru' %}ru_RU{% when 'zh' %}zh_CN{% else %}en_US{% endcase %}">
   <meta name="twitter:card" content="summary_large_image">
+  {% if page.author_profile %}{% include article_author_meta.html %}{% endif %}
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
   <link rel="alternate icon" type="image/x-icon" href="{{ '/assets/images/favicon.ico' | relative_url }}">
   <script>
@@ -101,6 +103,7 @@
         <a href="{{ lang_root | append: category.slug | append: '/' | relative_url }}"{% if current_section == category.slug %} aria-current="page"{% endif %}>{{ locale[category.label] }}</a>
         {% endfor %}
         <a href="{{ lang_root | append: 'pedia/' | relative_url }}"{% if current_section == 'pedia' %} aria-current="{% if page.layout == 'section_index' %}page{% else %}location{% endif %}"{% endif %}>{{ locale.pedia }}</a>
+        <a href="{{ articles_url | relative_url }}"{% if current_section == 'articles' or page.author_page %} aria-current="{% if page.url == articles_url %}page{% else %}location{% endif %}"{% endif %}>{{ locale.articles }}</a>
       </nav>
 
       <div class="header-actions">
@@ -146,12 +149,15 @@
     <article class="prose">
       {% assign screenshot_key = page.url | split: '/' | last | remove: '.html' %}
       {% assign screenshots = site.data.software_screenshots[screenshot_key] %}
-      {% if page.software and content contains '</h1>' %}
+      {% if page.software or page.author_profile %}{% assign has_article_intro = true %}{% endif %}
+      {% if has_article_intro and content contains '</h1>' %}
         {% assign heading = content | split: '</h1>' | first %}
         {{ heading }}</h1>
-        {% include software_overview.html preview=screenshots.first %}
+        {% if page.author_profile %}{% include article_byline.html %}{% endif %}
+        {% if page.software %}{% include software_overview.html preview=screenshots.first %}{% endif %}
         {{ content | remove_first: heading | remove_first: '</h1>' }}
       {% else %}
+        {% if page.author_profile %}{% include article_byline.html %}{% endif %}
         {% if page.software %}{% include software_overview.html preview=screenshots.first %}{% endif %}
         {{ content }}
       {% endif %}

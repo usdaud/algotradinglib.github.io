@@ -8856,6 +8856,89 @@
       },
       outputNumberOptions: { maximumSignificantDigits: 8 }
     }],
+    ['equity-drawdown', {
+      fields: [
+        { id: 'equityPath', type: 'series', value: '100\n120\n90\n105\n130' },
+        { id: 'equityPoint', value: 5, min: 1, max: 64 }
+      ],
+      outputs: ['equityDrawdown'],
+      readouts: ['equityPeak', 'equityMaxDrawdown', 'equityDrawdownAge', 'equityLongestRecovery'],
+      horizontal: 'equityPoint',
+      domain: ({ equityPath }) => [1, Math.max(1, Math.min(64, equityPath.length))],
+      discrete: true,
+      calculate({ equityPath, equityPoint }) {
+        const path = samplePrefix(equityPath, equityPoint);
+        if (!validSample(path) || path[0] <= 0 || path.some(value => value < 0)) return {};
+        let peak = path[0];
+        let peakIndex = 0;
+        let maximumDrawdown = 0;
+        let longestRecovery = 0;
+        for (let index = 1; index < path.length; index++) {
+          const equity = path[index];
+          if (equity >= peak) {
+            if (path[index - 1] < peak) longestRecovery = Math.max(longestRecovery, index - peakIndex);
+            peak = equity;
+            peakIndex = index;
+          } else {
+            maximumDrawdown = Math.max(maximumDrawdown, 100 * (1 - equity / peak));
+          }
+        }
+        return {
+          equityDrawdown: 100 * (path.at(-1) / peak - 1),
+          equityPeak: peak,
+          equityMaxDrawdown: maximumDrawdown,
+          equityDrawdownAge: path.length - 1 - peakIndex,
+          equityLongestRecovery: longestRecovery
+        };
+      }
+    }],
+    ['trade-outcome-summary', {
+      fields: [
+        { id: 'tradeOutcomes', type: 'series', value: '3\n3\n3\n3\n-1\n-1\n-1\n-1\n-1\n-1' },
+        { id: 'tradeOutcomeCount', value: 10, min: 1, max: 64 }
+      ],
+      outputs: ['tradeWinRate'],
+      readouts: ['tradeProfitFactor', 'tradeNetProfit'],
+      horizontal: 'tradeOutcomeCount',
+      domain: ({ tradeOutcomes }) => [1, Math.max(1, Math.min(64, tradeOutcomes.length))],
+      discrete: true,
+      calculate({ tradeOutcomes, tradeOutcomeCount }) {
+        const results = samplePrefix(tradeOutcomes, tradeOutcomeCount);
+        if (!validSample(results)) return {};
+        let gains = 0;
+        let losses = 0;
+        let wins = 0;
+        for (const result of results) {
+          if (result > 0) {
+            gains += result;
+            wins++;
+          } else {
+            losses -= result;
+          }
+        }
+        return {
+          tradeWinRate: 100 * wins / results.length,
+          tradeProfitFactor: losses ? gains / losses : undefined,
+          tradeNetProfit: gains - losses
+        };
+      }
+    }],
+    ['execution-cost', {
+      fields: [
+        { id: 'orderNotional', type: 'number', value: 1000, min: 0, max: 1000000000 },
+        { id: 'feeBasisPoints', value: 10, min: 0, max: 100, step: 1 },
+        { id: 'executionBasisPoints', value: 5, min: -30, max: 100, step: 1 }
+      ],
+      outputs: ['orderTotalCost'],
+      readouts: ['orderFeeCost', 'orderPriceCost'],
+      horizontal: 'feeBasisPoints',
+      domain: () => [0, 100],
+      calculate({ orderNotional, feeBasisPoints, executionBasisPoints }) {
+        const fee = orderNotional * feeBasisPoints / 10000;
+        const price = orderNotional * executionBasisPoints / 10000;
+        return { orderFeeCost: fee, orderPriceCost: price, orderTotalCost: fee + price };
+      }
+    }],
     ['z-score-sample', zScoreSampleModel()],
     ['sample-shape', {
       fields: [{ ...sampleInput, value: '1\n2\n2\n3\n9\n4' }, { ...sampleCount, value: 6, min: 2 }],

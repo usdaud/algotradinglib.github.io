@@ -1,0 +1,30 @@
+---
+layout: base
+---
+<header class="page-heading">
+  <h1>{{ page.title | escape }}</h1>
+  <p>{{ page.description | escape }}</p>
+</header>
+
+{% if page.article_groups.size > 1 %}
+<nav class="editorial-topics" aria-label="{{ page.locale.editorial.topics_label | escape }}">
+  {% for group in page.article_groups %}
+  <a class="filter-chip" href="#{{ group.id | escape }}">{{ group.label | escape }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+
+{% for group in page.article_groups %}
+<section class="editorial-group" id="{{ group.id | escape }}" aria-labelledby="topic-{{ group.id | escape }}">
+  <h2 id="topic-{{ group.id | escape }}">{{ group.label | escape }}</h2>
+  <ul class="editorial-list">
+    {% for article in group.articles %}
+    <li>
+      <h3><a href="{{ article.url | relative_url | escape }}">{{ article.title | escape }}</a></h3>
+      {% if article.description %}<p>{{ article.description | escape }}</p>{% endif %}
+      {% if article.author %}<p class="article-byline">{{ article.author | escape }}{% if article.reviewed %} · <time datetime="{{ article.reviewed | date: '%Y-%m-%d' }}">{{ article.reviewed | date: page.locale.editorial.date_format }}</time>{% endif %}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

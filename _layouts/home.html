@@ -26,6 +26,7 @@ layout: base
       <input id="home-search" name="q" type="search" placeholder="{{ home.search }}" required>
       <button class="button" type="submit">{{ locale.search }}</button>
     </form>
+    {% include home_market.html %}
   </div>
   <section class="home-chart" aria-labelledby="home-chart-title">
     <h2 id="home-chart-title">{{ home.demo_title }}</h2>
@@ -52,6 +53,20 @@ layout: base
     {% endfor %}
   </div>
 </section>
+
+{% assign featured = localized_pages | where: 'layout', 'editorial_article' | where: 'featured', true | first %}
+{% if featured %}
+<section class="home-section" aria-labelledby="home-editorial-title">
+  <div class="section-heading">
+    <h2 id="home-editorial-title">{{ locale.articles }}</h2>
+    <a class="text-link" href="{{ lang_root | append: 'articles/' | relative_url }}">{{ locale.editorial.all }}</a>
+  </div>
+  <a class="category-card home-editorial-card" href="{{ featured.url | relative_url }}">
+    <h3>{{ featured.title | escape }}</h3>
+    <p>{{ featured.description | escape }}</p>
+  </a>
+</section>
+{% endif %}
 
 <section class="pedia-callout" aria-labelledby="pedia-title">
   <div>

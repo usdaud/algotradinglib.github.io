@@ -11,7 +11,7 @@
   {% assign history_url = '/assets/data/market/kraken/btc-usd/4h.json' %}
 {% endif %}
 <figure class="indicator-chart{% if include.compact %} indicator-chart--compact{% endif %}"
-        id="formula-example-{{ include.id | escape }}"
+        id="formula-example-{{ include.anchor | default: include.id | escape }}"
         data-indicator-chart="{{ indicator.kind | default: include.id | escape }}"
         data-chart-parameters="{{ indicator.parameters | jsonify | escape }}"
         data-chart-fields="{{ indicator.controls | jsonify | escape }}"

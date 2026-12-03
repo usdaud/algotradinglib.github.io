@@ -313,6 +313,27 @@ indicator_chart:
   unavailable: График не загрузился. Попробуйте обновить страницу.
   empty_output: При выбранных параметрах на этой истории нет расчётных значений.
 formula_chart:
+  equity-drawdown: Капитал и просадка по наблюдениям
+  equityPath: Капитал, одно значение в строке
+  equityPoint: Число наблюдений
+  equityDrawdown: Текущая просадка (%)
+  equityPeak: Максимум капитала
+  equityMaxDrawdown: Максимальная просадка (%)
+  equityDrawdownAge: Периодов с последнего максимума
+  equityLongestRecovery: Самое долгое завершённое восстановление (периодов)
+  trade-outcome-summary: Результаты сделок и доля выигрышей
+  tradeOutcomes: Прибыль или убыток каждой сделки, по одному в строке
+  tradeOutcomeCount: Число сделок
+  tradeWinRate: Прибыльные сделки (%)
+  tradeProfitFactor: Profit Factor
+  tradeNetProfit: Чистый результат
+  execution-cost: Оценка стоимости одного исполнения
+  orderNotional: Номинал заявки
+  feeBasisPoints: Комиссия (б. п.)
+  executionBasisPoints: Издержки по цене (б. п.)
+  orderTotalCost: Общие издержки
+  orderFeeCost: Торговая комиссия
+  orderPriceCost: Издержки по цене
   clayton-tail-probabilities: "Вероятности хвостов для копулы Клейтона"
   gumbel-tail-probabilities: "Вероятности хвостов для копулы Гумбеля"
   copulaTailParameter: "Параметр копулы (θ)"
@@ -2857,6 +2878,26 @@ home_page:
   catalog: Разделы каталога
   pedia: Открытая энциклопедия алгоритмической торговли. От типов заявок и индикаторов до тестирования стратегий и управления риском.
   open_pedia: Открыть Алгопедию
+articles: Разборы
+editorial:
+  description: "Практические разборы и сравнения криптобирж, инструментов бэктестинга и торговых платформ."
+  all: "Все разборы"
+  author_description: "Публикации %name% на AlgoTradingLib."
+  by: "Автор"
+  checked: "Источники проверены"
+  date_format: "%d.%m.%Y"
+  exchange_comparison: "Сравнить криптобиржи"
+  topics_label: "Темы разборов"
+  topics:
+    platforms: "Биржи и платформы"
+    market-data: "Рыночные данные"
+    indicators: "Технические индикаторы"
+    backtesting: "Бэктесты"
+    execution: "API и исполнение"
+    risk: "Риск и результативность"
+home_market:
+  title: "Курсы криптовалют"
+  source: "Посмотреть курсы на CoinGecko"
 catalog_intro:
   soft: Торговые платформы, фреймворки для бэктестинга и инструменты для графиков.
   brokers: Брокеры и биржи для доступа к рынкам и исполнения заявок.

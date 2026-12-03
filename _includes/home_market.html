@@ -1,0 +1,16 @@
+{% assign market = page.locale.home_market %}
+<section class="home-market" aria-labelledby="home-market-title" data-home-market>
+  <h2 id="home-market-title">{{ market.title }}</h2>
+  <gecko-coin-price-static-headline-widget
+    class="home-market-quote"
+    data-market-quote
+    coin-ids="bitcoin,ethereum"
+    initial-currency="usd"
+    locale="{{ page.lang | escape }}"
+    transparent-background="true"
+    outlined="false"
+    hidden
+  ></gecko-coin-price-static-headline-widget>
+  <a class="home-market-source text-link" data-market-source href="https://www.coingecko.com/">{{ market.source }}</a>
+</section>
+<script src="{{ '/assets/js/home-market.js' | relative_url }}" defer></script>

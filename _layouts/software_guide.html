@@ -2,5 +2,13 @@
 layout: base
 ---
 <article class="prose software-guide">
-  {{ content }}
+  {% if page.author_profile and content contains '</h1>' %}
+    {% assign heading = content | split: '</h1>' | first %}
+    {{ heading }}</h1>
+    {% include article_byline.html %}
+    {{ content | remove_first: heading | remove_first: '</h1>' }}
+  {% else %}
+    {% include article_byline.html %}
+    {{ content }}
+  {% endif %}
 </article>

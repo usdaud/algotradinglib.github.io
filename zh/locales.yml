@@ -89,6 +89,27 @@ indicator_chart:
   unavailable: 图表加载失败。请刷新页面重试。
   empty_output: 所选参数在这段历史数据上没有计算结果。
 formula_chart:
+  equity-drawdown: 按观测点查看权益回撤
+  equityPath: 权益值，每行一个
+  equityPoint: 使用的观测点
+  equityDrawdown: 当前回撤（%）
+  equityPeak: 权益高点
+  equityMaxDrawdown: 最大回撤（%）
+  equityDrawdownAge: 距离上次高点的周期数
+  equityLongestRecovery: 最长已完成恢复（周期）
+  trade-outcome-summary: 交易结果与胜率
+  tradeOutcomes: 每笔交易的净盈亏，每行一个
+  tradeOutcomeCount: 计入的交易笔数
+  tradeWinRate: 盈利交易比例（%）
+  tradeProfitFactor: 盈利因子
+  tradeNetProfit: 净盈亏
+  execution-cost: 单笔成交成本估计
+  orderNotional: 订单名义金额
+  feeBasisPoints: 手续费率（基点）
+  executionBasisPoints: 执行价格成本（基点）
+  orderTotalCost: 总成本
+  orderFeeCost: 交易手续费
+  orderPriceCost: 执行价格成本
   black-scholes: 无股息欧式期权
   black-scholes-call: 无股息欧式看涨期权
   black-scholes-put: 无股息欧式看跌期权
@@ -242,6 +263,26 @@ home_page:
   catalog: 浏览目录
   pedia: 为算法交易打造的开放百科全书，涵盖订单类型、指标、策略回测和风险管理。
   open_pedia: 打开算法百科
+articles: 实用指南
+editorial:
+  description: "交易实用指南，以及加密货币交易所、回测工具和交易平台的比较。"
+  all: "全部指南"
+  author_description: "%name% 为 AlgoTradingLib 撰写的文章。"
+  by: "作者"
+  checked: "资料核对日期"
+  date_format: "%Y-%m-%d"
+  exchange_comparison: "比较加密货币交易所"
+  topics_label: "指南主题"
+  topics:
+    platforms: "交易所与平台"
+    market-data: "市场数据"
+    indicators: "技术指标"
+    backtesting: "策略回测"
+    execution: "API 与订单执行"
+    risk: "风险与绩效"
+home_market:
+  title: "加密货币价格"
+  source: "在 CoinGecko 查看行情"
 catalog_intro:
   soft: 交易平台、回测框架和图表工具。
   brokers: 提供市场接入和订单执行的经纪商与交易所。

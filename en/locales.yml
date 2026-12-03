@@ -313,6 +313,27 @@ indicator_chart:
   unavailable: The chart could not load. Try refreshing the page.
   empty_output: The selected parameters produce no values on this history.
 formula_chart:
+  equity-drawdown: Equity and drawdown by observation
+  equityPath: Equity values, one per line
+  equityPoint: Observations included
+  equityDrawdown: Current drawdown (%)
+  equityPeak: Peak equity
+  equityMaxDrawdown: Maximum drawdown (%)
+  equityDrawdownAge: Periods since last peak
+  equityLongestRecovery: Longest completed recovery (periods)
+  trade-outcome-summary: Trade results and win rate
+  tradeOutcomes: Net profit or loss per trade, one per line
+  tradeOutcomeCount: Trades included
+  tradeWinRate: Winning trades (%)
+  tradeProfitFactor: Profit factor
+  tradeNetProfit: Net profit or loss
+  execution-cost: Estimated cost of one execution
+  orderNotional: Order notional
+  feeBasisPoints: Fee rate (bp)
+  executionBasisPoints: Execution price cost (bp)
+  orderTotalCost: Total cost
+  orderFeeCost: Trading fee
+  orderPriceCost: Execution price cost
   clayton-tail-probabilities: "Clayton copula tail probabilities"
   gumbel-tail-probabilities: "Gumbel copula tail probabilities"
   copulaTailParameter: "Copula parameter (θ)"
@@ -2857,6 +2878,26 @@ home_page:
   catalog: Explore the catalog
   pedia: An open encyclopedia of algorithmic trading, from order types and indicators to backtesting and risk.
   open_pedia: Open Algopedia
+articles: Guides
+editorial:
+  description: "Trading guides and comparisons of exchanges, backtesting tools and platforms."
+  all: "All guides"
+  author_description: "Articles by %name% on AlgoTradingLib."
+  by: "By"
+  checked: "Sources checked"
+  date_format: "%Y-%m-%d"
+  exchange_comparison: "Compare crypto exchanges"
+  topics_label: "Guide topics"
+  topics:
+    platforms: "Exchanges and platforms"
+    market-data: "Market data"
+    indicators: "Technical indicators"
+    backtesting: "Backtesting"
+    execution: "APIs and execution"
+    risk: "Risk and performance"
+home_market:
+  title: "Crypto prices"
+  source: "View prices on CoinGecko"
 catalog_intro:
   soft: Trading platforms, backtesting frameworks and charting tools.
   brokers: Brokers and exchanges for market access and execution.

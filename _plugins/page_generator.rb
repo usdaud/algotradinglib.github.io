@@ -13,6 +13,7 @@ module Jekyll
 
       @page_cache = {}
       @processed_pages = Set.new
+      @source_pages = site.pages.to_h { |page| [page.path, page] }
       base_url = site.config['url'] || ''
       @markdown = site.find_converter_instance(Jekyll::Converters::Markdown)
       locales = LANGUAGES.to_h { |lang| [lang, load_locale(site, lang)] }
@@ -32,11 +33,7 @@ module Jekyll
         end
       end
 
-      site.pages.each do |page|
-        next unless page.data['layout'] == 'software_guide'
-
-        page.data['locale'] = locales.fetch(page.data['lang'])
-      end
+      process_editorial_pages(site, locales, base_url)
 
       language_versions = index_language_versions(site)
       connect_catalogs(site)
@@ -56,6 +53,69 @@ module Jekyll
       else
         Jekyll.logger.warn "PageGenerator:", "Locale file not found: #{locale_file}"
         {}
+      end
+    end
+
+    def process_editorial_pages(site, locales, base_url)
+      guides = site.pages.select { |page| %w[software_guide editorial_article].include?(page.data['layout']) }
+      guides.each { |page| page.data['locale'] = locales.fetch(page.data['lang']) }
+      connect_author_profiles(site, locales, base_url)
+
+      guides.group_by { |page| page.data['lang'] }.each do |lang, pages|
+        locale = locales.fetch(lang)
+        add_editorial_listing(site, lang, locale, base_url, '/articles/',
+          'title' => locale['articles'],
+          'description' => locale['editorial']['description'],
+          'article_groups' => publication_groups(pages, locale))
+      end
+    end
+
+    def connect_author_profiles(site, locales, base_url)
+      authors = site.data.fetch('authors', {})
+      authored_pages = site.pages.select do |page|
+        authors.key?(page.data['author']) && locales.key?(page.data['lang'])
+      end
+
+      authored_pages.group_by { |page| [page.data['lang'], page.data['author']] }.each do |(lang, key), pages|
+        locale = locales.fetch(lang)
+        author = authors.fetch(key)
+        path = "/authors/#{key}/"
+        profile = { 'name' => author.fetch('name'), 'path' => "/#{lang}#{path}" }
+        pages.each { |page| page.data['author_profile'] = profile }
+        add_editorial_listing(site, lang, locale, base_url, path,
+          'title' => profile['name'],
+          'description' => locale['editorial']['author_description'].sub('%name%', profile['name']),
+          'author_page' => true,
+          'article_groups' => publication_groups(pages, locale))
+      end
+    end
+
+    def add_editorial_listing(site, lang, locale, base_url, path, data)
+      page = PageWithoutAFile.new(site, site.source, "#{lang}#{path}".delete_suffix('/'), 'index.html')
+      page.data.merge!(data)
+      page.data['layout'] = 'editorial_index'
+      localize_page(page, lang, locale, base_url, path)
+      site.pages << page
+    end
+
+    def publication_groups(pages, locale)
+      groups = pages.group_by { |page| page.data.fetch('topic', 'platforms') }
+      locale['editorial']['topics'].filter_map do |topic, label|
+        next unless groups.key?(topic)
+
+        { 'id' => topic, 'label' => label, 'articles' => publication_summaries(groups.fetch(topic)) }
+      end
+    end
+
+    def publication_summaries(pages)
+      pages.sort_by { |page| [page.data.fetch('editorial_order', 1000), page.url] }.map do |page|
+        {
+          'title' => page.data['title'],
+          'url' => page.url,
+          'author' => page.data.dig('author_profile', 'name'),
+          'description' => page.data['description'],
+          'reviewed' => page.data['reviewed']
+        }
       end
     end
 
@@ -210,7 +270,9 @@ module Jekyll
     def process_markdown_file(site, file, title, lang, locale, base_url)
       return if @processed_pages.include?(file)
 
-      page = Jekyll::Page.new(site, site.source, File.dirname(file), File.basename(file))
+      source_path = file.delete_prefix("#{site.source}/")
+      existing_page = @source_pages[source_path]
+      page = existing_page || Jekyll::Page.new(site, site.source, File.dirname(file), File.basename(file))
       slug = File.basename(file, '.md')
       page.data['layout'] = 'base'
       page.data['title'] ||= title || slug.tr('_-', ' ')
@@ -224,7 +286,7 @@ module Jekyll
       page.data['description'] ||= metadata['description'] || extract_description(page.content)
       page.data['description'] ||= locale.dig('seo', 'article').sub('%title%') { page.data['title'] }
 
-      site.pages << page
+      site.pages << page unless existing_page
       @processed_pages.add(file)
     rescue => e
       Jekyll.logger.error "PageGenerator:", "Error processing file #{file}: #{e.message}"

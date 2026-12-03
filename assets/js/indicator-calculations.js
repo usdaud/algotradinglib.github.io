@@ -363,6 +363,24 @@
     return values;
   }
 
+  function rsiSmoothingComparison(bars, { length }) {
+    const wilder = linePoints('RelativeStrengthIndex', bars, { length })
+      .map(point => ({ ...point, outputId: 'wilder' }));
+    const changes = bars.slice(1).map(({ close }, index) => close - bars[index].close);
+    const cutler = [];
+    for (let end = length; end < bars.length; end++) {
+      let gains = 0;
+      let losses = 0;
+      for (const change of changes.slice(end - length, end)) {
+        gains += Math.max(change, 0);
+        losses += Math.max(-change, 0);
+      }
+      const total = gains + losses;
+      cutler.push({ time: bars[end].time, value: total ? 100 * gains / total : 50, outputId: 'cutler' });
+    }
+    return [...wilder, ...cutler];
+  }
+
   function volumeRateOfChange(bars, { length }) {
     return bars.slice(length).flatMap(({ time, volume }, index) => {
       const previousVolume = bars[index].volume;
@@ -1469,6 +1487,26 @@
   ];
 
   const examples = new Map([
+    ['SmaEmaComparison', {
+      id: 'SmaEmaComparison',
+      naturalPane: 'price',
+      parameters: [period('length', 'Period in candles', 20)],
+      outputs: [{ id: 'sma', name: 'SMA' }, { id: 'ema', name: 'EMA' }],
+      compute(bars, parameters) {
+        return [
+          ...linePoints('SimpleMovingAverage', bars, parameters).map(point => ({ ...point, outputId: 'sma' })),
+          ...linePoints('ExponentialMovingAverage', bars, parameters).map(point => ({ ...point, outputId: 'ema' }))
+        ];
+      }
+    }],
+    ['RsiSmoothingComparison', {
+      id: 'RsiSmoothingComparison',
+      naturalPane: 'separate',
+      parameters: [period('length', 'Period in candles', 14)],
+      levels: [30, 70],
+      outputs: [{ id: 'wilder', name: 'Wilder RSI' }, { id: 'cutler', name: 'Cutler RSI' }],
+      compute: rsiSmoothingComparison
+    }],
     ['ParabolicSar', {
       ...parabolicSar,
       parameters: parabolicSar?.parameters.map(parameter => ({ ...parameter, step: 'any' }))

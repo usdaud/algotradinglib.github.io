@@ -2,6 +2,10 @@
 <nav class="breadcrumb-nav" aria-label="{{ locale.interface.breadcrumbs }}">
   <ol class="breadcrumb">
     <li><a href="{{ lang_root | relative_url }}">{{ locale.home }}</a></li>
+    {% if page.author_page %}
+    <li><a href="{{ lang_root | append: 'articles/' | relative_url }}">{{ locale.articles }}</a></li>
+    <li aria-current="page">{{ page.title | escape }}</li>
+    {% else %}
     {% for crumb in breadcrumbs offset: 2 %}
       {% if forloop.last %}
         <li aria-current="page">{{ page.title | escape }}</li>
@@ -12,5 +16,6 @@
         <li><a href="{{ crumb_url | relative_url }}">{{ locale[crumb] | default: letter_label }}</a></li>
       {% endif %}
     {% endfor %}
+    {% endif %}
   </ol>
 </nav>

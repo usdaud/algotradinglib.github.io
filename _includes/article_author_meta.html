@@ -1,0 +1,17 @@
+<meta name="author" content="{{ page.author_profile.name | escape }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": {{ page.lang | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": {{ page.author_profile.name | jsonify }},
+    "url": {{ page.author_profile.path | absolute_url | jsonify }}
+  }{% if page.reviewed %},
+  "dateModified": {{ page.reviewed | date: '%Y-%m-%d' | jsonify }}{% endif %}
+}
+</script>

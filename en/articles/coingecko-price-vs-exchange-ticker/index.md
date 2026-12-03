@@ -1,0 +1,20 @@
+---
+layout: editorial_article
+lang: en
+permalink: /en/articles/coingecko-price-vs-exchange-ticker/
+title: "Why CoinGecko prices differ from exchange tickers"
+description: "Tell an aggregated reference price, last trade, displayed quotes and candle closes apart."
+author: gromo-zeka
+topic: market-data
+editorial_order: 4
+reviewed: "2026-12-03"
+---
+CoinGecko publishes an aggregated reference price. Its methodology describes filtering anomalous tickers and weighting the remaining constituents by volume. A Kraken last-trade field records a trade on that venue and pair. The order book’s bid and ask describe available quotes at a particular size. A daily close is tied to the end of a historical interval. [CoinGecko methodology](https://www.coingecko.com/en/methodology) · [Kraken ticker fields](https://docs.kraken.com/api-reference/market-data/get-ticker-information)
+
+## Compare matching values
+
+Use the same asset and quote currency and write down the timestamp and field from both sources. A hypothetical reference price of 60,000 and an exchange trade at 60,030 differ by `10,000 × (60,030/60,000 − 1) = 5` basis points. The cause could involve constituent markets, different update times or a briefly wide spread. That difference by itself is a comparison between definitions. To evaluate an executable price, inspect the relevant bid or ask and the size available.
+
+The home page shows BTC and ETH through CoinGecko. The historical indicator demo uses closed Kraken BTC/USD candles. To study a strategy’s fills, start with the specific venue, market and time convention used by the execution model. To show a market overview, an aggregated price gives a different view.
+
+[Compare same-currency Kraken and Coinbase order books](/en/articles/kraken-vs-coinbase-btc-usd/).

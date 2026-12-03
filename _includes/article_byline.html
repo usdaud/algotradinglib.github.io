@@ -1,0 +1,7 @@
+{% if page.author_profile %}
+<p class="article-byline">
+  {{ page.locale.editorial.by }}
+  <a rel="author" href="{{ page.author_profile.path | relative_url | escape }}">{{ page.author_profile.name | escape }}</a>
+  {% if page.reviewed %} · {{ page.locale.editorial.checked }} <time datetime="{{ page.reviewed | date: '%Y-%m-%d' }}">{{ page.reviewed | date: page.locale.editorial.date_format }}</time>{% endif %}
+</p>
+{% endif %}

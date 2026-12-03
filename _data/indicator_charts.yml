@@ -4,6 +4,10 @@ sma:
 ema:
   kind: ExponentialMovingAverage
   parameters: { length: 20 }
+SmaEmaComparison:
+  parameters: { length: 20 }
+RsiSmoothingComparison:
+  parameters: { length: 14 }
 bollinger:
   kind: BollingerBands
   parameters: { length: 20, width: 2 }
