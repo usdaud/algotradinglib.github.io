@@ -613,6 +613,81 @@ stocksharp_js_charts:
       ru: "Пример графика с уровнями заявок"
       zh: "带订单价位的图表示例"
 
+finviz:
+  - image: "/assets/images/software-screenshots/finviz/screening-table.webp"
+    preview: "/assets/images/software-screenshots/finviz/screening-table-preview.webp"
+    source: "https://finviz.com/elite"
+    width: 436
+    height: 437
+    caption:
+      en: "Exported screener results in the Finviz Elite guide"
+      ru: "Выгрузка результатов скринера в руководстве Finviz Elite"
+      zh: "Finviz Elite 指南中的筛选结果导出"
+
+stockcharts:
+  - image: "/assets/images/software-screenshots/stockcharts/sharpcharts.webp"
+    preview: "/assets/images/software-screenshots/stockcharts/sharpcharts-preview.webp"
+    source: "https://help.stockcharts.com/charts-and-tools/sharpcharts"
+    width: 700
+    height: 529
+    caption:
+      en: "SharpCharts with overlays, volume and MACD"
+      ru: "График SharpCharts с оверлеями, объёмом и MACD"
+      zh: "包含叠加线、成交量和 MACD 的 SharpCharts 图表"
+  - image: "/assets/images/software-screenshots/stockcharts/scan-workbench.webp"
+    preview: "/assets/images/software-screenshots/stockcharts/scan-workbench-preview.webp"
+    source: "https://help.stockcharts.com/scanning-and-alerts/scan-writing-resource-center/scanning-tutorials/scan-workbench-tutorial"
+    width: 957
+    height: 569
+    caption:
+      en: "StockCharts Scan Workbench with an RSI filter"
+      ru: "Редактор сканирования StockCharts с условием по RSI"
+      zh: "带有 RSI 条件的 StockCharts 扫描编辑器"
+
+tastytrade:
+  - image: "/assets/images/software-screenshots/tastytrade/analysis-mode.webp"
+    preview: "/assets/images/software-screenshots/tastytrade/analysis-mode-preview.webp"
+    source: "https://tastytrade.com/learn/trading-products/options/analyzing-options-greeks/"
+    width: 1000
+    height: 656
+    caption:
+      en: "tastytrade Analysis Mode showing theoretical and expiration P&L"
+      ru: "Теоретический P&L и P&L на экспирации в tastytrade Analysis Mode"
+      zh: "tastytrade 分析模式中的理论盈亏和到期盈亏"
+
+tradervue:
+  - image: "/assets/images/software-screenshots/tradervue/commissions-view.webp"
+    preview: "/assets/images/software-screenshots/tradervue/commissions-view-preview.webp"
+    source: "https://help.tradervue.com/article/3417-tracking-commissions-and-fees"
+    width: 1600
+    height: 386
+    caption:
+      en: "Commission settings in Tradervue"
+      ru: "Настройки комиссий в Tradervue"
+      zh: "Tradervue 的佣金设置"
+
+tradezella:
+  - image: "/assets/images/software-screenshots/tradezella/import-analysis.webp"
+    preview: "/assets/images/software-screenshots/tradezella/import-analysis-preview.webp"
+    source: "https://help.tradezella.com/en/articles/14072606-first-import-analysis-in-tradezella"
+    width: 1012
+    height: 707
+    caption:
+      en: "First import report notification beside the TradeZella calendar"
+      ru: "Уведомление о первом отчёте импорта рядом с календарём TradeZella"
+      zh: "TradeZella 日历旁的首次导入报告通知"
+
+trendspider:
+  - image: "/assets/images/software-screenshots/trendspider/multi-timeframe.webp"
+    preview: "/assets/images/software-screenshots/trendspider/multi-timeframe-preview.webp"
+    source: "https://help.trendspider.com/kb/charting/multi-timeframe-analysis"
+    width: 1353
+    height: 807
+    caption:
+      en: "TrendSpider trendlines from two timeframes on one chart"
+      ru: "Линии тренда двух таймфреймов на одном графике TrendSpider"
+      zh: "TrendSpider 在同一图表叠加两个周期的趋势线"
+
 thinkorswim:
   - image: "/assets/images/software-screenshots/thinkorswim/order-gadget.png"
     preview: "/assets/images/software-screenshots/thinkorswim/order-gadget-preview.webp"
@@ -623,6 +698,15 @@ thinkorswim:
       en: "Order entry panel in thinkorswim"
       ru: "Панель выставления заявок в thinkorswim"
       zh: "thinkorswim 的下单面板"
+  - image: "/assets/images/software-screenshots/thinkorswim/risk-profile.webp"
+    preview: "/assets/images/software-screenshots/thinkorswim/risk-profile-preview.webp"
+    source: "https://www.schwab.com/options/options-trading"
+    width: 800
+    height: 450
+    caption:
+      en: "Options risk profile in the thinkorswim Analyze tab"
+      ru: "Риск-профиль опциона на вкладке Analyze в thinkorswim"
+      zh: "thinkorswim Analyze 中的期权风险图"
 
 tradestation:
   - image: "/assets/images/software-screenshots/tradestation/chart-analysis.png"
@@ -674,6 +758,15 @@ tradingview:
       en: "Four charts in one workspace"
       ru: "Четыре графика в одном рабочем пространстве"
       zh: "同一工作区内的四张图表"
+  - image: "/assets/images/software-screenshots/tradingview/stock-screener.webp"
+    preview: "/assets/images/software-screenshots/tradingview/stock-screener-preview.webp"
+    source: "https://www.tradingview.com/support/solutions/43000718885-tradingview-screeners-walkthrough/"
+    width: 1600
+    height: 1000
+    caption:
+      en: "TradingView Stock Screener with the relative-volume column"
+      ru: "Скринер акций TradingView со столбцом относительного объёма"
+      zh: "显示相对成交量列的 TradingView 股票筛选器"
 
 volfix:
   - image: "/assets/images/software-screenshots/volfix/chart-settings.jpg"
