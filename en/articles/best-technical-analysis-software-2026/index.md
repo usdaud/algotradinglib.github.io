@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
+software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 4}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
 ---
 
 At 09:45 your alert fires, and by the time you open the chart the candle has closed back below the line. That is a practical starting point for comparing [technical analysis](../../pedia/t/technical_analysis.md) tools. The same question gets harder when the line comes from [a higher timeframe](../../pedia/m/multi_timeframe_analysis.md).
@@ -63,6 +63,9 @@ StockCharts brings chart styles, ChartLists and saved scan rules into a browser 
 StockSharp Terminal puts a chart, instrument list, order book and trading panels in a connected desktop workspace. This is valuable when you need the chart and the actual selected market side by side.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **Strengths.** Watching depth and trades next to the chart makes it easier to diagnose whether a level came from a completed candle or a change in the inside quote.

@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
+software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 4}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
 ---
 
 09:45 收到提醒，打开图表时，K 线已经收回到水平线下。用这个场景试用[技术分析（英文）](../../../en/pedia/t/technical_analysis.md)工具很直观。若水平线来自[更高周期（英文）](../../../en/pedia/m/multi_timeframe_analysis.md)，还要核对它何时才真正确定。
@@ -63,6 +63,9 @@ StockCharts 提供图表样式、ChartLists 和保存的筛选规则，适合每
 StockSharp Terminal 把行情图、标的、深度和交易面板放到桌面工作区。查看位置时可直接对照当前接入市场。
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **优点。** 图表旁的订单簿和成交便于区分一根 K 线的收盘与最优报价变动。

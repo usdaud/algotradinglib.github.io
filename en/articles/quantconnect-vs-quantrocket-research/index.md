@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 12
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "quantrocket", "product": "QuantRocket / Moonshot"}, {"key": "stocksharp_api", "product": "StockSharp API"}]
+software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "quantrocket", "product": "QuantRocket / Moonshot"}, {"key": "stocksharp_api", "product": "StockSharp API", "index": 1}]
 ---
 
 A delisted stock is missing from today’s symbol search, even though the portfolio held it on the day it fell. That is how [survivorship bias](../../pedia/s/survivorship_bias.md) can change a research result. Record when each historical list was available to avoid giving your strategy [future information](../../pedia/l/look-ahead_bias.md).

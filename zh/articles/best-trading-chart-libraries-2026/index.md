@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 4
 reviewed: "2026-12-03"
-software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "plotly_js", "product": "Plotly.js"}, {"key": "scichart", "product": "SciChart JS", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
+software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "plotly_js", "product": "Plotly.js"}, {"key": "scichart", "product": "SciChart JS", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts", "index": 2}]
 ---
 
 回看旧的[蜡烛图](../../pedia/c/%E8%9C%A1%E7%83%9B%E5%9B%BE.md)时，让图表继续接收实时更新。先看视窗能否停留在当前区域，再核对行情源怎样划分[交易时段（英文）](../../../en/pedia/t/trading_session.md)。
@@ -70,6 +70,9 @@ SciChart JS 为网页提供高性能绘图区域和金融序列。大量数据�
 StockSharp JS-Charts 提供蜡烛、指标和交易标记，适合把行情与策略结果放在同一条时间轴上。
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **优点。** 示例包含金融叠加层和委托价位，可以在原型中把实际交易事件画在价格旁。

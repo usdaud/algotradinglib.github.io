@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 4
 reviewed: "2026-12-03"
-software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "plotly_js", "product": "Plotly.js"}, {"key": "scichart", "product": "SciChart JS", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
+software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "plotly_js", "product": "Plotly.js"}, {"key": "scichart", "product": "SciChart JS", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts", "index": 2}]
 ---
 
 Попробуйте отмотать [свечной график](../../pedia/c/candlestick.md) назад, пока в него приходят новые сделки. Хороший первый вопрос — останется ли окно на том месте, которое вы смотрите. Затем проверьте границу [торговой сессии](../../pedia/t/trading_session.md) у источника данных.
@@ -70,6 +70,9 @@ SciChart JS предоставляет производительную граф
 StockSharp JS-Charts даёт компоненты для свечей, индикаторов и торговых отметок. Библиотека уместна, если котировки и результаты стратегии должны быть видны на одной шкале времени.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **Преимущества.** В примерах есть финансовые наложения и уровни заявок. В прототипе сразу можно показать торговое событие рядом с ценой.

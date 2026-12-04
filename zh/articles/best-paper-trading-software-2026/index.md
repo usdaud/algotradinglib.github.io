@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 10
 reviewed: "2026-12-03"
-software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "quantconnect_live", "product": "QuantConnect Paper Trading"}, {"key": "stocksharp", "product": "StockSharp Designer"}, {"key": "freqtrade", "product": "Freqtrade"}, {"key": "ninjatrader", "product": "NinjaTrader"}]
+software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "quantconnect_live", "product": "QuantConnect Paper Trading"}, {"key": "stocksharp", "product": "StockSharp Designer", "index": 2}, {"key": "freqtrade", "product": "Freqtrade"}, {"key": "ninjatrader", "product": "NinjaTrader"}]
 ---
 
 开始[模拟交易（英文）](../../../en/pedia/p/paper_trading.md)时，先用一笔容易暴露问题的订单。发生[部分成交（英文）](../../../en/pedia/p/partial_fill.md)后撤掉剩余数量，观察另一笔成交同时到达时平台怎么记录。

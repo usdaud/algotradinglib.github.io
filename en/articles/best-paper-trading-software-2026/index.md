@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 10
 reviewed: "2026-12-03"
-software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "quantconnect_live", "product": "QuantConnect Paper Trading"}, {"key": "stocksharp", "product": "StockSharp Designer"}, {"key": "freqtrade", "product": "Freqtrade"}, {"key": "ninjatrader", "product": "NinjaTrader"}]
+software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "quantconnect_live", "product": "QuantConnect Paper Trading"}, {"key": "stocksharp", "product": "StockSharp Designer", "index": 2}, {"key": "freqtrade", "product": "Freqtrade"}, {"key": "ninjatrader", "product": "NinjaTrader"}]
 ---
 
 Start a [paper trading](../../pedia/p/paper_trading.md) session with an order that fills in pieces. Ask what the platform shows after a [partial fill](../../pedia/p/partial_fill.md), especially if you cancel the rest while another trade is on its way.

@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 4
 reviewed: "2026-12-03"
-software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "plotly_js", "product": "Plotly.js"}, {"key": "scichart", "product": "SciChart JS", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
+software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "plotly_js", "product": "Plotly.js"}, {"key": "scichart", "product": "SciChart JS", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts", "index": 2}]
 ---
 
 A trading chart is easiest to judge while you zoom back through [candles](../../pedia/c/candlestick.md) and a live update arrives. Check that the viewport stays where you left it. Then verify where the data source starts each [trading session](../../pedia/t/trading_session.md) before you put an indicator on it.
@@ -70,6 +70,9 @@ SciChart JS provides a high-performance chart surface and financial series for w
 StockSharp JS-Charts supplies building blocks for candles, indicators and trading annotations. It fits a browser interface where both market data and strategy output need to be visible on one time axis.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **Strengths.** Examples cover financial overlays and order levels, so a prototype can show concrete trading events as well as prices.

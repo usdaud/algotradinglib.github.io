@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 16
 reviewed: "2026-12-03"
-software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "gocharting", "product": "GoCharting", "index": 1}, {"key": "coinigy", "product": "Coinigy"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
+software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "gocharting", "product": "GoCharting", "index": 1}, {"key": "coinigy", "product": "Coinigy"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 4}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
 ---
 
 Two BTC charts can make an apparent gap disappear when you put both prices in dollars. Start with the same instrument on the [spot market](../../pedia/s/spot_market.md), then open each venue’s bid and ask. The [spread](../../pedia/b/bid-ask_spread.md) tells you which side of the price a trade would actually touch.
@@ -63,6 +63,9 @@ Coinigy V2 organizes exchange markets into boards, with chart, depth and market-
 StockSharp Terminal puts a chart, instrument list, order book and trading panels in a connected desktop workspace. This is valuable when you need the chart and the actual selected market side by side.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **Strengths.** Watching depth and trades next to the chart makes it easier to diagnose whether a level came from a completed candle or a change in the inside quote.

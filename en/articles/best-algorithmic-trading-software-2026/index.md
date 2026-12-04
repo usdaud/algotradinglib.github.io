@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "nautilustrader", "product": "NautilusTrader"}, {"key": "stocksharp_api", "product": "StockSharp API"}]
+software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "nautilustrader", "product": "NautilusTrader"}, {"key": "stocksharp", "product": "StockSharp Web Designer", "index": 0}, {"key": "stocksharp", "product": "StockSharp Web Designer", "index": 3}]
 ---
 
 A platform feels ready when a strategy starts cleanly on Monday, survives a disconnect and shows the same position as the broker. If your [algorithmic trading](../../pedia/a/algorithmic_trading.md) setup already does that in [backtesting](../../pedia/b/backtesting.md), use the next trial to check what happens after the first live fill.
@@ -70,6 +70,9 @@ NautilusTrader runs strategies against timed market events and can replay feeds 
 StockSharp API gives a .NET application connectors, a strategy runtime and historical emulation. The library exposes execution events so a C# application can keep its own order and position ledger.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **Strengths.** You control how the application consumes fills, records identifiers and recovers state. The historical test can use data gathered and stored for the same application.

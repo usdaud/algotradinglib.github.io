@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 10
 reviewed: "2026-12-03"
-software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "quantconnect_live", "product": "QuantConnect Paper Trading"}, {"key": "stocksharp", "product": "StockSharp Designer"}, {"key": "freqtrade", "product": "Freqtrade"}, {"key": "ninjatrader", "product": "NinjaTrader"}]
+software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "quantconnect_live", "product": "QuantConnect Paper Trading"}, {"key": "stocksharp", "product": "StockSharp Designer", "index": 2}, {"key": "freqtrade", "product": "Freqtrade"}, {"key": "ninjatrader", "product": "NinjaTrader"}]
 ---
 
 Начните [демоторговлю](../../pedia/p/paper_trading.md) с неудобной заявки. После [частичного исполнения](../../pedia/p/partial_fill.md) отмените остаток и проверьте, что покажет программа, если одновременно придёт ещё одна сделка.

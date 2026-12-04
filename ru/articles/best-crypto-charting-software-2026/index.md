@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 16
 reviewed: "2026-12-03"
-software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "gocharting", "product": "GoCharting", "index": 1}, {"key": "coinigy", "product": "Coinigy"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
+software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "gocharting", "product": "GoCharting", "index": 1}, {"key": "coinigy", "product": "Coinigy"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 4}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
 ---
 
 На двух графиках BTC виден разрыв. Стоит перевести обе цены в доллары, и он может исчезнуть. Начать стоит с одного и того же инструмента на [спотовом рынке](../../pedia/s/spot_market.md). Затем откройте стакан на обеих площадках и проверьте [спред между покупкой и продажей](../../pedia/b/bid-ask_spread.md).
@@ -63,6 +63,9 @@ Coinigy V2 собирает биржевые рынки в доски с гра�
 StockSharp Terminal объединяет график, список инструментов, стакан и торговые панели. Это удобно, когда уровень на графике надо сразу сверить с подключённой площадкой.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **Преимущества.** Лента и стакан рядом с графиком помогают понять, откуда взялась цена. Проверка отличает закрытие свечи от изменения лучшей котировки.

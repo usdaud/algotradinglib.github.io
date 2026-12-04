@@ -574,24 +574,51 @@ sterling_trader:
       zh: "Sterling Trader Pro 的订单路由设置"
 
 stocksharp:
-  - image: "/assets/images/software-screenshots/stocksharp/designer-workspace.png"
-    preview: "/assets/images/software-screenshots/stocksharp/designer-workspace-preview.webp"
-    source: "https://doc.stocksharp.com/en/topics/designer/quick_start"
+  - image: "/assets/images/software-screenshots/stocksharp/designer-web-workspace.webp"
+    preview: "/assets/images/software-screenshots/stocksharp/designer-web-workspace-preview.webp"
+    source: "https://broker.stocksharp.com/designer"
+    width: 1440
+    height: 900
+    caption:
+      en: "StockSharp Web Designer — an editable moving-average strategy, with the period of the selected SMA block shown in Properties"
+      ru: "StockSharp Web Designer — схема стратегии на средних и настройка периода выбранного блока SMA"
+      zh: "StockSharp Web Designer：可编辑的均线策略流程与所选 SMA 模块的周期参数"
+  - image: "/assets/images/software-screenshots/stocksharp/terminal-desktop-workspace.webp"
+    preview: "/assets/images/software-screenshots/stocksharp/terminal-desktop-workspace-preview.webp"
+    source: "https://stocksharp.com/en/store/trading-terminal/"
+    width: 1440
+    height: 833
+    caption:
+      en: "Desktop Terminal in the light theme with a BTC/USDT chart, indicators, instrument list and market depth"
+      ru: "Настольный Terminal в светлой теме: график BTC/USDT с индикаторами, список инструментов и стакан"
+      zh: "浅色主题的桌面 Terminal：BTC/USDT 图表、指标、标的列表和市场深度"
+  - image: "/assets/images/software-screenshots/stocksharp/designer-demo-workspace.webp"
+    preview: "/assets/images/software-screenshots/stocksharp/designer-demo-workspace-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/designer/live_execution/live_execution_sample"
     width: 1440
     height: 860
     caption:
-      en: "Strategy diagram in StockSharp Designer"
-      ru: "Схема стратегии в StockSharp Designer"
-      zh: "StockSharp Designer 中的策略流程图"
-  - image: "/assets/images/software-screenshots/stocksharp/terminal-workspace.png"
-    preview: "/assets/images/software-screenshots/stocksharp/terminal-workspace-preview.webp"
-    source: "https://doc.stocksharp.com/en/topics/terminal/quick_start"
-    width: 1440
-    height: 860
+      en: "Desktop Designer showing the BTCUSDT candle strategy on a Binance Futures demo connection"
+      ru: "Настольный Designer: график стратегии BTCUSDT при подключении к Binance Futures Demo"
+      zh: "桌面版 Designer：通过 Binance Futures Demo 连接显示 BTCUSDT 策略的蜡烛图"
+  - image: "/assets/images/software-screenshots/stocksharp/designer-web-backtest.webp"
+    preview: "/assets/images/software-screenshots/stocksharp/designer-web-backtest-preview.webp"
+    source: "https://stocksharp.com/en/topic/31609/stocksharp-web-designer-is-live-from-trading-idea-to-backtest/"
+    width: 800
+    height: 544
     caption:
-      en: "StockSharp Terminal workspace"
-      ru: "Рабочее пространство StockSharp Terminal"
-      zh: "StockSharp Terminal 工作区"
+      en: "BTC/USDT backtest in Web Designer, with two moving averages, trade markers and result tabs"
+      ru: "Бэктест BTC/USDT в Web Designer с двумя средними, отметками сделок и вкладками результатов"
+      zh: "Web Designer 中的 BTC/USDT 回测、两条均线、成交标记与结果选项卡"
+  - image: "/assets/images/software-screenshots/stocksharp/terminal-web-workspace.webp"
+    preview: "/assets/images/software-screenshots/stocksharp/terminal-web-workspace-preview.webp"
+    source: "https://broker.stocksharp.com/trader/BTCUSDT"
+    width: 1440
+    height: 900
+    caption:
+      en: "StockSharp Web Terminal with BTCUSDT candlesticks, recent trades, order book and order entry"
+      ru: "StockSharp Web Terminal: свечи BTCUSDT, лента сделок, стакан и форма заявки"
+      zh: "StockSharp 网页终端中的 BTCUSDT 蜡烛图、近期成交、订单簿与下单面板"
 
 stocksharp_js_charts:
   - image: "/assets/images/software-screenshots/stocksharp_js_charts/candlesticks-and-indicators.png"
@@ -612,6 +639,15 @@ stocksharp_js_charts:
       en: "Example chart with order levels"
       ru: "Пример графика с уровнями заявок"
       zh: "带订单价位的图表示例"
+  - image: "/assets/images/software-screenshots/stocksharp_js_charts/volume-profile.webp"
+    preview: "/assets/images/software-screenshots/stocksharp_js_charts/volume-profile-preview.webp"
+    source: "https://github.com/StockSharp/JS-Charts/blob/main/screenshots/volume-profile.png"
+    width: 1049
+    height: 700
+    caption:
+      en: "StockSharp JS-Charts candlestick example with a horizontal volume profile"
+      ru: "Свечной график StockSharp JS-Charts с горизонтальным профилем объёма"
+      zh: "StockSharp JS-Charts 带横向成交量分布的蜡烛图"
 
 finviz:
   - image: "/assets/images/software-screenshots/finviz/screening-table.webp"
@@ -802,26 +838,35 @@ lean_cli:
       zh: "QuantConnect 本地平台中的 LEAN 回测报告"
 
 stocksharp_api:
-  - image: "/assets/images/software-screenshots/stocksharp_api/execution-simulation-sample.webp"
-    preview: "/assets/images/software-screenshots/stocksharp_api/execution-simulation-sample-preview.webp"
-    source: "https://doc.stocksharp.com/en/topics/api/testing/simulator"
-    width: 1000
-    height: 713
+  - image: "/assets/images/software-screenshots/stocksharp_api/visual-studio-strategy.webp"
+    preview: "/assets/images/software-screenshots/stocksharp_api/visual-studio-strategy-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/runner/integration_with_visual_studio"
+    width: 1440
+    height: 860
     caption:
-      en: "StockSharp API real-time emulation sample with chart, market depth and trades"
-      ru: "Пример эмуляции через StockSharp API с графиком, стаканом и сделками"
-      zh: "StockSharp API 实时仿真示例中的图表、盘口和成交"
+      en: "Debugging a StockSharp C# moving-average strategy in Visual Studio"
+      ru: "Отладка C#-стратегии на средних с использованием StockSharp в Visual Studio"
+      zh: "在 Visual Studio 中调试使用 StockSharp 的 C# 均线策略"
+  - image: "/assets/images/software-screenshots/stocksharp_api/shell-backtest-workspace.webp"
+    preview: "/assets/images/software-screenshots/stocksharp_api/shell-backtest-workspace-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/shell"
+    width: 1282
+    height: 801
+    caption:
+      en: "An SMA strategy backtest in StockSharp Shell, the open-source C# application built on the API"
+      ru: "Бэктест SMA в StockSharp Shell — открытом C#-приложении на базе API"
+      zh: "StockSharp Shell 中的 SMA 回测；Shell 是基于该 API 的开源 C# 应用"
 
 stocksharp_runner:
-  - image: "/assets/images/software-screenshots/stocksharp_runner/runner-command-help.webp"
-    preview: "/assets/images/software-screenshots/stocksharp_runner/runner-command-help-preview.webp"
-    source: "https://doc.stocksharp.com/en/topics/runner/command_line"
-    width: 474
-    height: 222
+  - image: "/assets/images/software-screenshots/stocksharp_api/visual-studio-strategy.webp"
+    preview: "/assets/images/software-screenshots/stocksharp_api/visual-studio-strategy-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/runner/integration_with_visual_studio"
+    width: 1440
+    height: 860
     caption:
-      en: "StockSharp Runner command-line help"
-      ru: "Справка StockSharp Runner в командной строке"
-      zh: "StockSharp Runner 命令行帮助"
+      en: "A C# strategy executed by StockSharp Runner, stopped at a breakpoint in Visual Studio"
+      ru: "Отладка в Visual Studio стратегии C#, запущенной через StockSharp Runner"
+      zh: "由 StockSharp Runner 运行的 C# 策略在 Visual Studio 断点处暂停"
 
 backtestingpy:
   - image: "/assets/images/software-screenshots/backtestingpy/moving-average-backtest.webp"

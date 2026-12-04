@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
+software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 4}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
 ---
 
 В 09:45 вам приходит уведомление. Открываете график, а свеча уже закрылась ниже уровня. На таком случае удобно сравнить программы для [технического анализа](../../pedia/t/technical_analysis.md). Особенно если уровень пришёл со [старшего таймфрейма](../../pedia/m/multi_timeframe_analysis.md).
@@ -63,6 +63,9 @@ StockCharts объединяет оформление графиков, спис
 StockSharp Terminal объединяет график, список инструментов, стакан и торговые панели. Это удобно, когда уровень на графике надо сразу сверить с подключённой площадкой.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **Преимущества.** Лента и стакан рядом с графиком помогают понять, откуда взялась цена. Проверка отличает закрытие свечи от изменения лучшей котировки.
