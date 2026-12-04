@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 16
 reviewed: "2026-12-03"
-software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "gocharting", "product": "GoCharting", "index": 1}, {"key": "coinigy", "product": "Coinigy"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 4}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
+software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "gocharting", "product": "GoCharting", "index": 1}, {"key": "coinigy", "product": "Coinigy"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 3}]
 ---
 
 两张 BTC 图上似乎有价差，换算成同一种计价币后，差值可能消失。先选同一个[现货（英文）](../../../en/pedia/s/spot_market.md)标的，然后查看两个市场的买卖报价，确认实际交易会遇到的[买卖价差（英文）](../../../en/pedia/b/bid-ask_spread.md)。
@@ -63,9 +63,6 @@ Coinigy V2 将不同交易所的图表、深度和市场数据放进自定义看
 StockSharp Terminal 把行情图、标的、深度和交易面板放到桌面工作区。查看位置时可直接对照当前接入市场。
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
-{% include software_screenshot.html screenshot=product_screenshot %}
-
-{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **优点。** 图表旁的订单簿和成交便于区分一根 K 线的收盘与最优报价变动。

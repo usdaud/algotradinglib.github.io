@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "nautilustrader", "product": "NautilusTrader"}, {"key": "stocksharp", "product": "StockSharp Web Designer", "index": 0}, {"key": "stocksharp", "product": "StockSharp Web Designer", "index": 3}]
+software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "nautilustrader", "product": "NautilusTrader"}, {"key": "stocksharp_api", "product": "StockSharp API", "index": 2}]
 ---
 
 策略在周一顺利启动，第一次断线后却显示出与经纪商不同的仓位。如果这套[算法交易](../../pedia/a/%E7%AE%97%E6%B3%95%E4%BA%A4%E6%98%93.md)策略已经完成[回测（英文）](../../../en/pedia/b/backtesting.md)，这次演练更适合检验平台是否能支撑实盘。
@@ -70,9 +70,6 @@ NautilusTrader 以带时间的市场事件驱动策略，也可重放数据目�
 StockSharp API 为 .NET 应用提供连接器、策略和历史模拟。C# 应用可以接收成交事件，维护自己的订单及仓位记录。
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
-{% include software_screenshot.html screenshot=product_screenshot %}
-
-{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **优点。** 可控制成交处理、标识与恢复方式，并使用同一应用收集的记录回测。

@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "nautilustrader", "product": "NautilusTrader"}, {"key": "stocksharp", "product": "StockSharp Web Designer", "index": 0}, {"key": "stocksharp", "product": "StockSharp Web Designer", "index": 3}]
+software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "nautilustrader", "product": "NautilusTrader"}, {"key": "stocksharp_api", "product": "StockSharp API", "index": 2}]
 ---
 
 В понедельник робот стартует, а после первого обрыва связи показывает позицию, которая расходится с данными брокера. Если [алготорговая стратегия](../../pedia/a/algorithmic_trading.md) уже прошла [бэктест](../../pedia/b/backtesting.md), такая репетиция скажет о платформе больше, чем ещё один прогон доходности.
@@ -70,9 +70,6 @@ NautilusTrader обрабатывает рыночные события с их 
 StockSharp API предоставляет .NET-приложению коннекторы, запуск стратегии и эмуляцию на истории. В C# можно получать события исполнения и вести свой журнал заявок и позиций.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
-{% include software_screenshot.html screenshot=product_screenshot %}
-
-{% assign product_screenshot = page.editorial_screenshots[4] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
 **Преимущества.** Приложение задаёт, как учитывать сделки, хранить идентификаторы и восстанавливать состояние. В историческом тесте можно использовать данные, собранные для той же системы.

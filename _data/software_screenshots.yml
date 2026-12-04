@@ -574,51 +574,51 @@ sterling_trader:
       zh: "Sterling Trader Pro 的订单路由设置"
 
 stocksharp:
-  - image: "/assets/images/software-screenshots/stocksharp/designer-web-workspace.webp"
-    preview: "/assets/images/software-screenshots/stocksharp/designer-web-workspace-preview.webp"
-    source: "https://broker.stocksharp.com/designer"
-    width: 1440
-    height: 900
+  - image: "/assets/images/software-screenshots/stocksharp/designer-web-sma-scheme.webp"
+    preview: "/assets/images/software-screenshots/stocksharp/designer-web-sma-scheme-preview.webp"
+    source: "https://stocksharp.com/en/topic/31609/stocksharp-web-designer-is-live-from-trading-idea-to-backtest/"
+    width: 800
+    height: 502
     caption:
-      en: "StockSharp Web Designer — an editable moving-average strategy, with the period of the selected SMA block shown in Properties"
-      ru: "StockSharp Web Designer — схема стратегии на средних и настройка периода выбранного блока SMA"
-      zh: "StockSharp Web Designer：可编辑的均线策略流程与所选 SMA 模块的周期参数"
-  - image: "/assets/images/software-screenshots/stocksharp/terminal-desktop-workspace.webp"
-    preview: "/assets/images/software-screenshots/stocksharp/terminal-desktop-workspace-preview.webp"
-    source: "https://stocksharp.com/en/store/trading-terminal/"
-    width: 1440
-    height: 833
-    caption:
-      en: "Desktop Terminal in the light theme with a BTC/USDT chart, indicators, instrument list and market depth"
-      ru: "Настольный Terminal в светлой теме: график BTC/USDT с индикаторами, список инструментов и стакан"
-      zh: "浅色主题的桌面 Terminal：BTC/USDT 图表、指标、标的列表和市场深度"
-  - image: "/assets/images/software-screenshots/stocksharp/designer-demo-workspace.webp"
-    preview: "/assets/images/software-screenshots/stocksharp/designer-demo-workspace-preview.webp"
-    source: "https://doc.stocksharp.com/en/topics/designer/live_execution/live_execution_sample"
-    width: 1440
-    height: 860
-    caption:
-      en: "Desktop Designer showing the BTCUSDT candle strategy on a Binance Futures demo connection"
-      ru: "Настольный Designer: график стратегии BTCUSDT при подключении к Binance Futures Demo"
-      zh: "桌面版 Designer：通过 Binance Futures Demo 连接显示 BTCUSDT 策略的蜡烛图"
+      en: "Web Designer scheme for the BTCUSDT one-hour crossover with SMA 10 and SMA 30"
+      ru: "Схема пересечения SMA 10 и SMA 30 на часовых свечах BTCUSDT в Web Designer"
+      zh: "Web Designer 中的 BTCUSDT 一小时 SMA 10/30 交叉策略流程"
   - image: "/assets/images/software-screenshots/stocksharp/designer-web-backtest.webp"
     preview: "/assets/images/software-screenshots/stocksharp/designer-web-backtest-preview.webp"
     source: "https://stocksharp.com/en/topic/31609/stocksharp-web-designer-is-live-from-trading-idea-to-backtest/"
     width: 800
     height: 544
     caption:
-      en: "BTC/USDT backtest in Web Designer, with two moving averages, trade markers and result tabs"
-      ru: "Бэктест BTC/USDT в Web Designer с двумя средними, отметками сделок и вкладками результатов"
-      zh: "Web Designer 中的 BTC/USDT 回测、两条均线、成交标记与结果选项卡"
-  - image: "/assets/images/software-screenshots/stocksharp/terminal-web-workspace.webp"
-    preview: "/assets/images/software-screenshots/stocksharp/terminal-web-workspace-preview.webp"
-    source: "https://broker.stocksharp.com/trader/BTCUSDT"
-    width: 1440
-    height: 900
+      en: "Backtest of the same BTCUSDT one-hour SMA 10/30 strategy, with both averages and fill markers"
+      ru: "Бэктест той же часовой стратегии SMA 10/30 на BTCUSDT. На графике видны обе средние и отметки сделок"
+      zh: "同一 BTCUSDT 一小时 SMA 10/30 策略的回测图，显示两条均线和成交标记"
+  - image: "/assets/images/software-screenshots/stocksharp/designer-emulator-settings.webp"
+    preview: "/assets/images/software-screenshots/stocksharp/designer-emulator-settings-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/designer/connections_settings/simulator"
+    width: 422
+    height: 223
     caption:
-      en: "StockSharp Web Terminal with BTCUSDT candlesticks, recent trades, order book and order entry"
-      ru: "StockSharp Web Terminal: свечи BTCUSDT, лента сделок, стакан и форма заявки"
-      zh: "StockSharp 网页终端中的 BTCUSDT 蜡烛图、近期成交、订单簿与下单面板"
+      en: "Emulator settings for matching on touch and order latency"
+      ru: "Исполнение при касании (Match on touch) и задержка заявки (Latency) в настройках эмулятора"
+      zh: "模拟器中的触价撮合（Match on touch）和订单延迟（Latency）设置"
+  - image: "/assets/images/software-screenshots/stocksharp/terminal-crypto-order-book.webp"
+    preview: "/assets/images/software-screenshots/stocksharp/terminal-crypto-order-book-preview.webp"
+    source: "https://stocksharp.com/en/store/trading-terminal/"
+    width: 884
+    height: 469
+    caption:
+      en: "OKX BTC/USDT five-minute chart and order book. Best bid 63,798.0, best ask 63,798.1"
+      ru: "Пятиминутный график BTC/USDT на OKX и стакан. Лучшая цена покупки 63 798,0, продажи — 63 798,1"
+      zh: "OKX BTC/USDT 五分钟图与订单簿。最优买价 63,798.0，最优卖价 63,798.1"
+  - image: "/assets/images/software-screenshots/stocksharp/terminal-price-levels.webp"
+    preview: "/assets/images/software-screenshots/stocksharp/terminal-price-levels-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/terminal/user_interface/components/chart"
+    width: 1026
+    height: 619
+    caption:
+      en: "BTCUSDT price zone and horizontal level at 57,780.8036"
+      ru: "Ценовая зона на графике BTCUSDT и горизонтальный уровень 57 780,8036"
+      zh: "BTCUSDT 图上的价格区间与 57,780.8036 水平线"
 
 stocksharp_js_charts:
   - image: "/assets/images/software-screenshots/stocksharp_js_charts/candlesticks-and-indicators.png"
@@ -847,26 +847,35 @@ stocksharp_api:
       en: "Debugging a StockSharp C# moving-average strategy in Visual Studio"
       ru: "Отладка C#-стратегии на средних с использованием StockSharp в Visual Studio"
       zh: "在 Visual Studio 中调试使用 StockSharp 的 C# 均线策略"
-  - image: "/assets/images/software-screenshots/stocksharp_api/shell-backtest-workspace.webp"
-    preview: "/assets/images/software-screenshots/stocksharp_api/shell-backtest-workspace-preview.webp"
-    source: "https://doc.stocksharp.com/en/topics/shell"
-    width: 1282
-    height: 801
+  - image: "/assets/images/software-screenshots/stocksharp_api/equity-universe-replay.webp"
+    preview: "/assets/images/software-screenshots/stocksharp_api/equity-universe-replay-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/api/market_data_storage/api"
+    width: 656
+    height: 354
     caption:
-      en: "An SMA strategy backtest in StockSharp Shell, the open-source C# application built on the API"
-      ru: "Бэктест SMA в StockSharp Shell — открытом C#-приложении на базе API"
-      zh: "StockSharp Shell 中的 SMA 回测；Shell 是基于该 API 的开源 C# 应用"
+      en: "Synthetic equity replay. B contributes −28% on D2. Cumulative returns are −7.5756% with the historical universe and +2.5074% with survivors only"
+      ru: "Синтетические свечи. Итог по историческому составу −7,5756%, по выжившим бумагам +2,5074%"
+      zh: "合成日线回放。历史名单的累计收益为 −7.5756%，只选存续股票则为 +2.5074%"
+  - image: "/assets/images/software-screenshots/stocksharp_api/simulated-order-fills.webp"
+    preview: "/assets/images/software-screenshots/stocksharp_api/simulated-order-fills-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/api/testing/historical_data"
+    width: 656
+    height: 286
+    caption:
+      en: "Simulated 100-unit buy order. Fills of 40 and 60 leave a position of 100 and no remaining order volume"
+      ru: "Эмуляция покупки 100 единиц. Два исполнения на 40 и 60. Итоговая позиция 100, остаток заявки 0"
+      zh: "模拟买入 100 单位的订单。两次成交分别为 40 和 60，最终头寸 100，订单余量为 0"
 
 stocksharp_runner:
-  - image: "/assets/images/software-screenshots/stocksharp_api/visual-studio-strategy.webp"
-    preview: "/assets/images/software-screenshots/stocksharp_api/visual-studio-strategy-preview.webp"
-    source: "https://doc.stocksharp.com/en/topics/runner/integration_with_visual_studio"
-    width: 1440
-    height: 860
+  - image: "/assets/images/software-screenshots/stocksharp_runner/local-backtest-report.webp"
+    preview: "/assets/images/software-screenshots/stocksharp_runner/local-backtest-report-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/runner/command_line"
+    width: 656
+    height: 354
     caption:
-      en: "A C# strategy executed by StockSharp Runner, stopped at a breakpoint in Visual Studio"
-      ru: "Отладка в Visual Studio стратегии C#, запущенной через StockSharp Runner"
-      zh: "由 StockSharp Runner 运行的 C# 策略在 Visual Studio 断点处暂停"
+      en: "Local backtest on synthetic one-minute bars. The JSON report contains two orders and two trades"
+      ru: "Локальный бэктест на синтетических минутных свечах. В JSON-отчёте две заявки и две сделки"
+      zh: "Runner 在本地合成的一分钟蜡烛上完成回测。生成的 JSON 报告包含两笔订单和两笔成交"
 
 backtestingpy:
   - image: "/assets/images/software-screenshots/backtestingpy/moving-average-backtest.webp"

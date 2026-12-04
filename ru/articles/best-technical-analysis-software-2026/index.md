@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 4}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
+software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 4}]
 ---
 
 В 09:45 вам приходит уведомление. Открываете график, а свеча уже закрылась ниже уровня. На таком случае удобно сравнить программы для [технического анализа](../../pedia/t/technical_analysis.md). Особенно если уровень пришёл со [старшего таймфрейма](../../pedia/m/multi_timeframe_analysis.md).
@@ -60,19 +60,16 @@ StockCharts объединяет оформление графиков, спис
 
 ### StockSharp Terminal
 
-StockSharp Terminal объединяет график, список инструментов, стакан и торговые панели. Это удобно, когда уровень на графике надо сразу сверить с подключённой площадкой.
+На пятиминутном графике BTCUSDT синий прямоугольник отмечает ценовую зону, а горизонтальная линия задаёт конкретный уровень для проверки следующих свечей.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
-{% assign product_screenshot = page.editorial_screenshots[4] %}
-{% include software_screenshot.html screenshot=product_screenshot %}
+**Преимущества.** Можно отметить зону и точную цену на одном графике, а затем проследить реакцию цены в течение сессии.
 
-**Преимущества.** Лента и стакан рядом с графиком помогают понять, откуда взялась цена. Проверка отличает закрытие свечи от изменения лучшей котировки.
+**Ограничения.** Для проверки в другой программе запишите тикер, таймфрейм и сам уровень отдельно от графика.
 
-**Ограничения.** Покрытие инструментов и глубина стакана зависят от коннектора и доступа к данным. С несколькими источниками перепроверьте символ в каждой панели.
-
-**Пример.** Откройте один спотовый или демонстрационный инструмент. Выберите точный момент и отдельно сверьте цену графика и лучшую котировку из того же потока. [Документация](https://doc.stocksharp.com/en/topics/terminal/quick_start)
+**Пример.** Отметьте уровень 57 780,8036. Найдите свечу, которая ушла ниже уровня и закрылась выше него, и сравните её минимум с ценой закрытия. [Документация по графику](https://doc.stocksharp.com/en/topics/terminal/user_interface/components/chart)
 
 ## TradingView для собственных индикаторов и уведомлений
 

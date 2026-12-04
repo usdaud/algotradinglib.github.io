@@ -53,16 +53,16 @@ Moonshot uses pandas-shaped price and signal data in QuantRocket. Inspect the da
 
 ### StockSharp API
 
-StockSharp API gives a .NET application connectors, a strategy runtime and historical emulation. The library exposes execution events so a C# application can keep its own order and position ledger.
+A C# application can read locally stored equity bars through StockSharp API. In this replay we load eight synthetic bars for A, B and C and apply a separate eligibility list for each session.
 
 {% assign product_screenshot = page.editorial_screenshots[2] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
-**Strengths.** You control how the application consumes fills, records identifiers and recovers state. The historical test can use data gathered and stored for the same application.
+**Strengths.** You can inspect each stored bar and reproduce the inputs used on the day a stock left the universe.
 
-**Limitations.** The integration owns symbol mapping, historical storage, execution assumptions and restart logic. Budget time to verify both the chosen connector and the account behavior.
+**Limitations.** Your research code still needs the date each stock was eligible and a policy for splits, dividends and removals.
 
-**Try it.** On one instrument, segment an accepted order into two fills and compare the running position with the broker's statement. Repeat the setup on recorded input before changing connectors. [Documentation](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
+**Try it.** Keep B in the D2 calculation so its −28% return is included, then remove it from D3. The right-hand column uses only A and C on every date. [Storage documentation](https://doc.stocksharp.com/en/topics/api/market_data_storage/api)
 
 ## Check a delisting day before comparing speed
 

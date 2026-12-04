@@ -53,16 +53,16 @@ Moonshot 在 QuantRocket 中以 pandas 矩阵处理价格和信号。计算权�
 
 ### StockSharp API
 
-StockSharp API 为 .NET 应用提供连接器、策略和历史模拟。C# 应用可以接收成交事件，维护自己的订单及仓位记录。
+C# 应用可通过 StockSharp API 读取本地股票蜡烛。本次回放读取了 A、B、C 的八根合成蜡烛，并单独为每个交易日提供入选名单。
 
 {% assign product_screenshot = page.editorial_screenshots[2] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
-**优点。** 可控制成交处理、标识与恢复方式，并使用同一应用收集的记录回测。
+**优点。** 可检查每根已存蜡烛，并复现股票移出名单当天的计算输入。
 
-**局限。** 标的映射、数据存储、成交假设和重启逻辑都需要集成方验证。
+**局限。** 研究代码仍需定义每只股票的入选日期，以及拆股、分红和移出名单的处理规则。
 
-**动手试试。** 拆解一笔分两次成交的订单，核对每次成交后的仓位，再用历史记录重复检查。 [官方文档](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
+**动手试试。** 在 D2 保留 B 以计入其 −28% 收益，从 D3 起移除 B。最右列始终只使用 A 和 C。 [存储文档](https://doc.stocksharp.com/en/topics/api/market_data_storage/api)
 
 ## 扩大实验前先核对一个退市日
 

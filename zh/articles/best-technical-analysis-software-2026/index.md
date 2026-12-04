@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 4}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
+software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 4}]
 ---
 
 09:45 收到提醒，打开图表时，K 线已经收回到水平线下。用这个场景试用[技术分析（英文）](../../../en/pedia/t/technical_analysis.md)工具很直观。若水平线来自[更高周期（英文）](../../../en/pedia/m/multi_timeframe_analysis.md)，还要核对它何时才真正确定。
@@ -60,19 +60,16 @@ StockCharts 提供图表样式、ChartLists 和保存的筛选规则，适合每
 
 ### StockSharp Terminal
 
-StockSharp Terminal 把行情图、标的、深度和交易面板放到桌面工作区。查看位置时可直接对照当前接入市场。
+在这张 BTCUSDT 五分钟图上，蓝色矩形标出价格区间，水平线标出一个供后续蜡烛核对的价位。
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
-{% assign product_screenshot = page.editorial_screenshots[4] %}
-{% include software_screenshot.html screenshot=product_screenshot %}
+**优点。** 可在同一图表上标记区间和精确价位，再观察价格在交易时段内如何反应。
 
-**优点。** 图表旁的订单簿和成交便于区分一根 K 线的收盘与最优报价变动。
+**局限。** 需要在另一个平台复核时，请另外记录标的、周期和价位。
 
-**局限。** 标的覆盖及深度取决于连接器和数据权限；同时接入多个来源时要核对面板上的代码。
-
-**动手试试。** 选择一个现货或模拟标的，在同一个时点分别核对图表价格和提供商的最优报价。 [官方文档](https://doc.stocksharp.com/en/topics/terminal/quick_start)
+**动手试试。** 标出 57,780.8036，找一根跌破该价位后收回其上的蜡烛，再比较最低价与收盘价。 [图表文档](https://doc.stocksharp.com/en/topics/terminal/user_interface/components/chart)
 
 ## TradingView 适合编写指标和配置提醒
 
