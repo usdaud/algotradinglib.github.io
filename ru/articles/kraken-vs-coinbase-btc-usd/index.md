@@ -9,6 +9,7 @@ topic: platforms
 editorial_order: 2
 reviewed: "2026-12-03"
 worked_example: {"title": "Как объём покупки меняет сравнение", "columns": ["Покупка (BTC)", "VWAP A", "Цена A (б. п.)", "Остаток A (BTC)", "VWAP B", "Цена B (б. п.)", "Остаток B (BTC)"], "chart": [2, 5], "chart_title": "Издержки относительно 60 000 USD до комиссии", "chart_type": "line"}
+software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}]
 ---
 
 Откройте оба [стакана BTC/USD](../../pedia/o/order_book.md) в один момент. Даже площадка с меньшим [спредом](../../pedia/b/bid-ask_spread.md) может оказаться дороже, если заявка забирает несколько ценовых уровней. Пройдите по стакану на нужный вам объём.
@@ -20,6 +21,34 @@ worked_example: {"title": "Как объём покупки меняет сра�
 | Пара в запросе | `XBTUSD` | `BTC-USD` |
 | Стакан | Цена и количество в строках `asks` и `bids` | Объекты с `price` и `size` внутри `pricebook` |
 | Пример запроса | [Kraken Depth](https://api.kraken.com/0/public/Depth?pair=XBTUSD&count=5) | [Coinbase Product Book](https://api.coinbase.com/api/v3/brokerage/market/product_book?product_id=BTC-USD&limit=5) |
+
+## Как работают платформы на практике
+
+### Kraken Pro
+
+Kraken Pro — терминал с графиком, лентой и стаканом. Через публичный API можно записать тот же рынок в воспроизводимом виде.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Стакан и сделки видно вместе. Из документации можно узнать точные обозначения пар и структуру ответа.
+
+**Ограничения.** У конкретной пары надо проверить тариф, регион, точность и границы истории API. Лучшая цена на малом объёме мало говорит о средней цене крупной заявки.
+
+**Пример.** Откройте BTC/USD, снимите bid, ask и объёмы вместе с более глубокими уровнями для условных 0,1 BTC. Зафиксируйте время и отдельно посчитайте средневзвешенную цену. [Документация](https://support.kraken.com/articles/kraken-pro-trading-interface-guide)
+
+### Coinbase Advanced
+
+В Coinbase Advanced доступны график, заявки, стакан и история сделок для подходящего счёта. Можно разобраться в конкретном рынке с расчётами в USD и видеть тикет рядом с графиком.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Лестница и лента отделяют видимую ликвидность от прошедших сделок. Проверку публичных данных можно проводить отдельно от заявки.
+
+**Ограничения.** Комиссии и функции зависят от аккаунта и доступности в регионе. Песочница Advanced Trade возвращает ограниченные тестовые ответы и не воспроизводит живую очередь.
+
+**Пример.** Сохраните стакан BTC-USD в ту же минуту, что и на другой бирже. Сравните размеры на лучшем и следующих уровнях, затем запишите комиссию счёта для условной сделки. [Документация](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/dashboard-overview)
 
 ## Сравни одну условную заявку
 

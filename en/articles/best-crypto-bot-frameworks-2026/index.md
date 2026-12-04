@@ -23,13 +23,52 @@ Choose a bot framework by which event changes the next decision. A completed can
 
 [Freqtrade backtesting](https://www.freqtrade.io/en/stable/backtesting/) · [Hummingbot controllers](https://hummingbot.org/strategies/v2-strategies/controllers/) · [Hummingbot paper mode](https://hummingbot.org/client/global-configs/paper-trade/) · [NautilusTrader event inputs](https://nautilustrader.io/docs/latest/concepts/backtesting/data-and-venues/)
 
+## Practical walkthroughs
+
+### Freqtrade
+
+Freqtrade is a self-hosted crypto bot whose strategies usually start from candles, pair lists and exit rules. Historical tests and dry runs cover different parts of the same workflow.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** The backtest export, persistent trade records and dry-run logs provide several checkpoints before an exchange account is involved.
+
+**Limitations.** The owner is responsible for the runtime and data. Candle assumptions leave queue position ambiguous, and every exchange still has its own order rules and precision.
+
+**Try it.** Run one pair and a documented timeframe. Pick a trade close to a candle's high or low, compare the exported price with the assumed exit rule, and look for that decision in a later dry-run log. [Documentation](https://www.freqtrade.io/en/stable/backtesting/)
+
+### Hummingbot
+
+Hummingbot supplies connectors and strategy components for exchange-driven bots. Market making exposes its workflow clearly because the bot must maintain working orders, refresh quotes and track inventory together.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** The connector and controller split helps isolate an inventory rule from exchange details. A quote log tells you which side moved and why.
+
+**Limitations.** Connector capabilities vary by venue. A paper run can reveal state errors while saying little about queue priority, adverse selection or on-chain transaction delays.
+
+**Try it.** Simulate a bid fill while an ask is still working. Follow the new inventory through the next refresh and check how the controller reprices, cancels or keeps that ask. [Documentation](https://hummingbot.org/strategies/v2-strategies/controllers/)
+
+### NautilusTrader
+
+NautilusTrader runs strategies against timed market events and can replay feeds from a data catalog. Pick it when a strategy's behavior depends on the difference between a quote, a trade and a book update.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** A detailed event stream supports tests of order lifetime and fill behavior that a single closing price cannot express. Engine, clock and execution inputs can be controlled separately.
+
+**Limitations.** The result inherits the quality and ordering of the event dataset. Constructing a catalog and matching an adapter can take more work than loading a daily CSV.
+
+**Try it.** Replay the same instrument through a gap in your recorded feed. Log the final update before the gap, the next valid state and the first order the strategy is allowed to place. [Documentation](https://nautilustrader.io/docs/latest/concepts/backtesting/)
+
 ## Give the first trial a failure case
 
 A candle system should handle one delayed data refresh without submitting duplicate entries. A market-making trial should deliberately fill just one side. Verify what the bot does when the order price is stale and when its inventory approaches the allowed limit. In an event engine, replay one book gap and check that trading only resumes once the data is usable. Store the input and decision log before using profitability as a comparison.
 
 The dashboards below illustrate the products. Their displayed metrics are separate from the exercise.
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Stress-test the economics of a two-sided quote
 

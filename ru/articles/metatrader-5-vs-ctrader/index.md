@@ -8,12 +8,10 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 4
 reviewed: "2026-12-03"
-software_screens: [{"key": "metatrader5", "product": "MetaTrader 5"}, {"key": "ctrader", "product": "cTrader"}]
+software_screens: [{"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "ctrader", "product": "cTrader"}]
 ---
 
 Для стратегии на [форексе](../../pedia/f/foreign_exchange.md) положите рядом два отчёта тестера и одну строку из выписки брокера. Сверьте её время, объём и расходы. С этих трёх полей удобно начать сравнение [бэктестов](../../pedia/b/backtesting.md).
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 В MetaTrader 5 советники пишут на MQL5. Для cBots в cTrader доступны серверные тики, свечи и тестирование на минутных данных из CSV. Начни с брокера и инструмента, затем сравни режимы данных и исполнения. [Тестер MetaTrader 5](https://www.metatrader5.com/en/terminal/help/algotrading/testing) · [Настройки тестирования cTrader](https://help.ctrader.com/ctrader-algo/backtesting-and-optimizing-cbots/)
 
@@ -23,6 +21,34 @@ software_screens: [{"key": "metatrader5", "product": "MetaTrader 5"}, {"key": "c
 | История | Сервер брокера, имя символа, период и режим тиков или свечей |
 | Количество и расходы | Единицы на лот, минимум объёма, спред, комиссии и перенос позиции |
 | Исполнение | Время заявки, доступная сторона bid/ask и условия закрытия в конце теста |
+
+## Как работают платформы на практике
+
+### MetaTrader 5
+
+Тестер MetaTrader 5 запускает советника на символе брокера с выбранным режимом истории. На результат влияют данные сервера и режим учёта позиции.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Удобно прогонять готовый EA в тестере и затем сравнивать его с демосчётом того же брокера. История реальных тиков помогает заметить эффекты, скрытые дневными свечами.
+
+**Ограничения.** У двух серверов могут различаться названия символов, минимальные объёмы и режим счёта. Смена источника тиков меняет последовательность сделок.
+
+**Пример.** Возьмите EUR/USD у нужного брокера. Проверьте шаг лота и одну сделку, на которую повлияло изменение спреда. Сохраните режим тестера и время исполнения. [Документация](https://www.metatrader5.com/en/terminal/help/algotrading/testing)
+
+### cTrader
+
+cTrader Algo связывает cBot с терминалом, счётом брокера и его правилами для символов. На пробном запуске можно одновременно видеть котировки и события заявок.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** На демосчёте удобно проверить, принимает ли брокер нужный тип заявки и объём. Журнал cBot помогает объяснить цифры из отчёта тестера.
+
+**Ограничения.** У брокеров различаются торговые часы и перевод лотов в единицы. Для запуска в облаке отдельно проверьте зависимости и работу с локальными файлами.
+
+**Пример.** Выставьте одну тестовую заявку нужного размера и выгрузите исполнение. Сверьте объём в единицах инструмента и позицию после отмены или перезапуска. [Документация](https://help.ctrader.com/ctrader-algo/how-tos/cbots/backtest-a-trading-bot/)
 
 ## Быстрая проверка одинакового результата
 

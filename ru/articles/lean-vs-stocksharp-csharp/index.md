@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 5
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect"}, {"key": "stocksharp", "product": "StockSharp Designer"}]
+software_screens: [{"key": "lean_cli", "product": "LEAN CLI"}, {"key": "stocksharp_api", "product": "StockSharp API"}]
 ---
 
 Сравните обе [платформы алготрейдинга](../../pedia/a/algorithmic_trading_platforms.md) на одной стратегии на C# и заявке, которая исполняется частями. Сверка [состояния ордера](../../pedia/o/order_management_systems_%28oms%29.md) покажет объём, комиссии и итоговую позицию, даже если события у платформ выглядят по-разному.
@@ -23,13 +23,39 @@ software_screens: [{"key": "quantconnect", "product": "QuantConnect"}, {"key": "
 
 [События заявок в LEAN](https://www.quantconnect.com/docs/v2/writing-algorithms/trading-and-orders/order-events) · [Режимы корректировки LEAN](https://www.quantconnect.com/docs/v2/writing-algorithms/universes/settings) · [Коннекторы StockSharp](https://doc.stocksharp.com/en/topics/api/connectors) · [Эмуляция на истории](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
 
+## Как работать с каждой программой
+
+### LEAN CLI
+
+LEAN CLI запускает проект LEAN на вашей машине через Docker. Это вариант, когда нужно хранить результаты рядом с версией проекта и повторять прогон без изменения окружения.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Версию образа можно зафиксировать и проверить выходные файлы на двух машинах. Отдельно видно, какой набор данных использован и куда попал отчёт.
+
+**Ограничения.** Понадобятся рабочий Docker, место на диске и источник данных. Настройки брокера и права на данные при переносе надо сверить.
+
+**Пример.** Прогоните один инструмент в фиксированном образе, затем повторите в чистой папке на тех же данных. Сначала сравните первое исполнение и комиссии. [Документация](https://www.quantconnect.com/docs/v2/lean-cli/api-reference/lean-backtest)
+
+### StockSharp API
+
+StockSharp API предоставляет .NET-приложению коннекторы, запуск стратегии и эмуляцию на истории. В C# можно получать события исполнения и вести свой журнал заявок и позиций.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Приложение задаёт, как учитывать сделки, хранить идентификаторы и восстанавливать состояние. В историческом тесте можно использовать данные, собранные для той же системы.
+
+**Ограничения.** Сопоставление символов, хранилище истории, правила исполнения и перезапуск остаются частью интеграции. Проверьте выбранный коннектор и поведение счёта.
+
+**Пример.** На одном инструменте разберите заявку с двумя исполнениями. Сверьте промежуточную позицию с выпиской и повторите эту проверку на записи потока. [Документация](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
+
 ## Сохраните единицы измерения до конвертации
 
 В эталонный журнал входят ID сделки и заявки, время площадки и получения, объём со знаком, цена, сумма и валюта комиссии. Храните исходный символ и его внутреннее соответствие. Если комиссия списывается в BTC, она сразу уменьшает количество BTC, доступное для продажи. Для отчёта можно пересчитать комиссию в доллары, а для портфеля нужно сохранить списание в BTC. Используйте десятичные числа для расчёта комиссий и шага лота.
 
 На выбранном коннекторе прогоните одну сделку в тестовой среде или воспроизведите сохранённые события. Сведите журнал каждого движка к одним и тем же полям. Прежде чем сравнивать итоги, проверьте остаток позиции после каждой операции.
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Сверяем один расчёт в Python и C#
 

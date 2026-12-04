@@ -39,3 +39,21 @@ Replay the same four synthetic trades. The third rule allocates 3% of the equity
 The adaptive path ends at 1,006 with 4.12% maximum drawdown. Five fixed units end at 1,010 with 4.41%, and ten end at 1,020 with 8.65%. The smaller adaptive position reduces the loss on the third trade and earns less on the fourth. Compare paths and final outcomes to see both effects of the size change.
 
 This input assumes the stop distance describes per-unit risk for sizing. It does not cap real execution losses. When adapting the calculation, account for contract multipliers, fractional lot steps and potential gaps through the stop.
+
+## A $100 risk budget can produce two valid sizes
+
+Suppose a hypothetical $10,000 account budgets 1% for an idea. An entry at 50 and a modeled stop at 48 give two dollars of price risk per unit. The simplest size is 50 units. If expected round-trip costs are $0.20 per unit, dividing 100 by 2.20 yields 45 whole units. A separate cap of $2,000 notional would allow only 40. The final size follows the most restrictive applicable constraint.
+
+Now add a gap through the stop. If the first available exit is 46, the realized price loss on 40 units is $160 before costs, even though the planned price risk was $80. Carry the agreed stop price and actual modeled exit price into each trade record. Inspect realized loss distributions beside the planned risk budgets.
+
+### Revisit a cluster of correlated trades
+
+Size three separate positions with similar drivers and arrange a day when all three move against the account. Each may satisfy its individual cap while the combined risk is too concentrated for the strategy's rule. A useful test records each instrument's lot step, currency, maximum exposure and outstanding order reservations. Recalculate available buying power when a pending order is cancelled or partially fills.
+
+Compare fixed-unit and variable sizing using the same signals and fills. The fixed policy makes the contribution of the signal easier to see. A volatility-based size can even out typical losses and lower participation during large moves. Review the periods where sizes differ most before attributing a better equity line to the signal itself.
+
+## Freeze the size when the decision is made
+
+A signal formed at the close has access to yesterday's and today's finished information. If your simulation calculates quantity with tomorrow's open, the size sneaks future prices into the decision unless the strategy really waits for that quote. Write down the decision time, available capital and assumed entry reference. After the open, a venue-side sizing rule may need to reject or reduce an order when available cash has changed.
+
+Add one instrument with a contract multiplier and one with fractional lots. Use the tick's cash value for the contract and the declared lot precision for the fractional position. A per-unit stop distance and a per-contract cash risk are different inputs. Verify the first two quantities from the ledger before comparing results.

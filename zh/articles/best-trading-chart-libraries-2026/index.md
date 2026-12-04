@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 4
 reviewed: "2026-12-03"
-software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "scichart", "product": "SciChart", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
+software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "plotly_js", "product": "Plotly.js"}, {"key": "scichart", "product": "SciChart JS", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
 ---
 
 回看旧的[蜡烛图](../../pedia/c/%E8%9C%A1%E7%83%9B%E5%9B%BE.md)时，让图表继续接收实时更新。先看视窗能否停留在当前区域，再核对行情源怎样划分[交易时段（英文）](../../../en/pedia/t/trading_session.md)。
@@ -24,6 +24,60 @@ software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"
 
 [Lightweight Charts 序列 API](https://tradingview.github.io/lightweight-charts/docs/api/interfaces/ISeriesApi) · [Plotly K 线参考](https://plotly.com/javascript/reference/candlestick/) · [SciChart 金融图表](https://www.scichart.com/documentation/js/current/financial-charts/overview/) · [JS-Charts 源码和示例](https://github.com/StockSharp/JS-Charts)
 
+## 各软件的实际用法
+
+### Lightweight Charts
+
+Lightweight Charts 是面向浏览器的轻量金融绘图库，提供序列、十字光标和时间轴。价格由应用自己的接口供给，周围界面由应用管理。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 蜡烛、成交量、叠加线都有直接的初始化和增量更新操作。
+
+**局限。** 指标计算、数据规范化与特殊叠加层仍需自行处理。重复或乱序时间戳是常见接入问题。
+
+**动手试试。** 先载入一天的分钟蜡烛，用相同时间反复更新最后一根，再追加一分钟。重连时重放上一条行情，图上仍应只有对应的一根蜡烛。 [官方文档](https://tradingview.github.io/lightweight-charts/docs)
+
+### Plotly.js
+
+Plotly.js 是带金融序列的通用交互绘图库。蜡烛图如果要与分布图、散点或其他图放进同一研究报告，它很合适。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 不同图形共用坐标轴、提示信息及导出接口。研究笔记本和网页可以复用同一份数据。
+
+**局限。** 大批量逐笔流和高频重绘必须实测，交易所特有的更新与交互也需要应用自己处理。
+
+**动手试试。** 上面画蜡烛与 10 根均线，下面画执行滑点。缩放到某个上午，确认上下两个面板保持相同的时间范围。 [官方文档](https://plotly.com/javascript/candlestick-charts/)
+
+### SciChart JS
+
+SciChart JS 为网页提供高性能绘图区域和金融序列。大量数据加上多幅联动图，更容易看出它是否适合你的应用。
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 可利用高吞吐渲染与交互组件，无需独立编写 canvas 绘制器。多个图层能协调交互。
+
+**局限。** 要考虑授权与初始化方式。浏览器内存、数据搬运和用户设备仍可能限制体验。
+
+**动手试试。** 打开两幅联动图，分别放蜡烛和高频成交。在需要支持的最慢设备记录加载、平移响应及内存。 [官方文档](https://www.scichart.com/documentation/js/current/)
+
+### StockSharp JS-Charts
+
+StockSharp JS-Charts 提供蜡烛、指标和交易标记，适合把行情与策略结果放在同一条时间轴上。
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 示例包含金融叠加层和委托价位，可以在原型中把实际交易事件画在价格旁。
+
+**局限。** 行情、时间戳以及成交和标记的映射由应用决定。计划定制前可先核对项目的接入示例。
+
+**动手试试。** 画一条均线，再标出模拟订单的提交、部分成交和完成。缩放至整场，再回到成交附近，确认标记始终与对应时点对齐。 [官方文档](https://github.com/StockSharp/JS-Charts)
+
 ## 为所有原型使用相同的验收步骤
 
 1. 发送一根收盘 K 线，再发送相同时间戳的纠正记录。数据源说明是替换时，只保留一根。
@@ -34,8 +88,6 @@ software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"
 可在这个图表中调整均线周期。
 
 {% include indicator_chart.html id="SmaEmaComparison" %}
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## 先计算指标，再截取可视窗口
 

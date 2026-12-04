@@ -33,3 +33,15 @@ The fixture finds the original fill via the stored client ID, and the ledger end
 [Download the Python check](../../../assets/downloads/editorial/prevent-duplicate-orders.py)
 
 The in-memory database stands in for a durable database on restart. Production recovery should inspect both `submitting` and `unknown` after a crash. A status query that returns no match can itself be delayed. Only schedule another submission when the documented venue policy and reconciliation provide enough evidence to do so.
+
+## Start with the strategy's intent
+
+One signal to buy one unit should have one stable local record. Store that intent before the first send with the instrument, side, size and time window, along with the client order identifier where the venue accepts one. An HTTP timeout leaves the outcome unknown. The strategy can query the order status or recent executions using the supported identity. A second send with a new identifier turns the same economic decision into a possible second position.
+
+Compare two timeouts that look identical in the application. In the first, the request never reached the broker. In the second, the broker accepted and filled it but the response was interrupted. The visible input to a retry routine is initially the same. Use the permitted order lookup and recent fills to reconcile. If the venue documents weaker identity guarantees or delayed visibility, keep the order unresolved until the policy's confirmation conditions are met.
+
+### Restart while the result is unknown
+
+Stop the process after storing a sent intent and before reading the acknowledgement. On restart, load unresolved intents before new decisions for that instrument. Refresh the order and positions from the venue, then verify that a completed fill produces one position change and one commission entry. Include a case where status is still missing but an execution catches up first.
+
+An explicit cancel-and-replace is another intent with a reference to the original. Changing price or size should follow that flow and preserve the link between the requests. A well-kept record can distinguish a deliberate replacement from a network retry when you need to explain a pair of apparently similar orders.

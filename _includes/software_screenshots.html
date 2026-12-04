@@ -2,17 +2,7 @@
   <h2 id="software-screenshots-title">{{ page.locale.interface.screenshots }}</h2>
   <div class="screenshot-grid">
     {% for screenshot in include.screenshots %}
-      {% assign caption = screenshot.caption[page.lang] | default: screenshot.caption.en %}
-      {% assign image_url = screenshot.image | relative_url %}
-      <figure>
-        <a class="screenshot-image" href="{{ image_url | escape }}" target="_blank" rel="noopener noreferrer">
-          {% include software_thumbnail.html screenshot=screenshot %}
-        </a>
-        <figcaption>
-          <span>{% if screenshot.product %}<strong>{{ screenshot.product | escape }}</strong> · {% endif %}{{ caption | escape }}</span>
-          <a href="{{ screenshot.source | escape }}" target="_blank" rel="noopener noreferrer">{{ page.locale.interface.screenshot_source }}</a>
-        </figcaption>
-      </figure>
+      {% include software_screenshot.html screenshot=screenshot %}
     {% endfor %}
   </div>
 </section>

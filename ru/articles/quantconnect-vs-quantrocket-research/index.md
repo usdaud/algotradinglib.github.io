@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 12
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "quantrocket", "product": "QuantRocket"}]
+software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "quantrocket", "product": "QuantRocket / Moonshot"}, {"key": "stocksharp_api", "product": "StockSharp API"}]
 ---
 
 Сегодняшний поиск уже не находит бумагу, которая в день падения была в портфеле. Так [ошибка выжившего](../../pedia/s/survivorship_bias.md) меняет результат исследования. Запишите даты появления каждого списка, чтобы обнаружить [утечку будущих данных](../../pedia/l/look-ahead_bias.md).
@@ -23,11 +23,50 @@ software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1
 
 [Настройки вселенной QuantConnect](https://www.quantconnect.com/docs/v2/writing-algorithms/universes/settings) · [Фундаментальный отбор QuantConnect](https://www.quantconnect.com/docs/v2/writing-algorithms/universes/equity/fundamental-universes) · [Работа с Moonshot](https://www.quantrocket.com/docs/#moonshot) · [Бэктест StockSharp](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
 
+## Как работать с каждой программой
+
+### QuantConnect
+
+QuantConnect выводит проект LEAN в браузер. В нём можно открыть результат бэктеста и пройти от изменения капитала к конкретным сделкам.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Ордеры, журналы и кривая капитала лежат рядом. Другому участнику проще открыть тот же проект и перепроверить спорную сделку.
+
+**Ограничения.** Для повторения результата надо сохранить источник и доступность данных, правила отбора бумаг, корректировку цен и модель брокера. Настройки облачного и локального запусков должны совпасть.
+
+**Пример.** Возьмите акцию со сплитом внутри выборки. Сравните число бумаг и деньги до и после события, затем сверьте комиссию по журналу заявок. [Документация](https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/results)
+
+### QuantRocket / Moonshot
+
+Moonshot использует в QuantRocket матрицы цен и сигналов на pandas. Перед расчётом весов удобно сверить оси дат и бумаг.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Матричные операции помогают сравнить один фактор на большом списке и найти первую дату, на которой фильтр изменил портфель.
+
+**Ограничения.** За соединение таблиц, корректировку цен и момент принятия решения отвечает исследователь. Сегодняшний список символов может незаметно изменить прошлое.
+
+**Пример.** Соберите список из трёх бумаг, одна из которых выбывает на третий день. Сохраните её убыток за предыдущий день и строку весов в момент исключения. [Документация](https://www.quantrocket.com/docs/#moonshot)
+
+### StockSharp API
+
+StockSharp API предоставляет .NET-приложению коннекторы, запуск стратегии и эмуляцию на истории. В C# можно получать события исполнения и вести свой журнал заявок и позиций.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Приложение задаёт, как учитывать сделки, хранить идентификаторы и восстанавливать состояние. В историческом тесте можно использовать данные, собранные для той же системы.
+
+**Ограничения.** Сопоставление символов, хранилище истории, правила исполнения и перезапуск остаются частью интеграции. Проверьте выбранный коннектор и поведение счёта.
+
+**Пример.** На одном инструменте разберите заявку с двумя исполнениями. Сверьте промежуточную позицию с выпиской и повторите эту проверку на записи потока. [Документация](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
+
 ## Проверьте день ухода бумаги из выборки
 
 На небольшом наборе запишите право включения каждой акции на начало периода. Если в этот момент портфель держит бумагу, учтите её последнюю доходность, даже если завтра она выбывает. Сохраните количество записей, стабильные ID, время допуска и правило обработки пропавшей последней цены. В каждой реализации сравните результат для исторического состава и для списка сегодняшних тикеров.
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Ребалансируем две вселенные на одинаковых датах
 

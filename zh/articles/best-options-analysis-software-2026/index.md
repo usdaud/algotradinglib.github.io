@@ -8,13 +8,67 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 15
 reviewed: "2026-12-03"
-software_screens: [{"key":"thinkorswim","product":"thinkorswim","index":1},{"key":"tastytrade","product":"tastytrade"},{"key":"livevol","product":"Cboe LiveVol"}]
 worked_example: {"title": "一组 100/110 看涨价差的到期收益", "columns": ["到期标的价，USD", "多头内在价值，USD", "空头负债，USD", "开仓净支出，USD", "净盈亏，USD"], "chart": [4], "chart_title": "不同到期价格对应的净盈亏", "chart_type": "line"}
+software_screens: [{"key": "optionstrat", "product": "OptionStrat"}, {"key": "thinkorswim", "product": "thinkorswim Analyze", "index": 1}, {"key": "tastytrade", "product": "tastytrade"}, {"key": "livevol", "product": "Cboe LiveVol"}]
 ---
 
 用同一个[看涨价差（英文）](../../../en/pedia/b/bull_call_spread.md)逐一试用平台。到期收益有清晰的形状。把分析日期往前移几天，再观察[隐含波动率（英文）](../../../en/pedia/i/implied_volatility_%28iv%29.md)如何改变估值。
 
 OptionStrat 便于直观搭建价差并查看到期曲线。thinkorswim 与 tastytrade 可以结合平台上的其他数据检查风险情景。Cboe LiveVol 则适合从波动率、成交与报价入手研究期权。
+
+## 各软件的实际用法
+
+### OptionStrat
+
+OptionStrat 是网页期权构造器，可边改行权价、到期日和价格边读收益曲线，很快看清结构实际持有哪些权利与义务。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 腿编辑和收益图会同时响应行权价变动，方便反复测情境。
+
+**局限。** 到期前要考虑报价时点和模型波动率，模型曲线无法给出整组腿按该值成交的成本。
+
+**动手试试。** 搭建假设净支出 2.00 美元的 100/105 认购价差，读出到期盈亏平衡点 102。再把估值日期向前移动，观察标的仍在 102 时的模型价值。 [官方文档](https://optionstrat.com/build/bull-call-spread)
+
+### thinkorswim Analyze
+
+thinkorswim 的 Analyze 选项卡展示模拟或现有仓位的模型价值随标的和日期而变，Risk Profile 可在一个视图放入多条曲线。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 调整期权腿和估值日期可比较事件前后情境，价格切片则给出具体金额。
+
+**局限。** 希腊值、波动率与理论价格都受输入和定价模型影响。图形无法说明每条腿会何时、以什么盘口价差成交。
+
+**动手试试。** 输入假设垂直价差的两个行权价，日期设为到期前一周，在较低行权价处比较模型曲线与到期线。 [官方文档](https://toslc.thinkorswim.com/center/howToTos/thinkManual/Analyze/Risk-Profile)
+
+### tastytrade
+
+tastytrade 的分析模式和期权订单票据相邻，可以搭建多腿结构并检查收益曲线和各腿报价。
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 无需把腿与到期日重录到另一个应用，订单票据可区分组合估价和单腿报价。
+
+**局限。** 多腿订单显示的中间价只是参考。报价延迟、单腿价差和账户访问范围都会影响测试。
+
+**动手试试。** 搭建宽度为五点的假设认购价差，比较中间价净支出与买腿用 ask、卖腿用 bid 的净支出，在记录中注明采用哪种估价。 [官方文档](https://support.tastytrade.com/)
+
+### Cboe LiveVol
+
+Cboe LiveVol 用于查期权链、隐含波动率和历史市场活动，适合从行权价或历史差异开始分析。
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 查看各行权价的波动率和成交，有助于判断看似相近的到期日是否暴露于同样风险。
+
+**局限。** 数据历史、行情权限和产品版本决定可用视图。某个快照看起来流动性好，仍不足以估计多腿成交价。
+
+**动手试试。** 选择公开事件前后的两个到期日，在价内外程度相近的行权价比较隐含波动率，同时保存报价观察时间。 [官方文档](https://datashop.cboe.com/livevol-pro)
 
 ## 根据要看的数据选工具
 
@@ -40,8 +94,6 @@ OptionStrat 便于直观搭建价差并查看到期曲线。thinkorswim 与 tast
 ## Cboe LiveVol 用于核查市场输入
 
 LiveVol 提供期权市场分析，包括波动率和成交分析。使用同一时点的期权链，确认各行权价的最优买卖报价。某一腿若使用较早的报价，计算出的净支出可能对应两个不同的市场时刻。[Cboe LiveVol 平台](https://datashop.cboe.com/livevol-pro)
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## 看涨价差的收益在哪个价格封顶
 

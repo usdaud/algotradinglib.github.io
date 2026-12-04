@@ -8,11 +8,53 @@ author: gromo-zeka
 topic: backtesting
 editorial_order: 1
 reviewed: "2026-12-03"
+software_screens: [{"key": "backtrader", "product": "Backtrader"}, {"key": "backtestingpy", "product": "Backtesting.py"}, {"key": "vectorbt", "product": "vectorbt"}]
 ---
 
 比较期末余额前，先挑一笔[回测（英文）](../../../en/pedia/b/backtesting.md)订单，在三个引擎中对齐信号时间与[执行时间（英文）](../../../en/pedia/e/execution.md)。一根 K 线的偏差可能大于费用或数量取整的影响。
 
 先用结果可手算的小样本对齐实现，再比较引擎或策略。实验使用 12 根合成日线与 1,000 初始资金。最多持有一单位资产，每次成交按名义金额收取 0.10% 手续费，滑点为零，杠杆为一倍。
+
+## 各引擎如何处理同一任务
+
+### Backtrader
+
+Backtrader 在 Cerebro 中运行 Python 策略。接入行情、模拟经纪商和分析器后，策略通过蜡烛与订单回调处理事件。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 支持多个行情源，订单生命周期清晰，方便定位信号、受理和成交在哪一步分开。可以直接使用本地数据。
+
+**局限。** 需要核对行情同步与经纪商参数。旧示例可能依赖不同的连接器或 Python 环境，OHLC 无法提供一根蜡烛内的事件顺序。
+
+**动手试试。** 载入一份包含明显跳空的小 CSV，记录 `next` 与 `notify_order` 的时间和价格，再用订单通知核对跳空当天的成交。 [官方文档](https://www.backtrader.com/docu/quickstart/quickstart/)
+
+### Backtesting.py
+
+Backtesting.py 用 pandas 的 OHLC 表和一个简短的 `Strategy` 类运行策略，生成可交互的本地报告。只有一条价格序列、想逐笔查看信号时，可以从这里开始。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 策略、蜡烛图上的成交标记和净值曲线容易互相核对，首次试验无需搭建报表系统。
+
+**局限。** 默认市价单在下一根蜡烛的开盘价成交。只有蜡烛数据时，同一根蜡烛内多张订单的顺序和多资产执行都需要额外建模。
+
+**动手试试。** 在自带的 GOOG 样本上运行 10/30 均线交叉。找到第一笔入场，回看前一根蜡烛的交叉，核实成交用的是下一根开盘价。 [官方文档](https://kernc.github.io/backtesting.py/doc/backtesting/backtesting.html)
+
+### vectorbt
+
+vectorbt 用对齐的数组构造信号和投资组合，适合查看相邻参数或一组数据结构相近的标的。
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 通过广播一次评估参数网格，再下钻某一组的订单或净值。这样更容易识别孤立的高分配置。
+
+**局限。** 大型参数网格仍会消耗内存，也容易诱发过拟合。信号生效时点、共享现金及同根蜡烛内的订单优先次序都需要明确配置。
+
+**动手试试。** 用 8、10、12 三个快周期和 24、30、36 三个慢周期组成网格。从中间选一组，打开订单图并回到原始价格序列核对第一笔成交时间。 [官方文档](https://vectorbt.dev/getting-started/usage/)
 
 ## 统一信号与成交时点
 

@@ -9,6 +9,7 @@ topic: platforms
 editorial_order: 2
 reviewed: "2026-12-03"
 worked_example: {"title": "Size changes which ask side is cheaper", "columns": ["Buy (BTC)", "A VWAP", "A cost (bp)", "A unfilled BTC", "B VWAP", "B cost (bp)", "B unfilled BTC"], "chart": [2, 5], "chart_title": "Price cost relative to 60,000 USD, before fees", "chart_type": "line"}
+software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}]
 ---
 
 Open both BTC/USD [order books](../../pedia/o/order_book.md) at the same moment. The venue with the tighter [spread](../../pedia/b/bid-ask_spread.md) can still cost more once an order consumes several price levels. Walk through the depth with the size you would use.
@@ -20,6 +21,34 @@ The two spot markets use the same quote currency. That makes a same-time BTC/USD
 | Market ID | `XBTUSD` in the request | `BTC-USD` |
 | Book shape | Price and quantity in each row of `asks` and `bids` | `pricebook.asks` and `pricebook.bids` carry `price` and `size` |
 | Public request | [Kraken Depth](https://api.kraken.com/0/public/Depth?pair=XBTUSD&count=5) | [Coinbase Product Book](https://api.coinbase.com/api/v3/brokerage/market/product_book?product_id=BTC-USD&limit=5) |
+
+## What each platform looks like in use
+
+### Kraken Pro
+
+Kraken Pro provides a market workspace with charts, trade prints and an order book. The public market API gives a second view of the exchange data if you need to keep a reproducible record.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** It's practical to see the book and tape together and to tie changes to the exact pair. Kraken documents how its pair names and market data responses are represented.
+
+**Limitations.** Fee tier, region, precision rules and API history limits need checking for the exact pair. A top level for a small size says little about the average price of a larger order.
+
+**Try it.** Open BTC/USD, record top bid and ask along with their sizes, then snapshot enough further levels for a hypothetical 0.1 BTC. Note the timestamp and calculate the size-weighted average separately. [Documentation](https://support.kraken.com/articles/kraken-pro-trading-interface-guide)
+
+### Coinbase Advanced
+
+Coinbase Advanced exposes chart, orders, book and trade history on an eligible Coinbase account. It is a place to inspect an actual USD market and keep the chart and order ticket in context.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** The ladder and trade history help separate quoted liquidity from completed trades. The public market data and the order workflow can be evaluated independently.
+
+**Limitations.** Account tier and eligibility affect fees and features; verify the current spot product and jurisdiction. The Advanced Trade sandbox documents a limited set of mocked responses, which cannot reproduce a live queue.
+
+**Try it.** Take a timestamped BTC-USD book snapshot during the same minute as your other exchange. Compare top size and the next levels, then record the account fee assumption before comparing a hypothetical fill. [Documentation](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/dashboard-overview)
 
 ## Compare the same hypothetical order
 

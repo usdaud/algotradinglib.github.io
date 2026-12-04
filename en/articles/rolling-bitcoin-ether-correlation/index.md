@@ -33,3 +33,15 @@ In the 30-day window, the paired estimate is 0.9402 and falls to −0.1991 with 
 Use the deliberate one-day shift to recognize a date mismatch in your own work. Keep the first and last date of the BTC return set with the result. If the coefficient suddenly changes, inspect both assets' UTC candle boundaries and the previous closes used to compute returns. Saving the coefficient and sample length alone makes a timezone mismatch hard to spot.
 
 Verify that dates are contiguous, sample lengths match and both series vary. For incomplete data, require both series to have the same start and end timestamps for each return interval before forming the pair.
+
+## A high correlation can conceal different losses
+
+Imagine both coins fall on the same six days, but one falls roughly twice as much. Their return series can be closely correlated while the cash loss of an equal-sized position is very different. Correlation uses standardized co-movement. Pair it with each asset's volatility and the amount of capital exposed before using it to reason about a portfolio.
+
+Look for one daily shock that dominates a short window. Compute the rolling value before that shock, after it enters and just after it leaves. A big common move can lift the short-term coefficient for several days while the longer measure responds less. Mark the window date in your notes, then check the scatter of paired returns for the same segment. If one point drives the pattern, the coefficient will be fragile.
+
+### Fix the joins before reading diversification into the chart
+
+Align both markets to the same UTC interval. Trim missing pairs rather than filling a never-observed price without explanation. If a venue stopped updating ETH for a day, carrying forward can invent a zero return, and the following date can combine more than one interval. Save the count of valid matched returns in each window. When an asset has zero variance, use an explicit undefined result.
+
+Compare a short and long window at a fixed timestamp during a quiet period and during a high-volatility period. The short one can identify a regime change faster, yet it has more sampling noise. The long one steadies the picture while mixing the current period with older conditions. Check the intended decision horizon before judging which reading deserves more weight.

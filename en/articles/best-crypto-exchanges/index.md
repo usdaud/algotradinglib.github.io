@@ -9,6 +9,7 @@ topic: platforms
 editorial_order: 1
 featured: true
 reviewed: "2026-12-02"
+software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}, {"key": "binance_spot", "product": "Binance Spot"}, {"key": "okx_spot", "product": "OKX Spot"}, {"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
 ---
 
 Open the instrument page and the API documentation side by side. A [spot market](../../pedia/s/spot_market.md) might have the pair you want, but your first integration question is whether its [trading API](../../pedia/a/api_trading.md) gives you the data and order states you need.
@@ -36,6 +37,86 @@ We compared the official spot fee schedules, public market data and documented t
 | OKX | [BTC-USDT ticker](https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT) | <code>data[0].last</code> |
 
 USD and USDT are different quote currencies. To measure price differences, use the same quote currency and comparable timestamps. For execution costs, record the spread and the order book depth available for the order size you need.
+
+## What each platform looks like in use
+
+### Kraken Pro
+
+Kraken Pro provides a market workspace with charts, trade prints and an order book. The public market API gives a second view of the exchange data if you need to keep a reproducible record.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** It's practical to see the book and tape together and to tie changes to the exact pair. Kraken documents how its pair names and market data responses are represented.
+
+**Limitations.** Fee tier, region, precision rules and API history limits need checking for the exact pair. A top level for a small size says little about the average price of a larger order.
+
+**Try it.** Open BTC/USD, record top bid and ask along with their sizes, then snapshot enough further levels for a hypothetical 0.1 BTC. Note the timestamp and calculate the size-weighted average separately. [Documentation](https://support.kraken.com/articles/kraken-pro-trading-interface-guide)
+
+### Coinbase Advanced
+
+Coinbase Advanced exposes chart, orders, book and trade history on an eligible Coinbase account. It is a place to inspect an actual USD market and keep the chart and order ticket in context.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** The ladder and trade history help separate quoted liquidity from completed trades. The public market data and the order workflow can be evaluated independently.
+
+**Limitations.** Account tier and eligibility affect fees and features; verify the current spot product and jurisdiction. The Advanced Trade sandbox documents a limited set of mocked responses, which cannot reproduce a live queue.
+
+**Try it.** Take a timestamped BTC-USD book snapshot during the same minute as your other exchange. Compare top size and the next levels, then record the account fee assumption before comparing a hypothetical fill. [Documentation](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/dashboard-overview)
+
+### Binance Spot
+
+Binance Spot provides a chart, order book and order panel per market. Its API documents symbol filters in enough detail to check price step, lot size and minimum order value before preparing a request.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** The spot docs and separate Spot Test Network make it possible to check request formatting and order state handling without relying on a live trade.
+
+**Limitations.** Availability and markets vary by Binance entity. The test environment and a liquid-looking spot chart do not tell you where a production order would fill.
+
+**Try it.** Look up the exact BTC/USDT filters visible to the intended environment. Take a hypothetical quantity just below a step boundary, round it to a valid amount, then check its notional again. [Documentation](https://www.binance.com/en-NZ/support/faq/detail/115003765031)
+
+### OKX Spot
+
+OKX Spot has an exchange workspace and instrument metadata that describe a particular market. Its API distinguishes the spot instrument type, price tick, size step and minimum amount.
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** The instrument endpoint is a clear starting point for validation. A separate demo context offers another place to exercise integration where the relevant market is available.
+
+**Limitations.** Regional access, account mode and supported instruments influence what you can test. Spot and contract sizes must be interpreted separately.
+
+**Try it.** Check `BTC-USDT` under the spot instrument type and write down the tick, lot size and minimum. Walk through a hypothetical order close to the minimum and verify the rounded values before considering cost. [Documentation](https://www.okx.com/help/cryptocurrency-trading-app-web)
+
+### Binance Spot Testnet
+
+Binance Spot Testnet is an API-oriented practice environment with separate credentials and virtual balances. It is suited to rehearsing requests, filters and responses for spot order handling.
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** You can automate checks around request validation, accepted states and cancel/fill reconciliation without a funded account.
+
+**Limitations.** Resets can remove existing state and the supported endpoint set differs from production. Market behavior there is unsuitable for estimating live fill quality.
+
+**Try it.** In a test account, start by requesting symbol metadata. Build one valid and one intentionally invalid lot-size request and record how your order tracker distinguishes a validation rejection from a working order. [Documentation](https://developers.binance.com/docs/binance-spot-api-docs/faqs/testnet)
+
+### OKX Demo Trading
+
+OKX Demo Trading is the exchange's simulated trading context. Its API workflow uses demo credentials and the documented simulated trading flag for applicable requests.
+
+{% assign product_screenshot = page.editorial_screenshots[5] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** A separate app/web mode and test API help verify that orders appear in the intended workspace and your application recognizes the returned status.
+
+**Limitations.** Market and endpoint availability can differ by region and account mode. Treat queue behavior and execution prices as simulation results.
+
+**Try it.** Verify mode and instrument type before opening a test order. Read it back by ID, cancel any remaining quantity and check the final status in the same demo context. [Documentation](https://www.okx.com/help/how-do-i-use-demo-trading)
 
 ## Kraken Pro for USD spot data
 

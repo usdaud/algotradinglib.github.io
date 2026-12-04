@@ -8,11 +8,27 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 1
 reviewed: "2026-12-03"
+software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}]
 ---
 
 打开下载的 CSV，检查第一根和最后一根已经结束的[蜡烛图数据](../../pedia/c/%E8%9C%A1%E7%83%9B%E5%9B%BE.md)。在开始[历史数据分析（英文）](../../../en/pedia/h/historical_data_analysis.md)前花几分钟核对，能确认可用的回测区间。
 
 一行 OHLCV 记录区间内的开盘价、最高价、最低价、收盘价和基础币种成交量。历史测试应使用已收盘的数据。Kraken 的公开 OHLC 接口把正在形成的 K 线附在末尾，这一行会随交易变化。[Kraken OHLC 文档](https://docs.kraken.com/api-reference/market-data/get-ohlc-data)
+
+## 如何使用这些行情源
+
+### Kraken Pro
+
+Kraken Pro 提供图表、逐笔成交和订单簿；公共行情 API 可以给同一市场留下可重复核查的记录。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 盘口和成交可一同观察，文档说明交易对代码与行情响应结构。
+
+**局限。** 还需核对对应市场的费率、地区、精度及 API 历史范围。少量挂牌的最优价并不能概括大单均价。
+
+**动手试试。** 打开 BTC/USD，记录最优买卖与数量并保存足以覆盖假设 0.1 BTC 的深度，标上时间再单独计算按数量加权的均价。 [官方文档](https://support.kraken.com/articles/kraken-pro-trading-interface-guide)
 
 ## 导出新文件
 
@@ -45,3 +61,13 @@ python kraken-ohlcv.py --pair XBTUSD --interval 1440 --output btc-usd-1d.csv
 [下载 Python 校验脚本](../../../assets/downloads/editorial/download-kraken-ohlcv-csv.py) · [示例日线数据（CSV）](../../../assets/downloads/editorial/kraken-daily-sample.csv)
 
 将 CSV 和脚本放在一起运行。复制样本并删除中间一行作为失败检查，脚本将在计算下一日收益前报告缺口。[检查 K 线缺口](/zh/articles/find-ohlcv-gaps/) · [分钟线聚合为小时线](/zh/articles/resample-minute-candles-to-hourly/)。
+
+## 定时任务成功也可能留下数据缺口
+
+假设 12:04 导出一小时蜡烛到 11:00 为止。标为 12:00 的蜡烛仍没结束。如果现在以最终值保存，第二天只追加，看似完整的文件可能留下昨天的初步收盘。13:01 后再跑一次，核对 12:00 最终值。滚动更新用交易对、周期和蜡烛起始为键，并比较重叠的完整行。
+
+REST 窗口不够长时先按月份盘点来源。随 CSV 保存来源、适用授权、市场标识及时间口径。历史归档与 API 最新段格式或简称可能不同，拼接前对重叠段比较价格及成交量。缺一个月和文件里只有其他标的要分别处理。
+
+### 独立核对一根蜡烛
+
+选成交活跃的一小时，打开 Kraken Pro 同一交易对，把时段统一成 UTC。对 CSV 开收盘与该小时开始、结束时的值，留意精度及图表是否显示未完成蜡烛。匹配一行能支持映射合理；完整审查还要看最后确认时点、行数及夏令时或市场中断附近的缺口。

@@ -23,13 +23,52 @@ software_screens: [{"key": "freqtrade", "product": "Freqtrade"}, {"key": "hummin
 
 [Freqtrade 回测](https://www.freqtrade.io/en/stable/backtesting/) · [Hummingbot 控制器](https://hummingbot.org/strategies/v2-strategies/controllers/) · [Hummingbot 模拟交易](https://hummingbot.org/client/global-configs/paper-trade/) · [NautilusTrader 历史事件输入](https://nautilustrader.io/docs/latest/concepts/backtesting/data-and-venues/)
 
+## 各软件的实际用法
+
+### Freqtrade
+
+Freqtrade 是自托管加密交易机器人，策略一般从蜡烛、交易对和退出条件开始。历史回测与 dry-run 分别检验同一流程的不同部分。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 回测导出、持久化成交记录和 dry-run 日志提供多个检查点，接入交易账户前就能核对。
+
+**局限。** 运行环境和数据由用户维护。蜡烛无法描述排队位置，每家交易所也有自己的订单规则及精度。
+
+**动手试试。** 先用一个交易对与固定周期运行。找到接近蜡烛高点或低点退出的成交，核对导出价与退出规则，再在 dry-run 日志中寻找同类决策。 [官方文档](https://www.freqtrade.io/en/stable/backtesting/)
+
+### Hummingbot
+
+Hummingbot 提供交易所连接器和策略组件。做市最能体现它的工作方式：机器人同时维护挂单、更新报价并跟踪库存。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 控制器与连接器分离，便于把库存逻辑与交易所细节分开。报价日志可以解释哪一侧改了价格以及原因。
+
+**局限。** 不同连接器能力不同。模拟运行能暴露状态错误，但难以衡量排队优先级、逆向选择和链上交易延迟。
+
+**动手试试。** 模拟买单成交而卖单仍挂着，跟踪刷新后的库存，并检查控制器对卖单是改价、撤回还是保留。 [官方文档](https://hummingbot.org/strategies/v2-strategies/controllers/)
+
+### NautilusTrader
+
+NautilusTrader 以带时间的市场事件驱动策略，也可重放数据目录里的行情。适合区分报价、成交与订单簿更新的策略。
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 逐事件重放支持检查订单有效期与成交顺序，且可分别控制时钟和执行设置。
+
+**局限。** 结果依赖历史事件是否齐全且顺序正确，整理数据目录比读日线 CSV 更费时。
+
+**动手试试。** 重放一个标的的行情缺口，记录断点前最后一条有效消息、恢复时点和策略重新发单的第一刻。 [官方文档](https://nautilustrader.io/docs/latest/concepts/backtesting/)
+
 ## 给第一次运行加上故障
 
 对 K 线策略延迟一次数据更新，检查是否出现重复开仓。对做市策略只让一边成交，观察过时报价以及头寸接近上限时的处理。对事件引擎插入一次订单簿更新缺失，确认何时恢复交易。先保存输入和决策日志，再讨论收益。
 
 截图展示官方文档中的界面，下方计算使用独立的合成数据。
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## 压力测试双边报价的账面结果
 

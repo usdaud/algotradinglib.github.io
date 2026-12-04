@@ -8,6 +8,7 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 3
 reviewed: "2026-12-03"
+software_screens: [{"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
 ---
 
 在两个模拟环境各发一笔小额[限价单（英文）](../../../en/pedia/l/limit_order.md)。检查[交易 API（英文）](../../../en/pedia/a/api_trading.md)返回的接受数量、订单 ID，以及撤单或成交后的最终状态。
@@ -20,6 +21,34 @@ reviewed: "2026-12-03"
 | 交易对标识 | `BTCUSDT` | `BTC-USDT` |
 | 市场规则 | `exchangeInfo` 的 `PRICE_FILTER`、`LOT_SIZE` 与名义金额过滤器 | 公开产品信息中的 `tickSz`、`lotSz` 和 `minSz` |
 | 私有接口 | 测试网凭据 | 模拟凭据、模拟请求头和独立的私有 WebSocket |
+
+## 各平台的实际操作
+
+### Binance Spot Testnet
+
+Binance Spot Testnet 是独立凭证、虚拟余额的 API 练习环境，适合测试现货请求、过滤器和响应。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 可以自动验证请求、受理状态、撤单与成交对账，无需出资账户。
+
+**局限。** 重置可能清除状态，接口范围也与生产不同。这里的市场行为不适合估计实盘成交质量。
+
+**动手试试。** 在测试账户先读取交易对元数据，构造一条有效请求与一条刻意违反数量步长的请求，记下订单跟踪器如何区分参数拒绝和已挂单。 [官方文档](https://developers.binance.com/docs/binance-spot-api-docs/faqs/testnet)
+
+### OKX Demo Trading
+
+OKX Demo Trading 是交易所的模拟环境。使用 API 时，对适用请求需使用演示凭证与文档中的模拟标志。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 网页、App 和测试 API 的独立入口有助于验证订单是否出现在预期环境、应用是否正确识别状态。
+
+**局限。** 地区及账户模式影响可用市场和接口。队列行为与成交价格只属于模拟。
+
+**动手试试。** 先查模式和产品类别，再按 ID 回读测试订单，撤掉剩余数量，并在同一个演示环境确认最终状态。 [官方文档](https://www.okx.com/help/how-do-i-use-demo-trading)
 
 ## 运行公开检查
 

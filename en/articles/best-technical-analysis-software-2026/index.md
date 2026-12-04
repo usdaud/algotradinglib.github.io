@@ -8,16 +8,68 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key":"tradingview","product":"TradingView","index":1},{"key":"trendspider","product":"TrendSpider"},{"key":"stockcharts","product":"StockCharts"},{"key":"stocksharp","product":"StockSharp Terminal","index":1}]
+software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
 ---
 
 At 09:45 your alert fires, and by the time you open the chart the candle has closed back below the line. That is a practical starting point for comparing [technical analysis](../../pedia/t/technical_analysis.md) tools. The same question gets harder when the line comes from [a higher timeframe](../../pedia/m/multi_timeframe_analysis.md).
 
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
-
 TradingView is a good starting point for scripted indicators and browser alerts. TrendSpider is worth a look if you annotate the same market on multiple timeframes. StockCharts fits a repeatable chart review across a watchlist, and StockSharp Terminal puts charts beside a connected order book. The shortlist depends on what you need to do after opening the chart.
 
 Start with an instrument and timeframe you actually follow. Record the exchange, trading session, time zone, indicator settings and data entitlement before comparing screens. A daily equity chart and an extended-hours intraday chart can legitimately show different values even when their indicator labels match.
+
+## Practical walkthroughs
+
+### TradingView
+
+TradingView combines browser charts, saved layouts, Pine studies and alerts. It works well for a watchlist that moves quickly from a broad view to a chart with an annotated decision.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Layouts make it easy to keep a higher timeframe and a working chart together. Pine formalizes alert conditions that would otherwise live in a note.
+
+**Limitations.** Feeds and sessions depend on the specific symbol. Intrabar alert timing and broker routing require separate checks, particularly when an alert leaves the chart over a webhook.
+
+**Try it.** Put the same exchange symbol on daily and 15-minute charts. Set a bar-close alert on the shorter timeframe, then save a screenshot and a timestamped alert record for one trigger. [Documentation](https://www.tradingview.com/support/)
+
+### TrendSpider
+
+TrendSpider brings automated chart studies, scanning and alerts into the same technical-analysis workspace. It is suited to a checklist that combines a higher-timeframe filter with a lower-timeframe condition.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Timeframes and alert conditions can be saved and reviewed together. Automation helps apply the same study to a watchlist without manually redrawing it.
+
+**Limitations.** Thresholds and the definition of the completed candle still need checking. The study's output depends on the price series and session setting chosen.
+
+**Try it.** Put a daily trend filter on a 15-minute workspace. Compare a trigger observed just before the daily close with the event after that bar becomes final, and note which value the alert consumed. [Documentation](https://help.trendspider.com/)
+
+### StockCharts
+
+StockCharts brings chart styles, ChartLists and saved scan rules into a browser workflow. It is useful when what you want to repeat is a clear end-of-session review of the same markets.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Keeping annotated charts and a saved scan makes it easier to explain why a name made the shortlist yesterday.
+
+**Limitations.** Your data coverage and refresh rights determine what can be reviewed intraday. Scan results depend on date offsets and the chart may be using a different price adjustment.
+
+**Try it.** Save a daily chart with a 20-session average and a listed-symbol scan that uses the same average. Pick one marginal pass and check that the close and offset agree in both views. [Documentation](https://help.stockcharts.com/charts-and-tools/sharpcharts)
+
+### StockSharp Terminal
+
+StockSharp Terminal puts a chart, instrument list, order book and trading panels in a connected desktop workspace. This is valuable when you need the chart and the actual selected market side by side.
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Watching depth and trades next to the chart makes it easier to diagnose whether a level came from a completed candle or a change in the inside quote.
+
+**Limitations.** Available instruments and depth depend on the selected connector and entitlement. Check the symbol in every panel when more than one data source is connected.
+
+**Try it.** Choose one spot or demo instrument. Freeze the timestamp you are investigating, then compare the chart's price and the bid or ask from the provider without mixing the fields. [Documentation](https://doc.stocksharp.com/en/topics/terminal/quick_start)
 
 ## TradingView for scripted indicators and alerts
 

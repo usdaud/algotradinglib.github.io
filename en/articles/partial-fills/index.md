@@ -33,3 +33,21 @@ See [how to prevent duplicate order submissions](/en/articles/prevent-duplicate-
 3. A late fill supplies the missing execution at 102. The position is now eight units, the average fill price is 100.625 and the total fee is 0.805 in the quote currency.
 
 The final cash outlay is 805.805, and two of the ten requested units were cancelled. When the execution list and cumulative count diverge, record the gap and fetch the individual fills. If an execution ID returns with different quantities or fees, start a reconciliation before making a new decision on the position.
+
+## A single order needs both an order record and a fill ledger
+
+Suppose an order for ten units generates executions of four at 100 and three at 101. Its known cumulative quantity is seven. The average of those executions is 100.4286. Its remaining requested quantity is three until more is executed or the remainder is cancelled. If the network repeats the second execution message, the ledger stays at seven. The commission is also applied once. A status message with cumulative quantity seven is useful for reconciliation, but must not create seven new units.
+
+Now ask what each consumer hears. The position service needs the net seven regardless of the order's label. The screen needs to show three working until the terminal cancellation, after which zero is working and seven remain filled. Cash moves for actual fills and fees. A report can group those executions into one idea while keeping the original fill IDs available.
+
+### Reconnect between two individual fills
+
+Record a fixture with both drop and replay: first fill, disconnect, cancellation request sent earlier, second fill at the venue, terminal status, snapshot after reconnect, then a duplicate. Read both open orders and recent executions. The second fill can have occurred before cancellation even when its message arrives later. Reconcile by ID and terminal filled amount using documented venue semantics.
+
+Review this trace with a single open long and then with a closing sell. Applying fills in the wrong direction, replacing local cumulative quantity with an older snapshot, or losing the final execution can be visible in one direction first. Keep a short expected transition list to accompany changes to the execution code.
+
+## Let completed fills drive risk limits
+
+Start with seven units filled on the original order and an allocator asking to place another entry. The venue says zero is working after a cancellation, while the position service reports seven. The next decision has to account for the seven. Testing only aggregate order status can let a canceled-labeled order hide remaining exposure.
+
+Try a fee deducted in the base asset. The order may show seven units executed while the cash or balance change is slightly smaller after the fee. Save executed quantity, fee asset and position movement as separate fields, and apply the venue's convention at reconciliation. This also makes it easier to compare the terminal's display with the portfolio record.

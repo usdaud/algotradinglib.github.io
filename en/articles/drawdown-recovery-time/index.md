@@ -29,3 +29,21 @@ If a real history ends underwater, report this as an open episode with the elaps
 At point 11 the account reaches 135. It falls to 121 and ends the sample at 128. Record three observed intervals since the peak and leave the recovery date open. The eventual trough-to-recovery duration remains unknown.
 
 A return to exactly the former high counts as recovery. When the equity stood at 120 on two consecutive marks before a decline, start at the later 120. For a report in days or minutes, keep the timestamps rather than treating each spacing on the chart as an equal interval. List any ongoing episodes alongside the completed recoveries so the report shows how long the capital has already been underwater.
+
+## Start at a high-water mark, then look for the same level
+
+Take equity 100, 120, 96, 108, 120, 122 at successive daily closes. The first decline starts after the 120 peak. The trough at 96 is 20% below it. Equity reaches 120 again on the fifth close, three daily intervals after the peak and two after the trough. The sixth close is the first new high. Either recovery rule can be useful, as long as you state whether equality is enough before counting time under water.
+
+Placing a time scale under the curve changes how it reads. The highest point on Friday and the trough on Monday are three calendar days apart, and one return interval apart in a daily exchange sample. A crypto daily sample includes the weekend. Report units beside the duration and make a deliberate choice about weekends, holidays and missing rows.
+
+### Add the drawdown that is still running
+
+Append 105 and 111 after 122. The next drawdown is below its old high at the end of the file. It has a duration so far and an unknown recovery time. Report it as open. If you average only completed episodes, show the number still open and how long each has lasted. The average can look better when the longest wait has simply not finished.
+
+For portfolio review, put depth and time side by side. A quick 20% drop and recovery can have the same deepest loss as an episode below the peak for months. Decide whether the review concerns current exposure, investor patience, or the ability to resume the strategy. Each use may call for a different duration view alongside the same equity path.
+
+## Two accounts can recover on different clocks
+
+A trader might pause at minus 10% while the strategy history assumes it kept trading. The research line can reach its old high while the paused account stays flat. Mark actual cash movements and time in market on both paths. If you review a strategy's behavior, use its return series. If you review the account owner's experience, explain when the strategy was paused and how you treat contributions and withdrawals.
+
+On a long sample, label each episode with its peak, trough, recovery, depth and whether it is open. Sort once by depth and once by duration. Find the top episode that appears in one view and not near the top in the other. The dates make the difference concrete, and the reason may be a gradual recovery after a shallow loss.

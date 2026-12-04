@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 12
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "quantrocket", "product": "QuantRocket"}]
+software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "quantrocket", "product": "QuantRocket / Moonshot"}, {"key": "stocksharp_api", "product": "StockSharp API"}]
 ---
 
 退市股票今天已无法搜索，但在它大跌那天，组合可能还持有它。这就是[幸存者偏差（英文）](../../../en/pedia/s/survivorship_bias.md)影响结果的方式。记下历史成分表实际可用的时间，也能发现[前视偏差（英文）](../../../en/pedia/l/look-ahead_bias.md)。
@@ -23,11 +23,50 @@ software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1
 
 [QuantConnect 标的池设置](https://www.quantconnect.com/docs/v2/writing-algorithms/universes/settings) · [QuantConnect 基本面选股](https://www.quantconnect.com/docs/v2/writing-algorithms/universes/equity/fundamental-universes) · [QuantRocket Moonshot 工作流程](https://www.quantrocket.com/docs/#moonshot) · [StockSharp 历史回测](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
 
+## 各软件的实际用法
+
+### QuantConnect
+
+QuantConnect 提供在浏览器里编写 LEAN 策略和查看回测的工作流。可以从资金变化追溯到订单。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 订单、日志和资金曲线集中在同一结果页，团队更容易复核一笔可疑成交。
+
+**局限。** 复现实验必须保留数据权限、股票池、复权及经纪商模型。云端和本地运行要使用相同输入。
+
+**动手试试。** 挑一只样本内拆股的股票，核对事件前后的仓位与现金，再检查订单成交和费用。 [官方文档](https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/results)
+
+### QuantRocket / Moonshot
+
+Moonshot 在 QuantRocket 中以 pandas 矩阵处理价格和信号。计算权重前先核对日期与证券轴。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 适合在较大股票池比较同一因子，并找出资格筛选最早改变持仓的日期。
+
+**局限。** 研究者需要对齐连接、复权和决策时间。用今天的证券列表容易错误地过滤历史。
+
+**动手试试。** 构造三只股票，第三天剔除其中一只，保留它前一天的损失，并导出调整日期的权重。 [官方文档](https://www.quantrocket.com/docs/#moonshot)
+
+### StockSharp API
+
+StockSharp API 为 .NET 应用提供连接器、策略和历史模拟。C# 应用可以接收成交事件，维护自己的订单及仓位记录。
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 可控制成交处理、标识与恢复方式，并使用同一应用收集的记录回测。
+
+**局限。** 标的映射、数据存储、成交假设和重启逻辑都需要集成方验证。
+
+**动手试试。** 拆解一笔分两次成交的订单，核对每次成交后的仓位，再用历史记录重复检查。 [官方文档](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
+
 ## 扩大实验前先核对一个退市日
 
 取少量股票，保存每期开始时是否有资格进入组合。若组合持有将在下期退出的股票，本期应计入最后一段收益。保留记录数、稳定标识、可选时间戳和缺少最后价格时的策略，再扩大实验。只用现在仍存在的代码重新跑历史，会改变输入池。
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## 在同样的日期对两个标的池调仓
 

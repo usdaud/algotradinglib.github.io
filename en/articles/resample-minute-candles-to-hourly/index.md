@@ -43,3 +43,15 @@ Use UTC or an explicit session calendar before creating the bins. A bar anchored
 [Download the Python check](../../../assets/downloads/editorial/resample-minute-candles-to-hourly.py)
 
 Try moving the omitted minute into the first hour. The withheld row should move with it, without changing the definition of the aggregate. [Check alignment in the CSV export](/en/articles/download-kraken-ohlcv-csv/).
+
+## An hour with 59 rows can produce believable OHLC
+
+Imagine a quiet hour with one missing minute at 10:35. The first open, last close and total volume look plausible. If the missing row contained a sharp wick, the hourly high is too low. Counting valid rows and checking the expected timestamps detects the issue before the result reaches an indicator. Count distinct minute keys. A duplicate at 10:36 can leave the same overall row count.
+
+Test a boundary with trades stamped just before and exactly at 11:00. With a left-closed hourly interval, 10:59:59 belongs to the 10:00 group and 11:00:00 begins the next. Keep the label for the new group separate from the time at which that group's close is known. A study that uses an hourly bar on a minute chart should lift only the last finalized value forward.
+
+### Define the late-data policy in your test
+
+Feed minute 10:35 in after 11:00 and observe how the application records the correction. One design publishes a provisional hour then marks a revised version. Another exposes the hour to the strategy only after its completion rule is satisfied, at the cost of a delay. In both cases preserve the original availability time if you use the data in a backtest. A perfect replay of final history can contain values that were unavailable during live decisions.
+
+Compare a sampled hour against a provider's own hourly output by session, price data and volume units. Differences can come from a phase shift, trades received too late, or separate rules for odd-lot and after-hours activity. Match definitions first and reconcile the specific minute that produces a discrepancy.

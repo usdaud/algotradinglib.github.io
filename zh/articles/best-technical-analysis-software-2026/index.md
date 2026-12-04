@@ -8,16 +8,68 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key":"tradingview","product":"TradingView","index":1},{"key":"trendspider","product":"TrendSpider"},{"key":"stockcharts","product":"StockCharts"},{"key":"stocksharp","product":"StockSharp Terminal","index":1}]
+software_screens: [{"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "trendspider", "product": "TrendSpider"}, {"key": "stockcharts", "product": "StockCharts"}, {"key": "stocksharp", "product": "StockSharp Terminal", "index": 1}]
 ---
 
 09:45 收到提醒，打开图表时，K 线已经收回到水平线下。用这个场景试用[技术分析（英文）](../../../en/pedia/t/technical_analysis.md)工具很直观。若水平线来自[更高周期（英文）](../../../en/pedia/m/multi_timeframe_analysis.md)，还要核对它何时才真正确定。
 
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
-
 TradingView 适合在浏览器里编写指标和配置提醒。TrendSpider 适合把高周期分析放在当前图表。StockCharts 便于用同一套参数检查自选股，而 StockSharp Terminal 可同时显示接入市场的图表与订单簿。根据打开图表后要做的事情选工具。
 
 先选一个熟悉的标的和一个周期，记录交易所、时段、时区、指标参数和数据权限。即使指标名称一样，日线与包含盘前盘后的分钟线也可能给出不同信号。
+
+## 各软件的实际用法
+
+### TradingView
+
+TradingView 集成网页图表、保存布局、Pine 指标和提醒，可以从列表快速切到标注了决策的单个图表。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 一个布局就能同时保存长周期背景与当前操作周期。Pine 可以明确描述预警条件。
+
+**局限。** 行情和时段取决于具体代码。蜡烛内预警时点与经纪商转发需要另行验证，尤其在通过 webhook 传送时。
+
+**动手试试。** 同一个交易所代码打开日线和 15 分钟图，在短周期设收盘触发。捕捉一次提醒，同时保存图表和带时间戳的提醒记录。 [官方文档](https://www.tradingview.com/support/)
+
+### TrendSpider
+
+TrendSpider 把自动图形研究、筛选和提醒放进同一技术分析环境，适合用高周期过滤低周期条件。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 可一起保存、复核周期与提醒条件，也能把同一项研究应用到整个观察列表。
+
+**局限。** 阈值和蜡烛何时算收完需要确认，研究结果仍受行情来源及交易时段影响。
+
+**动手试试。** 在 15 分钟工作区加入日线趋势过滤，比较日线收盘前和收完后的触发记录，确认提醒采用哪个值。 [官方文档](https://help.trendspider.com/)
+
+### StockCharts
+
+StockCharts 提供图表样式、ChartLists 和保存的筛选规则，适合每天收盘后复核同一组市场。
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 保留标注后的图表与筛选条件，能解释某个标的昨天为什么进入名单。
+
+**局限。** 盘中可复核的范围取决于数据覆盖和刷新权限。筛选的日期偏移与图表复权方式也可能不同。
+
+**动手试试。** 保存一幅含 20 日均线的日图与使用同一均线的筛选器，找一个擦线通过的结果，核对两处的收盘价和日期偏移。 [官方文档](https://help.stockcharts.com/charts-and-tools/sharpcharts)
+
+### StockSharp Terminal
+
+StockSharp Terminal 把行情图、标的、深度和交易面板放到桌面工作区。查看位置时可直接对照当前接入市场。
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 图表旁的订单簿和成交便于区分一根 K 线的收盘与最优报价变动。
+
+**局限。** 标的覆盖及深度取决于连接器和数据权限；同时接入多个来源时要核对面板上的代码。
+
+**动手试试。** 选择一个现货或模拟标的，在同一个时点分别核对图表价格和提供商的最优报价。 [官方文档](https://doc.stocksharp.com/en/topics/terminal/quick_start)
 
 ## TradingView 适合编写指标和配置提醒
 

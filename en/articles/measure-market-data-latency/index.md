@@ -41,3 +41,15 @@ If you discard the high-latency event, p95 on the remaining six becomes 20 ms, w
 Compute client queue time from two monotonic stamps on your host. Compute apparent age from exchange and receive UTC stamps and store your clock-offset estimate. A negative apparent age can signal incompatible clock fields or clock drift. It is a diagnostic, not evidence of negative network time. Review pre-parser arrival times, ack time and heartbeat continuity. When you switch from polling to streaming, measure end-to-end availability and sequence gaps separately.
 
 Run the example with the slow observation removed and note how much the reported percentile changes. A longer run should report both the observation window and any lost intervals. [Trade time versus receive time](/en/articles/trade-event-vs-receive-time/).
+
+## A clean average can hide a stuck consumer
+
+Capture the time close to socket receipt and again after parsing. Suppose three messages arrive within 10 ms of release. The consumer handles two immediately but the third waits 400 ms behind disk writes. An external network check can still look good. The strategy saw the third event almost half a second later. Add processing time and queue depth to the event record so the slow segment is visible.
+
+Percentiles need context. Report sample size, time window, missing or rejected events, and whether each measurement is about a trade or a heartbeat. A few hundred updates from one quiet pair say little about performance during a burst. Use a second run with the same source and a controlled higher workload. If the receive-to-process tail increases while request round trips stay steady, look at local buffering, parsing or logging.
+
+### When the clock is the problem
+
+A clock mismatch can produce messages that appear to arrive before they were published. Record synchronization evidence and compare durations inside the process using a monotonic clock. Keep UTC timestamps for cross-system comparisons and reason about their uncertainty. A remote timestamp may describe a match, market publication or another engine action. Read the vendor's definition before naming a column “network latency.”
+
+Finally, decide what the strategy sees when one message is too old. The dashboard can continue to show the last known price with an age label. A strategy may pause until it has a recent quote and valid sequence. Keeping rejected samples in the audit makes it possible to distinguish a feed with genuine recent observations from a quiet interval in which little was safe to use.

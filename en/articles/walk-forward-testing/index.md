@@ -34,3 +34,21 @@ In one fold, training ends at bar 9 and validation starts at bar 10. The label f
 The frozen model can still issue four predictions during the four-bar test. With a two-bar target and a rule that outcomes must finish within that block, only the first two can be scored. Keep the later predictions in the signal log and leave them out of that metric.
 
 When a rolling or expanding window moves forward, older observations become available for training. Before picking a setting, wait until the outcomes used in its validation score have had time to occur.
+
+## Three rebalances with an honest closing date
+
+Imagine a strategy trained with January through March observations and deployed for April. At the end of April it is updated with February through April and set forward for May. Before the June update, build the next window from March through May. For each run keep the time the model froze, training rows, chosen inputs, and the first trade it was allowed to place.
+
+If the label uses returns over five trading days, the last few observations from March generally need extra care. An observation in the last week can resolve only in April. The March fit needs labels that were actually available when it had to run. Place the boundaries on a calendar with weekends and holidays, then read the label end time, not just the start date.
+
+### Keep the handoff in the performance record
+
+One model may finish April holding a position. Decide in advance whether the May model inherits it, rebalances at its first decision, or liquidates in accordance with an explicit transition rule. Include any crossing costs and check that fills do not disappear between folds. For comparison, keep the same starting cash path when compounding the out-of-sample returns. Treat separately any experiment that starts every fold flat.
+
+An expanding fit keeps more distant regimes and can stabilize estimates. A rolling fit responds sooner to changing conditions and may throw away rare older examples. Compare the rebalance dates, turnover and performance by full forward segment, then inspect the trades during the first few days of each new model. If most apparent skill comes from one transition, read the inputs and fills at that boundary before concluding that adaptation works.
+
+## Save the choices that were made at each update
+
+Alongside the model version, keep the exact parameter candidates and why the chosen setting won on that date. Later folds may select a different region because data availability or transaction costs changed. Keep the per-fold decision log so the backtest can show when and why adaptations actually occurred.
+
+If you compare the adaptive model with a fixed strategy, give the fixed baseline the same forward dates, fees and transition accounting. A fixed rule is a way to measure the added value of adaptation. When the adaptive curve leads, look at whether the lead came from selection quality, differences in risk, or extra transactions around the model change.

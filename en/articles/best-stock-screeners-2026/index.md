@@ -8,16 +8,68 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 13
 reviewed: "2026-12-03"
-software_screens: [{"key":"finviz","product":"Finviz"},{"key":"tradingview","product":"TradingView Stock Screener","index":2},{"key":"stockcharts","product":"StockCharts Scan Workbench","index":1}]
+software_screens: [{"key": "finviz_screener", "product": "Finviz"}, {"key": "tradingview", "product": "TradingView Stock Screener", "index": 2}, {"key": "stockcharts", "product": "StockCharts Scan Workbench", "index": 1}, {"key": "thinkorswim_stock_hacker", "product": "thinkorswim Stock Hacker"}]
 ---
 
 At 10:00 a stock can be unusually active for the time of day and still sit below its average full-day volume. A [stock screener](../../pedia/s/stock_screener.md) will show only the column you chose. Check which definition of [relative volume](../../pedia/r/relative_volume.md) is behind it before throwing the stock out.
 
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
-
 Finviz is a practical starting point for fast visual scans. TradingView works when you want to take a candidate straight into a chart, StockCharts makes a stored scan easy to review, and thinkorswim Stock Hacker fits a workflow built around study filters. The results become comparable once the screeners agree on the stock universe, the observation time and what each column measures.
 
 Select the same market and security type in each tool. Distinguish common stocks, ETFs and other listings if they would change the comparison. Export or record the matching symbols and top metrics before looking at later prices. The screenshot of a moving screener is most useful with its timestamp and filters attached.
+
+## Practical walkthroughs
+
+### Finviz
+
+Finviz is a browser screener for quick selection by price, liquidity, fundamental attributes and technical conditions. Its results views let a researcher switch from a symbol list to visual inspection.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** A broad first pass is quick to build. Descriptive filters help remove incompatible securities before looking at technical conditions.
+
+**Limitations.** Check quote timing and plan-dependent exports. Same-time intraday liquidity can be a different question from average daily volume, even if a convenient column is available.
+
+**Try it.** Select US common stocks above $10 and set a daily volume floor. Save the symbol list at a fixed time and inspect a borderline pass to see whether the chosen measure matches the intended rule. [Documentation](https://finviz.com/help/screener)
+
+### TradingView Stock Screener
+
+TradingView Stock Screener combines exchange and stock filters with chart handoff. It is useful when candidates should go straight into a layout or watchlist for review.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Relative Volume at Time makes it possible to ask whether a stock is unusually active at a comparable point in its session. Results and charts are close together.
+
+**Limitations.** Screeners and charts can differ in selected context. Choose the same exchange, currency and trading session, and confirm the metric's aggregation before relying on it.
+
+**Try it.** At 10:00, screen for unusual same-time volume. Copy the timestamp and exact symbol of one result and open its intraday chart to check the volume against prior sessions. [Documentation](https://www.tradingview.com/support/categories/screener/)
+
+### StockCharts Scan Workbench
+
+The Scan Workbench turns a stock filter into a saved expression with conditions and explicit offsets. It is suited to a review where you want to explain why each symbol passes.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** The expression is readable alongside the resulting ChartList. Copying the exact scan preserves more context than keeping only the output tickers.
+
+**Limitations.** The scan reflects the chosen data, date and recent-bar offset. Recheck conditions at the edge of the US session and keep a failing case for verification.
+
+**Try it.** Write a rule for closes above the 20-session average after being below it a day earlier. Test one obvious crossover and one persistent trend that should fail the crossover rule. [Documentation](https://help.stockcharts.com/scanning-and-alerts/scan-writing-resource-center/scanning-tutorials/scan-workbench-tutorial)
+
+### thinkorswim Stock Hacker
+
+Stock Hacker is thinkorswim's scan workspace. It combines an instrument universe with price, fundamental and study filters, including user-defined study logic where supported.
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** You can study a result in the same desktop environment, then save filter settings for another session.
+
+**Limitations.** Aggregation settings belong to each study. A scan of daily closes and a five-minute volume study can advance on different clocks.
+
+**Try it.** Make a scan for a daily price condition plus a five-minute activity filter. Record the aggregation of each and check a passing symbol at a full five-minute boundary and immediately afterward. [Documentation](https://toslc.thinkorswim.com/center/howToTos/thinkManual/Scan/Stock-Hacker.html)
 
 ## Finviz for triage
 

@@ -40,3 +40,13 @@ Replay the same snapshot and updates through two consumers and compare the sorte
 {% include editorial_example_code.html %}
 
 Try restoring update 103 and assert that the 104 event can now be processed. In production apply new updates only after a coherent snapshot and compatible stream sequence have been established. [Reconnect a market feed](/en/articles/websocket-reconnect/).
+
+## Compare state at the sequence boundary
+
+Build a tiny fixture with bids at 99 and 98 and asks at 101 and 102. Save a snapshot at sequence 20. Let 21 replace the size at 101, 22 remove that level, and 23 add an ask at 100. After 21 the best ask is still 101. After 22 it is 102. After 23 it is 100. Verify the sequence of best asks as well as final state. A parser that loses an intermediate update can still happen to land on the correct last price.
+
+Then deliver 23 before 22. For an exchange whose protocol requires contiguous updates, your locally published state must remain at the last known valid point or be marked unavailable until reconciliation. Use that venue's documented overlap rule when updates describe ranges rather than individual sequence numbers. If a checksum is provided, exercise it too. A match on the best bid and ask can miss a corrupted deeper level.
+
+### Keep order-book rows separate from trades
+
+A price level removed by a depth update says its displayed quantity changed. The book alone has not told you the reason. To study executions, keep the trade channel in a separate timeline with its own identity and clocks. Correlate them within a documented tolerance when needed. Compare expected sizes and ordering at several depths and after at least one reconnect. Retain raw messages so the same fixture can be rerun when the exchange changes an update format or your snapshot logic changes.

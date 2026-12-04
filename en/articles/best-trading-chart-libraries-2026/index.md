@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 4
 reviewed: "2026-12-03"
-software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "scichart", "product": "SciChart", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
+software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "plotly_js", "product": "Plotly.js"}, {"key": "scichart", "product": "SciChart JS", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
 ---
 
 A trading chart is easiest to judge while you zoom back through [candles](../../pedia/c/candlestick.md) and a live update arrives. Check that the viewport stays where you left it. Then verify where the data source starts each [trading session](../../pedia/t/trading_session.md) before you put an indicator on it.
@@ -24,6 +24,60 @@ A trading chart needs predictable handling of closed candles, price format, over
 
 [Lightweight Charts series API](https://tradingview.github.io/lightweight-charts/docs/api/interfaces/ISeriesApi) · [Plotly candlestick reference](https://plotly.com/javascript/reference/candlestick/) · [SciChart financial charts](https://www.scichart.com/documentation/js/current/financial-charts/overview/) · [JS-Charts source and examples](https://github.com/StockSharp/JS-Charts)
 
+## Practical walkthroughs
+
+### Lightweight Charts
+
+Lightweight Charts offers financial series, crosshairs and a time scale in a small browser-focused library. Add prices from your own API and keep the surrounding UI in your application.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** It gives a focused foundation for candles, volumes and price overlays, with direct operations for initializing a series and updating the last bar.
+
+**Limitations.** You own calculations, feed normalization and specialist overlays. A common integration failure is a duplicate or out-of-order timestamp rather than a drawing bug.
+
+**Try it.** Load a day of minute candles, update the last candle repeatedly with the same timestamp and append the next minute once. Repeat the last quote after a reconnect and verify that the chart still shows a single bar. [Documentation](https://tradingview.github.io/lightweight-charts/docs)
+
+### Plotly.js
+
+Plotly.js is a general-purpose interactive chart library with financial traces. It is useful when a candlestick belongs in a research report alongside distributions, scatter plots and other panels.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Axes, tooltips, exports and several chart types share one API. A numeric research notebook and a browser dashboard can both present the same chart data.
+
+**Limitations.** A large tick stream and frequent redraws require a performance test. A generic chart also leaves exchange-specific updates and interactions to the application.
+
+**Try it.** Put candles and a 10-bar moving average on the upper panel and execution slippage below. Zoom into a single morning and check whether both panels stay on the same time range. [Documentation](https://plotly.com/javascript/candlestick-charts/)
+
+### SciChart JS
+
+SciChart JS provides a high-performance chart surface and financial series for web applications. Its fit becomes clearer with a demanding dataset and several views that stay linked while the user pans.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** High-volume rendering and chart modifiers are available without implementing a canvas renderer. Multiple series can share a coordinated interaction model.
+
+**Limitations.** Licensing and the initialization path belong in the decision. Browser memory, data marshalling and a particular user's hardware can still be bottlenecks.
+
+**Try it.** Open two linked charts with candles and a fast-updating trade series. Log initial load, panning response and memory use on the slowest device the application needs to support. [Documentation](https://www.scichart.com/documentation/js/current/)
+
+### StockSharp JS-Charts
+
+StockSharp JS-Charts supplies building blocks for candles, indicators and trading annotations. It fits a browser interface where both market data and strategy output need to be visible on one time axis.
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Examples cover financial overlays and order levels, so a prototype can show concrete trading events as well as prices.
+
+**Limitations.** Your application still provides and timestamps the market data and decides how an order annotation maps to a fill. Check the library's integration examples before planning custom behavior.
+
+**Try it.** Render one moving average and three events for a simulated order: submitted, partially filled and filled. Zoom out to the whole session and back into the fill to confirm all markers stay anchored. [Documentation](https://github.com/StockSharp/JS-Charts)
+
 ## Put the same acceptance checks in every prototype
 
 1. Send a closed candle and then an update with the same timestamp. Expect one revised candle when the source describes a replacement.
@@ -34,8 +88,6 @@ A trading chart needs predictable handling of closed candles, price format, over
 Try changing the moving-average period directly on this example.
 
 {% include indicator_chart.html id="SmaEmaComparison" %}
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Calculate the indicator before slicing the window
 

@@ -8,12 +8,10 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "nautilustrader", "product": "NautilusTrader"}]
+software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "nautilustrader", "product": "NautilusTrader"}, {"key": "stocksharp_api", "product": "StockSharp API"}]
 ---
 
 策略在周一顺利启动，第一次断线后却显示出与经纪商不同的仓位。如果这套[算法交易](../../pedia/a/%E7%AE%97%E6%B3%95%E4%BA%A4%E6%98%93.md)策略已经完成[回测（英文）](../../../en/pedia/b/backtesting.md)，这次演练更适合检验平台是否能支撑实盘。
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 先确定输入和下单规则，再选软件。每日 ETF 组合需要交易日历、分红和目标权重。订单簿策略依赖按序更新、订单确认和逐笔成交。同一券商同时出现在两套集成列表中，无法说明它们如何处理这些不同流程。
 
@@ -25,6 +23,60 @@ software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1
 | 在 .NET 交易应用中运行 C# 策略 | StockSharp 或 LEAN | 从历史数据跟踪到场所事件日志，并对重启后的状态做对账。 |
 
 [LEAN 调度](https://www.quantconnect.com/docs/v2/writing-algorithms/scheduled-events) · [MetaTrader 5 策略测试器](https://www.metatrader5.com/en/terminal/help/algotrading/testing) · [NautilusTrader 回测](https://nautilustrader.io/docs/latest/concepts/backtesting/) · [StockSharp 历史测试](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
+
+## 各软件的实际用法
+
+### QuantConnect
+
+QuantConnect 提供在浏览器里编写 LEAN 策略和查看回测的工作流。可以从资金变化追溯到订单。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 订单、日志和资金曲线集中在同一结果页，团队更容易复核一笔可疑成交。
+
+**局限。** 复现实验必须保留数据权限、股票池、复权及经纪商模型。云端和本地运行要使用相同输入。
+
+**动手试试。** 挑一只样本内拆股的股票，核对事件前后的仓位与现金，再检查订单成交和费用。 [官方文档](https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/results)
+
+### MetaTrader 5
+
+MetaTrader 5 策略测试器用经纪商的标的及所选历史模式运行 EA。账户类型、服务器数据和测试模式都会影响结果。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 在同一终端回测已有 EA，再用经纪商模拟账户检查成交，流程清晰。真实逐笔历史能显示按常规 K 线难以看到的细节。
+
+**局限。** 交易代码、最小量、账户模式和数据来源会随经纪商变化。
+
+**动手试试。** 在目标服务器选择 EUR/USD，核对手数步长并检查一次价差变动前后的成交，保存测试模式及成交时间。 [官方文档](https://www.metatrader5.com/en/terminal/help/algotrading/testing)
+
+### NautilusTrader
+
+NautilusTrader 以带时间的市场事件驱动策略，也可重放数据目录里的行情。适合区分报价、成交与订单簿更新的策略。
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 逐事件重放支持检查订单有效期与成交顺序，且可分别控制时钟和执行设置。
+
+**局限。** 结果依赖历史事件是否齐全且顺序正确，整理数据目录比读日线 CSV 更费时。
+
+**动手试试。** 重放一个标的的行情缺口，记录断点前最后一条有效消息、恢复时点和策略重新发单的第一刻。 [官方文档](https://nautilustrader.io/docs/latest/concepts/backtesting/)
+
+### StockSharp API
+
+StockSharp API 为 .NET 应用提供连接器、策略和历史模拟。C# 应用可以接收成交事件，维护自己的订单及仓位记录。
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 可控制成交处理、标识与恢复方式，并使用同一应用收集的记录回测。
+
+**局限。** 标的映射、数据存储、成交假设和重启逻辑都需要集成方验证。
+
+**动手试试。** 拆解一笔分两次成交的订单，核对每次成交后的仓位，再用历史记录重复检查。 [官方文档](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
 
 ## 保留一次基准运行
 

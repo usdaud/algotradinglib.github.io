@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 12
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "quantrocket", "product": "QuantRocket"}]
+software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "quantrocket", "product": "QuantRocket / Moonshot"}, {"key": "stocksharp_api", "product": "StockSharp API"}]
 ---
 
 A delisted stock is missing from today’s symbol search, even though the portfolio held it on the day it fell. That is how [survivorship bias](../../pedia/s/survivorship_bias.md) can change a research result. Record when each historical list was available to avoid giving your strategy [future information](../../pedia/l/look-ahead_bias.md).
@@ -23,11 +23,50 @@ An equity research platform must show which instruments and fields were availabl
 
 [QuantConnect universe settings](https://www.quantconnect.com/docs/v2/writing-algorithms/universes/settings) · [QuantConnect fundamental universes](https://www.quantconnect.com/docs/v2/writing-algorithms/universes/equity/fundamental-universes) · [QuantRocket Moonshot workflow](https://www.quantrocket.com/docs/#moonshot) · [StockSharp historical testing](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
 
+## Practical walkthroughs
+
+### QuantConnect
+
+QuantConnect gives a LEAN research project a browser-based workflow for writing strategies and inspecting backtests. Open a result and trace a change in equity back to the corresponding orders.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Keeping orders, logs and the equity curve together makes one suspect fill easier to explain. A saved project also gives colleagues a common starting point for a review.
+
+**Limitations.** Reproducing a result depends on recording the data entitlement, universe, normalization and brokerage model. A cloud backtest and a local run need the same inputs.
+
+**Try it.** Pick a stock that split during your sample. Compare position size and cash immediately before and after the event, then confirm the fill and fee assumptions in the order record. [Documentation](https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/results)
+
+### QuantRocket / Moonshot
+
+Moonshot uses pandas-shaped price and signal data in QuantRocket. Inspect the date and security axes before converting signals into target weights.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Matrix calculations make it easy to compare the same factor across a sizable stock universe and locate the first date when an eligibility filter changed holdings.
+
+**Limitations.** The joins, adjustment policy and decision clock are part of the research. A current symbol list can quietly filter the past, and weight timing must be checked against the price timestamps.
+
+**Try it.** Build a three-stock universe with one constituent leaving on day three. Keep its previous loss in the result and export the weight row for the date when the selection changes. [Documentation](https://www.quantrocket.com/docs/#moonshot)
+
+### StockSharp API
+
+StockSharp API gives a .NET application connectors, a strategy runtime and historical emulation. The library exposes execution events so a C# application can keep its own order and position ledger.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** You control how the application consumes fills, records identifiers and recovers state. The historical test can use data gathered and stored for the same application.
+
+**Limitations.** The integration owns symbol mapping, historical storage, execution assumptions and restart logic. Budget time to verify both the chosen connector and the account behavior.
+
+**Try it.** On one instrument, segment an accepted order into two fills and compare the running position with the broker's statement. Repeat the setup on recorded input before changing connectors. [Documentation](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
+
 ## Check a delisting day before comparing speed
 
 Take three symbols and record their eligibility at the beginning of each period. Retain the final return of any removed stock if it is held at the start of that period. Save row counts, a stable instrument identifier, eligibility timestamps and the treatment of a missing last price before scaling. Comparing today's surviving symbols against the original historical universe measures an input selection difference.
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Rebalance two universes on the same synthetic dates
 

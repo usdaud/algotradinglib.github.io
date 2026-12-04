@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 5
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect"}, {"key": "stocksharp", "product": "StockSharp Designer"}]
+software_screens: [{"key": "lean_cli", "product": "LEAN CLI"}, {"key": "stocksharp_api", "product": "StockSharp API"}]
 ---
 
 用同一套 C# 策略和一笔分批成交的订单试用两种[算法交易平台（英文）](../../../en/pedia/a/algorithmic_trading_platforms.md)。即使事件格式不同，也可以从[订单管理记录（英文）](../../../en/pedia/o/order_management_systems_%28oms%29.md)核对数量、费用和头寸。
@@ -23,13 +23,39 @@ C# 团队可以从 LEAN 算法模型出发，也可用连接器将策略集成�
 
 [LEAN 订单事件](https://www.quantconnect.com/docs/v2/writing-algorithms/trading-and-orders/order-events) · [LEAN 归一化设置](https://www.quantconnect.com/docs/v2/writing-algorithms/universes/settings) · [StockSharp 连接器](https://doc.stocksharp.com/en/topics/api/connectors) · [历史仿真](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
 
+## 各软件的实际用法
+
+### LEAN CLI
+
+LEAN CLI 通过 Docker 在自己的设备运行 LEAN 项目，便于把输出与项目版本一起保存。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 固定容器镜像后，更容易跨设备重跑同一历史并比较结果文件。
+
+**局限。** 需要可用的 Docker、数据和存储。搬到不同环境时还要对齐数据权限、成交和费用模型。
+
+**动手试试。** 固定镜像回测一个标的，然后在新的工作区用相同数据重跑。先核对第一笔成交及费用。 [官方文档](https://www.quantconnect.com/docs/v2/lean-cli/api-reference/lean-backtest)
+
+### StockSharp API
+
+StockSharp API 为 .NET 应用提供连接器、策略和历史模拟。C# 应用可以接收成交事件，维护自己的订单及仓位记录。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 可控制成交处理、标识与恢复方式，并使用同一应用收集的记录回测。
+
+**局限。** 标的映射、数据存储、成交假设和重启逻辑都需要集成方验证。
+
+**动手试试。** 拆解一笔分两次成交的订单，核对每次成交后的仓位，再用历史记录重复检查。 [官方文档](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
+
 ## 先保留原始单位，再换算费用
 
 记录成交和订单 ID、场所和接收时间、带符号数量、价格、费用和费用币种。保留原始产品符号和映射。BTC 计费会直接减少下一笔卖单可用的 BTC。报价币种折算对报告有用，账本还需保留 BTC 的扣减。费用和下单单位都应使用精确的十进制值。
 
 在目标连接器的测试环境执行一笔交易，或回放保存的消息。把两套引擎的输出转成同样的字段，在汇总结果之前逐笔核对头寸余额。
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## 用 Python 与 C# 核对同一个账本
 

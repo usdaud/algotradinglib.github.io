@@ -1,0 +1,12 @@
+{% assign screenshot = include.screenshot %}
+{% assign caption = screenshot.caption[page.lang] | default: screenshot.caption.en %}
+{% assign image_url = screenshot.image | relative_url %}
+<figure class="software-screenshot">
+  <a class="screenshot-image" href="{{ image_url | escape }}" target="_blank" rel="noopener noreferrer">
+    {% include software_thumbnail.html screenshot=screenshot %}
+  </a>
+  <figcaption>
+    <span>{% if screenshot.product %}<strong>{{ screenshot.product | escape }}</strong> · {% endif %}{{ caption | escape }}</span>
+    <a href="{{ screenshot.source | escape }}" target="_blank" rel="noopener noreferrer">{{ page.locale.interface.screenshot_source }}</a>
+  </figcaption>
+</figure>

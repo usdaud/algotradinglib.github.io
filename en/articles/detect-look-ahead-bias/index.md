@@ -44,3 +44,15 @@ The trailing value survives the cut at the decision close. The centered value is
 {% include editorial_example_code.html %}
 
 An exact timestamp matters as much as the row index. When merging multi-source data, cut each source by its observed publication or arrival time before running the prefix check. Include deliberate future shocks alongside ordinary samples.
+
+## Recreate what was actually on the desk
+
+An earnings number has a period end and a publication date. The March quarter could end March 31 and the statement could arrive May 9. A decision at the start of April cannot see that statement. Joining on period end alone gives the strategy more information than the researcher had. Put the statement's availability timestamp and instrument identifier in the test. If it arrives after the close, the next eligible decision point may be tomorrow.
+
+Corporate actions and universe lists have the same issue. Suppose a business appears in a membership file from June but financial history goes back to January. A selection rule on a January date should see the dated eligible set then. Retain a removed symbol in the historical sample and verify its last held return. A test can pass with two correct prices and still be biased by which symbols those prices came from.
+
+### Try to make yesterday's result change
+
+Freeze one decision and run it again against a version of the dataset with later values removed. Now append an implausibly large price shock several days after that date. The frozen input summary, chosen symbols and submitted orders should stay the same. Make the comparison field by field. If only a normalized column changed, look for full-sample scaling. If only the symbol list changed, look at where the universe was loaded.
+
+At a fold boundary, check labels with an outcome interval. A label spanning the boundary can supply tomorrow's outcomes to a model fitted today. Keep the label end and data release time with each sample. An as-of replay takes more work than one global join, and makes it possible to explain exactly what the strategy could know at any given observation.

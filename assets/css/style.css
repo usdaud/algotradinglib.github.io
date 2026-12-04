@@ -450,7 +450,7 @@ i[aria-hidden="true"] { flex: none; }
 }
 .filter-chip:hover { color: var(--accent); border-color: var(--accent); }
 .filter-chip[aria-pressed="true"] { color: #fff; background: var(--button); border-color: var(--button); }
-.screenshot-grid figure {
+.software-screenshot {
   border: 1px solid var(--line);
   border-radius: .65rem;
   overflow: hidden;
@@ -626,9 +626,11 @@ i[aria-hidden="true"] { flex: none; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: .9rem;
 }
-.screenshot-grid figure { min-width: 0; margin: 0; background: var(--surface); }
+.software-screenshot { min-width: 0; margin: 1rem 0 1.25rem; background: var(--surface); }
+.screenshot-grid .software-screenshot { margin: 0; }
+.software-guide .software-screenshot img { max-height: 32rem; }
 .screenshot-image { display: block; background: var(--canvas); }
-.screenshot-grid figcaption {
+.software-screenshot figcaption {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

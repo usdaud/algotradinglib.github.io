@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 5
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect"}, {"key": "stocksharp", "product": "StockSharp Designer"}]
+software_screens: [{"key": "lean_cli", "product": "LEAN CLI"}, {"key": "stocksharp_api", "product": "StockSharp API"}]
 ---
 
 Compare both [algorithmic trading platforms](../../pedia/a/algorithmic_trading_platforms.md) on one C# strategy and a fill that posts in pieces. In the [order log](../../pedia/o/order_management_systems_%28oms%29.md) you can check the quantities, fees and position even when the two runtimes report events in different forms.
@@ -23,13 +23,39 @@ A C# team can start a strategy inside the LEAN algorithm model or build it into 
 
 [LEAN order events](https://www.quantconnect.com/docs/v2/writing-algorithms/trading-and-orders/order-events) · [LEAN normalization modes](https://www.quantconnect.com/docs/v2/writing-algorithms/universes/settings) · [StockSharp connectors](https://doc.stocksharp.com/en/topics/api/connectors) · [Historical emulation](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
 
+## Practical walkthroughs
+
+### LEAN CLI
+
+LEAN CLI runs a LEAN project locally using the configured Docker image and data. Use it when you want to repeat a run on a machine you operate or store the output alongside your project revision.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Containerized runs make it easier to pin an engine version and compare output files across machines. You can inspect the input and reporting paths independently.
+
+**Limitations.** The machine needs a working Docker environment, the right data files or provider, and enough storage. Data access and the brokerage settings still need to be aligned across environments.
+
+**Try it.** Backtest one instrument with a pinned image, then repeat on a clean workspace with the same data. Diff the first fill and the fees before looking at total return. [Documentation](https://www.quantconnect.com/docs/v2/lean-cli/api-reference/lean-backtest)
+
+### StockSharp API
+
+StockSharp API gives a .NET application connectors, a strategy runtime and historical emulation. The library exposes execution events so a C# application can keep its own order and position ledger.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** You control how the application consumes fills, records identifiers and recovers state. The historical test can use data gathered and stored for the same application.
+
+**Limitations.** The integration owns symbol mapping, historical storage, execution assumptions and restart logic. Budget time to verify both the chosen connector and the account behavior.
+
+**Try it.** On one instrument, segment an accepted order into two fills and compare the running position with the broker's statement. Repeat the setup on recorded input before changing connectors. [Documentation](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
+
 ## Log the units before converting the fees
 
 Use a fill identity, order identity, exchange time, receipt time, signed size, price, fee amount and fee currency as the common record. Preserve the venue symbol and the internal mapping. A fee deducted from BTC reduces directly how much BTC can be placed into the next sell order. The quote-currency value of the fee is useful for reporting, while the ledger still needs the BTC debit. Use decimal types for fees and lot increments and assert the remaining quantity after each operation.
 
 On an actual connector, run one trade in a test environment or replay saved messages. Build an export for each engine from its own execution events. Reconcile the order and position before comparing summaries.
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Run the same accounting check in Python and C#
 

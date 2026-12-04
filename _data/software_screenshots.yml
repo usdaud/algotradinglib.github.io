@@ -789,3 +789,223 @@ wyden:
       en: "Order entry panel in Wyden 6.5"
       ru: "Панель выставления заявок в Wyden 6.5"
       zh: "Wyden 6.5 的下单面板"
+
+lean_cli:
+  - image: "/assets/images/software-screenshots/lean_cli/local-backtest-report.webp"
+    preview: "/assets/images/software-screenshots/lean_cli/local-backtest-report-preview.webp"
+    source: "https://www.quantconnect.com/docs/v2/local-platform/backtesting/results"
+    width: 1063
+    height: 643
+    caption:
+      en: "LEAN backtest report in the QuantConnect Local Platform"
+      ru: "Отчёт бэктеста LEAN в QuantConnect Local Platform"
+      zh: "QuantConnect 本地平台中的 LEAN 回测报告"
+
+stocksharp_api:
+  - image: "/assets/images/software-screenshots/stocksharp_api/execution-simulation-sample.webp"
+    preview: "/assets/images/software-screenshots/stocksharp_api/execution-simulation-sample-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/api/testing/simulator"
+    width: 1000
+    height: 713
+    caption:
+      en: "StockSharp API real-time emulation sample with chart, market depth and trades"
+      ru: "Пример эмуляции через StockSharp API с графиком, стаканом и сделками"
+      zh: "StockSharp API 实时仿真示例中的图表、盘口和成交"
+
+stocksharp_runner:
+  - image: "/assets/images/software-screenshots/stocksharp_runner/runner-command-help.webp"
+    preview: "/assets/images/software-screenshots/stocksharp_runner/runner-command-help-preview.webp"
+    source: "https://doc.stocksharp.com/en/topics/runner/command_line"
+    width: 474
+    height: 222
+    caption:
+      en: "StockSharp Runner command-line help"
+      ru: "Справка StockSharp Runner в командной строке"
+      zh: "StockSharp Runner 命令行帮助"
+
+backtestingpy:
+  - image: "/assets/images/software-screenshots/backtestingpy/moving-average-backtest.webp"
+    preview: "/assets/images/software-screenshots/backtestingpy/moving-average-backtest-preview.webp"
+    source: "https://kernc.github.io/backtesting.py/"
+    width: 1320
+    height: 480
+    caption:
+      en: "Backtesting.py chart from a 10/30 crossover on the library's bundled GOOG sample"
+      ru: "График Backtesting.py для пересечения средних 10/30 на встроенном примере GOOG"
+      zh: "Backtesting.py 自带 GOOG 数据上的 10/30 均线交叉回测图"
+
+vectorbt:
+  - image: "/assets/images/software-screenshots/vectorbt/portfolio-chart.webp"
+    preview: "/assets/images/software-screenshots/vectorbt/portfolio-chart-preview.webp"
+    source: "https://vectorbt.dev/getting-started/usage/"
+    width: 1320
+    height: 765
+    caption:
+      en: "vectorbt portfolio output showing orders, trade P&L and equity for a moving-average test"
+      ru: "Отчёт vectorbt со входами, результатами сделок и капиталом для теста средних"
+      zh: "vectorbt 均线测试的委托、交易损益与净值"
+
+plotly_js:
+  - image: "/assets/images/software-screenshots/plotly_js/candles-and-sma.webp"
+    preview: "/assets/images/software-screenshots/plotly_js/candles-and-sma-preview.webp"
+    source: "https://plotly.com/javascript/candlestick-charts/"
+    width: 1320
+    height: 765
+    caption:
+      en: "Plotly.js candlestick chart with a moving average and range slider"
+      ru: "Свечной график Plotly.js с подвижной средней и выбором диапазона"
+      zh: "Plotly.js 中带移动均线与区间滑块的蜡烛图"
+
+thinkorswim_stock_hacker:
+  - image: "/assets/images/software-screenshots/thinkorswim_stock_hacker/scanner-filters.webp"
+    preview: "/assets/images/software-screenshots/thinkorswim_stock_hacker/scanner-filters-preview.webp"
+    source: "https://toslc.thinkorswim.com/center/howToTos/thinkManual/Scan/Stock-Hacker.html"
+    width: 1015
+    height: 550
+    caption:
+      en: "Stock Hacker with stock, option and study filters"
+      ru: "Фильтры по акциям, опционам и исследованиям в Stock Hacker"
+      zh: "Stock Hacker 的股票、期权与技术研究筛选条件"
+
+optionstrat:
+  - image: "/assets/images/software-screenshots/optionstrat/strike-selector.webp"
+    preview: "/assets/images/software-screenshots/optionstrat/strike-selector-preview.webp"
+    source: "https://optionstrat.com/blog/the-wheel-with-options-profit-calculator"
+    width: 596
+    height: 274
+    caption:
+      en: "OptionStrat strike selector with a net credit for an example leg"
+      ru: "Выбор страйка и чистый кредит по условной ноге в OptionStrat"
+      zh: "OptionStrat 示例期权腿的行权价选择与净权利金"
+
+coinigy:
+  - image: "/assets/images/software-screenshots/coinigy/board-market-depth.webp"
+    preview: "/assets/images/software-screenshots/coinigy/board-market-depth-preview.webp"
+    source: "https://support.coinigy.com/hc/en-us/articles/360018563134-How-do-I-use-Boards-on-V2"
+    width: 665
+    height: 322
+    caption:
+      en: "BTC/USD market depth panel in a Coinigy V2 Board (documentation example)"
+      ru: "Глубина BTC/USD на доске Coinigy V2 (пример из документации)"
+      zh: "Coinigy V2 看板中的 BTC/USD 市场深度（官方文档示例）"
+
+tradersync:
+  - image: "/assets/images/software-screenshots/tradersync/journal-performance.webp"
+    preview: "/assets/images/software-screenshots/tradersync/journal-performance-preview.webp"
+    source: "https://play.google.com/store/apps/details?id=com.tradersync&hl=en_US"
+    width: 630
+    height: 1400
+    caption:
+      en: "TraderSync mobile performance report with account equity and statistics"
+      ru: "Мобильный отчёт TraderSync с кривой капитала и статистикой"
+      zh: "TraderSync 移动端的账户净值和绩效统计"
+
+edgewonk:
+  - image: "/assets/images/software-screenshots/edgewonk/journal-dashboard.webp"
+    preview: "/assets/images/software-screenshots/edgewonk/journal-dashboard-preview.webp"
+    source: "https://edgewonk.com/"
+    width: 1572
+    height: 1396
+    caption:
+      en: "Edgewonk dashboard, trading calendar and trade checklist"
+      ru: "Панель Edgewonk, торговый календарь и чек-лист сделки"
+      zh: "Edgewonk 仪表盘、交易日历与交易检查清单"
+
+kraken_pro:
+  - image: "/assets/images/software-screenshots/kraken_pro/trading-workspace.webp"
+    preview: "/assets/images/software-screenshots/kraken_pro/trading-workspace-preview.webp"
+    source: "https://support.kraken.com/articles/setting-up-a-versatile-layout-on-kraken-pro"
+    width: 1536
+    height: 655
+    caption:
+      en: "Kraken Pro workspace layout with a price chart and favorites list"
+      ru: "Раскладка Kraken Pro с графиком цены и избранными рынками"
+      zh: "Kraken Pro 价格图及自选市场工作区"
+
+coinbase_advanced:
+  - image: "/assets/images/software-screenshots/coinbase_advanced/spot-workspace.webp"
+    preview: "/assets/images/software-screenshots/coinbase_advanced/spot-workspace-preview.webp"
+    source: "https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/dashboard-overview"
+    width: 1050
+    height: 532
+    caption:
+      en: "Coinbase Advanced workspace with BTC-USD chart, order book and order ticket"
+      ru: "Терминал Coinbase Advanced с графиком BTC-USD, стаканом и формой заявки"
+      zh: "Coinbase Advanced 工作区：BTC-USD 图表、订单簿与委托表单"
+
+binance_spot:
+  - image: "/assets/images/software-screenshots/binance_spot/spot-order-book.webp"
+    preview: "/assets/images/software-screenshots/binance_spot/spot-order-book-preview.webp"
+    source: "https://www.binance.com/en-NZ/support/faq/detail/115003765031"
+    width: 1600
+    height: 972
+    caption:
+      en: "Binance Spot terminal with candlesticks, a market order book and order controls"
+      ru: "Терминал Binance Spot со свечами, стаканом и формой заявки"
+      zh: "Binance Spot 现货终端的蜡烛、盘口与委托操作区"
+
+binance_testnet:
+  - image: "/assets/images/software-screenshots/binance_testnet/test-network-home.webp"
+    preview: "/assets/images/software-screenshots/binance_testnet/test-network-home-preview.webp"
+    source: "https://testnet.binance.vision/"
+    width: 1320
+    height: 765
+    caption:
+      en: "Binance Spot Test Network public entry page with authentication and environment notes"
+      ru: "Стартовая страница Binance Spot Test Network со входом и описанием среды"
+      zh: "Binance Spot Test Network 的公开入口与环境说明"
+
+okx_spot:
+  - image: "/assets/images/software-screenshots/okx_spot/web-chart-workspace.webp"
+    preview: "/assets/images/software-screenshots/okx_spot/web-chart-workspace-preview.webp"
+    source: "https://www.okx.com/en-us/help/how-do-i-use-the-chart-trading-layout"
+    width: 1596
+    height: 820
+    caption:
+      en: "OKX web chart layout with candles, order book and ticket"
+      ru: "Веб-терминал OKX с графиком, стаканом и формой заявки"
+      zh: "OKX 网页图表布局中的蜡烛、盘口与委托表单"
+
+okx_demo:
+  - image: "/assets/images/software-screenshots/okx_demo/demo-mode.webp"
+    preview: "/assets/images/software-screenshots/okx_demo/demo-mode-preview.webp"
+    source: "https://www.okx.com/help/how-do-i-use-demo-trading"
+    width: 1600
+    height: 1064
+    caption:
+      en: "Official OKX help showing the Demo trading switch in the web workspace"
+      ru: "Вход в режим Demo trading в веб-терминале OKX из официальной справки"
+      zh: "OKX 官方帮助中的网页版 Demo trading 入口"
+
+coingecko:
+  - image: "/assets/images/software-screenshots/coingecko/bitcoin-aggregate-chart.webp"
+    preview: "/assets/images/software-screenshots/coingecko/bitcoin-aggregate-chart-preview.webp"
+    source: "https://support.coingecko.com/articles/5204211327-what-is-the-timezone-used-in-Coingecko-charts"
+    width: 1536
+    height: 1048
+    caption:
+      en: "CoinGecko Bitcoin price chart with its time and price tooltip"
+      ru: "График цены Bitcoin на CoinGecko с датой и ценой в подсказке"
+      zh: "CoinGecko 比特币聚合价格图与时间、价格提示"
+
+finviz_screener:
+  - image: "/assets/images/software-screenshots/finviz_screener/screener-workspace.webp"
+    preview: "/assets/images/software-screenshots/finviz_screener/screener-workspace-preview.webp"
+    source: "https://finviz.com/blog/flag-filter-and-sync-stocks-across-portfolios-and-screens/"
+    width: 1600
+    height: 951
+    caption:
+      en: "Finviz Elite stock screener with filters and the results table"
+      ru: "Скринер Finviz Elite с фильтрами и таблицей результатов"
+      zh: "Finviz Elite 股票筛选器的过滤条件与结果表"
+
+quantconnect_live:
+  - image: "/assets/images/software-screenshots/quantconnect_live/strategy-dashboard.webp"
+    preview: "/assets/images/software-screenshots/quantconnect_live/strategy-dashboard-preview.webp"
+    source: "https://www.quantconnect.com/docs/v2/cloud-platform/live-trading/results"
+    width: 1057
+    height: 657
+    caption:
+      en: "QuantConnect live-run dashboard with strategy equity and the Holdings, Orders and Logs tabs"
+      ru: "Панель запущенной стратегии QuantConnect с капиталом и вкладками позиций, заявок и журнала"
+      zh: "QuantConnect 实时运行面板中的策略净值、持仓、委托和日志"

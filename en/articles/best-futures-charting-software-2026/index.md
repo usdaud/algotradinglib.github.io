@@ -8,12 +8,66 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 14
 reviewed: "2026-12-03"
-software_screens: [{"key":"sierra_chart","product":"Sierra Chart"},{"key":"ninjatrader","product":"NinjaTrader"},{"key":"motivewave","product":"MotiveWave"}]
+software_screens: [{"key": "sierra_chart", "product": "Sierra Chart"}, {"key": "ninjatrader", "product": "NinjaTrader"}, {"key": "tradingview", "product": "TradingView", "index": 1}, {"key": "motivewave", "product": "MotiveWave"}]
 ---
 
 The alert in your morning review says price jumped three points. Open yesterday’s [futures contract](../../pedia/f/futures_contract.md) and the new one side by side. The [roll](../../pedia/f/futures_rollover.md) may explain the move before you change a single indicator setting.
 
 Choose a futures charting platform by how clearly it explains the history you see. Sierra Chart exposes detailed continuous contract rules. NinjaTrader gives desktop users named merge policies. TradingView is convenient for viewing continuous charts in a browser, and MotiveWave is useful when you already have a data connection and need to check contract history and backfill.
+
+## Practical walkthroughs
+
+### Sierra Chart
+
+Sierra Chart is a desktop charting and execution workspace with Chart DOM, Numbers Bars and replay. It suits a trader who wants to configure the session, record type and visual studies explicitly.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Detailed chart settings and local files make it possible to repeat an investigation on the same contract and inspect volume by price.
+
+**Limitations.** Setup has a learning curve. Market depth requires suitable data, and reproducing another installation means matching its chart settings, service and session times.
+
+**Try it.** Replay a short slice around a same-price burst. Compare the price-level volume on Numbers Bars with Time and Sales, then turn on available depth history and note what evidence the underlying file contains. [Documentation](https://www.sierrachart.com/index.php?page=doc/ReplayChart.html)
+
+### NinjaTrader
+
+NinjaTrader is a desktop futures workspace with charts, simulated orders and Playback. It lets you rehearse how a manual trade or an automated rule behaves through a recorded session.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Chart, order panel and fills can be inspected together. Saved templates shorten the next run if the same contract, session and settings are used.
+
+**Limitations.** Market Replay and playback from historical data can expose different events. Playback availability, contract rollover and the simulator's fill behavior all need checking.
+
+**Try it.** Load one recorded opening session with the correct contract month. Place a simulated bracket around the first test entry and compare the order panel with the individual executions after replay. [Documentation](https://ninjatrader.com/support/helpguides/nt8/playback.htm)
+
+### TradingView
+
+TradingView combines browser charts, saved layouts, Pine studies and alerts. It works well for a watchlist that moves quickly from a broad view to a chart with an annotated decision.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Layouts make it easy to keep a higher timeframe and a working chart together. Pine formalizes alert conditions that would otherwise live in a note.
+
+**Limitations.** Feeds and sessions depend on the specific symbol. Intrabar alert timing and broker routing require separate checks, particularly when an alert leaves the chart over a webhook.
+
+**Try it.** Put the same exchange symbol on daily and 15-minute charts. Set a bar-close alert on the shorter timeframe, then save a screenshot and a timestamped alert record for one trigger. [Documentation](https://www.tradingview.com/support/)
+
+### MotiveWave
+
+MotiveWave is a desktop platform with market studies, chart layouts and order-flow views. Its footprint chart gives you a view of traded volume by price within a bar.
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** It puts order-flow evidence beside existing trend studies, which helps compare a candidate level on several timeframes without leaving the workspace.
+
+**Limitations.** Features depend on version and data connection. History suitable for candles may not have the trade detail a footprint needs.
+
+**Try it.** Take a price level from a daily chart and open a footprint around the first touch. Check the contract symbol and session before comparing its buy/sell volume with the next touch. [Documentation](https://docs.motivewave.com/)
 
 ## Compare chart settings before comparing signals
 
@@ -37,8 +91,6 @@ NinjaTrader's merge settings give you three useful comparison runs. Start from o
 TradingView documents back adjustment for its continuous futures charts. Try the historical view with the setting off and on, then open the actual month you are studying. Keep the dated symbol with every exported price level or fill so you can reconcile it later.
 
 In MotiveWave, inspect the continuous contract and backfill settings available for the connection. Check the oldest contract included and how much intraday history is present. The gap can look different if one source provides a settlement and the other supplies the last bar of the session. [TradingView back adjustment](https://www.tradingview.com/support/solutions/43000685266-how-can-i-enable-backadjustment-for-continuous-futures/) · [MotiveWave futures backfill](https://docs.motivewave.com/knowledge-base/general/futures-contract-backfill)
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Did the contract rise or did the chart switch months?
 

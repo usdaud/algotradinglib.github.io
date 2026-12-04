@@ -40,3 +40,15 @@ Forward-filling the missing close would give a synthetic zero return at 02:00 an
 {% include editorial_example_code.html %}
 
 Remove the duplicate and compare the coverage result, then change its value to exercise the conflicting-version check. [Build an hourly bar from minutes](/en/articles/resample-minute-candles-to-hourly/).
+
+## Tell a missing bar from a closed market
+
+Build the expected schedule before comparing timestamps. For a 24/7 source, a one-hour clock would normally include the hour after every observation. An exchange-listed stock on a holiday has no such expectation. On a session spanning a daylight-saving transition, build intervals in the exchange's time zone, then convert the expected instants to UTC. Use the same convention as the feed for whether a row names the opening or closing time.
+
+Suppose records are at 10:00, 11:00, 11:00 and 13:00. The duplicate is a problem even though the row count is four. Compare the duplicate fields before choosing a correction. Two messages for 11:00 may be an early version and a later final revision. If 12:00 is within the expected schedule and the provider documents empty bars as omitted, consult its trade records before treating the gap as an ingestion outage.
+
+### Make the repair visible
+
+For backtesting, keep fields recording the original source and the reason a row was added or unavailable. A carry-forward marker with zero traded volume can support a consistent timestamp axis, but it should not simulate a fill at the carried value. Some strategies should skip an entire feature window that spans an unknown gap, particularly when their signal depends on volume or a sudden high.
+
+Compare results before and after repair around the affected window. Log earliest affected signal and whether the market was eligible to trade. If the strategy becomes materially better only after filling unspecified gaps, review those synthetic rows before accepting the improvement. Periodically re-run the same audit on newly appended history and preserve the calendar version used to judge missing intervals.

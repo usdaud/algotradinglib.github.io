@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 11
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect"}, {"key": "ctrader", "product": "cTrader"}, {"key": "freqtrade", "product": "Freqtrade"}]
+software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "lean_cli", "product": "LEAN CLI"}, {"key": "stocksharp_runner", "product": "StockSharp Runner"}, {"key": "ctrader", "product": "cTrader"}, {"key": "freqtrade", "product": "Freqtrade"}]
 ---
 
 Представьте обновление, пока на бирже висит заявка. При любом варианте [размещения робота](../../pedia/c/cloud_computing_in_trading.md) нужно знать, где хранится [состояние заявок](../../pedia/o/order_management_systems_%28oms%29.md) и какой экземпляр отправит следующее сообщение.
@@ -24,11 +24,76 @@ software_screens: [{"key": "quantconnect", "product": "QuantConnect"}, {"key": "
 
 [Облачный запуск QuantConnect](https://www.quantconnect.com/docs/v2/cloud-platform/live-trading/deployment) · [Развёртывание через LEAN CLI](https://www.quantconnect.com/docs/v2/lean-cli/api-reference/lean-live-deploy) · [Командная строка StockSharp Runner](https://doc.stocksharp.com/en/topics/runner/command_line) · [Облако cTrader](https://help.ctrader.com/ctrader-algo/documentation/cloud-features/) · [Docker в Freqtrade](https://www.freqtrade.io/en/stable/docker_quickstart/)
 
+## Как работать с каждой программой
+
+### QuantConnect
+
+QuantConnect выводит проект LEAN в браузер. В нём можно открыть результат бэктеста и пройти от изменения капитала к конкретным сделкам.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Ордеры, журналы и кривая капитала лежат рядом. Другому участнику проще открыть тот же проект и перепроверить спорную сделку.
+
+**Ограничения.** Для повторения результата надо сохранить источник и доступность данных, правила отбора бумаг, корректировку цен и модель брокера. Настройки облачного и локального запусков должны совпасть.
+
+**Пример.** Возьмите акцию со сплитом внутри выборки. Сравните число бумаг и деньги до и после события, затем сверьте комиссию по журналу заявок. [Документация](https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/results)
+
+### LEAN CLI
+
+LEAN CLI запускает проект LEAN на вашей машине через Docker. Это вариант, когда нужно хранить результаты рядом с версией проекта и повторять прогон без изменения окружения.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Версию образа можно зафиксировать и проверить выходные файлы на двух машинах. Отдельно видно, какой набор данных использован и куда попал отчёт.
+
+**Ограничения.** Понадобятся рабочий Docker, место на диске и источник данных. Настройки брокера и права на данные при переносе надо сверить.
+
+**Пример.** Прогоните один инструмент в фиксированном образе, затем повторите в чистой папке на тех же данных. Сначала сравните первое исполнение и комиссии. [Документация](https://www.quantconnect.com/docs/v2/lean-cli/api-reference/lean-backtest)
+
+### StockSharp Runner
+
+StockSharp Runner запускает стратегию из командной строки, включая проверку на истории и рабочий режим с настроенным подключением. Подходит для отдельной машины, где конфигурация хранится рядом со стратегией.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Сохранённая команда помогает повторить запуск и разобрать, с какими настройками он прошёл. Запуск можно испытать отдельно от графического редактора.
+
+**Ограничения.** Сервер, коннекторы и надзор за процессом остаются у команды. Доступы храните отдельно, а восстановление журнала заявок проверьте при обрыве.
+
+**Пример.** Сначала выполните исторический прогон с нужной конфигурацией. Затем на демосчёте перезапустите процесс с открытой заявкой и сверьте её перед новым запуском торговли. [Документация](https://doc.stocksharp.com/en/topics/runner/command_line)
+
+### cTrader
+
+cTrader Algo связывает cBot с терминалом, счётом брокера и его правилами для символов. На пробном запуске можно одновременно видеть котировки и события заявок.
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** На демосчёте удобно проверить, принимает ли брокер нужный тип заявки и объём. Журнал cBot помогает объяснить цифры из отчёта тестера.
+
+**Ограничения.** У брокеров различаются торговые часы и перевод лотов в единицы. Для запуска в облаке отдельно проверьте зависимости и работу с локальными файлами.
+
+**Пример.** Выставьте одну тестовую заявку нужного размера и выгрузите исполнение. Сверьте объём в единицах инструмента и позицию после отмены или перезапуска. [Документация](https://help.ctrader.com/ctrader-algo/how-tos/cbots/backtest-a-trading-bot/)
+
+### Freqtrade
+
+Freqtrade — криптобот для своего сервера или компьютера. Стратегию обычно задают через свечи, список пар и условия выхода. Исторический тест и dry-run проверяют разные этапы работы.
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Экспорт бэктеста, история сделок и журнал dry-run дают точки сверки до подключения торгового счёта.
+
+**Ограничения.** За процесс и за данные отвечает владелец. Свечи не показывают место в очереди, а правила и точность заявок зависят от биржи.
+
+**Пример.** Запустите одну пару на заданном таймфрейме. Возьмите сделку рядом с максимумом или минимумом свечи, проверьте цену выхода из экспорта и найдите аналогичное решение в журнале dry-run. [Документация](https://www.freqtrade.io/en/stable/backtesting/)
+
 ## Добавьте в смету одну репетицию
 
 На демосчёте остановите процесс при открытой заявке и измерьте время до появления пригодных данных. Сверьте заявку и позицию перед разрешением новых действий. Поднимите вторую копию из резервной на отдельной машине и проверьте, что отправлять может только один экземпляр. Запишите время восстановления, срок хранения журналов и время оператора.
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Считаем время на обслуживание робота
 

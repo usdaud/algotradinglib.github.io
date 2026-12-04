@@ -23,11 +23,37 @@ software_screens: [{"key": "freqtrade", "product": "Freqtrade"}, {"key": "hummin
 
 [Freqtrade 回测假设](https://www.freqtrade.io/en/stable/backtesting/#assumptions-made-by-backtesting) · [未来数据检查](https://www.freqtrade.io/en/latest/lookahead-analysis/) · [Hummingbot 控制器](https://hummingbot.org/strategies/v2-strategies/controllers/) · [Dashboard 回测设置](https://hummingbot.org/dashboard/backtest/)
 
+## 各软件的实际用法
+
+### Freqtrade
+
+Freqtrade 是自托管加密交易机器人，策略一般从蜡烛、交易对和退出条件开始。历史回测与 dry-run 分别检验同一流程的不同部分。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 回测导出、持久化成交记录和 dry-run 日志提供多个检查点，接入交易账户前就能核对。
+
+**局限。** 运行环境和数据由用户维护。蜡烛无法描述排队位置，每家交易所也有自己的订单规则及精度。
+
+**动手试试。** 先用一个交易对与固定周期运行。找到接近蜡烛高点或低点退出的成交，核对导出价与退出规则，再在 dry-run 日志中寻找同类决策。 [官方文档](https://www.freqtrade.io/en/stable/backtesting/)
+
+### Hummingbot
+
+Hummingbot 提供交易所连接器和策略组件。做市最能体现它的工作方式：机器人同时维护挂单、更新报价并跟踪库存。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 控制器与连接器分离，便于把库存逻辑与交易所细节分开。报价日志可以解释哪一侧改了价格以及原因。
+
+**局限。** 不同连接器能力不同。模拟运行能暴露状态错误，但难以衡量排队优先级、逆向选择和链上交易延迟。
+
+**动手试试。** 模拟买单成交而卖单仍挂着，跟踪刷新后的库存，并检查控制器对卖单是改价、撤回还是保留。 [官方文档](https://hummingbot.org/strategies/v2-strategies/controllers/)
+
 ## 观察 K 线内部的价格顺序
 
 两条序列可以有相同的开盘、最高、最低与收盘。合并成 K 线后，达到两档限价的顺序会丢失。若拿到头寸才允许卖出，这个顺序足以改变结果。更细的数据能减少歧义，同时仍需指定触价或穿价时的成交规则。
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## 一根 K 线能说明两张限价单的顺序吗
 

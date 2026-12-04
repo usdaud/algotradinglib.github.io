@@ -8,11 +8,27 @@ author: gromo-zeka
 topic: market-data
 editorial_order: 1
 reviewed: "2026-12-03"
+software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}]
 ---
 
 Open the downloaded CSV and inspect its first and last completed [candles](../../pedia/c/candlestick.md). This is a small five-minute check before you start [working with historical data](../../pedia/h/historical_data_analysis.md) and commit to a backtest period.
 
 An OHLCV row stores the open, high, low, close and base-asset volume for an interval. Use closed candles in a historical test. Kraken’s OHLC response appends the still-forming interval, so its last row can change between requests. [Kraken OHLC reference](https://docs.kraken.com/api-reference/market-data/get-ohlc-data)
+
+## Working with the data sources
+
+### Kraken Pro
+
+Kraken Pro provides a market workspace with charts, trade prints and an order book. The public market API gives a second view of the exchange data if you need to keep a reproducible record.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** It's practical to see the book and tape together and to tie changes to the exact pair. Kraken documents how its pair names and market data responses are represented.
+
+**Limitations.** Fee tier, region, precision rules and API history limits need checking for the exact pair. A top level for a small size says little about the average price of a larger order.
+
+**Try it.** Open BTC/USD, record top bid and ask along with their sizes, then snapshot enough further levels for a hypothetical 0.1 BTC. Note the timestamp and calculate the size-weighted average separately. [Documentation](https://support.kraken.com/articles/kraken-pro-trading-interface-guide)
 
 ## Export a new file
 
@@ -45,3 +61,13 @@ Save the exchange, pair, granularity, UTC convention, retrieval timestamp and sa
 [Download the Python check](../../../assets/downloads/editorial/download-kraken-ohlcv-csv.py) · [Sample daily candles (CSV)](../../../assets/downloads/editorial/kraken-daily-sample.csv)
 
 Keep the CSV next to the script. For a failure check, copy the CSV and remove one nonfinal row. The gap check will stop before the next day’s percentage is silently interpreted as one day. [Diagnose gaps](/en/articles/find-ohlcv-gaps/) · [Aggregate minute data to hours](/en/articles/resample-minute-candles-to-hourly/).
+
+## A daily job can succeed and still leave a hole
+
+Assume the export runs at 12:04 and writes one-hour candles through 11:00. The candle stamped 12:00 is still open. If you store that row as final and append tomorrow, an apparently complete file can contain yesterday's preliminary close. Re-run around 13:01 and verify that the later export includes 12:00 with a final value. When you update a rolling file, use pair, interval and candle start as the key and compare the overlapping finalized rows.
+
+If you need more history than the current REST window gives you, inventory the data by month first. Store the source, license if applicable, market identifier and time convention in a short manifest alongside the export. An archive and recent API tail may use different formats or abbreviations. Check the overlapping period for differences in price or volume before concatenating the files. Separate a missing month from a file that only contains different symbols.
+
+### Use one independent spot check
+
+Pick an hour with active trading. Look up the applicable pair on Kraken Pro and align its time bracket to UTC. Compare the candle's open and close from the CSV with the beginning and end of that hour. Check numerical precision and whether the screen shows a forming candle. One matching row is evidence that your mapping is plausible. A larger audit also needs the last committed timestamp, the row count and a gap check around the daylight-saving transition or exchange outage.

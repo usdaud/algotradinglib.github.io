@@ -9,6 +9,7 @@ topic: platforms
 editorial_order: 1
 featured: true
 reviewed: "2026-12-02"
+software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}, {"key": "binance_spot", "product": "Binance Spot"}, {"key": "okx_spot", "product": "OKX Spot"}, {"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
 ---
 
 把交易对页面与 API 文档并排打开。找到需要的[现货市场（英文）](../../../en/pedia/s/spot_market.md)后，继续核对[交易 API（英文）](../../../en/pedia/a/api_trading.md)是否提供所需数据和订单状态。
@@ -36,6 +37,86 @@ reviewed: "2026-12-02"
 | OKX | [BTC-USDT 行情](https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT) | <code>data[0].last</code> |
 
 USD 和 USDT 是不同的报价币种。比较价格时要统一报价币种和时间。评估成交成本时，要记录价差以及给定订单规模可用的订单簿深度。
+
+## 各平台的实际操作
+
+### Kraken Pro
+
+Kraken Pro 提供图表、逐笔成交和订单簿；公共行情 API 可以给同一市场留下可重复核查的记录。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 盘口和成交可一同观察，文档说明交易对代码与行情响应结构。
+
+**局限。** 还需核对对应市场的费率、地区、精度及 API 历史范围。少量挂牌的最优价并不能概括大单均价。
+
+**动手试试。** 打开 BTC/USD，记录最优买卖与数量并保存足以覆盖假设 0.1 BTC 的深度，标上时间再单独计算按数量加权的均价。 [官方文档](https://support.kraken.com/articles/kraken-pro-trading-interface-guide)
+
+### Coinbase Advanced
+
+Coinbase Advanced 为符合资格的账户提供图表、委托、订单簿和成交历史，可在真实美元现货界面中对照价格与订单。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 价格阶梯和成交记录便于区分盘口流动性与已成交量，公共行情也可以与订单流程分开检验。
+
+**局限。** 地区和账户等级影响费率与功能。Advanced Trade 沙盒只有有限的模拟响应，无法重建实时队列。
+
+**动手试试。** 在和另一平台相同的一分钟内保存 BTC-USD 订单簿，对照顶层及后续深度，记录假设的账户费率再比较模拟成交。 [官方文档](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/dashboard-overview)
+
+### Binance Spot
+
+Binance Spot 按市场显示图表、订单簿和订单票据。API 对价格步长、数量步长和最低名义金额给出明确过滤规则。
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 文档与独立 Spot Test Network 便于在没有实盘交易的情况下验证请求格式和订单状态。
+
+**局限。** 各 Binance 实体及地区的可用市场不同，测试环境和现货图也无法确定实盘成交价。
+
+**动手试试。** 从目标环境查 BTC/USDT 过滤器，把假设数量取在步长边界下方，按规则调整后再计算名义金额。 [官方文档](https://www.binance.com/en-NZ/support/faq/detail/115003765031)
+
+### OKX Spot
+
+OKX Spot 提供现货界面和市场元数据，API 将现货类别与最小价格步长、数量步长和最小下单量写清楚。
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 产品元数据能作为订单校验起点。若该市场在演示环境开放，也可以另外演练接入。
+
+**局限。** 地区、账户模式和市场支持范围会影响测试。现货数量与合约张数需要分别解释。
+
+**动手试试。** 查现货类别下的 `BTC-USDT`，写下 tick、lot 和最低量。分析一张假设临界订单，先核对舍入后的值再计算成本。 [官方文档](https://www.okx.com/help/cryptocurrency-trading-app-web)
+
+### Binance Spot Testnet
+
+Binance Spot Testnet 是独立凭证、虚拟余额的 API 练习环境，适合测试现货请求、过滤器和响应。
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 可以自动验证请求、受理状态、撤单与成交对账，无需出资账户。
+
+**局限。** 重置可能清除状态，接口范围也与生产不同。这里的市场行为不适合估计实盘成交质量。
+
+**动手试试。** 在测试账户先读取交易对元数据，构造一条有效请求与一条刻意违反数量步长的请求，记下订单跟踪器如何区分参数拒绝和已挂单。 [官方文档](https://developers.binance.com/docs/binance-spot-api-docs/faqs/testnet)
+
+### OKX Demo Trading
+
+OKX Demo Trading 是交易所的模拟环境。使用 API 时，对适用请求需使用演示凭证与文档中的模拟标志。
+
+{% assign product_screenshot = page.editorial_screenshots[5] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 网页、App 和测试 API 的独立入口有助于验证订单是否出现在预期环境、应用是否正确识别状态。
+
+**局限。** 地区及账户模式影响可用市场和接口。队列行为与成交价格只属于模拟。
+
+**动手试试。** 先查模式和产品类别，再按 ID 回读测试订单，撤掉剩余数量，并在同一个演示环境确认最终状态。 [官方文档](https://www.okx.com/help/how-do-i-use-demo-trading)
 
 ## Kraken Pro · 美元现货行情
 

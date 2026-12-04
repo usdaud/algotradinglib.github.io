@@ -8,12 +8,10 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 9
 reviewed: "2026-12-03"
-software_screens: [{"key": "atas", "product": "ATAS"}, {"key": "sierra_chart", "product": "Sierra Chart"}, {"key": "jigsaw_trading", "product": "Jigsaw Trading"}]
+software_screens: [{"key": "atas", "product": "ATAS"}, {"key": "sierra_chart", "product": "Sierra Chart"}, {"key": "jigsaw_trading", "product": "Jigsaw Trading", "index": 1}]
 ---
 
 Возьмите кластер, на котором бросается в глаза перевес покупок, и найдите сделки за ним. Так проще сравнить [анализ потока ордеров](../../pedia/o/order_flow_analysis.md) на двух платформах. Если цифры расходятся, сначала посмотрите, с какого момента каждая считает [накопительную дельту](../../pedia/c/cumulative_volume_delta.md).
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 Кластеры показывают объём с разбивкой по цене и стороне. Стакан отражает выставленные заявки. Лента хранит фактические сделки. При выборе программы определите, какой источник влияет на решение, и подтвердите, что нужный поток существует для того же инструмента и сессии.
 
@@ -24,6 +22,47 @@ software_screens: [{"key": "atas", "product": "ATAS"}, {"key": "sierra_chart", "
 | Jigsaw Trading | Depth & Sales и короткий Market Replay | Инструмент и подключение для реплея. Сопоставьте состояние стакана с лентой около известной сделки. |
 
 [Кластерные графики ATAS](https://help.atas.net/en/support/solutions/articles/72000606631-cluster-settings) · [Sierra Chart Numbers Bars](https://www.sierrachart.com/index.php?l=doc%2FNumbersBars.php) · [Реплей Sierra Chart](https://www.sierrachart.com/index.php?file=doc%2FReplayChart.html) · [Реплей Jigsaw](https://daytradr.jigsawtrading.com/market-replay.html)
+
+## Как работать с каждой программой
+
+### ATAS
+
+ATAS — рабочая среда для анализа потока с кластерными графиками, объёмом сделок и видами глубины. Активность на каждой цене можно увидеть внутри свечи.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Кластеры и связанные виды показывают объём исполнений, который трудно прочитать на обычном OHLC. К сохранённой раскладке легко вернуться с теми же данными.
+
+**Ограничения.** Картина зависит от потока, группировки и отнесения сделок к bid или ask. Подсветка исполненного объёма не восстанавливает историю очереди лимитных заявок.
+
+**Пример.** Откройте два бара, тестирующих одну цену. Сравните исполненный объём на ней и сверьте ленту, чтобы понять, менялась ли последовательность или только общий объём. [Документация](https://help.atas.net/)
+
+### Sierra Chart
+
+Sierra Chart — настольная среда для анализа и исполнения с Chart DOM, Numbers Bars и повтором сессии. Подходит тем, кто хочет сам настроить тип записи и торговые часы.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Подробные настройки графика и локальные файлы позволяют повторить проверку того же контракта и разобрать объём на конкретной цене.
+
+**Ограничения.** Настройка требует времени. Для глубины нужен соответствующий поток, а для повтора чужого результата — те же настройки графика, сервис и часы сессии.
+
+**Пример.** Воспроизведите небольшой отрезок всплеска сделок на одной цене. Сверьте объём в Numbers Bars с лентой, затем включите доступную глубину и посмотрите, какие события действительно есть в файле. [Документация](https://www.sierrachart.com/index.php?page=doc/ReplayChart.html)
+
+### Jigsaw Trading
+
+Jigsaw Trading ставит лестницу заявок и сделки в центр работы. Depth & Sales помогает разобрать, что изменилось непосредственно перед входом или отменой заявки.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Цена, остаток в стакане и уже прошедшие сделки видны вместе. Удобнее различать исполнения и исчезнувшие лимитные заявки.
+
+**Ограничения.** Возможности репетиции зависят от записи глубины и настроек симуляции. Видимый объём может исчезнуть без сделки, причины по одному стакану неизвестны.
+
+**Пример.** Повторите короткий отрезок и отметьте цену, на которой уменьшился объём. Сопоставьте изменение с лентой и запишите, какая часть снижения подтверждается сделками. [Документация](https://www.jigsawtrading.com/)
 
 ## Сведите настройки перед сравнением кластеров
 

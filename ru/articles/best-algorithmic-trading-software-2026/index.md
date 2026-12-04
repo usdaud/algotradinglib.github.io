@@ -8,12 +8,10 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 1
 reviewed: "2026-12-03"
-software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "nautilustrader", "product": "NautilusTrader"}]
+software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1}, {"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "nautilustrader", "product": "NautilusTrader"}, {"key": "stocksharp_api", "product": "StockSharp API"}]
 ---
 
 В понедельник робот стартует, а после первого обрыва связи показывает позицию, которая расходится с данными брокера. Если [алготорговая стратегия](../../pedia/a/algorithmic_trading.md) уже прошла [бэктест](../../pedia/b/backtesting.md), такая репетиция скажет о платформе больше, чем ещё один прогон доходности.
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 Начните выбор с входных данных и правила отправки заявки. Для дневного портфеля ETF важны торговый календарь, дивиденды и целевые веса. Стратегии по стакану нужны последовательность обновлений, подтверждения заявок и точный журнал сделок. Наличие одного и того же брокера в списке интеграций обоих продуктов ещё ничего не говорит о поведении этих сценариев.
 
@@ -25,6 +23,60 @@ software_screens: [{"key": "quantconnect", "product": "QuantConnect", "index": 1
 | Стратегия на C# внутри торгового приложения на .NET | StockSharp или LEAN | Путь одного коннектора от истории до журнала биржи и сверки после перезапуска. |
 
 [Расписание в LEAN](https://www.quantconnect.com/docs/v2/writing-algorithms/scheduled-events) · [Тестер MetaTrader 5](https://www.metatrader5.com/en/terminal/help/algotrading/testing) · [Бэктестинг NautilusTrader](https://nautilustrader.io/docs/latest/concepts/backtesting/) · [Тест по истории в StockSharp](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
+
+## Как работать с каждой программой
+
+### QuantConnect
+
+QuantConnect выводит проект LEAN в браузер. В нём можно открыть результат бэктеста и пройти от изменения капитала к конкретным сделкам.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Ордеры, журналы и кривая капитала лежат рядом. Другому участнику проще открыть тот же проект и перепроверить спорную сделку.
+
+**Ограничения.** Для повторения результата надо сохранить источник и доступность данных, правила отбора бумаг, корректировку цен и модель брокера. Настройки облачного и локального запусков должны совпасть.
+
+**Пример.** Возьмите акцию со сплитом внутри выборки. Сравните число бумаг и деньги до и после события, затем сверьте комиссию по журналу заявок. [Документация](https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/results)
+
+### MetaTrader 5
+
+Тестер MetaTrader 5 запускает советника на символе брокера с выбранным режимом истории. На результат влияют данные сервера и режим учёта позиции.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Удобно прогонять готовый EA в тестере и затем сравнивать его с демосчётом того же брокера. История реальных тиков помогает заметить эффекты, скрытые дневными свечами.
+
+**Ограничения.** У двух серверов могут различаться названия символов, минимальные объёмы и режим счёта. Смена источника тиков меняет последовательность сделок.
+
+**Пример.** Возьмите EUR/USD у нужного брокера. Проверьте шаг лота и одну сделку, на которую повлияло изменение спреда. Сохраните режим тестера и время исполнения. [Документация](https://www.metatrader5.com/en/terminal/help/algotrading/testing)
+
+### NautilusTrader
+
+NautilusTrader обрабатывает рыночные события с их временем и воспроизводит историю из каталога данных. Это важно, когда стратегия по-разному реагирует на котировку, сделку и изменение стакана.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Поток событий даёт проверить срок жизни ордера и последовательность исполнения. Данные, модель времени и исполнение можно задавать отдельно.
+
+**Ограничения.** Итог зависит от качества и порядка входных сообщений. Подготовить каталог и сверить адаптер обычно дольше, чем загрузить файл дневных свечей.
+
+**Пример.** Воспроизведите пропуск по одному инструменту. Запишите последнее подтверждённое обновление, момент восстановления и первую разрешённую заявку. [Документация](https://nautilustrader.io/docs/latest/concepts/backtesting/)
+
+### StockSharp API
+
+StockSharp API предоставляет .NET-приложению коннекторы, запуск стратегии и эмуляцию на истории. В C# можно получать события исполнения и вести свой журнал заявок и позиций.
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Приложение задаёт, как учитывать сделки, хранить идентификаторы и восстанавливать состояние. В историческом тесте можно использовать данные, собранные для той же системы.
+
+**Ограничения.** Сопоставление символов, хранилище истории, правила исполнения и перезапуск остаются частью интеграции. Проверьте выбранный коннектор и поведение счёта.
+
+**Пример.** На одном инструменте разберите заявку с двумя исполнениями. Сверьте промежуточную позицию с выпиской и повторите эту проверку на записи потока. [Документация](https://doc.stocksharp.com/en/topics/api/testing/historical_data)
 
 ## Сохраните один эталонный прогон
 

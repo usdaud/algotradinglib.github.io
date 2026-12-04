@@ -46,3 +46,15 @@ Commission rates apply per fill and vary by scenario. The number of fills can di
 [Download the Python check](../../../assets/downloads/editorial/parameter-sensitivity-backtest.py) · [Sample daily candles (CSV)](../../../assets/downloads/editorial/kraken-daily-sample.csv)
 
 This short period is a shared sample for calculation checks. Reuse the same first eligible bar for all combinations and compare fills on the same price file before changing the search region. For an out-of-sample test, freeze the setting before its next evaluation window.
+
+## Inspect what the winning cell traded
+
+A promising parameter cell may have caught a single gap. Look at the dates and positions behind its score. Suppose one setting makes 8% from two trades, and its neighbors make 5% over twelve trades with similar drawdown. Find which trades the neighbors share and which one appears only at the peak. Exclude the largest winning trade once as a diagnostic and re-read the local neighborhood. Record the diagnostic alongside the original result.
+
+Add another dimension cautiously. A fast window of 20 may look good with one slow period and fail when the slow period changes slightly. Fix costs and the sample before expanding the grid. Save turnover, trade count and the longest drawdown next to the objective. If the good zone vanishes after a small cost increase, investigate trading frequency before searching for another winning cell.
+
+### Replay the decision to select a parameter
+
+Write down the objective and the dates that were available at selection. Use that rule to pick a parameter on a second earlier segment, keeping the following segment aside until the choice is frozen. Compare both the exact setting and the broader region that contains it. Repeat the workflow with identical settings but a different market regime. A broadly adequate region can be useful even when no individual cell wins on every fold.
+
+When you share the result, include the chosen period, the reason neighboring settings were rejected or retained, and the range of results over contiguous forward periods. The next reader can check whether “robust” meant similar raw P&L or merely the same strategy behavior in a meaningful part of the grid.

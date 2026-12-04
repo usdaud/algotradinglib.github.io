@@ -46,3 +46,15 @@ Re-run the synthetic trade at five combinations of per-side commission and adver
 The two fills total 201 per unit in either case. With slippage of 0.25 per unit on each side, gross profit is 0.50 per unit. Break-even fee is 0.50 / 201, about 0.249% per side. At 0.20% the trade earns 0.98 on ten units. At 0.30% it loses 1.03. In the grid this shift comes from fees alone.
 
 The example uses decimal arithmetic and excludes tier changes, variable spread and order-book depth. On a set of real trades, tag each fill’s cost model and export realized turnover. A change in average trade size can invalidate a cost estimate derived from trade count alone.
+
+## A cheaper fee schedule can still cost more
+
+Imagine two runs of the same $10,000 order. In the first, fills consume five basis points per side in price concessions and fees add two. In the second, commissions are zero and prices concede ten per side. Ignoring changes in notional between sides, the first round trip costs about $14 and the second about $20. Lower commissions are valuable when the execution quality holds up. A report with just a fee column gives the wrong ranking here.
+
+Start your estimate at the time the strategy committed to the order. If you measure from the first fill instead, you may miss a move while the request was in flight. Estimate the price concession using the buy or sell direction and keep it separate from the explicit commission. A wider spread already included in the historical bid or ask should be counted once. If you apply a spread approximation to a midpoint, keep that choice beside the source price.
+
+### Size and market conditions change the result
+
+Try a second run at twice the original size. With a flat percentage commission the money charge roughly doubles. The average fill can worsen if the larger order reaches another book level. Keep both the fraction filled and the average price in the experiment. A cost report that drops unfilled orders may favor the model that declines to trade under pressure.
+
+Use the same set of dates to model a calm hour and a fast market. Save gross P&L, fees and price concessions per trade, with the time and side. In a high-turnover strategy, estimate costs across both the ordinary and expensive parts of the day before tuning entries. A rate that looks tolerable when tested in the easiest conditions may dominate on precisely the orders the strategy is counting on.

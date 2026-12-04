@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 4
 reviewed: "2026-12-03"
-software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "scichart", "product": "SciChart", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
+software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"}, {"key": "plotly_js", "product": "Plotly.js"}, {"key": "scichart", "product": "SciChart JS", "index": 1}, {"key": "stocksharp_js_charts", "product": "StockSharp JS-Charts"}]
 ---
 
 Попробуйте отмотать [свечной график](../../pedia/c/candlestick.md) назад, пока в него приходят новые сделки. Хороший первый вопрос — останется ли окно на том месте, которое вы смотрите. Затем проверьте границу [торговой сессии](../../pedia/t/trading_session.md) у источника данных.
@@ -24,6 +24,60 @@ software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"
 
 [API рядов Lightweight Charts](https://tradingview.github.io/lightweight-charts/docs/api/interfaces/ISeriesApi) · [Свечи Plotly](https://plotly.com/javascript/reference/candlestick/) · [Финансовые графики SciChart](https://www.scichart.com/documentation/js/current/financial-charts/overview/) · [Исходники и примеры JS-Charts](https://github.com/StockSharp/JS-Charts)
 
+## Как работать с каждой программой
+
+### Lightweight Charts
+
+Lightweight Charts — компактная браузерная библиотека для финансовых рядов, перекрестия и шкалы времени. Котировки загружает ваше приложение, оно же отвечает за остальной интерфейс.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Готовая основа для свечей, объёмов и линий поверх цены. История и обновление последней свечи вызываются через прямые операции с рядом.
+
+**Ограничения.** Расчёт показателей, нормализация потока и специализированные слои остаются у разработчика. Частая проблема интеграции — задвоенное или пришедшее не по порядку время.
+
+**Пример.** Загрузите день минутных свечей. Несколько раз обновите последнюю с тем же временем и один раз добавьте новую минуту. После переподключения повторите последнее сообщение и проверьте число свечей. [Документация](https://tradingview.github.io/lightweight-charts/docs)
+
+### Plotly.js
+
+Plotly.js — универсальная библиотека интерактивных графиков с финансовыми рядами. Она подходит для исследования, где рядом со свечами нужны распределения, точки и другие панели.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** У разных типов графиков общий интерфейс настройки шкал, подсказок и экспорта. Данные из ноутбука можно перенести в браузерный дашборд.
+
+**Ограничения.** Большой поток тиков и частые перерисовки надо измерять отдельно. Биржевую логику обновлений и взаимодействий реализует приложение.
+
+**Пример.** Покажите свечи и среднюю за 10 баров сверху, проскальзывание — снизу. Увеличьте один утренний участок и проверьте, совпадает ли интервал времени на панелях. [Документация](https://plotly.com/javascript/candlestick-charts/)
+
+### SciChart JS
+
+SciChart JS предоставляет производительную графическую область и финансовые ряды для веб-приложений. Выбор проще оценить на тяжёлых данных с несколькими связанными видами.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Большие ряды и модификаторы взаимодействия доступны без написания собственного движка canvas.
+
+**Ограничения.** Лицензия и способ инициализации входят в стоимость решения. На конкретном устройстве узким местом всё равно могут стать память и передача данных.
+
+**Пример.** Откройте две связанные панели со свечами и быстро обновляемой лентой. Замерьте начальную загрузку, реакцию на прокрутку и память на самом медленном поддерживаемом устройстве. [Документация](https://www.scichart.com/documentation/js/current/)
+
+### StockSharp JS-Charts
+
+StockSharp JS-Charts даёт компоненты для свечей, индикаторов и торговых отметок. Библиотека уместна, если котировки и результаты стратегии должны быть видны на одной шкале времени.
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** В примерах есть финансовые наложения и уровни заявок. В прототипе сразу можно показать торговое событие рядом с ценой.
+
+**Ограничения.** Данные, время и связь отметки с исполнением задаёт приложение. Для нестандартного поведения заранее стоит проверить примеры интеграции.
+
+**Пример.** Отобразите среднюю и три состояния тестовой заявки: отправка, частичное и полное исполнение. Покажите всю сессию, затем приблизьте сделку и проверьте привязку отметок. [Документация](https://github.com/StockSharp/JS-Charts)
+
 ## Проведите один тест во всех прототипах
 
 1. Передайте закрытую свечу, затем обновление с той же меткой. Ожидайте одну исправленную свечу, если источник описывает замену.
@@ -34,8 +88,6 @@ software_screens: [{"key": "lightweight_charts", "product": "Lightweight Charts"
 Здесь можно менять период средних прямо на графике.
 
 {% include indicator_chart.html id="SmaEmaComparison" %}
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Считаем индикатор до обрезки окна
 

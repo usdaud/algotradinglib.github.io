@@ -35,3 +35,21 @@ At 12:00:00.990 a trade belongs to the earlier bucket. It reaches the bot at 12:
 - At 12:00:01.150, the same candle shows close 102 and volume 3.
 
 Both versions are valid for their observation times. Keep the first version and append the correction with its own arrival time. That lets you replay the earlier decision with the information the bot actually had. If two trades share an event timestamp, use the order documented by that feed.
+
+## Keep an as-seen candle and a final candle
+
+Picture a trade executed just before 11:00 and received two seconds into the next hour. Research performed after the close can place it in the 10:00 candle by event time. A process deciding at 11:00 did not see it yet. Record both views so you can reproduce the decision and still publish a corrected historical candle.
+
+Give each message an exchange timestamp, receipt timestamp and stable venue ID where available. An idempotent update changes the right candle once. Write the original and revised high, low and close with a version or change time. If that late trade produced the final high, check an alert whose threshold falls between the as-seen and revised high. The replay consuming the as-seen data should reach the same decision as the live process.
+
+### Turn lateness into a deliberate choice
+
+A strategy can wait a short grace period after the boundary to capture normal lateness. That also moves the first possible order price. Test zero delay and a deliberately longer wait on the same event trace, both using the proper execution clock. Different instruments may deserve different settings because an illiquid market and a busy one produce different gaps and arrivals.
+
+When you combine exchanges, record source identity and timestamp precision as well. Two clusters stamped the same millisecond may need deterministic ordering in a replay. Avoid inferring global chronology from local receipt across independent collectors. A useful review preserves what happened at the venue, when your process saw it, and when it acted.
+
+## Figure out when you would have submitted the order
+
+Take a strategy that fires when a one-minute high first reaches 101. The exchange reports a qualifying print at 10:59:59.900. The collector gets it at 11:00:00.150. A replay can assign it to the 10:59 candle and still wait until 11:00:00.150 to make it available to the strategy. If you price the order at the older event time, you have imported an execution opportunity the process did not yet know about.
+
+Add an explicit decision instant and the first eligible order instant to the recording. During review, keep the raw event fields and resulting candle version with them. Compare what happens with two late messages on opposite sides of the threshold. The record helps distinguish a valid update to a past candle from a decision that must be made on the current clock.

@@ -8,13 +8,67 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 15
 reviewed: "2026-12-03"
-software_screens: [{"key":"thinkorswim","product":"thinkorswim","index":1},{"key":"tastytrade","product":"tastytrade"},{"key":"livevol","product":"Cboe LiveVol"}]
 worked_example: {"title": "Expiration payoff for one 100/110 call spread", "columns": ["Underlying at expiry, USD", "Long call value, USD", "Short call liability, USD", "Opening debit, USD", "Net P&L, USD"], "chart": [4], "chart_title": "Profit or loss across expiration prices", "chart_type": "line"}
+software_screens: [{"key": "optionstrat", "product": "OptionStrat"}, {"key": "thinkorswim", "product": "thinkorswim Analyze", "index": 1}, {"key": "tastytrade", "product": "tastytrade"}, {"key": "livevol", "product": "Cboe LiveVol"}]
 ---
 
 Start with one [call spread](../../pedia/b/bull_call_spread.md) you can rebuild in every tool. At expiration the payoff has a clear shape. Open a date before expiration and you can see where [implied volatility](../../pedia/i/implied_volatility_%28iv%29.md) starts to matter.
 
 The right options analysis tool depends on where you are in the decision. OptionStrat is a visual way to assemble a spread and explore its payoff. The thinkorswim risk profile and tastytrade Analysis Mode help inspect a modeled position alongside the rest of the platform. Cboe LiveVol is useful when your research starts with options volatility, trades and quotes.
+
+## Practical walkthroughs
+
+### OptionStrat
+
+OptionStrat is a browser options builder that lets you move strikes, expirations and prices while inspecting a payoff. It is a quick way to see what a proposed structure actually owns and owes.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** The leg editor and payoff display react to a changed strike, which makes small scenario checks easy to repeat.
+
+**Limitations.** Quote timing and modeled volatility matter before expiry. The illustrated curve does not show the cost of executing all legs at a quoted level.
+
+**Try it.** Build a 100/105 call spread at a hypothetical $2.00 debit. Read the breakeven at 102 at expiry, then move the valuation date back and observe how the modeled value at 102 changes. [Documentation](https://optionstrat.com/build/bull-call-spread)
+
+### thinkorswim Analyze
+
+The Analyze tab in thinkorswim shows how a simulated or existing position's modeled value changes with the underlying price and date. Risk Profile can put both lines in one view.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Editing legs and moving the evaluation date make it easy to compare scenarios around an event. The price slices help tie a graph to concrete dollar outcomes.
+
+**Limitations.** Greeks, volatility and theoretical values depend on the inputs and pricing model. A profile says little about when each leg would actually fill or at what bid/ask spread.
+
+**Try it.** Add the same two strikes from a hypothetical vertical spread, then put the date cursor one week before expiry. Compare that modeled line with the expiration line at the lower strike. [Documentation](https://toslc.thinkorswim.com/center/howToTos/thinkManual/Analyze/Risk-Profile)
+
+### tastytrade
+
+tastytrade's analysis mode lives alongside its options order ticket. It lets you build a multi-leg idea, review the payoff and check which quote the ticket used for each leg.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Legs, expiration and payoff can be inspected without retyping the structure in a second app. The ticket helps distinguish the displayed strategy price from individual leg quotes.
+
+**Limitations.** A midpoint shown for a multi-leg order is only a reference. Quote delays, wide strikes and plan-specific account availability affect what you can actually test.
+
+**Try it.** Build a hypothetical five-point call spread. Compare the net debit at the midpoint with buying at the ask and selling at the bid, then identify which estimate you want in your notes. [Documentation](https://support.tastytrade.com/)
+
+### Cboe LiveVol
+
+Cboe LiveVol is an options analytics workspace for scanning the chain, reviewing implied volatility and exploring market activity over time. It helps when the decision starts at the chain or a historical comparison.
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Volatility and trade context across strikes help test whether two otherwise similar expiries represent the same exposure.
+
+**Limitations.** Data history, entitlements and the product tier determine which views are usable. A liquid-looking chain snapshot alone does not give a fill estimate for a strategy with several legs.
+
+**Try it.** Choose two expiries on either side of a published event. Compare implied volatility at strikes of similar moneyness and save the observation time alongside the quotes. [Documentation](https://datashop.cboe.com/livevol-pro)
 
 ## Compare the views you need
 
@@ -40,8 +94,6 @@ In tastytrade Analysis Mode, compare theoretical P&L with expiration P&L for the
 ## Cboe LiveVol for the market data behind the model
 
 LiveVol is a market analysis platform for options data, including volatility and trade analysis. Use it to inspect the inputs to a scenario. Record when you observed the chain and compare the bid and ask at the strikes you are studying. A stale leg can make an otherwise clean payoff graph rest on a price that was never simultaneously available with the other leg. [Cboe LiveVol platforms](https://datashop.cboe.com/livevol-pro)
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Where one call spread stops earning more
 

@@ -36,3 +36,15 @@ Take eight sample candles and two long trades of one unit each. On the first tra
 The first trade loses five units of profit to the timing change. The second gains five and gives the same total across both conventions. The average difference is zero and individual fills are still materially different. For a strategy that sizes by account balance, order and timing can also alter the quantity in a later trade. Compare individual fills, sequences and the equity path in addition to the final total.
 
 A buy signal on the last close returns no fill under the next-open convention. Let your backtest report that explicit state. Carrying forward the last known price would create a fill absent from the input.
+
+## Follow an overnight gap through the ledger
+
+Suppose a long signal appears when the daily close becomes final at 100. The next session opens at 104 and the eventual exit is at 109. Buying at 100 gives nine points before costs. Buying at 104 gives five. A short entry would experience the same price move in the opposite direction. Keep the individual gaps and sides available so a few unusual opens do not get lost inside a net average.
+
+A closing-auction order is another workflow. An order submitted before the auction deadline can be eligible for the closing print while using only the information available at submission. A rule that needs that day's official close first has a different timeline. Write down the session end, data availability, order deadline and first executable price. This becomes important on half-days and when a data export labels a daily bar with midnight.
+
+### Change the ending of the sample
+
+Remove the last session from the example so that the final signal has no next open. The backtest should have an outstanding decision with no fill at that spot. Add a following holiday and confirm the next eligible session is the exchange's next open. If the output still shows an immediate trade, inspect the series shift and session calendar before drawing conclusions about the strategy.
+
+One useful report shows both fill models for the same decisions and lists the dates producing the largest execution differences. Inspect those bars for earnings, a currency mismatch or a corporate action. If a split caused the difference, reconcile how the price and units were transformed before treating it as a real gap. An executable time rule makes the backtest less flattering in some samples and gives you a result you can follow after the next signal.

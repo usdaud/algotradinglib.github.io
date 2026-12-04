@@ -23,13 +23,39 @@ Before choosing a futures replay tool, record the exchange, expiry month and rep
 
 [NinjaTrader playback data](https://ninjatrader.com/support/helpguides/nt8/data_files.htm) · [NinjaTrader merge policy](https://support.ninjatrader.com/eu/s/article/Merge-Policy?language=en_US) · [Sierra Chart replay](https://www.sierrachart.com/index.php?file=doc%2FReplayChart.html) · [Sierra continuous contracts](https://www.sierrachart.com/index.php?l=doc%2FContinuousFuturesContractCharts.html)
 
+## Practical walkthroughs
+
+### NinjaTrader
+
+NinjaTrader is a desktop futures workspace with charts, simulated orders and Playback. It lets you rehearse how a manual trade or an automated rule behaves through a recorded session.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Chart, order panel and fills can be inspected together. Saved templates shorten the next run if the same contract, session and settings are used.
+
+**Limitations.** Market Replay and playback from historical data can expose different events. Playback availability, contract rollover and the simulator's fill behavior all need checking.
+
+**Try it.** Load one recorded opening session with the correct contract month. Place a simulated bracket around the first test entry and compare the order panel with the individual executions after replay. [Documentation](https://ninjatrader.com/support/helpguides/nt8/playback.htm)
+
+### Sierra Chart
+
+Sierra Chart is a desktop charting and execution workspace with Chart DOM, Numbers Bars and replay. It suits a trader who wants to configure the session, record type and visual studies explicitly.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** Detailed chart settings and local files make it possible to repeat an investigation on the same contract and inspect volume by price.
+
+**Limitations.** Setup has a learning curve. Market depth requires suitable data, and reproducing another installation means matching its chart settings, service and session times.
+
+**Try it.** Replay a short slice around a same-price burst. Compare the price-level volume on Numbers Bars with Time and Sales, then turn on available depth history and note what evidence the underlying file contains. [Documentation](https://www.sierrachart.com/index.php?page=doc/ReplayChart.html)
+
 ## Keep continuity for signals and retain the raw fills
 
 Use the continuous series for indicators when that matches the strategy design. Use the actual contract symbols and unadjusted traded prices for the ledger. The replacement contract can trade above the outgoing expiry even when the trader earns no profit between closing one and reopening the other. For a spread roll, retain both fills and each fee.
 
 The calculation below uses 50 USD per price point, the standard E-mini S&P 500 multiplier. Its prices and commission are synthetic. [CME contract overview](https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500.html)
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Reconcile a futures rollover from individual fills
 

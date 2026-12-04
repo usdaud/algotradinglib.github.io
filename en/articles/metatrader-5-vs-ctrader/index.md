@@ -8,12 +8,10 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 4
 reviewed: "2026-12-03"
-software_screens: [{"key": "metatrader5", "product": "MetaTrader 5"}, {"key": "ctrader", "product": "cTrader"}]
+software_screens: [{"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "ctrader", "product": "cTrader"}]
 ---
 
 For a [forex](../../pedia/f/foreign_exchange.md) strategy on these two terminals, keep one line from the broker statement beside the two tester reports. Check its time, size and fees first. Those three fields give you a concrete starting point for comparing a [backtest](../../pedia/b/backtesting.md).
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 MetaTrader 5 EAs use MQL5. cTrader Algo runs cBots and offers server-tick, bar and local CSV test data options. Start with the broker and symbol you intend to test, then match the venue data and simulator settings on both platforms. [MetaTrader 5 Strategy Tester](https://www.metatrader5.com/en/terminal/help/algotrading/testing) · [cTrader backtesting settings](https://help.ctrader.com/ctrader-algo/backtesting-and-optimizing-cbots/)
 
@@ -23,6 +21,34 @@ MetaTrader 5 EAs use MQL5. cTrader Algo runs cBots and offers server-tick, bar a
 | Price feed | Broker server, instrument name, tick or bar mode and date range |
 | Size and costs | Units per lot, minimum size, spread, commission and any overnight charges |
 | Fill assumptions | Order timestamp, available bid or ask, slippage and whether positions are closed at the end |
+
+## What each platform looks like in use
+
+### MetaTrader 5
+
+The MetaTrader 5 Strategy Tester runs Expert Advisors against a broker symbol and configurable history model. Test mode, account convention and the data available from that server matter to the result.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** The tester and terminal are useful together when you already have an EA and want to inspect simulated fills before trying it on a broker demo. Real-tick tests can expose effects hidden by bar-only data.
+
+**Limitations.** Broker symbols, volume minimums and account types can differ. A test on an alternate server or on generated ticks may produce another fill sequence.
+
+**Try it.** Choose one EUR/USD symbol on the intended server. Check its volume step and a trade across a spread change. Save tester mode, quote source and the order timestamps. [Documentation](https://www.metatrader5.com/en/terminal/help/algotrading/testing)
+
+### cTrader
+
+cTrader Algo connects a cBot to a terminal, a broker account and its symbol conventions. The terminal workflow is useful for observing quotes and order events while you check a new strategy settings file.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Strengths.** You can use a broker demo to examine whether the account accepts the intended order type and volume. The same cBot's detailed journal helps explain what the test report shows.
+
+**Limitations.** Every broker symbol can carry a different lot conversion and trading schedule. A hosted launch also needs a compatibility check for the bot's dependencies and local files.
+
+**Try it.** Create one order with intended size on demo, then export the execution. Compare the base-unit quantity with the intent and check the position after a cancel or restart. [Documentation](https://help.ctrader.com/ctrader-algo/how-tos/cbots/backtest-a-trading-bot/)
 
 ## Build a parity test before optimizing
 

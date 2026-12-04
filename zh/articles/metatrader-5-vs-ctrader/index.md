@@ -8,12 +8,10 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 4
 reviewed: "2026-12-03"
-software_screens: [{"key": "metatrader5", "product": "MetaTrader 5"}, {"key": "ctrader", "product": "cTrader"}]
+software_screens: [{"key": "metatrader5", "product": "MetaTrader 5", "index": 1}, {"key": "ctrader", "product": "cTrader"}]
 ---
 
 对两个终端上的[外汇（英文）](../../../en/pedia/f/foreign_exchange.md)策略，把测试报告与经纪商账单中的一笔成交并排核对。先查成交时间、数量和费用，再比较[回测（英文）](../../../en/pedia/b/backtesting.md)结果。
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 MetaTrader 5 的 EA 使用 MQL5。cTrader 的 cBot 可使用服务器逐笔数据、K 线或本地分钟 CSV 回测。先确认经纪商和交易品种，再对齐两个模拟器的数据与执行规则。[MetaTrader 5 策略测试器](https://www.metatrader5.com/en/terminal/help/algotrading/testing) · [cTrader 回测设置](https://help.ctrader.com/ctrader-algo/backtesting-and-optimizing-cbots/)
 
@@ -23,6 +21,34 @@ MetaTrader 5 的 EA 使用 MQL5。cTrader 的 cBot 可使用服务器逐笔数�
 | 行情 | 经纪商服务器、代码、日期和逐笔或 K 线模式 |
 | 数量与费用 | 每手单位、最小数量、点差、佣金和隔夜费用 |
 | 成交 | 委托时点、买卖报价以及期末仓位处理方式 |
+
+## 各平台的实际操作
+
+### MetaTrader 5
+
+MetaTrader 5 策略测试器用经纪商的标的及所选历史模式运行 EA。账户类型、服务器数据和测试模式都会影响结果。
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 在同一终端回测已有 EA，再用经纪商模拟账户检查成交，流程清晰。真实逐笔历史能显示按常规 K 线难以看到的细节。
+
+**局限。** 交易代码、最小量、账户模式和数据来源会随经纪商变化。
+
+**动手试试。** 在目标服务器选择 EUR/USD，核对手数步长并检查一次价差变动前后的成交，保存测试模式及成交时间。 [官方文档](https://www.metatrader5.com/en/terminal/help/algotrading/testing)
+
+### cTrader
+
+cTrader Algo 把 cBot、终端和经纪商的标的规则连在一起。测试时可同时观察行情与订单事件。
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**优点。** 模拟账户能核对实际接受的订单类型和数量，cBot 日志有助于解释报表。
+
+**局限。** 交易时段、手数转换和经纪商代码会变化。云端启动还要检查依赖及本地文件。
+
+**动手试试。** 在模拟账户发送一笔预设数量的订单，导出成交，核对基本单位和取消或重启后的头寸。 [官方文档](https://help.ctrader.com/ctrader-algo/how-tos/cbots/backtest-a-trading-bot/)
 
 ## 优化前先检查同一笔成交
 

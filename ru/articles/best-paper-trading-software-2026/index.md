@@ -8,7 +8,7 @@ author: "gromo-zeka"
 topic: "software"
 editorial_order: 10
 reviewed: "2026-12-03"
-software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "stocksharp", "product": "StockSharp Designer"}, {"key": "ninjatrader", "product": "NinjaTrader"}, {"key": "freqtrade", "product": "Freqtrade"}]
+software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "quantconnect_live", "product": "QuantConnect Paper Trading"}, {"key": "stocksharp", "product": "StockSharp Designer"}, {"key": "freqtrade", "product": "Freqtrade"}, {"key": "ninjatrader", "product": "NinjaTrader"}]
 ---
 
 Начните [демоторговлю](../../pedia/p/paper_trading.md) с неудобной заявки. После [частичного исполнения](../../pedia/p/partial_fill.md) отмените остаток и проверьте, что покажет программа, если одновременно придёт ещё одна сделка.
@@ -25,11 +25,76 @@ software_screens: [{"key": "ctrader", "product": "cTrader"}, {"key": "stocksharp
 
 [Демосчета cTrader](https://help.ctrader.com/ctrader-web/trading-accounts/) · [Демоторговля в QuantConnect](https://www.quantconnect.com/docs/v2/lean-cli/live-trading/brokerages/quantconnect-paper-trading) · [Настройки симулятора Designer](https://doc.stocksharp.com/en/topics/designer/connections_settings/simulator) · [Настройки dry-run Freqtrade](https://www.freqtrade.io/en/stable/configuration/) · [История для NinjaTrader Playback](https://ninjatrader.com/support/helpguides/nt8/data_files.htm)
 
+## Как работать с каждой программой
+
+### cTrader
+
+cTrader Algo связывает cBot с терминалом, счётом брокера и его правилами для символов. На пробном запуске можно одновременно видеть котировки и события заявок.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** На демосчёте удобно проверить, принимает ли брокер нужный тип заявки и объём. Журнал cBot помогает объяснить цифры из отчёта тестера.
+
+**Ограничения.** У брокеров различаются торговые часы и перевод лотов в единицы. Для запуска в облаке отдельно проверьте зависимости и работу с локальными файлами.
+
+**Пример.** Выставьте одну тестовую заявку нужного размера и выгрузите исполнение. Сверьте объём в единицах инструмента и позицию после отмены или перезапуска. [Документация](https://help.ctrader.com/ctrader-algo/how-tos/cbots/backtest-a-trading-bot/)
+
+### QuantConnect Paper Trading
+
+QuantConnect Paper Trading запускает LEAN на поступающих котировках с имитацией брокера. Это способ проверить, как уже испытанная на истории программа ведёт себя при ходе реальных часов.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** События расписания и заявки можно сверять вместе. Между историческим и бумажным режимом переносится сам алгоритм.
+
+**Ограничения.** Результат зависит от модели комиссий и исполнения. Отдельно проверьте, как реальный брокер обрабатывает остаток и частичное исполнение.
+
+**Пример.** Назначьте одну небольшую тестовую заявку после открытия основной сессии. Запишите время котировки, отправку, исполнение и итоговую позицию. Сравните последовательность с повтором на истории. [Документация](https://www.quantconnect.com/docs/v2/lean-cli/live-trading/brokerages/quantconnect-paper-trading)
+
+### StockSharp Designer
+
+В StockSharp Designer стратегия редактируется визуально, а проверка может идти в симуляторе. Схема показывает связь между сигналом, заявкой и панелями результата.
+
+{% assign product_screenshot = page.editorial_screenshots[2] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Удобно проследить логику, разложенную по отдельным узлам. Настройки симулятора позволяют уточнить, при каком условии появилось исполнение.
+
+**Ограничения.** Даже наглядной схеме нужны инструмент, подключение и явные правила эмуляции. Очередь и поведение брокера сверяйте по независимым данным.
+
+**Пример.** Откройте сохранённую стратегию, измените задержку при постоянном сигнале и проверьте вкладки заявок, сделок и позиции. [Документация](https://doc.stocksharp.com/en/topics/designer/connections_settings/simulator)
+
+### Freqtrade
+
+Freqtrade — криптобот для своего сервера или компьютера. Стратегию обычно задают через свечи, список пар и условия выхода. Исторический тест и dry-run проверяют разные этапы работы.
+
+{% assign product_screenshot = page.editorial_screenshots[3] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Экспорт бэктеста, история сделок и журнал dry-run дают точки сверки до подключения торгового счёта.
+
+**Ограничения.** За процесс и за данные отвечает владелец. Свечи не показывают место в очереди, а правила и точность заявок зависят от биржи.
+
+**Пример.** Запустите одну пару на заданном таймфрейме. Возьмите сделку рядом с максимумом или минимумом свечи, проверьте цену выхода из экспорта и найдите аналогичное решение в журнале dry-run. [Документация](https://www.freqtrade.io/en/stable/backtesting/)
+
+### NinjaTrader
+
+NinjaTrader — настольный терминал для фьючерсов с графиками, симуляцией заявок и Playback. На записанной сессии можно потренировать ручной вход или проверить правило.
+
+{% assign product_screenshot = page.editorial_screenshots[4] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** График, панель заявок и исполнения можно смотреть вместе. Сохранённые шаблоны ускоряют повтор при тех же контракте, сессии и настройках.
+
+**Ограничения.** Market Replay и воспроизведение исторических данных могут показывать разные события. Нужно проверить доступность записи, переход между контрактами и правила имитации.
+
+**Пример.** Загрузите запись открытия для нужного месяца контракта. Поставьте тестовую связку защитных заявок и после Playback сверьте состояние панели с журналом исполнений. [Документация](https://ninjatrader.com/support/helpguides/nt8/playback.htm)
+
 ## Задайте проверки жизненного цикла заявки
 
 Проверьте отклонённую заявку, частичное исполнение, позднее событие после отмены и разрыв связи при активном ордере. Сохраняйте точные метки и ID сделок. Запишите подтверждение, исполненный объём и итоговую позицию по результатам сверки. Для сравнения нужны фактические события теста и используемый журнал цен. Скриншот прибыльной недели не показывает, как робот пережил обрыв связи.
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Воспроизводим частичное исполнение с задержкой
 

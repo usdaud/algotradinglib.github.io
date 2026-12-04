@@ -40,3 +40,13 @@ The convenient basis-point sum is an approximation when the commission is charge
 For a buy, compare average paid price to the midpoint observed before you route the order. For a sell, reverse the sign. If you benchmark to the best ask or bid you have moved the half-spread outside the price-cost term. Add it only if your chosen measure requires it. Incomplete fills need a coverage column, and remainders routed elsewhere may add delay and a separate fee. Report entry and exit independently before adding their expenses.
 
 Replace the synthetic B column with depth-walk results from multiple snapshots, then calculate several percentiles for each size. Net results can be highly sensitive to a few large orders. [Walk the ask ladder for four sizes](/en/articles/kraken-vs-coinbase-btc-usd/).
+
+## Compare an order that rests with an order that crosses
+
+Suppose your liquidity-taking run costs an average of $8 for a fixed amount. An order resting at the best bid may save some spread and qualify for a different fee. It may also fail to fill while the market rises. Keep fill probability and the cost of any follow-on trade in the same experiment. If you post at a price for ten minutes, compare a filled result, cancellation with no position, and completion by crossing after the deadline.
+
+In an invented set of ten orders, six maker orders save $3 each when they fill. Four later completions cost $6 extra apiece. That is $18 saved and $24 added costs, an average of $0.60 extra across the ten intended orders. The six fills alone would give a much more favorable picture. Change the follow-up policy only after preserving the original experiment.
+
+### Re-run across books of different depth
+
+Take synchronized books at a calm time and during a move, with both bid and ask. Recalculate a small order and a much larger one. Separate the price concession from the fee and report the filled fraction if the snapshot lacks enough depth. For an executed trade, compare against a defined decision-time benchmark and keep arrival time so you can also measure the move while the order travelled. The simple fee comparison is quick for an early shortlist; a proposed strategy needs the distribution of costs it will actually face, including orders it could not complete.

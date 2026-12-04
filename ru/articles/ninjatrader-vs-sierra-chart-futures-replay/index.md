@@ -23,13 +23,39 @@ software_screens: [{"key": "ninjatrader", "product": "NinjaTrader"}, {"key": "si
 
 [Данные для NinjaTrader Playback](https://ninjatrader.com/support/helpguides/nt8/data_files.htm) · [Политика объединения NinjaTrader](https://support.ninjatrader.com/eu/s/article/Merge-Policy?language=en_US) · [Реплей Sierra Chart](https://www.sierrachart.com/index.php?file=doc%2FReplayChart.html) · [Непрерывные фьючерсы Sierra Chart](https://www.sierrachart.com/index.php?l=doc%2FContinuousFuturesContractCharts.html)
 
+## Как работать с каждой программой
+
+### NinjaTrader
+
+NinjaTrader — настольный терминал для фьючерсов с графиками, симуляцией заявок и Playback. На записанной сессии можно потренировать ручной вход или проверить правило.
+
+{% assign product_screenshot = page.editorial_screenshots[0] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** График, панель заявок и исполнения можно смотреть вместе. Сохранённые шаблоны ускоряют повтор при тех же контракте, сессии и настройках.
+
+**Ограничения.** Market Replay и воспроизведение исторических данных могут показывать разные события. Нужно проверить доступность записи, переход между контрактами и правила имитации.
+
+**Пример.** Загрузите запись открытия для нужного месяца контракта. Поставьте тестовую связку защитных заявок и после Playback сверьте состояние панели с журналом исполнений. [Документация](https://ninjatrader.com/support/helpguides/nt8/playback.htm)
+
+### Sierra Chart
+
+Sierra Chart — настольная среда для анализа и исполнения с Chart DOM, Numbers Bars и повтором сессии. Подходит тем, кто хочет сам настроить тип записи и торговые часы.
+
+{% assign product_screenshot = page.editorial_screenshots[1] %}
+{% include software_screenshot.html screenshot=product_screenshot %}
+
+**Преимущества.** Подробные настройки графика и локальные файлы позволяют повторить проверку того же контракта и разобрать объём на конкретной цене.
+
+**Ограничения.** Настройка требует времени. Для глубины нужен соответствующий поток, а для повтора чужого результата — те же настройки графика, сервис и часы сессии.
+
+**Пример.** Воспроизведите небольшой отрезок всплеска сделок на одной цене. Сверьте объём в Numbers Bars с лентой, затем включите доступную глубину и посмотрите, какие события действительно есть в файле. [Документация](https://www.sierrachart.com/index.php?page=doc/ReplayChart.html)
+
 ## Свяжите индикатор и журнал с их источниками цен
 
 Непрерывный график удобен для индикаторов. Фактическая прибыль требует реальных символов экспираций и нескорректированных цен сделок. Новый контракт может котироваться выше старого без прибыли в момент закрытия и переноса позиции. Для ролла одной спредовой заявкой сохраните исполнения обеих ног и комиссии.
 
 В расчёте считаем 50 USD за пункт цены, стандартный множитель E-mini S&P 500. Цены и комиссия в примере условные. [Спецификация на CME](https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500.html)
-
-{% include software_screenshots.html screenshots=page.editorial_screenshots %}
 
 ## Считаем ролловер по сделкам каждого контракта
 
