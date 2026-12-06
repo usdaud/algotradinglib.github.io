@@ -1,15 +1,47 @@
 ---
 layout: base
 ---
+{% assign featured = page.featured_article %}
+{% assign editorial = page.locale.editorial %}
+{% if featured %}<div class="guide-library">{% endif %}
 <header class="page-heading">
   <h1>{{ page.title | escape }}</h1>
   <p>{{ page.description | escape }}</p>
 </header>
 
+{% if featured %}
+  <a class="guide-feature" href="{{ featured.url | relative_url | escape }}" aria-labelledby="guide-feature-title">
+    <div class="guide-feature-copy">
+      <p class="guide-feature-topic">{{ editorial.topics[featured.topic] | escape }}</p>
+      <h2 id="guide-feature-title">{{ featured.title | escape }}</h2>
+      <p class="guide-feature-description">{{ featured.description | escape }}</p>
+      <span class="guide-feature-action">{{ editorial.read_guide | escape }} <span aria-hidden="true">→</span></span>
+    </div>
+    {% if featured.cover %}
+      {% assign cover = featured.cover %}
+      {% assign caption = cover.caption[page.lang] | default: cover.caption.en %}
+      <img class="guide-feature-image" src="{{ cover.preview | default: cover.image | relative_url | escape }}"
+           alt="{{ cover.product | append: ' — ' | append: caption | escape }}"
+           width="{{ cover.width }}" height="{{ cover.height }}" fetchpriority="high" decoding="async">
+    {% endif %}
+  </a>
+  <nav class="guide-start" aria-label="{{ editorial.start_label | escape }}">
+    {% for topic in editorial.start_topics %}
+      {% assign section = page.article_groups | where: 'id', topic.first | first %}
+      {% if section %}
+        <a href="#{{ section.id | escape }}">{{ topic.last | escape }} <span aria-hidden="true">→</span></a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+{% endif %}
+
 {% if page.article_groups.size > 1 %}
-<nav class="editorial-topics" aria-label="{{ page.locale.editorial.topics_label | escape }}">
+<nav class="editorial-topics" aria-label="{{ editorial.topics_label | escape }}">
   {% for group in page.article_groups %}
+  {% assign start_label = editorial.start_topics[group.id] %}
+  {% unless featured and start_label %}
   <a class="filter-chip" href="#{{ group.id | escape }}">{{ group.label | escape }}</a>
+  {% endunless %}
   {% endfor %}
 </nav>
 {% endif %}
@@ -19,14 +51,17 @@ layout: base
   <h2 id="topic-{{ group.id | escape }}">{{ group.label | escape }}</h2>
   <ul class="editorial-list">
     {% for article in group.articles %}
+    {% if article.url == featured.url %}{% continue %}{% endif %}
+    {% assign thumbnail = article.thumbnail %}
+    {% if featured %}{% assign thumbnail = article.preview | default: thumbnail %}{% endif %}
     <li>
       {% capture title_id %}guide-{{ group.id }}-{{ forloop.index }}{% endcapture %}
-      <a class="editorial-card{% if article.thumbnail %} editorial-with-thumbnail{% endif %}" href="{{ article.url | relative_url | escape }}" aria-labelledby="{{ title_id }}">
-        {% if article.thumbnail %}{% include editorial_thumbnail.html path=article.thumbnail %}{% endif %}
+      <a class="editorial-card{% if thumbnail %} editorial-with-thumbnail{% endif %}" href="{{ article.url | relative_url | escape }}" aria-labelledby="{{ title_id }}">
+        {% if thumbnail %}{% include editorial_thumbnail.html path=thumbnail %}{% endif %}
         <div class="editorial-summary">
           <h3 id="{{ title_id }}">{{ article.title | escape }}</h3>
           {% if article.description %}<p>{{ article.description | escape }}</p>{% endif %}
-          {% if article.author %}<p class="article-byline">{{ article.author | escape }}{% if article.reviewed %} · <time datetime="{{ article.reviewed | date: '%Y-%m-%d' }}">{{ article.reviewed | date: page.locale.editorial.date_format }}</time>{% endif %}</p>{% endif %}
+          {% if article.author %}<p class="article-byline">{{ article.author | escape }}{% if article.reviewed %} · <time datetime="{{ article.reviewed | date: '%Y-%m-%d' }}">{{ article.reviewed | date: editorial.date_format }}</time>{% endif %}</p>{% endif %}
         </div>
       </a>
     </li>
@@ -34,3 +69,4 @@ layout: base
   </ul>
 </section>
 {% endfor %}
+{% if featured %}</div>{% endif %}

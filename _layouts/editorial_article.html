@@ -1,13 +1,13 @@
 ---
 layout: base
 ---
-<article class="prose software-guide editorial-article">
-  <header class="article-heading{% if page.editorial_thumbnail %} article-heading--illustrated{% endif %}">
+<article class="prose software-guide editorial-article{% if page.comparison_sections %} editorial-comparison{% endif %}">
+  <header class="article-heading{% if page.editorial_thumbnail and page.comparison_sections == nil %} article-heading--illustrated{% endif %}">
     <div>
       <h1>{{ page.title | escape }}</h1>
       {% include article_byline.html %}
     </div>
-    {% if page.editorial_thumbnail %}
+    {% if page.editorial_thumbnail and page.comparison_sections == nil %}
     <img class="article-cover" src="{{ page.editorial_thumbnail | relative_url | escape }}" width="288" height="288" alt="" decoding="async">
     {% endif %}
   </header>
@@ -21,5 +21,9 @@ layout: base
     {% endif %}
   </nav>
   {% endif %}
-  {{ content }}
+  {% if page.comparison_sections %}
+    {% include editorial_comparison.html body=content %}
+  {% else %}
+    {{ content }}
+  {% endif %}
 </article>

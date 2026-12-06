@@ -80,3 +80,31 @@ quantconnect:
   ru:
     title: "Стохастический RSI на графике BTC/USD — формула и настройки"
     description: "Разберите формулу StochRSI и измените период RSI и длину окна на интерактивном графике BTC/USD с историческими котировками."
+backtesting_with_python:
+  en:
+    title: "How to Backtest a Trading Strategy in Python"
+    description: "Run a Python backtest with downloadable sample candles. Check the next-open fills, trading fees and ending equity against the worked example."
+  ru:
+    title: "Как провести бэктест торговой стратегии на Python"
+    description: "Запустите бэктест на Python с готовым CSV. Сверьте цены исполнения на следующем открытии, комиссии и итоговую стоимость портфеля."
+x-volatility_index:
+  en:
+    title: "XVIX ticker, the UBS VIX ETN and Ethereum token"
+    description: "Look up the UBS VIX futures note redeemed in August 2016 and the Ethereum token that also uses the XVIX ticker. Find the CUSIP and contract."
+  ru:
+    title: "XVIX — биржевая нота UBS и токен Ethereum"
+    description: "Тикер XVIX у ноты UBS на фьючерсы VIX и токена Ethereum. CUSIP, дата досрочного погашения ноты и адрес контракта токена."
+nasdaq_order_flow:
+  en:
+    title: "Nasdaq Order Flow, Order Book and Time & Sales"
+    description: "Read Nasdaq order flow with a worked example. See how executions and cancellations change displayed depth and what appears in time and sales."
+  ru:
+    title: "Поток заявок Nasdaq — стакан и лента сделок"
+    description: "На примере Nasdaq разберите, как исполнение и отмена заявок отражаются в стакане и какие события попадают в ленту сделок."
+"williams_%r":
+  en:
+    title: "Williams %R Formula and Interactive BTC/USD Chart"
+    description: "See where the close falls in its recent trading range, adjust the Williams %R period on a BTC/USD chart, and work through a formula example."
+  ru:
+    title: "Williams %R — формула и интерактивный график BTC/USD"
+    description: "Посмотрите, где закрытие находится в диапазоне цен, измените период Williams %R на графике BTC/USD и разберите расчёт на примере."

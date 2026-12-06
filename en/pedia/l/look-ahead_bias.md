@@ -11,6 +11,8 @@ Imagine a trading algorithm that decides to buy or sell [stocks](../s/stock.md) 
 
 ## Types of Look-Ahead Bias
 
+In a price-based strategy, [change one future candle and check whether an earlier signal changes]({% link en/articles/detect-look-ahead-bias/index.md %}). The guide runs that check on a small price series.
+
 1. **Data [Leakage](../l/leakage.md)**: This occurs when information from the test set is inadvertently included in the training set. For instance, if a model designed to predict stock prices uses data from future prices during its training phase, it [will](../w/will.md) provide an unrealistic view of model performance.
 
 2. **Synchronized Data**: [Trading algorithms](../t/trading_algorithms.md) often rely on [multiple](../m/multiple.md) datasets such as stock prices, trading volumes, [interest](../i/interest.md) rates, or [economic indicators](../e/economic_indicators.md). Each of these data points is released at different times. Using perfectly synchronized data without considering the actual lag times can introduce look-ahead bias.

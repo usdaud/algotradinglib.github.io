@@ -2897,6 +2897,14 @@ editorial:
   date_format: "%Y-%m-%d"
   exchange_comparison: "Compare crypto exchanges"
   topics_label: "Guide topics"
+  read_guide: "Read the guide"
+  start_label: "Browse guides by task"
+  start_topics:
+    software: "Choose trading software"
+    backtesting: "Run a backtest"
+    indicators: "Explore an indicator"
+  contents: "In this guide"
+  quick_picks: "Which tool fits your workflow?"
   topics:
     software: "Trading software"
     platforms: "Exchanges and platforms"
@@ -2961,11 +2969,23 @@ catalog:
     languages: "Language"
     topic: "Topic"
 
+catalog_title:
+  community: Algorithmic Trading Forums and Communities
 catalog_intro:
   soft: Trading platforms, backtesting frameworks and charting tools.
   brokers: Brokers and exchanges for market access and execution.
   market-data: Historical data, real-time feeds and market-data APIs.
-  community: Forums, groups and resources for systematic traders.
+  community: Find algorithmic trading forums for Python strategies, backtesting and broker APIs. Browse communities by platform and language.
+catalog_topic_links:
+  community:
+    label: Discussion topics
+    links:
+      - title: Python strategies on r/algotrading
+        url: https://www.reddit.com/r/algotrading/
+      - title: LEAN backtesting on QuantConnect
+        url: https://www.quantconnect.com/forum
+      - title: Interactive Brokers API on Elite Trader
+        url: https://www.elitetrader.com/et/forums/interactive-brokers.92/
 seo:
   pedia: "Look up indicators, order types, backtesting methods and risk models in the algorithmic trading encyclopedia."
   letter: "Algorithmic trading terms beginning with %letter%. Browse the Algopedia index for this letter."

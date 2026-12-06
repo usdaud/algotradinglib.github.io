@@ -282,6 +282,14 @@ editorial:
   date_format: "%Y-%m-%d"
   exchange_comparison: "比较加密货币交易所"
   topics_label: "指南主题"
+  read_guide: "阅读指南"
+  start_label: "按任务浏览指南"
+  start_topics:
+    software: "选择交易软件"
+    backtesting: "运行策略回测"
+    indicators: "了解技术指标"
+  contents: "本文目录"
+  quick_picks: "按需求选工具"
   topics:
     software: "交易软件"
     platforms: "交易所与平台"

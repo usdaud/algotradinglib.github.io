@@ -31,6 +31,8 @@ Once the strategy is defined, implementing it in a backtesting environment is th
 
 ## Running the Backtest
 
+The [Python walkthrough](backtesting_with_python.md) uses a downloadable CSV and shows exactly when each order fills. For a separate check of execution costs, [rerun a trade with different commissions and slippage]({% link en/articles/backtesting-fees-and-slippage/index.md %}).
+
 Executing the backtest involves running the [trading strategy](../t/trading_strategy.md) against the historical data within the [simulation](../s/simulation_in_trading.md) environment. The software [will](../w/will.md) simulate the buying and selling actions as per the strategy and record the performance outcomes. It’s important to:
 
 - **Debugging**: [Check](../c/check.md) for errors in logic and implementation.

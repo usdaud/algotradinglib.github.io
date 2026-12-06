@@ -10,6 +10,14 @@ layout: base
   <header class="catalog-heading">
     <h1>{{ page.title | escape }}</h1>
     <p>{{ locale.catalog_intro[page.section] | escape }}</p>
+    {% assign topic_links = locale.catalog_topic_links[page.section] %}
+    {% if topic_links %}
+      <nav class="catalog-topic-links" aria-label="{{ topic_links.label | escape }}">
+        {% for link in topic_links.links %}
+          <a class="catalog-link" href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.title | escape }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
   </header>
 
   {% include catalog_filters.html %}

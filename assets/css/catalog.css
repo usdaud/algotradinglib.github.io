@@ -2,6 +2,7 @@
 
 .catalog-heading h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
 .catalog-heading p { max-width: 46rem; margin-top: .45rem; color: var(--text); }
+.catalog-topic-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-top: .65rem; }
 .catalog-link { color: var(--accent); font-size: .875rem; font-weight: 750; text-decoration: none; }
 .catalog-link:hover { text-decoration: underline; }
 .catalog-link-icon { font-size: 1rem; }

@@ -2897,6 +2897,14 @@ editorial:
   date_format: "%d.%m.%Y"
   exchange_comparison: "Сравнить криптобиржи"
   topics_label: "Темы разборов"
+  read_guide: "Читать разбор"
+  start_label: "Разборы по задачам"
+  start_topics:
+    software: "Выбрать торговый софт"
+    backtesting: "Запустить бэктест"
+    indicators: "Разобраться с индикатором"
+  contents: "Содержание"
+  quick_picks: "Что выбрать под свою задачу"
   topics:
     software: "Торговый софт"
     platforms: "Биржи и платформы"

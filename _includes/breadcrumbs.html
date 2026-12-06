@@ -8,7 +8,7 @@
     {% else %}
     {% for crumb in breadcrumbs offset: 2 %}
       {% if forloop.last %}
-        <li aria-current="page">{{ page.title | escape }}</li>
+        {% unless page.comparison_sections %}<li aria-current="page">{{ page.title | escape }}</li>{% endunless %}
       {% else %}
         {% assign crumb_limit = forloop.index | plus: 2 %}
         {% capture crumb_url %}{% for part in breadcrumbs limit: crumb_limit %}{{ part | append: '/' }}{% endfor %}{% endcapture %}

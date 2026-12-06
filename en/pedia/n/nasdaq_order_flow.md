@@ -1,20 +1,34 @@
 # NASDAQ Order Flow
 
-[Order](../o/order.md) flow refers to the process by which buy and sell orders are matched in [financial markets](../f/financial_market.md). In the context of [NASDAQ](../n/nasdaq.md), one of the largest and most active stock exchanges in the world, [order](../o/order.md) flow involves significant technological [infrastructure](../i/infrastructure.md) and algorithmic processes to ensure transactions are executed efficiently and at the best possible prices.
+Nasdaq order flow is the stream of order submissions, executions and cancellations on the exchange. The [order book](../o/order_book.md) shows displayed buy and sell interest at each price. [Time and sales](../t/time_and_sales.md) shows completed trades. Reading the two together helps explain why the size at the best bid or offer changed.
+
+## Reading the book and tape together
+
+Suppose the best bid is 300 shares at 100.00 USD and the best offer is 500 shares at 100.02 USD. The next two events in this synthetic example affect the same displayed sell order.
+
+| Event | Shares offered at 100.02 USD | Time and sales |
+| --- | ---: | --- |
+| Starting quote | 500 | — |
+| 120 shares execute | 380 | 120 shares at 100.02 USD |
+| 80 shares are canceled | 300 | — |
+
+The offer shrank by 200 shares, of which 120 traded and 80 were canceled. Nasdaq TotalView-ITCH carries distinct execution and cancel messages for displayed orders. In a replay, apply the messages in feed order and use the order reference to update the correct resting order. When reading consolidated prints alongside Nasdaq depth, check the venue on the print before matching it to a Nasdaq book change. [Nasdaq TotalView-ITCH specification](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification_5.0.pdf)
+
+For examples of depth, trade replay and footprint charts in trading platforms, see the [order-flow software guide](../../articles/best-order-flow-software-2026/).
 
 ### 1. NASDAQ Market Structure
 
 [NASDAQ](../n/nasdaq.md) operates as a fully electronic [exchange](../e/exchange.md) employing sophisticated systems for matching buy and sell orders. Key components of [NASDAQ](../n/nasdaq.md)'s [market](../m/market.md) structure include:
 
 - **Matching Engine**: The core system that electronically pairs buy and sell orders based on price and time priority. [NASDAQ](../n/nasdaq.md)’s matching engine is renowned for its high-speed performance, processing tens of thousands of transactions per second.
-- **[Order](../o/order.md) Books**: [NASDAQ](../n/nasdaq.md) maintains an electronic [order book](../o/order_book.md) where all active buy and sell orders are [listed](../l/listed.md). Orders are matched when prices and quantities align.
+- **Displayed order book**. Nasdaq TotalView reports displayed orders at each price in the Nasdaq book. TotalView-ITCH also carries trade messages for executions against non-displayed orders. [Nasdaq TotalView overview](https://www.nasdaqtrader.com/Trader.aspx?id=TotalView)
 - **[Market](../m/market.md) Participants**: Includes retail investors, institutional investors, [market](../m/market.md) makers, and high-frequency traders. Each plays different roles in providing [liquidity](../l/liquidity.md) and stability to the [market](../m/market.md).
 
 ### 2. Types of Orders
 
 In [NASDAQ](../n/nasdaq.md) trading, various [order types](../o/order_types_in_trading.md) are used to manage [trade](../t/trade.md) [execution](../e/execution.md). Some of the common [order types](../o/order_types_in_trading.md) include:
 
-- **[Market](../m/market.md) Orders**: Orders to buy or sell at the best available price, executed immediately.
+- **[Market](../m/market.md) Orders**. Orders that seek execution against available liquidity. An order can fill at several prices if its size exceeds the available quantity at the best quote.
 - **Limit Orders**: Orders to buy or sell at a specified price or better. These orders are only executed at the set price or a more favorable one.
 - **Stop Orders**: Orders that become [market](../m/market.md) orders once a specified price (the stop price) is reached.
 - **Iceberg Orders**: Limit orders where only a portion of the [order](../o/order.md) is displayed to the [market](../m/market.md), with the rest hidden.

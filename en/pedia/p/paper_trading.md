@@ -2,6 +2,8 @@
 
 Paper trading is simulated trading that mirrors live markets without using real capital. It is used to validate strategy logic, infrastructure, and execution flow before deployment.
 
+The [paper trading software guide]({% link en/articles/best-paper-trading-software-2026/index.md %}) compares how different platforms simulate orders and where to inspect their fills.
+
 ## Benefits
 Paper trading allows safe testing of strategy behavior in real time. It helps reveal bugs in order handling, risk controls, and data processing. It also produces baseline performance statistics under live market conditions.
 

@@ -84,9 +84,18 @@ module Jekyll
 
       guides.group_by { |page| page.data['lang'] }.each do |lang, pages|
         locale = locales.fetch(lang)
+        featured = pages.find { |page| page.data['featured_on_guides'] }
+        featured_summary = if featured
+                             cover_index = featured.data.fetch('featured_cover_index', 0)
+                             publication_summaries([featured]).first.merge(
+                               'cover' => featured.data.dig('editorial_screenshots', cover_index),
+                               'topic' => featured.data.fetch('topic', 'platforms')
+                             )
+                           end
         add_editorial_listing(site, lang, locale, base_url, '/articles/',
           'title' => locale['articles'],
           'description' => locale['editorial']['description'],
+          'featured_article' => featured_summary,
           'article_groups' => publication_groups(pages, locale))
       end
     end
@@ -134,6 +143,7 @@ module Jekyll
           'title' => page.data['title'],
           'url' => page.url,
           'thumbnail' => page.data['editorial_thumbnail'],
+          'preview' => page.data.dig('editorial_screenshots', 0, 'preview'),
           'author' => page.data.dig('author_profile', 'name'),
           'description' => page.data['description'],
           'reviewed' => page.data['reviewed']
@@ -449,7 +459,7 @@ module Jekyll
       end
       self.data['layout'] = 'catalog_index'
       category = site.data['catalog_sections'].find { |entry| entry['slug'] == section }
-      self.data['title'] = locale[category['label']]
+      self.data['title'] = locale.dig('catalog_title', section) || locale[category['label']]
       self.data['description'] = locale.dig('catalog_intro', section)
       self.data['catalog'] = catalog_data
       self.data['lang'] = lang

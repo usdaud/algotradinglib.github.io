@@ -1,0 +1,41 @@
+{% assign editorial = page.locale.editorial %}
+{% capture sections %}
+<ul>
+  <li><a href="#quick-picks">{{ editorial.quick_picks | escape }}</a></li>
+  <li><a href="#compare-method">{{ page.comparison_sections.method | escape }}</a></li>
+  {% for product in page.software_screens %}
+    <li><a href="#{{ product.anchor | escape }}">{{ product.product | escape }}</a></li>
+  {% endfor %}
+  <li><a href="#alert-example">{{ page.comparison_sections.example | escape }}</a></li>
+  <li><a href="#before-you-choose">{{ page.comparison_sections.checklist | escape }}</a></li>
+</ul>
+{% endcapture %}
+<div class="editorial-reading">
+  <div class="editorial-reading-body">
+    <section class="editorial-picks" id="quick-picks" aria-labelledby="editorial-picks-title">
+      <h2 id="editorial-picks-title">{{ editorial.quick_picks | escape }}</h2>
+      <ul class="editorial-pick-list">
+        {% for product in page.software_screens %}
+          <li>
+            <a href="#{{ product.anchor | escape }}">
+              <span>{{ product.use_case | escape }}</span>
+              <strong>{{ product.product | escape }}</strong>
+              <span class="editorial-pick-arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+    <details class="editorial-contents-mobile">
+      <summary>{{ editorial.contents | escape }}</summary>
+      <nav aria-label="{{ editorial.contents | escape }}">{{ sections }}</nav>
+    </details>
+    {{ include.body }}
+  </div>
+  <aside class="editorial-contents">
+    <nav aria-label="{{ editorial.contents | escape }}">
+      <h2>{{ editorial.contents | escape }}</h2>
+      {{ sections }}
+    </nav>
+  </aside>
+</div>
