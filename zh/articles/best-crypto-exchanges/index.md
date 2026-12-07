@@ -3,7 +3,7 @@ layout: editorial_article
 lang: zh
 permalink: /zh/articles/best-crypto-exchanges/
 title: 2026 年加密货币交易所比较 · 现货交易与 API
-description: 从现货手续费、公开行情和 API 测试环境三个方面比较 Kraken Pro、Coinbase Advanced、Binance Spot 和 OKX。
+description: "比较 Kraken Pro、Coinbase Advanced、Binance Spot 和 OKX 的居民资格、现货交易成本及 API 测试环境。"
 author: gromo-zeka
 topic: platforms
 editorial_order: 1
@@ -15,6 +15,20 @@ software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coin
 把交易对页面与 API 文档并排打开。找到需要的[现货市场（英文）](../../../en/pedia/s/spot_market.md)后，继续核对[交易 API（英文）](../../../en/pedia/a/api_trading.md)是否提供所需数据和订单状态。
 
 先确定所需交易对和需要验证的操作。**Kraken Pro** 和 **Coinbase Advanced** 都提供 BTC/USD 市场数据。**Binance Spot Testnet** 和 **OKX Demo Trading** 可以使用虚拟资金测试订单流程。
+
+## 如何选择适合自己的加密货币交易所？
+
+没有适合所有人的第一名。按顺序分别检查三个问题。
+
+| 决策 | 核对内容 | 通过条件 |
+| --- | --- | --- |
+| 居民资格 | 签约法律实体、居住地、允许提供的现货服务、账户与入金条件 | 该实体及所需服务适用于你的账户。 |
+| 现货交易 | 相同报价币种、交易对、充提途径、价差、深度和实际费率 | 目标订单规模的完整成本可接受。 |
+| API 接入 | 公共行情、认证订单、权限、限频、重连及测试环境 | 客户端能在目标环境验证订单并核对订单状态。 |
+
+**先确认居住地资格，再比较价格。** 根据服务条款找出签约法律实体，不要只看品牌。欧盟居民可查询 [ESMA MiCA 登记册](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica)，英国居民可参考 [FCA 的机构查询指南](https://www.fca.org.uk/consumers/how-check-firm-individual-authorised)。核对实体、注册或许可类别与服务范围，再查看平台是否接受该国居民使用目标产品。记录账户币种、支付方式、身份验证要求、提现网络及限额。监管登记本身并不能证明产品可用。下列四个平台是待核查的候选项，并非已验证的各国排名。
+
+现货筛选可采用[同一笔成交的跨交易所成本比较](/zh/articles/compare-exchange-trading-costs/)方法。API 接入则应区分行情访问与交易权限：公共行情请求成功或能登录模拟环境，并不代表可以进行实盘交易。以下列出候选平台的检查标准。监管参考网页于 2026 年 12 月 7 日核对；下面的行情测试和费率记录来自 12 月 2 日。
 
 ## 交易所比较
 
