@@ -1,40 +1,26 @@
 # Williams Indicators
 
-Williams Indicators are a set of [technical analysis](../t/technical_analysis.md) tools designed by Larry Williams, a prominent figure in the field of trading and financial [market](../m/market.md) analysis. These indicators are widely used in [algorithmic trading](../a/algorithmic_trading.md) to forecast [market](../m/market.md) trends, identify [overbought](../o/overbought.md) and [oversold](../o/oversold.md) conditions, and make informed trading decisions. This comprehensive guide delves into the most notable Williams Indicators, their applications, and how they can be effectively integrated into [trading strategies](../t/trading_strategies.md).
+Williams %R, the Alligator and Williams Fractals answer different questions about price. **Williams %R** shows where the close sits in a recent high–low range. The [Alligator](../w/williams_alligator_indicator.md) uses three smoothed averages to show how a trend is developing. [Williams Fractals](../w/williams_fractals.md) mark local highs and lows once the required later bars are present.
 
 ## 1. Williams %R
 
-Compare periods on the [interactive Williams %R chart](../w/williams_%25r.md).
-
-### Definition
-
-[Williams %R](../w/williams_%r.md), often referred to as the [Williams Percent Range](../w/williams_percent_range.md), is a [momentum](../m/momentum.md) [indicator](../i/indicator.md) that helps determine whether a [market](../m/market.md) is [overbought](../o/overbought.md) or [oversold](../o/oversold.md). It oscillates between 0 and -100, providing insights into potential [market](../m/market.md) reversals.
+Open the [interactive Williams %R chart](../w/williams_%25r.md), pick a completed BTC/USD candle, and switch the lookback between 7, 14 and 28 bars. The close stays the same. The window's high and low can change with the lookback, which changes where the close sits within the range.
 
 ### Calculation
 
-The [Williams %R](../w/williams_%r.md) is calculated using the following formula:
+Use the highest high, lowest low and closing price of the lookback window ending on the selected bar.
 
 <!-- formula-chart: WilliamsR -->
 
 \[ \%R_t=-100\,\frac{H_{n,t}-C_t}{H_{n,t}-L_{n,t}} \]
 
-{% include indicator_chart.html id="WilliamsR" %}
+{% include indicator_chart.html id="WilliamsR" length="14" %}
 
-Where:
-- **Highest High**: The highest price over a specified period.
-- **Lowest Low**: The lowest price over the same period.
-- **Close**: The most recent closing price.
+A window high of 110, a low of 90 and a close of 106 give −20. If the shorter window has a high of 108 and a low of 100, the same close gives −25. When the high and low coincide, the formula is undefined because the denominator is zero.
 
 ### Interpretation
 
-- **[Overbought](../o/overbought.md) Condition**: When the %R [value](../v/value.md) is between 0 and -20.
-- **[Oversold](../o/oversold.md) Condition**: When the %R [value](../v/value.md) is between -80 and -100.
-
-Traders often look for signals where the %R moves from [overbought](../o/overbought.md) to below -20 or from [oversold](../o/oversold.md) to above -80 as potential indications of reversals.
-
-### Practical Application
-
-To use the [Williams %R](../w/williams_%r.md) effectively in [algorithmic trading](../a/algorithmic_trading.md), traders usually combine it with other [technical indicators](../t/technical_indicators.md) and parameters, such as moving averages and [volume](../v/volume.md), to filter out [false signals](../f/false_signals_in_trading.md) and enhance the accuracy of their trading setups.
+Values from −20 to 0 place the close in the top fifth of the range. Values from −100 to −80 place it in the bottom fifth. A strong trend can keep closes near one side for several bars. If a strategy uses a threshold, define the crossing on completed bars and check how execution costs affect the result. [Fidelity's Williams %R reference](https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/williams-r)
 
 ## 2. Williams Alligator
 

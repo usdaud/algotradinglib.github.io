@@ -28,26 +28,15 @@ Several factors can influence the size of the [bid](../b/bid.md)-ask spread, eac
 
 - **Regulation and [Market](../m/market.md) Structure**: Regulations and the structure of a [market](../m/market.md) can also affect the [bid](../b/bid.md)-ask spread. For example, markets with tighter regulation on [order](../o/order.md) [execution](../e/execution.md) might see narrower [spreads](../s/spreads.md).
 
-## Calculation and Interpretation
+## Calculation and interpretation
 
-### Example Calculation
+At a bid of $99.90 and an ask of $100.10, the full quoted spread is $0.20 and the midpoint is $100.00. An immediate buy at the ask pays $0.10 above that midpoint per unit. An immediate buy and sell would cross the full $0.20 spread if the quotes stay in place and both sides have enough size for the order. Fees and fills away from the best price change the realized cost.
 
-Imagine you want to buy [shares](../s/shares.md) of Company XYZ. You see the following [market](../m/market.md) prices:
+## Is a retail buy quote the same as the order-book spread?
 
-- **[Bid Price](../b/bid_price.md)**: $100
-- **Ask Price**: $101
+A retail app could quote a buy price of $100.40 for the same asset and time. That is $0.40 above the market midpoint, or 40 basis points. The market's full bid–ask spread remains $0.20, or 20 basis points of the midpoint. The retail quote may include a pricing markup. A separately charged payment or delivery fee changes the amount the buyer ultimately pays or receives.
 
-The [bid](../b/bid.md)-ask spread can be calculated as follows:
-
-\[ \text{Bid-Ask Spread} = \text{Ask Price} - \text{[Bid Price](../b/bid_price.md)} \]
-
-In this case:
-
-\[ \text{[Bid](../b/bid.md)-Ask Spread} = \$101 - \$100 = \$1 \]
-
-### Interpretation
-
-Given the $1 spread, if you bought the stock at the ask price ($101) and wanted to sell it immediately at the [bid price](../b/bid_price.md) ($100), you would incur a $1 loss per share. Therefore, the tighter the spread, the lower the [transaction](../t/transaction.md) cost and the more [liquid](../l/liquid.md) the [market](../m/market.md).
+To compare offers, check the same asset, currency, amount and time, then use the amount that reaches the account or wallet. See the [worked example on crypto purchases](/en/articles/best-crypto-buying-services/).
 
 ## Impact on Different Market Participants
 
