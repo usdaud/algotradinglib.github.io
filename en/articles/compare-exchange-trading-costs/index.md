@@ -41,6 +41,12 @@ For a buy, compare average paid price to the midpoint observed before you route 
 
 Replace the synthetic B column with depth-walk results from multiple snapshots, then calculate several percentiles for each size. Net results can be highly sensitive to a few large orders. [Walk the ask ladder for four sizes](/en/articles/kraken-vs-coinbase-btc-usd/).
 
+## Compare card and bank funding on the same purchase
+
+Choose one asset and destination and compare what the same total budget buys. Suppose you spend **$250** and both routes execute at **$100,000 per BTC**. After a hypothetical **$2.50** card charge included in that budget, $247.50 buys **0.00247500 BTC**. With a hypothetical **$0.75** bank charge, $249.25 buys **0.00249250 BTC**, or **1,750 more satoshis** at that price.
+
+The cheaper funding route ties the card purchase if its eventual quote rises to about **$100,707.07 per BTC**. Divide its $249.25 of buying power by the 0.00247500 BTC the card route buys. If the bank-funded buy instead executes at **$101,000**, it buys about **0.00246782 BTC**. Take the actual purchase time and any withdrawal hold from the platform. A balance can be available to trade before it is available to send. If you need an external-wallet delivery, add the sending step to both routes before choosing. [Coinbase funds on hold](https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/funds-on-hold) · [Compare routes for buying crypto](/en/articles/best-crypto-buying-services/)
+
 ## Compare an order that rests with an order that crosses
 
 Suppose your liquidity-taking run costs an average of $8 for a fixed amount. An order resting at the best bid may save some spread and qualify for a different fee. It may also fail to fill while the market rises. Keep fill probability and the cost of any follow-on trade in the same experiment. If you post at a price for ten minutes, compare a filled result, cancellation with no position, and completion by crossing after the deadline.
