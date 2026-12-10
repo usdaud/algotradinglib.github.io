@@ -64,6 +64,12 @@ Jigsaw Trading puts the order ladder and executed trades at the center of the wo
 
 **Try it.** Replay a short interval and write down a price where visible size fell. Compare the ladder transitions with Time and Sales and note how much of the decline is actually accounted for by prints. [Documentation](https://www.jigsawtrading.com/)
 
+## Replay one change in displayed depth
+
+Set one symbol, venue and replay interval before you judge a depth tool. Use the same clock and price level in the ladder and in Time and Sales. In the [Nasdaq order-flow example](../../pedia/n/nasdaq_order_flow.md), the offer drops from 500 to 300 shares after 120 shares execute and 80 are canceled. The Nasdaq tape contribution is 120 shares. A footprint that aggregates other venues can show a different total for the same time window.
+
+Look for a replay that preserves both trade and depth records for the chosen market. With trades alone, save executed volume. With a depth change but no event identifiers, report the visible reduction while keeping the unexplained portion separate. Order-level messages, when available, let you attribute executions and cancellations to the same resting order. Check what the provider records before paying for a data feed you plan to replay. [Nasdaq TotalView depth description](https://www.nasdaq.com/products/data/equities/nasdaq-totalview)
+
 ## Align settings before reading a footprint
 
 Export a 30-second interval around a known burst. Match contract month, session, timezone, tick size and any volume threshold. Include price, size, trade ID and the available aggressor classification. Check classification coverage after reconnect and after importing history. A provider can deliver every trade size even when the direction of a subset is unavailable. A buy and a sell at the same price can therefore produce different displays under different classification policies.

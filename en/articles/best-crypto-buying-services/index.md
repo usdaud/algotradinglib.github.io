@@ -47,6 +47,8 @@ If you plan to buy and keep the balance in the app, the purchase preview is the 
 2. Search that exact legal name in the applicable official register. In this New York example, NYDFS lists **Coinbase, Inc.** and **MoonPay USA LLC** with virtual currency and money transmitter licenses. It lists **PayPal Digital, Inc.** under a limited-purpose trust charter. Use the entity from the crypto terms even if the payment app displays the parent brand. [NYDFS virtual currency businesses](https://www.dfs.ny.gov/apps_and_licensing/virtual_currency_businesses)
 3. Open the availability and fees for the account, asset and network you intend to use. Check the payment method, buy and send minimums, and any hold. If a required step is unavailable, compare routes that actually reach your destination.
 
+Use the [crypto platform verification checklist](/en/articles/verify-crypto-platform-license/) to match the regulator entry to the legal entity, domain and service before comparing quotes.
+
 ## Compare equal budgets after withdrawal
 
 Choose one asset, settlement currency, network and destination. Take previews within a short window, and make the same amount leave your bank or card in both routes. Record the USD charged, quoted unit price, line-item fees and destination amount. A markup in the quoted price is already reflected in the displayed crypto amount. If a fee is already included, use the final quote once. Review a withdrawal preview separately when the first quote ends at a platform balance.
