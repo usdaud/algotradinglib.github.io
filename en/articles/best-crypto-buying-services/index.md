@@ -7,7 +7,7 @@ description: "Compare Coinbase, MoonPay and PayPal for buying crypto with U.S. d
 author: gromo-zeka
 topic: platforms
 editorial_order: 8
-reviewed: "2026-12-08"
+reviewed: "2026-12-11"
 editorial_thumbnail: /assets/images/editorial-thumbnails/trading-costs.webp
 ---
 
@@ -21,7 +21,7 @@ This comparison uses consumer purchases in U.S. dollars and New York as the exam
 | --- | --- | --- | --- |
 | Fund a trading account and keep the option to use an order book | **Coinbase** | The Coinbase account balance. Sending to an external address is a separate operation. | Funding method, simple-buy price and fee, and any hold on sending the purchased crypto. |
 | Send a purchase to a wallet address as part of checkout | **MoonPay** | The wallet address supplied for the purchase. A wallet app can offer MoonPay as its payment provider. | Contracting company, asset and network, total USD charge, and the amount expected at the address. |
-| Buy with a payment app you already use | **PayPal** | A PayPal Crypto Account. Check whether your account and asset support an external transfer. | Payment method, quoted rate, transaction fee and the separate network cost of sending out. |
+| Buy with a payment app you already use | **PayPal** | A PayPal Crypto Account, or a supported external-wallet checkout. Check which flow your account and asset support. | Payment method, quoted rate, transaction fee and whether a transfer fee is included. |
 
 ## Coinbase for an exchange account
 
@@ -37,9 +37,9 @@ Check the asset, network and receiving address together before confirming. Save 
 
 ## PayPal for a purchase inside a payment app
 
-PayPal lists linked bank accounts, eligible debit cards and PayPal Balance as funding options for U.S. crypto purchases. The crypto terms name **PayPal Digital, Inc.** as the crypto service entity. The purchase creates a crypto-account balance and is followed by a separate transfer if you want the asset in a wallet you control. Check asset support, transfer eligibility, the minimum and the network fee for that second step. [PayPal purchase help](https://www.paypal.com/us/cshelp/article/how-do-i-buy-cryptocurrency-on-paypal-help567) · [PayPal crypto terms](https://www.paypal.com/us/legalhub/paypal/cryptocurrencies-tnc) · [PayPal external transfers](https://www.paypal.com/us/cshelp/article/how-do-i-transfer-my-crypto-help822)
+PayPal lists linked bank accounts, eligible debit cards and PayPal Balance as funding options for U.S. crypto purchases. The crypto terms name **PayPal Digital, Inc.** as the crypto service entity. The in-app purchase credits a crypto-account balance. If the destination is a wallet you control, check asset support, transfer eligibility, the minimum and the network fee for sending there. PayPal also documents a combined buy-and-send flow offered at participating external wallet providers, with different fee treatment. Compare the purchase-and-transfer receipt for that flow rather than assuming every PayPal purchase requires two transactions. [PayPal purchase help](https://www.paypal.com/us/cshelp/article/how-do-i-buy-cryptocurrency-on-paypal-help567) · [PayPal crypto terms](https://www.paypal.com/us/legalhub/paypal/cryptocurrencies-tnc) · [PayPal external transfers](https://www.paypal.com/us/cshelp/article/how-do-i-transfer-my-crypto-help822)
 
-If you plan to buy and keep the balance in the app, the purchase preview is the price comparison for that route. If the destination is an external wallet, add the transfer step before comparing it with a direct-delivery offer. [PayPal fee schedule](https://www.paypal.com/us/digital-wallet/paypal-consumer-fees)
+If you plan to buy and keep the balance in the app, the purchase preview is the price comparison for that route. If the purchase ends at the app balance but the destination is an external wallet, account for its separate transfer preview. In a combined purchase-and-send flow, use the total shown for the full transaction so the network fee isn't counted twice. [PayPal fee schedule](https://www.paypal.com/us/digital-wallet/paypal-consumer-fees)
 
 ## Verify the company and service where you live
 
@@ -48,6 +48,22 @@ If you plan to buy and keep the balance in the app, the purchase preview is the 
 3. Open the availability and fees for the account, asset and network you intend to use. Check the payment method, buy and send minimums, and any hold. If a required step is unavailable, compare routes that actually reach your destination.
 
 Use the [crypto platform verification checklist](/en/articles/verify-crypto-platform-license/) to match the regulator entry to the legal entity, domain and service before comparing quotes.
+
+## Why the BTC price in the app is different from the purchase price
+
+A price next to a Bitcoin chart is a market reference. The number on the checkout screen is a buy quote for a particular funding method, amount and point in time. It can already contain a provider's price adjustment. Coinbase describes both an embedded spread on simple buys and a separate fee disclosure; the U.S. PayPal schedule likewise distinguishes the conversion rate from the transaction fee. [Coinbase pricing disclosure](https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees) · [PayPal consumer fees](https://www.paypal.com/us/digital-wallet/paypal-consumer-fees)
+
+Take an illustrative $100 budget, with a BTC/USD reference of $100,000 at the same instant. In the checkout you see a quoted buy rate of $100,500, a $1 purchase fee included in the $100 total and no other charge. The amount credited, before any separate withdrawal, is:
+
+- Dollars converted: $100 − $1 = $99.
+- BTC credited: `99 / 100500 ≈ 0.00098507 BTC` (98,507 satoshis, rounded to eight decimal places).
+- Effective purchase price: `100 / 0.00098507 ≈ $101,515.63` per BTC.
+
+Dividing the total budget by the chart price would suggest 100,000 satoshis, or 1,493 more than this quote actually credits. The quoted buy rate is 0.5% above the reference; the effective price is about 1.52% above it because it includes the separate fee too. This is a difference versus the chosen reference, not an estimate of the provider's earnings. These are hypothetical rates and charges, not the prices of any of the services reviewed.
+
+Check the status of the quote just before confirming. For example, MoonPay's documentation says a fresh quote can be necessary before confirmation or receipt of payment, particularly when the payment takes time. [MoonPay on quotes and delivered amounts](https://support.moonpay.com/en/articles/545312-why-crypto-amounts-and-account-balances-can-differ-in-moonpay-transactions)
+
+Once the BTC quantity is settled, a later change in its displayed dollar value is not another purchase fee. If the reference falls to $98,000 after the example purchase, those same 98,507 satoshis would be marked at about $96.54. Match the actual USD charge to the received BTC quantity on the receipt before attributing a difference to fees. For more on market references versus venue prices, read [why CoinGecko and exchange tickers differ](/en/articles/coingecko-price-vs-exchange-ticker/).
 
 ## Compare equal budgets after withdrawal
 

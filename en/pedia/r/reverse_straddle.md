@@ -8,7 +8,7 @@ Let K be the strike, S the underlying price at expiration and C the total premiu
 
 `P/L = C - max(S - K, 0) - max(K - S, 0) = C - |S - K|`
 
-The break-even prices are K − C and K + C (provided the lower price is attainable). Maximum profit is C. For a nonnegative stock price, the downside loss at zero is K − C per share; the upside loss has no theoretical ceiling.
+The break-even prices are K − C and K + C (provided the lower price is attainable). Maximum profit is C. For a stock whose price cannot be negative, the downside result at zero is C − K per share (a loss of K − C when C is smaller than K). There is no theoretical limit to the upside loss.
 
 ### Example: strike 100, total credit 10
 
@@ -24,9 +24,11 @@ Assume the call and put each bring in $5 per share. The table uses a hypothetica
 | $120 | −$10 | −$1,000 |
 | $150 | −$40 | −$4,000 |
 
+For example, if the total opening charges for the pair are $2, the net credit is $9.98 per share. With no further charges, the maximum profit becomes $998 and the break-even prices move inward to $90.02 and $109.98. A closing transaction or an exercise or assignment can introduce additional costs.
+
 These are expiry outcomes, not forecasts. Before expiry, the position can lose value even within the two break-even prices: rising implied volatility can increase the cost of buying back both options. Short American-style options may be assigned early, leaving a stock position and the remaining option exposure. Margin requirements may rise, and a broker can require additional collateral or liquidate positions. A stop order cannot guarantee a loss cap during price gaps.
 
-For comparison, a short strangle uses different call and put strikes; a long straddle buys both options instead of selling them. See the [Options Industry Council's short straddle explanation](https://www.optionseducation.org/strategies/all-strategies/short-straddle) for expiry outcomes, volatility and assignment risks (checked December 7, 2026).
+For comparison, a short strangle uses different call and put strikes; a long straddle buys both options instead of selling them. See the [Options Industry Council's short straddle explanation](https://www.optionseducation.org/strategies/all-strategies/short-straddle) for expiry outcomes, volatility and assignment risks (checked December 11, 2026).
 
 ## Backtesting a reverse straddle
 

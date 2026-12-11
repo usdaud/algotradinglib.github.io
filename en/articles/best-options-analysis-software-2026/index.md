@@ -7,7 +7,7 @@ description: "Compare OptionStrat, thinkorswim, tastytrade and Cboe LiveVol. Rep
 author: "gromo-zeka"
 topic: "software"
 editorial_order: 15
-reviewed: "2026-12-03"
+reviewed: "2026-12-11"
 worked_example: {"title": "Expiration payoff for one 100/110 call spread", "columns": ["Underlying at expiry, USD", "Long call value, USD", "Short call liability, USD", "Opening debit, USD", "Net P&L, USD"], "chart": [4], "chart_title": "Profit or loss across expiration prices", "chart_type": "line"}
 software_screens: [{"key": "optionstrat", "product": "OptionStrat"}, {"key": "thinkorswim", "product": "thinkorswim Analyze", "index": 1}, {"key": "tastytrade", "product": "tastytrade"}, {"key": "livevol", "product": "Cboe LiveVol"}]
 ---
@@ -102,6 +102,14 @@ Buy the 100 call at 5.20 and sell the 110 call at 1.80. At a multiplier of 100, 
 {% include editorial_example.html chart_only=true %}
 
 At 105 the long call has 500 USD of intrinsic value and the short call has none, giving 158.70 USD after debit and fees. At 110 or above the spread is worth 1,000 USD before costs, so net profit caps at 658.70 USD. At 100 or below the total debit and fees produce a loss of 341.30 USD. The break-even is 103.413 USD. If the fees rise to 2.60 USD, subtract another 1.30 USD from every point on the curve.
+
+## When the expiry curve and the live position disagree
+
+The difference between the two lines becomes particularly clear with a [reverse straddle](../../pedia/r/reverse_straddle.md). Suppose two options sold at the same strike of 100 originally brought in $5 each per share, with a 100-share multiplier. The stock is still at $100, but there is time left before expiry.
+
+On the expiry chart the stock at the strike corresponds to a $1,000 gross profit. Now suppose the current call ask is $6.40 and the put ask is $5.90. A hypothetical close that pays both displayed asks costs $1,230. Against the initial $1,000 credit, that is a $230 gross loss, even though the stock price is unchanged. Real combo or individual-leg executions and commissions can give a different result. The asks in this example are invented and are not a current quote.
+
+Use the risk profile's expiry line to check the terminal payoff, and its earlier valuation date to study a change in time or volatility. Neither line is a promise that a closing order will execute at the modeled value. Compare the current leg quotes separately and save the scenario date and volatility assumptions. The [thinkorswim Risk Profile walkthrough](https://www.schwab.com/learn/story/analyze-trades-using-risk-profile-on-thinkorswim) shows how date and other inputs affect the scenario; the short-straddle reference explains why the downside and upside risks are very different for this position.
 
 ## Reconcile the chart with the order
 
