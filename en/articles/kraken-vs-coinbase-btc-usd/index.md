@@ -7,7 +7,7 @@ description: "Compare equivalent BTC/USD order books and include spread, depth a
 author: gromo-zeka
 topic: platforms
 editorial_order: 2
-reviewed: "2026-12-03"
+reviewed: "2026-12-12"
 worked_example: {"title": "Size changes which ask side is cheaper", "columns": ["Buy (BTC)", "A VWAP", "A cost (bp)", "A unfilled BTC", "B VWAP", "B cost (bp)", "B unfilled BTC"], "chart": [2, 5], "chart_title": "Price cost relative to 60,000 USD, before fees", "chart_type": "line"}
 software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}]
 ---
@@ -48,11 +48,11 @@ Coinbase Advanced exposes chart, orders, book and trade history on an eligible C
 
 **Limitations.** Account tier and eligibility affect fees and features; verify the current spot product and jurisdiction. The Advanced Trade sandbox documents a limited set of mocked responses, which cannot reproduce a live queue.
 
-**Try it.** Take a timestamped BTC-USD book snapshot during the same minute as your other exchange. Compare top size and the next levels, then record the account fee assumption before comparing a hypothetical fill. [Documentation](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/dashboard-overview)
+**Try it.** Collect the BTC-USD book alongside Kraken BTC/USD and apply the timing rule below. Compare available size at the best and next prices, then record the account fee assumption for the hypothetical fill. [Documentation](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/dashboard-overview)
 
 ## Compare the same hypothetical order
 
-Fetch both snapshots concurrently, record local UTC receive times and discard pairs too far apart for your study. For each book compute `spread_bps = 10,000 × (ask − bid) / ((ask + bid) / 2)`. Keep the tested size fixed in BTC. For an immediate buy, consume ask levels from lowest price upward until filled, then divide the sum of price times size by filled size. Record insufficient depth as its own outcome.
+Select a pair of observations using the sampling rule below. For each book compute `spread_bps = 10,000 × (ask − bid) / ((ask + bid) / 2)`. Keep the tested size fixed in BTC. For an immediate buy, consume ask levels from lowest price upward until filled, then divide the sum of price times size by filled size. Record insufficient depth as its own outcome.
 
 For example, a bid of 59,990 and ask of 60,010 gives a spread near 3.33 bps. With only 0.02 BTC available at 60,010 and the remaining 0.03 at 60,025, a 0.05 BTC order averages 60,019. Use the market midpoint at the decision time as the reference for execution cost.
 
@@ -70,8 +70,14 @@ At 0.02 BTC, A fills entirely at its first level. At 0.05 BTC, A pays 60,010 for
 
 ### Collect a comparable real sample
 
-For the live study save a row for each observation with the symbol, book depth, source timestamp, local receive time and both sides. Predefine the maximum time difference between two samples and count how many observations it rejects. Take the top-of-book midpoint from each actual snapshot when estimating that venue’s slippage relative to its own price. To compare the two executable prices directly, choose a common benchmark and convert fees to the same quote currency. Quote size may disappear between observation and arrival, so a replay provides an estimate of depth and latency sensitivity.
+Fetch both books concurrently from the same collector. Record the request and response times in UTC and measure round-trip time with a monotonic clock. For each response keep the venue, spot pair, number of levels on each side, any price grouping and the venue's reported timestamp when available.
 
-Coinbase documents a one-second cache for its public REST responses. When you need current snapshots, use its documented cache-control option or collect the book through WebSocket. Where the response provides a book timestamp, record it separately from the time your client received the response. Two replies received together can represent different moments. Count rejects using the time rule you set before collecting the sample. [Coinbase public REST endpoints](https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-api)
+**Which time describes the book?** The Coinbase Advanced REST schema includes `pricebook.time`. Kraken's WebSocket v2 book snapshot documents a snapshot `timestamp`. Store the field and the endpoint it came from. If a response gives times for individual levels only, keep those with the levels. Use a venue-time comparison when both timestamps describe comparable events and the clocks are close enough for your study. Log pairs with receipt times alone as a separate sample and report their coverage. [Coinbase Advanced book](https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product-book) · [Kraken WebSocket book](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/book)
+
+For example, the collector receives two books **8 ms** apart. Comparable venue timestamps on the books differ by **420 ms**. If the experiment allows a maximum of **100 ms**, reject that pair. The threshold is chosen here for illustration. Report the acceptance rate and the reasons that other observations failed. Coinbase documents a one-second cache for public REST responses and the `cache-control: no-cache` request header for live data. [Coinbase REST documentation](https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-api) · [Event time and receive time](/en/articles/trade-event-vs-receive-time/)
+
+**How much of the book did you collect?** Kraken REST `count` caps the number of bids and asks. Coinbase Advanced `limit` sets the number returned, and `aggregation_price_increment` can group quotes into wider price buckets. Keep the grouping setting in the log. Calculate an average across individual level prices using observations that retain that detail. If the captured levels cover only 0.09 BTC out of a target of 0.12 BTC, mark the observation as depth-limited and report the 0.09 BTC as the visible amount. The price for the rest of the order is unknown. Report fill-price statistics for full coverage and give the coverage rate for each target size. [Kraken REST depth](https://docs.kraken.com/api-reference/market-data/get-order-book) · [Coinbase Advanced book parameters](https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product-book)
+
+Use the venue's own midpoint to measure slippage against that venue. To compare the two modeled execution prices, use a common benchmark and convert fees to the same quote currency. Record the delay between observing the quote and when an order would have reached the venue because available size can change in that time.
 
 Pick a different order size on the depth curve and compare the fill price. Then map the two APIs to the same decimal price-and-size records and replay the synthetic case before replacing those rows. [Compare fees and price costs together](/en/articles/compare-exchange-trading-costs/).

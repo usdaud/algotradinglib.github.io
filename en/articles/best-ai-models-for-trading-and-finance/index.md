@@ -39,6 +39,8 @@ Give each model the same [Apple FY2026 Form 10-K](https://www.sec.gov/Archives/e
 
 Score the fields separately. A response can find the right amount and still attach the wrong unit. A citation to Apple's homepage also fails the evidence check because a reviewer needs the exact table. A model may quote the report's rounded growth figure of 15%. This trial explicitly asks it to recalculate from the two displayed amounts. For guidance on reading the source, see [earnings reports](../../pedia/e/earnings_report.md).
 
+For a worked audit of a conclusion drawn from a filing, see [how to fact-check AI answers against a 10-K](/en/articles/verify-ai-financial-answers-10k/).
+
 ## Test 2. Run the trading code on a small fixture
 
 Ask candidates to implement a two-bar Williams %R using only information available by each close. Agree in advance that a window without enough history or with a zero range returns `None`. The function should return a list in bar order. Use the same runner regardless of who wrote the function.
