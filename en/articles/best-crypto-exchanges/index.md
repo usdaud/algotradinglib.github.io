@@ -78,7 +78,7 @@ Coinbase Advanced exposes chart, orders, book and trade history on an eligible C
 
 **Limitations.** Account tier and eligibility affect fees and features; verify the current spot product and jurisdiction. The Advanced Trade sandbox documents a limited set of mocked responses, which cannot reproduce a live queue.
 
-**Try it.** Take a timestamped BTC-USD book snapshot during the same minute as your other exchange. Compare top size and the next levels, then record the account fee assumption before comparing a hypothetical fill. [Documentation](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/dashboard-overview)
+**Try it.** Request both BTC/USD books together. Save the time of receipt and each available venue timestamp. Apply the same timing and depth rules before comparing a hypothetical fill at your account's fee rate. [Worked timing example](/en/articles/kraken-vs-coinbase-btc-usd/) · [Documentation](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/dashboard-overview)
 
 ### Binance Spot
 
@@ -147,6 +147,10 @@ Use the virtual balances on Spot Testnet to check order submission, status queri
 ## OKX for demo order workflows
 
 Demo Trading lets you test placing and cancelling orders through the API. Use separate application settings for demo and production. The OKX API guide gives the demo endpoints and request header. Demo fills show how the client behaves in that environment. To estimate execution costs, use data from the intended market and the fee rate for your account. [Demo API](https://www.okx.com/docs-v5/en/#overview-demo-trading-services) · [Fee details](https://www.okx.com/help/fee-details)
+
+## Does a filled order reach your wallet?
+
+Decide where the asset must end up. An exchange may record a complete fill in your trading balance while an external send still requires a separate withdrawal. For a route to a personal wallet, check the send minimum, supported network, amount available to withdraw and any hold. Keep the order ID with the executions and the withdrawal reference with its network transaction. This separates the measured fill price from the cost and timing of delivery. [Exchange, broker and wallet compared](/en/articles/crypto-exchange-vs-broker-vs-wallet/) · [Compare costs after withdrawal](/en/articles/best-crypto-buying-services/)
 
 ## What to check before choosing
 
