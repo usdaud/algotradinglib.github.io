@@ -87,10 +87,10 @@
 
     {% capture related_links %}
       {% if page.section == 'soft' %}
-        {% if product.supported_data_providers.size > 0 %}
+        {% if product.has_provider_cards %}
         <a href="{{ root | append: 'market-data/' | relative_url }}?software={{ relation_query }}"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> {{ catalog_locale.marketdata | escape }}</a>
         {% endif %}
-        {% if product.supported_brokers.size > 0 %}
+        {% if product.has_broker_cards %}
         <a href="{{ root | append: 'brokers/' | relative_url }}?software={{ relation_query }}"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> {{ catalog_locale.brokers | escape }}</a>
         {% endif %}
       {% elsif page.section == 'market-data' and product.supported_software.size > 0 %}

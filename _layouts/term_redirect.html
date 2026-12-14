@@ -1,0 +1,16 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign target = page.redirect_target | absolute_url | escape %}
+  <link rel="canonical" href="{{ target }}">
+  <meta http-equiv="refresh" content="0; url={{ target }}">
+  <title>Article moved · AlgoTradingLib</title>
+</head>
+<body>
+  <p>This article has moved. <a href="{{ target }}">Read it at its new address</a>.</p>
+</body>
+</html>

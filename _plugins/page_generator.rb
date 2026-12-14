@@ -245,9 +245,14 @@ module Jekyll
           end.map { |soft| soft['name'] }
         end
       elsif section == 'soft'
+        # A supported integration can exist without a card in this language's catalog.
+        providers = load_catalog_data(site, File.join(site.source, lang, 'market-data')).map { |entry| entry['name'] }
+        brokers = load_catalog_data(site, File.join(site.source, lang, 'brokers')).map { |entry| entry['name'] }
         catalog_data.each do |item|
           item['supported_data_providers'] = item['supported_data_providers'] || []
           item['supported_brokers'] = item['supported_brokers'] || []
+          item['has_provider_cards'] = (item['supported_data_providers'] & providers).any?
+          item['has_broker_cards'] = (item['supported_brokers'] & brokers).any?
         end
       end
 
