@@ -3,11 +3,11 @@ layout: editorial_article
 lang: en
 permalink: /en/articles/verify-crypto-platform-license/
 title: How to check if a crypto platform is licensed
-description: "Verify the legal entity, official domain and exact crypto service in the relevant register. Follow a worked New York check and compare the EU and UK lookup routes."
+description: "Check a crypto platform’s company, domain and permissions. Follow Coinbase from the New York license list to the EU register and a French wallet transfer."
 author: gromo-zeka
 topic: platforms
 editorial_order: 10
-reviewed: "2026-12-10"
+reviewed: "2026-12-14"
 editorial_thumbnail: /assets/images/editorial-thumbnails/market-coverage.webp
 ---
 
@@ -45,6 +45,33 @@ A clone can reuse a legitimate firm's name, registration number and branding. Th
 4. If the goal is an external wallet, check the supported network, destination and minimum before approving. Record the purchase and send as separate steps, so an available trading balance does not get confused with what can reach the address.
 
 The example establishes the entity and the regulator entry on the date checked. The final payment preview confirms price, charges and whether the account can use that route. If you change location, product or provider, repeat those checks for the new route.
+
+## How the Coinbase check changes when you buy BTC in France
+
+Suppose you live in France and want to buy BTC with euros, then transfer it to your own wallet. Searching for the US company above will take you to the wrong record. Here is how to trace the French example, checked on December 14, 2026.
+
+### Which company owes you what?
+
+Open the [Coinbase EEA agreement](https://www.coinbase.com/en-fr/legal/eea/user_agreement_irlux) and read sections 2.1 and 2.2 side by side. The euro balance in the e-money wallet and the BTC balance can sit in the same app while different companies provide those services.
+
+- **Euro e-money wallet.** Section 2.1 names Coinbase Ireland Limited. Look up [C188493 at the Central Bank of Ireland](https://registers.centralbank.ie/FirmDataPage.aspx?firmReferenceNumber=C188493) to verify the electronic money institution.
+- **Buying, holding and transferring BTC.** Section 2.2 names Coinbase Luxembourg S.A. The agreement gives `N00000004` as its crypto-asset service provider number with Luxembourg's CSSF. The company registration number `B292147` identifies the business in the trade register. Use the first number for the [CSSF search](https://edesk.apps.cssf.lu/search-entities/search).
+
+### Read the European record, then check France
+
+In the [ESMA MiCA register](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica), choose **Crypto-asset service providers**. In the [CSV file](https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv) dated December 10, we found the following details. The download is updated over time, so record the date on your copy.
+
+1. Search for `Coinbase Luxembourg S.A.` in `ae_lei_name` or the legal entity identifier `984500F14CA4571AAC11` in `ae_lei`. The commercial name is Coinbase. The home country is Luxembourg (`LU`) and the authority is the CSSF.
+2. Check `ac_authorisationEndDate`. It was blank for this entry. ESMA keeps records after an authorization is withdrawn, so the presence of a row alone is inconclusive.
+3. Check `ac_serviceCode` for the steps you need. The row lists custody, exchange of crypto-assets for funds and transfer services, among other activities. France (`FR`) appears in `ac_serviceCode_cou`.
+
+The website field in this copy of the CSV had a punctuation error. How would you verify the domain without guessing? Open the [French AMF record for Coinbase Luxembourg](https://protectepargne.amf-france.org/acteurs-listes-blanches/psca/coinbase-luxembourg-sa). It lists `www.coinbase.com` and the relevant services. Under the local authorization number it says **N/A - Passeport**. The comments explain that the firm can provide services in France under its Luxembourg authorization.
+
+### A transfer that still fails the check
+
+Change just one detail. Instead of sending BTC to your own wallet, you plan to send it directly to a friend's external wallet. The register entry stays the same. Section 5.5 of the [EEA agreement for this account](https://www.coinbase.com/en-fr/legal/eea/user_agreement_irlux) requires a resident of France making an external transfer to confirm that they are the beneficial owner of that wallet. You cannot make that declaration for a wallet owned by your friend.
+
+This condition belongs to the provider's contract for that scenario. For a transfer to your own wallet, still check which network, address and amount the account will accept. The [exchange, broker and wallet guide](/en/articles/crypto-exchange-vs-broker-vs-wallet/) shows where to look for evidence of the purchase and the subsequent transfer.
 
 ## Keep enough evidence to repeat the check
 

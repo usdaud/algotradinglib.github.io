@@ -1,89 +1,40 @@
 # Return on Average Capital Employed (ROACE)
 
-[Return](../r/return.md) on Average [Capital Employed](../c/capital_employed.md) (ROACE) is a key [financial performance](../f/financial_performance.md) metric used to assess a company's profitability and [efficiency](../e/efficiency.md) in using its [capital](../c/capital.md). Unlike the more common [Return](../r/return.md) on [Capital Employed](../c/capital_employed.md) (ROCE), which uses the [capital](../c/capital.md) at a single point in time, ROACE provides a more nuanced view by averaging the [capital employed](../c/capital_employed.md) over a period. This averaging process reduces the impact of [seasonality](../s/seasonality.md) and extraordinary financial events, [offering](../o/offering.md) a steadier measure of performance.
+ROACE means **return on average capital employed**. It measures the profit a business earned during a period per dollar of capital tied up in its operations, averaged over that period. An annual ROACE of 14.12% means about 14 cents of profit for each dollar of average capital. The definition of profit matters when you compare companies.
 
-## Understanding ROACE
+## ROACE formula and calculator
 
-### Definition and Formula
-ROACE is defined as the [operating profit](../o/operating_profit.md) generated per unit of the average [capital employed](../c/capital_employed.md) during a specific period. The formula for ROACE is:
+A common starting point is to divide [earnings before interest and taxes](../e/earnings_before_interest_and_taxes_%28ebit%29.md) by average [capital employed](../c/capital_employed.md). To estimate the average, add the opening and closing balances and divide by two. Express the result as a percentage.
 
-\[ \text{ROACE} = \frac{\text{Operating Profit}}{\text{Average [Capital Employed](../c/capital_employed.md)}} \times 100 \]
+Suppose a manufacturer earns $120 million of EBIT in a year. It starts with $800 million of capital employed and ends with $900 million. Enter all three amounts in millions. `P` is the year's profit, `C_0` is opening capital and `C_1` is closing capital.
 
-Where:
-- **[Operating Profit](../o/operating_profit.md)** is also known as [Earnings](../e/earnings.md) Before [Interest](../i/interest.md) and [Taxes](../t/taxes.md) (EBIT).
-- **Average [Capital Employed](../c/capital_employed.md)** is typically the mean of the opening and closing [capital employed](../c/capital_employed.md) for the period.
+<!-- formula-inputs: {"inputs":{"P":120,"C_0":800,"C_1":900},"result_format":"percent"} -->
 
-### Components of ROACE
-1. **[Operating Profit](../o/operating_profit.md) (EBIT)**: This is the [profit](../p/profit.md) from normal [business](../b/business.md) operations, excluding tax and [interest](../i/interest.md) expenses. It indicates the [efficiency](../e/efficiency.md) of the core [business activities](../b/business_activities.md).
+\[ \mathrm{ROACE} = \frac{P}{(C_0+C_1)/2} \]
 
-2. **Average [Capital Employed](../c/capital_employed.md)**: This is the amount of [capital](../c/capital.md) ([equity](../e/equity.md) plus [long-term liabilities](../l/long-term_liabilities.md)) used by the company over the period. It’s calculated as:
- \[
- \text{Average [Capital Employed](../c/capital_employed.md)} = \frac{\text{Opening [Capital Employed](../c/capital_employed.md)} + \text{Closing [Capital Employed](../c/capital_employed.md)}}{2}
- \]
+The average is $850 million. Dividing $120 million by $850 million gives **14.12%**. Change `C_1` to **1200** and leave profit alone. Average capital rises to $1 billion and the return falls to **12%**. The company earned just as much money, but it needed more capital per dollar of profit under this measure.
 
-## Importance of ROACE
+For a simple balance-sheet calculation at each date, take total assets less [current liabilities](../c/current_liabilities.md). The same amount equals equity plus non-current liabilities. Keep the definition and currency consistent across dates. [ACCA's guide to financial ratios](https://www.accaglobal.com/gb/en/student/exam-support-resources/fundamentals-exams-study-resources/f2/technical-articles/ratio-analysis.html)
 
-- **Profitability and [Efficiency](../e/efficiency.md)**: ROACE helps in evaluating how well a company is converting its investments into profitable returns. A higher ROACE indicates better performance in using [capital](../c/capital.md) effectively.
+## ROACE vs. ROCE
 
-- **Investment Decisions**: Investors and stakeholders use ROACE to assess the attractiveness of a company as a potential investment. It provides insight into how efficiently a company is managed and its potential for sustainable growth.
+The word *average* tells you how to read the denominator. A [return on capital employed](../r/return_on_capital_employed_%28roce%29.md) calculation using the first example's **closing** balance gives $120 million divided by $900 million, or **13.33%**. Using the average gives 14.12%. Both calculations use the same profit. If a data provider already averages capital for its ROCE figure, check the numerator and the dates before assuming the two ratios differ.
 
-- **Benchmarking**: Companies use ROACE to [benchmark](../b/benchmark.md) against peers or [industry](../i/industry.md) standards. It assists in understanding competitive standing and identifying areas needing improvement.
+### When did the new equipment enter service?
 
-- **Internal Performance Measurement**: Management uses ROACE to set performance targets and measure the success of strategic initiatives over time.
+In the second example, assume capital stayed at $800 million for ten months and rose to $1.2 billion for only the last two months. The two endpoints give equal weight to each balance. A monthly average gives the larger amount only two months of weight.
 
-## Calculation Example
+- Average of the opening and closing balances — $1 billion, giving 12%.
+- Average of the twelve monthly balances — (10 × 800 + 2 × 1,200) ÷ 12, or about $866.67 million, giving **13.85%**.
 
-Let's consider a hypothetical example to illustrate the calculation of ROACE:
+For a business with a large acquisition or a seasonal build-up in [working capital](../w/working_capital_%28nwc%29.md), look for monthly or quarterly balances. A zero average makes the ratio undefined. If capital crosses zero, examine the underlying balances before interpreting the sign or size of the percentage.
 
-- **[Operating Profit](../o/operating_profit.md) (EBIT)**: $120 million
-- **Opening [Capital Employed](../c/capital_employed.md)**: $800 million
-- **Closing [Capital Employed](../c/capital_employed.md)**: $900 million
+## How to reproduce Shell's reported ROACE
 
-### Step-by-Step Calculation
+ForFarmers defines ROACE using underlying EBIT for the last twelve months and average capital over the same period in its [first-half 2026 results](https://www.forfarmersgroup.eu/en/results/forfarmers-results-for-the-first-half-of-2026). Shell uses different adjustments. To check Shell's figure for the four quarters ending in September 2026, open **Reference D, pages 40–41** of its [third-quarter report filed with the SEC](https://www.sec.gov/Archives/edgar/data/1306965/000162828026068044/quarterlyexhibit992-q32026.htm). The figures below are in millions of US dollars.
 
-1. **Calculate Average [Capital Employed](../c/capital_employed.md)**:
- \[
- \text{Average [Capital Employed](../c/capital_employed.md)} = \frac{800\, \text{million} + 900\, \text{million}}{2} = 850\, \text{million}
- \]
+1. **Find the capital base.** Shell adds current debt, non-current debt and total equity, then subtracts cash and cash equivalents. Its published opening and closing amounts are 218,745 and 239,163. Their average is **228,954**.
+2. **Reconcile the earnings.** Start with 30,874 of adjusted earnings including [non-controlling interest](../n/non-controlling_interest.md) after the stated exclusions. Add 2,877 of after-tax interest expense and subtract 756 of after-tax interest income on cash and cash equivalents. That gives **32,995**.
+3. **Check the rounding.** Divide 32,995 by 228,954. The result is 14.41%, which Shell reports as **14.4%**. To reproduce it above, enter `32995`, `218745` and `239163` in that order.
 
-2. **Calculate ROACE**:
- \[ \text{ROACE} = \frac{120\, \text{million}}{850\, \text{million}} \approx 14.12\% \]
-
-### Analysis
-
-In this example, a ROACE of 14.12% indicates that the company generates $14.12 as [operating profit](../o/operating_profit.md) for every $100 of [capital employed](../c/capital_employed.md) on average. This reflects relatively efficient [capital](../c/capital.md) utilization.
-
-## Applications of ROACE
-
-### Sector Analysis
-
-Different industries have varying [capital](../c/capital.md) requirements and operational structures, which influence typical ROACE values. For instance:
-- **[Capital](../c/capital.md)-Intensive Industries**: Sectors like utilities or [manufacturing](../m/manufacturing.md) may have lower ROACE due to substantial [fixed capital](../f/fixed_capital.md) investments.
-- **Service-Based Industries**: Sectors like technology or consulting often exhibit higher ROACE as they require less [fixed capital](../f/fixed_capital.md).
-
-### Trend Analysis
-
-Examining ROACE over [multiple](../m/multiple.md) periods aids in spotting trends — whether a company is improving its [capital](../c/capital.md) [efficiency](../e/efficiency.md) or facing declines. It can inform strategies such as:
-- **Operational Improvements**: Identifying areas where operational efficiencies can be enhanced.
-- **[Capital Allocation](../c/capital_allocation.md)**: Making informed decisions about [capital budgeting](../c/capital_budgeting.md), investments, or divestments.
-
-## Limitations of ROACE
-
-While ROACE is a valuable metric, it has its limitations:
-
-- **Non-Comparable**: Difficult to compare across industries with different [capital](../c/capital.md) structures.
-- **Does Not Account for [Risk](../r/risk.md)**: Higher operating profits might result from higher [risk](../r/risk.md), which ROACE does not capture.
-- **Dependent on Averaging Period**: The choice of period can affect the ROACE [value](../v/value.md). Short-term variations might be smoothened out, missing immediate concerns.
-- **Neglects Non-Operating Factors**: Excludes financial and [extraordinary items](../e/extraordinary_item.md) that might affect a company’s comprehensive performance.
-
-## ROACE in Financial Reporting
-
-Organizations may report ROACE in their [financial statements](../f/financial_statements.md) or [investor](../i/investor.md) presentations. It is especially prevalent in reports of companies with significant [capital](../c/capital.md) investments, such as:
-- **Oil and Gas Companies**: Due to the large scale of [capital employed](../c/capital_employed.md) in exploration and production activities.
-- **[Utility](../u/utility.md) Companies**: Given their substantial [infrastructure](../i/infrastructure.md) investments.
-
-For instance, multinational energy companies such as Royal Dutch Shell or ExxonMobil often highlight ROACE in their annual reports to showcase their [capital](../c/capital.md) [efficiency](../e/efficiency.md) and strategic performance over time.
-
-## Conclusion
-
-ROACE is a crucial financial metric providing insights into a company's effectiveness in utilizing its [capital](../c/capital.md) to generate operating profits. By considering average [capital employed](../c/capital_employed.md), it offers a stable and comprehensive view of a company's [capital](../c/capital.md) [efficiency](../e/efficiency.md) over time. Though it has limitations, when used alongside other financial indicators, ROACE is instrumental in strategic decision-making, [investment analysis](../i/investment_analysis.md), and [performance benchmarking](../p/performance_benchmarking.md).
+The column is headed Q3, but the earnings cover four quarters. Using only third-quarter profit would pair three months of earnings with a full year's capital base. When comparing another company, first match the profit measure, treatment of cash and averaging period.

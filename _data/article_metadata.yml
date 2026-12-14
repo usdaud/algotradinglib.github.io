@@ -108,3 +108,10 @@ nasdaq_order_flow:
   ru:
     title: "Williams %R — формула и интерактивный график BTC/USD"
     description: "Посмотрите, где закрытие находится в диапазоне цен, измените период Williams %R на графике BTC/USD и разберите расчёт на примере."
+"return_on_average_capital_employed_(roace)":
+  en:
+    title: "ROACE Meaning, Formula and Calculator"
+    description: "Calculate return on average capital employed (ROACE), compare it with ROCE and reproduce Shell’s reported figure using its financial statements."
+  ru:
+    title: "ROACE — формула, калькулятор и отличие от ROCE"
+    description: "Рассчитайте рентабельность среднего задействованного капитала, измените суммы в калькуляторе и проверьте ROACE по отчёту Shell."

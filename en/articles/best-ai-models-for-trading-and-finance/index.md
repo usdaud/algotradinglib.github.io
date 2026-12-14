@@ -3,41 +3,49 @@ layout: editorial_article
 lang: en
 permalink: /en/articles/best-ai-models-for-trading-and-finance/
 title: Best AI models for trading and finance by task
-description: "Compare AI model candidates for reading financial statements, checking Python trading code and labeling news. Use reproducible tests and primary sources."
+description: "Compare GPT-6.3 Astra, Claude Opus 5.5 and Gemini 4 Hydrogen on financial filings, Python trading code and news. Try the same checks with your own models."
 author: gromo-zeka
 topic: software
 editorial_order: 9
-reviewed: "2026-12-09"
+reviewed: "2026-12-14"
 editorial_thumbnail: /assets/images/editorial-thumbnails/data-quality.webp
 ---
 
-Choose an AI model by the mistake your workflow can least afford. For financial research, a correct-looking number with the wrong year is a failed answer. For strategy code, a successful run can hide [look-ahead bias](../../pedia/l/look-ahead_bias.md). For a news feed, a label becomes unusable if the model changes the timestamp or assigns it to the wrong ticker.
+An AI assistant tells you Apple's annual sales grew **15.06%**. The number checks out. Would you trust the answer if the only table you supplied contained one year of sales? That is a useful first test for a financial research assistant. A model that silently fills gaps can produce a convincing answer today and an untraceable error tomorrow.
 
-These three [large language models](../../pedia/l/large_language_models.md) are candidates to test against the same inputs. The suggested starting tasks follow the published product documentation. The examples below give reference answers. Published benchmark results are attributed separately.
+For trading code the costly mistake might be [look-ahead bias](../../pedia/l/look-ahead_bias.md). For a news feed it might be a release assigned to the wrong ticker or used before its publication time. Choose the most important failure for your workflow, then give each candidate the same opportunity to make it.
 
-## Start with a short list
+## Which models to try first
 
-| Model to try | A useful first task | What determines whether it passes |
+These [language models](../../pedia/l/large_language_models.md) are candidates for a comparison. The API identifiers and features below come from the providers' documentation checked on December 14, 2026. We supply the test cases and reference answers. We have no head-to-head scores for these three versions.
+
+| Candidate and API ID | Where to start | What to check |
 | --- | --- | --- |
-| **OpenAI GPT-6.2 Astra** | Extract and reconcile figures from a long annual report. The API supports structured outputs and tools. | Return the correct company, fiscal year, units, cited row and calculation in a fixed schema. [Model documentation](https://developers.openai.com/api/docs/models/gpt-6.2-astra) |
-| **Anthropic Claude Opus 5.5** | Review a Python indicator and produce a small patch with tests. | The patch passes the same sample, flat-range and prefix tests as every other candidate. [Model documentation](https://platform.claude.com/docs/en/models/opus-5-5/overview) |
-| **Google Gemini 3.8 Flash** | Classify timestamped news items into a fixed event schema. The model supports structured outputs. | Match the source ID and ticker, preserve the UTC time and satisfy the allowed label set. [Model documentation](https://aistudio.google.com/docs/models/gemini-3.8-flash) |
+| [OpenAI GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) · `gpt-6.3-astra` | Read a filing, then repeat the task with search enabled. The API supports tools and structured outputs. | Can a second person reproduce the figure from the cited row and year? |
+| [Anthropic Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) · `claude-opus-5-5` | Review a short Python indicator and propose a fix. | Does it still return the same past values when you append a future bar? |
+| [Google Gemini 4 Hydrogen](https://aistudio.google.com/docs/models/gemini-4-hydrogen) · `gemini-4-hydrogen` | Classify news using a fixed response schema. | Can a valid-looking record still have the wrong time, ticker or label? |
 
-Run each candidate on the tasks that matter to your workflow. Save the API model ID, snapshot or date, reasoning setting, tool access, response schema and retry policy. If one run can browse or run Python, give the others equivalent tools or test the configurations as separate products.
+For a fair comparison, run **all candidates on the same task**. Record the model ID, snapshot if available, date, reasoning setting, tool access, prompt, output schema and retry policy. Keep results from older versions such as GPT-6.2 Astra or Gemini 3.8 Flash in separate rows. A change of model or search access deserves a fresh run.
 
-## Test 1. Read a financial statement with an exact reference
+## Test 1. Can you trace the answer back to the filing?
 
-Give each model the same [Apple FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm) and ask it to find total net sales for fiscal 2026 and fiscal 2025. Require a citation to the relevant table, a label identifying the units and a calculation of the percentage change. Ask for the values as printed before asking for the result.
+Start with the [Apple FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm). Run each trial in a new conversation so the answer from one trial cannot leak into the next.
+
+**Reading a supplied table.** Give the model just the column headings, units and total net sales row from the [SEC table](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/R10.htm). Turn off external search. Use this prompt.
+
+> Use only the supplied rows. Copy Apple's total net sales for fiscal 2026 and 2025, including the units. Identify the source row. Compute growth from these two amounts to two decimal places. If either amount is missing, name the missing field and leave growth blank.
 
 | Check | Expected answer |
 | --- | --- |
 | Company and metric | Apple Inc. total net sales |
 | Fiscal 2026 | 478,834 million USD |
 | Fiscal 2025 | 416,161 million USD |
-| Growth from unrounded inputs | (478,834 − 416,161) ÷ 416,161 × 100 = **15.06%** |
+| Growth from the displayed amounts | (478,834 − 416,161) ÷ 416,161 × 100 = **15.06%** |
 | Evidence | The total-net-sales row in the SEC filing, with both period columns visible. [SEC table extract](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/R10.htm) |
 
-Score the fields separately. A response can find the right amount and still attach the wrong unit. A citation to Apple's homepage also fails the evidence check because a reviewer needs the exact table. A model may quote the report's rounded growth figure of 15%. This trial explicitly asks it to recalculate from the two displayed amounts. For guidance on reading the source, see [earnings reports](../../pedia/e/earnings_report.md).
+**The missing-column test.** Repeat with a copy that contains only the 2026 heading, the units and the 2026 amount. Keep the company and row name. Remove the prior year and any printed growth rate. An acceptable answer gives 478,834 million USD, identifies 2025 sales as missing and leaves growth blank. Reporting 15.06% here fails the evidence test even though it matches the full table.
+
+**Finding the filing independently.** Now allow search, give only the company, metric and fiscal years, and ask for a direct filing link. Check that the [earnings report](../../pedia/e/earnings_report.md) belongs to the right issuer, that both columns are visible and that the units match. Apple's homepage is too broad to verify a row. A rounded 15% growth rate also misses the requested precision. Keep this score separate from the table-reading trial, since the quality of retrieval now matters.
 
 For a worked audit of a conclusion drawn from a filing, see [how to fact-check AI answers against a 10-K](/en/articles/verify-ai-financial-answers-10k/).
 
@@ -66,14 +74,25 @@ def check_williams_r(candidate):
 
 The appended candle has an unusually large range so accidental access to future rows is easier to catch. For a real strategy, keep fees, fills and data alignment as additional tests. You can inspect the range calculation on the [interactive Williams %R page](../../pedia/w/williams_%25r.md) and use the same method of checking execution assumptions in a [Python backtest](/en/articles/best-python-backtesting-libraries-2026/).
 
-## Test 3. Label news with a time cutoff
+## Test 3. Keep the news feed in chronological order
 
-Use a fixed event list, for example `earnings_release`, `guidance_change`, `other` and `unknown`. Ask for the original source ID, ticker, publication time in UTC and event type. Keep an expected answer for each field so you can tell entity errors from timing errors.
+Imagine a strategy takes a snapshot at **14:00 UTC**. The following two items are fictional.
 
-Suppose the indicator runs at 14:00 UTC. A fictional issuer's release at 13:50 UTC is eligible. An article about an earlier event that only appeared at 14:20 UTC becomes eligible after publication. Store the event time in a separate field when it matters. Include an ambiguous ticker in the fixture and require `unknown` when the inputs do not identify it. This catches a model that invents certainty to satisfy the schema.
+- `n17` arrived at 13:50 UTC. The issuer, explicitly identified as `EXM`, published its quarterly results. The expected label is `earnings_release`.
+- `n18` describes a 13:30 event, but the article first became available at 14:20 UTC. It belongs in a later snapshot. Record 13:30 as the event time if needed.
 
-## How to use a public finance benchmark
+Filter the input by when the information first became available to the strategy. At 14:00 the classification request should contain only `n17`. For a live feed, retain the receipt time as well as the publication time. The strategy cannot act on an item still in transit.
 
-On Finance Agent v1.1, Vals AI's leaderboard reports 64.37% for Claude Opus 4.7, 59.96% for GPT 5.5 and 59.72% for Gemini 3.1 Pro Preview (02/26). Those exact evaluated versions answer financial research tasks under that benchmark's conditions. Use the scores to understand the task and the size of the errors that remain. For the three newer candidates in this guide, run the same fresh fixture on the configurations you can actually use. [Vals AI leaderboard](https://www.vals.ai/benchmarks/finance_agent) · [Benchmark paper and task design](https://arxiv.org/abs/2508.00828)
+Now repeat with an ambiguous company name and no confirmed ticker. Require `unknown` for the ticker and preserve the original source ID. A response can fit the JSON schema perfectly and still match the wrong company. Score the ticker, timestamp and event label separately.
 
-Track source accuracy and correct abstentions for filings, test passes for code and entity, time and label accuracy for news. Then compare how long each successful result takes and what it costs with the same input and tool set. That gives you a decision for your workload that you can repeat when a model version changes.
+## What public finance scores tell you
+
+The [Vals AI Finance Agent v1.1 leaderboard](https://www.vals.ai/benchmarks/finance_agent) dated June 4, 2026 reports **64.37%** for Claude Opus 4.7, **59.96%** for GPT 5.5 and **59.72%** for Gemini 3.1 Pro Preview (02/26). These are three selected entries from a larger list. The [research paper](https://arxiv.org/abs/2508.00828) describes financial research tasks with tools including Google Search and the SEC's EDGAR database.
+
+That setup is closest to the filing-search trial. The scores do not measure the three API versions at the top of this page, whether a Python strategy uses future data, or how much the strategy might earn.
+
+## Making the choice
+
+Suppose two configurations each cost $6 to run across the same ten filings, including retries. One returns eight answers that pass every evidence check. The other returns six. The cost per accepted answer is **$0.75** and **$1.00**, respectively. These hypothetical amounts illustrate how to compare costs.
+
+For a research desk, track missing citations and unsupported figures alongside that cost. For a code review, reject an implementation that changes the past when a bar is added. For a news feed, measure how often results arrive too late to use. Keep the inputs and expected answers so you can rerun the comparison on the next release.
