@@ -18,6 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow_artifact.outputs.artifact-id }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,6 +41,24 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
+      - name: Fingerprint canonical pages for IndexNow
+        id: indexnow_snapshot
+        if: github.repository == 'usdaud/algotradinglib.github.io' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: bundle exec ruby .github/indexnow.rb snapshot _site "$RUNNER_TEMP/indexnow.json"
+
+      - name: Pass the snapshot to the notification job
+        id: indexnow_artifact
+        if: steps.indexnow_snapshot.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: indexnow
+          path: ${{ runner.temp }}/indexnow.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
   deploy:
     environment:
       name: github-pages
@@ -49,3 +69,41 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: [build, deploy]
+    if: needs.deploy.result == 'success' && needs.build.outputs.indexnow != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    continue-on-error: true
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: indexnow
+          path: ${{ runner.temp }}
+
+      - name: Restore pages accepted by IndexNow
+        id: baseline
+        uses: actions/cache/restore@v6
+        with:
+          path: .indexnow/accepted.json
+          key: indexnow-main-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-main-v1-
+
+      - name: Verify the public key and notify IndexNow
+        id: notify
+        run: ruby .github/indexnow.rb publish "$RUNNER_TEMP/indexnow.json" .indexnow/accepted.json
+
+      - name: Save progress including any accepted batches
+        if: ${{ !cancelled() && steps.notify.outcome != 'skipped' && hashFiles('.indexnow/accepted.json') != '' }}
+        uses: actions/cache/save@v6
+        with:
+          path: .indexnow/accepted.json
+          key: ${{ steps.baseline.outputs.cache-primary-key }}
