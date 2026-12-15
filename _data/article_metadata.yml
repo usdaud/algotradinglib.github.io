@@ -115,3 +115,10 @@ nasdaq_order_flow:
   ru:
     title: "ROACE — формула, калькулятор и отличие от ROCE"
     description: "Рассчитайте рентабельность среднего задействованного капитала, измените суммы в калькуляторе и проверьте ROACE по отчёту Shell."
+lot_size:
+  en:
+    title: "Lot Size, Minimum Order Value and Tick Size Explained"
+    description: "See why a valid quantity can fail an order check. Compare lot size, quantity steps, minimum value and the cost of one tick on an E-mini S&P 500 future."
+  ru:
+    title: "Размер лота, минимальная сумма заявки и шаг цены"
+    description: "Разберитесь, почему биржа отклоняет заявку с допустимым количеством. Посчитайте минимальную покупку и стоимость шага цены фьючерса E-mini S&P 500."

@@ -1,40 +1,28 @@
 # Lot Size
 
-Lot size is the standardized quantity of an asset used for trading. It defines the minimum or standard contract size in a given market.
+A **lot** is a trading unit. Lot size tells you how many shares, currency units or other units of an asset one lot represents. If an order ticket counts lots and the instrument specifies 20 shares per lot, entering `3` means 60 shares. On a ticket that counts shares, the same entry means three shares.
 
-## Examples
-- Equities often trade in lots of 100 shares.
-- Standard FX lots are commonly 100,000 units of the base currency.
-- Futures contracts have fixed contract sizes defined by the exchange.
+On a spot exchange the term can also refer to the rules for allowed quantities. To find the smallest order you can place, check the minimum quantity, the quantity increment and the minimum order value together. The [tick size](../t/tick_size.md) controls price.
 
-## Why it matters
-Lot size affects position sizing, margin requirements, and transaction costs. It also determines the minimum price movement value for derivatives.
+## Why the smallest quantity can still be rejected
 
-## Example
-A trader buys one futures contract with a lot size of 50 units. A 1 point move equals 50 in profit or loss.
+Suppose a [limit order](../l/limit_order.md) must be for at least 0.005 units, in steps of 0.001. The price must be a multiple of €0.05 and the order must be worth at least €10 before fees. These are illustrative rules for one market.
 
-## Practical notes
-Some markets allow mini or micro lots that reduce minimum exposure and margin.
+| Quantity | Limit price | What happens |
+| ---: | ---: | --- |
+| 0.005 | €1,980.00 | The quantity is valid, but the order is worth only €9.90. |
+| 0.0055 | €1,980.00 | €10.89 clears the value threshold. The quantity is between steps. |
+| 0.006 | €1,980.03 | The quantity is valid. The price is between ticks. |
+| 0.006 | €1,980.00 | €11.88 passes all four checks. |
 
-## Practical checklist
-- Define the time horizon for Lot Size and the market context.
-- Identify the data inputs you trust, such as price, volume, or schedule dates.
-- Write a clear entry and exit rule before committing capital.
-- Size the position so a single error does not damage the account.
-- Document the result to improve repeatability.
+For a strategy capped at €10, **none of these orders fits**. Rounding up to satisfy the exchange would exceed the budget. At a price of €2,000, the original 0.005 units would be worth exactly €10 before fees. The quantity rules stayed the same while the smallest valid order changed.
 
-## Common pitfalls
-- Treating Lot Size as a standalone signal instead of context.
-- Ignoring liquidity, spreads, and execution friction.
-- Using a rule on a different timeframe than it was designed for.
-- Overfitting a small sample of past examples.
-- Assuming the same behavior in abnormal volatility.
+In the [Binance Spot filters](https://developers.binance.com/en/docs/products/spot/filters), `LOT_SIZE` sets `minQty`, `maxQty` and `stepSize`. Quantity must be within those bounds and an exact multiple of the step. Check `PRICE_FILTER` for the price tick and `MIN_NOTIONAL` or `NOTIONAL` for value limits. For market orders, also inspect `MARKET_LOT_SIZE` and the rules for the reference price. Use decimal arithmetic when testing multiples. A binary floating-point remainder can reject a valid quantity.
 
-## Data and measurement
-Good analysis starts with consistent data. For Lot Size, confirm the data source, the time zone, and the sampling frequency. If the concept depends on settlement or schedule dates, align the calendar with the exchange rules. If it depends on price action, consider using adjusted data to handle corporate actions.
+For a real example, compare the [BTC/EUR order limits and Bitcoin withdrawal minimum](/en/articles/buy-bitcoin-euros-france/). Buying the smallest permitted amount can leave too little to send to a wallet.
 
-## Risk management notes
-Risk control is essential when applying Lot Size. Define the maximum loss per trade, the total exposure across related positions, and the conditions that invalidate the idea. A plan for fast exits is useful when markets move sharply.
+## What one futures contract represents
 
-## Variations and related terms
-Many traders use Lot Size alongside broader concepts such as trend analysis, volatility regimes, and liquidity conditions. Similar tools may exist with different names or slightly different definitions, so clear documentation prevents confusion.
+For a [futures contract](../f/futures_contract.md), read the contract multiplier and the minimum price movement separately. The [CME E-mini S&P 500 specification](https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500/specs) assigns **$50 per index point** to one contract. An outright trade moves in ticks of **0.25 points**. One tick therefore changes the value of one contract by **$12.50**.
+
+If you hold three long contracts and the futures price falls from 6,000.00 to 5,999.75, the loss is **$37.50** before costs. The initial [notional value](../n/notional_value.md) was $900,000 across all three contracts. Tick value measures the effect of one price step. Notional value measures the exposure at that price. Neither figure tells you how much margin the broker requires.
