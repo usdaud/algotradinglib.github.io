@@ -3,17 +3,19 @@ layout: editorial_article
 lang: en
 permalink: /en/articles/binance-testnet-vs-okx-demo/
 title: "Binance Spot Testnet vs OKX Demo Trading"
-description: "Compare spot API sandboxes and reproduce the BTC/USDT instrument rule check."
+description: "Compare Binance Spot Testnet and OKX Demo for BTC/USDT. Check routing, interpret OKX’s live instrument status and test size filters without sending orders."
 author: gromo-zeka
 topic: platforms
 editorial_order: 3
-reviewed: "2026-12-03"
+reviewed: "2026-12-16"
 software_screens: [{"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
 ---
 
-Send one very small [limit order](../../pedia/l/limit_order.md) on each demo. Record what the [trading API](../../pedia/a/api_trading.md) returns for the accepted quantity, order ID and status after a cancel or fill.
+You run an OKX demo check and the instrument response says **`live`**. Did the program connect to a real trading account?
 
-The first useful sandbox test checks whether the client can read price and quantity rules before it submits an order. The platforms configure demo traffic differently.
+That field describes the instrument. A public BTC/USDT lookup has no way to tell you which account a later [limit order](../../pedia/l/limit_order.md) will reach. The same uncertainty applies when the Binance response says `TRADING`. The useful test is to separate three questions. Where does the [trading API](../../pedia/a/api_trading.md) request go? Does the proposed order fit the market rules? Can you find that order in the intended demo account?
+
+The two Python examples below cover the public instrument lookup and local rule checks. Neither requires an API key or sends an order.
 
 | Check | Binance Spot Testnet | OKX Demo Trading |
 | --- | --- | --- |
@@ -35,7 +37,9 @@ Binance Spot Testnet is an API-oriented practice environment with separate crede
 
 **Limitations.** Resets can remove existing state and the supported endpoint set differs from production. Market behavior there is unsuitable for estimating live fill quality.
 
-**Try it.** In a test account, start by requesting symbol metadata. Build one valid and one intentionally invalid lot-size request and record how your order tracker distinguishes a validation rejection from a working order. [Documentation](https://developers.binance.com/docs/binance-spot-api-docs/faqs/testnet)
+The screenshot shows the **Spot Test Network** and a table mapping the usual REST address to `testnet.binance.vision`. Binance also documents [Spot Demo Mode](https://github.com/binance/binance-spot-api-docs/blob/master/demo-mode/general-info.md) at `demo-api.binance.com`. Those are different environments. If two developers cannot find the same order, compare the hosts in their test runs first.
+
+The [Spot Testnet rules](https://github.com/binance/binance-spot-api-docs/blob/master/testnet/general-info.md) cover `/api` endpoints and exclude `/sapi`. Periodic resets clear resting and executed orders and refresh virtual balances. API keys can survive a reset. Keep a local record of the symbol, timestamp, client order ID and final response if you need to repeat a test later.
 
 ### OKX Demo Trading
 
@@ -48,27 +52,36 @@ OKX Demo Trading is the exchange's simulated trading context. Its API workflow u
 
 **Limitations.** Market and endpoint availability can differ by region and account mode. Treat queue behavior and execution prices as simulation results.
 
-**Try it.** Verify mode and instrument type before opening a test order. Read it back by ID, cancel any remaining quantity and check the final status in the same demo context. [Documentation](https://www.okx.com/help/how-do-i-use-demo-trading)
+The **Demo trading** switch in the screenshot changes the web workspace. An independent API client needs its own settings. The [global OKX documentation](https://www.okx.com/docs-v5/en/#overview-demo-trading-services) lists the same REST host, `openapi.okx.com`, for both environments. Demo requests carry `x-simulated-trading: 1`. Private demo calls require demo credentials. The global private demo stream is `wss://wspap.okx.com/ws/v5/private`.
 
-## Reproduce the public check
+Check the [regional domain instructions](https://www.okx.com/docs-v5/en/#overview) first. OKX directs EU users registered at `my.okx.com` to `eea.okx.com` and US or Australian users registered at `app.okx.com` to `us.okx.com`. The downloadable public example uses the global host. If your registration requires another domain, use that region's documentation for the endpoint and available products.
 
-[Download sandbox-preflight.py](/assets/downloads/sandbox-preflight.py) and run `python sandbox-preflight.py`. It makes two public GET requests. One goes to Binance’s testnet exchange information, the other to OKX public instruments with the demo header. Signed order submission and account events need separate tests with demo credentials.
+## Reproduce the public check without an account
 
-On December 3, 2026, both endpoints returned the requested instrument. Binance reported a 0.01 price increment and a 0.00001 BTC lot increment. OKX reported 0.1 and 0.00000001 BTC. Read the metadata fresh for each run, including minimum order value and any order-specific filters.
+[Download sandbox-preflight.py](/assets/downloads/sandbox-preflight.py) and run `python sandbox-preflight.py`. It makes two public GET requests. It reads `exchangeInfo` on Binance Spot Testnet and [public instruments on OKX](https://www.okx.com/docs-v5/en/#public-data-rest-api-get-instruments) with the demo header.
 
-## Use the same scenarios on both
+On December 16, 2026 we repeated the December 3 check. The price and quantity increments were unchanged.
 
-1. Enter a price between ticks. Check that the client explains the rejected input and preserves the quantity.
-2. In demo, submit an admissible limit order. Save the client ID, acknowledgement and final status. Cancel a resting order and resolve a possible fill during cancellation.
-3. Replay a dropped connection after acknowledgement. Reconcile the order and its fills before resuming. Begin each run with known virtual balances and no working orders.
+- **Binance BTCUSDT** returned `TRADING`. The [price tick](../../pedia/t/tick_size.md) was 0.01 USDT. The minimum quantity and step were both 0.00001 BTC. The minimum order value was 5 USDT.
+- **OKX BTC-USDT** returned `live` in `state`. The price tick was 0.1 USDT. The step was 0.00000001 BTC, while the minimum size was 0.00002 BTC. A quantity of 0.00001 BTC lands exactly on a step but misses the minimum. The [lot size example](../../pedia/l/lot_size.md) shows why the checks are independent.
 
-Compare how the client handles the events. The execution prices and frequency depend on each simulated book. [Binance Spot Testnet](https://developers.binance.com/en/docs/products/spot/testnet/general-info) · [OKX Demo Trading API](https://www.okx.com/docs-v5/en/#overview-demo-trading-services)
+Our check ended with those two reads. The OKX value came from the instrument's `state`, which the script labels `status`. This response identifies neither an account nor the credentials that a private order request would use.
 
-See [specific market and limit order test cases](/en/articles/market-vs-limit-orders-sandbox/).
+## Catch a routing error before sending a demo order
+
+First, disconnect the network client and inspect the request your application would build. Log the destination, the environment label and whether the demo header is present. Leave credentials and signatures out of the log. For a useful negative test, remove the OKX demo flag from the **offline copy**. The client should stop before any network call. For Binance, try giving a Spot Testnet configuration the Demo Mode address. A check that accepts anything labelled “demo” will miss that mistake.
+
+Only after confirming the demo configuration should you test private events. These are separate exercises for an isolated demo account.
+
+1. Begin with known virtual balances and no open orders. Enter a price between ticks and check that local validation preserves the quantity and explains the error.
+2. With valid parameters, record a demo order's client ID, exchange ID and acknowledgement. Look up the same order in the demo account. If it rests, cancel the remainder and check for fills that arrived during cancellation.
+3. Replay a recorded disconnect after acknowledgement. On reconnect, reconcile the original order and fills before retrying. An empty screen alone cannot distinguish a missed event, a reset or a different environment.
+
+For a worked execution example, use the [market and limit order scenarios](/en/articles/market-vs-limit-orders-sandbox/). Fills on a simulated book tell you how your client handled events. They do not measure production liquidity.
 
 ## Verify rounding before sending a demo order
 
-The instrument requests in the article provide live metadata. Copy selected rules into a small fixture and test how your client uses them. A uses a 0.01 price step, a 0.00001 BTC lot step and a 5-unit minimum notional. B uses a 0.1 price step and a 0.00000001 BTC lot step with a 0.00002 BTC minimum size. For this offline B fixture the minimum notional check is disabled. An actual account may have additional rules. The output “OK” means that the local subset of checks passed.
+The second download runs entirely offline. It freezes a subset of rules so that changing a venue setting tomorrow will not change today's test results. A uses a 0.01 price step, a 0.00001 BTC lot step and a 5-unit minimum notional. B uses a 0.1 price step, a 0.00000001 BTC lot step and a 0.00002 BTC minimum size. The test deliberately omits a minimum notional for B. A result of `OK` means only that the local checks passed.
 
 Case 2 is 60,000.03 for 0.0001 BTC. The amount is above the configured minimum in A and the price is on its cent grid. The same price misses the 0.1 grid in B. Case 3 would cost 3 quote units at the limit, below A’s notional floor even though the quantity itself is on the grid. Case 4 isolates the quantity-step rule. Its notional is 5.46, while its 0.000091 quantity fails A’s step of 0.00001.
 
@@ -76,6 +89,6 @@ Case 2 is 60,000.03 for 0.0001 BTC. The amount is above the configured minimum i
 
 Use decimals or exchange-defined integer ticks. Rounding a buy towards a higher price changes the limit the caller authorized, and rounding down on size can drop the amount below the minimum. Keep the original request and return a distinct reason so the user or strategy can pick a revised limit. Store the instrument rules with a retrieval time and refresh on a rule rejection. Price, size and notional validation still leave checks for balances, market state, order type and price bands to the venue.
 
-[Download the Python check](../../../assets/downloads/editorial/binance-testnet-vs-okx-demo.py)
+[Download the Python check](/assets/downloads/editorial/binance-testnet-vs-okx-demo.py)
 
-The four local cases can run in a unit test without a demo key. Start the connected demo test after these checks make sense. Save the venue response next to the local decision and compare fields on each failure. [Binance spot filters](https://developers.binance.com/en/docs/products/spot/filters) · [Market and limit test scenarios](/en/articles/market-vs-limit-orders-sandbox/)
+Compare the demo response with the local decision when you investigate a rejection. [Binance spot filters](https://developers.binance.com/en/docs/products/spot/filters)

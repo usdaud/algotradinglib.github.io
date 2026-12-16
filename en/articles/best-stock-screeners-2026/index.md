@@ -3,15 +3,17 @@ layout: "editorial_article"
 lang: "en"
 permalink: "/en/articles/best-stock-screeners-2026/"
 title: "Best stock screeners for technical traders in 2026"
-description: "Compare Finviz, TradingView Stock Screener, StockCharts and thinkorswim Stock Hacker. Test how volume baselines change the shortlist."
+description: "Compare Finviz, TradingView, StockCharts and thinkorswim. See why the same stock can show 2.0× cumulative volume and only 0.8× for the last five minutes."
 author: "gromo-zeka"
 topic: "software"
 editorial_order: 13
-reviewed: "2026-12-03"
+reviewed: "2026-12-16"
 software_screens: [{"key": "finviz_screener", "product": "Finviz"}, {"key": "tradingview", "product": "TradingView Stock Screener", "index": 2}, {"key": "stockcharts", "product": "StockCharts Scan Workbench", "index": 1}, {"key": "thinkorswim_stock_hacker", "product": "thinkorswim Stock Hacker"}]
 ---
 
-At 10:00 a stock can be unusually active for the time of day and still sit below its average full-day volume. A [stock screener](../../pedia/s/stock_screener.md) will show only the column you chose. Check which definition of [relative volume](../../pedia/r/relative_volume.md) is behind it before throwing the stock out.
+At 10:00, one [stock screener](../../pedia/s/stock_screener.md) shows twice the usual activity in a stock. A second check puts its latest five minutes below normal. Both observations can be true. In the example at the end of this guide, the stock had a busy opening and a quiet last bar.
+
+Before using [relative volume](../../pedia/r/relative_volume.md) to narrow a list, decide which question matters. Did the stock attract unusually heavy trading **since the open**, or is trading unusually heavy **right now**? The answers can send you to different charts.
 
 Finviz is a practical starting point for fast visual scans. TradingView works when you want to take a candidate straight into a chart, StockCharts makes a stored scan easy to review, and thinkorswim Stock Hacker fits a workflow built around study filters. The results become comparable once the screeners agree on the stock universe, the observation time and what each column measures.
 
@@ -43,7 +45,7 @@ TradingView Stock Screener combines exchange and stock filters with chart handof
 
 **Limitations.** Screeners and charts can differ in selected context. Choose the same exchange, currency and trading session, and confirm the metric's aggregation before relying on it.
 
-**Try it.** At 10:00, screen for unusual same-time volume. Copy the timestamp and exact symbol of one result and open its intraday chart to check the volume against prior sessions. [Documentation](https://www.tradingview.com/support/categories/screener/)
+**Try it.** Pick one symbol and save the interval and observation time beside its Rel Volume reading. Open the chart and identify the bars used in the denominator before comparing the two screens. [TradingView screener help](https://www.tradingview.com/support/categories/screener/)
 
 ### StockCharts Scan Workbench
 
@@ -73,15 +75,19 @@ Stock Hacker is thinkorswim's scan workspace. It combines an instrument universe
 
 ## Finviz for triage
 
-Finviz organizes filters into descriptive, fundamental and technical groups. A workable morning screen might start with a market, a price range and an average volume floor before adding a technical condition. Save the exact filters and sort order. Compare matching snapshots to see how delayed or revised data changes the list.
+In the screenshot, look across the row of volume filters. **Average Volume**, **Relative Volume** and **Current Volume** are three different choices. A floor on average volume can keep typically thin names out of the scan. A floor on current volume requires shares to have traded already. A high ratio alone does neither job.
 
-The screener help defines the available columns and the Elite page lists the capabilities tied to that plan. Check the quote timing and export access for your account before relying on the results in automation. [Finviz screener help](https://finviz.com/help/screener) · [Finviz Elite features](https://finviz.com/elite)
+[Finviz's screener definitions](https://finviz.com/help/screener) describe a three-month daily average and an intraday adjustment for Relative Volume. The help page does not specify enough detail to reconstruct that adjustment from the three-month mean alone. Save the displayed value alongside the raw [volume](../../pedia/v/volume.md) if you need to explain why a ticker appeared.
+
+The image shows **Elite**. On December 16, 2026 the [Finviz plan FAQ](https://finviz.com/elite) listed a one-minute delay for regular-version stock quotes on Nasdaq, NYSE and AMEX and real-time stock quotes for Elite. This is a quote timing statement. Check the screener refresh time separately, particularly when comparing a borderline result just after the open.
 
 ## TradingView for checking a candidate on a chart
 
-TradingView documents separate calculations for Relative Volume and Relative Volume at Time. Start with the column that expresses your question and open one candidate on a chart that uses the same symbol and session. If you are scanning early, line up today’s reading with comparable earlier timestamps.
+The column in the screenshot is **Rel Volume**. To compare it with a chart, write down the interval first. TradingView's [screener calculation](https://www.tradingview.com/support/solutions/43000635874-how-do-we-calculate-relative-volume-and-relative-volume-at-time/) divides the current bar's volume by the average of the ten preceding bars. That average excludes the current bar.
 
-When handing off a result, save the market, filter values and comparison time. A teammate can then reproduce the list without relying on a live widget that has advanced. [TradingView relative volume calculations](https://www.tradingview.com/support/solutions/43000635874-how-do-we-calculate-relative-volume-and-relative-volume-at-time/)
+**Relative Volume at Time** uses a different set of observations. The screener compares a five-minute bar with one corresponding five-minute bar from each of the previous ten trading days. For a bar that starts at 09:55, look up the ten earlier 09:55 bars. The first 25 minutes of today's session do not belong in that numerator.
+
+Use a completed interval for a manual check and record the bar's start, end and time zone. If the screen has already moved to 10:00–10:05, the new bar has barely started. Comparing that partial bar with the completed 09:55–10:00 bar can make a genuine surge disappear.
 
 ## StockCharts and thinkorswim for saved rules
 
@@ -89,11 +95,22 @@ The StockCharts Scan Workbench is useful when a scan is part of a repeatable rev
 
 Stock Hacker can combine filters with thinkorswim studies. Confirm the study aggregation and session treatment on your own scan. A daily close rule and a five-minute study may change on different schedules. Record both settings if you mix them. [Scan Workbench tutorial](https://help.stockcharts.com/scanning-and-alerts/scan-writing-resource-center/scanning-tutorials/scan-workbench-tutorial) · [Schwab's Stock Hacker guide](https://www.schwab.com/learn/story/scanning-stocks-with-stock-hacker-tool)
 
-## How one stock reads 2.0× and 0.4× at the same time
+## Why the same stock can show 2.0×, 0.8× and 0.4×
 
-Here we compare shares traded by 10:00 with the mean at 10:00 over five complete prior observations. It also shows the ratio to an earlier **full-day** mean. The example passes a symbol at 1.5× relative volume and at least 50,000 shares already traded.
+The downloadable screen uses a custom rule. It compares shares traded **from the open through 10:00** with the mean cumulative volume by that time in the previous **five** sessions. The second ratio uses the average for a full day. For this exercise, a stock needs at least 1.5× cumulative relative volume and 50,000 shares traded.
 
-ALFA has traded 240,000 shares versus a 120,000-share same-time average. It passes at 2.0×. Against its 600,000-share full-day average it reads 0.4×. GAMA also reads 2.0× at the matched time and misses the liquidity floor at 30,000 shares. DELT passes at exactly 1.5×. BETA trades enough shares but only reaches 0.8×.
+Take the fictional ALFA. Its first half-hour totals in the five previous sessions were 110,000, 120,000, 100,000, 140,000 and 130,000 shares. Their mean is 120,000. At 10:00 today, 240,000 shares have traded. The result is **2.0×**, so ALFA passes. Against its full-day average of 600,000, it is at **0.4×**.
+
+Now zoom in on the final five minutes. Suppose 32,000 of those 240,000 shares traded from 09:55 to 10:00. If the same interval averaged 40,000 shares over the last ten sessions, the bar reads **0.8×**. In the first 25 minutes, 208,000 shares had already changed hands. The earlier burst explains how the morning can look busy while the latest bar looks quiet.
+
+The five-minute check is an extra calculation you can do by hand. The download contains the two cumulative comparisons. It also shows why the share floor matters. GAMA reaches 2.0× but trades only 30,000 shares. DELT qualifies exactly at 1.5×. BETA meets the share minimum and misses the ratio threshold.
+
+[Download the stock screener example](/assets/downloads/editorial/best-stock-screeners-2026.py) and run it with Python. The last number in each row is `1` for a pass and `0` for a failure.
+
+```bash
+python best-stock-screeners-2026.py
+python best-stock-screeners-2026.py --min-rvol 2 --min-shares 20000
+```
 
 Raise the relative-volume threshold to 2 and lower the minimum to 20,000 shares. ALFA and GAMA now pass. When checking a vendor column, allow for its actual lookback and aggregation. Take the same timestamp from each prior session and retain the observations used to form the baseline.
 
