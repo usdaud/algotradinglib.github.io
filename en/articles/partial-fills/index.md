@@ -3,51 +3,60 @@ layout: editorial_article
 lang: en
 permalink: /en/articles/partial-fills/
 title: "Handle partial fills without double-counting"
-description: "Track fill IDs, cumulative quantity, average price and cancellation state on the order ledger."
+description: "Replay five order events in Python. Find a missing fill after cancellation, ignore a duplicate and reconcile inventory, average price and fees."
 author: gromo-zeka
 topic: execution
 editorial_order: 3
-reviewed: "2026-12-03"
+reviewed: "2026-12-17"
+worked_example: {"title": "The ten-unit buy, event by event", "columns": ["Event", "Recorded units", "Working", "Average price", "Fees", "Missing units"]}
 ---
 
-> The cancel report arrives first. Your bot thinks the order is over. An execution arrives a moment later. Follow this [limit order](../../pedia/l/limit_order.md) through its [partial fills](../../pedia/p/partial_fill.md) and see where the local position can go out of sync.
+The screen says **Canceled**. The position service shows seven units. The final order report says eight traded. A colleague looking at the same screen asks whether to buy the three missing units.
 
-An acknowledgement says the exchange accepted a request. Each fill changes inventory. Maintain an order record with requested size, settled fills and current venue status. A cancelled remainder can coexist with earlier fills.
+There are two different gaps here. One unit traded but is missing from the local ledger. Two units never traded. Buying three more would take the total to eleven if all three filled. Let’s find the missing execution before deciding what, if anything, is still needed.
 
-## Follow an order for ten units
+## Follow one ten-unit order
 
-The first fill is 4 at 100 and the second is 3 at 101. Cumulative executed size is 7 and weighted price is `(4 × 100 + 3 × 101) / 7 = 100.4286`. The remaining 3 then cancel. The inventory change is 7, and the final record contains 7 executed and 3 cancelled. Store commissions by fill and currency.
+We start with no position and place a hypothetical [limit order](../../pedia/l/limit_order.md) to buy ten units at a maximum of 102. All fees in this example are charged in the quote currency at a fictional rate of 0.1%. No other orders touch the account.
 
-Use the venue’s stable execution identity to deduplicate updates. If you receive both a last-fill quantity and a cumulative quantity, count the new fill once and reconcile the cumulative total. Example fields in Binance’s `executionReport` distinguish the last execution quantity and accumulated quantity. [Binance user data stream](https://developers.binance.com/en/docs/products/spot/user-data-stream)
+**Fill A** buys four at 100. The amount traded is 400 and the fee is 0.40. Six units remain open. **Fill B** buys another three at 101 for 303 plus 0.303 in fees. We now have seven units from two [partial fills](../../pedia/p/partial_fill.md). Their average price before fees is 703 divided by 7, or about **100.4286**.
 
-## Test races and reconnects
+We request cancellation of the last three. The connection drops. On reconnect the client receives B again, then a final report with a cumulative filled quantity of eight. Only later does it receive **fill C** for one unit at 102. The execution occurred before cancellation took effect.
 
-Play back fill A, fill B, duplicate B, then a cancellation acknowledgement. The inventory total should stay at 7. Play the sequence again with a fill arriving during cancellation and verify that the remaining amount reconciles to the final status. After reconnect, fetch any missing fills and compare total executed quantity before allowing another action on the order.
+### Pause the replay at the cancellation report
 
-See [how to prevent duplicate order submissions](/en/articles/prevent-duplicate-orders/).
+{% include editorial_example.html %}
 
-## Read the three messages around the cancel
+Read the row labeled `Cancel` before looking at C. The first quantity counts trades already recorded locally. The zero next to it means no units are still working. The last column shows how much execution detail the local ledger is missing.
 
-1. The first two fills bring the position to seven units. A duplicate arrives with the same execution ID and the confirmed size stays at seven.
-2. The cancel report says eight units were executed and the order has no live remainder. The report exposes a one-unit gap in the local fills.
-3. A late fill supplies the missing execution at 102. The position is now eight units, the average fill price is 100.625 and the total fee is 0.805 in the quote currency.
+The order is already terminal. The position is still being reconciled. Preserve both facts. At this point an [order management system](../../pedia/o/order_management_systems.md) should expose the reported eight to its risk checks, retain the two known fills and look for the missing transaction. An empty list of open orders cannot tell you the price or fee of that third trade.
 
-The final cash outlay is 805.805, and two of the ten requested units were cancelled. When the execution list and cumulative count diverge, record the gap and fetch the individual fills. If an execution ID returns with different quantities or fees, start a reconciliation before making a new decision on the position.
+If the final report had said **seven**, the local ledger would already agree on quantity and three units would be canceled. Keep that version as a second test. It helps catch programs that assume every cancellation has a missing fill.
 
-## A single order needs both an order record and a fill ledger
+## What to read from the exchange
 
-Suppose an order for ten units generates executions of four at 100 and three at 101. Its known cumulative quantity is seven. The average of those executions is 100.4286. Its remaining requested quantity is three until more is executed or the remainder is cancelled. If the network repeats the second execution message, the ledger stays at seven. The commission is also applied once. A status message with cumulative quantity seven is useful for reconciliation, but must not create seven new units.
+A request to cancel can succeed before the order reaches its final state. In the [OKX cancel response](https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-cancel-order), `sCode = 0` acknowledges the request. In this example `Cancel` means the *subsequent terminal report*. The [order details](https://www.okx.com/docs-v5/en/#order-book-trading-trade-get-order-details) distinguish `fillSz`, the latest fill, from `accFillSz`, the total so far.
 
-Now ask what each consumer hears. The position service needs the net seven regardless of the order's label. The screen needs to show three working until the terminal cancellation, after which zero is working and seven remain filled. Cash moves for actual fills and fees. A report can group those executions into one idea while keeping the original fill IDs available.
+For a [Binance execution report](https://github.com/binance/binance-spot-api-docs/blob/master/user-data-stream.md), compare the latest quantity `l` with the running total `z`. A trade notification also identifies the trade in `t` and reports commission and its asset in `n` and `N`. A cumulative value of eight after two fills totaling seven tells you to find one more unit. It does not give you a new trade for eight.
 
-### Reconnect between two individual fills
+A practical record keeps the venue, account, instrument, order ID and execution ID together. Two trades for the same size at the same price can be real. Deduplicating on price and size alone loses one. If the same execution identity arrives with a different quantity, price or fee, preserve both messages and check for a correction. Blindly accepting the first version can hide a reversed or adjusted trade.
 
-Record a fixture with both drop and replay: first fill, disconnect, cancellation request sent earlier, second fill at the venue, terminal status, snapshot after reconnect, then a duplicate. Read both open orders and recent executions. The second fill can have occurred before cancellation even when its message arrives later. Reconcile by ID and terminal filled amount using documented venue semantics.
+## Close the cash ledger
 
-Review this trace with a single open long and then with a closing sell. Applying fills in the wrong direction, replacing local cumulative quantity with an older snapshot, or losing the final execution can be visible in one direction first. Keep a short expected transition list to accompany changes to the execution code.
+Fill C brings gross purchases to **805**. Divide by the eight units executed to get **100.625** per unit. The three commissions add up to **0.805**. Starting from a quote balance of 1,000 leaves **194.195** after settlement, ignoring any other holds or charges. The position is eight and the canceled remainder is two.
 
-## Let completed fills drive risk limits
+Now change just the fee currency. If the venue takes the same 0.1% out of the purchased asset, eight units still traded, but the account receives **7.992** and spends **805** of the quote asset. An inventory check that expects exactly eight will keep reporting a phantom discrepancy. The [entry cost calculation](/en/articles/compare-exchange-trading-costs/) follows both versions.
 
-Start with seven units filled on the original order and an allocator asking to place another entry. The venue says zero is working after a cancellation, while the position service reports seven. The next decision has to account for the seven. Testing only aggregate order status can let a canceled-labeled order hide remaining exposure.
+## Run the five events locally
 
-Try a fee deducted in the base asset. The order may show seven units executed while the cash or balance change is slightly smaller after the fee. Save executed quantity, fee asset and position movement as separate fields, and apply the venue's convention at reconciliation. This also makes it easier to compare the terminal's display with the portfolio record.
+The Python example uses only the standard library. Save the file, run `python partial-fills.py` and read the output in the column order shown above. The repeated B must leave every numeric column unchanged. The last column should move from one to zero when C arrives.
+
+{% include editorial_example_code.html %}
+
+### Where this demonstration stops
+
+Here the labels `B` and `B again` deliberately share the first word. The dictionary uses it as a toy trade ID. Its `setdefault` keeps the first version even if a replay contains changed amounts. Try changing the second B’s fee to `0.50`. The numbers still pass. A real importer needs another check. Compare the stored values and flag conflicts before accepting a duplicate.
+
+Also test the opposite discrepancy. If eight units are already in the ledger and a delayed report says seven, a positive-only gap counter displays zero. Keep the signed difference and the event sequence in a real reconciliation. Check the source history before reversing anything.
+
+Finally, restart after B and replay the messages from storage. This in-memory example starts fresh each time. A persistent implementation must still count C exactly once. If the missing event was the initial submission response, use the [separate timeout and retry test](/en/articles/prevent-duplicate-orders/). For the fields available on other venues, see the [four exchange API comparison](/en/articles/best-crypto-exchange-apis/).

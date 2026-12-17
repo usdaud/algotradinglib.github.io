@@ -9,12 +9,14 @@ topic: platforms
 editorial_order: 1
 featured: true
 reviewed: "2026-12-02"
-software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}, {"key": "binance_spot", "product": "Binance Spot"}, {"key": "okx_spot", "product": "OKX Spot"}, {"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
+software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}, {"key": "binance_spot", "product": "Binance Spot"}, {"key": "okx_spot", "product": "OKX · UNIUSDT Perpetual"}, {"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
 ---
 
 Откройте страницу пары и документацию API рядом. На [спотовом рынке](../../pedia/s/spot_market.md) может быть нужный инструмент, а для интеграции всё равно надо проверить, отдаёт ли [торговый API](../../pedia/a/api_trading.md) нужные данные и статусы заявок.
 
-Начни с нужной торговой пары и сценария проверки. **Kraken Pro** и **Coinbase Advanced** подходят для работы с данными BTC/USD. **Binance Spot Testnet** и **OKX Demo Trading** позволяют отработать сценарии с заявками на виртуальном балансе.
+Начните с нужной торговой пары и сценария проверки. **Kraken Pro** и **Coinbase Advanced** подходят для работы с данными BTC/USD. **Binance Spot Testnet** и **OKX Demo Trading** позволяют отработать сценарии с заявками на виртуальном балансе.
+
+Если вы выбираете площадку для робота, [сравните API четырёх бирж](/ru/articles/best-crypto-exchange-apis/). На примере одной отменённой заявки видно, где найти потерянную сделку и какие ограничения действуют после переподключения.
 
 ## Какую криптобиржу выбрать для своей задачи?
 
@@ -95,9 +97,9 @@ Binance Spot показывает график, стакан и форму за�
 
 **Пример.** Загрузите фильтры BTC/USDT из нужной среды. Возьмите условный объём чуть ниже границы шага, округлите и снова проверьте стоимость получившейся заявки. [Документация](https://www.binance.com/en-NZ/support/faq/detail/115003765031)
 
-### OKX Spot
+### Как проверить, что в OKX выбран спот
 
-OKX Spot — биржевой терминал со справочником параметров конкретного рынка. API отдельно описывает тип Spot, шаг цены, количества и минимальный объём.
+Посмотрите в левый верхний угол на снимке ниже. Рядом с тикером стоит **Perpetual**. Здесь открыт бессрочный контракт UNIUSDT. Перед проверкой спотовой пары сравните название рынка в терминале с полем `instType` в API. Для спота нужен `SPOT`.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
@@ -106,7 +108,7 @@ OKX Spot — биржевой терминал со справочником п�
 
 **Ограничения.** Эксперимент зависит от региона, режима счёта и списка инструментов. Объём на споте и размер контракта надо трактовать отдельно.
 
-**Пример.** Найдите `BTC-USDT` в типе Spot и выпишите тик, шаг и минимум. Разберите условную заявку у порога и проверьте округлённые значения до расчёта затрат. [Документация](https://www.okx.com/help/cryptocurrency-trading-app-web)
+**Пример.** Найдите `BTC-USDT` в [списке инструментов OKX](https://www.okx.com/docs-v5/en/#public-data-rest-api-get-instruments). Для спота шаг количества `lotSz` и минимум `minSz` выражены в базовой валюте, здесь в BTC. Для деривативов эти поля могут обозначать число контрактов. Перед расчётом проверьте и шаг цены `tickSz`.
 
 ### Binance Spot Testnet
 
@@ -119,7 +121,7 @@ Binance Spot Testnet — учебная API-среда со своими клю�
 
 **Ограничения.** При сбросе накопленное состояние пропадает, а набор ручек отличается от рабочего. Рыночное поведение тестнета не оценивает качество боевого исполнения.
 
-**Пример.** На тестовом счёте начните с метаданных символа. Подготовьте допустимый запрос и запрос с ошибкой шага количества, затем проверьте, отличает ли трекер валидацию от заявки в работе. [Документация](https://developers.binance.com/docs/binance-spot-api-docs/faqs/testnet)
+**Пример.** Проверьте параметры пары в тестовой сети. Возьмите одно количество, кратное шагу, и второе, которое попадает между допустимыми значениями. Убедитесь, что робот отличает отказ при проверке параметров от принятой в работу заявки. [Документация](https://github.com/binance/binance-spot-api-docs/blob/master/testnet/general-info.md)
 
 ### OKX Demo Trading
 

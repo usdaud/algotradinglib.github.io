@@ -9,12 +9,14 @@ topic: platforms
 editorial_order: 1
 featured: true
 reviewed: "2026-12-02"
-software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}, {"key": "binance_spot", "product": "Binance Spot"}, {"key": "okx_spot", "product": "OKX Spot"}, {"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
+software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}, {"key": "binance_spot", "product": "Binance Spot"}, {"key": "okx_spot", "product": "OKX · UNIUSDT Perpetual"}, {"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
 ---
 
 Open the instrument page and the API documentation side by side. A [spot market](../../pedia/s/spot_market.md) might have the pair you want, but your first integration question is whether its [trading API](../../pedia/a/api_trading.md) gives you the data and order states you need.
 
 Start with the pair you need and what your client must do. **Kraken Pro** and **Coinbase Advanced** are options for BTC/USD data. **Binance Spot Testnet** and **OKX Demo Trading** let developers rehearse order workflows with virtual funds.
+
+Building a bot? [Compare all four exchange APIs](/en/articles/best-crypto-exchange-apis/) through one canceled order. The walkthrough shows how to retrieve a missing fill and which limits matter during recovery.
 
 ## Which crypto exchange is best for your situation?
 
@@ -95,9 +97,9 @@ Binance Spot provides a chart, order book and order panel per market. Its API do
 
 **Try it.** Look up the exact BTC/USDT filters visible to the intended environment. Take a hypothetical quantity just below a step boundary, round it to a valid amount, then check its notional again. [Documentation](https://www.binance.com/en-NZ/support/faq/detail/115003765031)
 
-### OKX Spot
+### How to check whether OKX is showing spot
 
-OKX Spot has an exchange workspace and instrument metadata that describe a particular market. Its API distinguishes the spot instrument type, price tick, size step and minimum amount.
+Look at the top left of the screenshot below. **Perpetual** next to UNIUSDT tells you this workspace is displaying a perpetual contract. Before testing a spot pair, compare the market shown on screen with the API’s `instType` field. For spot, look for `SPOT`.
 
 {% assign product_screenshot = page.editorial_screenshots[3] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
@@ -106,7 +108,7 @@ OKX Spot has an exchange workspace and instrument metadata that describe a parti
 
 **Limitations.** Regional access, account mode and supported instruments influence what you can test. Spot and contract sizes must be interpreted separately.
 
-**Try it.** Check `BTC-USDT` under the spot instrument type and write down the tick, lot size and minimum. Walk through a hypothetical order close to the minimum and verify the rounded values before considering cost. [Documentation](https://www.okx.com/help/cryptocurrency-trading-app-web)
+**Try it.** Find `BTC-USDT` in the [OKX instruments list](https://www.okx.com/docs-v5/en/#public-data-rest-api-get-instruments). On spot, the size increment `lotSz` and minimum `minSz` are in the base currency, BTC in this case. On derivatives they can count contracts. Check the price increment `tickSz` as well.
 
 ### Binance Spot Testnet
 
@@ -119,7 +121,7 @@ Binance Spot Testnet is an API-oriented practice environment with separate crede
 
 **Limitations.** Resets can remove existing state and the supported endpoint set differs from production. Market behavior there is unsuitable for estimating live fill quality.
 
-**Try it.** In a test account, start by requesting symbol metadata. Build one valid and one intentionally invalid lot-size request and record how your order tracker distinguishes a validation rejection from a working order. [Documentation](https://developers.binance.com/docs/binance-spot-api-docs/faqs/testnet)
+**Try it.** In a test account, start by requesting symbol metadata. Build one valid and one intentionally invalid lot-size request and record how your order tracker distinguishes a validation rejection from a working order. [Documentation](https://github.com/binance/binance-spot-api-docs/blob/master/testnet/general-info.md)
 
 ### OKX Demo Trading
 

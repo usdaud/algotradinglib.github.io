@@ -3,43 +3,59 @@ layout: editorial_article
 lang: en
 permalink: /en/articles/compare-exchange-trading-costs/
 title: "Compare the cost of the same fill across exchanges"
-description: "Use a shared benchmark price, account fees and simulated fills to compare one order in basis points."
+description: "Compare fees and price impact with a calculator. Reconcile a three-fill entry and see how a fee paid in the purchased asset changes your balance."
 author: gromo-zeka
 topic: platforms
 editorial_order: 6
-reviewed: "2026-12-03"
+reviewed: "2026-12-17"
 worked_example: {"title": "The order size at which the lower fee stops helping", "columns": ["Notional", "B price bp", "A total bp", "B total bp", "A cash", "B cash"]}
 ---
 
-A fee schedule is easy to compare. Now write down the [spread](../../pedia/b/bid-ask_spread.md) and the prices available for the full order size at both venues. You can then compare [trading costs](../../pedia/t/trading_costs.md) for a trade the bot could actually make.
+Exchange B quotes a commission five basis points below A’s. You move a small purchase to B and save money. Then you send an order ten times the size and pay more. Did you misread the [maker and taker fees](../../pedia/m/maker_taker_fees.md)?
 
-Compare the cost of a fixed side and quantity, with the same quote currency and decision time. For a buy, execution price cost is the filled quantity multiplied by fill price minus the reference price per unit. For a sell, reverse the price difference. Add the commission translated to the quote currency if it was deducted in another asset.
+You can answer that with three records. Save the price when you made the decision, the actual fills and the [commission](../../pedia/c/commission.md) charged for each fill, including its currency. Start with one buy. The exit will have its own price, size and fees.
 
-## Try two hypothetical venues
+## Why a purchase worth 805 can cost 805.805
 
-For a 1,000-unit order, a 10 bp fee costs 1.00. An execution price cost of 5 bp adds 0.50. A different venue with a 6 bp fee and a 12 bp execution cost totals 1.80 on the same notional. One basis point is 0.01%. The calculator holds the reference notional constant, a useful approximation for small price changes. For a ledger use actual fill quantities and fee amounts.
+Suppose you intended to buy ten units of an asset. The midpoint between the best bid and ask was 100 when you made the decision. You bought four units at 100, three at 101 and one at 102. The remaining two were canceled. Follow the [partial fill ledger](/en/articles/partial-fills/) if your order history and trade history show different counts.
+
+1. **Executed value.** The three purchases cost `400 + 303 + 102 = 805`. The average fill price is 100.625.
+2. **Entry fee.** At a hypothetical 0.1% of the executed value, the fees are 0.40, 0.303 and 0.102. The total is **0.805** in the quote currency.
+3. **Account debit.** You pay **805.805** for eight units. Each costs **100.725625** including the fee.
+
+The eight units were worth 800 at the decision midpoint. Paying 805.805 means a cost of **5.805** relative to that benchmark. Five came from the prices you received and 0.805 from commission. Divide 5.805 by 800 and multiply by 10,000 to get **72.5625 basis points**.
+
+Record the fill rate of 80% alongside that number. The two missing units have no execution price yet. Comparing this result with a venue that filled all ten requires a rule for completing the remaining two or measuring the cost of leaving them unfilled.
+
+### What if the fee comes out of the asset you bought?
+
+Check the fee currency on the statement. In the [Binance Spot commission examples](https://github.com/binance/binance-spot-api-docs/blob/master/faqs/commission_faq.md), the amount received on a buy is the quantity of the purchased asset. Discounts, other fee assets and account settings can change the actual debit.
+
+Keep our fictional 0.1% and deduct it from the eight units. The fee is now **0.008 units**. The account receives **7.992** and spends **805**. Divide 805 by 7.992 for an effective cost of about **100.725726** per unit received. Adding a further 0.805 to the debit would count the fee twice. If a third asset paid the fee, record its amount and the conversion price you used at the time.
+
+## Try two venues in the calculator
+
+One basis point is 0.01%. The calculator applies both the price difference and the commission to the same reference notional. This gives a quick estimate for comparing routes before trading. The exact calculation above uses the real amount of each fill.
+
+Start with **1,000** in the quote currency. With a fee of **10** basis points and a price cost of **5**, you should see 1.00 in commission and 0.50 in price cost. Now change the fee to **6** and the price cost to **12**. The second venue charges a smaller commission, yet the total rises from **1.50 to 1.80**.
 
 {% include formula_chart.html id="execution-cost" %}
 
-## Account for both sides
+To estimate the price difference, use a common decision midpoint for both venues at the same instant. For a buy, subtract that midpoint from the average fill price. For a sell, subtract the fill price from the midpoint. Divide by the midpoint and multiply by 10,000 to express the difference in basis points. A negative result means the price improved relative to that reference.
 
-Evaluate entry and exit separately. Compute the execution price cost against each side’s decision-time midpoint so the spread already present in that cost is counted once. If an order consumes multiple levels, use its volume-weighted fill price and keep any unfilled quantity visible. For a resting limit compare fill rate and waiting time in addition to the maker fee.
+Using a midpoint already captures the part of the [spread](../../pedia/b/bid-ask_spread.md) you crossed. Adding the full spread again inflates the [trading costs](../../pedia/t/trading_costs.md). Use a new midpoint when you evaluate the exit.
 
-Verify the pair’s current fee with the venue. Use [the Kraken and Coinbase BTC/USD example](/en/articles/kraken-vs-coinbase-btc-usd/) for order-book inputs and [the exchange comparison](/en/articles/best-crypto-exchanges/) for links to fee schedules.
+## How large can the order get before the saving disappears?
 
-## Find the break-even impact before picking a venue
-
-Suppose A charges 12 basis points and adds about 4 through execution price over the sizes you care about. B has a lower fee of 7 basis points, but its depth is uneven. Build a size grid and estimate price cost relative to a consistent decision midpoint. These numbers are a hypothetical input, not rates for the venues listed in the comparison. At 1,000 units of quote notional and 1 basis point of price cost, B costs 0.80 units versus 1.60 at A. At 10,000 and 15 basis points of impact, B costs 22 while A costs 16. The fee saving is 5 basis points, so B can absorb up to 9 total basis points of price cost and still tie A.
-
-The convenient basis-point sum is an approximation when the commission is charged on actual executed notional. For exact post-trade accounting, store the benchmark and actual fill cashflows per fill plus the actual fee, then compare. A negative price cost can correctly represent price improvement against the chosen benchmark.
+Return to the five-point fee advantage. Suppose A charges 12 basis points and execution adds another four over the sizes we care about. Its total is 16. B charges seven, leaving **nine basis points** of room for price cost before the two estimates meet. Assume both venues fill the requested quantity in this exercise.
 
 {% include editorial_example.html %}
 
-### Keep the benchmark consistent
+At 1,000 of reference value, B saves 0.80. At 5,000 the two estimates meet at 8.00. At 10,000 the less favorable prices on B put it **6.00 above A**. These are sample inputs. The crossover for your pair depends on the available [order book](../../pedia/o/order_book.md) and your fee tier.
 
-For a buy, compare average paid price to the midpoint observed before you route the order. For a sell, reverse the sign. If you benchmark to the best ask or bid you have moved the half-spread outside the price-cost term. Add it only if your chosen measure requires it. Incomplete fills need a coverage column, and remainders routed elsewhere may add delay and a separate fee. Report entry and exit independently before adding their expenses.
+[Download the four-size Python example](/assets/downloads/editorial/compare-exchange-trading-costs.py). Run `python compare-exchange-trading-costs.py`. In each pair in `sizes`, the first number is the reference value and the second is B’s price cost in basis points. The checks at the end verify the original example. If you replace the inputs, recalculate those expectations too. The script keeps A’s price cost constant to isolate B’s effect.
 
-Replace the synthetic B column with depth-walk results from multiple snapshots, then calculate several percentiles for each size. Net results can be highly sensitive to a few large orders. [Walk the ask ladder for four sizes](/en/articles/kraken-vs-coinbase-btc-usd/).
+For a real comparison, take simultaneous snapshots and [walk the ask levels for each size](/en/articles/kraken-vs-coinbase-btc-usd/). Repeat in quiet and active markets. Check current account fees through the [exchange comparison](/en/articles/best-crypto-exchanges/) and flag any snapshot with too little depth.
 
 ## Compare card and bank funding on the same purchase
 
@@ -51,8 +67,8 @@ The cheaper funding route ties the card purchase if its eventual quote rises to 
 
 Suppose your liquidity-taking run costs an average of $8 for a fixed amount. An order resting at the best bid may save some spread and qualify for a different fee. It may also fail to fill while the market rises. Keep fill probability and the cost of any follow-on trade in the same experiment. If you post at a price for ten minutes, compare a filled result, cancellation with no position, and completion by crossing after the deadline.
 
-In an invented set of ten orders, six maker orders save $3 each when they fill. Four later completions cost $6 extra apiece. That is $18 saved and $24 added costs, an average of $0.60 extra across the ten intended orders. The six fills alone would give a much more favorable picture. Change the follow-up policy only after preserving the original experiment.
+In a sample of ten attempts, six resting orders save $3 each when they fill. Four later completions cost $6 extra apiece. That is $18 saved and $24 added costs, an average of $0.60 extra across the ten intended orders. The six fills alone would give a much more favorable picture. Keep the full set of attempts when testing a new completion rule.
 
-### Re-run across books of different depth
+### Check the price move during submission
 
-Take synchronized books at a calm time and during a move, with both bid and ask. Recalculate a small order and a much larger one. Separate the price concession from the fee and report the filled fraction if the snapshot lacks enough depth. For an executed trade, compare against a defined decision-time benchmark and keep arrival time so you can also measure the move while the order travelled. The simple fee comparison is quick for an early shortlist; a proposed strategy needs the distribution of costs it will actually face, including orders it could not complete.
+Keep the decision time and the order arrival time. If the market moved between them, you can separate that part of the cost from what happened as the order traded. For each size, count how often waiting cost more than the commission you saved. Keep attempts with no fills in that record.
