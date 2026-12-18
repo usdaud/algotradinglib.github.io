@@ -29,6 +29,8 @@ Coinbase's simple-buy flow shows a quote and applicable fees before confirmation
 
 Check **availability to send** as a distinct step. A bank-funded purchase can appear in the balance while funds are still on hold for transfers off Coinbase. Look at the available amount and hold notice when timing matters. Compare the debit-card preview if it is offered and you need a different funding route. [Coinbase payment methods](https://help.coinbase.com/en/coinbase/getting-started/add-a-payment-method/add-and-verify-pm-namerica-latam) · [Coinbase funds on hold](https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/funds-on-hold)
 
+If you plan to use a bank account, [compare ACH, wire and SEPA transfers](/en/articles/buy-crypto-bank-transfer/). The guide separates the time to fund an account from the time you can send bitcoin to your wallet.
+
 ## MoonPay for a purchase delivered to a wallet
 
 Use this route if the end point is a wallet that already supports the asset and network. MoonPay's purchase flow asks for a wallet address. When you start inside a wallet app, confirm which on-ramp the app opened and how the address was populated. Compare only the card or bank method offered in that checkout. An integration can have different availability from another checkout with the same brand. [MoonPay purchase guide](https://support.moonpay.com/en/articles/380500-how-do-i-buy-cryptocurrency-with-moonpay) · [MoonPay payment availability](https://support.moonpay.com/en/articles/389117-payment-methods-settlement-times-and-limits)
@@ -69,7 +71,7 @@ Once the BTC quantity is settled, a later change in its displayed dollar value i
 
 Choose one asset, settlement currency, network and destination. Take previews within a short window, and make the same amount leave your bank or card in both routes. Record the USD charged, quoted unit price, line-item fees and destination amount. A markup in the quoted price is already reflected in the displayed crypto amount. If a fee is already included, use the final quote once. Review a withdrawal preview separately when the first quote ends at a platform balance.
 
-Suppose two ways of spending **$200** quote **$100,000 per BTC**. The example below keeps the BTC buy price equal so the effect of the withdrawal step is visible.
+Suppose you can spend **$200** through either service at a quoted price of $100,000 per BTC. The example below keeps the BTC buy price equal so the effect of the withdrawal step is visible.
 
 | Hypothetical checkout | Buy fee included in $200 | BTC before sending | Deduction from BTC | BTC received | Effective USD per BTC |
 | --- | ---: | ---: | ---: | ---: | ---: |

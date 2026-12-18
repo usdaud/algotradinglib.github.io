@@ -29,6 +29,8 @@ editorial_thumbnail: /assets/images/editorial-thumbnails/trading-costs.webp
 
 Отдельно проверьте **доступность отправки**. Покупка с банковского счёта может отобразиться на балансе, пока перевод за пределы Coinbase ограничен. Посмотрите доступную сумму и уведомление о сроке ограничения. Если важна скорость и для вашего аккаунта доступна оплата дебетовой картой, сравните её предварительную котировку. [Способы оплаты Coinbase](https://help.coinbase.com/en/coinbase/getting-started/add-a-payment-method/add-and-verify-pm-namerica-latam) · [Ограничения на отправку](https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/funds-on-hold)
 
+Если платите с банковского счёта, [сравните переводы ACH, wire и SEPA](/ru/articles/buy-crypto-bank-transfer/). В разборе показано, почему срок зачисления денег на биржу может отличаться от срока отправки биткоина на свой кошелёк.
+
 ## MoonPay для покупки на адрес кошелька
 
 Этот способ подходит, когда получающий кошелёк уже поддерживает нужный актив и сеть. Форма покупки MoonPay запрашивает адрес кошелька. Если покупка начинается внутри приложения кошелька, проверьте, какого провайдера оно открыло и как подставило адрес. Сравнивайте карту или банковский способ, который действительно отображается в этой форме. Набор методов может различаться между интеграциями одного бренда. [Как купить через MoonPay](https://support.moonpay.com/en/articles/380500-how-do-i-buy-cryptocurrency-with-moonpay) · [Доступность способов оплаты](https://support.moonpay.com/en/articles/389117-payment-methods-settlement-times-and-limits)

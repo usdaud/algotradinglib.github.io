@@ -59,7 +59,7 @@ For a real comparison, take simultaneous snapshots and [walk the ask levels for 
 
 ## Compare card and bank funding on the same purchase
 
-Choose one asset and destination and compare what the same total budget buys. Suppose you spend **$250** and both routes execute at **$100,000 per BTC**. After a hypothetical **$2.50** card charge included in that budget, $247.50 buys **0.00247500 BTC**. With a hypothetical **$0.75** bank charge, $249.25 buys **0.00249250 BTC**, or **1,750 more satoshis** at that price.
+Choose one asset and destination and compare what the same total budget buys. Suppose you spend $250 and both routes execute at $100,000 per BTC. After a hypothetical $2.50 card charge included in that budget, $247.50 buys **0.00247500 BTC**. With a hypothetical $0.75 bank charge, $249.25 buys **0.00249250 BTC**, or **1,750 more satoshis** at that price.
 
 The cheaper funding route ties the card purchase if its eventual quote rises to about **$100,707.07 per BTC**. Divide its $249.25 of buying power by the 0.00247500 BTC the card route buys. If the bank-funded buy instead executes at **$101,000**, it buys about **0.00246782 BTC**. Take the actual purchase time and any withdrawal hold from the platform. A balance can be available to trade before it is available to send. If you need an external-wallet delivery, add the sending step to both routes before choosing. [Coinbase funds on hold](https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/funds-on-hold) · [Compare routes for buying crypto](/en/articles/best-crypto-buying-services/)
 
