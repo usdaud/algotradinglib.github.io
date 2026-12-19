@@ -1,119 +1,63 @@
 # Rolling Correlation
 
-Rolling [correlation](../c/correlation.md) is a statistical technique used extensively in the domain of [financial analysis](../f/financial_analysis.md) and [algorithmic trading](../a/algorithmic_trading.md). This method entails calculating the [correlation coefficient](../c/correlation_coefficient.md) for overlapping sub-periods within a larger [time series](../t/time_series.md). By doing so, it captures the time-varying relationships between different securities or financial assets. [Correlation](../c/correlation.md), in this context, measures how two securities move in relation to each other, crucial for [portfolio risk management](../p/portfolio_risk_management.md), [diversification](../d/diversification.md), and strategic [asset allocation](../a/asset_allocation.md).
+Rolling correlation measures the linear relationship between two series over a moving window. Each step adds a new pair and drops the oldest one.
+
+For example, a 30-day observation on the chart below uses 30 pairs of daily returns. The next point shares 29 pairs with it. A sudden change can come from an unusual day leaving the window, even if the latest returns look ordinary.
 
 ## Understanding Correlation
 
-Before delving into rolling [correlation](../c/correlation.md), it's essential to understand the basics of [correlation](../c/correlation.md). [Correlation](../c/correlation.md) quantifies the degree to which two variables move in relation to one another. The [correlation coefficient](../c/correlation_coefficient.md) ranges between -1 and 1:
+The [Pearson coefficient](../c/correlation_coefficient.md) ranges from −1 to +1 when both series vary. At +1 the points lie exactly on an upward-sloping straight line. At −1 the line slopes down. A coefficient of zero means that the sample has no linear association. A curved relationship can still be exact.
 
-- **+1** indicates perfect [positive correlation](../p/positive_correlation.md): if one [asset](../a/asset.md) increases, the other increases proportionally.
-- **-1** indicates perfect [negative correlation](../n/negative_correlation.md): if one [asset](../a/asset.md) increases, the other decreases proportionally.
-- **0** indicates no [correlation](../c/correlation.md): the movements of the two assets are completely uncorrelated.
+Take five daily returns for two hypothetical assets, in percentage points. The first series is **1, 2, 3, 4, 5**. The second is **1, 2, 3, 2, 1**. Move a three-day window one day at a time.
 
-In [finance](../f/finance.md), [correlation](../c/correlation.md) is essential for [diversification](../d/diversification.md) and [risk management](../r/risk_management.md). Assets that are less correlated with each other reduce overall portfolio [risk](../r/risk.md) as their combined movements are less predictable.
+- **Days 1–3** have matching sequences. Correlation is +1.
+- **Days 2–4** pair 2, 3, 4 with 2, 3, 2. The second series peaks in the middle. The negative and positive contributions to [covariance](../c/covariance.md) cancel, giving zero correlation.
+- **Days 3–5** pair 3, 4, 5 with 3, 2, 1. Correlation is −1.
 
-## Why Rolling Correlation?
-
-Static [correlation](../c/correlation.md) measurements have limitations because they provide a single [correlation](../c/correlation.md) [value](../v/value.md) over an entire historical period, ignoring potential changes over time. [Financial markets](../f/financial_market.md) are dynamic, and relationships between securities can evolve due to various factors like [economic cycles](../e/economic_cycles.md), [market](../m/market.md) events, or changing [investor](../i/investor.md) behavior. Rolling [correlation](../c/correlation.md) addresses this limitation by providing a series of [correlation](../c/correlation.md) values over time.
+If the second series were 2, 2, 2 in a window, the coefficient would be **undefined**. Its [standard deviation](../s/standard_deviation.md) would be zero. Treat that separately from a measured zero. [SciPy documents this constant-input case](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html).
 
 ## Calculating Rolling Correlation
 
-### Step-by-Step Process
-
-1. **Select the time window**: Determine the period over which [correlation](../c/correlation.md) [will](../w/will.md) be calculated, such as daily, monthly, or yearly returns.
-
-2. **Choose the rolling window length**: Define the number of periods for the rolling window. A common choice is a 30-day window for daily returns.
-
-3. **Calculate [correlation](../c/correlation.md) for each window**: Slide the rolling window across the [time series](../t/time_series.md) and compute the [correlation](../c/correlation.md) for each period. This generates a new [time series](../t/time_series.md) of [correlation](../c/correlation.md) values.
-
-### Example
-
-Assume we have daily returns for two [stocks](../s/stock.md), `Stock A` and `Stock B`, over 100 days. Using a 30-day rolling window, we calculate the [correlation](../c/correlation.md) for the first 30 days, then slide the window one day forward and recalculate, repeating this process until the end of the [time series](../t/time_series.md).
-
-### Mathematical Representation
-
-Let \( x_t \) and \( y_t \) be the returns of two assets at time \( t \), and \( n \) be the rolling window size. The rolling [correlation](../c/correlation.md) at time \( t \), denoted as \( \[rho](../r/rho.md)(t) \), is calculated as:
+Let \(x_i\) and \(y_i\) be returns over the same interval. For each endpoint \(t\), compute the two means using just the \(n\) paired observations in the window. The [Pearson formula from NIST](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/correlat.htm) applied to that window is
 
 <!-- formula-chart: RollingReturnCorrelation -->
-\[ \[rho](../r/rho.md)(t) = \frac{\sum_{i=t-n+1}^{t} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=t-n+1}^{t} (x_i - \bar{x})^2 \sum_{i=t-n+1}^{t} (y_i - \bar{y})^2}} \]
+\[ \rho(t) = \frac{\sum_{i=t-n+1}^{t} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=t-n+1}^{t} (x_i - \bar{x})^2 \sum_{i=t-n+1}^{t} (y_i - \bar{y})^2}} \]
+
+The numerator sums the products of deviations from the two window means. The denominator scales those products by the variation in each series. Multiplying every return in one series by a positive constant leaves the coefficient unchanged. That is why two equally sized positions can have very different losses even when correlation is close to +1.
 
 {% include indicator_chart.html id="RollingReturnCorrelation" %}
 
-where \( \bar{x} \) and \( \bar{y} \) are the mean returns of the two assets within the rolling window.
-
-## Applications in Algorithmic Trading
-
-### 1. **Portfolio Management and Diversification**
-
-Rolling [correlation](../c/correlation.md) helps in constructing diversified portfolios by selecting assets that exhibit low or [negative correlation](../n/negative_correlation.md) over time. Dynamic adjustments based on evolving correlations improve [risk](../r/risk.md)-adjusted returns:
-
-- **Adaptive [Asset Allocation](../a/asset_allocation.md)**: Modify portfolio weights based on recent [correlation](../c/correlation.md) changes to maintain [diversification](../d/diversification.md).
-
-### 2. **Risk Management**
-
-Time-varying correlations aid in identifying periods of increased [systemic risk](../s/systemic_risk.md) when historically low-correlated assets suddenly move together:
-
-- **[Stress Testing](../s/stress_testing_in_trading.md)**: Use rolling [correlation](../c/correlation.md) to simulate [portfolio performance](../p/portfolio_performance.md) under different [market](../m/market.md) scenarios.
-
-### 3. **Pairs Trading**
-
-[Pairs trading](../p/pairs_trading.md) strategies benefit from monitoring the rolling [correlation](../c/correlation.md) between [asset](../a/asset.md) pairs to identify trading opportunities when deviations from historical [correlation](../c/correlation.md) occur:
-
-- **[Mean Reversion](../m/mean_reversion.md)**: [Trade](../t/trade.md) on the assumption that correlated [asset](../a/asset.md) prices [will](../w/will.md) revert to their historical relationship.
-
-### 4. **Hedging Strategies**
-
-[Dynamic hedging](../d/dynamic_hedging.md) strategies can utilize rolling [correlation](../c/correlation.md) to adjust [hedge](../h/hedge.md) ratios in response to changing correlations between the portfolio and hedging instruments.
-
-### 5. **Signal Generation**
-
-[Algorithmic trading](../a/algorithmic_trading.md) strategies can incorporate rolling [correlation](../c/correlation.md) as a signal for [trade](../t/trade.md) [execution](../e/execution.md). For instance, increased [correlation](../c/correlation.md) between a stock and [market index](../m/market_index.md) might signal heightened [systematic risk](../s/systematic_risk.md), prompting defensive measures.
+The chart uses simple returns from matched BTC/USD and ETH/USD daily closes on Kraken. A window of 30 returns needs 31 consecutive closes for each coin. At a window of two, every complete pair of varying series produces either +1 or −1. Increase the window before interpreting an extreme reading.
 
 ## Practical Implementation in Python
 
-Below is a Python example using **Pandas** and **NumPy** to calculate rolling correlations:
+The example uses [`statistics.correlation`](https://docs.python.org/3/library/statistics.html#statistics.correlation) in Python 3.10 or later. Each list must already use the same dates in the same order. Supply finite numbers and use `None` for a missing return. The function leaves a gap for an incomplete or constant window.
 
 ```python
-[import](../i/import.md) pandas as pd
-[import](../i/import.md) numpy as np
+from statistics import correlation
 
-# Sample Data: 100 days of returns for two stocks
-dates = pd.date_range('2020-01-01', periods=100)
-returns_a = np.random.randn(100)
-returns_b = np.random.randn(100)
 
-# Create DataFrame
-data = pd.DataFrame{
-    'Stock_A': returns_a,
-    'Stock_B': returns_b
-}, [index](../i/index_instrument.md)=dates)
+def rolling_corr(x, y, window):
+    if len(x) != len(y) or window < 2:
+        raise ValueError("Check series lengths and window")
+    for stop in range(window, len(x) + 1):
+        a = x[stop - window:stop]
+        b = y[stop - window:stop]
+        if None in a or None in b or min(a) == max(a) or min(b) == max(b):
+            yield None
+        else:
+            yield correlation(a, b)
 
-# Calculate rolling correlation with a 30-day window
-rolling_corr = data['Stock_A'].rolling(window=30).corr(data['Stock_B'])
 
-print(rolling_corr)
+x = [1, 2, 3, 4, 5]
+y = [1, 2, 3, 2, 1]
+print(list(rolling_corr(x, y, 3)))
 ```
 
-## Examples of Companies Utilizing Rolling Correlation
+The result is `[1.0, 0.0, -1.0]`. Replace the first value of `y` with `None` and only the first result disappears. Replace the middle value instead and all three windows include the gap. Deleting a row from one list would change which dates are paired.
 
-### 1. **BlackRock**
+## Applications in Algorithmic Trading
 
-BlackRock, one of the world’s largest [asset](../a/asset.md) managers, uses sophisticated [quantitative models](../q/quantitative_models.md) incorporating rolling [correlation](../c/correlation.md) for portfolio construction and [risk management](../r/risk_management.md).
+For a portfolio check, record position sizes and the [volatility](../v/volatility.md) of each return series beside the rolling coefficient. For a trading rule, timestamp the observation when the last input price becomes available. A rule using today’s final close needs to wait for that close before it can react.
 
-Link: BlackRock
-
-### 2. **Two Sigma Investments**
-
-Two Sigma, a prominent quantitative [hedge fund](../h/hedge_fund.md), leverages advanced statistical techniques, including rolling [correlation](../c/correlation.md), to develop [algorithmic trading](../a/algorithmic_trading.md) strategies.
-
-Link: Two Sigma
-
-### 3. **Bloomberg**
-
-[Bloomberg](../b/bloomberg.md) provides financial data services, including tools to compute and analyze rolling correlations through its [Bloomberg](../b/bloomberg.md) Terminal, aiding traders and analysts in making informed decisions.
-
-Link: Bloomberg
-
-## Conclusion
-
-Rolling [correlation](../c/correlation.md) is a powerful tool in the arsenal of financial analysts and algorithmic traders. By capturing the dynamic relationships between assets, it offers valuable insights for [portfolio management](../p/portfolio_management.md), [risk](../r/risk.md) assessment, and strategy development. As markets continue to evolve, the ability to adapt to changing correlations [will](../w/will.md) remain a critical advantage in achieving superior [risk](../r/risk.md)-adjusted returns.
+The [worked BTC and ETH example](/en/articles/rolling-bitcoin-ether-correlation/) shows how moving one series back a day reverses the sign of a 30-day result. It includes a CSV and a script for checking the dates and reproducing the value.

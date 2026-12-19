@@ -75,6 +75,8 @@ Edgewonk is a trading journal built around trade review, statistics, calendars a
 
 Tradervue documents how to track commissions and fees and how its estimates affect reporting. Verify two records against the statement. If the export contains fees, record their original field names. If the journal supplies an estimate, compare that value to the broker's total before treating the journal as a source of net results. [Tradervue commissions and fees](https://help.tradervue.com/article/3417-tracking-commissions-and-fees)
 
+If the fills and fees match but the dollar total is off, check the exchange rate at each partial exit. Our [portfolio analysis example](/en/articles/portfolio-analysis-tools/) follows a trade that breaks even in euros and loses five dollars in the journal.
+
 TradeZella’s First Import Analysis provides an initial review of an uploaded account file. Use it to inspect the date range and the imported trades, then compare a partially closed position with the broker’s execution list. In some broker workflows, commissions arrive differently for same-day and historical imports. Check the method used by your specific connection. [TradeZella first import](https://help.tradezella.com/en/articles/14072606-first-import-analysis-in-tradezella) · [Example of sync and fee differences](https://help.tradezella.com/en/articles/8423105-tradovate-p-l-issues)
 
 ## TraderSync and Edgewonk for a review by setup
