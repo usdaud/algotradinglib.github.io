@@ -32,6 +32,8 @@ There is no universal winner. Make three separate decisions, in this order:
 
 What if you need to move the purchase off the exchange? In [our BTC/EUR comparison for France](/en/articles/buy-bitcoin-euros-france/), a €5 order meets both trading minimums on Kraken Pro but falls short of the Bitcoin withdrawal minimum. We also work out when the cost of sending BTC changes the choice between Kraken Pro and Coinbase Advanced.
 
+For a UK bank account, the [comparison of Kraken Pro and Coinbase Advanced in pounds](/en/articles/uk-crypto-exchanges/) follows £200 from deposit to cash out. A 69p difference per bitcoin became less than a penny on the actual order size.
+
 For a spot shortlist, start with the cost method in [Compare the cost of the same fill across exchanges](/en/articles/compare-exchange-trading-costs/). For integration, distinguish market-data access from permission to trade: a successful public ticker request or a demo login does not establish production eligibility. Use the checks below to compare each eligible venue. Regulatory reference pages checked December 7, 2026; the market-data test and fee snapshot below are from December 2.
 
 ## Comparison at a glance

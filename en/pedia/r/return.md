@@ -1,87 +1,58 @@
 # Return
 
-In the realms of [finance](../f/finance.md) and trading, the concept of "return" is perhaps one of the most critical and multi-faceted metrics used to evaluate the performance of an investment. Return represents the [profit](../p/profit.md) or loss generated from an investment over a specified period, expressed typically as a percentage of the initial investment amount. The return can be calculated for various financial instruments, including [stocks](../s/stock.md), bonds, mutual funds, [real estate](../r/real_estate.md), and even entire portfolios.
+**Return** measures the gain or loss over a given period as a share of the money invested. A total return includes both price changes and income.
 
-## Types of Return
+A £25 gain on £100 is a 25% return. The same £25 on £1,000 is 2.5%.
 
-Understanding the different types of returns is essential for investors and traders alike. Various forms of return capture different aspects of investment performance.
+In a brokerage statement, three numbers can look like the answer. The change in the security's price leaves out cash distributions. The change in the account balance includes your own transfers. A performance report should say which of these it has adjusted for, over what dates and in which currency.
 
-### Absolute Return
+## When a 20% price rise earns 25%
 
-[Absolute return](../a/absolute_return.md) refers to the amount of [profit](../p/profit.md) or loss that an investment generates over a specific period. It does not take into account the performance of the [market](../m/market.md) or other benchmarks. [Absolute return](../a/absolute_return.md) is often used to measure the [value added](../v/value_added.md) by a strategy.
+A share bought for £100 is worth £120 a year later. It also paid a £5 [dividend](../d/dividend.md), which you kept in cash. With no fees, taxes or further purchases, the price return is 20%. The [total return](../t/total_return.md) is 25%.
 
-### Relative Return
+For a position with no outside contributions or withdrawals, let \(V_0\) be its positive starting value, \(V_1\) its ending value and \(D\) the income you received separately. The [holding period return](../h/holding_period_return.md) in decimal form is
 
-Relative return measures the performance of an investment compared to a [benchmark](../b/benchmark.md) or [index](../i/index_instrument.md). For example, if an investment returns 10% while a [benchmark](../b/benchmark.md) [index](../i/index_instrument.md) returns 8%, the relative return is 2%. This type of return helps investors understand whether their investment outperformed or underperformed the [market](../m/market.md).
+<!-- formula-chart: holding-period-return -->
+\[ R = \frac{V_1 - V_0 + D}{V_0} \]
 
-### Annualized Return
+The result is 0.25, displayed as 25%. Try changing **Income received** from 5 to 0 in the calculator. The price line stays put and the two return measures meet.
 
-Annualized return is a hypothetical [rate of return](../r/rate_of_return.md) that, if achieved every year, would produce the same cumulative result as the actual returns over a period. It converts the returns of any period into an annual equivalent. It is especially useful for comparing the performance of investments with different time horizons.
+{% include formula_chart.html id="holding-period-return" %}
 
-### Risk-Adjusted Return
+Now look at the same investment from the account's point of view. If the closing balance already contains the £120 share and £5 cash, enter 125 as the ending value and 0 as separate income. Total return stays at 25%. Entering 125 and another 5 would produce 30% by counting the dividend twice. With this choice of inputs, the first line tracks the change in the whole balance. To isolate the share price, use 120 and 5.
 
-[Risk-adjusted return](../r/risk-adjusted_return.md) accounts for the [risk](../r/risk.md) taken to achieve a certain level of return. Common metrics include the [Sharpe Ratio](../s/sharpe_ratio.md), which measures return per unit of [risk](../r/risk.md), and the [Sortino Ratio](../s/sortino_ratio.md), which considers [downside risk](../d/downside_risk.md). These measures are essential for evaluating the [efficiency](../e/efficiency.md) of an investment.
+The same issue arises with [reinvested distributions](../r/reinvestment.md). If the final valuation includes the additional shares, their value already reflects the purchase with the dividend. Check how a data vendor adjusted its prices before adding a cash dividend to a backtest.
 
-### Expected Return
+## What changes over two years?
 
-[Expected return](../e/expected_return.md) is a probabilistic measure that estimates the [average return](../a/average_return.md) that an [investor](../i/investor.md) can expect to earn from an investment, based on historical data or models. It is useful for planning and setting investment goals.
+Keep the original £100, £120 and £5 and set **Elapsed years** to 2. The total gain is still 25%. The constant annual rate that turns £100 into £125 in two years is about **11.80%**. The first year's growth becomes part of the second year's starting capital.
 
-## Methods of Calculation
+<!-- formula-chart: holding-period-return -->
+\[ R_{\mathrm{annual}} = (1 + R)^{1/n} - 1 \]
 
-There are several formulas and methods to calculate different types of returns depending on the investment instrument and the context.
+Here \(n\) is the number of years, and the calculation treats any separate cash income as held without interest until the end. This [compound annual growth rate](../c/compound_annual_growth_rate_%28cagr%29.md) describes the two endpoints. It cannot tell you whether the investment suffered a [drawdown](../d/drawdown.md) along the way.
 
-### Simple Return
+[FINRA’s guide to evaluating performance](https://www.finra.org/investors/investing/investing-basics/evaluating-performance) covers income, time and costs. For a net figure include buying costs in the initial outlay and subtract selling costs from the proceeds. If a statement already reflects the charges, deducting them again understates the result.
 
-The simplest way to calculate the return on an investment is to use the formula:
+## Why an account can grow by £89 while the investor loses £11
 
-\[ \text{Return (\%)} = \frac{\text{Ending [Value](../v/value.md)} - \text{Beginning [Value](../v/value.md)}}{\text{Beginning [Value](../v/value.md)}} \times 100 \]
+Start with £100. The investments rise to £110. You deposit another £100 and the account now holds £210. It then loses 10% and ends at £189. The closing balance is £89 above the opening balance, yet you put in £200 and have **£11 less than you contributed**.
 
-For example, if an [investor](../i/investor.md) buys a stock for $100 and sells it for $120, the return would be:
+To measure the strategy, split the record at the deposit. The first period earned 10% on £100. The second lost 10% on £210. Link the two growth factors to get the [time-weighted return](../t/time-weighted_portfolio_return.md).
 
-\[ \frac{120 - 100}{100} \times 100\% = 20\% \]
+<!-- formula-chart: portfolio-time-weighted-return -->
+\[ R_{\mathrm{TWR}} = (1 + 0.10)(1 - 0.10) - 1 = -0.01 \]
 
-### Compound Annual Growth Rate (CAGR)
+Each row below records the balance **after** a transfer followed by the amount transferred. The first row, `210 100`, tells the calculator that just before the deposit the investments were worth £110. The second, `189 0`, reports no further transfer.
 
-CAGR is used to describe the geometric progression of an investment over [multiple](../m/multiple.md) periods. The formula is:
+{% include formula_chart.html id="portfolio-time-weighted-return" inputs='{"returnStartValue":100,"returnValuations":"210 100\n189 0","returnSubperiod":2}' %}
 
-\[ \text{CAGR} = \left( \frac{\text{Ending [Value](../v/value.md)}}{\text{Beginning [Value](../v/value.md)}} \right)^{\frac{1}{n}} - 1 \]
+Replace the two rows with `110 0` and `99 0`. The strategy still returned **−1%**, but the cash loss falls to £1. Without the deposit, much less money was exposed to the decline. The [GIPS handbook, section 2](https://www.gipsstandards.org/standards/gips-standards-for-firms/gips-standards-handbook-for-firms/) describes how to value a portfolio around external cash flows and link subperiod returns.
 
-Where \( n \) is the number of years.
+A [money-weighted return](../m/money-weighted_rate_of_return.md) answers the investor's question about the rate earned on the amounts committed at different times. That calculation needs the timing of the cash flows. Dividing the £11 loss by £200 ignores when the second £100 arrived.
 
-### Internal Rate of Return (IRR)
+## Reading a performance comparison
 
-IRR is an advanced metric used to estimate the profitability of potential investments. The IRR is the [discount rate](../d/discount_rate.md) that makes the net [present value](../p/present_value.md) (NPV) of an investment zero. Calculating IRR often requires software due to its iterative nature.
+Compare the same dates, currency, fees and treatment of income. If a strategy earned 10% and its [benchmark](../b/benchmark.md) earned 8%, the arithmetic lead was **2 percentage points**. Relative to the benchmark’s ending wealth, the lead was about **1.85%** because £110 divided by £108 is about 1.0185.
 
-### Total Return
-
-[Total return](../t/total_return.md) includes all sources of [income](../i/income.md) generated from an investment, such as dividends, [interest](../i/interest.md), and [capital](../c/capital.md) gains. It is commonly used for investments in [dividend](../d/dividend.md)-paying [stocks](../s/stock.md).
-
-\[ \text{[Total Return](../t/total_return.md) (\%)} = \frac{\text{Ending [Value](../v/value.md)} + \text{Dividends}}{\text{Beginning [Value](../v/value.md)}} - 1 \]
-
-## Role in Algorithmic Trading
-
-In [algorithmic trading](../a/algorithmic_trading.md), return metrics enable traders to evaluate the performance of [trading algorithms](../t/trading_algorithms.md) or automated strategies. [Performance metrics](../p/performance_metrics.md) may include raw returns, annualized returns, and [risk](../r/risk.md)-adjusted returns.
-
-### Backtesting
-
-[Backtesting](../b/backtesting.md) involves running a trading algorithm on historical data to evaluate its past performance. Key return metrics help in understanding how the algorithm would have performed, providing valuable insights for [optimization](../o/optimization.md).
-
-### Hyperparameter Tuning
-
-In [machine learning](../m/machine_learning.md)-based [trading systems](../t/trading_systems.md), hyperparameter tuning involves optimizing parameters to achieve the best possible return. Metrics such as [Sharpe Ratio](../s/sharpe_ratio.md) and annualized return are crucial in this process.
-
-## Fintech Applications
-
-Fintech companies [leverage](../l/leverage.md) advanced technologies to provide innovative solutions for return calculations, [investment analysis](../i/investment_analysis.md), and [portfolio management](../p/par.md).
-
-### Robo-Advisors
-
-Robo-advisors like Betterment and Wealthfront use algorithms to manage portfolios and optimize returns based on the client's [risk tolerance](../r/risk_tolerance.md) and [investment horizon](../i/investment_horizon.md).
-
-### Investment Platforms
-
-Platforms like Robinhood and Acorns [offer](../o/offer.md) users easy access to investment opportunities while providing tools to track return metrics. They often display [historical returns](../h/historical_returns.md), expected returns, and [risk](../r/risk.md)-adjusted returns to help users make informed decisions.
-
-## Conclusion
-
-Return serves as a cornerstone metric in [finance](../f/finance.md) and trading, [offering](../o/offering.md) a comprehensive view of an investment's performance. By understanding the various types of returns and methods of calculation, investors and traders can make more informed decisions, optimize strategies, and better manage their portfolios.
+Neither figure shows how variable the daily returns were. The [daily and weekly Sharpe comparison](/en/articles/sharpe-ratio-sampling-interval/) uses the same opening and closing values for both calculations and shows why the risk-adjusted result can change.

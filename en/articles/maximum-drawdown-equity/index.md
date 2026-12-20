@@ -30,6 +30,8 @@ The maximum drawdown is 25%. The last point is at a new high and its current dra
 
 A daily equity curve measures declines at daily marks. Intraday monitoring can observe a deeper trough. As a check, record the observation frequency along with the measured peak and trough dates. Use [drawdown recovery time](/en/articles/drawdown-recovery-time/) to describe how long the account stayed below its peak.
 
+If you also compare risk-adjusted performance, keep the same valuation schedule. In the [daily and weekly Sharpe example](/en/articles/sharpe-ratio-sampling-interval/) the two reports agree on the total loss and give different estimates of risk per period.
+
 ## Find the exact peak and trough on market history
 
 Imagine allocating 1,000 USD to BTC at the Kraken sample's first close on 2 August 2026. The example holds those units at every daily close through 29 November and ignores fees. The running peak grows when equity makes a high. Its value and date are carried forward through all lower closes. Each row reports both to make the denominator independently checkable.
