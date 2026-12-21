@@ -74,6 +74,8 @@ def check_williams_r(candidate):
 
 The appended candle has an unusually large range so accidental access to future rows is easier to catch. For a real strategy, keep fees, fills and data alignment as additional tests. You can inspect the range calculation on the [interactive Williams %R page](../../pedia/w/williams_%25r.md) and use the same method of checking execution assumptions in a [Python backtest](/en/articles/best-python-backtesting-libraries-2026/).
 
+An indicator can pass every check while the simulator buys at a price that has already gone by. In [our Python and C# test for AI coding assistants](/en/articles/ai-backtesting-python-csharp/), the first clue is a profitable trade that turns into a loss when you print the fill times.
+
 ## Test 3. Keep the news feed in chronological order
 
 Imagine a strategy takes a snapshot at **14:00 UTC**. The following two items are fictional.
