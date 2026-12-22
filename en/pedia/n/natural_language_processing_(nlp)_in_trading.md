@@ -1,107 +1,43 @@
-# Natural Language Processing
+# Natural Language Processing (NLP) in Trading
 
-Natural Language Processing (NLP) is a subfield of [artificial intelligence](../a/artificial_intelligence_in_trading.md) (AI) that focuses on the interaction between computers and human language. In the context of trading, NLP is used to analyze and interpret large volumes of unstructured text data, such as news articles, [social media](../s/social_media.md) posts, [earnings](../e/earnings.md) reports, and more. This analysis helps in making informed trading decisions by extracting actionable insights from textual data. Below, we dive into various aspects of NLP in trading, including its applications, techniques, challenges, and benefits.
+Natural language processing in trading turns text into dated observations about companies, events and financial figures.
 
-### Applications of NLP in Trading
+An earnings release can mention three different revenue numbers in the space of a few lines. One is for the company, one is for a business segment and one is a forecast. A system that copies the largest number into a database can be wrong even when it reads every digit correctly.
 
-#### Sentiment Analysis
+## What should the system extract?
 
-[Sentiment analysis](../s/sentiment_analysis.md) involves determining the sentiment expressed in a piece of text—whether it is positive, negative, or [neutral](../n/neutral.md). In trading, [sentiment analysis](../s/sentiment_analysis.md) is commonly applied to news articles, [social media](../s/social_media.md) posts, and financial reports to gauge [market sentiment](../m/market_sentiment.md). For example, a positive sentiment around a particular stock in the news might suggest a potential buying opportunity.
+Start with the question the trading system needs answered. “Did management raise its sales outlook?” requires both the new forecast and a comparable older forecast. “How much revenue did the company report?” requires a completed period and the reported figure. The same document can answer one question and leave the other open.
 
-#### News Analytics
+A practical record keeps the issuer, metric, scope, fiscal period, value, currency and scale together. Mark the statement as an actual result, guidance, estimate or correction. Keep a reference to the source paragraph or table cell. The [earnings report](../e/earnings_report.md) can then be checked without guessing which sentence produced a number.
 
-NLP algorithms can process thousands of news articles in real-time to identify relevant information that could impact stock prices. For example, if a news article reports a scandal involving a company’s CEO, this information could be critical for traders. This real-time processing of news helps in making timely trading decisions.
+## One release, three revenue figures
 
-#### Earnings Call Analysis
+In its [November 19, 2025 release](https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2026/default.aspx), NVIDIA reported the fiscal quarter that ended on October 26, 2025. The company calls this **Q3 FY2026**. A parser that takes the calendar year of the announcement as the fiscal year has already mislabelled the observation.
 
-During [earnings](../e/earnings.md) calls, company executives discuss [financial performance](../f/financial_performance.md) and future outlook. NLP techniques can be used to transcribe these calls and analyze the language used to infer the company's health and future performance. Key phrases, tone, and even hesitation can be indicators of [underlying](../u/underlying.md) issues or positive prospects.
+* **Company revenue for the completed quarter** was $57,006 million. The headline rounds it to $57.0 billion. Both describe the same result.
+* **Data Center revenue** was about $51.2 billion. It belongs to part of the business. Adding it to company revenue would count those sales twice.
+* **The next quarter's revenue outlook** was $65.0 billion with a range of plus or minus 2%. That gives $63.7 billion to $66.3 billion for Q4 FY2026. Preserve both endpoints and the forecast period.
 
-#### Social Media Monitoring
+The release also gives two growth rates for the same reported figure. The preceding quarter had $46,743 million in revenue. The same quarter a year earlier had $35,082 million. Dividing the increase by the respective earlier values gives approximately **21.96% quarter over quarter** and **62.49% year over year**. Those agree with the rounded 22% and 62% in the release. A number extractor needs the comparison period as well as the percent sign.
 
-Platforms like Twitter and Reddit have become influential in [financial markets](../f/financial_market.md). NLP can be used to monitor these platforms for mentions of specific [stocks](../s/stock.md) or [market](../m/market.md) conditions. The rapid dissemination of information via [social media](../s/social_media.md) makes this a valuable tool for traders looking to [capitalize](../c/capitalize.md) on current trends.
+Nothing here supplies a consensus estimate observed immediately before the release. An earnings-surprise field should remain empty until you have a compatible estimate, its timestamp and a definition of the metric. A year-over-year increase cannot fill that gap.
 
-#### Fraud Detection
+## How a headline becomes an observation
 
-NLP can assist in identifying fraudulent activities by analyzing communication patterns and detecting anomalies. For instance, unusual language in emails or hidden terms in documents can be flagged for further investigation.
+An NLP pipeline can use named entity recognition to find a company name, then link it to an issuer identifier valid on the date of the story. Ticker symbols can change and separate companies can share a short name. Store the quoted name alongside the matched identifier so a reviewer can trace an ambiguous match.
 
-### Techniques Used in NLP for Trading
+Next identify the event, extract its arguments and normalize the units. Keep the original text around words such as “expects”, “reported” and “previously”. These words often distinguish guidance from results or a former estimate from the current one. A rules-based parser can be useful for repeated tables. A language model can help with varied prose, provided its output is checked against the source.
 
-#### Tokenization
+[Sentiment analysis](../s/sentiment_analysis.md) answers a separate question. In the invented headline “Harbor wins a contract previously held by North”, the two companies play different roles. One label for the whole headline loses that distinction. [FinEntity](https://aclanthology.org/2023.emnlp-main.956/) is a research example of annotating sentiment for individual financial entities. Even a correct sentiment label gives no specific price move or trade direction.
 
-Tokenization involves breaking down text into individual words or phrases (tokens). This is the first step in text processing and is crucial for further analysis. For instance, “Apple Inc. reports strong [earnings](../e/earnings.md)” would be tokenized into ["Apple", "Inc.", "reports", "strong", "[earnings](../e/earnings.md)"].
+## Which time belongs in a backtest?
 
-#### Named Entity Recognition (NER)
+Keep the original publication time, the time the feed received that version and the time the parsed record was ready. For a hypothetical release published at 14:00:00 UTC, received at 14:00:04 and processed at 14:00:07, a strategy running at 14:00:05 cannot use the extracted figure. Its first eligible decision depends on its own schedule after the record becomes available.
 
-Named Entity Recognition is used to identify and classify entities within the text, such as names of companies, currencies, dates, etc. For example, in the text “Apple Inc. earned $10 billion in Q3,” NER would identify “Apple Inc.” as a company and “$10 billion” as a monetary figure.
+If a correction arrives at 14:12, append a new version. Overwriting the first record can put the correction into the 14:00 decision and introduce [look-ahead bias](../l/look-ahead_bias.md). The [event time and receive time example](/en/articles/trade-event-vs-receive-time/) shows the same issue for market data.
 
-#### Part-of-Speech Tagging (POS)
+## How to check quality
 
-POS tagging involves assigning parts of speech to each token, such as nouns, verbs, adjectives, and so on. This helps in understanding the grammatical structure of the sentence, which is important for tasks like [sentiment analysis](../s/sentiment_analysis.md).
+Keep copies of the same wire story and its updates together when splitting training and evaluation data. Test later releases on their original versions. Score company matches, event type, amount, unit, period and availability separately. Review cases in which the system should have returned “unknown”.
 
-#### Topic Modeling
-
-Topic modeling techniques, such as [Latent Dirichlet Allocation](../l/latent_dirichlet_allocation.md) (LDA), are used to discover abstract topics within a large corpus of text. This helps in identifying the main themes in news articles, financial reports, or [social media](../s/social_media.md) posts, which can then be linked to [market](../m/market.md) trends.
-
-#### Word Embeddings
-
-Word embeddings are vector representations of words that capture their meanings based on context. Techniques like Word2Vec or GloVe are commonly used to create these embeddings. They enable NLP models to understand semantic similarity between words, which is crucial for accurate text analysis.
-
-### Challenges in Implementing NLP in Trading
-
-#### Data Quality and Quantity
-
-The effectiveness of NLP models largely depends on the quality and quantity of data. Incomplete, noisy, or biased data can lead to inaccurate predictions and trading decisions. Ensuring access to high-quality, relevant data is a significant challenge.
-
-#### Complexity of Financial Language
-
-Financial documents often contain jargon, acronyms, and complex language structures that are difficult for NLP models to interpret accurately. Continuous financial education and domain-specific training of models are required to overcome this hurdle.
-
-#### Real-time Processing
-
-[Financial markets](../f/financial_market.md) require real-time analysis and decision-making. Implementing NLP models that can process and analyze text data in real-time without compromising accuracy is a technical challenge. High computational power and efficient algorithms are essential for this purpose.
-
-#### Regulatory and Ethical Concerns
-
-Using NLP in trading also involves navigating regulatory and ethical challenges, such as data privacy and [market manipulation](../m/market_manipulation.md). Traders must ensure compliance with regulations and maintain [ethical standards](../e/ethical_standards_in_trading.md) while leveraging NLP technologies.
-
-### Benefits of NLP in Trading
-
-#### Enhanced Decision Making
-
-NLP provides traders with actionable insights derived from vast amounts of textual data, leading to more informed and effective trading decisions. By understanding [market sentiment](../m/market_sentiment.md), news impacts, and [social media](../s/social_media.md) trends, traders can better anticipate [market](../m/market.md) movements.
-
-#### Time Efficiency
-
-Manual analysis of textual data is time-consuming and prone to errors. NLP automates this process, allowing traders to focus on strategy development and [execution](../e/execution.md) rather than data collection and analysis.
-
-#### Competitive Advantage
-
-By leveraging NLP, traders can [gain](../g/gain.md) a competitive edge in the [market](../m/market.md). Early detection of relevant information and trends allows for timely trades, potentially leading to higher profits and reduced risks.
-
-#### Risk Management
-
-NLP helps in identifying potential risks by monitoring negative sentiments, fraudulent activities, and other red flags in real-time. This proactive approach enables traders to mitigate risks effectively.
-
-### Examples of NLP in Trading Platforms
-
-Several trading platforms and financial institutions have integrated NLP into their systems to enhance their [trading strategies](../t/trading_strategies.md).
-
-#### Bloomberg Terminal
-
-The [Bloomberg](../b/bloomberg.md) Terminal is a renowned financial data and [trading platform](../t/trading_platform.md) that uses NLP to provide real-time news analysis, sentiment scores, and key financial metrics. Bloomberg Terminal
-
-#### Kensho Technologies
-
-Kensho Technologies, a subsidiary of S&P Global, utilizes NLP to analyze economic data, news, and [market](../m/market.md) reports, providing clients with actionable insights for trading and investment. Kensho Technologies
-
-#### AlphaSense
-
-AlphaSense is a [market](../m/market.md) intelligence platform that leverages NLP to analyze a wide [range](../r/range.md) of textual data, including [earnings call](../e/earnings_call.md) transcripts, SEC filings, and news articles, aiding traders in making data-driven decisions. AlphaSense
-
-#### RavenPack
-
-[RavenPack](../r/ravenpack.md) uses NLP to convert unstructured data into structured formats, helping financial professionals [gain](../g/gain.md) insights from news, [social media](../s/social_media.md), and other textual sources. Their analytics facilitate better [trading strategies](../t/trading_strategies.md) and [risk management](../r/risk_management.md). RavenPack
-
-### Conclusion
-
-Natural Language Processing has revolutionized the trading landscape by enabling traders to extract valuable insights from vast amounts of textual data. From [sentiment analysis](../s/sentiment_analysis.md) and news analytics to [social media](../s/social_media.md) monitoring and [fraud](../f/fraud.md) detection, NLP offers numerous applications that enhance decision-making, improve [efficiency](../e/efficiency.md), and provide a competitive edge. However, implementing NLP in trading is not without challenges, such as ensuring data quality, handling complex financial language, and navigating ethical concerns. Despite these challenges, the benefits of NLP in trading make it a powerful tool for modern [financial markets](../f/financial_market.md).
+For example, extracting 57,006 correctly but treating millions as dollars is a failed observation. A useful acceptance test drops the unit heading from the source table and checks that the parser flags missing evidence. For an example with a filing, see [how to verify an AI answer against a 10-K](/en/articles/verify-ai-financial-answers-10k/). Only after the extraction is reliable does it make sense to test a separate trading hypothesis against prices and [transaction costs](../t/transaction_costs.md).

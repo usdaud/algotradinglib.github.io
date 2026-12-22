@@ -1,127 +1,47 @@
 # Market Making Algorithms
 
-[Market](../m/market.md) making algorithms are pivotal components in modern [financial markets](../f/financial_market.md), providing [liquidity](../l/liquidity.md) and facilitating efficient [market](../m/market.md) operations. These algorithms enable [market](../m/market.md) makers to continuously buy and sell securities, thereby ensuring that there is always a two-sided [market](../m/market.md). In this extensive exploration, we'll delve into the intricacies of [market](../m/market.md)-making algorithms, covering their fundamentals, types, core mechanisms, and key players in the [industry](../i/industry.md).
+Market making algorithms manage bid and ask prices, order sizes and outstanding inventory as trades and market data arrive.
 
-### Fundamentals of Market Making
+A [market maker](../m/market_maker.md) can have a bid and an ask in the book and still trade only on one side. Each execution changes what the strategy owns and how much it can safely quote next. A two-sided price on the screen gives no guarantee that both orders will fill or that quotes will remain available.
 
-[Market](../m/market.md) making is a [trading strategy](../t/trading_strategy.md) used by firms or individuals to [quote](../q/quote.md) buy and sell prices in financial instruments, hoping to make a [profit](../p/profit.md) from the [bid-ask spread](../b/bid-ask_spread.md). [Market](../m/market.md) makers [hold](../h/hold.md) an [inventory](../i/inventory.md) of securities and [offer](../o/offer.md) [liquidity](../l/liquidity.md) to other [market](../m/market.md) participants by continuously quoting buy and sell prices. Their primary goal is to [profit](../p/profit.md) from the [bid-ask spread](../b/bid-ask_spread.md) while managing the risks associated with holding an [inventory](../i/inventory.md) of securities.
+## How much can the bot bid while a cancellation is pending?
 
-- **[Bid Price](../b/bid_price.md):** The price that a [market maker](../m/market_maker.md) is willing to pay to buy a [security](../s/security.md).
-- **Ask Price:** The price at which a [market maker](../m/market_maker.md) is willing to sell a [security](../s/security.md).
-- **[Bid-Ask Spread](../b/bid-ask_spread.md):** The difference between the [bid price](../b/bid_price.md) and the ask price, representing the [market maker](../m/market_maker.md)'s potential [profit margin](../p/profit_margin.md).
+Suppose a spot strategy can own at most ten units and cannot sell short. It holds six units in total. A resting bid can still buy three, and a resting ask can still sell four. Assume there is enough cash and that fees are paid in the quote currency.
 
-[Market](../m/market.md) makers play a crucial role in maintaining [market](../m/market.md) [liquidity](../l/liquidity.md), reducing [transaction costs](../t/transaction_costs.md), and enhancing [price discovery](../p/price_discovery.md). In modern [financial markets](../f/financial_market.md), [market](../m/market.md)-making activities are often automated using sophisticated algorithms.
+The strategy wants to move its three-unit bid to a new price. It sends a cancellation. Before a reply arrives, how large can the new bid be?
 
-### Types of Market Making Algorithms
+**Only one additional unit fits.** If the old bid fills and the ask does nothing, the bot will own nine. Sending another bid for three immediately could leave it with twelve. Counting the four units on offer as if they were already sold would hide that risk.
 
-1. **Statistical [Arbitrage](../a/arbitrage.md) Algorithms:**
- - Utilize statistical models to identify price discrepancies between related securities.
- - [Trade](../t/trade.md) [multiple](../m/multiple.md) securities simultaneously to exploit price differentials while managing [risk](../r/risk.md).
- - Examples include [pairs trading](../p/pairs_trading.md) and [mean reversion](../m/mean_reversion.md) strategies.
+There is a separate constraint on the sell side. The six units include the four already committed to the ask. Only two more can be offered without borrowing. A venue's available balance may already exclude reserved units. Check whether a field means total or free inventory before subtracting those four.
 
-2. **[Inventory](../i/inventory.md)-Based Algorithms:**
- - Focus on optimizing the [market maker](../m/market_maker.md)'s [inventory](../i/inventory.md) levels.
- - Adjust prices and [trade](../t/trade.md) volumes based on the current [inventory](../i/inventory.md) position.
- - Aim to balance the [inventory](../i/inventory.md) to minimize [risk](../r/risk.md) and maximize profits.
+### Three possible replies
 
-3. **[Order Book Dynamics](../o/order_book_dynamics.md) Algorithms:**
- - Rely on real-time analysis of [order book](../o/order_book.md) data to make trading decisions.
- - Monitor [order](../o/order.md) flow, size, and price levels to anticipate [market](../m/market.md) movements.
- - Employ [machine learning](../m/machine_learning.md) techniques to adapt to changing [market](../m/market.md) conditions.
+* **Cancellation confirmed with no fill.** The bot still owns six and has no bid left. It can bid for up to four units. A replacement for three fits.
+* **One unit bought before cancellation.** The bot now owns seven. Until the remaining two units are cancelled, it has room for only one more unit. Once their cancellation is confirmed, it can bid for three.
+* **All three bought before cancellation.** The bot owns nine. The old order has no quantity left and there is room for a bid of one. Repeating the original size would exceed the limit.
 
-4. **[Trend Following](../t/trend_following.md) Algorithms:**
- - Identify and exploit [market](../m/market.md) trends to make profitable trades.
- - Use [technical indicators](../t/technical_indicators.md) and historical price data to determine entry and exit points.
- - Can be applied to various timeframes, from short-term [intraday trading](../i/intraday_trading.md) to long-term investment strategies.
+The [FIX order-state examples](https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-as-of-EP284-Order-State-Changes.pdf) show executions arriving while a cancellation is pending. An acknowledgement of the request and a final cancellation are different events. Check the actual messages for your venue, especially after reconnecting.
 
-### Core Mechanisms of Market Making Algorithms
+## What changes a quote?
 
-[Market](../m/market.md) making algorithms operate based on several key mechanisms that enable them to provide [liquidity](../l/liquidity.md) efficiently:
+A simple pricing rule starts at a reference price, often halfway between the best bid and ask. It places a buy below that reference and a sell above it. The [bid-ask spread](../b/bid-ask_spread.md) must cover trading costs and compensate for the risk of carrying a position.
 
-1. **[Quote](../q/quote.md) Generation:**
- - Algorithms generate [bid and ask](../b/bid_and_ask.md) quotes based on various factors, including current [market](../m/market.md) conditions, historical price data, and [inventory](../i/inventory.md) levels.
- - Sophisticated models are used to optimize the spread and size of quotes to attract trades while managing [risk](../r/risk.md).
+An inventory-aware strategy can make another purchase less attractive when it is already long. It might lower the bid, reduce its size or make the ask more competitive. The direction and size of an adjustment depend on the objective. A strategy targeting a fixed number of units and one targeting a percentage of portfolio value can react differently to the same price move.
 
-2. **[Order](../o/order.md) [Execution](../e/execution.md):**
- - Once a [trade](../t/trade.md) is executed, the algorithm updates its [inventory](../i/inventory.md) and adjusts future quotes accordingly.
- - Algorithms employ smart [order routing](../o/order_routing.md) to minimize [execution](../e/execution.md) costs and avoid [adverse selection](../a/adverse_selection.md).
+The [Avellaneda and Stoikov paper on limit orders](https://math.nyu.edu/inmemoriam/avellaneda/HighFrequencyTrading.pdf) models how inventory risk affects a dealer's choice of prices. A practical discussion of [inventory management in Hummingbot](https://hummingbot.org/blog/what-is-inventory-risk/) illustrates why a bot can drift away from its intended asset mix. In an implementation, check permitted tick and quantity increments after every change, then recalculate exposure using the prices and sizes the venue will actually receive.
 
-3. **[Risk Management](../r/risk_management.md):**
- - Continuous monitoring of [market](../m/market.md) conditions and [inventory](../i/inventory.md) levels to manage [risk](../r/risk.md) exposure.
- - Use of [hedging strategies](../h/hedging_strategies.md), such as [options](../o/options.md) and [futures](../f/futures.md), to mitigate [risk](../r/risk.md).
- - Implementing [stop-loss orders](../s/stop-loss_orders.md) and other [risk control](../r/risk_control.md) measures to protect against significant losses.
+## Spread earned or position acquired?
 
-4. **Adaptive Learning:**
- - Utilization of [machine learning](../m/machine_learning.md) techniques to adapt to changing [market](../m/market.md) conditions.
- - Algorithms learn from historical data and real-time [market](../m/market.md) feedback to improve performance.
- - Advanced models can identify patterns and anomalies that human traders might miss.
+Consider one unit bought for $99.90. If it later sells at $100.10, the gross capture is $0.20. With a fee of $0.04 per execution the paired result is $0.12.
 
-### Key Players in Market Making
+If the ask stays open and the reference price falls to $99.70, the inventory has lost $0.20 in value. Including the first fee, the marked result is **−$0.24**. The second fee has not been incurred. A mark is a valuation of what is still held. An immediate sale could produce a different price.
 
-Several prominent firms and platforms are known for their [market](../m/market.md)-making activities and the development of advanced [market](../m/market.md)-making algorithms. These players include:
+This is why a high fill rate can be ambiguous. A bid may trade just before the market moves lower. To investigate [adverse selection](../a/adverse_selection.md), compare the execution price with a later reference price over a fixed horizon. Keep buys and sells separate or reverse the sign for sells. Compare many observations. One unfavorable move alone does not establish a pattern.
 
-1. **Citadel Securities:** Citadel Securities
- - A leading [market maker](../m/market_maker.md) across various [asset](../a/asset.md) classes, including equities, [options](../o/options.md), and [fixed income](../f/fixed_income.md).
- - Known for its advanced trading technology and [quantitative research](../q/quantitative_research.md) capabilities.
+## What to replay before changing the algorithm
 
-2. **Virtu Financial:** Virtu Financial
- - A global financial technology [firm](../f/firm.md) providing [liquidity](../l/liquidity.md) and [execution](../e/execution.md) services.
- - Specializes in electronic [market](../m/market.md) making across [multiple](../m/multiple.md) [asset](../a/asset.md) classes.
+Record the decision time, reference price, intended size, venue order ID, quantity filled and quantity remaining. Keep the execution IDs needed to distinguish a new fill from a repeat message. Reconstruct the inventory after each event. Replaying a duplicate execution should leave it unchanged.
 
-3. **Jane Street:** Jane Street
- - A [quantitative trading](../q/quantitative_trading.md) [firm](../f/firm.md) known for its expertise in [algorithmic trading](../a/algorithmic_trading.md) and [market](../m/market.md) making.
- - Focuses on data-driven decision-making and advanced statistical models.
+Then interrupt the [order book](../o/order_book.md) feed while a cancel request is in flight. Check what happens if a fill reaches the account stream before the market feed recovers. The strategy needs an explicit rule for when it has enough information to quote again.
 
-4. **Flow Traders:** Flow Traders
- - A leading global [market maker](../m/market_maker.md) specializing in [exchange](../e/exchange.md)-traded products (ETPs).
- - Leverages proprietary technology and sophisticated algorithms to provide [liquidity](../l/liquidity.md).
-
-### Challenges in Market Making
-
-While [market](../m/market.md)-making algorithms [offer](../o/offer.md) numerous benefits, they also face several challenges:
-
-1. **[Market](../m/market.md) [Volatility](../v/volatility.md):**
- - Sudden [market](../m/market.md) movements can lead to significant [inventory](../i/inventory.md) imbalances and increased [risk](../r/risk.md).
- - Algorithms must quickly adapt to changing conditions to avoid substantial losses.
-
-2. **[Adverse Selection](../a/adverse_selection.md):**
- - The [risk](../r/risk.md) of trading with informed counterparties who possess superior information.
- - Advanced algorithms attempt to identify and mitigate [adverse selection](../a/adverse_selection.md) risks.
-
-3. **Regulatory Compliance:**
- - [Market](../m/market.md) makers must adhere to strict regulatory requirements, including reporting [obligations](../o/obligation.md) and trading restrictions.
- - Continuous monitoring and updates to algorithms are necessary to ensure compliance.
-
-4. **Technological [Infrastructure](../i/infrastructure.md):**
- - The need for [robust](../r/robust.md) and low-latency trading [infrastructure](../i/infrastructure.md) to support high-frequency trading activities.
- - Investment in cutting-edge technology and data center proximity to exchanges is crucial.
-
-### Future of Market Making Algorithms
-
-The future of [market](../m/market.md)-making algorithms is likely to be shaped by several trends and technological advancements:
-
-1. **[Artificial Intelligence](../a/artificial_intelligence_in_trading.md) and [Machine Learning](../m/machine_learning.md):**
- - Continued integration of AI and [machine learning](../m/machine_learning.md) techniques to improve predictive accuracy and adaptability.
- - Development of more sophisticated models capable of processing large datasets and complex [market dynamics](../m/market_dynamics.md).
-
-2. **[Blockchain](../b/blockchain_in_trading.md) and [Distributed Ledger Technology](../d/distributed_ledger_technology.md):**
- - Potential use of [blockchain](../b/blockchain_in_trading.md) technology to enhance [transparency](../t/transparency.md) and reduce settlement times.
- - Exploration of decentralized exchanges and [smart contracts](../s/smart_contracts_in_trading.md) for [automated market making](../a/automated_market_making.md).
-
-3. **[Quantum Computing](../q/quantum_computing_in_trading.md):**
- - The potential impact of [quantum computing](../q/quantum_computing_in_trading.md) on [algorithmic trading](../a/algorithmic_trading.md) and [market](../m/market.md) making.
- - Exploration of [quantum algorithms](../q/quantum_algorithms_in_trading.md) for solving complex [optimization](../o/optimization.md) problems more efficiently.
-
-4. **Environmental, Social, and Governance (ESG) Considerations:**
- - Increasing focus on ESG factors in [trading strategies](../t/trading_strategies.md) and [market](../m/market.md)-making activities.
- - Development of algorithms that incorporate sustainable and socially responsible investment criteria.
-
-### Conclusion
-
-[Market](../m/market.md) making algorithms are essential for maintaining [liquidity](../l/liquidity.md) and [efficiency](../e/efficiency.md) in modern [financial markets](../f/financial_market.md). By leveraging advanced technologies and sophisticated models, [market](../m/market.md) makers can provide continuous buy and sell quotes, manage [risk](../r/risk.md), and adapt to changing [market](../m/market.md) conditions. As the [industry](../i/industry.md) evolves, the integration of AI, [blockchain](../b/blockchain_in_trading.md), and other emerging technologies [will](../w/will.md) likely further enhance the capabilities and impact of [market](../m/market.md)-making algorithms, shaping the future of trading and [financial markets](../f/financial_market.md).
-
-For more information on [market](../m/market.md) making algorithms and related services, you can visit the websites of key players mentioned above:
-- Citadel Securities
-- Virtu Financial
-- Jane Street
-- Flow Traders
+For a reproducible ledger, [follow an order that fills in pieces](/en/articles/partial-fills/). For a comparison of the tools used to test a two-sided quote, see [crypto bot frameworks](/en/articles/best-crypto-bot-frameworks-2026/).

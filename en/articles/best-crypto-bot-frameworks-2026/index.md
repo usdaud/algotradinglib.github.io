@@ -3,79 +3,122 @@ layout: "editorial_article"
 lang: "en"
 permalink: "/en/articles/best-crypto-bot-frameworks-2026/"
 title: "Best crypto trading bot frameworks in 2026"
-description: "Compare Freqtrade, Hummingbot and NautilusTrader against candle signals, quoting and event replay."
+description: "Compare Freqtrade, Hummingbot and NautilusTrader on BTC/USDT. Test an order below the minimum, a one-sided fill and a gap in the order book."
 author: "gromo-zeka"
 topic: "software"
 editorial_order: 3
-reviewed: "2026-12-03"
+reviewed: "2026-12-22"
 software_screens: [{"key": "freqtrade", "product": "Freqtrade"}, {"key": "hummingbot", "product": "Hummingbot"}, {"key": "nautilustrader", "product": "NautilusTrader"}]
 ---
 
-A bot that buys after a candle closes and one that keeps two quotes in the book need different inputs. Decide what your [trading bot](../../pedia/a/automated_trading_bots.md) has to see before you compare frameworks. A test of [market making](../../pedia/m/market_making_algorithms.md), for example, starts with what the bot does after only one quote fills.
+Give a crypto bot a budget of 5 USDT and a perfectly good buy signal. Sometimes the right result is **no order at all**. With the spot rules in our example, one valid quantity falls a cent below the exchange minimum. The next one costs almost 10% more than the budget.
 
-Choose a bot framework by which event changes the next decision. A completed candle often suffices for trend signals. A quoting strategy needs updates to inventory and working orders while the candle remains open. A custom event-driven model may need the order book as part of the historical input.
+That is where I would start a comparison. Can you tell why an order never appeared, why only one side of a quote filled or why a replay kept trading with a stale book? Each of these [trading bots](../../pedia/a/automated_trading_bots.md) gives you a different place to look first.
 
-| Framework | A good first experiment | Inspect before going further |
-| --- | --- | --- |
-| Freqtrade | Backtest a candle-based strategy and reproduce its signals in dry-run | Closed candle timing, look-ahead checks, the venue's order rules and the configured fill assumptions. |
-| Hummingbot | Run a compatible market-making controller in a paper environment | Connector capabilities, refresh rules, position limits and the action after an incomplete pair of fills. |
-| NautilusTrader | Replay historical quotes, trades or order-book updates in an event-driven strategy | Whether the historical data and target adapter cover the same instrument, book depth and order types. |
+* **Freqtrade is our pick for candle strategies.** Start here if you want to compare a historical signal with what the same strategy does while new candles arrive.
+* **Hummingbot is our pick for two-sided quoting.** Start here if an inventory change should alter your next bid or ask before the candle closes.
+* **NautilusTrader is our pick for event replay.** Start here if the order of individual trades, quote updates and cancellations could change the result.
 
-[Freqtrade backtesting](https://www.freqtrade.io/en/stable/backtesting/) · [Hummingbot controllers](https://hummingbot.org/strategies/v2-strategies/controllers/) · [Hummingbot paper mode](https://hummingbot.org/client/global-configs/paper-trade/) · [NautilusTrader event inputs](https://nautilustrader.io/docs/latest/concepts/backtesting/data-and-venues/)
+We checked the three projects' documentation, looked at the screens below, requested public symbol rules and ran an independent accounting example. We did not place orders or measure live execution speed. The screenshots illustrate three different sessions. Ranking their P&L would be meaningless.
 
-## Practical walkthroughs
+## First make sure the bots mean the same market
 
-### Freqtrade
+For a common reference, take Binance spot BTC/USDT. The public symbol is `BTCUSDT`. In the [Freqtrade configuration](https://www.freqtrade.io/en/stable/configuration/) you will see `BTC/USDT`. In [Hummingbot Dashboard](https://hummingbot.org/dashboard/backtest/) the pair is `BTC-USDT`. The [NautilusTrader adapter](https://nautilustrader.io/docs/latest/integrations/binance/) identifies the spot instrument as `BTCUSDT.BINANCE`. The similar-looking `BTCUSDT-PERP.BINANCE` is a perpetual contract.
 
-Freqtrade is a self-hosted crypto bot whose strategies usually start from candles, pair lists and exit rules. Historical tests and dry runs cover different parts of the same workflow.
+An adapter in a project's catalog tells you what the software can connect to. Separately check the service, product and permissions available to your account. The following test needs only public data.
+
+### Why the 5 USDT order disappears
+
+On December 21, 2026, at 08:50 UTC, the [public symbol response](https://api.binance.com/api/v3/exchangeInfo?symbol=BTCUSDT) listed a price tick of 0.01 USDT, a quantity step and minimum of 0.00001 BTC and a minimum order value of 5 USDT. To repeat the check, read the [exchange information endpoint](https://github.com/binance/binance-spot-api-docs/blob/master/rest-api.md#exchange-information) and find `PRICE_FILTER`, `LOT_SIZE` and `NOTIONAL` in the [spot filter definitions](https://github.com/binance/binance-spot-api-docs/blob/master/filters.md). These settings can change.
+
+Use a hypothetical limit price of **49,900 USDT**. Keep the 5 USDT cap separate from any fees. Dividing the budget by the price gives a quantity between two valid steps.
+
+| Quantity | Value at 49,900 |
+| --- | --- |
+| 0.00010 BTC | 4.99 USDT, below the minimum |
+| 0.00011 BTC | 5.489 USDT, above the budget |
+
+There is no quantity between them that the specified step allows. For this test, the bot should record the reason and skip the order. A bot that always rounds up has silently changed your risk limit.
+
+To isolate a price error, try a limit of 49,900.005. Half a cent is off the allowed tick even if your quantity is valid.
+
+Now change only the original hypothetical price to 50,000. The smaller quantity reaches exactly 5 USDT. It passes these three checks, though the venue can still reject it for other reasons. Save both examples alongside the strategy. If you later change your connector, the same inputs should produce the same sizing decision when the rules are held fixed.
+
+### The rounding bug you can reproduce in Python
+
+The response returns the step as `0.00001000`. Those three trailing zeros matter if you pass the value directly to [Decimal.quantize](https://docs.python.org/3/library/decimal.html#decimal.Decimal.quantize). That method uses the decimal exponent. It can leave eight decimal places while the resulting quantity still falls between valid exchange steps.
+
+```python
+from decimal import Decimal as D, ROUND_DOWN
+
+step = D("0.00001000")
+price, budget = D("49900"), D("5")
+raw = budget / price
+rounded = raw.quantize(step, rounding=ROUND_DOWN)
+assert rounded == D("0.00010020")
+assert rounded % step != 0
+
+units = budget // (price * step)
+qty = units * step
+assert qty == D("0.00010")
+assert price * qty == D("4.99")
+assert price * (qty + step) == D("5.489")
+```
+
+Counting whole steps affordable within the budget gives the quantity we can actually check against the minimum. The example uses positive amounts and the three filters above. A real order also needs the other applicable trading rules and a fee policy.
+
+## Freqtrade for a signal at the close
 
 {% assign product_screenshot = page.editorial_screenshots[0] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
-**Strengths.** The backtest export, persistent trade records and dry-run logs provide several checkpoints before an exchange account is involved.
+On the FreqUI screen you can inspect a five-minute BTC/USDT candle, indicators and open trades together. If a signal appears but the trade list stays empty, begin with the timestamp of the completed candle. Then inspect the allowed pair, available stake, unused trade slots and the proposed quantity after rounding.
 
-**Limitations.** The owner is responsible for the runtime and data. Candle assumptions leave queue position ambiguous, and every exchange still has its own order rules and precision.
+The [exchange notes](https://www.freqtrade.io/en/stable/exchanges/) cover Binance spot. The [historical simulator](https://www.freqtrade.io/en/stable/backtesting/) can fill an order at its requested price when that price lies inside the applicable candle's range. A later dry run with `dry_run` enabled uses a simulated wallet and simulated orders while fresh exchange data arrives. For a resting limit, the price reaching the level and the configured timeout both matter.
 
-**Try it.** Run one pair and a documented timeframe. Pick a trade close to a candle's high or low, compare the exported price with the assumed exit rule, and look for that decision in a later dry-run log. [Documentation](https://www.freqtrade.io/en/stable/backtesting/)
+**The useful comparison** is the first point where the two runs disagree. Export a historical trade and log the next dry-run decision under the same settings. If the order was never created, check sizing. If it was created and timed out, inspect arrival time and [slippage](../../pedia/s/slippage.md) assumptions. Keeping the two databases separate makes those records easier to interpret.
 
-### Hummingbot
+This workflow is convenient for testing many candle signals. A strategy that relies on its place in a queue needs more evidence than the high and low of a candle. The [paper trading software comparison](/en/articles/best-paper-trading-software-2026/) covers another useful test, an order that starts filling after a delay.
 
-Hummingbot supplies connectors and strategy components for exchange-driven bots. Market making exposes its workflow clearly because the bot must maintain working orders, refresh quotes and track inventory together.
+## Hummingbot when one side fills
 
 {% assign product_screenshot = page.editorial_screenshots[1] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
-**Strengths.** The connector and controller split helps isolate an inventory rule from exchange details. A quote log tells you which side moved and why.
+The Hummingbot screen reports a historical controller run. A [V2 controller](https://hummingbot.org/strategies/v2-strategies/controllers/) can react to market data and start or stop executors. The [Binance connector page](https://hummingbot.org/exchanges/binance/) distinguishes spot from perpetuals. For a compatible client strategy, the spot paper connector is `binance_paper_trade`. Verify the configured paper exchange and use `balance paper` to inspect virtual balances as described in the [paper trading instructions](https://hummingbot.org/client/global-configs/paper-trade/).
 
-**Limitations.** Connector capabilities vary by venue. A paper run can reveal state errors while saying little about queue priority, adverse selection or on-chain transaction delays.
+A Dashboard backtest gives you a time range, resolution and trading cost to vary. A paper session lets you observe how the bot reacts as its state changes. Keep these records separate. It is quite possible to have a profitable historical report and a quoting rule that mishandles an open order.
 
-**Try it.** Simulate a bid fill while an ask is still working. Follow the new inventory through the next refresh and check how the controller reprices, cancels or keeps that ask. [Documentation](https://hummingbot.org/strategies/v2-strategies/controllers/)
+**Test the moment after a purchase.** Leave the old ask working while the next refresh begins. Save the original order ID, size still open, newly acquired units and any cancel acknowledgement. If the bot offers more inventory than it owns, a good-looking spread will not rescue the implementation. For a short reproduction, [reverse two trades inside the same candle](/en/articles/freqtrade-vs-hummingbot/).
 
-### NautilusTrader
+Hummingbot makes it natural to ask inventory questions. The limitation is what a particular connector and simulation can tell you about order priority and partial execution. Before comparing refresh rates, see whether you can reconstruct a single incomplete pair of fills from the logs.
 
-NautilusTrader runs strategies against timed market events and can replay feeds from a data catalog. Pick it when a strategy's behavior depends on the difference between a quote, a trade and a book update.
+## NautilusTrader when the order of events matters
 
 {% assign product_screenshot = page.editorial_screenshots[2] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
-**Strengths.** A detailed event stream supports tests of order lifetime and fill behavior that a single closing price cannot express. Engine, clock and execution inputs can be controlled separately.
+This equity curve belongs to a simulated BTC/USD run. The different quote currency is one reason to avoid comparing its result with the BTC-USDT report above. For a controlled test, load the same spot instrument and time interval throughout.
 
-**Limitations.** The result inherits the quality and ordering of the event dataset. Constructing a catalog and matching an adapter can take more work than loading a daily CSV.
+The [backtesting APIs](https://nautilustrader.io/docs/latest/concepts/backtesting/) let you configure a venue and supply historical data directly or through a catalog. Start with a top-of-book feed if you need only the best bid and ask. If you select a depth book, supply the matching [order book updates](https://nautilustrader.io/docs/latest/concepts/backtesting/data-and-venues/). Quotes and candles alone will leave a depth simulation without the book it needs.
 
-**Try it.** Replay the same instrument through a gap in your recorded feed. Log the final update before the gap, the next valid state and the first order the strategy is allowed to place. [Documentation](https://nautilustrader.io/docs/latest/concepts/backtesting/)
+**Try a deliberate interruption.** In a copy of the input, omit an update from a sequenced feed. Record the last valid sequence, when your strategy marks the book unreliable and what fresh state it requires before quoting again. A missing sequence should be observable in your own test. Whether the adapter detects or repairs it depends on the feed. A historical replay and a venue-operated demo environment answer different questions.
 
-## Give the first trial a failure case
+NautilusTrader earns its extra setup when you need to explain an individual match. Building and checking that history is a real cost. For a weekly signal, a simpler candle test may already answer the question. See [how NautilusTrader handles orders that predate a candle](../../pedia/n/nautilustrader.md) for a useful middle ground.
 
-A candle system should handle one delayed data refresh without submitting duplicate entries. A market-making trial should deliberately fill just one side. Verify what the bot does when the order price is stale and when its inventory approaches the allowed limit. In an event engine, replay one book gap and check that trading only resumes once the data is usable. Store the input and decision log before using profitability as a comparison.
+## What a 25-basis-point spread leaves you
 
-The dashboards below illustrate the products. Their displayed metrics are separate from the exercise.
+The following example uses a **fictional instrument** quoted in dollars with a price tick of $0.001. Its fees and increments are independent of the BTC/USDT rules above. The [standalone Python script](/assets/downloads/editorial/best-crypto-bot-frameworks-2026.py) calculates both outcomes at four spreads. It uses only the standard library.
 
-## Stress-test the economics of a two-sided quote
+The midpoint is $100. The bot quotes 50 units on each side and pays 0.08% of the value of every fill. At a full spread of 25 basis points the bid is $99.875 and the ask is $100.125.
 
-The synthetic order quotes symmetrically around 100 USD for 50 units on each side. Each fill costs 8 basis points of its own notional. With both orders filled, break-even spread is 16 basis points. At 25 basis points the gross capture is 12.50 USD and the net is 4.50 USD. If only the buy fills and the market is marked at 99.80, the same quote shows −7.745 USD after the one fee. The last column includes that mark-to-market change and assumes no closing fill.
+* **Both sides fill.** The gross difference is $12.50. Purchase and sale fees total $8, leaving **$4.50**.
+* **Only the buy fills.** Mark the 50 units at $99.80. They have lost $3.75. The purchase cost another $3.995 in fees, giving **−$7.745** before any exit.
 
-### Save an inventory limit beside the signal
+At 16 basis points the paired trade breaks even. A wider spread changes the arithmetic but can also change the chance of getting both fills. The script makes no estimate of that probability.
 
-A two-sided outcome is conditional on the fills. Decide whether an incomplete pair should leave the inventory exposed, amend the next quote, or trigger a separate hedge in your test. Include the actual policy of the strategy and log which route was taken. Changing a quote when the market moves may change its queue priority. Use the exercise as a check on the ledger before interpreting any historical fill model.
+Run `python best-crypto-bot-frameworks-2026.py`. Each row gives the spread in basis points, gross capture, total fees on the paired trade, paired net result and value change after the buy alone. Match these against the [cost calculator](/en/articles/compare-exchange-trading-costs/) or your own ledger. Then check [how much more a market maker can quote while a cancellation is pending](../../pedia/m/market_making_algorithms.md).
 
-Check the fee and the price after a fill on your demo feed. [Track partial fills without double-counting](/en/articles/partial-fills/) · [Measure the cost of a fill](/en/articles/compare-exchange-trading-costs/).
+## Which framework would you keep?
+
+Keep the one that lets you explain the first missing order. If changing a quantity by one step reveals the problem, Freqtrade's configuration and exports may be enough. If the problem appears when a bid fills during a refresh, examine the controller and executor records in Hummingbot. If you need the exact sequence of messages around that fill, start with the event history in NautilusTrader. Whichever you choose, retain one example of a [partial fill](/en/articles/partial-fills/) as a regression test.
