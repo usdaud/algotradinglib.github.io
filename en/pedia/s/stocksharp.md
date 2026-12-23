@@ -26,18 +26,15 @@ Key features:
 - Tools for data analysis and visualization
 - API for custom data integrations
 
-### 3. Shell
+### 3. Terminal
 
-The main application that integrates all StockSharp components into a single trading terminal.
+[Terminal](https://doc.stocksharp.com/en/topics/terminal) is a ready-to-use application for trading and charting. You can view [real-time market data](../r/real-time_market_data.md) and [manage orders](../o/order_management_in_trading.md) directly on a chart.
 
-Key features:
-- [Real-time market data](../r/real-time_market_data.md) display
-- [Order management](../o/order_management_in_trading.md) and [execution](../e/execution.md)
-- Portfolio tracking and [risk management](../r/risk_management.md)
-- Strategy monitoring and control
-- Customizable user interface
+### 4. Shell
 
-### 4. API
+[Shell](https://stocksharp.com/en/store/trading-shell/) comes with the C# source code for a trading application built with Avalonia. You can customize the trading logic and interface, for example by adding a field to set a risk limit.
+
+### 5. API
 
 A comprehensive API that allows developers to create custom trading applications using C#.
 
@@ -163,10 +160,8 @@ StockSharp includes various [risk management](../r/risk_management.md) tools:
 
 ## System Requirements
 
-- Windows 7 or later
--.NET Framework 4.6 or higher
-- Minimum 4GB RAM (8GB or more recommended for larger datasets)
-- Processor: 2GHz or faster
-- Internet connection for real-time data and trading
+- To develop with the current StockSharp SDK, install the [.NET 10 SDK](https://doc.stocksharp.com/en/topics/api/setup).
+- Operating system requirements depend on the product and build.
+- Live market data and trading require an internet connection.
 
 StockSharp stands out for its [open](../o/open.md)-source nature, extensive feature set, and flexibility, making it a popular choice for traders and developers looking to create custom, professional-grade trading solutions. Its modular architecture and wide [range](../r/range.md) of supported markets make it suitable for various trading styles and strategies, from simple automated trading to complex, multi-[asset](../a/asset.md) algorithmic systems.
