@@ -8,7 +8,7 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 1
 featured: true
-reviewed: "2026-12-02"
+reviewed: "2026-12-23"
 software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}, {"key": "binance_spot", "product": "Binance Spot"}, {"key": "okx_spot", "product": "OKX · UNIUSDT Perpetual"}, {"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
 ---
 
@@ -20,41 +20,56 @@ Building a bot? [Compare all four exchange APIs](/en/articles/best-crypto-exchan
 
 ## Which crypto exchange is best for your situation?
 
-There is no universal winner. Make three separate decisions, in this order:
+A short trial can eliminate a venue before you spend a week writing an integration. Start with the account you can actually use.
 
-| Decision | What to check | Pass condition |
-| --- | --- | --- |
-| Resident eligibility | Exact contracting company, country of residence, permitted spot services, account and funding terms | The company and the intended service are eligible for your account. |
-| Spot trading | Same quote currency, accessible pair, deposit and withdrawal routes, spread, depth and actual fee tier | The full cost for your realistic order size is acceptable. |
-| API integration | Public feed, authenticated orders, permissions, rate limits, reconnect behavior and supported test environment | Your client can validate and reconcile orders in the intended environment. |
+1. **Can you use the account?** Match the operator and the available services to your place of residence. Verify how you will fund the account and where you can withdraw.
+2. **Can you trade the size you need?** Compare the spread, order book depth and fees on the same pair at the same time.
+3. **Can your client recover?** Check the API permissions and request limits. In a supported test environment, disconnect after a partial fill and reconcile the order after reconnecting.
 
-**Check residence before ranking prices.** Begin with the legal entity named in the provider's account terms, not the exchange brand. For EU residents, consult the [ESMA MiCA register](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica); for UK residents use the [FCA's firm-check guidance](https://www.fca.org.uk/consumers/how-check-firm-individual-authorised). Match the entity, registration or authorisation type, and scope of service, then confirm the provider actually accepts residents of your country for that product. Record the account's currency, payment methods, verification requirements, withdrawal network and limits. Regulatory listing alone does not establish product access. The four platforms below are candidates for evaluation, not a verified country-by-country ranking.
+**Check where the account is held.** Find the contracting company in the account terms. For EU residents, start with the [ESMA MiCA register](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica). In the UK, follow the [FCA guidance on checking a firm](https://www.fca.org.uk/consumers/how-check-firm-individual-authorised). Match the company and the scope of its permissions to the intended service. Then confirm that the provider accepts residents of your country for that product.
 
 What if you need to move the purchase off the exchange? In [our BTC/EUR comparison for France](/en/articles/buy-bitcoin-euros-france/), a €5 order meets both trading minimums on Kraken Pro but falls short of the Bitcoin withdrawal minimum. We also work out when the cost of sending BTC changes the choice between Kraken Pro and Coinbase Advanced.
 
 For a UK bank account, the [comparison of Kraken Pro and Coinbase Advanced in pounds](/en/articles/uk-crypto-exchanges/) follows £200 from deposit to cash out. A 69p difference per bitcoin became less than a penny on the actual order size.
 
-For a spot shortlist, start with the cost method in [Compare the cost of the same fill across exchanges](/en/articles/compare-exchange-trading-costs/). For integration, distinguish market-data access from permission to trade: a successful public ticker request or a demo login does not establish production eligibility. Use the checks below to compare each eligible venue. Regulatory reference pages checked December 7, 2026; the market-data test and fee snapshot below are from December 2.
+For a shortlist of eligible venues, [compare the cost of the same fill](/en/articles/compare-exchange-trading-costs/). Check account permissions separately from market data. The four venues below represent different tasks. A public ticker or a demo login does not establish access to a funded account.
+
+## Which Binance or OKX account are you comparing?
+
+Imagine you live in New York and want to buy BTC, withdraw it to your wallet and let a bot track the fills. Our public requests for BTC/USDT succeeded on four API hosts. Should you start by comparing the four prices?
+
+**Check the state first.** On December 22, 2026, New York appeared in the [unsupported states at Binance.US](https://support.binance.us/en/articles/9842798-list-of-supported-and-unsupported-states-and-regions). [OKX INC.'s US disclosures](https://www.okx.com/en-us/help/us-licenses) also excluded New York residents. For this reader, both US options drop out before the fee comparison. A quote from an international site gives no permission to open a different account.
+
+For another state, check the two providers independently. The operator, trading pair and route to your wallet all matter.
+
+* **Binance.US** is the trade name of [BAM Trading Services, Inc.](https://www.binance.us/about). The company describes its relationship with Binance.com and the separate operations. The [account transfer guide](https://support.binance.us/en/articles/10752232-how-to-access-an-old-binance-com-account-and-transfer-crypto-to-binance-us) explains why verification on one platform does not carry over to the other. The supported assets and networks can differ. Check the exact withdrawal network on the US account before using it in a cost comparison.
+* **OKX in the US** is offered by [OKX INC.](https://www.okx.com/en-us/help/us-risk-and-compliance-disclosures). Other companies use the brand abroad. Check the terms for the account you can open. The [API guide](https://www.okx.com/docs-v5/en/) directs US and Australian users registered on `app.okx.com` to `us.okx.com`. A global demo session cannot establish what the US account supports.
+
+We found one difference that changes an order even when the symbol matches. On the day of our check, a 2 USDT limit order cleared the published minimum order value on Binance.US and fell below the Binance.com minimum. The [worked example with the two public responses](/en/articles/best-crypto-exchange-apis/) shows how to check this without placing an order.
+
+Keep one row in your shortlist per account. Record the company named in the terms, state or country, funding currency, spot pair and withdrawal network. Leave any unverified fee blank. Copying a fee from the other site can make an unavailable route look like the cheapest one.
 
 ## Comparison at a glance
 
-| Exchange | When to evaluate it | Spot fee basis | API environment |
-| --- | --- | --- | --- |
-| **Kraken Pro** | Trading or collecting data for a USD spot pair | Tier 1 Spot Crypto is 0.40% maker and 0.80% taker. [Fee schedule](https://www.kraken.com/pro/fees) | Public REST ticker and WebSocket market data. [Ticker reference](https://docs.kraken.com/api-reference/market-data/get-ticker-information) |
-| **Coinbase Advanced** | Integrating a BTC/USD feed or testing how your client handles order responses | View the maker and taker rates for your tier and pair in your account. [Fee guide](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/advanced-trade-fees) | Static REST sandbox for accounts and orders. [Sandbox](https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox) |
-| **Binance Spot** | Rehearsing a spot order workflow for a market such as BTC/USDT | Published regular-user standard rate of 0.10% maker and 0.10% taker. [Spot rates](https://www.binance.com/en/fee/trading) | Separate Spot Testnet with virtual funds. [Testnet](https://developers.binance.com/en/docs/products/spot/testnet/general-info) |
-| **OKX** | Trying order submission and cancellation in a demo account | Rates depend on your fee tier, account and instrument. [Fees](https://www.okx.com/fees) | Demo Trading API using demo credentials. [API guide](https://www.okx.com/docs-v5/en/#overview-demo-trading-services) |
+We checked the linked fee schedules and market data on December 22, 2026. The Binance and OKX rows describe their international products. For a US account, start with the US provider above and check its own fee tier and API access.
+
+| Venue and first test | Spot fee to check |
+| --- | --- |
+| **Kraken Pro** for [BTC/USD quotes](https://docs.kraken.com/api-reference/market-data/get-ticker-information) | [Tier 1](https://www.kraken.com/pro/fees) on Spot Crypto lists 0.40% maker and 0.80% taker. |
+| **Coinbase Advanced** for [mock account and order responses](https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox) | Find the [maker and taker rates](https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/advanced-trade-fees) for your tier and pair in your account. |
+| **Binance.com Spot** for [testnet orders](https://developers.binance.com/en/docs/products/spot/testnet/general-info) | [Regular user](https://www.binance.com/en/fee/trading) on the standard schedule pays 0.10% maker and 0.10% taker before discounts. |
+| **OKX global** for [demo cancellations](https://www.okx.com/docs-v5/en/#overview-demo-trading-services) | Check the [spot rate](https://www.okx.com/fees) for your account, fee tier and instrument. |
 
 ## How we compared the exchanges
 
-We compared the official spot fee schedules, public market data and documented test environments. On December 2, 2026, we sent unauthenticated market-data requests to the four exchanges. Each returned a numeric price. This check covers access to public data. To compare fills or slippage, use a separate test with the same pair, order size and time window.
+At 20:45 UTC on December 22, 2026 we requested prices from all four public APIs without signing in. Each returned a number in the field shown below. This tests access to a feed. To compare fills and [slippage](../../pedia/s/slippage.md), use the same pair, order size and time window.
 
-| Exchange | Reproduce the public data check | Price field |
-| --- | --- | --- |
-| Kraken Pro | [XBTUSD ticker](https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD) | First value of <code>c</code> in the BTC/USD result |
-| Coinbase Advanced | [Latest BTC-USD trade](https://api.coinbase.com/api/v3/brokerage/market/products/BTC-USD/ticker?limit=1) | <code>trades[0].price</code> |
-| Binance Spot | [BTCUSDT 24-hour ticker](https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT) | <code>lastPrice</code> |
-| OKX | [BTC-USDT ticker](https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT) | <code>data[0].last</code> |
+| Public request | Last trade price |
+| --- | --- |
+| [Kraken XBTUSD](https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD) | `c[0]` for BTC/USD |
+| [Coinbase BTC-USD](https://api.coinbase.com/api/v3/brokerage/market/products/BTC-USD/ticker?limit=1) | `trades[0].price` |
+| [Binance BTCUSDT](https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT) | `lastPrice` |
+| [OKX BTC-USDT](https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT) | `data[0].last` |
 
 USD and USDT are different quote currencies. To measure price differences, use the same quote currency and comparable timestamps. For execution costs, record the spread and the order book depth available for the order size you need.
 
@@ -172,11 +187,20 @@ For a closer comparison, see [Kraken and Coinbase on BTC/USD](/en/articles/krake
 
 The public API requests above answer one question. Can the client see the last trade for the intended instrument? To select a venue for a strategy that takes liquidity, add an order-book experiment. Choose one quote currency, a fixed amount in base units and a timestamp rule. Download both sides of the book, retain the venue timestamp when available and stamp local receipt in UTC. Record a row even when a venue times out or returns too little depth. Otherwise the worst periods silently drop out of the comparison.
 
-Here we isolate one purchase. The four lettered books and the fee inputs are synthetic. They demonstrate how to compare the real venues once you have the same pair and account rates. The reference price is 60,000 USD and the order buys 0.05 BTC. In book A the best ask offers 0.02 BTC at 60,015, so the remaining 0.03 must fill at 60,060. The notional is 1,200.30 + 1,801.80 = 3,002.10 USD. The decision-time reference for the same quantity is 3,000 USD. The gap between the two captures the spread paid relative to that reference and the cost of crossing deeper levels.
+Imagine buying **0.05 BTC** against a decision price of 60,000 USD. That makes 3,000 USD our reference. The two order books and fee rates below are hypothetical. We assume both venues fill the order in full and charge fees in dollars.
 
-### What changes the result
+**Book A** offers 0.02 BTC at 60,015 and the next 0.03 BTC at 60,060. You spend 1,200.30 + 1,801.80 = **3,002.10 USD** before fees. At 10 basis points (0.10%), the commission is 3.0021 USD. The total cost above the reference is **5.1021 USD**.
 
-Book B has a better average execution price than A. Its 25 bp commission raises the total to about 8.10 USD, compared with 5.10 USD on A. This is a useful sensitivity check for rankings based only on a fee or spread. Apply the assumed fee to the value that actually traded. At larger size, extend the visible depth or report incomplete execution separately. Do the same calculation on bids for an exit. A maker-order study needs observed fill rates and time in queue, since a quote on the book alone gives no fill guarantee.
+**Book B** fills the order at an average of 60,012 USD per bitcoin. You spend **3,000.60 USD** before fees, saving 1.50 USD on execution. But at 25 basis points (0.25%), the commission is 7.5015 USD. The cost above the reference comes to **8.1015 USD**. A wins by almost three dollars despite its worse execution price.
+
+<details markdown="1">
+<summary>What if B cuts its fee to 15 basis points?</summary>
+
+B's fee drops to 3,000.60 × 0.0015 = 4.5009 USD. Its cost becomes **5.1009 USD** against A's **5.1021 USD**. At full precision, B edges ahead by 0.0012 USD. Both totals display as 5.10 USD to the nearest cent. Check how the exchange rounds each fill and the currency it uses before treating that tiny difference as a saving.
+
+</details>
+
+For a larger purchase, include more levels or report the unfilled quantity. To model a sale, walk the bids. For a resting order you also need observed fill rates and time in the queue.
 
 ### Turn the example into a test plan
 

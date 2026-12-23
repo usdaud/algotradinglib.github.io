@@ -87,6 +87,8 @@ Filter the input by when the information first became available to the strategy.
 
 Now repeat with an ambiguous company name and no confirmed ticker. Require `unknown` for the ticker and preserve the original source ID. A response can fit the JSON schema perfectly and still match the wrong company. Score the ticker, timestamp and event label separately.
 
+Can the same news filter tell a quarterly increase from a nine-month decline? We [tested FinBERT, RuBERT and multilingual DistilBERT on Apple and Intel news](/en/articles/financial-news-sentiment-models/). The test includes both language versions, the answer key and runnable Python.
+
 ## What public finance scores tell you
 
 The [Vals AI Finance Agent v1.1 leaderboard](https://www.vals.ai/benchmarks/finance_agent) dated June 4, 2026 reports **64.37%** for Claude Opus 4.7, **59.96%** for GPT 5.5 and **59.72%** for Gemini 3.1 Pro Preview (02/26). These are three selected entries from a larger list. The [research paper](https://arxiv.org/abs/2508.00828) describes financial research tasks with tools including Google Search and the SEC's EDGAR database.

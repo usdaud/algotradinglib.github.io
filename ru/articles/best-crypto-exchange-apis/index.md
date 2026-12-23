@@ -7,7 +7,7 @@ description: "Сравниваем API Binance, OKX, Kraken и Coinbase Advanced
 author: gromo-zeka
 topic: platforms
 editorial_order: 13
-reviewed: "2026-12-17"
+reviewed: "2026-12-23"
 editorial_thumbnail: /assets/images/editorial-thumbnails/api-sandbox.webp
 software_screens: [{"key":"okx_demo","product":"OKX Demo Trading"},{"key":"binance_spot","product":"Binance Spot"},{"key":"coinbase_advanced","product":"Coinbase Advanced"},{"key":"kraken_pro","product":"Kraken Pro"}]
 ---
@@ -44,7 +44,7 @@ software_screens: [{"key":"okx_demo","product":"OKX Demo Trading"},{"key":"binan
 
 ### У одной пары нашлись два минимальных объёма
 
-16 декабря 2026 года в 20:50 UTC мы дважды запросили [параметры BTC-USDT](https://www.okx.com/docs-v5/en/#public-data-rest-api-get-instruments) через глобальный API с демозаголовком и дважды без него. Ниже две команды для Bash. Обе читают открытые данные. Ключи не нужны.
+22 декабря 2026 года в 20:45 UTC мы дважды запросили [параметры BTC-USDT](https://www.okx.com/docs-v5/en/#public-data-rest-api-get-instruments) через глобальный API с демозаголовком и дважды без него. Ниже две команды для Bash. Обе читают открытые данные. Ключи не нужны.
 
 ```bash
 url='https://openapi.okx.com/api/v5/public/instruments?instType=SPOT&instId=BTC-USDT'
@@ -76,6 +76,21 @@ REST и WebSocket делят этот лимит. Отправка, измене
 На [Spot Testnet](https://github.com/binance/binance-spot-api-docs/blob/master/testnet/general-info.md) есть виртуальный баланс и тестовые операции. Сеть периодически очищает историю, поэтому сохраните исходные события своего теста. Включите в тест и случай, когда вместо ответа на отправку заявки вернулся `-1007`. Такой тайм-аут оставляет результат неизвестным. [Как сверить заявку до повторной отправки](/ru/articles/prevent-duplicate-orders/).
 
 У Binance отдельно учитываются [вес запросов с IP-адреса](https://github.com/binance/binance-spot-api-docs/blob/master/rest-api.md) и [счётчик неисполненных заявок счёта или субсчёта](https://github.com/binance/binance-spot-api-docs/blob/master/faqs/order_count_decrement.md). После отмены заявка исчезнет из открытых, но сама отмена не уменьшит второй счётчик. Для восстановления после сбоя полезно знать доступный вес запросов до начала массовой сверки. При ответе `429` выдержите паузу из `Retry-After`.
+
+### Одна пара и два минимума в USDT
+
+Представьте, что у клиента в кеше одна запись с ключом `BTCUSDT`. Утром он прочитал правила Binance.com. Затем программа сбора данных обновила ту же запись из Binance.US. Символ тот же, цены по-прежнему кратны шагу. Что изменилось?
+
+22 декабря 2026 года в 08:56 UTC и ещё раз в 20:43 UTC мы получили правила спотовой пары через два открытых API. На каждом сервере интересующие нас параметры при повторном запросе остались прежними.
+
+* В [ответе Binance.US](https://api.binance.us/api/v3/exchangeInfo?symbol=BTCUSDT) нашли фильтр `MIN_NOTIONAL` со значением `minNotional` **1 USDT**. В [американской документации](https://docs.binance.us/) описаны оба вида ограничения суммы.
+* В [ответе Binance.com](https://api.binance.com/api/v3/exchangeInfo?symbol=BTCUSDT) у фильтра `NOTIONAL` значение `minNotional` составило **5 USDT**. Список полей и условия проверки есть в [описании запроса](https://github.com/binance/binance-spot-api-docs/blob/master/rest-api.md#exchange-information) и [справочнике фильтров спотового рынка](https://github.com/binance/binance-spot-api-docs/blob/master/filters.md).
+
+В обоих ответах шаг цены равен 0,01 USDT, шаг количества и минимальное количество — 0,00001 BTC. Возьмём условную [лимитную заявку](../../pedia/l/limit_order.md) на 0,00004 BTC по цене 50 000 USDT. Количество равно четырём шагам. Умножаем цену на количество и получаем **2 USDT**. По минимальной сумме заявка проходит на Binance.US и не проходит на Binance.com. Мы проверили только два шага, минимальное количество и минимальную сумму. Остаются другие фильтры, границы цены, доступность счёта и баланс. Заявки мы не отправляли.
+
+Как поймать ошибку в кеше? Загрузите оба ответа в разные записи. Обновите их в обратном порядке и повторите расчёт. Результат для каждой площадки должен сохраниться. В ключ включите площадку, адрес API, рабочую или учебную среду, тип рынка и символ. Рядом с правилами сохраните время получения. Если программа знает только `MIN_NOTIONAL`, при встрече с `NOTIONAL` стоит остановить проверку и разобраться с форматом. Подставив ноль вместо неизвестного значения, вы потеряете ограничение суммы.
+
+Для сравнения мы запросили параметры спота на [американском сервере OKX](https://us.okx.com/api/v5/public/instruments?instType=SPOT&instId=BTC-USDT) и [международном сервере](https://openapi.okx.com/api/v5/public/instruments?instType=SPOT&instId=BTC-USDT) без демозаголовка. В обоих случаях минимум составил 0,00001 BTC, а шаг количества — 0,00000001 BTC. Здесь при смене сервера оба ограничения остались прежними. Зато демозаголовок на международном сервере изменил минимум. Даже если ответы сегодня совпадают, в ключе кеша всё равно нужна отдельная отметка о среде.
 
 ## Coinbase Advanced. Тест, который проходит на 49 заявках и ломается на 51-й
 

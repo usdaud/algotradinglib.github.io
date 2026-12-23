@@ -7,7 +7,7 @@ description: "Compare Binance, OKX, Kraken and Coinbase Advanced on test environ
 author: gromo-zeka
 topic: platforms
 editorial_order: 13
-reviewed: "2026-12-17"
+reviewed: "2026-12-23"
 editorial_thumbnail: /assets/images/editorial-thumbnails/api-sandbox.webp
 software_screens: [{"key":"okx_demo","product":"OKX Demo Trading"},{"key":"binance_spot","product":"Binance Spot"},{"key":"coinbase_advanced","product":"Coinbase Advanced"},{"key":"kraken_pro","product":"Kraken Pro"}]
 ---
@@ -44,7 +44,7 @@ The **Demo trading** option opens the simulated workspace on the website. A sepa
 
 ### One pair, two minimum sizes
 
-On December 16, 2026 at 20:50 UTC we queried the global [BTC-USDT instrument endpoint](https://www.okx.com/docs-v5/en/#public-data-rest-api-get-instruments) twice with the demo header and twice without it. Try these two requests in Bash. Both read public data without keys.
+On December 22, 2026 at 20:45 UTC we queried the global [BTC-USDT instrument endpoint](https://www.okx.com/docs-v5/en/#public-data-rest-api-get-instruments) twice with the demo header and twice without it. Try these two requests in Bash. Both read public data without keys.
 
 ```bash
 url='https://openapi.okx.com/api/v5/public/instruments?instType=SPOT&instId=BTC-USDT'
@@ -76,6 +76,21 @@ Area **9** in the screenshot puts **Open Orders**, **Order History** and **Trade
 [Spot Testnet](https://github.com/binance/binance-spot-api-docs/blob/master/testnet/general-info.md) gives you virtual funds and an order workflow. Save a local copy of any events you plan to replay because periodic resets clear the history. Include one run in which a request times out with `-1007`. Its outcome is unknown. Here is [how to reconcile it before retrying](/en/articles/prevent-duplicate-orders/).
 
 Binance tracks [request weight by IP](https://github.com/binance/binance-spot-api-docs/blob/master/rest-api.md) and an [unfilled order count per account or subaccount](https://github.com/binance/binance-spot-api-docs/blob/master/faqs/order_count_decrement.md). Cancellation takes an order off the book, but cancellation alone does not reduce the second counter. Budget enough request weight for recovery queries after a disconnect. If you receive a `429` response, respect the wait specified in `Retry-After`.
+
+### Same symbol, different minimum order value
+
+Suppose a client keeps one set of rules under the key `BTCUSDT`. It loads the Binance.com settings in the morning. Later a data job refreshes that entry using Binance.US. The symbol stays the same and every price still fits the tick. What changed?
+
+We read the spot symbol rules from both public APIs on December 22, 2026 at 08:56 UTC and again at 20:43 UTC. The relevant fields agreed across the two checks for each host.
+
+* The [Binance.US response](https://api.binance.us/api/v3/exchangeInfo?symbol=BTCUSDT) included `MIN_NOTIONAL` with `minNotional` of **1 USDT**. The [US API documentation](https://docs.binance.us/) explains both notional filter types.
+* The [Binance.com response](https://api.binance.com/api/v3/exchangeInfo?symbol=BTCUSDT) included `NOTIONAL` with `minNotional` of **5 USDT**. See the [exchange information request](https://github.com/binance/binance-spot-api-docs/blob/master/rest-api.md#exchange-information) and [spot filters](https://github.com/binance/binance-spot-api-docs/blob/master/filters.md) for the fields and their scope.
+
+Both responses gave a price increment of 0.01 USDT, a quantity increment of 0.00001 BTC and a minimum quantity of 0.00001 BTC. Try a hypothetical [limit order](../../pedia/l/limit_order.md) at 50,000 USDT for 0.00004 BTC. The quantity is four steps. Multiplying price by quantity gives **2 USDT**. The US minimum value check passes and the global one fails. This isolates three static constraints and the minimum value. Other filters, price bands, account eligibility and balances can still prevent an order. We sent none.
+
+A useful regression test loads both responses into separate entries, then refreshes them in reverse order. The results for the same two orders should stay the same. Include the venue, API host, environment, market type and symbol in the lookup. Store the observation time with the rules. If a reader only understands `MIN_NOTIONAL`, encountering `NOTIONAL` should trigger a check of the parser. Treating a missing field as zero would erase the minimum.
+
+For a second control we checked [OKX's US host](https://us.okx.com/api/v5/public/instruments?instType=SPOT&instId=BTC-USDT) and [the international host](https://openapi.okx.com/api/v5/public/instruments?instType=SPOT&instId=BTC-USDT) without a demo header. Both returned a spot minimum of 0.00001 BTC and a size increment of 0.00000001 BTC on those checks. Here changing the host left the two size fields unchanged, while adding the demo header on the international host changed the minimum. Keep the environment in the lookup even when the two hosts currently agree.
 
 ## Coinbase Advanced and the test that passes with 49 orders and fails with 51
 
