@@ -40,6 +40,8 @@ Imagine you live in New York and want to buy BTC, withdraw it to your wallet and
 
 **Check the state first.** On December 22, 2026, New York appeared in the [unsupported states at Binance.US](https://support.binance.us/en/articles/9842798-list-of-supported-and-unsupported-states-and-regions). [OKX INC.'s US disclosures](https://www.okx.com/en-us/help/us-licenses) also excluded New York residents. For this reader, both US options drop out before the fee comparison. A quote from an international site gives no permission to open a different account.
 
+Funding the account by bank transfer? Our [US comparison of Coinbase, Gemini and OKX](/en/articles/us-crypto-exchanges/) follows $500 in New York and Louisiana and shows why the coins can be available to trade days before you can send them.
+
 For another state, check the two providers independently. The operator, trading pair and route to your wallet all matter.
 
 * **Binance.US** is the trade name of [BAM Trading Services, Inc.](https://www.binance.us/about). The company describes its relationship with Binance.com and the separate operations. The [account transfer guide](https://support.binance.us/en/articles/10752232-how-to-access-an-old-binance-com-account-and-transfer-crypto-to-binance-us) explains why verification on one platform does not carry over to the other. The supported assets and networks can differ. Check the exact withdrawal network on the US account before using it in a cost comparison.

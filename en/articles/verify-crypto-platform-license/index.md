@@ -3,11 +3,11 @@ layout: editorial_article
 lang: en
 permalink: /en/articles/verify-crypto-platform-license/
 title: How to check if a crypto platform is licensed
-description: "Check a crypto platform’s company, domain and permissions. Follow Coinbase from the New York license list to the EU register and a French wallet transfer."
+description: "Check Coinbase and Gemini in New York and Louisiana, then trace a French BTC purchase through the EU register. Match the company, website and service."
 author: gromo-zeka
 topic: platforms
 editorial_order: 10
-reviewed: "2026-12-14"
+reviewed: "2026-12-24"
 editorial_thumbnail: /assets/images/editorial-thumbnails/market-coverage.webp
 ---
 
@@ -26,6 +26,7 @@ Check the service description in the terms. If the route starts in one app and t
 | Where the customer lives | Official starting point | What to look for |
 | --- | --- | --- |
 | New York | [NYDFS virtual currency businesses](https://www.dfs.ny.gov/apps_and_licensing/virtual_currency_businesses) | Exact entity and its listed virtual currency license or charter. Check that the route is covered for New York customers. |
+| Louisiana | [Office of Financial Institutions](https://ofi.la.gov/non-depository/virtual-currency-business-activity/licensees/) | Find the entity in the active list for virtual currency business activity. Check the filing type and read the address separately. |
 | European Union | [ESMA MiCA register](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica) | The authorized crypto-asset service provider entry, its home authority and the scope of services. ESMA also provides a separate list of non-compliant entities. |
 | United Kingdom | [FCA guidance on checking authorisation](https://www.fca.org.uk/consumers/how-check-firm-individual-authorised) | Follow the FCA's lookup route for the firm and activity. Read the entry's scope and whether it records a registration or a permission for the relevant service. |
 
@@ -46,24 +47,40 @@ A clone can reuse a legitimate firm's name, registration number and branding. Th
 
 The example establishes the entity and the regulator entry on the date checked. The final payment preview confirms price, charges and whether the account can use that route. If you change location, product or provider, repeat those checks for the new route.
 
+## Two ways to miss the right company
+
+Try searching the [New York list](https://www.dfs.ny.gov/apps_and_licensing/virtual_currency_businesses) for just **Coinbase**. You get two plausible answers. The first, Coinbase Custody Trust Company, LLC, has a limited purpose trust charter dated October 2018. The next, Coinbase, Inc., has the licenses dated January 2017. Both rows are genuine. For the consumer purchase above, only the second name matches the contract. Searching for the newest date would have picked the wrong company.
+
+Now imagine you have moved from New York to Louisiana and updated your address with Gemini. You open the same app with the same login. Which company should appear on the register?
+
+1. Sign in through the app you normally use. Under **Profile → Account entity**, copy the legal name. [Gemini's migration FAQ](https://support.gemini.com/hc/en-us/articles/36190266508315-Moonbase-account-entity-changes-FAQ) describes the move from Gemini Trust Company, LLC to Gemini Moonbase, LLC. Accounts governed by New York law stay with the trust company. Some accounts have other exceptions, so an address alone cannot settle this question.
+2. On the [Louisiana licensing page](https://ofi.la.gov/non-depository/virtual-currency-business-activity/licensees/), search `EntityName` for **Gemini Moonbase, LLC**. Check `FilingType` for **Virtual Currency Business Activity**.
+3. Look across to `City` and `StateCode`. The entry we found had **Miami, FL**. Coinbase, Inc. had **New York, NY**. Filtering that column to `LA` would remove both of them. The column belongs to the company's address.
+
+What if your profile still shows the trust company? Save the date and the name. Ask verified support which entity provides the specific service to your account after the move. Resolve that difference before transferring money. A row for another company in the group cannot answer it.
+
+For the next step, follow [a $500 bank deposit in New York and Louisiana](/en/articles/us-crypto-exchanges/) from the first trade to the point when the BTC can leave the exchange.
+
 ## How the Coinbase check changes when you buy BTC in France
 
-Suppose you live in France and want to buy BTC with euros, then transfer it to your own wallet. Searching for the US company above will take you to the wrong record. Here is how to trace the French example, checked on December 14, 2026.
+Suppose you live in France and want to buy BTC with euros, then transfer it to your own wallet. Searching for the US company above will take you to the wrong record. Here is how to trace the French example, checked on December 23, 2026.
 
 ### Which company owes you what?
 
 Open the [Coinbase EEA agreement](https://www.coinbase.com/en-fr/legal/eea/user_agreement_irlux) and read sections 2.1 and 2.2 side by side. The euro balance in the e-money wallet and the BTC balance can sit in the same app while different companies provide those services.
 
 - **Euro e-money wallet.** Section 2.1 names Coinbase Ireland Limited. Look up [C188493 at the Central Bank of Ireland](https://registers.centralbank.ie/FirmDataPage.aspx?firmReferenceNumber=C188493) to verify the electronic money institution.
-- **Buying, holding and transferring BTC.** Section 2.2 names Coinbase Luxembourg S.A. The agreement gives `N00000004` as its crypto-asset service provider number with Luxembourg's CSSF. The company registration number `B292147` identifies the business in the trade register. Use the first number for the [CSSF search](https://edesk.apps.cssf.lu/search-entities/search).
+- **Buying, holding and transferring BTC.** Section 2.2 names Coinbase Luxembourg S.A. The agreement gives `N00000004` as its crypto-asset service provider number with Luxembourg's CSSF. The company registration number `B292147` identifies the business in the trade register. The agreement also gives `W00000022` for electronic money token services. Use `N00000004` for the BTC example in the [CSSF search](https://edesk.apps.cssf.lu/search-entities/search).
 
 ### Read the European record, then check France
 
-In the [ESMA MiCA register](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica), choose **Crypto-asset service providers**. In the [CSV file](https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv) dated December 10, we found the following details. The download is updated over time, so record the date on your copy.
+In the [ESMA MiCA register](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica), choose **Crypto-asset service providers**. In the [CSV file](https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv) dated December 22, we found the following details. The download is updated over time, so record the date on your copy.
 
 1. Search for `Coinbase Luxembourg S.A.` in `ae_lei_name` or the legal entity identifier `984500F14CA4571AAC11` in `ae_lei`. The commercial name is Coinbase. The home country is Luxembourg (`LU`) and the authority is the CSSF.
 2. Check `ac_authorisationEndDate`. It was blank for this entry. ESMA keeps records after an authorization is withdrawn, so the presence of a row alone is inconclusive.
-3. Check `ac_serviceCode` for the steps you need. The row lists custody, exchange of crypto-assets for funds and transfer services, among other activities. France (`FR`) appears in `ac_serviceCode_cou`.
+3. Check `ac_serviceCode` for the steps you need. Three entries matter for this example. Look for `a` for custody, `c` for exchange of crypto-assets for funds and `j` for transfer services. France (`FR`) appears in `ac_serviceCode_cou`.
+
+The download date applies to the whole file. For this company, `ac_authorisationNotificationDate` was June 20, 2025 and `ac_lastupdate` was January 22, 2026. A fresh copy of the file can contain a much older entry.
 
 The website field in this copy of the CSV had a punctuation error. How would you verify the domain without guessing? Open the [French AMF record for Coinbase Luxembourg](https://protectepargne.amf-france.org/acteurs-listes-blanches/psca/coinbase-luxembourg-sa). It lists `www.coinbase.com` and the relevant services. Under the local authorization number it says **N/A - Passeport**. The comments explain that the firm can provide services in France under its Luxembourg authorization.
 
