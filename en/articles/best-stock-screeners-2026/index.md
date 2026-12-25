@@ -7,7 +7,7 @@ description: "Compare Finviz, TradingView, StockCharts and thinkorswim. See why 
 author: "gromo-zeka"
 topic: "software"
 editorial_order: 13
-reviewed: "2026-12-16"
+reviewed: "2026-12-25"
 software_screens: [{"key": "finviz_screener", "product": "Finviz"}, {"key": "tradingview", "product": "TradingView Stock Screener", "index": 2}, {"key": "stockcharts", "product": "StockCharts Scan Workbench", "index": 1}, {"key": "thinkorswim_stock_hacker", "product": "thinkorswim Stock Hacker"}]
 ---
 
@@ -49,16 +49,27 @@ TradingView Stock Screener combines exchange and stock filters with chart handof
 
 ### StockCharts Scan Workbench
 
-The Scan Workbench turns a stock filter into a saved expression with conditions and explicit offsets. It is suited to a review where you want to explain why each symbol passes.
+A stock closed with a 14-day [RSI](../../pedia/r/relative_strength_index_%28rsi%29.md) of 81. Should it appear in today's scan? In the [StockCharts example](https://help.stockcharts.com/scanning-and-alerts/scan-writing-resource-center/scanning-tutorials/scan-workbench-tutorial) the answer is yes. A trader looking for a **fresh crossing** of 80 needs one more piece of information.
 
 {% assign product_screenshot = page.editorial_screenshots[2] %}
 {% include software_screenshot.html screenshot=product_screenshot %}
 
-**Strengths.** The expression is readable alongside the resulting ChartList. Copying the exact scan preserves more context than keeping only the output tickers.
+Read the top of the editor first. The offset is **0** and the reference is **Last Market Close (4 Mar)**. The expression below it looks for stocks whose RSI is above 80 at that close. The green message checks the syntax. Click **Run Scan** to see which symbols actually pass.
 
-**Limitations.** The scan reflects the chosen data, date and recent-bar offset. Recheck conditions at the edge of the US session and keep a failing case for verification.
+If you only want stocks that just moved above 80, keep the same reference date and use [StockCharts' crossing operator](https://help.stockcharts.com/scanning-and-alerts/scan-writing-resource-center/scanning-case-studies/scanning-for-crossovers).
 
-**Try it.** Write a rule for closes above the 20-session average after being below it a day earlier. Test one obvious crossover and one persistent trend that should fail the crossover rule. [Documentation](https://help.stockcharts.com/scanning-and-alerts/scan-writing-resource-center/scanning-tutorials/scan-workbench-tutorial)
+```text
+[type = stock]
+and [RSI(14) x 80]
+```
+
+Try these pairs of consecutive daily readings. They are test values, independent of the date in the illustration.
+
+- **79 → 81.** Both scans include the stock. It finished above 80 and crossed the threshold today.
+- **83 → 81.** The filter in the picture still includes it. The crossing scan drops it.
+- **79 → 80.** Both exclude it. Ending exactly at 80 fails the strict greater-than test.
+
+**Strength.** You can save the condition and move the [reference date](https://help.stockcharts.com/scanning-and-alerts/technical-scans/advanced-scan-workbench) back one trading day to see why a ticker appeared. **Limitation.** A scan using the latest intraday update can show a crossing that vanishes by the close. Record the reference, offset and interval with the results. Reopening the same expression tomorrow can select a different bar.
 
 ### thinkorswim Stock Hacker
 
@@ -89,11 +100,11 @@ The column in the screenshot is **Rel Volume**. To compare it with a chart, writ
 
 Use a completed interval for a manual check and record the bar's start, end and time zone. If the screen has already moved to 10:00–10:05, the new bar has barely started. Comparing that partial bar with the completed 09:55–10:00 bar can make a genuine surge disappear.
 
-## StockCharts and thinkorswim for saved rules
+## When two saved scans disagree
 
-The StockCharts Scan Workbench is useful when a scan is part of a repeatable review. Save the expression with its offset, list and indicator settings. Test it on one ticker that should pass and one that should fail. The visible difference should follow the rule you wrote.
+Suppose a ticker passes the daily RSI crossing test in one tool and disappears in the other. Compare the dates of the last two completed daily candles first. One scan may still be using yesterday's close while the other already includes this morning's trading. Then check whether the two charts apply the same [price adjustments](/en/articles/historical-stock-data-sources/) to dividends and splits.
 
-Stock Hacker can combine filters with thinkorswim studies. Confirm the study aggregation and session treatment on your own scan. A daily close rule and a five-minute study may change on different schedules. Record both settings if you mix them. [Scan Workbench tutorial](https://help.stockcharts.com/scanning-and-alerts/scan-writing-resource-center/scanning-tutorials/scan-workbench-tutorial) · [Schwab's Stock Hacker guide](https://www.schwab.com/learn/story/scanning-stocks-with-stock-hacker-tool)
+Stock Hacker can combine filters with thinkorswim studies. Confirm the study aggregation and session treatment on your own scan. A daily close rule and a five-minute study may change on different schedules. Record both settings if you mix them. [Schwab's Stock Hacker guide](https://www.schwab.com/learn/story/scanning-stocks-with-stock-hacker-tool)
 
 ## Why the same stock can show 2.0×, 0.8× and 0.4×
 

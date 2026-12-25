@@ -66,6 +66,8 @@ A C# application can read locally stored equity bars through StockSharp API. In 
 
 ## Check a delisting day before comparing speed
 
+A file of delisting dates can tell you when to look for a final valuation. You still need the old price record and the portfolio's dated membership list. See [which historical stock data files provide prices and corporate actions](/en/articles/historical-stock-data-sources/).
+
 Take three symbols and record their eligibility at the beginning of each period. Retain the final return of any removed stock if it is held at the start of that period. Save row counts, a stable instrument identifier, eligibility timestamps and the treatment of a missing last price before scaling. Comparing today's surviving symbols against the original historical universe measures an input selection difference.
 
 ## Rebalance two universes on the same synthetic dates
