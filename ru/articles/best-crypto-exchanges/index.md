@@ -8,7 +8,7 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 1
 featured: true
-reviewed: "2026-12-23"
+reviewed: "2026-12-26"
 software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}, {"key": "binance_spot", "product": "Binance Spot"}, {"key": "okx_spot", "product": "OKX · UNIUSDT Perpetual"}, {"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
 ---
 
@@ -31,6 +31,10 @@ software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coin
 Если хотите сразу вывести покупку на свой кошелёк, проверьте минимум вывода. В [сравнении BTC/EUR для Франции](/ru/articles/buy-bitcoin-euros-france/) мы показали, почему Kraken Pro может принять заявку на €5, хотя этой покупки не хватит для перевода в сети Bitcoin. Там же посчитали, при какой комиссии вывода меняется выбор между Kraken Pro и Coinbase Advanced.
 
 В [сравнении Kraken Pro и Coinbase Advanced для Великобритании](/ru/articles/uk-crypto-exchanges/) мы проследили путь £200 от пополнения до вывода в банк. При покупке 0,005 BTC разница в 69 пенсов за целый биткоин превратилась в долю пенса.
+
+**В Канаде сначала проверьте, доступен ли актив.** В [списке канадских регуляторов](https://www.securities-administrators.ca/crypto-platforms-regulation-and-enforcement-actions/crypto-platforms-authorized-to-do-business-with-canadians/) есть Coinbase Canada Inc. и Payward Canada Inc. (Kraken). Допустим, бот ищет лучшую цену BTC в USDT. По [правилам Kraken для Канады](https://support.kraken.com/articles/where-is-kraken-licensed-or-regulated) клиенты не могут вносить USDT, хранить их на счёте или торговать ими. Даже если бот получает котировку BTC/USDT через публичный API, купить биткоин за USDT с такого счёта не получится. Выберите доступную пару и учтите расходы на конвертацию канадских долларов.
+
+Имеет значение и провинция. В [таблице Coinbase Canada](https://help.coinbase.com/en-ca/coinbase/other-topics/legal-policies/canada-regulatory-faq) для жителей Онтарио лимит на покупки в категории «прочие активы» составляет 30 000 CAD за последние 12 месяцев за вычетом продаж. Для Квебека в этой графе лимита нет. В обеих провинциях покупка BTC под этот лимит не попадает. После регистрации проверьте персональный лимит счёта. Он может быть ниже.
 
 Когда останутся доступные площадки, [сравните стоимость одной и той же сделки](/ru/articles/compare-exchange-trading-costs/). Отдельно проверьте разрешения счёта. Ответ публичного API и вход в демоверсию сами по себе не подтверждают, что вы сможете торговать реальными деньгами.
 

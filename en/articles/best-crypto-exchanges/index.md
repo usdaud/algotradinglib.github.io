@@ -8,7 +8,7 @@ author: gromo-zeka
 topic: platforms
 editorial_order: 1
 featured: true
-reviewed: "2026-12-23"
+reviewed: "2026-12-26"
 software_screens: [{"key": "kraken_pro", "product": "Kraken Pro"}, {"key": "coinbase_advanced", "product": "Coinbase Advanced"}, {"key": "binance_spot", "product": "Binance Spot"}, {"key": "okx_spot", "product": "OKX · UNIUSDT Perpetual"}, {"key": "binance_testnet", "product": "Binance Spot Testnet"}, {"key": "okx_demo", "product": "OKX Demo Trading"}]
 ---
 
@@ -31,6 +31,10 @@ A short trial can eliminate a venue before you spend a week writing an integrati
 What if you need to move the purchase off the exchange? In [our BTC/EUR comparison for France](/en/articles/buy-bitcoin-euros-france/), a €5 order meets both trading minimums on Kraken Pro but falls short of the Bitcoin withdrawal minimum. We also work out when the cost of sending BTC changes the choice between Kraken Pro and Coinbase Advanced.
 
 For a UK bank account, the [comparison of Kraken Pro and Coinbase Advanced in pounds](/en/articles/uk-crypto-exchanges/) follows £200 from deposit to cash out. A 69p difference per bitcoin became less than a penny on the actual order size.
+
+**In Canada, check the asset before comparing quotes.** The [Canadian Securities Administrators’ list](https://www.securities-administrators.ca/crypto-platforms-regulation-and-enforcement-actions/crypto-platforms-authorized-to-do-business-with-canadians/) includes Coinbase Canada Inc. and Payward Canada Inc. (Kraken). Suppose your bot prices BTC in USDT. [Kraken’s Canadian restrictions](https://support.kraken.com/articles/where-is-kraken-licensed-or-regulated) include USDT among the assets clients cannot deposit, hold or trade. The bot can see a global BTC/USDT quote even when the account cannot use that pair. Pick an available pair and include the cost of getting its quote currency.
+
+Province matters too. In [Coinbase Canada’s table](https://help.coinbase.com/en-ca/coinbase/other-topics/legal-policies/canada-regulatory-faq), an Ontario resident has a rolling 12-month net purchase limit of CA$30,000 in the “other assets” category. The Quebec row has no limit in that column. BTC falls outside that cap in both provinces. Check your account after onboarding for any tighter limits.
 
 For a shortlist of eligible venues, [compare the cost of the same fill](/en/articles/compare-exchange-trading-costs/). Check account permissions separately from market data. The four venues below represent different tasks. A public ticker or a demo login does not establish access to a funded account.
 
